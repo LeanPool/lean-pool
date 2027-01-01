@@ -803,6 +803,17 @@ theorem lemmaA {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) 
 
 /-! ## Upper bound: reflection, then Theorems 1 and 2 -/
 
+/-- Reflect a monochromatic solution of `x + y = k * z + b` on `[1, N]`
+to a solution of `x + y + c = k * z` for the original colouring. -/
+theorem hasMono_of_not_good_reflection {c k b N : Nat} {col : Nat → Bool}
+    (hoff : c + 2 * (N + 1) = k * (N + 1) + b)
+    (hng : ¬ Good k b N (fun x => col (N + 1 - x))) : HasMono c k N col := by
+  obtain ⟨x, y, z, hx, hy, hz, heq, hxy, hyz⟩ := exists_mono hng
+  refine ⟨N + 1 - x, N + 1 - y, N + 1 - z, by omega, by omega, by omega, ?_, hxy, hyz⟩
+  have hsum : k * (N + 1 - z) + k * z = k * (N + 1) := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel (by omega)]
+  omega
+
 /-- R(c, k) <= LB(c, k) for valid c > c*(k): every 2-colouring of
 [1, LB(c, k)] has a monochromatic solution of x + y + c = k z. -/
 theorem upper {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) :
@@ -817,18 +828,11 @@ theorem upper {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) :
     by_cases hbk : b ≤ k
     · exact thm2 hk hb1 hbk hpar _ (g.mono (hA2 hbk))
     · exact thm1 hk (by omega) hpar _ (g.mono (hA1 (by omega)))
-  obtain ⟨x, y, z, hx, hy, hz, e, c1, c2⟩ := exists_mono hng
-  refine ⟨N + 1 - x, N + 1 - y, N + 1 - z, by omega, by omega, by omega, ?_,
-    c1, c2⟩
-  obtain ⟨m, hm⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
-  subst hm
-  rw [show m + 2 - 2 = m by omega] at hcb
-  obtain ⟨z', hz'⟩ : ∃ z', N + 1 = z + z' := ⟨N + 1 - z, by omega⟩
-  rw [show N + 1 - z = z' by omega]
-  have e1 : (m + 2) * (N + 1) = (m + 2) * z + (m + 2) * z' := by
-    rw [hz', Nat.mul_add]
-  have e2 : (m + 2) * (N + 1) = m * (N + 1) + 2 * (N + 1) := Nat.add_mul ..
-  omega
+  have hoff : c + 2 * (N + 1) = k * (N + 1) + b := by
+    have hsum : (k - 2) * (N + 1) + 2 * (N + 1) = k * (N + 1) := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel (by omega)]
+    omega
+  exact hasMono_of_not_good_reflection hoff hng
 
 /-! ## Lower bound (Martinelli and Schaal): [1, a - 1] red, [a, LB - 1] blue -/
 

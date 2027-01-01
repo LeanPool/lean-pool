@@ -1,0 +1,74 @@
+slug: crossing-inequalities
+title: Four-planar graphs and the crossing lemma
+summary: >-
+  Planarization by finite permutations proves the four-planar edge bound and the linear crossing
+  inequality of Pach, Radoičić, Tardos and Tóth. Greedy deletion and vertex sampling give four further
+  inequalities, including Ackerman's dense crossing lemma. The drawing model places vertices at
+  distinct points of the plane and represents each edge by an injective continuous arc whose reverse
+  has the same image. Arc interiors avoid vertices. Incident edges have disjoint interiors. Pairs of
+  distinct edges have finitely many interior meetings, and no point belongs to three edge interiors.
+  The crossing number is the minimum, over all such drawings, of the total count of unordered pairs
+  of distinct edges together with a point common to their interiors. Tangencies and repeated meetings
+  of a pair at different points count.
+branch: topological graph theory
+entry_module: LeanPool.CrossingInequalities
+authors:
+- Caius Folkerts
+- The Formal Papers Authors
+source:
+  title: Four-planar graphs and the crossing lemma
+  url: https://github.com/caiusdfolkerts/crossing-inequalities/tree/d3d8f366d307f2d8d4752aac8058448d5d7fae1c
+  github_repo: caiusdfolkerts/crossing-inequalities
+  commit: d3d8f366d307f2d8d4752aac8058448d5d7fae1c
+  announcement_date: '2026-12-26'
+  announcement_url: https://github.com/caiusdfolkerts/crossing-inequalities/commit/053ddbbdde6e17d0be168bf252e61210e295dfc1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization.yaml records that Caius Folkerts directed GPT-6 Codex agents
+  that devised proof variants, adapted Lean proofs and implemented the arguments.
+main_declarations:
+- PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
+- PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le
+- PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_le_of_four_le
+- PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_ge
+- PaperLib.SimpleGraph.ackerman_sharp_div_le_topologicalCrossingNumber
+- PaperLib.SimpleGraph.ackerman_div_le_topologicalCrossingNumber
+main_results:
+- declaration: PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
+  informal: >-
+    If a finite simple graph on at least four vertices has a drawing satisfying all the conditions
+    above with at most four pairwise interior meetings along each edge, its edge count is at most six
+    times the vertex count minus twelve. This variant allows balanced lenses between independent
+    edges and counts tangential meetings.
+  source_ref: >-
+    Variant of Ackerman, arXiv:1509.01932v2, Theorem 4 and the remark at the end of Section 2 (p. 38).
+    The extension described in that remark excludes balanced lenses.
+- declaration: PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le
+  informal: For at least three vertices, the crossing number is at least four times the edge count minus 103/6
+    times the vertex count less two.
+  source_ref: Pach, Radoičić, Tardos and Tóth, Corollary 4.1, p. 543, DOI 10.1007/s00454-006-1264-9.
+- declaration: PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_le_of_four_le
+  informal: For at least four vertices, the crossing number is at least five times the edge count minus 139/6
+    times the vertex count less two.
+  source_ref: Ackerman, arXiv:1509.01932v2, Theorem 5.
+- declaration: PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_ge
+  informal: For every finite simple graph, the crossing number is at least five times the edge count minus
+    139/6 times the vertex count.
+  source_ref: Ackerman, arXiv:1509.01932v2, Section 3, linear estimate used for sampling.
+- declaration: PaperLib.SimpleGraph.ackerman_sharp_div_le_topologicalCrossingNumber
+  informal: For a positive vertex count and edge count at least 6.95 times the vertex count, the crossing number
+    is at least 2000/57963 times the cube of the edge count divided by the square of the vertex count.
+  source_ref: Ackerman, arXiv:1509.01932v2, proof of Theorem 6, p. 39.
+- declaration: PaperLib.SimpleGraph.ackerman_div_le_topologicalCrossingNumber
+  informal: Under the same density and positivity hypotheses, the crossing number is at least the cube of the
+    edge count divided by 29 times the square of the vertex count.
+  source_ref: Ackerman, arXiv:1509.01932v2, Theorem 6, dense case.
+tags:
+- graph-theory
+- crossing-number
+- planarization
+- discharging
+msc:
+- 05C10
+- 05C35

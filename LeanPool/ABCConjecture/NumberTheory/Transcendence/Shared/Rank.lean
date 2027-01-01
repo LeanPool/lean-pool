@@ -9,17 +9,21 @@ module
 
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import TauCeti.LinearAlgebra.Dimension.RankNullity
+import TauCeti.LinearAlgebra.Matrix.Rank
 
 /-!
 # Shared matrix rank lemmas
 
 * Detection of rank by minors
-* Invariance by field extension
+* Invariance of ranges, injectivity and surjectivity by field extension, from `Matrix.rank_map`
+  in `TauCeti.LinearAlgebra.Matrix.Rank`
 * Sylvester's rank inequality
 
 `det_submatrix_ne_zero_iff` adapts and generalizes code from
 OAI/Computability/VPVNP/RankMinors.lean (OpenAI; Apache-2.0; see LICENSE).
-`finrank_map_add_finrank_inf_ker` adapts code from
+Rank-nullity on a submodule, `LinearMap.finrank_map_add_finrank_inf_ker`, comes from
+`TauCeti.LinearAlgebra.Dimension.RankNullity`; it replaces a copy adapted from
 OAI/Computability/RationalHitting/LaurentReduction.lean (same license).
 -/
 
@@ -28,7 +32,11 @@ public section
 namespace Matrix
 
 variable {K L : Type*} [Field K] [Field L]
-variable {m n p q : Type*} [Fintype n] [Fintype q]
+variable {m n p q : Type*} [Fintype q]
+
+section Minors
+
+variable [Finite n]
 
 open Set in
 /-- At the rank of the matrix, the nonzero minors are precisely the pairs of
@@ -48,20 +56,21 @@ theorem det_submatrix_ne_zero_iff [Finite m] [DecidableEq q] (M : Matrix m n K)
     have hspan : Submodule.span K (range (M.row ∘ rows)) = Submodule.span K (range M.row) := by
       apply Submodule.eq_of_le_of_finrank_eq
       · exact Submodule.span_mono (range_comp_subset_range ..)
-      · rw [← M.rank_eq_finrank_span_row, hq]
+      · rw [M.finrank_span_range_row, hq]
         simpa [Set.finrank] using (linearIndependent_iff_card_eq_finrank_span.mp hrows).symm
     -- Restricting both equal spaces to the selected columns preserves equality.
     have hrank : (M.submatrix rows cols).rank = (M.submatrix id cols).rank := by
-      rw [Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_row]
+      rw [← (M.submatrix rows cols).finrank_span_range_row,
+        ← (M.submatrix id cols).finrank_span_range_row]
       have hs := congrArg (Submodule.map restrict) hspan
       rw [Submodule.map_span, Submodule.map_span, ← range_comp, ← range_comp] at hs
       exact congrArg (fun S : Submodule K (q → K) => Module.finrank K S) hs
     have hfull : (M.submatrix rows cols).rank = Fintype.card q := by
-      rw [hrank, Matrix.rank_eq_finrank_span_cols]
+      rw [hrank, ← Matrix.finrank_span_range_col]
       exact (linearIndependent_iff_card_eq_finrank_span.mp hcols).symm
     have h : LinearIndependent K (M.submatrix rows cols).row := by
       apply linearIndependent_iff_card_eq_finrank_span.mpr
-      exact hfull.symm.trans (Matrix.rank_eq_finrank_span_row _)
+      exact hfull.symm.trans (Matrix.finrank_span_range_row _).symm
     exact ((Matrix.isUnit_iff_isUnit_det _).mp
       (Matrix.linearIndependent_row_iff_isUnit.mp h)).ne_zero
 
@@ -73,14 +82,13 @@ lemma exists_independent_rows [Finite m] (M : Matrix m n K) (h : Fintype.card q 
   let := Fintype.ofInjective s hs
   replace h : Fintype.card q ≤ Fintype.card ι := by
     rw [linearIndependent_iff_card_eq_finrank_span.mp hi, Set.finrank, hs',
-      ← M.rank_eq_finrank_span_row]
+      M.finrank_span_range_row]
     exact h
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
   exact ⟨e.trans ⟨s, hs⟩, hi.comp _ e.injective⟩
 
 lemma exists_independent_cols [Finite m] (M : Matrix m n K) (h : Fintype.card q ≤ M.rank) :
     ∃ f : q ↪ n, LinearIndependent K (M.col ∘ f) := by
-  let := Fintype.ofFinite m
   exact M.transpose.exists_independent_rows (by simpa using h)
 
 lemma exists_submatrix_det_ne_zero [Finite m] [DecidableEq q] (M : Matrix m n K)
@@ -88,7 +96,7 @@ lemma exists_submatrix_det_ne_zero [Finite m] [DecidableEq q] (M : Matrix m n K)
     ∃ (f : q ↪ m) (g : q ↪ n), (M.submatrix f g).det ≠ 0 := by
   obtain ⟨f, hf⟩ := M.exists_independent_rows h
   let N := M.submatrix f id
-  have hN : N.rank = Fintype.card q := N.rank_eq_finrank_span_row.trans
+  have hN : N.rank = Fintype.card q := N.finrank_span_range_row.symm.trans
     (linearIndependent_iff_card_eq_finrank_span.mp hf).symm
   obtain ⟨g, hg⟩ := N.exists_independent_cols hN.ge
   exact ⟨f, g, (N.det_submatrix_ne_zero_iff hN id g).mpr ⟨hf, hg⟩⟩
@@ -110,20 +118,9 @@ theorem le_rank_iff_minor [Finite m] (M : Matrix m n K) (r : ℕ) :
   · rintro ⟨f, g, h⟩
     simpa only [Fintype.card_fin] using le_rank_of_submatrix_det_ne_zero h
 
-/-- Rank is invariant by field extension. -/
-theorem rank_map [Finite m] (M : Matrix m n K) (j : K →+* L) :
-    (M.map j).rank = M.rank := by
-  have eqv (r : ℕ) : r ≤ (M.map j).rank ↔ r ≤ M.rank := by
-    rw [le_rank_iff_minor, le_rank_iff_minor]
-    apply exists_congr
-    intro f
-    apply exists_congr
-    intro g
-    rw [← j.injective.ne_iff, map_zero, j.map_det]
-    rfl
-  exact le_antisymm ((eqv _).mp le_rfl) ((eqv _).mpr le_rfl)
+end Minors
 
-variable [Fintype p]
+variable [Fintype n] [Fintype p]
 
 lemma range_fromCols {R : Type*} [CommSemiring R] (M : Matrix m n R) (N : Matrix m p R) :
     (M.fromCols N).mulVecLin.range = M.mulVecLin.range ⊔ N.mulVecLin.range := by
@@ -135,7 +132,7 @@ lemma range_fromCols {R : Type*} [CommSemiring R] (M : Matrix m n R) (N : Matrix
 
 lemma range_le_iff_rank (M : Matrix m n K) (N : Matrix m p K) :
     M.mulVecLin.range ≤ N.mulVecLin.range ↔ (M.fromCols N).rank ≤ N.rank := by
-  rw [rank, rank, range_fromCols]
+  rw [← (M.fromCols N).finrank_range_mulVecLin, ← N.finrank_range_mulVecLin, range_fromCols]
   constructor
   · intro h
     exact Submodule.finrank_mono (sup_le h le_rfl)
@@ -157,7 +154,7 @@ lemma mem_range_map_iff [Finite m] (M : Matrix m n K) (j : K →+* L) (x : m →
 lemma injective_mulVec_iff_rank (M : Matrix m n K) :
     Function.Injective M.mulVec ↔ M.rank = Fintype.card n := by
   change Function.Injective M.mulVecLin ↔ _
-  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, rank]
+  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, ← M.finrank_range_mulVecLin]
   have h := M.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_pi] at h
   omega
@@ -165,7 +162,7 @@ lemma injective_mulVec_iff_rank (M : Matrix m n K) :
 lemma surjective_mulVec_iff_rank [Fintype m] (M : Matrix m n K) :
     Function.Surjective M.mulVec ↔ M.rank = Fintype.card m := by
   change Function.Surjective M.mulVecLin ↔ _
-  rw [← LinearMap.range_eq_top, rank, ← Module.finrank_pi K]
+  rw [← LinearMap.range_eq_top, ← M.finrank_range_mulVecLin, ← Module.finrank_pi K]
   constructor
   · intro h; rw [h]; simp
   · exact Submodule.eq_top_of_finrank_eq
@@ -179,34 +176,13 @@ lemma surjective_mulVec_map_iff [Finite m] (M : Matrix m n K) (j : K →+* L) :
   let := Fintype.ofFinite m
   rw [surjective_mulVec_iff_rank, surjective_mulVec_iff_rank, rank_map]
 
-end Matrix
-
-open Module in
-lemma LinearMap.finrank_map_add_finrank_inf_ker {L : Type*} [Field L] {V W : Type*}
-    [AddCommGroup V] [Module L V] [AddCommGroup W] [Module L W]
-    (f : V →ₗ[L] W) (U : Submodule L V) [FiniteDimensional L U] :
-    finrank L (U.map f) + finrank L ↥(U ⊓ f.ker) = finrank L U := by
-  have hr : (f.domRestrict U).range = U.map f := by
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩; exact ⟨x, x.property, rfl⟩
-    · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩
-  have hk : ((f.domRestrict U).ker).map U.subtype = U ⊓ f.ker := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
-    · rintro ⟨hx, hf⟩; exact ⟨⟨x, hx⟩, hf, rfl⟩
-  have hd := (f.domRestrict U).finrank_range_add_finrank_ker
-  rw [hr, ← Submodule.finrank_map_subtype_eq U, hk] at hd
-  exact hd
-
-namespace Matrix
-
 /-- Sylvester's rank inequality. -/
-lemma rank_add_rank_le_rank_mul_add_card {m n p K : Type*} [Field K] [Fintype n] [Fintype p]
+lemma rank_add_rank_le_rank_mul_add_card {m n p K : Type*} [Field K] [Fintype n] [Finite p]
     (M : Matrix m n K) (N : Matrix n p K) :
     M.rank + N.rank ≤ (M * N).rank + Fintype.card n := by
-  rw [rank, rank, rank, mulVecLin_mul, LinearMap.range_comp]
+  let := Fintype.ofFinite p
+  rw [← M.finrank_range_mulVecLin, ← N.finrank_range_mulVecLin,
+    ← (M * N).finrank_range_mulVecLin, mulVecLin_mul, LinearMap.range_comp]
   have hp := M.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_pi] at hp
   have hn := M.mulVecLin.finrank_map_add_finrank_inf_ker N.mulVecLin.range

@@ -203,7 +203,7 @@ theorem regPi_gammaMap (x y : E) (τ : ι → ℝ) (t : ℝ) (z : E) :
   simp [regPi, pi_gammaMap]
 
 theorem isGradedUnipotent_gammaMap (x y : E) : IsGradedUnipotent 𝒯.deg (M.gammaMap x y) :=
-  𝒯.isGradedUnipotent _ (M.gamma x y).2
+  𝒯.isGradedUnipotent _ (M.gamma x y).property
 
 theorem regPi_add (x : E) (τ σ : ι → ℝ) (t : ℝ) (z : E) :
     M.regPi x (τ + σ) t z = M.regPi x τ t z + M.regPi x σ t z := by
@@ -224,7 +224,7 @@ theorem regPi_eq_sum (x : E) (τ : ι → ℝ) (t : ℝ) (z : E) :
   simp [regPi, map_sum, Finset.sum_apply]
 
 theorem regPi_mem (x : E) (τ : ι → ℝ) : (fun t z => M.regPi x τ t z) ∈ K.distributions :=
-  (M.pi x τ).2
+  (M.pi x τ).property
 
 theorem measurable_regPi (x : E) (τ : ι → ℝ) {t : ℝ} (ht : 0 < t) :
     Measurable (M.regPi x τ t) := by

@@ -199,7 +199,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
   {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i))}
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) →

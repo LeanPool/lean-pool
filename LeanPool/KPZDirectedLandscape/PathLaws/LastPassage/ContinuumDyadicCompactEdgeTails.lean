@@ -92,8 +92,8 @@ theorem dyadic_compact_coordinate_tails
             C * Real.exp (-D * m^2)) ∧
       (∀ (I J : DyadicInterval) (x y b ε m : ℝ), 2 ≤ b → 0 < ε → 0 < m →
         |x| ≤ b → |y| ≤ b →
-        ε ≤ I.1.2.1 - I.1.1.1 → ε ≤ J.1.2.1 - J.1.1.1 →
-        let τ := max |I.1.1.1-J.1.1.1| |I.1.2.1-J.1.2.1|
+        ε ≤ I.val.2.val - I.val.1.val → ε ≤ J.val.2.val - J.val.1.val →
+        let τ := max |I.val.1.val-J.val.1.val| |I.val.2.val-J.val.2.val|
         τ ≤ (ε/(2*b))^3 →
         P.toMeasure.real {f | m * τ^((1:ℝ)/3) <
           |dyadicStationary f I (x,y)-dyadicStationary f J (x,y)|} ≤
@@ -117,15 +117,15 @@ theorem dyadic_compact_coordinate_tails
       exact mul_le_mul ((le_max_left _ _).trans (le_max_left _ _)) (Real.exp_le_exp.mpr
         (mul_le_mul_of_nonneg_right (neg_le_neg hDle) (sq_nonneg m)))
         (Real.exp_pos _).le hC.le
-    simpa [dyadicStationary, ContinuousMap.add_apply, ContinuousMap.coe_mk] using hs.trans hcoef
+    simpa [dyadicStationary, add_apply, ContinuousMap.coe_mk] using hs.trans hcoef
   · intro I J x y b ε m hb hε hm hx hy hI hJ τ hcut
     by_cases hτ : τ = 0
     · -- At zero time distance, both slab endpoints agree and the event is empty.
-      have hstart : I.1.1.1 = J.1.1.1 := by
+      have hstart : I.val.1.val = J.val.1.val := by
         apply sub_eq_zero.mp
         apply abs_eq_zero.mp
         exact le_antisymm ((le_max_left _ _).trans_eq hτ) (abs_nonneg _)
-      have hend : I.1.2.1 = J.1.2.1 := by
+      have hend : I.val.2.val = J.val.2.val := by
         apply sub_eq_zero.mp
         apply abs_eq_zero.mp
         exact le_antisymm ((le_max_right _ _).trans_eq hτ) (abs_nonneg _)
@@ -150,28 +150,28 @@ theorem dyadic_compact_coordinate_tails
       · have hmone : 1 ≤ m := le_of_not_ge hsmall
         have hτpos : 0 < τ := lt_of_le_of_ne (le_max_iff.mpr (Or.inl (abs_nonneg _))) (Ne.symm hτ)
         -- The affine line through the second slab's endpoints gives χ = |c| τ.
-        let c := (y-x)/(J.1.2.1-J.1.1.1)
-        let a := x-c*J.1.1.1
-        let xhat := a+c*I.1.1.1
-        let yhat := a+c*I.1.2.1
+        let c := (y-x)/(J.val.2.val-J.val.1.val)
+        let a := x-c*J.val.1.val
+        let xhat := a+c*I.val.1.val
+        let yhat := a+c*I.val.2.val
         let χ := max |x-xhat| |y-yhat|
-        have hxline : a+c*J.1.1.1=x := by dsimp [a]; ring
-        have hyline : a+c*J.1.2.1=y := by
+        have hxline : a+c*J.val.1.val=x := by dsimp [a]; ring
+        have hyline : a+c*J.val.2.val=y := by
           dsimp [a,c]
-          have hd : J.1.2.1-J.1.1.1 ≠ 0 := ne_of_gt (sub_pos.mpr J.2)
+          have hd : J.val.2.val-J.val.1.val ≠ 0 := ne_of_gt (sub_pos.mpr J.property)
           field_simp
           ring
         have herrors : χ = |c| * τ := by
           dsimp [χ,xhat,yhat,τ]
-          rw [show x-(a+c*I.1.1.1)=c*(J.1.1.1-I.1.1.1) by rw [← hxline]; ring,
-              show y-(a+c*I.1.2.1)=c*(J.1.2.1-I.1.2.1) by rw [← hyline]; ring,
+          rw [show x-(a+c*I.val.1.val)=c*(J.val.1.val-I.val.1.val) by rw [← hxline]; ring,
+              show y-(a+c*I.val.2.val)=c*(J.val.2.val-I.val.2.val) by rw [← hyline]; ring,
               abs_mul, abs_mul]
           rw [← mul_max_of_nonneg _ _ (abs_nonneg c)]
-          rw [abs_sub_comm J.1.1.1 I.1.1.1, abs_sub_comm J.1.2.1 I.1.2.1]
+          rw [abs_sub_comm J.val.1.val I.val.1.val, abs_sub_comm J.val.2.val I.val.2.val]
         -- This is the normalized first inequality in DOV `P:mod-land`.
         have hq : |c| * (ε/(2*b)) ≤ 1 := by
           dsimp [c]
-          have hden : 0 < J.1.2.1-J.1.1.1 := sub_pos.mpr J.2
+          have hden : 0 < J.val.2.val-J.val.1.val := sub_pos.mpr J.property
           have hxy : |y - x| ≤ 2 * b := by
             obtain ⟨hlx, hux⟩ := abs_le.mp hx
             obtain ⟨hly, huy⟩ := abs_le.mp hy

@@ -154,7 +154,7 @@ theorem tendsto_nice (f : 𝒩) :
       := by
   refine ModularCurve.tendsto_atImInfty_of_hasSum_qParam 1 one_pos (f : ℍ → ℂ)
     (fun m => PowerSeries.coeff m (qExpansion 1 (f : ℍ → ℂ))) fun τ => ?_
-  have := UpperHalfPlane.hasSum_qExpansion one_pos f.2.1 f.2.2.1 f.2.2.2 τ
+  have := UpperHalfPlane.hasSum_qExpansion one_pos f.property.1 f.property.2.1 f.property.2.2 τ
   simpa [smul_eq_mul] using this
 
 theorem norm_le_of_monic_relation {n : ℕ} {u : ℂ} {κ : ℕ → ℂ} {B : ℝ} (hB : 0 ≤ B)
@@ -224,7 +224,7 @@ theorem coreC2 (𝔤 𝔥 : 𝒩) (X : LaurentSeries ℂ) (hX : X * ψ 𝔥 = ψ
       ((𝐉)⁻¹)).range :=
       by
       rw [← Algebra.adjoin_singleton_eq_range_aeval]
-      exact (p.coeff i).2
+      exact (p.coeff i).property
     exact hi'
   choose c hc using hmem
   set m := ∑ i ∈ Finset.range n, (c i).natDegree with hm

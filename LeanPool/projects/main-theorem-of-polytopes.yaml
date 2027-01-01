@@ -1,21 +1,30 @@
 slug: main-theorem-of-polytopes
-title: The main theorem of polytopes
+title: The main theorem of polytopes and Euler's relation
 summary: Formalizes the Minkowski–Weyl theorem — the equivalence between V-polytopes
   (convex hulls of finite point sets) and bounded H-polytopes (finite intersections
   of half-spaces) in a finite-dimensional real vector space.
+  The Euler development proves an alternating-dimension identity for finite relatively open
+  convex partitions of nonempty compact convex sets by parallel sections and induction on
+  dimension. It identifies the faces of a bounded intersection of half-spaces with the cells
+  determined by the active constraints. The resulting face count transfers to finite convex
+  hulls and gives V + F = E + 2 for full-dimensional three-polytopes. The pooled KalaiD5
+  development already proves equivalent Euler identities by counting faces by rank.
 branch: convex geometry
 entry_module: LeanPool.Polytopes
 authors:
 - Jun Kwon
+- Michel Hua
 source:
   title: Main theorem of polytopes
   url: https://github.com/Jun2M/Main-theorem-of-polytopes
   github_repo: Jun2M/Main-theorem-of-polytopes
 license: Apache-2.0
 status: verified
-provenance: human
+provenance: mix
 main_declarations:
 - MainTheoremOfPolytopes
+- EulerRelation.sum_neg_one_pow_mul_faceCount_convexHull
+- EulerRelation.ncard_extremePoints_add_faceCount_two
 main_results:
 - declaration: MainTheoremOfPolytopes
   informal: The Minkowski–Weyl theorem — a set is a V-polytope iff it is a bounded
@@ -25,10 +34,34 @@ main_results:
 - declaration: Vpolytope_of_Hpolytope
   informal: Every bounded H-polytope (finite intersection of half-spaces) is the convex
     hull of a finite point set.
+- declaration: EulerRelation.sum_neg_one_pow_mul_faceCount_convexHull
+  informal: For a nonempty finite set S in a finite-dimensional real inner product space, the sum
+    over d of (−1)^d times the number of nonempty d-dimensional faces of the convex hull of S,
+    the convex hull itself included, is 1.
+  source_ref: >-
+    J. Lawrence, "A short proof of Euler's relation for convex polytopes", Canad. Math. Bull. 40
+    (1997), 471–474, doi:10.4153/CMB-1997-056-4, for the statement and its history. The proof here
+    is a different one.
+- declaration: EulerRelation.ncard_extremePoints_add_faceCount_two
+  informal: In dimension three, if the convex hull of a finite set has nonempty interior, its
+    extreme points and its two-dimensional faces together exceed its one-dimensional faces by two.
+  source_ref: >-
+    L. Euler, "Elementa doctrinae solidorum" (E230), Novi Commentarii academiae scientiarum
+    Petropolitanae 4 (1758), 109–140, Proposition IV
+    (https://scholarlycommons.pacific.edu/euler-works/230/), where the proof is left open.
+- declaration: EulerRelation.sum_neg_one_pow_mul_faceCount_halfspaceInter
+  informal: Euler's relation for every nonempty bounded intersection of finitely many half-spaces
+    in a finite-dimensional real normed space.
+- declaration: EulerRelation.sum_neg_one_pow_finrank_eq_one
+  informal: If a nonempty compact convex set in a finite-dimensional real normed space is
+    partitioned into finitely many relatively open convex pieces, the sum of (−1)^dim over the
+    pieces is 1.
 tags:
 - convex-geometry
 - discrete-geometry
 - polytopes
+- euler
 msc:
 - 52B11
+- 52B05
 - 52A20

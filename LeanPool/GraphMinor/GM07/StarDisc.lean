@@ -68,19 +68,19 @@ theorem exists_stripChart_of_arc (hS : IsClosedSurface S) {a : I → S} (ha : Is
   exact exists_stripChart hman hbc ha hU
 
 /-- The plane of the closed disc, read as the complex numbers. -/
-noncomputable def toC (x : ClosedUnitDisc) : ℂ := planeOf.symm x.1
+noncomputable def toC (x : ClosedUnitDisc) : ℂ := planeOf.symm x.val
 
 theorem continuous_toC : Continuous toC :=
-  planeOf.symm.continuous.comp continuous_subtype_val
+  planeOf.symm.continuous.comp continuous_subtypeVal
 
 theorem norm_toC (x : ClosedUnitDisc) : ‖toC x‖ ≤ 1 := by
   rw [toC, LinearIsometryEquiv.norm_map]
-  exact mem_closedBall_zero_iff.mp x.2
+  exact mem_closedBall_zero_iff.mp x.property
 
 theorem toC_injective : Function.Injective toC := fun _x _y h =>
   Subtype.ext (planeOf.symm.injective h)
 
-theorem toC_discScale (c : I) (x : ClosedUnitDisc) : toC (discScale c x) = (c.1 : ℂ) * toC x := by
+theorem toC_discScale (c : I) (x : ClosedUnitDisc) : toC (discScale c x) = (c.val : ℂ) * toC x := by
   simp [toC, discScale, map_smul]
 
 theorem toC_centre : toC polarCentre = 0 := by simp [toC, polarCentre]
@@ -127,7 +127,7 @@ theorem exists_polar_of_chart (Γ : Drawing S) {O : Set ℂ} {K : ℂ → S}
       mem_ball_self hε, rfl⟩
   · intro x hx c hc
     have hne : toC x ≠ 0 := fun h => hx (toC_injective (h.trans toC_centre.symm))
-    have hsc : f (discScale c x) = (x₀ : ℂ) + ε * ((c.1 : ℂ) * toC x) := by
+    have hsc : f (discScale c x) = (x₀ : ℂ) + ε * ((c.val : ℂ) * toC x) := by
       simp only [f, toC_discScale]
     change ∃ a ∈ Γ.A, K (f x) ∈ a ∧ K (f (discScale c x)) ∈ a
     by_cases hl : (toC x).im = 0 ∧ (toC x).re < 0
@@ -136,19 +136,19 @@ theorem exists_polar_of_chart (Γ : Drawing S) {O : Set ℂ} {K : ℂ → S}
       have hn : -1 ≤ (toC x).re := by
         have := (Complex.abs_re_le_norm (toC x)).trans (norm_toC x)
         exact (abs_le.mp this).1
-      have hc1 := c.2.2
-      have hc0 : (0 : ℝ) < c.1 := hc
+      have hc1 := c.property.2
+      have hc0 : (0 : ℝ) < c.val := hc
       have h1 : f x = ((x₀ + ε * (toC x).re : ℝ) : ℂ) := by
         simp only [f]
         rw [hre]
         push_cast
         simp
-      have h2 : f (discScale c x) = ((x₀ + ε * (c.1 * (toC x).re) : ℝ) : ℂ) := by
+      have h2 : f (discScale c x) = ((x₀ + ε * (c.val * (toC x).re) : ℝ) : ℂ) := by
         rw [hsc, hre]
         push_cast
         simp
-      have hcr : (toC x).re ≤ c.1 * (toC x).re := by nlinarith [hl.2]
-      have hcn : c.1 * (toC x).re < 0 := mul_neg_of_pos_of_neg hc0 hl.2
+      have hcr : (toC x).re ≤ c.val * (toC x).re := by nlinarith [hl.2]
+      have hcn : c.val * (toC x).re < 0 := mul_neg_of_pos_of_neg hc0 hl.2
       have hn1 : -ε ≤ ε * (toC x).re := by nlinarith
       refine ⟨a, ha, ?_, ?_⟩
       · rw [h1]
@@ -158,8 +158,8 @@ theorem exists_polar_of_chart (Γ : Drawing S) {O : Set ℂ} {K : ℂ → S}
     · -- Both points lie on a segment that misses the drawing.
       let seg : ℝ → ℂ := fun u => (x₀ : ℂ) + ε * ((u : ℂ) * toC x)
       have hsc' : Continuous seg := by fun_prop
-      have hc0 : (0 : ℝ) < c.1 := hc
-      have hsm : ∀ u ∈ Icc c.1 1, seg u ∈ closedBall (x₀ : ℂ) ε := fun u hu => by
+      have hc0 : (0 : ℝ) < c.val := hc
+      have hsm : ∀ u ∈ Icc c.val 1, seg u ∈ closedBall (x₀ : ℂ) ε := fun u hu => by
         rw [mem_closedBall, dist_eq_norm]
         simp only [seg, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs,
           abs_of_pos hε]
@@ -168,7 +168,7 @@ theorem exists_polar_of_chart (Γ : Drawing S) {O : Set ℂ} {K : ℂ → S}
         have := norm_toC x
         have h4 : u * ‖toC x‖ ≤ 1 := by nlinarith [hu.2, norm_nonneg (toC x)]
         nlinarith
-      have hsoff : ∀ u ∈ Icc c.1 1, K (seg u) ∉ Γ.U := fun u hu => by
+      have hsoff : ∀ u ∈ Icc c.val 1, K (seg u) ∉ Γ.U := fun u hu => by
         refine hoff _ (hsm u hu) fun hz => ?_
         have hu0 : 0 < u := hc0.trans_le hu.1
         have him : (seg u).im = ε * (u * (toC x).im) := by simp [seg]
@@ -188,14 +188,14 @@ theorem exists_polar_of_chart (Γ : Drawing S) {O : Set ℂ} {K : ℂ → S}
         rcases h2.lt_or_eq with h3 | h3
         · exact hl ⟨h1, h3⟩
         · exact hne (Complex.ext (by simpa using h3) (by simpa using h1))
-      have hcont : ContinuousOn (fun u => K (seg u)) (Icc c.1 1) :=
+      have hcont : ContinuousOn (fun u => K (seg u)) (Icc c.val 1) :=
         hK.hc.comp hsc'.continuousOn fun u hu => hO (hsm u hu)
-      have hpre : IsPreconnected ((fun u => K (seg u)) '' Icc c.1 1) := isPreconnected_Icc.image _
+      have hpre : IsPreconnected ((fun u => K (seg u)) '' Icc c.val 1) := isPreconnected_Icc.image _
         hcont
-      have h1m : (1 : ℝ) ∈ Icc c.1 1 := ⟨c.2.2, le_rfl⟩
-      have hcm : c.1 ∈ Icc c.1 1 := ⟨le_rfl, c.2.2⟩
+      have h1m : (1 : ℝ) ∈ Icc c.val 1 := ⟨c.property.2, le_rfl⟩
+      have hcm : c.val ∈ Icc c.val 1 := ⟨le_rfl, c.property.2⟩
       have e1 : K (seg 1) = K (f x) := by simp [seg, f]
-      have e2 : K (seg c.1) = K (f (discScale c x)) := by rw [hsc]
+      have e2 : K (seg c.val) = K (f (discScale c x)) := by rw [hsc]
       obtain ⟨r, hr, hxr⟩ := exists_region_of_notMem (Γ := Γ) (hsoff 1 h1m)
       have hsub := subset_region hr hpre
         (disjoint_left.mpr fun _ ⟨u, hu, e⟩ => e ▸ hsoff u hu) (mem_image_of_mem _ h1m) hxr
@@ -271,7 +271,8 @@ theorem exists_isPolar_of_few (hS : IsClosedSurface S) {Γ : Drawing S} {γ : Se
     obtain ⟨⟨e, b⟩, he, hb⟩ := k
     have hbe : e ∈ Γ.E := he
     have hother : γ e (endOf (!b)) ≠ v := fun h => by
-      have := congrArg (fun k : halfEdges Γ γ v => k.1.2) (hss.elim ⟨(e, !b), hbe, h⟩ ⟨(e, b), hbe,
+      have := congrArg (fun k : halfEdges Γ γ v => k.val.2) (hss.elim ⟨(e, !b), hbe, h⟩ ⟨(e, b),
+          hbe,
         hb⟩)
       cases b <;> simp at this
     let P : Set S := (Γ.V \ {v}) ∪ ⋃ g ∈ Γ.E \ {e}, closure g
@@ -282,7 +283,8 @@ theorem exists_isPolar_of_few (hS : IsClosedSurface S) {Γ : Drawing S} {γ : Se
       · exact h.2 rfl
       · obtain ⟨g, hg, hzg⟩ := mem_iUnion₂.mp h
         obtain ⟨b', hb'⟩ := exists_end_eq hγ hg.1 hv hzg
-        have := congrArg (fun k : halfEdges Γ γ v => k.1.1) (hss.elim ⟨(g, b'), hg.1, hb'⟩ ⟨(e, b),
+        have := congrArg (fun k : halfEdges Γ γ v => k.val.1) (hss.elim ⟨(g, b'), hg.1,
+            hb'⟩ ⟨(e, b),
           hbe, hb⟩)
         exact hg.2 this
     let f : I → I := fun t => if b then t else σ t
@@ -437,7 +439,7 @@ theorem exists_starDisc (hS : IsClosedSurface S) (Γ : Drawing S) {v : S} (hv : 
   have hr1 : r ≤ 1 / 2 := min_le_right _ _
   have hr2 : r ≤ ε / 2 := min_le_left _ _
   let c : I := ⟨r, hr.le, by linarith⟩
-  have hc0 : (c.1 : ℝ) ≠ 0 := hr.ne'
+  have hc0 : (c.val : ℝ) ≠ 0 := hr.ne'
   let ψ : ClosedUnitDisc → S := fun x => Φ (discScale c x)
   have hψc : Continuous ψ := Φ.continuous.comp (continuous_discScale.comp
     (continuous_const.prodMk continuous_id))
@@ -448,25 +450,26 @@ theorem exists_starDisc (hS : IsClosedSurface S) (Γ : Drawing S) {v : S} (hv : 
   have hemb : IsEmbedding ψ := (hψc.isClosedEmbedding hψi).isEmbedding
   let e : ClosedUnitDisc ≃ₜ range ψ := hemb.toHomeomorph
   have hD : IsClosedDisc (range ψ) := ⟨e⟩
-  have hbd : discBd (range ψ) = (fun x : ClosedUnitDisc => (e x).1) '' {x | ‖x.1‖ = 1} := by
+  have hbd : discBd (range ψ) = (fun x : ClosedUnitDisc => (e x).val) '' {x | ‖x.val‖ = 1} := by
     have h := disc_boundary (range ψ) e
     rw [h]
-    have hu : ∀ x : ClosedUnitDisc, x.1 ∈ UnitCircle ↔ ‖x.1‖ = 1 := fun x => by simp [UnitCircle]
+    have hu : ∀ x : ClosedUnitDisc, x.val ∈ UnitCircle ↔ ‖x.val‖ = 1 := fun x => by
+        simp [UnitCircle]
     ext z
     simp only [mem_image, mem_ofPred_eq, hu]
-  have hint : ∀ x : ClosedUnitDisc, ‖x.1‖ < 1 → ψ x ∈ discInt (range ψ) := fun x hx => by
+  have hint : ∀ x : ClosedUnitDisc, ‖x.val‖ < 1 → ψ x ∈ discInt (range ψ) := fun x hx => by
     refine ⟨⟨x, rfl⟩, ?_⟩
     rw [hbd]
     rintro ⟨y, hy, hxy⟩
     have : y = x := e.injective (Subtype.ext hxy)
     rw [this] at hy
     exact hx.ne hy
-  have hnorm : ∀ (d : I) (x : ClosedUnitDisc), d < 1 → ‖(discScale d x).1‖ < 1 := fun d x hd => by
-    have hx : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
-    have hd0 := d.2.1
-    have hd1 : (d.1 : ℝ) < 1 := hd
+  have hnorm : ∀ (d : I) (x : ClosedUnitDisc), d < 1 → ‖(discScale d x).val‖ < 1 := fun d x hd => by
+    have hx : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
+    have hd0 := d.property.1
+    have hd1 : (d.val : ℝ) < 1 := hd
     simp only [discScale, norm_smul, Real.norm_eq_abs, abs_of_nonneg hd0]
-    nlinarith [norm_nonneg x.1]
+    nlinarith [norm_nonneg x.val]
   have hmul : ∀ (d : I) (x : ClosedUnitDisc), discScale c (discScale d x) = discScale d
     (discScale c x) := fun d x =>
     Subtype.ext (smul_comm _ _ _)
@@ -497,12 +500,12 @@ theorem exists_starDisc (hS : IsClosedSurface S) (Γ : Drawing S) {v : S} (hv : 
   · rintro _ ⟨x, rfl⟩
     refine hb ?_
     rw [mem_ball, Subtype.dist_eq, dist_eq_norm]
-    have hx : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
-    have : ‖((discScale c x).1 - polarCentre.1)‖ = r * ‖x.1‖ := by
+    have hx : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
+    have : ‖((discScale c x).val - polarCentre.val)‖ = r * ‖x.val‖ := by
       simp [discScale, polarCentre, norm_smul, abs_of_pos hr, c]
-    change ‖((discScale c x).1 - polarCentre.1)‖ < ε
+    change ‖((discScale c x).val - polarCentre.val)‖ < ε
     rw [this]
-    nlinarith [norm_nonneg x.1]
+    nlinarith [norm_nonneg x.val]
 
 /-- Near a point other than `0`, an open set of the interval has smaller points. -/
 theorem exists_lt_of_isOpen {O : Set I} (hO : IsOpen O) {t : I} (ht : t ∈ O)
@@ -513,7 +516,8 @@ theorem exists_lt_of_isOpen {O : Set I} (hO : IsOpen O) {t : I} (ht : t ∈ O)
   have hd0 : 0 < d := lt_min (by linarith) h0'
   have hd1 : d ≤ ε / 2 := min_le_left _ _
   have hd2 : d ≤ t := min_le_right _ _
-  refine ⟨⟨t - d, by linarith, by linarith [t.2.2]⟩, Subtype.coe_lt_coe.mp (by simpa using hd0),
+  refine ⟨⟨t - d, by linarith, by linarith [t.property.2]⟩,
+      Subtype.coe_lt_coe.mp (by simpa using hd0),
     hb ?_⟩
   rw [mem_ball, Subtype.dist_eq, Real.dist_eq]
   simp only [sub_sub_cancel_left, abs_neg, abs_of_pos hd0]
@@ -536,7 +540,7 @@ theorem split_at [T2Space S] {a : I → S} (ha : IsArcMap a) {t : I} (h0 : 0 < t
     · rintro ⟨r, hr, rfl⟩
       exact ⟨⟨r, hr.1, hr.2.trans h1'.le⟩, hr.2, (extI_of_mem a ⟨hr.1, hr.2.trans h1'.le⟩).symm⟩
     · rintro ⟨r, hr, rfl⟩
-      exact ⟨r, ⟨r.2.1, hr⟩, extI_coe a r⟩
+      exact ⟨r, ⟨r.property.1, hr⟩, extI_coe a r⟩
   have r2 : range (pieceA a t 1) = a '' Ici t := by
     rw [range_pieceA a h0'.le h1'.le le_rfl]
     ext y
@@ -544,7 +548,7 @@ theorem split_at [T2Space S] {a : I → S} (ha : IsArcMap a) {t : I} (h0 : 0 < t
     · rintro ⟨r, hr, rfl⟩
       exact ⟨⟨r, h0'.le.trans hr.1, hr.2⟩, hr.1, (extI_of_mem a ⟨h0'.le.trans hr.1, hr.2⟩).symm⟩
     · rintro ⟨r, hr, rfl⟩
-      exact ⟨r, ⟨hr, r.2.2⟩, extI_coe a r⟩
+      exact ⟨r, ⟨hr, r.property.2⟩, extI_coe a r⟩
   constructor
   · have := a1.isLineWithEnds
     rwa [pieceA_zero, pieceA_one, e1, e3, r1] at this

@@ -274,7 +274,7 @@ def toInterval (x : Horizontal) : BaseInterval :=
 
 /-- The inclusion of Cantor space into the unit interval is continuous. -/
 theorem continuous_toInterval : Continuous toInterval :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 /-- The inclusion into the unit interval is injective. -/
 theorem toInterval_injective : Function.Injective toInterval := by
@@ -347,7 +347,7 @@ def rowInput (n : ℕ) (c : Horizontal) : ℝ × ℝ := (c, rowHeight n + cantor
 
 /-- Every input row depends continuously on the horizontal coordinate. -/
 theorem continuous_rowInput (n : ℕ) : Continuous (rowInput n) :=
-  continuous_subtype_val.prodMk (continuous_const.add continuous_cantorTilt)
+  continuous_subtypeVal.prodMk (continuous_const.add continuous_cantorTilt)
 
 /-- A prescribed coordinate lies at its own row's singular point. -/
 theorem rowInput_center (j : ℕ × ℕ) :
@@ -424,7 +424,7 @@ theorem actual_singleton_fiber (n : ℕ) (c : Horizontal)
 /-- Every actual row is compact. -/
 theorem compact_actual_band (n : ℕ) : IsCompact (band (actualLower n) (actualUpper n)) := by
   let : CompactSpace Horizontal := isCompact_iff_compactSpace.mp isCompact_cantorSet
-  exact isCompact_completedRow continuous_subtype_val continuous_cantorTilt actualCenter
+  exact isCompact_completedRow continuous_subtypeVal continuous_cantorTilt actualCenter
     actualWeight_nonneg summable_actualWeight (fun c ↦ abs_actualTilt_le (toInterval c)) _
 
 /-- Different actual completed rows are disjoint. -/
@@ -762,7 +762,7 @@ theorem isGδ_strip : IsGδ d.strip :=
 
 /-- The region strictly above the boundary row is open. -/
 theorem isOpen_upperDomain : IsOpen d.upperDomain := by
-  have h := (d.upper_semicontinuous 0).IsClosed_hypograph.isOpen_compl
+  have h := (d.upper_semicontinuous 0).isClosed_hypograph.isOpen_compl
   simpa only [compl_ofPred, not_le, upperDomain] using h
 
 /-- The actual thinned upper seed is G-delta in the ambient product. -/
@@ -806,12 +806,12 @@ theorem isClosed_boundaryPorts : IsClosed (range d.boundaryPort) := by
     · intro hx
       exact d.thin_inter_boundary_row ▸ ⟨x.property, hx⟩
   rw [he]
-  exact (d.compact_band 0).isClosed.preimage continuous_subtype_val
+  exact (d.compact_band 0).isClosed.preimage continuous_subtypeVal
 
 /-- The boundary ports are discrete in the thin seed. -/
 theorem isDiscrete_boundaryPorts : IsDiscrete (range d.boundaryPort) := by
   rw [d.range_boundaryPort]
-  exact (d.isDiscrete_ports 0).preimage continuous_subtype_val.continuousOn Subtype.val_injective
+  exact (d.isDiscrete_ports 0).preimage continuous_subtypeVal.continuousOn Subtype.val_injective
 
 /-- The boundary-port inclusion is injective. -/
 theorem boundaryPort_injective : Function.Injective d.boundaryPort := by

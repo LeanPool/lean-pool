@@ -127,17 +127,17 @@ theorem theorem_6_6_proof (hS : IsClosedSurface S) (hE : Γ.E.Nonempty) (hEs : �
       ∀ e ∈ Γs.E, ∃ x y, x ≠ y ∧ closure e ∩ Γs.V = {x, y}) :
     ∃ φ : RespectfulTangle Γ θ ≃ RespectfulTangle Γs θ, ∀ (T : RespectfulTangle Γ θ)
       (ins : Drawing S → Set S),
-      IsDerivedSlope (PaintingOrDrawing.drawing Γ) Γ' θ T.1 ins ↔
-        IsDerivedSlope (PaintingOrDrawing.drawing Γs) Γ' θ (φ T).1 ins := by
+      IsDerivedSlope (PaintingOrDrawing.drawing Γ) Γ' θ T.val ins ↔
+        IsDerivedSlope (PaintingOrDrawing.drawing Γs) Γ' θ (φ T).val ins := by
   classical
   have hl₁ : θ ≠ 2 ∨ ∀ e ∈ Γ.E, ∃ x y, x ≠ y ∧ closure e ∩ Γ.V = {x, y} := hloop.imp id (·.1)
   have hl₂ : θ ≠ 2 ∨ ∀ e ∈ Γs.E, ∃ x y, x ≠ y ∧ closure e ∩ Γs.V = {x, y} := hloop.imp id (·.2)
   have hex : ∀ T : RespectfulTangle Γ θ, ∃ ins, IsDerivedSlope (PaintingOrDrawing.drawing Γ) Γ' θ
-    T.1 ins :=
-    fun T => exists_derivedSlope hS T.2.2 hrad.2.1
+    T.val ins :=
+    fun T => exists_derivedSlope hS T.property.2 hrad.2.1
   have hexs : ∀ T : RespectfulTangle Γs θ, ∃ ins, IsDerivedSlope (PaintingOrDrawing.drawing Γs) Γ'
-    θ T.1 ins :=
-    fun T => exists_derivedSlope hS T.2.2 hrads.2.1
+    θ T.val ins :=
+    fun T => exists_derivedSlope hS T.property.2 hrads.2.1
   choose i hi using hex
   choose j hj using hexs
   have hind : ∀ {G : Drawing S} (hEG : G.E.Nonempty) (_ : (PaintingOrDrawing.drawing
@@ -150,44 +150,46 @@ theorem theorem_6_6_proof (hS : IsClosedSurface S) (hE : Γ.E.Nonempty) (hEs : �
     (theorem_6_3_proof S hS inferInstance (PaintingOrDrawing.drawing G) Γ' θ T ins hr.1 hEG
       (IsTangle.isPretangle ht) hre hr hd).2
   let f : RespectfulTangle Γ θ → RespectfulTangle Γs θ := fun T =>
-    ⟨_, (transfer hS hE hEs hrad hrads hl₂ T.2.1 T.2.2 (hi T)).1, (transfer hS hE hEs hrad hrads
-      hl₂ T.2.1 T.2.2 (hi T)).2.1⟩
+    ⟨_, (transfer hS hE hEs hrad hrads hl₂ T.property.1 T.property.2 (hi T)).1,
+        (transfer hS hE hEs hrad hrads
+      hl₂ T.property.1 T.property.2 (hi T)).2.1⟩
   let g : RespectfulTangle Γs θ → RespectfulTangle Γ θ := fun T =>
-    ⟨_, (transfer hS hEs hE hrads hrad hl₁ T.2.1 T.2.2 (hj T)).1, (transfer hS hEs hE hrads hrad
-      hl₁ T.2.1 T.2.2 (hj T)).2.1⟩
-  have hfd : ∀ T, IsDerivedSlope (PaintingOrDrawing.drawing Γs) Γ' θ (f T).1 (i T) := fun T =>
-    (transfer hS hE hEs hrad hrads hl₂ T.2.1 T.2.2 (hi T)).2.2
-  have hgd : ∀ T, IsDerivedSlope (PaintingOrDrawing.drawing Γ) Γ' θ (g T).1 (j T) := fun T =>
-    (transfer hS hEs hE hrads hrad hl₁ T.2.1 T.2.2 (hj T)).2.2
+    ⟨_, (transfer hS hEs hE hrads hrad hl₁ T.property.1 T.property.2 (hj T)).1,
+        (transfer hS hEs hE hrads hrad
+      hl₁ T.property.1 T.property.2 (hj T)).2.1⟩
+  have hfd : ∀ T, IsDerivedSlope (PaintingOrDrawing.drawing Γs) Γ' θ (f T).val (i T) := fun T =>
+    (transfer hS hE hEs hrad hrads hl₂ T.property.1 T.property.2 (hi T)).2.2
+  have hgd : ∀ T, IsDerivedSlope (PaintingOrDrawing.drawing Γ) Γ' θ (g T).val (j T) := fun T =>
+    (transfer hS hEs hE hrads hrad hl₁ T.property.1 T.property.2 (hj T)).2.2
   have hu : ∀ T, ∀ C : Drawing S, C.IsCircuit → C.IsSubdrawing Γ' → C.length < 2 * θ → j (f T) C
     = i T C := fun T =>
     derived_unique (Γ := PaintingOrDrawing.drawing Γs) hS (IsTangle.isPretangle
-      (f T).2.1) hrads.2.1.1 (hj (f T)) (hfd T)
+      (f T).property.1) hrads.2.1.1 (hj (f T)) (hfd T)
   have hv : ∀ T, ∀ C : Drawing S, C.IsCircuit → C.IsSubdrawing Γ' → C.length < 2 * θ → i (g T) C
     = j T C := fun T =>
     derived_unique (Γ := PaintingOrDrawing.drawing Γ) hS (IsTangle.isPretangle
-      (g T).2.1) hrad.2.1.1 (hi (g T)) (hgd T)
+      (g T).property.1) hrad.2.1.1 (hi (g T)) (hgd T)
   let φ : RespectfulTangle Γ θ ≃ RespectfulTangle Γs θ :=
     { toFun := f
       invFun := g
       left_inv := fun T => Subtype.ext ((induced_congr (hu T)).trans
-        (hind hE hrad T.1 T.2.1 T.2.2 (i T) (hi T)).symm)
+        (hind hE hrad T.val T.property.1 T.property.2 (i T) (hi T)).symm)
       right_inv := fun T => Subtype.ext ((induced_congr (hv T)).trans
-        (hind hEs hrads T.1 T.2.1 T.2.2 (j T) (hj T)).symm) }
+        (hind hEs hrads T.val T.property.1 T.property.2 (j T) (hj T)).symm) }
   refine ⟨φ, fun T ins => ⟨fun hd => ?_, fun hd => ?_⟩⟩
   · have hsl := isSlope_of_derived (Γ := PaintingOrDrawing.drawing Γ) hS
-      (IsTangle.isPretangle T.2.1) hrad.2.1.1 hd
-    have he : (φ T).1 = inducedPretangle (PaintingOrDrawing.drawing Γs) Γ' θ ins :=
+      (IsTangle.isPretangle T.property.1) hrad.2.1.1 hd
+    have he : (φ T).val = inducedPretangle (PaintingOrDrawing.drawing Γs) Γ' θ ins :=
       induced_congr (derived_unique (Γ := PaintingOrDrawing.drawing Γ) hS
-        (IsTangle.isPretangle T.2.1) hrad.2.1.1 (hi T) hd)
+        (IsTangle.isPretangle T.property.1) hrad.2.1.1 (hi T) hd)
     rw [he]
     exact isDerivedSlope_induced hS hEs hrads hsl
   · have hsl := isSlope_of_derived (Γ := PaintingOrDrawing.drawing Γs) hS (IsTangle.isPretangle
-      (φ T).2.1) hrads.2.1.1 hd
-    have he : T.1 = inducedPretangle (PaintingOrDrawing.drawing Γ) Γ' θ ins :=
-      (hind hE hrad T.1 T.2.1 T.2.2 (i T) (hi T)).trans
+      (φ T).property.1) hrads.2.1.1 hd
+    have he : T.val = inducedPretangle (PaintingOrDrawing.drawing Γ) Γ' θ ins :=
+      (hind hE hrad T.val T.property.1 T.property.2 (i T) (hi T)).trans
         (induced_congr (derived_unique (Γ := PaintingOrDrawing.drawing Γs) hS (IsTangle.isPretangle
-          (φ T).2.1) hrads.2.1.1 (hfd T) hd))
+          (φ T).property.1) hrads.2.1.1 (hfd T) hd))
     rw [he]
     exact isDerivedSlope_induced hS hE hrad hsl
 

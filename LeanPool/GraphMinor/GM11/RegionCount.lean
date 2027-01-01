@@ -303,7 +303,7 @@ theorem card_passes (hd : SplitData D D₂ A B m x y)
       by_contra h'
       simp only [h', ite_false] at hc2
       split_ifs at hc2
-      all_goals omega
+      omega
     have hf₂ : f₂ ⊆ r := by
       by_contra h'
       simp only [h', ite_false] at hc2
@@ -323,7 +323,7 @@ theorem card_passes (hd : SplitData D D₂ A B m x y)
       rw [← hc.range_bottom] at hzf
       obtain ⟨w, rfl⟩ := hzf
       obtain ⟨i, hi, u, -, rfl⟩ := exists_circle_param hc.pos w
-      have hval : h (Circle.exp (2 * Real.pi * ((i + u.1) / n)), 0) = ε i u := hc.bottom i hi u
+      have hval : h (Circle.exp (2 * Real.pi * ((i + u.val) / n)), 0) = ε i u := hc.bottom i hi u
       simp only [hval] at hze
       have hcl : ε i u ∈ closure (a i) := hc.ε_range i ▸ mem_range_self u
       obtain ⟨f, hf, hai⟩ := hd.all _ (hc.edge i)

@@ -33,15 +33,15 @@ private theorem extend_closed_pair {X : Type*} [TopologicalSpace X] [NormalSpace
       p.right ⊆ interior q.right ∧ D ⊆ interior q.left ∪ interior q.right := by
   have : CompactSpace D := isCompact_iff_compactSpace.mp hD
   obtain ⟨C, hC, hAC, hCB⟩ := exists_clopen_of_closed_subset_open (X := D)
-    (p.closed_left.preimage continuous_subtype_val)
-    (p.closed_right.preimage continuous_subtype_val).isOpen_compl
+    (p.closed_left.preimage continuous_subtypeVal)
+    (p.closed_right.preimage continuous_subtypeVal).isOpen_compl
     (fun y hy hz ↦ p.disjoint.le_bot ⟨hy, hz⟩)
   let L := p.left ∪ (Subtype.val '' C)
   let R := p.right ∪ (Subtype.val '' Cᶜ)
   have hL : IsClosed L := p.closed_left.union
-    (hC.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hC.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hR : IsClosed R := p.closed_right.union
-    (hC.compl.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hC.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hdis : Disjoint L R := by
     apply disjoint_left.mpr
     intro x hx hy

@@ -78,6 +78,77 @@ private lemma postprocess_averageMatchMass_mono
     (qMatchMass_leftRight_postprocess_ge ψ ((P q).toSubMeas) (A q) (f q))
     (𝒟.nonnegative q)
 
+private lemma qSDD_le_mass_sub_twice_matchMass
+    {β ι : Type*} [Fintype ι] [DecidableEq ι] [Fintype β]
+    (ψ : QuantumState ι) (M N : SubMeas β ι) :
+    qSDD ψ M N ≤ subMeasMass ψ M + subMeasMass ψ N - 2 * qMatchMass ψ M N := by
+  let diagP : Error := ∑ b : β, ev ψ (M.outcome b * M.outcome b)
+  let diagA : Error := ∑ b : β, ev ψ (N.outcome b * N.outcome b)
+  have hdiagP_le :
+      diagP ≤ subMeasMass ψ M := by
+    simpa [diagP, subMeasMass] using subMeas_diagMass_le_mass ψ M
+  have hdiagA_le :
+      diagA ≤ subMeasMass ψ N := by
+    simpa [diagA, subMeasMass] using subMeas_diagMass_le_mass ψ N
+  have h_expand : qSDD ψ M N = diagP + diagA - 2 * qMatchMass ψ M N := by
+    have hterm :
+        ∀ b : β,
+          ev ψ ((M.outcome b - N.outcome b)ᴴ *
+              (M.outcome b - N.outcome b)) =
+            ev ψ (M.outcome b * M.outcome b) +
+              ev ψ (N.outcome b * N.outcome b) -
+              2 * ev ψ (M.outcome b * N.outcome b) := by
+      intro b
+      have hcomm :
+          ev ψ (N.outcome b * M.outcome b) =
+            ev ψ (M.outcome b * N.outcome b) := by
+        exact
+          ev_mul_comm_of_psd ψ _ _
+            (N.outcome_pos b)
+            (M.outcome_pos b)
+      calc
+        ev ψ ((M.outcome b - N.outcome b)ᴴ *
+            (M.outcome b - N.outcome b))
+          =
+            ev ψ
+              (((M.outcome b * M.outcome b) -
+                  M.outcome b * N.outcome b) -
+                (N.outcome b * M.outcome b -
+                  N.outcome b * N.outcome b)) := by
+                congr 1
+                simp [sub_mul, mul_sub, SubMeas.outcome_hermitian]
+                abel
+        _ =
+            ev ψ (M.outcome b * M.outcome b) -
+              ev ψ (M.outcome b * N.outcome b) -
+              (ev ψ (N.outcome b * M.outcome b) -
+                ev ψ (N.outcome b * N.outcome b)) := by
+                  rw [ev_sub, ev_sub, ev_sub]
+        _ =
+            ev ψ (M.outcome b * M.outcome b) +
+              ev ψ (N.outcome b * N.outcome b) -
+              2 * ev ψ (M.outcome b * N.outcome b) := by
+                rw [hcomm]
+                ring
+    unfold qSDD qSDDCore
+    calc
+      ∑ b : β,
+          ev ψ ((M.outcome b - N.outcome b)ᴴ *
+            (M.outcome b - N.outcome b))
+        =
+          ∑ b : β,
+            (ev ψ (M.outcome b * M.outcome b) +
+              ev ψ (N.outcome b * N.outcome b) -
+              2 * ev ψ (M.outcome b * N.outcome b)) := by
+                refine Finset.sum_congr rfl ?_
+                intro b hb
+                exact hterm b
+      _ = diagP + diagA - 2 * qMatchMass ψ M N := by
+            unfold diagP diagA qMatchMass
+            rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [h_expand]
+  linarith
+
 /-- `prop:self-consistency-implies-data-processing`.
 
 Proof:
@@ -186,76 +257,6 @@ private lemma wrongSideEstimate
       _ ≤ δ := by
             simpa [bipartiteSSCError, overlapA, qMatchMass, IdxSubMeas.liftLeft,
               IdxSubMeas.liftRight] using hssc
-  have hpointwise :
-      ∀ q, qSDD ψ (LPf q) (RAf q) ≤
-        subMeasMass ψ (LPf q) + subMeasMass ψ (RAf q) - 2 * crossPost q := by
-    intro q
-    let diagP : Error := ∑ b : β, ev ψ ((LPf q).outcome b * (LPf q).outcome b)
-    let diagA : Error := ∑ b : β, ev ψ ((RAf q).outcome b * (RAf q).outcome b)
-    have hdiagP_le :
-        diagP ≤ subMeasMass ψ (LPf q) := by
-      simpa [diagP, subMeasMass] using subMeas_diagMass_le_mass ψ (LPf q)
-    have hdiagA_le :
-        diagA ≤ subMeasMass ψ (RAf q) := by
-      simpa [diagA, subMeasMass] using subMeas_diagMass_le_mass ψ (RAf q)
-    have h_expand : qSDD ψ (LPf q) (RAf q) = diagP + diagA - 2 * crossPost q := by
-      have hterm :
-          ∀ b : β,
-            ev ψ (((LPf q).outcome b - (RAf q).outcome b)ᴴ *
-                ((LPf q).outcome b - (RAf q).outcome b)) =
-              ev ψ ((LPf q).outcome b * (LPf q).outcome b) +
-                ev ψ ((RAf q).outcome b * (RAf q).outcome b) -
-                2 * ev ψ ((LPf q).outcome b * (RAf q).outcome b) := by
-        intro b
-        have hcomm :
-            ev ψ ((RAf q).outcome b * (LPf q).outcome b) =
-              ev ψ ((LPf q).outcome b * (RAf q).outcome b) := by
-          exact
-            ev_mul_comm_of_psd ψ _ _
-              ((RAf q).outcome_pos b)
-              ((LPf q).outcome_pos b)
-        calc
-          ev ψ (((LPf q).outcome b - (RAf q).outcome b)ᴴ *
-              ((LPf q).outcome b - (RAf q).outcome b))
-            =
-              ev ψ
-                ((((LPf q).outcome b * (LPf q).outcome b) -
-                    (LPf q).outcome b * (RAf q).outcome b) -
-                  ((RAf q).outcome b * (LPf q).outcome b -
-                    (RAf q).outcome b * (RAf q).outcome b)) := by
-                  congr 1
-                  simp [sub_mul, mul_sub, SubMeas.outcome_hermitian]
-                  abel
-          _ =
-              ev ψ ((LPf q).outcome b * (LPf q).outcome b) -
-                ev ψ ((LPf q).outcome b * (RAf q).outcome b) -
-                (ev ψ ((RAf q).outcome b * (LPf q).outcome b) -
-                  ev ψ ((RAf q).outcome b * (RAf q).outcome b)) := by
-                    rw [ev_sub, ev_sub, ev_sub]
-          _ =
-              ev ψ ((LPf q).outcome b * (LPf q).outcome b) +
-                ev ψ ((RAf q).outcome b * (RAf q).outcome b) -
-                2 * ev ψ ((LPf q).outcome b * (RAf q).outcome b) := by
-                  rw [hcomm]
-                  ring
-      unfold qSDD qSDDCore crossPost
-      calc
-        ∑ b : β,
-            ev ψ (((LPf q).outcome b - (RAf q).outcome b)ᴴ *
-              ((LPf q).outcome b - (RAf q).outcome b))
-          =
-            ∑ b : β,
-              (ev ψ ((LPf q).outcome b * (LPf q).outcome b) +
-                ev ψ ((RAf q).outcome b * (RAf q).outcome b) -
-                2 * ev ψ ((LPf q).outcome b * (RAf q).outcome b)) := by
-                  refine Finset.sum_congr rfl ?_
-                  intro b hb
-                  exact hterm b
-        _ = diagP + diagA - 2 * qMatchMass ψ (LPf q) (RAf q) := by
-              unfold diagP diagA qMatchMass
-              rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
-    rw [h_expand]
-    linarith
   constructor
   calc
     sddError ψ 𝒟 LPf RAf
@@ -265,7 +266,7 @@ private lemma wrongSideEstimate
               unfold sddError
               apply avgOver_mono
               intro q
-              exact hpointwise q
+              exact qSDD_le_mass_sub_twice_matchMass ψ (LPf q) (RAf q)
     _ = idxSubMeasMass ψ 𝒟 LPf +
           idxSubMeasMass ψ 𝒟 RAf -
             2 * avgOver 𝒟 crossPost := by

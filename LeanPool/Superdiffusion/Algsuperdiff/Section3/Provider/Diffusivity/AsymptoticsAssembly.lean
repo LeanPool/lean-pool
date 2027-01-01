@@ -379,7 +379,7 @@ private theorem sigmaBar_le_of_forward_display_quotient {d : ℕ} (M : ABKModel 
   have hcstar : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcstar32 : Disorder.cstar M ≤ 3 / 2 := Provider.Disorder.cstar_le_three_halves M
   have hgamma : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hlog0 : (0 : ℝ) ≤ Real.log 3 := Real.log_nonneg (by norm_num)
   have hlog2 : Real.log 3 ≤ 2 := by
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 3)
@@ -478,7 +478,7 @@ theorem diffusivity_asymptotics_of_recurrence_displays (d : ℕ) (Crec : ℝ)
   have hcstar32 : Disorder.cstar M ≤ 3 / 2 := Provider.Disorder.cstar_le_three_halves M
   have hcc : Disorder.cstar M ≤ Disorder.cstarPlus M := cstar_le_cstarPlus M
   have hgamma : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hCflow : 0 < flowConstant d Crec := flowConstant_pos d hCrec
   have hCshell : (1 : ℝ) ≤ 974 * Crec := by linarith only [hCrec]
@@ -526,7 +526,7 @@ theorem diffusivity_asymptotics_of_recurrence_displays (d : ℕ) (Crec : ℝ)
           recurrenceIncrement (Disorder.cstar M) M.gamma n m *
             ((Annealed.sigmaBar M n : ℝ))⁻¹ := by
     intro n m hfl hm hnm hr
-    have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+    have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
     have hbase := sigmaBar_le_of_forward_display M (hforward n m hfl hm hnm hr)
     have hD : (0 : ℝ) ≤ 973 * Crec *
         ((E : ℝ) ^ 2 * |Real.log M.gamma| ^ 2 * M.gamma *
@@ -546,8 +546,8 @@ theorem diffusivity_asymptotics_of_recurrence_displays (d : ℕ) (Crec : ℝ)
             (3 : ℝ) ^ (4 * M.gamma * (m : ℝ))
         ≤ (Annealed.sigmaBar M m : ℝ) := by
     intro n m hfl hm hnm hr
-    have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
-    have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+    have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
+    have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
     have hK : (Annealed.sigmaBar M m : ℝ) ≤ 974 * (Annealed.sigmaBar M n : ℝ) := by
       rcases eq_or_lt_of_le hnm with heq | hlt
       · rw [← heq]
@@ -581,7 +581,7 @@ theorem diffusivity_asymptotics_of_recurrence_displays (d : ℕ) (Crec : ℝ)
             Real.sqrt M.gamma * |Real.log M.gamma| *
               (Annealed.sigmaBar M m : ℝ) := by
     intro m hm
-    have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+    have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
     exact (hint m hm).trans (mul_le_mul_of_nonneg_right hrate hposm.le)
   -- conclusions (ii) and (iii): the endpoint sandwich
   have htheta0 : (0 : ℝ) ≤ flowConstant d Crec * (Disorder.cstar M)⁻¹ * (E : ℝ) *

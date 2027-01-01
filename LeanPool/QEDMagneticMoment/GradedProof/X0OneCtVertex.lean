@@ -88,13 +88,14 @@ def oneMom (c : Line C → ℤ) (e : Line C → Fin 4 → ℝ) (ℓ : Fin 4 → 
 
 /-- The loop coefficient of the momentum of a fermion field. -/
 def psiCoeff (c : Line C → ℤ) (s : Wick.FermionVertex κ) : ℤ :=
-  match h : C.1.1 (.inr s) with
+  match h : C.val.1 (.inr s) with
   | .inl _ => 0
   | .inr _ => c (.inl ⟨s, by simp [h]⟩)
 
 /-- The loop coefficient of the momentum of a photon slot. -/
 def slotCoeff (c : Line C → ℤ) (a : Wick.PhotonSlot κ) : ℤ :=
-  ∑ g : PhotonLine C, ((if g.head = a then c (.inr g) else 0) - (if g.1 = a then c (.inr g) else 0))
+  ∑ g : PhotonLine C, ((if g.head = a then c (.inr g) else 0) - (if g.val =
+      a then c (.inr g) else 0))
 
 theorem psiMomentum₂_oneMom (c : Line C → ℤ) (e : Line C → Fin 4 → ℝ)
     (pIn : Fin nf → Fin 4 → ℝ) (ℓ : Fin 4 → ℝ) (s : Wick.FermionVertex κ) :

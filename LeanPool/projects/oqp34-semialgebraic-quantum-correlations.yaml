@@ -1,0 +1,55 @@
+slug: oqp34-semialgebraic-quantum-correlations
+title: Nonsemialgebraicity of quantum correlations with three settings and outcomes
+summary: >-
+  For projective measurements and unit-vector states, no set of two-party
+  correlation tables between the finite-dimensional tensor-product and
+  commuting-operator models is semialgebraic with three settings and three
+  outcomes per party. The results include the closure of the finite-dimensional
+  model and extend to finitely many parties with nonempty finite setting and
+  outcome alphabets at every party, when two distinct parties meet both bounds.
+branch: quantum information
+entry_module: LeanPool.OQP34
+authors:
+  - Zayn Blore
+source:
+  title: Quantum correlations with 3 settings and 3 outcomes are not semialgebraic, in Lean
+  url: https://github.com/zblore/oqp34-lean/tree/d991cc4e8455b649a28aba074c483db08861b991
+  github_repo: zblore/oqp34-lean
+  commit: d991cc4e8455b649a28aba074c483db08861b991
+  announcement_url: https://github.com/zblore/oqp34-lean/commit/d991cc4e8455b649a28aba074c483db08861b991
+  announcement_date: '2026-12-20'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore directed the project. Upstream credits Claude Opus 5.5 with the written and Lean proofs.
+main_declarations:
+  - QuantumCorrelations.theorem_A
+  - QuantumCorrelations.theorem_A_closure
+  - QuantumCorrelations.theorem_B
+  - QuantumCorrelations.theorem_B_closure
+main_results:
+  - declaration: QuantumCorrelations.theorem_A
+    informal: No set of two-party tables with three settings and three outcomes per party between the finite-dimensional and commuting-operator models is semialgebraic.
+    source_ref: 'Blore, PROOF.md, Theorem A.'
+  - declaration: QuantumCorrelations.theorem_A_closure
+    informal: The closure of the finite-dimensional tensor-product model for two parties with three settings and three outcomes per party is not semialgebraic.
+    source_ref: 'Blore, PROOF.md, Theorem A and the closure consequence.'
+  - declaration: QuantumCorrelations.theorem_B
+    informal: >-
+      The same nonsemialgebraicity holds for finitely many parties with nonempty finite settings
+      and outcomes at every party, when each of two distinct parties has at least three settings
+      and at least three outcomes.
+    source_ref: 'Blore, PROOF.md, Theorem B.'
+  - declaration: QuantumCorrelations.theorem_B_closure
+    informal: >-
+      The closure of the finite-dimensional tensor-product model is not semialgebraic for
+      finitely many parties with nonempty finite settings and outcomes at every party, when
+      each of two distinct parties has at least three settings and at least three outcomes.
+    source_ref: 'Blore, PROOF.md, Theorem B and the closure consequence.'
+msc:
+  - '81P40'
+  - '14P10'
+tags:
+  - quantum correlations
+  - semialgebraic sets
+  - projective measurements

@@ -144,7 +144,7 @@ private theorem rieszPressureComponent_pairing_right_core
   have hClosed : IsClosed {w | A w = B w} := isClosed_eq A.continuous B.continuous
   have hEq : A u = B u := by
     apply isClosed_property
-      (denseRange_subtype_val.mpr (rieszPressureSpaceTimeCore_dense r hr)) hClosed
+      (denseRange_subtypeVal.mpr (rieszPressureSpaceTimeCore_dense r hr)) hClosed
     rintro ⟨w, hw⟩
     have hcore := rieszPressureComponent_pairing_core r hr q hq hHolder i j
       ⟨w, hw⟩ v
@@ -229,7 +229,7 @@ theorem rieszPressureSpaceTimeComponent_duality
                 (volume : Measure (Vec3 × ℝ)))))
   have hEq : A v = B v := by
     apply isClosed_property
-      (denseRange_subtype_val.mpr (rieszPressureSpaceTimeCore_dense q hq)) hClosed
+      (denseRange_subtypeVal.mpr (rieszPressureSpaceTimeCore_dense q hq)) hClosed
     rintro ⟨w, hw⟩
     exact hOnCore ⟨w, hw⟩
   calc

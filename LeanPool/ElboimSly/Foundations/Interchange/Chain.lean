@@ -42,7 +42,7 @@ theorem exists_window (p : ℝ) : ∃ j : ℤ, ∀ u, p ≤ u → u ≤ p + β /
 /-- A forward infinite ring chain has unbounded times. -/
 theorem not_bddAbove_of_ring_chain (hν : Good ν) (t : ℕ → ℝ) (z : ℕ → Fin d → ℤ)
     (ht : StrictMono t)
-    (hring : ∀ k, ∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) :
+    (hring : ∀ k, ∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) :
     ¬ BddAbove (Set.range t) := by
   intro hb
   have hβ : 0 < β := Fact.out
@@ -63,7 +63,7 @@ theorem not_bddAbove_of_ring_chain (hν : Good ν) (t : ℕ → ℝ) (z : ℕ �
 /-- A backward infinite ring chain has times unbounded below. -/
 theorem not_bddBelow_of_ring_chain (hν : Good ν) (t : ℕ → ℝ) (z : ℕ → Fin d → ℤ)
     (ht : StrictAnti t)
-    (hring : ∀ k, ∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) :
+    (hring : ∀ k, ∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) :
     ¬ BddBelow (Set.range t) := by
   intro hb
   have hβ : 0 < β := Fact.out
@@ -74,14 +74,14 @@ theorem not_bddBelow_of_ring_chain (hν : Good ν) (t : ℕ → ℝ) (z : ℕ �
   refine hn2 ⟨fun i => z (K + (n - i.val)), fun i => t (K + (n - i.val)), by simp, ?_, ?_, ?_⟩
   · intro i i' hii'
     have : i.val < i'.val := hii'
-    have : i'.val < n := i'.2
+    have : i'.val < n := i'.isLt
     exact ht (by omega)
   · intro i
     have h1 : sInf (Set.range t) ≤ t (K + (n - i.val)) := csInf_le hb ⟨_, rfl⟩
     have h2 : t (K + (n - i.val)) ≤ t K := ht.antitone (by omega)
     exact hj _ h1 (by linarith)
   · intro i
-    have hi : i.val < n := i.2
+    have hi : i.val < n := i.isLt
     obtain ⟨e, he, hr⟩ := hring (K + (n - (i.val + 1)))
     have h3 : K + (n - (i.val + 1)) + 1 = K + (n - i.val) := by omega
     rw [h3] at he hr

@@ -132,6 +132,24 @@ private theorem boundary_vertex_in_both_sides
     have ha₂ : c₂ ∈ A.edgeSet := by tauto
     exact ⟨hincX hAB.left_le ha₂ hv₀ hc₂, hincX hAB.right_le hb₁ hv₀ hc₁⟩
 
+omit [T2Space S] [T2Space Shat] in
+private theorem exists_inside_cover_hreg (D : TangleDatum cap χ) (H G₃ : Drawing Shat)
+    (hH : IsSkHat cap D.P.Γ H) (hrad : PreRad (PaintingOrDrawing.drawing H) G₃) :
+    let Γ : Painting S := D.P.Γ
+    ∀ f, f ∈ arcComponentsIn (Γ.skU \ Γ.V) → ∃ s ∈ G₃.R, cap.emb '' f ⊆ s := by
+  classical
+  intro Γ f hf
+  have hg := hH.edge_iff.mpr ⟨f, hf, rfl⟩
+  have hdis : Disjoint (cap.emb '' f) G₃.U := by
+    refine disjoint_left.mpr fun y hy hyU ↦ ?_
+    have hyD := hg.2.1 hy
+    have : y ∈ H.U ∩ G₃.U := ⟨hyD.1, hyU⟩
+    rw [show H.U ∩ G₃.U = H.V from hrad.2.1] at this
+    exact hyD.2 this
+  obtain ⟨y, hy⟩ := hg.1
+  obtain ⟨s, hs, hys⟩ := exists_region_of_notMem (disjoint_left.mp hdis hy)
+  exact ⟨s, hs, subset_region hs hg.2.2.1.isConnected.isPreconnected hdis hy hys⟩
+
 /-- **The small side of a separation in `𝒯`.** -/
 theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)} (hmem :
   (A, B) ∈ D.𝒯) (hord : separationOrder A B < D.rep) :
@@ -202,18 +220,8 @@ theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)
     obtain ⟨e, he, y, hye, hyi⟩ := exists_boundary_edge hT hopen hprec h₁ hZ h₂ m₁ m₂
     have hyU : y ∈ N.U := (hNE.mpr he |> fun h ↦ (h.2.1 hye).1)
     exact hyi.2 (Or.inl hyU)
-  have hreg : ∀ f, f ∈ arcComponentsIn (Γ.skU \ Γ.V) → ∃ s ∈ G₃.R, cap.emb '' f ⊆ s := by
-    intro f hf
-    have hg := hH.edge_iff.mpr ⟨f, hf, rfl⟩
-    have hdis : Disjoint (cap.emb '' f) G₃.U := by
-      refine disjoint_left.mpr fun y hy hyU ↦ ?_
-      have hyD := hg.2.1 hy
-      have : y ∈ H.U ∩ G₃.U := ⟨hyD.1, hyU⟩
-      rw [show H.U ∩ G₃.U = H.V from hrad.2.1] at this
-      exact hyD.2 this
-    obtain ⟨y, hy⟩ := hg.1
-    obtain ⟨s, hs, hys⟩ := exists_region_of_notMem (disjoint_left.mp hdis hy)
-    exact ⟨s, hs, subset_region hs hg.2.2.1.isConnected.isPreconnected hdis hy hys⟩
+  have hreg : ∀ f, f ∈ arcComponentsIn (Γ.skU \ Γ.V) → ∃ s ∈ G₃.R, cap.emb '' f ⊆ s :=
+    exists_inside_cover_hreg D H G₃ hH hrad
   have hcol : ∀ {f c s}, Γ.IsSkEdgeIn f c → s ∈ G₃.R → cap.emb '' f ⊆ s → (s ∈ Z ↔ c ∈ A.edgeSet)
     := by
     intro f c s hfc hs hfs
@@ -278,7 +286,7 @@ theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)
         rcases edge_cases hAB heE with ⟨-, h'⟩ | ⟨h', -⟩
         · exact h' he
         · exact h' ((hcol hf hs hfs).mp h)
-      exact hno s₀ hcase s ⟨hs, hsZ⟩ hm₀ (nonempty_iff_ne_empty.mpr hne)
+      exact hno s₀ hcase s ⟨hs, hsZ⟩ hm₀ (ne_empty_iff_nonempty.mp hne)
     have : Nonempty (Drawing Shat) := ⟨N⟩
     choose! C hC₁ hC₂ hC₃ using hBc
     have hspec : ∀ e ∈ B.edgeSet, IsInsOf D.rad D.ord D.𝒯 (C e) (D.ins (C e)) := fun e he ↦
@@ -337,7 +345,7 @@ theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)
     have heE : e ∈ Γ.E := hAB.left_le.edgeSet_subset he
     refine hcov e heE fun f hf s hs hfs ↦ disjoint_iff_inter_eq_empty.mpr ?_
     by_contra hne
-    exact hno s ((hcol hf hs hfs).mpr he) s₀ ⟨hs₀, hcase⟩ (nonempty_iff_ne_empty.mpr hne) hm₀
+    exact hno s ((hcol hf hs hfs).mpr he) s₀ ⟨hs₀, hcase⟩ (ne_empty_iff_nonempty.mp hne) hm₀
 
 end TangleDatum
 

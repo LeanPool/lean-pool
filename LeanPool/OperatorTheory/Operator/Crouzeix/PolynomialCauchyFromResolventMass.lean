@@ -8,6 +8,8 @@ module
 
 public import LeanPool.OperatorTheory.Operator.Crouzeix.ProductContour
 
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
 /-!
 # Polynomial Cauchy representation from resolvent mass
 

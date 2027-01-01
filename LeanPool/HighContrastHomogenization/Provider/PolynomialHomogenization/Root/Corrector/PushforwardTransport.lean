@@ -100,7 +100,7 @@ matrix. -/
 def gaugeCoeff [NeZero d] (a : CoeffSpace d) (abar : Mat d)
     (hS : (symmPart abar).PosDef) : CoeffField d :=
   affineCoefficient (gaugeRoot abar) (isUnit_det_gaugeRoot hS)
-    ⇑(normalizedCenteredCoeff a abar hS).1
+    ⇑(normalizedCenteredCoeff a abar hS).val
 
 /-- The normalized-gauge coefficient is locally uniformly elliptic, with
 constants read off the sample on each ball. -/
@@ -108,7 +108,7 @@ theorem isAELocallyUniformlyElliptic_gaugeCoeff [NeZero d] (a : CoeffSpace d)
     (abar : Mat d) (hS : (symmPart abar).PosDef) :
     IsAELocallyUniformlyElliptic (gaugeCoeff a abar hS) :=
   isAELocallyUniformlyElliptic_affineCoefficient (gaugeRoot abar)
-    (isUnit_det_gaugeRoot hS) (normalizedCenteredCoeff a abar hS).2
+    (isUnit_det_gaugeRoot hS) (normalizedCenteredCoeff a abar hS).property
 
 /-- **The normalized sample.**  The sample read in the normalized gauge, as an
 element of the coefficient space itself.  This is the object the whole
@@ -125,7 +125,7 @@ def normalizedSample [NeZero d] (abar : Mat d) (hS : (symmPart abar).PosDef)
 normalized-gauge coefficient field. -/
 theorem normalizedSample_ae [NeZero d] (abar : Mat d)
     (hS : (symmPart abar).PosDef) (a : CoeffSpace d) :
-    (⇑(normalizedSample abar hS a).1 : CoeffField d) =ᵐ[volume]
+    (⇑(normalizedSample abar hS a).val : CoeffField d) =ᵐ[volume]
       gaugeCoeff a abar hS :=
   affinePullbackCoeffSpace_ae _ _ _
 
@@ -143,7 +143,7 @@ theorem pushforward_memLiouvilleClass [NeZero d]
         G.globalValueRepresentative y)
       (fun y ↦ matVecMul (gaugeRoot abar) e +
         G.globalGradientRepresentative y)) :
-    MemLiouvilleClass (fun x ↦ a.1 x) theta
+    MemLiouvilleClass (fun x ↦ a.val x) theta
       (fun x ↦ vecDot e x + pushforwardValue abar G x)
       (fun x ↦ e + pushforwardGradient abar G x) := by
   have hb := isAELocallyUniformlyElliptic_gaugeCoeff a abar hS
@@ -183,7 +183,7 @@ theorem pushforward_isWeakSolutionOn [NeZero d]
         G.globalValueRepresentative y)
       (fun y ↦ matVecMul (gaugeRoot abar) e +
         G.globalGradientRepresentative y)) :
-    IsWeakSolutionOn (fun x ↦ a.1 x) Set.univ
+    IsWeakSolutionOn (fun x ↦ a.val x) Set.univ
       (fun x ↦ e + pushforwardGradient abar G x) :=
   (pushforward_memLiouvilleClass a abar hS G e hLiou).2.1
 

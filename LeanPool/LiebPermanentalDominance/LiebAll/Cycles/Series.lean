@@ -32,7 +32,7 @@ theorem derangSum_embedding (p : Nat.Partition n) (A : Matrix (Fin n) (Fin n) �
       ∑ π ∈ fpfPerms l, (spechtChar p (embedPerm hl π) / spechtChar p 1) *
         ∑ f : Fin l ↪ Fin n, ∏ i, A (f i) (f (π i)) := by
   let g (σ : Perm (Fin n)) := (spechtChar p σ / spechtChar p 1) *
-    ∏ i ∈ σ.support, (A-1) i (σ i)
+    ∏ i ∈ σ.supportFinset, (A-1) i (σ i)
   have h : derangSum p (A-1) l = ∑ σ ∈ suppPerms n l, g σ := by
     rw [derangSum, mul_sum]
     apply sum_congr rfl

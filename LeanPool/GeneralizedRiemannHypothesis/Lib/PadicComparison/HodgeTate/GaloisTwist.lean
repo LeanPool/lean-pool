@@ -56,11 +56,11 @@ coordinates, then ℤ[X] satisfies `PairRestrictBijective`. -/
 lemma IsChartCovered.pairRestrictBijective {n X} [h : IsChartCovered n X] : PairRestrictBijective
   (freeAb X) := have a := hasPartitions_periodAlg _ exists_periodAlg_iso_genericAlg.choose
   have d := isLocallyEverything_of_open_cover (Θ := 𝟭 _)
-    (h.1 · · · |>.elim (⟨_, ·.isOpenSub, ·, le_iSup locus _⟩))
+    (h.exists_chart · · · |>.elim (⟨_, ·.isOpenSub, ·, le_iSup locus _⟩))
   have pairPartitions : HasPartitions (toTest ⋙ PadicTest.ringFunctor)
       (moduleCoeff (asModules (toTest ⋙ PadicTest.genericAlg))) := by
-    refine ⟨fun A e he he' ↦ ?_, fun _ _ ↦ a.2 _ _⟩
-    obtain ⟨d, f, killed, factors, kernel⟩ := a.1 _ e he he'
+    refine ⟨fun A e he he' ↦ ?_, fun _ _ ↦ a.bijective_prod _ _⟩
+    obtain ⟨d, f, killed, factors, kernel⟩ := a.exists_quotient _ e he he'
     obtain ⟨l, basis, rfl⟩ := (A.existsUnique_hom ⟨d, A.rank⟩ f (0, single · 1)).exists
     refine ⟨_, l, killed, fun D u hu ↦ ?_, kernel⟩
     obtain ⟨g, hg, unique⟩ := factors _ _ hu
@@ -96,13 +96,13 @@ refine ⟨_, ⟨_, le_iSup locus a _ ⟨_, m s ..⟩⟩, 𝟙 c, ?_, fun D ⟨x,
     CategoryTheory.Functor.map_id, CategoryTheory.id_apply, Subtype.coe_eta, TypeCat.ofHom_apply,
     yoneda_obj_obj]
   exact Subtype.ext (m ..).symm
-· have h := (m ..).trans congr($h.symm.1)
+· have h := (m ..).trans congr($(h.symm).val)
   obtain ⟨⟨ψ : _ ⟶ _⟩, ⟨⟩⟩ := a.isOpenSub.mem_of_isSquareZero _ D.isSquareZero_toGeneric x ⟨_, h⟩
   have h := a.eq_comp_of_map_point_eq _ h
-  choose t e using fun r ↦ ((exact_mulMu_proj ..).2.2 ((ψ r).1.1 - _)).1 (by
-    erw [map_sub, proj.naturality_apply, (s r).2, (ψ _).2, congr($h r), sub_self])
+  choose t e using fun r ↦ ((exact_mulMu_proj ..).2.2 ((ψ r).val.1 - _)).1 (by
+    erw [map_sub, proj.naturality_apply, (s r).property, (ψ _).property, congr($h r), sub_self])
   refine (existsUnique_congr fun g ↦ ?_).1
-    (existsUnique_hom _ _ f (Function.prod t (ψ · |>.1.2.2) ∘ a.coordinate))
+    (existsUnique_hom _ _ f (Function.prod t (ψ · |>.val.2.2) ∘ a.coordinate))
   erw [and_congr_left_iff, Subtype.ext_iff, ← (m ..).congr_left, (a.injective _).eq_iff]
   refine fun | rfl => .trans (forall_congr' fun i ↦ ?_) ⟨a.lift_unique D.isSquareZero_toGeneric
     h, by bound⟩
@@ -120,13 +120,14 @@ lemma PadicTest.structMap_twist {p} [ThePrime p] (g : Gp p) c z : (twist g c).st
 variable (g : Gp p) (c : PadicTest)
 
 lemma thickeningOver.mulMu_twist (t : c.GenericRing) : mulMu c t = mulMu (.twist g c)
-    (c.structMap (algebraMap _ (PadicAlgCl p) (cyclotomicGp g⁻¹).1) * t) := by
+    (c.structMap (algebraMap _ (PadicAlgCl p) (cyclotomicGp g⁻¹).val) * t) := by
   obtain ⟨⟨x, rfl⟩, a, h⟩ := c.thetaGeneric_spec.1 t, Lift.mu_sq_dvd_smul_mu_sub g⁻¹
   have e a : algebraMap Ainf c.Thickening (g • a) = algebraMap _ (c.twist g).Thickening a := congr(
     algebraMap (WittVector p c.TiltRing)
     _ $(by ext; exact (congrArg _ (pow_one _)).trans (tiltMap_comp
     ..).symm)); rw [mulMu_thickeningProj, inv_smul_eq_iff.1 (eq_add_of_sub_eq' h), e]
-  erw [← c.uniqueLift.1.1.2, mulMu_proj_mul, mulMu_thickeningProj, AlgHom.commutes]
+  erw [← c.uniqueLift.toInhabited.default.property, mulMu_proj_mul, mulMu_thickeningProj,
+      AlgHom.commutes]
   simp only [Algebra.smul_def, ← IsScalarTower.algebraMap_apply, map_inv, map_add, map_mul, map_pow]
   rw [(ker_thickeningProj_sq _).le (Ideal.pow_mem_pow (thetaGeneric_mu _) 2)]
   simp only [zero_mul, add_zero]

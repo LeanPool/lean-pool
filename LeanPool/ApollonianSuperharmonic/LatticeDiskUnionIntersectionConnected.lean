@@ -45,7 +45,7 @@ theorem LatticeDiskUnionIntersectionConnected (U V W : ProtoTile)
   let X : Set GaussianInt := FootprintVertices U ∩ FootprintVertices V
   let E : Set (Finset GaussianInt) := FootprintEdges U ∩ FootprintEdges V
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   have hUne : U.cells.Nonempty := (LatticeTileGridStructure U hU).1.1
   have hVne : V.cells.Nonempty := (LatticeTileGridStructure V hV).1.1
   have hWne : W.cells.Nonempty := (LatticeTileGridStructure W hW).1.1
@@ -137,12 +137,12 @@ theorem LatticeDiskUnionIntersectionConnected (U V W : ProtoTile)
           hGconnected.preconnected _ _
         rcases hreach.nonempty_neighborSet_left (Subtype.ext_iff.not.mpr hxa) with
           ⟨y, hxy⟩
-        have hxy' : ({x, y.1} : Finset GaussianInt) ∈ E := by
+        have hxy' : ({x, y.val} : Finset GaussianInt) ∈ E := by
           change (⟨x, hx⟩ : X) ≠ y ∧
-            (({x, y.1} : Finset GaussianInt) ∈ E ∨
-              ({y.1, x} : Finset GaussianInt) ∈ E) at hxy
+            (({x, y.val} : Finset GaussianInt) ∈ E ∨
+              ({y.val, x} : Finset GaussianInt) ∈ E) at hxy
           exact hxy.2.elim id (by simp [Finset.pair_comm])
-        exact ⟨{x, y.1}, hxy', by simp⟩
+        exact ⟨{x, y.val}, hxy', by simp⟩
     · exact hendpoint
   have hcarrier := DisjointSquareUnionCommonEdgeCarrier U V hdisjoint (by
     change X = CommonFootprintEdgeVertices U V

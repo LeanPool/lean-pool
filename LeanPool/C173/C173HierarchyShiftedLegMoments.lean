@@ -143,7 +143,8 @@ theorem native_eq24_shifted_leg_moments (G : SimpleGraph U) [DecidableRel G.Adj]
     (∀ p, (∫ x, V x p ∂μ) = α ^ (a p) * (y (t p)/(Fintype.card U : ℝ))) ∧
     (∀ p q, cov[fun x ↦ V x p, fun x ↦ V x q; μ] =
       (hierarchyDark U *
-        (adjacency_hermitian G).cfc (hierarchySpectralKernel α κ T d (a p) (a q) (t p).1 (t q).1) *
+        (adjacency_hermitian G).cfc
+          (hierarchySpectralKernel α κ T d (a p) (a q) (t p).val (t q).val) *
         (hierarchyDark U).transpose) (i p) (i q)) := by
   let K := harmonicGraphMatrix G α κ
   let X := path.stateSegment H
@@ -151,7 +152,7 @@ theorem native_eq24_shifted_leg_moments (G : SimpleGraph U) [DecidableRel G.Adj]
   let V := eq24Legs K a i t
   let lift := Call34.brightLift (ι := U) y
   let W (w : Ω) := D w + lift
-  let Z (p : L) (w : Ω) := ((K ^ (a p) * hierarchyDark U) *ᵥ path.state (t p).1 w) (i p)
+  let Z (p : L) (w : Ω) := ((K ^ (a p) * hierarchyDark U) *ᵥ path.state (t p).val w) (i p)
   let m (p : L) := α ^ (a p) * (y (t p)/(Fintype.card U : ℝ))
   have hHp : 0 < (H : ℝ) := NNReal.coe_pos.mpr hH
   have hProj : Continuous (Call34.darkProject (ι := U) (H := (H : ℝ))) := by
@@ -172,20 +173,20 @@ theorem native_eq24_shifted_leg_moments (G : SimpleGraph U) [DecidableRel G.Adj]
   have hV (p : L) : Measurable (fun x ↦ V x p) := eq24Leg_measurable K a i t p
   have hRep (p : L) : (fun w ↦ V (W w) p) =ᵐ[P] fun w ↦ Z p w + m p := by
     filter_upwards [path.stateSegment_ae_extend hHp] with w hw
-    have he := hw (t p).1 (t p).2
-    simp only [extendPath, projIcc_of_mem hHp.le (t p).2] at he
-    have hdark : (D w) (t p) = hierarchyDark U *ᵥ path.state (t p).1 w := by
+    have he := hw (t p).val (t p).property
+    simp only [extendPath, projIcc_of_mem hHp.le (t p).property] at he
+    have hdark : (D w) (t p) = hierarchyDark U *ᵥ path.state (t p).val w := by
       funext j
       let : Nonempty U := ⟨j⟩
       change X w (t p) j - (∑ k, X w (t p) k) / (Fintype.card U : ℝ) = _
-      rw [show X w (t p) = path.state (t p).1 w from he, hierarchyDark_apply]
+      rw [show X w (t p) = path.state (t p).val w from he, hierarchyDark_apply]
     have hb : lift (t p) = fun _ ↦ y (t p)/(Fintype.card U : ℝ) := rfl
     change (K ^ (a p) *ᵥ ((D w) (t p) + lift (t p))) (i p) = Z p w + m p
     rw [hdark, hb, Matrix.mulVec_add, Pi.add_apply, Matrix.mulVec_mulVec,
       stiffness_constant_pow G α κ]
   have hz (p : L) : MemLp (Z p) 2 P ∧ (∫ w, Z p w ∂P) = 0 :=
     native_regular_matrix_row_centered G hd hα hκ hT path hind hH (K ^ (a p) * hierarchyDark
-      U) (i p) (t p).2
+      U) (i p) (t p).property
   change (∀ p, (∫ x, V x p ∂Call34.shiftedDarkKernel (P.map D) y) = m p) ∧
     (∀ p q, cov[fun x ↦ V x p, fun x ↦ V x q; Call34.shiftedDarkKernel (P.map D) y] = _)
   rw [hμ]
@@ -200,14 +201,14 @@ theorem native_eq24_shifted_leg_moments (G : SimpleGraph U) [DecidableRel G.Adj]
       covariance_add_const_left ((hz p).1.integrable (by norm_num)),
       covariance_add_const_right ((hz q).1.integrable (by norm_num))]
     have hzForm (l : L) : Z l = fun w ↦
-        (hierarchyDark U *ᵥ (K ^ (a l) *ᵥ path.state (t l).1 w)) (i l) := by
+        (hierarchyDark U *ᵥ (K ^ (a l) *ᵥ path.state (t l).val w)) (i l) := by
       funext w
       let : Nonempty U := ⟨i l⟩
-      change ((K ^ (a l) * hierarchyDark U) *ᵥ path.state (t l).1 w) (i l) = _
+      change ((K ^ (a l) * hierarchyDark U) *ᵥ path.state (t l).val w) (i l) = _
       rw [← dark_mul_stiffness_pow G hd α κ (a l), ← Matrix.mulVec_mulVec]
     change cov[Z p, Z q; P] = _
     rw [hzForm, hzForm]
     exact native_regular_modal_covariance G hd hα hκ hT path hind hH
-      (hierarchyDark U) (hierarchyDark U) (a p) (a q) (i p) (i q) (t p).2 (t q).2
+      (hierarchyDark U) (hierarchyDark U) (a p) (a q) (i p) (i q) (t p).property (t q).property
 
 end C173.Hierarchy

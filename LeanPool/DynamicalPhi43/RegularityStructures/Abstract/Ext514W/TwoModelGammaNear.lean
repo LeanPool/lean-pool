@@ -48,10 +48,10 @@ theorem exists_abs_gammaMap_integral_sub_le_win_near (hh : ShellProfile h N) (hV
     (P : PolynomialSector 𝒯 N') {i : ι} (hi : 𝒯.deg i < γ)
     (hVi : (Pi.single i 1 : ι → ℝ) ∈ V)
     (hnat1 : ∀ k : PolyIndex N', polyDeg N' k < 𝒯.deg i + 2 →
-      ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) ≠ 𝒯.deg i + 2 - multiDeg k.1)
+      ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) ≠ 𝒯.deg i + 2 - multiDeg k.val)
     (hnat2 : ∀ k : PolyIndex N', polyDeg N' k < 𝒯.deg i + 2 →
       ∀ j, j ∉ Set.range P.emb → (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j ≤ 𝒯.deg i →
-        (multiDeg k.1 : ℝ) ≠ 𝒯.deg j + 2) :
+        (multiDeg k.val : ℝ) ≠ 𝒯.deg j + 2) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (M₁ M₂ : Model 𝒯 parabolicSemigroup)
       {CPi₂ CGam₁ CGam₂ CdPi CdGam CI : ℝ} (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)),
       M₁.IsRealisingP h γ P I V → M₂.IsRealisingP h γ P I V → IsAbstractIntegration P V I 2 →
@@ -85,7 +85,7 @@ theorem exists_abs_gammaMap_integral_sub_le_win_near (hh : ShellProfile h N) (hV
         (TwoModel.structSumU P).deg s < γ → -4 < (TwoModel.structSumU P).deg s := by
       intro s hlt
       rcases s with j | j
-      · exact hdeg4 j.1 hlt
+      · exact hdeg4 j.val hlt
       · exact hdeg4 j hlt
     have hVi' : (Pi.single (Sum.inl ⟨i, hip⟩) 1 : TwoModel.NonPoly P ⊕ ι → ℝ) ∈
         TwoModel.sectorSum P V := (TwoModel.single_mem_sectorSum_iff P _).2 hVi
@@ -95,7 +95,7 @@ theorem exists_abs_gammaMap_integral_sub_le_win_near (hh : ShellProfile h N) (hV
       (by
         intro k hk s hs hsV hsle
         rcases s with j | j
-        · exact hnat2 k hk j.1 j.2 ((TwoModel.single_mem_sectorSum_iff P _).1 hsV) hsle
+        · exact hnat2 k hk j.val j.property ((TwoModel.single_mem_sectorSum_iff P _).1 hsV) hsle
         · refine hnat2 k hk j ?_ ((TwoModel.single_mem_sectorSum_iff P _).1 hsV) hsle
           intro hr
           obtain ⟨l, rfl⟩ := hr

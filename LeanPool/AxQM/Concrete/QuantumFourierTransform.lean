@@ -89,11 +89,11 @@ noncomputable def qftMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
 
 /-- The quantum Fourier transform entry in the **literal exponential form** of Nielsen & Chuang
 eq. (5.2): `Fₖⱼ = (1/√d) · e^{2πi jk/d}`. This unfolds the `ω^{jk}` power of `qftMatrix` back to
-`e^{2πi jk/d}` (`Complex.exp_nat_mul`). -/
+`e^{2πi jk/d}` (`Complex.exp_natCast_mul`). -/
 theorem qftMatrix_apply (d : ℕ) (k j : Fin d) :
     qftMatrix d k j
       = (Real.sqrt d : ℂ)⁻¹ * Complex.exp (2 * Real.pi * Complex.I * ((j : ℕ) * (k : ℕ)) / d) := by
-  rw [qftMatrix, qftPrimitiveRoot, ← Complex.exp_nat_mul]
+  rw [qftMatrix, qftPrimitiveRoot, ← Complex.exp_natCast_mul]
   congr 2
   push_cast
   ring

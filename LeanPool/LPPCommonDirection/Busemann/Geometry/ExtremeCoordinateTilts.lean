@@ -37,7 +37,7 @@ theorem coordinate_extreme_tilts_support_and_order
       (r : ℝ) * g x + (s : ℝ) * g y ≤ g (r • x + s • y))
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (ξ : InteriorDirection) :
-    let a : ℝ := (ξ.1.1 : ℝ)
+    let a : ℝ := (ξ.val.1 : ℝ)
     let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
     let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
     let hleft : ℝ × ℝ :=
@@ -46,7 +46,7 @@ theorem coordinate_extreme_tilts_support_and_order
       (-derivWithin U1 (Ioi 0) 0, -derivWithin U2 (Iio 0) 0)
     SupportsAt g ξ hleft ∧ SupportsAt g ξ hright ∧
       ∀ k : ℝ × ℝ, SupportsAt g ξ k → hleft.1 ≤ k.1 ∧ k.1 ≤ hright.1 := by
-  let a : ℝ := (ξ.1.1 : ℝ)
+  let a : ℝ := (ξ.val.1 : ℝ)
   let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
   let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
   let hleft : ℝ × ℝ :=
@@ -58,16 +58,16 @@ theorem coordinate_extreme_tilts_support_and_order
   let dr : ℝ := derivWithin H (Ioi 0) 0
   change SupportsAt g ξ hleft ∧ SupportsAt g ξ hright ∧
     ∀ k : ℝ × ℝ, SupportsAt g ξ k → hleft.1 ≤ k.1 ∧ k.1 ≤ hright.1
-  have ha₀ : 0 < a := by exact_mod_cast ξ.2.1
-  have hξ₂pos : 0 < (ξ.1.2 : ℝ) := by exact_mod_cast ξ.2.2.1
-  have hξ₂ : (ξ.1.2 : ℝ) = 1 - a := by
+  have ha₀ : 0 < a := by exact_mod_cast ξ.property.1
+  have hξ₂pos : 0 < (ξ.val.2 : ℝ) := by exact_mod_cast ξ.property.2.1
+  have hξ₂ : (ξ.val.2 : ℝ) = 1 - a := by
     dsimp only [a]
-    linarith only [ξ.2.2.2]
+    linarith only [ξ.property.2.2]
   have ha₁ : a < 1 := by linarith only [hξ₂pos, hξ₂]
-  have hξcoords : quadrantInclusion ξ.1 = (a, 1 - a) := Prod.ext rfl hξ₂
-  have hvalue : quadrantExtension g (a, 1 - a) = g ξ.1 := by
+  have hξcoords : quadrantInclusion ξ.val = (a, 1 - a) := Prod.ext rfl hξ₂
+  have hvalue : quadrantExtension g (a, 1 - a) = g ξ.val := by
     rw [← hξcoords, quadrantExtension_quadrantInclusion]
-  have hzero : H 0 = g ξ.1 := by
+  have hzero : H 0 = g ξ.val := by
     simpa only [H, add_zero, sub_zero] using hvalue
   -- Consume the coordinate derivatives, including the reversal of the second side.
   have hU1left : derivWithin U1 (Iio 0) 0 = H 0 + (1 - a) * dl := by
@@ -115,7 +115,7 @@ theorem coordinate_extreme_tilts_support_and_order
     rw [hleftForm]
     simp only [neg_neg]
     refine ⟨hmajorantLeft, ?_⟩
-    change g ξ.1 = (H 0 + (1 - a) * dl) * a + (H 0 - a * dl) * (ξ.1.2 : ℝ)
+    change g ξ.val = (H 0 + (1 - a) * dl) * a + (H 0 - a * dl) * (ξ.val.2 : ℝ)
     rw [← hzero, hξ₂]
     ring
   have hrightSupport : SupportsAt g ξ hright := by
@@ -123,7 +123,7 @@ theorem coordinate_extreme_tilts_support_and_order
     rw [hrightForm]
     simp only [neg_neg]
     refine ⟨hmajorantRight, ?_⟩
-    change g ξ.1 = (H 0 + (1 - a) * dr) * a + (H 0 - a * dr) * (ξ.1.2 : ℝ)
+    change g ξ.val = (H 0 + (1 - a) * dr) * a + (H 0 - a * dr) * (ξ.val.2 : ℝ)
     rw [← hzero, hξ₂]
     ring
   refine ⟨hleftSupport, hrightSupport, ?_⟩

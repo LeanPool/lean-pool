@@ -73,11 +73,11 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The enlarged pulses `[(k - 3/4)τ, (k + 3/4)τ]` of level `m`, clipped to `W`. -/
 def enlargedPulse (D : OCData) (m : ℕ) (W : Set ℝ) (k : {k : ℤ // Odd k}) : Set ℝ :=
-  Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau D.α D.q D.Λ m) (((k.1 : ℝ) + 3 / 4) * ocTau D.α D.q D.Λ m) ∩
-    W
+  Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau D.α D.q D.Λ m)
+    (((k.val : ℝ) + 3 / 4) * ocTau D.α D.q D.Λ m) ∩ W
 
 /-- The parallel direction of the pulse `k` (`e_1` for `k ∈ 4ℤ+3`, `e_2` otherwise). -/
-def parallelIndex (k : {k : ℤ // Odd k}) : Fin 2 := if k.1 % 4 = 3 then 0 else 1
+def parallelIndex (k : {k : ℤ // Odd k}) : Fin 2 := if k.val % 4 = 3 then 0 else 1
 
 /-- The constants of the stage invariant. -/
 structure InvConsts where
@@ -130,9 +130,9 @@ variable (the parallel direction `p_i` of the slot), at every context and slow o
 two-dimensional outputs enter only through the mean and export boundary (inside `G.exports`). -/
 def IsSlotTransverse (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u) (d : ℕ)
-    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
     ∀ (X z : Vec 2) (s : ℝ),
-      G.fam.flux p c v u γ d I t X (z + s • basisVec (slotParallel p.1)) =
+      G.fam.flux p c v u γ d I t X (z + s • basisVec (slotParallel p.val)) =
         G.fam.flux p c v u γ d I t X z
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -140,7 +140,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- Restriction to a subset of the components keeps slotwise transversality. -/
 theorem IsSlotTransverse.restrict {G : GenStage D hr Dm b j₀} (hG : G.IsSlotTransverse)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).IsSlotTransverse :=
-  fun p c v u γ d I t ht X z s => hG p c ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ d I t ht X z s
+  fun p c v u γ d I t ht X z s =>
+    hG p c ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ d I t ht X z s
 
 open scoped Classical in
 /-- Every coefficient of every identity has a holomorphic extension to the graded carrier whose
@@ -154,14 +155,15 @@ def IsContextCertified (k : InvConsts) (G : GenStage D hr Dm b j₀) : Prop :=
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
       ∃ (f : OddSlot → GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        (∀ p, IsGeneratedCtxFrom D b j₀ G.exports G.level p.1 (f p) ∧
-          IsHolExtension D b j₀ G.level p.1 (f p) (F p) ∧
-          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+        (∀ p, IsGeneratedCtxFrom D b j₀ G.exports G.level p.val (f p) ∧
+          IsHolExtension D b j₀ G.level p.val (f p) (F p) ∧
+          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
             ∀ (X z : Vec 2),
             G.fam.flux p ctx v u γ d α t X z c =
-              if IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-              then f p t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
-        ctxSize D b j₀ G.level F (compReserve k v.1) k.Lstar ≤ ENNReal.ofReal (θ d α c)
+              if IsAdmissibleChain D b j₀ G.level p.val
+                (ctx.val.recenter D (D.eps (G.level - 1) • X))
+              then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
+        ctxSize D b j₀ G.level F (compReserve k v.val) k.Lstar ≤ ENNReal.ofReal (θ d α c)
 
 end GenStage
 
@@ -194,12 +196,12 @@ def IsStageInvariant (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → K
       IsSpatialRegularizerTorus ϱ kk Dm tA tB k.cker (G.kernelOf P seedK freshK v u γ).width
         (G.sysS P seedK freshK φ₀ hφ₀ v u γ)) ∧
   (∀ kk ≤ k.Ks, ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
-    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
+    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
       (fun v => G.mass law v / w v ^ 2) kk Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1))) ∧
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val))) ∧
   -- 3. exact quiet-chart matching, transversality, fast independence
   (∃ T : G.fam.Atlas,
     T.IsConsecutiveClosed (Set.Icc tA tB) ∧
@@ -270,7 +272,7 @@ def IsGeneratedSeed (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → Ke
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (kS : InvConsts)
     (seed : GenStage D hr Dm b j₀) (n : ℕ) (tS tf Ce τe : ℝ) (r₀ D₀ : ℕ) : Prop :=
   seed.level = n ∧
-    (∀ v : CompIn seed.comps, v.1.births = []) ∧
+    (∀ v : CompIn seed.comps, v.val.births = []) ∧
     (∀ v u (γ : seed.fam.Γ v u), ∃ k tag, seed.prov v u γ = .seed k tag) ∧
     ∑ v, seed.mass law v ≤ Ce ∧ seed.fam.HasDepthAtMost r₀ ∧
     (∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀ ∧

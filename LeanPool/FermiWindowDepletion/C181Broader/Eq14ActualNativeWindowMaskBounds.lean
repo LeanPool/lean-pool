@@ -67,7 +67,7 @@ theorem eq14_actual_native_window_mask_bounds {d : ℕ} {b R h qi qm qo : ℝ}
     rw [eq14PhysicalCut_norm_sq_lintegral, lintegral_congr_ae (ae_restrict_of_ae hEtat)]
     change ENNReal.ofReal (α^2 * s) ≤ ∫⁻ x in D, W x
     rw [ENNReal.ofReal_mul (sq_nonneg α), ENNReal.ofReal_pow hα]
-    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left' hIn 2) zero_le).trans
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left hIn 2) zero_le).trans
       ((eq14_wide_window_physical_inner h k hh hi him K a η hMass).trans
         (lintegral_mono' (Measure.restrict_mono_set _ hDsub) le_rfl))
   · apply (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hε hs)).mp

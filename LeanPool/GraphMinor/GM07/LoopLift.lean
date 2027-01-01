@@ -35,10 +35,10 @@ local notation "𝕀" => unitInterval
 𝕀`. -/
 theorem exists_circle_descent {W : Type*} [TopologicalSpace W] {H : 𝕀 × 𝕀 → W} (hH : Continuous H)
     (he : ∀ p, H (0, p) = H (1, p)) :
-    ∃ K : Circle × 𝕀 → W, Continuous K ∧ ∀ t p, K (ee t.1, p) = H (t, p) := by
+    ∃ K : Circle × 𝕀 → W, Continuous K ∧ ∀ t p, K (ee t.val, p) = H (t, p) := by
   classical
-  let q : 𝕀 × 𝕀 → Circle × 𝕀 := fun x => (ee x.1.1, x.2)
-  have hqc : Continuous q := (continuous_ee.comp (continuous_subtype_val.comp
+  let q : 𝕀 × 𝕀 → Circle × 𝕀 := fun x => (ee x.1.val, x.2)
+  have hqc : Continuous q := (continuous_ee.comp (continuous_subtypeVal.comp
     continuous_fst)).prodMk continuous_snd
   have hqs : Surjective q := by
     rintro ⟨z, p⟩
@@ -56,8 +56,8 @@ theorem exists_circle_descent {W : Type*} [TopologicalSpace W] {H : 𝕀 × 𝕀
     obtain rfl : p = p' := h2
     obtain ⟨m, hm⟩ := ee_eq_iff.mp h1
     change (t : ℝ) = t' + m at hm
-    have ht := t.2
-    have ht' := t'.2
+    have ht := t.property
+    have ht' := t'.property
     have hm1 : (m : ℝ) ≤ 1 := by linarith [ht.2, ht'.1]
     have hm2 : (-1 : ℝ) ≤ m := by linarith [ht.1, ht'.2]
     have hm3 : m ≤ 1 := by exact_mod_cast hm1
@@ -229,12 +229,12 @@ theorem exists_loop_lifts {F Z₁ Z₂ : Set S} {u c v : S} {X₁ Y₁ X₂ Y₂
     simp only [a', this, hsv]
   have hinj : InjOn a' (Ico 0 1) := fun t ht t' ht' he =>
     rotShift_inj ht ht' (h5 (rotShift_mem hs ht) (rotShift_mem hs ht') he)
-  have hIcc : ∀ t : 𝕀, (t : ℝ) ∈ Icc (0 : ℝ) 1 := fun t => t.2
-  have hIco : ∀ t ∈ Ioo (0 : 𝕀) 1, (t : ℝ) ∈ Ico (0 : ℝ) 1 := fun t ht => ⟨t.2.1, ht.2⟩
+  have hIcc : ∀ t : 𝕀, (t : ℝ) ∈ Icc (0 : ℝ) 1 := fun t => t.property
+  have hIco : ∀ t ∈ Ioo (0 : 𝕀) 1, (t : ℝ) ∈ Ico (0 : ℝ) 1 := fun t ht => ⟨t.property.1, ht.2⟩
   refine ⟨fun t => a' t, fun t => ξ' t, fun t => η' t, ?_, ?_, fun t => hξa t (hIcc t),
     fun t => hηa t (hIcc t), ha'0, ha'1, ?_, ?_, ?_, ?_, ?_⟩
-  · exact hξ'.comp_continuous continuous_subtype_val hIcc
-  · exact hη'.comp_continuous continuous_subtype_val hIcc
+  · exact hξ'.comp_continuous continuous_subtypeVal hIcc
+  · exact hη'.comp_continuous continuous_subtypeVal hIcc
   · apply subset_antisymm
     · rintro _ ⟨t, rfl⟩
       rw [← h3]
@@ -258,18 +258,20 @@ theorem exists_loop_lifts {F Z₁ Z₂ : Set S} {u c v : S} {X₁ Y₁ X₂ Y₂
   · intro t he
     change ξ' t = η' t at he
     have hne := h6 (rotShift s t) (hshift t (hIcc t))
-    have hsame : ∀ {g₁ g₂ g₃ g₄ : ℝ → Y}, rotPath s g₁ g₂ t.1 = rotPath s g₃ g₄ t.1 → (t.1 < 1 - s
-      → g₁ (s + t.1) = g₃ (s + t.1)) ∧ (¬ t.1 < 1 - s → g₂ (s + t.1 - 1) = g₄ (s + t.1 - 1)) := by
+    have hsame : ∀ {g₁ g₂ g₃ g₄ : ℝ → Y}, rotPath s g₁ g₂ t.val = rotPath s g₃ g₄ t.val → (t.val <
+        1 - s
+      → g₁ (s + t.val) = g₃ (s + t.val)) ∧ (¬ t.val < 1 - s → g₂ (s + t.val - 1) =
+          g₄ (s + t.val - 1)) := by
       intro g₁ g₂ g₃ g₄ h9
       unfold rotPath at h9
       refine ⟨fun h10 => ?_, fun h10 => ?_⟩
       · rwa [ite_eq_left h10, ite_eq_left h10] at h9
       · rwa [ite_eq_right h10, ite_eq_right h10] at h9
-    by_cases h10 : t.1 < 1 - s
-    · have h11 : rotShift s t = s + t.1 := by unfold rotShift; rw [ite_eq_left h10]
+    by_cases h10 : t.val < 1 - s
+    · have h11 : rotShift s t = s + t.val := by unfold rotShift; rw [ite_eq_left h10]
       rw [h11] at hne
       rcases hpair t with ⟨h8, h9⟩ | ⟨h8, h9⟩ <;> · rw [h8, h9] at he; exact hne ((hsame he).1 h10)
-    · have h11 : rotShift s t = s + t.1 - 1 := by unfold rotShift; rw [ite_eq_right h10]
+    · have h11 : rotShift s t = s + t.val - 1 := by unfold rotShift; rw [ite_eq_right h10]
       rw [h11] at hne
       rcases hpair t with ⟨h8, h9⟩ | ⟨h8, h9⟩
       · rw [h8, h9] at he; exact hne ((hsame he).2 h10)

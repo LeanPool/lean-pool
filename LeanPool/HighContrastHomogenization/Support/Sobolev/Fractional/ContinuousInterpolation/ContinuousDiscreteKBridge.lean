@@ -459,7 +459,7 @@ its exact K-functional value by at most the bridge constant. -/
 theorem cubeKFunctionalCompetitorValue_le_continuousKFunctionalCompetitorValue_mul
     {d : ℕ} (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d)
     (G : ContinuousKCompetitor d) :
-    cubeVectorKFunctionalCompetitorValue (originCube d 0) t.1 F
+    cubeVectorKFunctionalCompetitorValue (originCube d 0) t.val F
       G.toCubeVectorH1Function ≤
       continuousDiscreteKBridgeConstant d * continuousKFunctionalCompetitorValue t F G := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
@@ -495,7 +495,7 @@ theorem continuousKFunctionalCompetitorValue_le_cubeKFunctionalCompetitorValue_m
     (G : CubeVectorH1Function (originCube d 0)) :
     continuousKFunctionalCompetitorValue t F G.toContinuousKCompetitor ≤
       continuousDiscreteKBridgeConstant d *
-        cubeVectorKFunctionalCompetitorValue (originCube d 0) t.1 F G := by
+        cubeVectorKFunctionalCompetitorValue (originCube d 0) t.val F G := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
   have hC : 0 ≤ C := continuousDiscreteKBridgeConstant_nonneg d
   have hC_one : 1 ≤ C := one_le_continuousDiscreteKBridgeConstant d
@@ -552,7 +552,7 @@ private theorem exists_cubeVectorH1Function_value_le_add {d : ℕ}
 K-functional at every source scale, with a d=0-safe constant. -/
 theorem cubeVectorKFunctional_le_mul_continuousKFunctional {d : ℕ}
     (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d) :
-    cubeVectorKFunctional (originCube d 0) t.1 F ≤
+    cubeVectorKFunctional (originCube d 0) t.val F ≤
       continuousDiscreteKBridgeConstant d * continuousKFunctional t F := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
   have hC_one : 1 ≤ C := one_le_continuousDiscreteKBridgeConstant d
@@ -563,10 +563,10 @@ theorem cubeVectorKFunctional_le_mul_continuousKFunctional {d : ℕ}
   obtain ⟨G, hG⟩ :=
     exists_continuousKCompetitor_value_le_add t F (div_pos hε hC_pos)
   calc
-    cubeVectorKFunctional (originCube d 0) t.1 F
-        ≤ cubeVectorKFunctionalCompetitorValue (originCube d 0) t.1 F
+    cubeVectorKFunctional (originCube d 0) t.val F
+        ≤ cubeVectorKFunctionalCompetitorValue (originCube d 0) t.val F
           G.toCubeVectorH1Function :=
-            cubeVectorKFunctional_le_competitor (originCube d 0) t.1 F _
+            cubeVectorKFunctional_le_competitor (originCube d 0) t.val F _
     _ ≤ C * continuousKFunctionalCompetitorValue t F G := by
       simpa only [C] using
         cubeKFunctionalCompetitorValue_le_continuousKFunctionalCompetitorValue_mul t F G
@@ -580,7 +580,7 @@ K-functional at every source scale, with the same d=0-safe constant. -/
 theorem continuousKFunctional_le_mul_cubeVectorKFunctional {d : ℕ}
     (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d) :
     continuousKFunctional t F ≤
-      continuousDiscreteKBridgeConstant d * cubeVectorKFunctional (originCube d 0) t.1 F := by
+      continuousDiscreteKBridgeConstant d * cubeVectorKFunctional (originCube d 0) t.val F := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
   have hC_one : 1 ≤ C := one_le_continuousDiscreteKBridgeConstant d
   have hC_pos : 0 < C := lt_of_lt_of_le zero_lt_one hC_one
@@ -588,17 +588,17 @@ theorem continuousKFunctional_le_mul_cubeVectorKFunctional {d : ℕ}
   apply le_of_forall_pos_le_add
   intro ε hε
   obtain ⟨G, hG⟩ :=
-    exists_cubeVectorH1Function_value_le_add t.1 F (div_pos hε hC_pos)
+    exists_cubeVectorH1Function_value_le_add t.val F (div_pos hε hC_pos)
   calc
     continuousKFunctional t F
         ≤ continuousKFunctionalCompetitorValue t F G.toContinuousKCompetitor :=
           continuousKFunctional_le_competitor t F _
-    _ ≤ C * cubeVectorKFunctionalCompetitorValue (originCube d 0) t.1 F G := by
+    _ ≤ C * cubeVectorKFunctionalCompetitorValue (originCube d 0) t.val F G := by
       simpa only [C] using
         continuousKFunctionalCompetitorValue_le_cubeKFunctionalCompetitorValue_mul t F G
-    _ ≤ C * (cubeVectorKFunctional (originCube d 0) t.1 F + ε / C) :=
+    _ ≤ C * (cubeVectorKFunctional (originCube d 0) t.val F + ε / C) :=
       mul_le_mul_of_nonneg_left hG (le_of_lt hC_pos)
-    _ = C * cubeVectorKFunctional (originCube d 0) t.1 F + ε := by
+    _ = C * cubeVectorKFunctional (originCube d 0) t.val F + ε := by
       field_simp [hC_ne]
 
 end

@@ -333,7 +333,7 @@ noncomputable def litF (s : Bool) :
             | Sum.inr _ =>
                 if (s = false ∧ k = 0) ∨ (s = true ∧ k = 1) then eqTupF u x else ⊥
             | Sum.inl i =>
-                if i = r.1 ∧ ((s = true ∧ k = 0) ∨ (s = false ∧ k = 1)) then
+                if i = r.val ∧ ((s = true ∧ k = 0) ∨ (s = false ∧ k = 1)) then
                   atomLitF ((le_contextBound _).trans h) ts u x
                 else ⊥))
   | _, .imp f₁ f₂, h, _, p, k, vt, u, x =>
@@ -389,6 +389,109 @@ noncomputable def litF (s : Bool) :
 section RealizeLit
 
 variable {A : Type} [L.Structure A] [LinearOrder A] {v : γ → A}
+
+private theorem realize_litF_all_root (s : Bool) {n : ℕ}
+    (f : (L.sum B.lang).BoundedFormula Empty (n + 1)) (hctx : contextBound f.all ≤ D)
+    (k : Fin 3) (vt : B.ι ⊕ Σ m', NodeAt f.all m') (u x : Fin D → γ) :
+    (litF s f.all hctx (rootAt f.all) k vt u x).Realize v ↔
+      LitSem s f.all hctx (rootAt f.all) k (fun j => v (u j)) vt fun j => v (x j) := by
+  classical
+  rcases vt with i | ⟨m', ⟨⟨hq⟩⟩ | q'⟩
+  · refine iff_of_false
+      (id : ¬(⊥ : (L.sum Language.order).Formula γ).Realize v) ?_
+    rintro (⟨-, ⟨-, h, -⟩ | ⟨-, h, -⟩⟩ | ⟨-, ⟨-, h, -⟩ | ⟨-, h, -⟩⟩) <;>
+      exact absurd h (by rintro ⟨⟩)
+  · obtain rfl := hq
+    change (if k = 0 ∧ s = false then agreeF n u x ⊓ canonF n x
+      else if k = 1 ∧ s = true then eqTupF u x else ⊥).Realize v ↔ _
+    split_ifs with h1 h2
+    · obtain ⟨rfl, rfl⟩ := h1
+      rw [Formula.realize_inf, realize_agreeF, realize_canonF]
+      constructor
+      · rintro ⟨hag, hc⟩
+        exact Or.inl ⟨rfl, Or.inl ⟨rfl, rfl, hag, hc⟩⟩
+      · rintro (⟨-, ⟨-, -, hag, hc⟩ | ⟨hs, -⟩⟩ | ⟨hk, -⟩)
+        · exact ⟨hag, hc⟩
+        · exact absurd hs (by simp)
+        · exact absurd hk (by decide)
+    · obtain ⟨rfl, rfl⟩ := h2
+      rw [realize_eqTupF]
+      constructor
+      · intro he
+        exact Or.inr ⟨rfl, Or.inl ⟨rfl, rfl, he⟩⟩
+      · rintro (⟨hk, -⟩ | ⟨-, ⟨-, -, he⟩ | ⟨hs, -⟩⟩)
+        · exact absurd hk (by decide)
+        · exact he
+        · exact absurd hs (by simp)
+    · rw [Formula.realize_bot]
+      refine iff_of_false id ?_
+      rintro (⟨rfl, ⟨rfl, -⟩ | ⟨rfl, h, -⟩⟩ | ⟨rfl, ⟨rfl, -⟩ | ⟨rfl, h, -⟩⟩)
+      · exact h1 ⟨rfl, rfl⟩
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        exact absurd hm (by omega)
+      · exact h2 ⟨rfl, rfl⟩
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        exact absurd hm (by omega)
+  · have hsig := sigma_map_eq_iff
+      (fun m (q : NodeAt f m) => (Sum.inr q : NodeAt f.all m))
+      (fun m a b h => Sum.inr_injective h) q' (rootAt f)
+    have hroot : (Sum.inr ⟨m', Sum.inr q'⟩ :
+        B.ι ⊕ Σ m'', NodeAt f.all m'') =
+          Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩ ↔ isRootB f q' = true :=
+      ⟨fun h => (isRootB_iff f q').mpr (hsig.mp (Sum.inr_injective h)),
+       fun h => congrArg Sum.inr (hsig.mpr ((isRootB_iff f q').mp h))⟩
+    change (if isRootB f q' then
+        if k = 0 ∧ s = true then eqTupF u x
+        else if k = 1 ∧ s = false then agreeF n u x ⊓ canonF (n + 1) x
+        else ⊥
+      else ⊥).Realize v ↔ _
+    split_ifs with hr h1 h2
+    · obtain ⟨rfl, rfl⟩ := h1
+      rw [realize_eqTupF]
+      constructor
+      · intro he
+        exact Or.inl ⟨rfl, Or.inr ⟨rfl, hroot.mpr hr, he⟩⟩
+      · rintro (⟨-, ⟨hs, -⟩ | ⟨-, -, he⟩⟩ | ⟨hk, -⟩)
+        · exact absurd hs (by simp)
+        · exact he
+        · exact absurd hk (by decide)
+    · obtain ⟨rfl, rfl⟩ := h2
+      rw [Formula.realize_inf, realize_agreeF, realize_canonF]
+      constructor
+      · rintro ⟨hag, hc⟩
+        exact Or.inr ⟨rfl, Or.inr ⟨rfl, hroot.mpr hr, hag, hc⟩⟩
+      · rintro (⟨hk, -⟩ | ⟨-, ⟨hs, -⟩ | ⟨-, -, hag, hc⟩⟩)
+        · exact absurd hk (by decide)
+        · exact absurd hs (by simp)
+        · exact ⟨hag, hc⟩
+    · rw [Formula.realize_bot]
+      refine iff_of_false id ?_
+      rintro (⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, -, -⟩⟩ | ⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, -, -⟩⟩)
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        subst hm
+        exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
+      · exact h1 ⟨rfl, rfl⟩
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        subst hm
+        exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
+      · exact h2 ⟨rfl, rfl⟩
+    · rw [Formula.realize_bot]
+      refine iff_of_false id ?_
+      rintro (⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, h, -⟩⟩ | ⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, h, -⟩⟩)
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        subst hm
+        exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
+      · exact hr (hroot.mp h)
+      · have h' := Sum.inr_injective h
+        injection h' with hm h''
+        subst hm
+        exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
+      · exact hr (hroot.mp h)
 
 /-- Realization of the literal formulas. -/
 theorem realize_litF (s : Bool) :
@@ -449,7 +552,7 @@ theorem realize_litF (s : Bool) :
               exact ⟨hsk, he⟩
       | inr r =>
           rcases vt with i | ⟨m', q⟩
-          · change (if i = r.1 ∧ ((s = true ∧ k = 0) ∨ (s = false ∧ k = 1)) then
+          · change (if i = r.val ∧ ((s = true ∧ k = 0) ∨ (s = false ∧ k = 1)) then
                 atomLitF ((le_contextBound _).trans hctx) ts u x
               else ⊥).Realize v ↔ _
             rw [realize_ite_bot, realize_atomLitF]
@@ -458,7 +561,7 @@ theorem realize_litF (s : Bool) :
               exact Or.inr ⟨rfl, hal, hsk⟩
             · rintro (⟨h, -⟩ | ⟨h, hal, hsk⟩)
               · exact absurd h (by rintro ⟨⟩)
-              · obtain rfl : i = r.1 := Sum.inl_injective h
+              · obtain rfl : i = r.val := Sum.inl_injective h
                 exact ⟨⟨rfl, hsk⟩, hal⟩
           · obtain ⟨rfl⟩ := q
             change (if (s = false ∧ k = 0) ∨ (s = true ∧ k = 1) then eqTupF u x
@@ -560,103 +663,7 @@ theorem realize_litF (s : Bool) :
   | n, .all f, hctx, _, p, k, vt, u, x => by
       classical
       obtain ⟨⟨rfl⟩⟩ | q := p
-      · -- root clauses
-        rcases vt with i | ⟨m', ⟨⟨hq⟩⟩ | q'⟩
-        · refine iff_of_false
-            (id : ¬(⊥ : (L.sum Language.order).Formula γ).Realize v) ?_
-          rintro (⟨-, ⟨-, h, -⟩ | ⟨-, h, -⟩⟩ | ⟨-, ⟨-, h, -⟩ | ⟨-, h, -⟩⟩) <;>
-            exact absurd h (by rintro ⟨⟩)
-        · obtain rfl := hq
-          change (if k = 0 ∧ s = false then agreeF n u x ⊓ canonF n x
-            else if k = 1 ∧ s = true then eqTupF u x else ⊥).Realize v ↔ _
-          split_ifs with h1 h2
-          · obtain ⟨rfl, rfl⟩ := h1
-            rw [Formula.realize_inf, realize_agreeF, realize_canonF]
-            constructor
-            · rintro ⟨hag, hc⟩
-              exact Or.inl ⟨rfl, Or.inl ⟨rfl, rfl, hag, hc⟩⟩
-            · rintro (⟨-, ⟨-, -, hag, hc⟩ | ⟨hs, -⟩⟩ | ⟨hk, -⟩)
-              · exact ⟨hag, hc⟩
-              · exact absurd hs (by simp)
-              · exact absurd hk (by decide)
-          · obtain ⟨rfl, rfl⟩ := h2
-            rw [realize_eqTupF]
-            constructor
-            · intro he
-              exact Or.inr ⟨rfl, Or.inl ⟨rfl, rfl, he⟩⟩
-            · rintro (⟨hk, -⟩ | ⟨-, ⟨-, -, he⟩ | ⟨hs, -⟩⟩)
-              · exact absurd hk (by decide)
-              · exact he
-              · exact absurd hs (by simp)
-          · rw [Formula.realize_bot]
-            refine iff_of_false id ?_
-            rintro (⟨rfl, ⟨rfl, -⟩ | ⟨rfl, h, -⟩⟩ | ⟨rfl, ⟨rfl, -⟩ | ⟨rfl, h, -⟩⟩)
-            · exact h1 ⟨rfl, rfl⟩
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              exact absurd hm (by omega)
-            · exact h2 ⟨rfl, rfl⟩
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              exact absurd hm (by omega)
-        · have hsig := sigma_map_eq_iff
-            (fun m (q : NodeAt f m) => (Sum.inr q : NodeAt f.all m))
-            (fun m a b h => Sum.inr_injective h) q' (rootAt f)
-          have hroot : (Sum.inr ⟨m', Sum.inr q'⟩ :
-              B.ι ⊕ Σ m'', NodeAt f.all m'') =
-                Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩ ↔ isRootB f q' = true :=
-            ⟨fun h => (isRootB_iff f q').mpr (hsig.mp (Sum.inr_injective h)),
-             fun h => congrArg Sum.inr (hsig.mpr ((isRootB_iff f q').mp h))⟩
-          change (if isRootB f q' then
-              if k = 0 ∧ s = true then eqTupF u x
-              else if k = 1 ∧ s = false then agreeF n u x ⊓ canonF (n + 1) x
-              else ⊥
-            else ⊥).Realize v ↔ _
-          split_ifs with hr h1 h2
-          · obtain ⟨rfl, rfl⟩ := h1
-            rw [realize_eqTupF]
-            constructor
-            · intro he
-              exact Or.inl ⟨rfl, Or.inr ⟨rfl, hroot.mpr hr, he⟩⟩
-            · rintro (⟨-, ⟨hs, -⟩ | ⟨-, -, he⟩⟩ | ⟨hk, -⟩)
-              · exact absurd hs (by simp)
-              · exact he
-              · exact absurd hk (by decide)
-          · obtain ⟨rfl, rfl⟩ := h2
-            rw [Formula.realize_inf, realize_agreeF, realize_canonF]
-            constructor
-            · rintro ⟨hag, hc⟩
-              exact Or.inr ⟨rfl, Or.inr ⟨rfl, hroot.mpr hr, hag, hc⟩⟩
-            · rintro (⟨hk, -⟩ | ⟨-, ⟨hs, -⟩ | ⟨-, -, hag, hc⟩⟩)
-              · exact absurd hk (by decide)
-              · exact absurd hs (by simp)
-              · exact ⟨hag, hc⟩
-          · rw [Formula.realize_bot]
-            refine iff_of_false id ?_
-            rintro (⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, -, -⟩⟩ | ⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, -, -⟩⟩)
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              subst hm
-              exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
-            · exact h1 ⟨rfl, rfl⟩
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              subst hm
-              exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
-            · exact h2 ⟨rfl, rfl⟩
-          · rw [Formula.realize_bot]
-            refine iff_of_false id ?_
-            rintro (⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, h, -⟩⟩ | ⟨rfl, ⟨rfl, h, -⟩ | ⟨rfl, h, -⟩⟩)
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              subst hm
-              exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
-            · exact hr (hroot.mp h)
-            · have h' := Sum.inr_injective h
-              injection h' with hm h''
-              subst hm
-              exact absurd (eq_of_heq h'') (by rintro ⟨⟩)
-            · exact hr (hroot.mp h)
+      · exact realize_litF_all_root s f hctx k vt u x
       · -- subtree
         rcases vt with i | ⟨m', ⟨-⟩ | q'⟩
         · exact realize_litF s f hctx q k (Sum.inl i) u x

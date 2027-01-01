@@ -69,7 +69,7 @@ omit [AddMonoid ι] [GSemiring A] [GAlgebra R A] in
 theorem rangeLofDecompose_lof (i : ι) (a : A i) :
     rangeLofDecompose R A (lof R ι A i a) =
       lof R ι (fun i ↦ rangeLof R A i) i (rangeLofEquiv R A i a) := by
-  rw [rangeLofDecompose, toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [rangeLofDecompose, toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
 
 omit [GAlgebra R A] in
 theorem coeLinearMap_rangeLofDecompose (x : ⨁ i, A i) :

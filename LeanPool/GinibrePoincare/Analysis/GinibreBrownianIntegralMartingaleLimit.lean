@@ -55,7 +55,7 @@ theorem realMartingale_of_actual_L2_limits {Ω τ : Type*} [MeasurableSpace Ω] 
   refine ⟨hM,?_⟩
   intro s t hst
   let A := fun u : Lp ℝ 2 P => (condExpL2 ℝ ℝ (ℱ.le s) u : Lp ℝ 2 P)
-  have hA : Continuous A := continuous_subtype_val.comp (condExpL2 ℝ ℝ (ℱ.le s)).continuous
+  have hA : Continuous A := continuous_subtypeVal.comp (condExpL2 ℝ ℝ (ℱ.le s)).continuous
   have he (n : ℕ) : A ((hs n t).toLp (S n t)) = (hs n s).toLp (S n s) := by
     apply Lp.ext
     have hce := (hs n t).condExpL2_ae_eq_condExp (𝕜 := ℝ) (ℱ.le s)

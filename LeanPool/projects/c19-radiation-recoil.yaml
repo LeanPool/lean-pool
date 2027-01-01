@@ -1,0 +1,63 @@
+slug: c19-radiation-recoil
+title: Live-slab recoil and axial momentum balance on a cubic lattice
+summary: A prepared light pulse produces two signed phase-charge displacements on a live slab. The exact
+  C19 planar update gives an axial momentum balance with interface stress and two translation remainders.
+  Matched dark and optical-only controls split the budget into matter, transverse light, and longitudinal
+  regulator contributions. In the first two updates across a five-plane window, the transverse loss exceeds
+  the material gain. The whole-pulse balance after optical clearance remains open.
+branch: mathematical physics
+entry_module: LeanPool.C19RadiationRecoil
+authors:
+- G. D. Partin
+source:
+  title: LeanRadiationPressureDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanRadiationPressureDerivation/tree/82f7d0f0da6f9a3c935c184cb531a795aafa9206
+  github_repo: gpartin/LeanRadiationPressureDerivation
+  commit: 82f7d0f0da6f9a3c935c184cb531a795aafa9206
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean formalization,
+  verification, and downstream port.
+main_declarations:
+- RadiationPressure.recoil_experiment
+- RadiationPressure.Wide.first_interval_on_nine
+- RadiationPressure.Wide.next_interval_controls
+- RadiationPressure.Wide.followup_not_cleared_at_one_percent
+- StressEnergy.Momentum.native_ring_momentum_balance
+- RadiationPressure.Impulse.matched_impulse_over_window
+- RadiationPressure.Impulse.front_impulse_mismatch
+main_results:
+- declaration: RadiationPressure.recoil_experiment
+  informal: On the prepared planar slab, the incoming pulse gives a strictly positive normalized first
+    charge-moment displacement. The mirrored pulse gives its negative, the matched no-pulse experiment
+    gives zero, and the same-mask opposite phase advance gives a negative displacement. Over 99 percent
+    of the conserved material phase charge remains on the original plane.
+- declaration: RadiationPressure.Wide.first_interval_on_nine
+  informal: The first displacement on the nine-plane history equals the proved first recoil on the original
+    planar preparation.
+- declaration: RadiationPressure.Wide.next_interval_controls
+  informal: The same nine-plane history has a strictly forward displacement in the next interval. The
+    mirrored preparation gives the negative displacement, and the matched no-pulse preparation gives zero.
+- declaration: RadiationPressure.Wide.followup_not_cleared_at_one_percent
+  informal: During the second forward interval, incoming transverse optical spring flow at the original
+    slab plane exceeds one percent of the previous two intervals combined. The interval does not meet
+    this clearance criterion.
+- declaration: StressEnergy.Momentum.native_ring_momentum_balance
+  informal: Axial interface stresses cancel on a periodic planar quotient. The two native translation
+    remainders determine the change of the total centered momentum.
+- declaration: RadiationPressure.Impulse.matched_impulse_over_window
+  informal: The three matched momentum changes sum to the accumulated native translation remainder.
+- declaration: RadiationPressure.Impulse.front_impulse_mismatch
+  informal: The transverse momentum loss exceeds the positive material momentum gain in the original early
+    five-plane window, in common lattice units.
+tags:
+- mathematical-physics
+- maxwell-equations
+- waves
+- lattice-field-theory
+msc:
+- 78A25
+- 81T25

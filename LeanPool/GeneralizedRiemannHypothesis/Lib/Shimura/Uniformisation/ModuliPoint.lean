@@ -53,7 +53,7 @@ lemma exists_nsmul_adelicTorsion_eq_zero [Finite n] :
 omit [Fintype n] in
 lemma isOpen_preimage_torsionClass [Finite n] s : IsOpen (@torsionClass E _ _ n ⁻¹' s) := by
   let _ := Fintype.ofFinite n
-  exact (discreteTopology (isOpen_set_pi (by simp) fun _ _ ↦ isOpen_Ô)).1.le s ⟨⟩
+  exact (discreteTopology (isOpen_set_pi (by simp) fun _ _ ↦ isOpen_Ô)).eq_bot.le s ⟨⟩
 
 lemma torsionClass_mulVec_eq_zero {h : Matrix n n _} : (∀ i j, h i j ∈ Ô E) → torsionClass x = 0 →
   torsionClass (h *ᵥ x) = 0 := by simp_all [mulVec_apply_eq_sum, sum_mem, mul_mem]
@@ -90,7 +90,7 @@ coordinate. -/
 /-- The coordinates in the adelic frame g: the E-linear map y ↦ g⁻¹y from Eⁿ to n-tuples of finite
 adeles. -/
 noncomputable def frameCoords :=
-  g⁻¹.1.mulVecLin.restrictScalars E ∘ₗ (Algebra.linearMap ..).compLeft n
+  g⁻¹.val.mulVecLin.restrictScalars E ∘ₗ (Algebra.linearMap ..).compLeft n
 
 /-- The O_E-linear map sending y in Eⁿ to the class of the adelic vector g⁻¹y in the torsion
 module (𝔸_f/Ô)ⁿ. -/
@@ -123,7 +123,7 @@ noncomputable def ModuliPoint.act (a : ModuliPoint E n ν) (g : GUPlus E n) (α 
   ModuliPoint E n ν := { a with
     x := a.x * g
     P i := cmEmbedding (α i).val • a.P i
-    isSignedFrame := by simpa [ratConj] using a.isSignedFrame.mul (1 : GL n E) g.2.1 }
+    isSignedFrame := by simpa [ratConj] using a.isSignedFrame.mul (1 : GL n E) g.property.1 }
 
 /-- z is an isomorphism from (x, ℓ, P) to (x', ℓ', P') at level K: x'⁻¹zx ∈ K, zℓz⁻¹ = ℓ' at v₀,
 zP_i ≡ P'_i modulo Eⁿ ∩ x'Ôⁿ. -/

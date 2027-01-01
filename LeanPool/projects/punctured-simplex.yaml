@@ -1,0 +1,48 @@
+slug: punctured-simplex
+title: Farthest cosets of punctured binary simplex codes
+summary: A binary linear code of dimension r ≥ 15 and length 2^r − k with distinct nonzero coordinate
+  functionals has covering radius 2^(r−1) − k for 1 ≤ k ≤ r. For k < r exactly one coset attains the
+  radius. At k = r the missing nonzero functionals determine which of three counts occurs. All three
+  are attained in every such dimension as the deleted set varies.
+branch: coding theory
+entry_module: LeanPool.PuncturedSimplex
+authors:
+- Ranbaixin
+source:
+  title: Farthest cosets of punctured binary simplex codes
+  authors:
+  - Ranbaixin
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70fca29421f52ee555c1182f27f834a3fc81eaaf
+  github_repo: Ranbaixin/three-weight-code-involutions
+  commit: 70fca29421f52ee555c1182f27f834a3fc81eaaf
+license: MIT
+status: verified
+provenance: AI
+provenance_note: Ranbaixin maintains the project. OpenAI Codex developed the Lean proofs and verification
+  material, prepared the source edition and separately reviewed the mathematics and the source mapping.
+  OpenAI Codex also prepared this adaptation. The wider project used DeepSeek and MiMo for earlier
+  exploration and checks. No model output serves as an axiom.
+main_declarations:
+- PuncturedSimplex.exact_counts
+- PuncturedSimplex.check_spectrum
+main_results:
+- declaration: PuncturedSimplex.exact_counts
+  informal: Let C be a binary linear code of dimension r ≥ 15 and length N − k, where N = 2^r and
+    1 ≤ k ≤ r. Assume that its coordinate functionals are nonzero and pairwise distinct. The covering
+    radius is N/2 − k. In fixed coordinates there are m farthest cosets and Nm farthest words. Write
+    Q = N/4 and let T consist of the missing nonzero functionals. For k = r, m is 1 + 5Q if T is linearly
+    independent and 1 + 3Q² if its span has dimension r − 2 and its sum is zero. In all other cases
+    m is 1.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/70fca29421f52ee555c1182f27f834a3fc81eaaf/Solution.lean#L22
+- declaration: PuncturedSimplex.check_spectrum
+  informal: Fix a finite binary vector space of dimension r ≥ 15. Delete zero and a set T of r − 1
+    nonzero vectors. Evaluate all linear forms on the remaining vectors. As T varies, the possible
+    counts of cosets of minimum weight 2^(r−1) − r are exactly 1, 1 + 5Q and 1 + 3Q², where Q = 2^(r−2).
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/70fca29421f52ee555c1182f27f834a3fc81eaaf/Solution.lean#L63
+tags:
+- coding-theory
+- binary-linear-codes
+- covering-radius
+- walsh-transform
+msc:
+- 94B05

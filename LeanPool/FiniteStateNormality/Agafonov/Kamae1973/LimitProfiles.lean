@@ -82,7 +82,7 @@ private theorem exists_coordinatewise_subseq {C : Type*} [Finite C]
         Tendsto (fun k => u (φ k) ⟨n, w⟩) atTop (nhds (v ⟨n, w⟩)) := by
       have h := (tendsto_pi_nhds.1 hv) ⟨n, w⟩
       simpa [Function.comp_apply] using h
-    have hval := (continuous_subtype_val.tendsto (v ⟨n, w⟩)).comp hvcoord
+    have hval := (continuous_subtypeVal.tendsto (v ⟨n, w⟩)).comp hvcoord
     change Tendsto (Subtype.val ∘ fun k => u (φ k) ⟨n, w⟩) atTop
       (nhds (v ⟨n, w⟩ : ℝ))
     exact hval

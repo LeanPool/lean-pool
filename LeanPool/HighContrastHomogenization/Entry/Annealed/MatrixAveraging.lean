@@ -248,7 +248,7 @@ theorem average_eq_sum_class_averages {ι κ M : Type*} [Fintype κ]
   by_cases hc : Z.filter (fun z => col z = c) = ∅
   · simp only [hc, Finset.card_empty, Nat.cast_zero, Finset.sum_empty, smul_zero]
   · have hn : (((Z.filter (fun z => col z = c)).card : ℝ)) ≠ 0 := by
-      exact_mod_cast Finset.card_ne_zero.mpr (Finset.nonempty_iff_ne_empty.mpr hc)
+      exact_mod_cast Finset.card_ne_zero.mpr (Finset.ne_empty_iff_nonempty.mp hc)
     rw [smul_smul]
     congr 1
     field_simp

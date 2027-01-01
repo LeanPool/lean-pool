@@ -125,7 +125,7 @@ private theorem upper_zero_sqrt_coefficients (μ : PtNorm 1) (mode : ScPenaltyCh
       refine ⟨M, 0, funext fun s => ?_⟩
       simp only [upperPenalty, scPenSym, zero_mul, add_zero]
   | asymm δ =>
-      refine ⟨wQ * (μ.1 (pt2 0 1) - δ), -(wQ * ((if i = 0 then 1 else -1) * p)),
+      refine ⟨wQ * (μ.val (pt2 0 1) - δ), -(wQ * ((if i = 0 then 1 else -1) * p)),
         funext fun s => ?_⟩
       simp only [upperPenalty, scPenAsym]
       ring

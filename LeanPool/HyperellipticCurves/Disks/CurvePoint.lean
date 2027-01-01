@@ -139,7 +139,7 @@ def equivOption : CurvePoint K f ≃ Option {p : K × K // p.2 ^ 2 = f.eval p.1}
     | affine x y h => some ⟨(x, y), h⟩
     | infinity => none
   invFun
-    | some p => affine p.1.1 p.1.2 p.2
+    | some p => affine p.val.1 p.val.2 p.property
     | none => infinity
   left_inv := by rintro (⟨x, y, h⟩ | -) <;> rfl
   right_inv := by rintro (- | ⟨⟨x, y⟩, h⟩) <;> rfl

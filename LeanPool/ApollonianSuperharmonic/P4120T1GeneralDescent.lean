@@ -1223,9 +1223,9 @@ private theorem parent_matches_owner :
             p = (0, false) ∧ q = (0, true))) → (Disjoint (cert.P p.1 p.2).cells (cert.P q.1
             q.2).cells))) → (((cert.P 0 true).cells ∩ (cert.P 0 false).cells = cert.O.cells) → (
         let parentCellIndex : BoundaryParents → Fin 4 := fun p =>
-          Classical.choose (parent_boundary_incident_cell p.1.1 p.1.2 p.2)
-        (∀ (p : BoundaryParents), LatticeVertexIncidentCell x (parentCellIndex p) ∈ (cert.P p.1.1
-            p.1.2).cells) → (∀ (p : BoundaryParents), (p.1 ≠ (0, true)) → (p.1 = parentOfLabel
+          Classical.choose (parent_boundary_incident_cell p.val.1 p.val.2 p.property)
+        (∀ (p : BoundaryParents), LatticeVertexIncidentCell x (parentCellIndex p) ∈ (cert.P p.val.1
+            p.val.2).cells) → (∀ (p : BoundaryParents), (p.val ≠ (0, true)) → (p.val = parentOfLabel
             (owner (parentCellIndex p)).label)))))) ) := by
   classical
   intro q cfg C T cert x cells modified_cell_owner owner owner_spec parent_boundary_incident_cell
@@ -1233,15 +1233,15 @@ private theorem parent_matches_owner :
       parentCellIndex_spec p hp
   let j := parentCellIndex p
   let c := LatticeVertexIncidentCell x j
-  have hcP : c ∈ (cert.P p.1.1 p.1.2).cells := parentCellIndex_spec p
+  have hcP : c ∈ (cert.P p.val.1 p.val.2).cells := parentCellIndex_spec p
   have hcM : c ∈ (cert.modified.tile (owner j)).cells := (owner_spec j).2.2
   have hm := modified_cell_parent (owner j) (owner_spec j).1
     (owner_spec j).2.1 c hcM
   let r := parentOfLabel (owner j).label
-  by_cases hpr : p.1 = r
+  by_cases hpr : p.val = r
   · exact hpr
-  · have hexception : ¬ (p.1 = (0, true) ∧ r = (0, false) ∨
-        p.1 = (0, false) ∧ r = (0, true)) := by
+  · have hexception : ¬ (p.val = (0, true) ∧ r = (0, false) ∨
+        p.val = (0, false) ∧ r = (0, true)) := by
       intro hbad
       rcases hbad with hbad | hbad
       · exact hp hbad.1
@@ -1259,7 +1259,7 @@ private theorem parent_matches_owner :
           rw [← hAB]
           exact hcBoth
         exact hm.2 hmlabel hcO
-    have hdisj := original_disjoint p.1 r hpr hexception
+    have hdisj := original_disjoint p.val r hpr hexception
     exact False.elim ((Finset.disjoint_left.mp hdisj) hcP hm.1)
 
 private theorem parentMap_injective :
@@ -1290,12 +1290,12 @@ private theorem parentMap_injective :
           | .E => (2, true)
           | .F => (2, false)
         let parentCellIndex : BoundaryParents → Fin 4 := fun p =>
-          Classical.choose (parent_boundary_incident_cell p.1.1 p.1.2 p.2)
-        (∀ (p : BoundaryParents), (p.1 ≠ (0, true)) → (p.1 = parentOfLabel (owner
+          Classical.choose (parent_boundary_incident_cell p.val.1 p.val.2 p.property)
+        (∀ (p : BoundaryParents), (p.val ≠ (0, true)) → (p.val = parentOfLabel (owner
             (parentCellIndex p)).label)) → (
         let ModOwner := {m : PeriodicSubtileIndex // m ∈ modifiedOwners}
         let parentMap : BoundaryParents → Sum ModOwner Unit := fun p =>
-          if p.1 = (0, true) then Sum.inr Unit.unit
+          if p.val = (0, true) then Sum.inr Unit.unit
           else
             let j := parentCellIndex p
             Sum.inl ⟨owner j, Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩⟩
@@ -1304,13 +1304,13 @@ private theorem parentMap_injective :
   intro q cfg C T cert x cells modified_cell_owner owner parent_boundary_incident_cell
       modifiedOwners j BoundaryParents parentOfLabel parentCellIndex parent_matches_owner
       ModOwner parentMap p q hpq
-  by_cases hp : p.1 = (0, true)
-  · have hq : q.1 = (0, true) := by
+  by_cases hp : p.val = (0, true)
+  · have hq : q.val = (0, true) := by
       by_contra hq
       simp [parentMap, hp, hq] at hpq
     apply Subtype.ext
     exact hp.trans hq.symm
-  · by_cases hq : q.1 = (0, true)
+  · by_cases hq : q.val = (0, true)
     · simp [parentMap, hp, hq] at hpq
     · have heq : owner (parentCellIndex p) =
           owner (parentCellIndex q) := by
@@ -1324,10 +1324,10 @@ private theorem parentMap_injective :
         exact congrArg Subtype.val hsub
       apply Subtype.ext
       calc
-        p.1 = parentOfLabel (owner (parentCellIndex p)).label :=
+        p.val = parentOfLabel (owner (parentCellIndex p)).label :=
           parent_matches_owner p hp
         _ = parentOfLabel (owner (parentCellIndex q)).label := by rw [heq]
-        _ = q.1 := (parent_matches_owner q hq).symm
+        _ = q.val := (parent_matches_owner q hq).symm
 
 private theorem hupper :
     (by
@@ -1350,10 +1350,10 @@ private theorem hupper :
         let BoundaryParents := {a : Fin 3 × Bool //
           x ∈ BoundaryFootprintVertices (cert.P a.1 a.2)};
         let parentCellIndex : BoundaryParents → Fin 4 := fun p =>
-          Classical.choose (parent_boundary_incident_cell p.1.1 p.1.2 p.2);
+          Classical.choose (parent_boundary_incident_cell p.val.1 p.val.2 p.property);
         let ModOwner := {m : PeriodicSubtileIndex // m ∈ modifiedOwners};
         let parentMap : BoundaryParents → Sum ModOwner Unit := fun p =>
-          if p.1 = (0, true) then Sum.inr Unit.unit
+          if p.val = (0, true) then Sum.inr Unit.unit
           else
             let j := parentCellIndex p
             Sum.inl ⟨owner j, Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩⟩;
@@ -1504,11 +1504,11 @@ theorem P4120T1GeneralDescent
       | (2, false) => .F
     have parent_label_roundtrip := GeneralDescentGeometry.parent_label_roundtrip
     let parentCellIndex : BoundaryParents → Fin 4 := fun p =>
-      Classical.choose (parent_boundary_incident_cell p.1.1 p.1.2 p.2)
+      Classical.choose (parent_boundary_incident_cell p.val.1 p.val.2 p.property)
     have parentCellIndex_spec (p : BoundaryParents) :
         LatticeVertexIncidentCell x (parentCellIndex p) ∈
-          (cert.P p.1.1 p.1.2).cells :=
-      Classical.choose_spec (parent_boundary_incident_cell p.1.1 p.1.2 p.2)
+          (cert.P p.val.1 p.val.2).cells :=
+      Classical.choose_spec (parent_boundary_incident_cell p.val.1 p.val.2 p.property)
     have hbound : Nat.card BoundaryParents ≤ 4  := GeneralDescentGeometry.hbound q cfg C T cert x
         cells modified_cell_owner
         (GeneralDescentGeometry.modifiedOwnerCard q cfg C T cert x cells modified_cell_owner

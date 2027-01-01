@@ -382,8 +382,8 @@ theorem targetSeed_assignment_coeff (hJ : J ≠ 0) (r : ℕ) (z : ℂ)
   · rw [ite_eq_left he, Finset.sum_eq_single e]
     · simp
     · intro f _ hfe
-      have hfm : assignment r f ≠ assignment r e :=
-        fun h => hfe (assignment_injective r h)
+      have hfm : assignment r e ≠ assignment r f :=
+        fun h => hfe (assignment_injective r h.symm)
       simp [MvPolynomial.coeff_monomial, hfm]
     · simp [matchingAssignments, he]
   · rw [ite_eq_right he]
@@ -393,8 +393,8 @@ theorem targetSeed_assignment_coeff (hJ : J ≠ 0) (r : ℕ) (z : ℂ)
       intro h
       subst f
       exact he (Finset.mem_filter.mp hf).2
-    have hfm : assignment r f ≠ assignment r e :=
-      fun h => hfe (assignment_injective r h)
+    have hfm : assignment r e ≠ assignment r f :=
+      fun h => hfe (assignment_injective r h.symm)
     simp [MvPolynomial.coeff_monomial, hfm]
 
 private lemma form_sum_left {ι : Type*} (s : Finset ι) (p : ι → Poly V) (q : Poly V) :
@@ -459,7 +459,7 @@ theorem targetPhi_eq_source :
       vacuum ((witnessReverse * targetReverse G F J U) *
         (targetOp G F J U * witnessOp)) := by
   simp only [targetPhi, targetPhiOp, vacuum, LinearMap.smul_apply,
-    MvPolynomial.coeff_smul, smul_eq_mul, targetInvariant, targetSeedReverse, targetSeed]
+    AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, targetInvariant, targetSeedReverse, targetSeed]
 
 theorem targetPhi_eq_factorial_source :
     targetPhi G F J U =

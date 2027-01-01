@@ -162,8 +162,9 @@ theorem theorem21Topology : Theorem21TopologyStatement.{0} := by
   classical
   intro S _ hS _
   have : T2Space S := hS.2.1
-  have hpar : ∀ C : cuffs S, Nonempty (Circle ≃ₜ C.1) := fun C ↦ (cuff_statement S hS).2.2 C.1 C.2
-  let par : ∀ C : cuffs S, Circle ≃ₜ C.1 := fun C ↦ (hpar C).some
+  have hpar : ∀ C : cuffs S, Nonempty (Circle ≃ₜ C.val) :=
+      fun C ↦ (cuff_statement S hS).2.2 C.val C.property
+  let par : ∀ C : cuffs S, Circle ≃ₜ C.val := fun C ↦ (hpar C).some
   let Φ := stdFrame par hS
   refine ⟨Φ, fun Γ hΓ ↦ ?_⟩
   obtain ⟨h, hm, hedge⟩ := exists_move par hS Γ

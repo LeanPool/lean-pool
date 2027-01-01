@@ -201,7 +201,7 @@ private theorem apCells_mul_max_width (c : ApertureChart) (t₀ : ℝ) :
       field_simp
 
 private theorem apCells_Q_le_width (μ : PtNorm 1) (c : ApertureChart) :
-    c.Q ≤ μ.1 (pt2 0 1) * c.width μ := by
+    c.Q ≤ μ.val (pt2 0 1) * c.width μ := by
   obtain ⟨hu, heq⟩ := symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)
   change 0 < c.widthSlope μ at hu
   change secondDiff μ c.slope (c.widthSlope μ) = c.Q / c.length at heq
@@ -216,16 +216,9 @@ private theorem apCells_squeeze_rpow {n f : ℕ → ℝ} (hn : Tendsto n atTop a
   have h := ((tendsto_rpow_neg_atTop hp).comp hn).const_mul K
   exact squeeze_zero' h₀ hle (by simpa only [mul_zero, Function.comp_apply] using h)
 
-/-- Record asymptotics and the estimates needed to use polynomially many strip comparisons. -/
-theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
-      [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
-    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
-    (hG : ∀ v : ℝ, |v| ≤ r →
-      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
-        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
+/-- The conclusion of `apertureRecord_sizes_of_bounds`. -/
+private abbrev ApertureRecordSizesOfBoundsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (t₀ : ℝ) (b₀ δ : ℝ) : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∀ (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j),
       let c := S.chart hQ
       Tendsto (fun j => S.x j / S.n j) atTop (𝓝 0) ∧
@@ -241,7 +234,21 @@ theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasu
         |(c j).secant μ - b₀| + (c j).Q / (c j).width μ ≤
           C * (|(c j).slope - t₀| + (c j).widthSlope μ) ^ δ) ∧
       (BddAbove (Set.range S.x) → ∃ σ : ℝ, 0 < σ ∧ ∀ᶠ j in atTop,
-        |(c j).slope - t₀| + (c j).widthSlope μ ≤ (c j).length ^ (-σ)) := by
+        |(c j).slope - t₀| + (c j).widthSlope μ ≤ (c j).length ^ (-σ))
+
+/-- The proof of `apertureRecord_sizes_of_bounds`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem apertureRecord_sizes_of_bounds_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1) (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ)
+    (hδ₁ : δ ≤ 1) (hr : 0 < r)
+    (hG : ∀ v : ℝ, |v| ≤ r →
+      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
+    ApertureRecordSizesOfBoundsConclusion P μ t₀ b₀ δ := by
+  unfold ApertureRecordSizesOfBoundsConclusion
   have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨A₀, _, htrial⟩ := exists_apertureA_le F hW
   obtain ⟨K, hK, hmeasure⟩ := exists_measure_le_of_lt F hW (1 / 3) (by norm_num)
@@ -377,10 +384,10 @@ theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasu
       _ ≤ (c j).Q := le_add_of_nonneg_right
         (mul_nonneg (mul_nonneg (Real.rpow_nonneg (hn₀ j).le _) (Real.rpow_nonneg (abs_nonneg _) _))
           (Real.rpow_nonneg (hz j).le _))
-  have hVertical : 0 < μ.1 (pt2 0 1) := by
+  have hVertical : 0 < μ.val (pt2 0 1) := by
     refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
     intro h
-    have hz' := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+    have hz' := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
     change (1 : ℝ) = 0 at hz'
     exact one_ne_zero hz'
   have hwlim : Tendsto (fun j => (c j).width μ) atTop atTop := by
@@ -428,5 +435,34 @@ theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasu
     _ ≤ n j ^ ((1 : ℝ) / 72) * n j ^ (-((1 : ℝ) / 36)) :=
       mul_le_mul_of_nonneg_right hj (Real.rpow_nonneg (hn₀ j).le _)
     _ = _ := by rw [← Real.rpow_add (hn₀ j)]; norm_num
+
+/-- Record asymptotics and the estimates needed to use polynomially many strip comparisons. -/
+theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
+      [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
+    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
+    (hG : ∀ v : ℝ, |v| ≤ r →
+      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j),
+      let c := S.chart hQ
+      Tendsto (fun j => S.x j / S.n j) atTop (𝓝 0) ∧
+      Tendsto (fun j => (c j).Q / (c j).length) atTop (𝓝 0) ∧
+      Tendsto (fun j => (c j).slope) atTop (𝓝 t₀) ∧
+      Tendsto (fun j => (c j).Q) atTop atTop ∧
+      Tendsto (fun j => (c j).width μ) atTop atTop ∧
+      Tendsto (fun j => (c j).widthSlope μ) atTop (𝓝 0) ∧
+      Tendsto (fun j => (c j).width μ / (c j).Q ^ 2) atTop (𝓝 0) ∧
+      (∀ᶠ j in atTop,
+        let W := max (Real.sqrt ((c j).length * (c j).Q)) ((c j).length * |(c j).slope - t₀|)
+        (c j).width μ ≤ C * W ∧
+        |(c j).secant μ - b₀| + (c j).Q / (c j).width μ ≤
+          C * (|(c j).slope - t₀| + (c j).widthSlope μ) ^ δ) ∧
+      (BddAbove (Set.range S.x) → ∃ σ : ℝ, 0 < σ ∧ ∀ᶠ j in atTop,
+        |(c j).slope - t₀| + (c j).widthSlope μ ≤ (c j).length ^ (-σ)) :=
+  apertureRecord_sizes_of_bounds_core F hexp hzero P hP μ hμ t₀ _ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁
+    hr hG
 
 end FPPLattice

@@ -280,7 +280,7 @@ theorem inv_lambdaSq_le_of_mem_goodLocalEvent_ae (M : ABKModel d) {Ccg : ℝ}
   filter_upwards [cubeLowerEllipticity_ae_eq_literal M Q n (1 / 8) (by norm_num)
     exponentTwo] with omega hae homega
   have hsig : (0 : ℝ) < ((Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Annealed.sigmaBar M (n - 1)).2
+    (Annealed.sigmaBar M (n - 1)).property
   have hclause := ((mem_goodLocalEvent_iff M Ccg Q n omega).1 homega).2
   rw [goodLocalThreshold, scaleGapPos_eq_zero_of_le hn] at hclause
   rw [show (-(1 / 2 : ℝ) * 0) = 0 by ring, show (-(1 / 4 : ℝ) * 0) = 0 by ring,
@@ -338,7 +338,7 @@ theorem lambda_gate_chain (d : ℕ) :
   refine ⟨C, hC0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE Ccg hCcg Q n L hnL hnQ hnm0
   let : NeZero d := neZero_of_model_lambdaGate M
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hgamma1 : M.gamma ≤ 1 := by
     have hinv : ((E : ℝ))⁻¹ ≤ 1 := by rw [inv_le_one₀ hE0]; exact hE1
@@ -353,8 +353,8 @@ theorem lambda_gate_chain (d : ℕ) :
     simpa using hgamma1
   have hratio := hshort hgap
   have hsigp : (0 : ℝ) < ((Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Annealed.sigmaBar M (n - 1)).2
-  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).2
+    (Annealed.sigmaBar M (n - 1)).property
+  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).property
   have hpass : ((Annealed.sigmaBar M (n - 1) : ℝ))⁻¹ ≤
       12 * ((Annealed.sigmaBar M n : ℝ))⁻¹ := by
     have hstep := mul_le_mul_of_nonneg_right hratio (inv_nonneg.2 hsign.le)
@@ -548,7 +548,7 @@ theorem inv_sq_sigmaBar_mul_three_zpow_le_prefactor (M : ABKModel d) {m0 : ℤ}
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   set j : ℤ := l - (h : ℤ) - 1 with hjdef
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M j : ℝ) := (Annealed.sigmaBar M j).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M j : ℝ) := (Annealed.sigmaBar M j).property
   -- the proved one-scale inversion `Multiscale.sigmaBar_inv_le_growth_branch`
   have hinv0 : ((Annealed.sigmaBar M j : ℝ))⁻¹ ^ 2 ≤
       4 * (Disorder.cstar M)⁻¹ * M.gamma *
@@ -610,7 +610,7 @@ theorem vecNormSq_inverseSqrtLoad_eq (sigma : Observable.PositiveScalar)
     (v : Vec d) :
     vecNormSq (Observable.inverseSqrtLoad sigma v) = (sigma : ℝ)⁻¹ * vecNormSq v := by
   rw [Observable.inverseSqrtLoad, vecNormSq_smul, ← Real.sqrt_inv,
-    Real.sq_sqrt (inv_nonneg.mpr sigma.2.le)]
+    Real.sq_sqrt (inv_nonneg.mpr sigma.property.le)]
 
 /-- `shom^{-1/2} v . shom^{1/2} v = |v|^2`: the manuscript's paired loading is
 normalized. -/
@@ -618,7 +618,7 @@ theorem vecDot_inverseSqrtLoad_sqrtLoad (sigma : Observable.PositiveScalar)
     (v : Vec d) :
     vecDot (Observable.inverseSqrtLoad sigma v) (Observable.sqrtLoad sigma v) =
       vecNormSq v := by
-  have hs : (0 : ℝ) < Real.sqrt (sigma : ℝ) := Real.sqrt_pos.2 sigma.2
+  have hs : (0 : ℝ) < Real.sqrt (sigma : ℝ) := Real.sqrt_pos.2 sigma.property
   rw [Observable.inverseSqrtLoad, Observable.sqrtLoad, vecDot_smul_left,
     vecDot_smul_right, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt hs), one_mul]
   rfl

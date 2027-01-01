@@ -268,6 +268,20 @@ def locallyFiniteSingularBoundary (n : ℕ) :
   map_smul' a c := Subtype.ext
     ((locallyFiniteSingularBoundaryFunction_properties R X n).2.2 a c)
 
+-- Single original simplices define locally finite coefficient functions.
+open scoped Classical in
+private theorem isLocallyFiniteSingularChain_single (k : ℕ) (σ : (S).obj (op ⦋k⦌)) (a : R) :
+    IsLocallyFiniteSingularChain R X k (Pi.single (M := fun _ ↦ R) σ a) := by
+  classical
+  have hsupport : (Function.support (Pi.single (M := fun _ ↦ R) σ a)).Finite := by
+    refine (Set.finite_singleton σ).subset ?_
+    intro τ hτ
+    by_contra h
+    have hne : τ ≠ σ := h
+    exact hτ (by simp [hne])
+  let : Fintype {τ : (S).obj (op ⦋k⦌) // Pi.single (M := fun _ ↦ R) σ a τ ≠ 0} := hsupport.fintype
+  exact locallyFinite_of_finite _
+
 /-- The two alternating-face boundaries cancel on every original locally finite chain. -/
 theorem locallyFiniteSingularBoundary_comp (n : ℕ) :
     ModuleCat.ofHom (locallyFiniteSingularBoundary R X (n + 1)) ≫
@@ -280,20 +294,10 @@ theorem locallyFiniteSingularBoundary_comp (n : ℕ) :
   cancellation. Boundary locality twice transfers that identity back to
   the original target coefficient, without interchanging infinite sums. -/
   classical
-  -- Single original simplices define locally finite coefficient functions.
-  have hsingle (k : ℕ) (σ : (S).obj (op ⦋k⦌)) (a : R) :
-      IsLocallyFiniteSingularChain R X k (Pi.single (M := fun _ ↦ R) σ a) := by
-    have hsupport : (Function.support (Pi.single (M := fun _ ↦ R) σ a)).Finite := by
-      refine (Set.finite_singleton σ).subset ?_
-      intro τ hτ
-      by_contra h
-      have hne : τ ≠ σ := h
-      exact hτ (by simp [hne])
-    let : Fintype {τ : (S).obj (op ⦋k⦌) // Pi.single (M := fun _ ↦ R) σ a τ ≠ 0} := hsupport.fintype
-    exact locallyFinite_of_finite _
   let single (k : ℕ) (σ : (S).obj (op ⦋k⦌)) :
       R →ₗ[R] locallyFiniteSingularChainModule R X k :=
-    { toFun := fun a ↦ ⟨Pi.single (M := fun _ ↦ R) σ a, hsingle k σ a⟩
+    { toFun := fun a ↦ ⟨Pi.single (M := fun _ ↦ R) σ a,
+        isLocallyFiniteSingularChain_single R X k σ a⟩
       map_add' := by
         intro a b
         apply Subtype.ext
@@ -546,7 +550,7 @@ private theorem relativeSingularChainsProjection_generator_eq_zero
   let σA : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌) :=
     (TopCat.toSSetObjEquiv (TopCat.of A) (op ⦋k⦌)).symm
       ⟨fun z ↦ ⟨σmap z, hmap z⟩, σmap.continuous.subtype_mk _⟩
-  let inc : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hσ : (TopCat.toSSet.map (TopCat.ofHom inc)).app (op ⦋k⦌) σA = σ := by
     apply (TopCat.toSSetObjEquiv (TopCat.of X) (op ⦋k⦌)).injective
     ext z
@@ -585,20 +589,10 @@ theorem locallyFiniteSingularChainRestriction_comm (K : Compacts X) (i j : ℕ) 
   face sums are exactly both displayed composites. Absolute truncation is
   not asserted to be a chain map; the original quotient is essential. -/
   classical
-  -- Single original simplices define locally finite coefficient functions.
-  have hsingle (k : ℕ) (σ : (S).obj (op ⦋k⦌)) (a : R) :
-      IsLocallyFiniteSingularChain R X k (Pi.single (M := fun _ ↦ R) σ a) := by
-    have hsupport : (Function.support (Pi.single (M := fun _ ↦ R) σ a)).Finite := by
-      refine (Set.finite_singleton σ).subset ?_
-      intro τ hτ
-      by_contra h
-      have hne : τ ≠ σ := h
-      exact hτ (by simp [hne])
-    let : Fintype {τ : (S).obj (op ⦋k⦌) // Pi.single (M := fun _ ↦ R) σ a τ ≠ 0} := hsupport.fintype
-    exact locallyFinite_of_finite _
   let single (k : ℕ) (σ : (S).obj (op ⦋k⦌)) :
       R →ₗ[R] locallyFiniteSingularChainModule R X k :=
-    { toFun := fun a ↦ ⟨Pi.single (M := fun _ ↦ R) σ a, hsingle k σ a⟩
+    { toFun := fun a ↦ ⟨Pi.single (M := fun _ ↦ R) σ a,
+        isLocallyFiniteSingularChain_single R X k σ a⟩
       map_add' := by
         intro a b
         apply Subtype.ext

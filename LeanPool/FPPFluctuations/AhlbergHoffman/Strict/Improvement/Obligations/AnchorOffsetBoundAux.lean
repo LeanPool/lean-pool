@@ -58,22 +58,22 @@ potentials.
 -/
 theorem leg_majorant (π : RoadPair P g n) (B : ℝ) (b : Bool) (x : World π.U Unit)
     (hfinite : boxDeficit μ n B x.1 ≠ ∞)
-    (hbox : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy b) x).1.2 u →
-      (copyWalk π (referenceCopy b) x).1.2 u ≤ 1 →
+    (hbox : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy b) x).val.2 u →
+      (copyWalk π (referenceCopy b) x).val.2 u ≤ 1 →
       ∀ i : Fin 2, |walkPoint (copyWalk π (referenceCopy b) x) u i - (0 : Plane) i| ≤ B * (n : ℝ))
-    (a b' : ℝ) (ha : -1 < (copyWalk π (referenceCopy b) x).1.2 a ∧
-      (copyWalk π (referenceCopy b) x).1.2 a < 1)
-    (hb : -1 < (copyWalk π (referenceCopy b) x).1.2 b' ∧
-      (copyWalk π (referenceCopy b) x).1.2 b' < 1) :
+    (a b' : ℝ) (ha : -1 < (copyWalk π (referenceCopy b) x).val.2 a ∧
+      (copyWalk π (referenceCopy b) x).val.2 a < 1)
+    (hb : -1 < (copyWalk π (referenceCopy b) x).val.2 b' ∧
+      (copyWalk π (referenceCopy b) x).val.2 b' < 1) :
     |signedExcess f.h n x.1 (copyWalk π (referenceCopy b) x) a b'| ≤ majorant π B b x := by
   let c := referenceCopy b
   let w := copyWalk π c x
-  have hc (t : ℝ) : w.1.2 (copyCut π c x t) = t := Roads.clock_cutParameter w t
+  have hc (t : ℝ) : w.val.2 (copyCut π c x t) = t := Roads.clock_cutParameter w t
   have hmono := Roads.monotone_cutParameter w
-  have hclock := w.2.2.1
-  have hlo (u : ℝ) (hu : -1 < w.1.2 u) : copyCut π c x (-1) ≤ u :=
+  have hclock := w.property.2.1
+  have hlo (u : ℝ) (hu : -1 < w.val.2 u) : copyCut π c x (-1) ≤ u :=
     (Roads.cutParameter_le_iff w (-1) u).mpr hu.le
-  have hhi (u : ℝ) (hu : w.1.2 u < 1) : u ≤ copyCut π c x 1 := by
+  have hhi (u : ℝ) (hu : w.val.2 u < 1) : u ≤ copyCut π c x 1 := by
     by_contra hh
     have hh' := hclock (le_of_lt (lt_of_not_ge hh))
     rw [hc] at hh'

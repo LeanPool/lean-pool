@@ -197,7 +197,7 @@ theorem solution
           (ModularCurve.laurentBaseChange ℂ (ModularCurve.qExpFunctionFieldC ℚ Γ)).val u ∈
         E₉.range := by
     intro u
-    obtain ⟨y, hy⟩ := AlgHom.mem_fieldRange.mp (hrange u.2)
+    obtain ⟨y, hy⟩ := AlgHom.mem_fieldRange.mp (hrange u.property)
     exact ⟨y, hy⟩
   let Ψ₉ : ModularCurve.laurentBaseChange ℂ (ModularCurve.qExpFunctionFieldC ℚ Γ) →ₐ[ℂ] K :=
     (AlgEquiv.ofInjectiveField E₉).symm.toAlgHom.comp

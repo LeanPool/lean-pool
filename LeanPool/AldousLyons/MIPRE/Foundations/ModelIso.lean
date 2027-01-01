@@ -137,10 +137,12 @@ def mapMatrixStarAlgEquiv (f : R ≃⋆ₐ[ℂ] S) : Matrix α α R ≃⋆ₐ[�
     simp only [star_eq_conjTranspose]
     exact conjTranspose_map _ fun a => map_star f a
 
+omit [DecidableEq α] in
 @[simp]
 theorem mapMatrixStarAlgEquiv_apply (f : R ≃⋆ₐ[ℂ] S) (X : Matrix α α R) :
     mapMatrixStarAlgEquiv f X = X.map f := rfl
 
+omit [DecidableEq α] in
 @[simp]
 theorem mapMatrixStarAlgEquiv_symm_apply (f : R ≃⋆ₐ[ℂ] S) (X : Matrix α α S) :
     (mapMatrixStarAlgEquiv f).symm X = X.map f.symm := rfl

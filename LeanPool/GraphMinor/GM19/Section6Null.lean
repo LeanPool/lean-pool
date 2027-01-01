@@ -38,7 +38,7 @@ theorem null_of_param {F : Set T} (hnull : IsNullHomotopicOArc F) (γ : C(Circle
   obtain ⟨φ, x, hx, H, -, h0, h1⟩ := hnull
   have hγF : ∀ z, γ z ∈ F := fun z => hr ▸ mem_range_self z
   let r : C(Circle, Circle) := ⟨fun z => φ.symm ⟨γ z, hγF z⟩, by fun_prop⟩
-  have hr' : ∀ z, (φ (r z)).1 = γ z := fun z => by simp [r]
+  have hr' : ∀ z, (φ (r z)).val = γ z := fun z => by simp [r]
   refine ⟨x, hx, ⟨fun q => H (r q.1, q.2), by fun_prop⟩, fun _ => mem_univ _, fun z => ?_,
     fun z => ?_⟩
   · exact (h0 (r z)).trans (hr' z)

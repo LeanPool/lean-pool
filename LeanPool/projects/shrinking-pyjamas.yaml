@@ -1,0 +1,56 @@
+slug: shrinking-pyjamas
+title: A divergent-series counterexample to the shrinking pyjama problem
+summary: >-
+  Gives a negative answer to Sida Li's Problem 5.1. A positive nonincreasing
+  sequence of widths with divergent sum is constructed in blocks, and for any
+  finite collection of unit complex directions the associated rotated periodic
+  stripes fail to cover the complex plane. The proof develops uniform Fourier
+  coefficient bounds for periodic trapezoids and their Fejér convolutions,
+  computes the planar mean of finite cosine sums represented by real-coefficient
+  complex exponential expansions, and controls
+  the mean across blocks by eliminating repeated directions up to sign.
+branch: harmonic analysis
+entry_module: LeanPool.ShrinkingPyjamas
+authors:
+- Linh V. H. Le
+source:
+  title: A Divergent-Series Counterexample to the Shrinking Pyjama Problem
+  url: https://github.com/linh-math-proofs/li-2611-26622-p51/blob/24d5d00bb12d210d6bd704a41f4228cb694cb0e3/NOTE.pdf
+  github_repo: linh-math-proofs/li-2611-26622-p51
+  commit: 24d5d00bb12d210d6bd704a41f4228cb694cb0e3
+  announcement_url: https://github.com/linh-math-proofs/li-2611-26622-p51/commit/5bc6501be2d3d8eca6a9f75f3043d4ac1ef70355
+  announcement_date: '2026-12-08T03:57:33Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The pinned upstream formalization.yaml credits Gemini and Claude with AI-assisted proof search and formalization.
+main_declarations:
+- Li2611.counterSeq_isPositiveDivergent
+- Li2611.counterSeq_antitone
+- Li2611.counterSeq_no_tuple_cover
+- Li2611.TrigRep.tendsto_planarAvg
+- Li2611.sum_abs_uTildeCoeff_le
+main_results:
+- declaration: Li2611.counterSeq_isPositiveDivergent
+  informal: The explicitly constructed block sequence is positive and is not summable.
+  source_ref: Properties of the width sequence, Section 1 of the pinned PROOF.md.
+- declaration: Li2611.counterSeq_antitone
+  informal: The width sequence is nonincreasing.
+  source_ref: Properties of the width sequence, Section 1 of the pinned PROOF.md.
+- declaration: Li2611.counterSeq_no_tuple_cover
+  informal: For every finite tuple of unit-norm complex numbers, the union of stripes with the corresponding initial widths of the sequence is a proper subset of the plane.
+  source_ref: Theorem 1 in the pinned research note, answering Problem 5.1 of arXiv:2611.26622v1, page 41. The port exposes the upstream proof for arbitrary tuples.
+- declaration: Li2611.TrigRep.tendsto_planarAvg
+  informal: For a real-valued function with a finite complex exponential expansion having real coefficients, its averages over growing squares converge to the sum of its zero-frequency coefficients.
+  source_ref: Section 3 of the pinned PROOF.md and PlanarMean.lean.
+- declaration: Li2611.sum_abs_uTildeCoeff_le
+  informal: For a positive width δ ≤ 1/48, the Fourier coefficient l1 norm of one minus the Fejér-smoothed trapezoid is at most 9 at every truncation length.
+  source_ref: Section 2 of the pinned PROOF.md and FejerTrapezoid.lean.
+tags:
+- harmonic-analysis
+- geometric-covering
+- Fejer-kernel
+msc:
+- '42A05'
+- '52C15'
+- '11J71'

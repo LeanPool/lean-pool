@@ -100,7 +100,7 @@ theorem walkMap_rc {β : ℝ} [Fact (0 < β)] (ν : Measure (RingSpace d β)) (s
     ∀ᶠ u in 𝓝[≥] s, walkMap ν u = walkMap ν s := by
   classical
   have hg : Good (if Good ν then ν else 0) := by split_ifs with h; exacts [h, good_zero]
-  obtain ⟨ε, hε, hc⟩ := cycWalk_const_near hg (r := (s : ℝ)) s.2
+  obtain ⟨ε, hε, hc⟩ := cycWalk_const_near hg (r := (s : ℝ)) s.val_nonneg
   have hlt : s < s + ε.toNNReal := by
     have : (0 : ℝ≥0) < ε.toNNReal := Real.toNNReal_pos.2 hε
     exact lt_add_of_pos_right _ this

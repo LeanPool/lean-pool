@@ -10,7 +10,6 @@ public import LeanPool.KLS
 public import LeanPool.KLS.BrownianMotion.Auxiliary.Algebra
 public import LeanPool.KLS.BrownianMotion.Auxiliary.Analysis
 public import LeanPool.KLS.BrownianMotion.Auxiliary.ContinuousBilinForm
-public import LeanPool.KLS.BrownianMotion.Auxiliary.ConvergenceInMeasure
 public import LeanPool.KLS.BrownianMotion.Auxiliary.DenseCountable
 public import LeanPool.KLS.BrownianMotion.Auxiliary.ENNReal
 public import LeanPool.KLS.BrownianMotion.Auxiliary.Filtration
@@ -493,9 +492,6 @@ public import LeanPool.KLS.FunctionalInequalities.Probability.Variance.Quadratic
 public import LeanPool.KLS.KLSOpenAI.Bridge
 public import LeanPool.KLS.KLSOpenAI.LocallyLipschitz
 public import LeanPool.KLS.KLSOpenAI.Target
-public import LeanPool.KLS.KolmogorovExtension4.CompactSystem
-public import LeanPool.KLS.KolmogorovExtension4.KolmogorovExtension
-public import LeanPool.KLS.KolmogorovExtension4.RegularContent
 public import LeanPool.KLS.LevyStochCalc.Basic
 public import LeanPool.KLS.LevyStochCalc.Brownian.AugmentedFiltration
 public import LeanPool.KLS.LevyStochCalc.Brownian.Construction

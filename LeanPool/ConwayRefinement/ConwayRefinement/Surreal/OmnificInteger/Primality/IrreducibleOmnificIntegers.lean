@@ -67,8 +67,8 @@ theorem eq_one_or_eq_neg_one_of_isUnit [CharZero R]
     ((CardSuppLTTruncationIntegerPart.toNonpositiveRingHom Z).isUnit_map v.isUnit)
   have hyN := eq_C_constantCoeff_of_isUnit
     ((CardSuppLTTruncationIntegerPart.toNonpositiveRingHom Z).isUnit_map (v⁻¹).isUnit)
-  obtain ⟨m, hm⟩ := (hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2).2
-  obtain ⟨n, hn⟩ := (hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp y.2).2
+  obtain ⟨m, hm⟩ := (hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property).2
+  obtain ⟨n, hn⟩ := (hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp y.property).2
   have hxC : CardSuppLTTruncationIntegerPart.toNonpositiveRingHom Z x = C (m : R) := by
     rw [hxN, constantCoeff_apply, CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom, hm]
   have hyC : CardSuppLTTruncationIntegerPart.toNonpositiveRingHom Z y = C (n : R) := by
@@ -172,12 +172,12 @@ theorem isReduced_or_isReduced_neg_of_irreducible [CharZero R]
 
 /-- The integer constant coefficient of a bounded integer-part element over the integers. -/
 def intCoeff (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z) : ℤ :=
-  Classical.choose ((hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2).2)
+  Classical.choose ((hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property).2)
 
 theorem intCoeff_spec (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z) :
     ((intCoeff Z hZ x : ℤ) : R) =
       ((x : CardSuppLTField (G := G) (R := R) (κ := κ)) : R⟦G⟧).coeff 0 :=
-  Classical.choose_spec ((hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2).2)
+  Classical.choose_spec ((hZ _).mp ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property).2)
 
 /-- The integer constant coefficient is a ring homomorphism to `ℤ`. -/
 @[expose] def intCoeffRingHom [CharZero R] :
@@ -256,7 +256,7 @@ theorem intCast_dvd_iff [CharZero R] {z : ℤ} (hz : z ≠ 0)
           rw [hi0, zero_add]
           rw [sub_eq_add_neg] at hj
           rcases HahnSeries.support_add_subset _ _ hj with hj | hj
-          · exact ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp a.2).1 hj
+          · exact ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp a.property).1 hj
           · have hj' := HahnSeries.support_neg_subset _ hj
             rw [HahnSeries.C_apply] at hj'
             exact (HahnSeries.support_single_subset hj').le

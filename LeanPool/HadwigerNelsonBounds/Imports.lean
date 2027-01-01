@@ -52,6 +52,7 @@ public import LeanPool.HadwigerNelsonBounds.PartsGadgetHardVerification6
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetHardVerification7
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetMiddleData
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetMiddleData0
+public import LeanPool.HadwigerNelsonBounds.PartsGadgetReplay
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetSymmetry
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetSymmetry0
 public import LeanPool.HadwigerNelsonBounds.PartsGadgetSymmetry1

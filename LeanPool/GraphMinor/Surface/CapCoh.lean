@@ -186,15 +186,15 @@ theorem kCl_cap_injective [T2Space T] {j : S → T} (hj : IsClosedEmbedding j) {
       hc.continuousAt.preimage_mem_nhds (hN (j x)),
       fun x y hxy => h1 _ _ hxy⟩
   let F : KCl T K → KCl S K := Quotient.map' (s₁ := kSetoid T K) (s₂ := kSetoid S K) (fun φ
-    => ⟨pbk j φ.1, hpull φ.1 φ.2⟩)
-    (fun φ φ' h => hrel φ.1 φ'.1 h)
+    => ⟨pbk j φ.val, hpull φ.val φ.property⟩)
+    (fun φ φ' h => hrel φ.val φ'.val h)
   refine ⟨F, ?_⟩
   refine Quotient.ind₂ fun φ φ' he => Quotient.sound ?_
-  obtain ⟨g, N, hN, h1⟩ : CohRel (pbk j φ.1) (pbk j φ'.1) := Quotient.exact he
-  let ψ : T → T → K := fun x y => φ.1 x y + φ'.1 x y
+  obtain ⟨g, N, hN, h1⟩ : CohRel (pbk j φ.val) (pbk j φ'.val) := Quotient.exact he
+  let ψ : T → T → K := fun x y => φ.val x y + φ'.val x y
   have hψc : IsCoc ψ := by
-    obtain ⟨N₁, hN₁, c₁⟩ := φ.2.1
-    obtain ⟨N₂, hN₂, c₂⟩ := φ'.2.1
+    obtain ⟨N₁, hN₁, c₁⟩ := φ.property.1
+    obtain ⟨N₂, hN₂, c₂⟩ := φ'.property.1
     refine ⟨N₁ ∩ N₂, fun x => inter_mem (hN₁ x) (hN₂ x), fun x y z h2 h3 h4 => ?_⟩
     simp only [ψ]
     rw [← c₁ x y z h2.1 h3.1 h4.1, ← c₂ x y z h2.2 h3.2 h4.2]
@@ -211,8 +211,8 @@ theorem kCl_cap_injective [T2Space T] {j : S → T} (hj : IsClosedEmbedding j) {
     refine ⟨W, hW, ?_⟩
     rintro _ ⟨hx, x, rfl⟩ _ ⟨hx', x', rfl⟩
     have h4 := h1 x x' (hAB ⟨(h3 hx).1, (h3 hx').2⟩)
-    change φ.1 (j x) (j x') + φ'.1 (j x) (j x') = gt (j x) + gt (j x')
-    change φ.1 (j x) (j x') - φ'.1 (j x) (j x') = _ at h4
+    change φ.val (j x) (j x') + φ'.val (j x) (j x') = gt (j x) + gt (j x')
+    change φ.val (j x) (j x') - φ'.val (j x) (j x') = _ at h4
     rw [hgt, hgt, ← CharTwo.sub_eq_add, h4, CharTwo.sub_eq_add, add_comm]
   have hext : ∀ D : Set T, ∃ h : T → K, (D ∈ 𝓓 → Prim ψ D h) ∧ (D ∈ 𝓓 → ∀ t ∈ D ∩ range j, h t
     = gt t) := fun D => by
@@ -253,7 +253,8 @@ theorem kCl_cap_injective [T2Space T] {j : S → T} (hj : IsClosedEmbedding j) {
     refine ⟨W, hW, fun x hx' x' hx'' => ?_⟩
     rw [he' x hx'.2, he' x' hx''.2]
     exact h2 x hx' x' hx''
-  refine glue_prim (𝓒 := insert (range j) 𝓓) (hf.insert _) ?_ ?_ φ.2.1 φ'.2.1 (k := k) ?_
+  refine glue_prim (𝓒 := insert (range j) 𝓓) (hf.insert _) ?_ ?_ φ.property.1 φ'.property.1 (k :=
+      k) ?_
   · rintro P (rfl | hP)
     · exact hj.isClosed_range
     · exact hclosed P hP

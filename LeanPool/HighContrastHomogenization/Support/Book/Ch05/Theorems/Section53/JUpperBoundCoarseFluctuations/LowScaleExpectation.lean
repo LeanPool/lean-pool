@@ -704,13 +704,8 @@ theorem integral_paired_lowScaleTailSquares_special_le_rawLowScaleTerms
           0
     let upperExcess : RegCoeffField d → ℝ :=
       fun a =>
-        max
-          (Ch04.LambdaSqCoeffField Q t' (.finite 1) a -
-            hP.barSigmaAtScale hStruct 0)
-          0
-    let tailFactor :=
-      (β ^ 2)⁻¹ *
-        Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ)))
+        max (Ch04.LambdaSqCoeffField Q t' (.finite 1) a - hP.barSigmaAtScale hStruct 0) 0
+    let tailFactor := (β ^ 2)⁻¹ * Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ)))
     Integrable
         (fun a : RegCoeffField d =>
           σ *
@@ -719,9 +714,7 @@ theorem integral_paired_lowScaleTailSquares_special_le_rawLowScaleTerms
             σ⁻¹ *
               (WeakNormsMaximizer.fluxLowScaleTailAtScale
                 (m : ℤ) (k : ℤ) t t' p_e q_e a) ^ 2) P ∧
-      ∫ a,
-          (σ *
-              (WeakNormsMaximizer.gradientLowScaleTailAtScale
+      ∫ a, (σ * (WeakNormsMaximizer.gradientLowScaleTailAtScale
                 (m : ℤ) (k : ℤ) s s' p_e q_e a) ^ 2 +
             σ⁻¹ *
               (WeakNormsMaximizer.fluxLowScaleTailAtScale
@@ -756,10 +749,7 @@ theorem integral_paired_lowScaleTailSquares_special_le_rawLowScaleTerms
         0
   let upperExcess : RegCoeffField d → ℝ :=
     fun a =>
-      max
-        (Ch04.LambdaSqCoeffField Q t' (.finite 1) a -
-          hP.barSigmaAtScale hStruct 0)
-        0
+      max (Ch04.LambdaSqCoeffField Q t' (.finite 1) a - hP.barSigmaAtScale hStruct 0) 0
   let tailFactor :=
     (β ^ 2)⁻¹ *
       Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ)))

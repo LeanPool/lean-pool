@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Native C19 clock response, center acceleration and material-current obstructions
+  description: Finite antisymmetric bond currents yield exact first-moment and center-of-charge acceleration
+    identities. On the exact populated point family, the calibrated clock gradient has an inverse-square
+    limit and the observed material phase has a proportional linear response. Matched and mismatched temporal
+    roots have distinct release admixtures. Explicit two-site native configurations show equal regulator
+    density need not determine the signed current moment, and the fixed-amplitude phase family is not
+    closed under one native update. The material acceleration limit is conditional on a separately supplied
+    positive response coefficient. No universal inverse-square matter force or gravitational trajectory
+    is asserted.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A14
+  - 81T25
+sources:
+- title: LeanNewtonDerivation
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  relationship: other
+related_formalizations:
+- name: gpartin/LeanNewtonDerivation
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanNewton.action_phase_charge_first_moment_increment
+  - declaration: LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
+  - declaration: LeanNewton.radial_limit
+  - declaration: LeanNewton.measured_slope
+  - declaration: LeanNewton.far_release
+  - declaration: LeanNewton.two_site_clock_sector_does_not_determine_action_moment
+  - declaration: LeanNewton.two_site_phase_family_not_closed_one_step
+  - declaration: LeanNewton.two_site_action_update_inward_current_witness
+  - declaration: LeanNewton.center_acceleration_inverse_square_of_clock_response
+automation:
+  methods:
+  - method: other
+  notes: Research directed by G. D. Partin; AI assisted the formalization and port.
+review:
+  status: Local verification
+  notes: Exact finite and limiting identities, explicit counterexamples and a conditional material-response
+    theorem; no claim of universal Newtonian gravitational acceleration.

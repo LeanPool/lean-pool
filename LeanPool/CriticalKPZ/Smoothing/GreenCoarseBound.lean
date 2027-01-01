@@ -47,12 +47,10 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
   let F : Plane × Plane → ℝ := fun p => |φ p.1| * |φ p.2|
   have hFint : Integrable F (volume.prod volume) := by
     simpa [F] using hφabs.mul_prod hφabs
-  have hFmeas : Measurable F :=
-    (continuous_abs.measurable.comp (hφ.comp measurable_fst)).mul
+  have hFmeas : Measurable F := (continuous_abs.measurable.comp (hφ.comp measurable_fst)).mul
       (continuous_abs.measurable.comp (hφ.comp measurable_snd))
   have hFnonneg (p : Plane × Plane) : 0 ≤ F p := mul_nonneg (abs_nonneg _) (abs_nonneg _)
-  have hterm (r : ℕ) :
-      Integrable (fun p : Plane × Plane => F p *
+  have hterm (r : ℕ) : Integrable (fun p : Plane × Plane => F p *
         srwKernel (2 * r) (latticePoint N p.2 - latticePoint N p.1))
         (volume.prod volume) := by
     let K : Plane × Plane → ℝ := fun p =>
@@ -67,13 +65,10 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
       filter_upwards with p
       change |(|φ p.1| * |φ p.2|) * srwKernel (2 * r)
         (latticePoint N p.2 - latticePoint N p.1)| ≤ F p
-      rw [abs_mul, abs_of_nonneg (hFnonneg p),
-        abs_of_nonneg (Critical2DKPZ.srwKernel_nonneg _ _)]
-      simpa only [mul_one] using
-        (mul_le_mul_of_nonneg_left (srwKernel_le_one _ _) (hFnonneg p))
+      rw [abs_mul, abs_of_nonneg (hFnonneg p), abs_of_nonneg (Critical2DKPZ.srwKernel_nonneg _ _)]
+      simpa only [mul_one] using (mul_le_mul_of_nonneg_left (srwKernel_le_one _ _) (hFnonneg p))
     simpa only [K] using h
-  have htermBound (r : ℕ) :
-      (∫ p : Plane × Plane, F p *
+  have htermBound (r : ℕ) : (∫ p : Plane × Plane, F p *
         srwKernel (2 * r) (latticePoint N p.2 - latticePoint N p.1)
         ∂volume.prod volume) ≤ 4 / N * M₂ * M₁ := by
     have hcell : ∀ z : Site, (∫ y in cell N z, |φ y|) ≤ M₂ * (4 / N) := by
@@ -97,8 +92,7 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
       apply Set.eq_univ_of_forall
       intro y
       exact Set.mem_iUnion.mpr ⟨latticePoint N y, mem_cell_latticePoint N y⟩
-    have hinner (x : Plane) :
-        (∫ y : Plane, |φ y| * srwKernel (2 * r)
+    have hinner (x : Plane) : (∫ y : Plane, |φ y| * srwKernel (2 * r)
           (latticePoint N y - latticePoint N x)) ≤ 4 / N * M₂ := by
       let g : Plane → ℝ := fun y => |φ y| * srwKernel (2 * r)
         (latticePoint N y - latticePoint N x)
@@ -117,18 +111,15 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
       have hdecomp := integral_iUnion (measurableSet_cell N) (pairwise_disjoint_cell N)
         hgint.integrableOn
       rw [hcover, setIntegral_univ] at hdecomp
-      have hcellEq (z : Site) :
-          (∫ y in cell N z, g y) = (∫ y in cell N z, |φ y|) *
+      have hcellEq (z : Site) : (∫ y in cell N z, g y) = (∫ y in cell N z, |φ y|) *
             srwKernel (2 * r) (z - latticePoint N x) := by
         dsimp [g]
         rw [setIntegral_congr_fun (measurableSet_cell N z) (fun y hy => by
           rw [(mem_cell_iff N z y).mp hy]), integral_mul_const]
-      have hsmall (z : Site) :
-          (∫ y in cell N z, g y) ≤ M₂ * (4 / N) *
+      have hsmall (z : Site) : (∫ y in cell N z, g y) ≤ M₂ * (4 / N) *
             srwKernel (2 * r) (z - latticePoint N x) := by
         rw [hcellEq z]
-        exact mul_le_mul_of_nonneg_right (hcell z)
-          (Critical2DKPZ.srwKernel_nonneg _ _)
+        exact mul_le_mul_of_nonneg_right (hcell z) (Critical2DKPZ.srwKernel_nonneg _ _)
       have hqshift : Summable (fun z : Site =>
           srwKernel (2 * r) (z - latticePoint N x)) := by
         apply summable_of_ne_finset_zero (s := Polymer.endpoints (latticePoint N x) (2 * r))
@@ -138,8 +129,7 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
           (z - latticePoint N x)) = 1 := Polymer.tsum_srwKernel (2 * r) (latticePoint N x)
       calc
         _ = ∑' z : Site, ∫ y in cell N z, g y := by simpa [g] using hdecomp
-        _ ≤ ∑' z : Site, M₂ * (4 / N) *
-            srwKernel (2 * r) (z - latticePoint N x) := by
+        _ ≤ ∑' z : Site, M₂ * (4 / N) * srwKernel (2 * r) (z - latticePoint N x) := by
               let major : Site → ℝ := fun z => M₂ * (4 / N) *
                 srwKernel (2 * r) (z - latticePoint N x)
               have hmajor : Summable major := by
@@ -153,13 +143,11 @@ theorem integral_truncatedGreen_latticePoint_coarse_le (N L : ℕ) (hN : 0 < N)
               exact hleftSummable.tsum_le_tsum (fun z => hsmall z) hmajor
         _ = M₂ * (4 / N) := by rw [tsum_mul_left, hqshiftone, mul_one]
         _ = 4 / N * M₂ := by ring
-    have hPairBound :
-        (∫ p : Plane × Plane, F p *
+    have hPairBound : (∫ p : Plane × Plane, F p *
           srwKernel (2 * r) (latticePoint N p.2 - latticePoint N p.1)
           ∂volume.prod volume) ≤ (4 / N * M₂) * (∫ x : Plane, |φ x|) := by
       have hprod := hterm r
-      have hdouble :
-          (∫ p : Plane × Plane, F p *
+      have hdouble : (∫ p : Plane × Plane, F p *
             srwKernel (2 * r) (latticePoint N p.2 - latticePoint N p.1)
             ∂volume.prod volume) =
           ∫ x : Plane, ∫ y : Plane, F (x, y) *

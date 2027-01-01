@@ -776,6 +776,21 @@ def test_rubric_comment_carries_table_facts_and_findings() -> None:
     assert "review-rubrics" in body
 
 
+def test_a_significance_block_says_the_pr_cannot_merge() -> None:
+    """The footer must not call a verdict the merge queue enforces an ask."""
+    from lean_pool.review import render_rubric_comment
+
+    body = render_rubric_comment(
+        [_outcome("faithfulness", "block"), _outcome("significance", "block")],
+        verdict="request_changes",
+        model="gpt-5.6-sol-2026-06-17",
+        reviewed_head_sha="abc123",
+    )
+
+    assert "stops this PR from merging" in body
+    assert "an ask, not a close" not in body
+
+
 def test_rubric_facts_render_a_prior_art_hedge_as_a_hedge() -> None:
     """Prose in already_formalized must not wear the duplicate stop icon."""
     from lean_pool.review import _rubric_facts_table
@@ -950,6 +965,153 @@ def test_post_uses_only_the_authenticated_review_publisher(
         )
         body = json.loads(body)["body"]
     assert body == f"[job:llm-review]\n\n{marker}\nUpdated review"
+
+
+def _project_significance_report(
+    verdict: str, head: str, payload: dict | None = None
+) -> str:
+    from lean_pool.review import render_rubric_comment
+
+    return render_rubric_comment(
+        [_outcome("significance", verdict=verdict, payload=payload)],
+        verdict="approve" if verdict == "pass" else "request_changes",
+        model="gpt-6.2-sol",
+        reviewed_head_sha=head,
+    )
+
+
+def _refactor_review_report(head: str) -> str:
+    from lean_pool.review import render_comment
+
+    return render_comment(
+        {"summary": "Review of the refactor.", "verdict": "approve"},
+        model="gpt-6.2-sol",
+        usage=None,
+        tier="codex-subscription",
+        reviewed_head_sha=head,
+        kind="refactor",
+    )
+
+
+@pytest.mark.parametrize(
+    ("head", "earlier", "evidence", "clears"),
+    [
+        ("b" * 40, "a" * 40, "Now proves a stronger theorem.", True),
+        ("a" * 40, "a" * 40, "Same commit.", False),
+        ("b" * 40, "a" * 40, "  ", False),
+        ("b" * 40, "abc", "No confirmed earlier revision.", False),
+    ],
+)
+def test_significance_clearance_uses_structured_resolution_evidence(
+    head: str, earlier: str, evidence: str, clears: bool
+) -> None:
+    """Only a well-formed finding resolution grants clearance."""
+    from lean_pool.queue_guard import significance_clear_target, significance_verdict
+
+    report = _project_significance_report(
+        "pass",
+        head,
+        {
+            "bottom_line": "Named result.\n| Significance | `block` | Quoted. |",
+            "resolves_prior_block": {"reviewed_head": earlier, "evidence": evidence},
+        },
+    )
+
+    assert significance_verdict(report) == ("pass", head)
+    assert significance_clear_target(report) == (earlier if clears else None)
+    assert r"Named result. \| Significance \| `block` \| Quoted. \|" in report
+    if clears:
+        assert evidence in report
+
+
+def test_replacement_report_keeps_block_until_pass_addresses_it() -> None:
+    """A refactor or unrelated pass leaves the earlier project block in force."""
+    from lean_pool.queue_guard import significance_verdict
+    from lean_pool.review import prepare_review_publication
+
+    head, earlier = "b" * 40, "a" * 40
+    standing = ("block", earlier)
+    for report in [
+        _refactor_review_report(head),
+        _project_significance_report("pass", head),
+    ]:
+        replacement = prepare_review_publication(report, standing)
+        assert significance_verdict(replacement) == standing
+        assert f"The earlier significance block at `{earlier}`" in replacement
+    passing = _project_significance_report(
+        "pass",
+        head,
+        {
+            "resolves_prior_block": {
+                "reviewed_head": earlier,
+                "evidence": "Added a verifier for the generated files.",
+            }
+        },
+    )
+    assert prepare_review_publication(passing, standing) == passing
+
+
+@pytest.mark.parametrize("queued_before", [True, False])
+def test_publication_withdraws_pr_queued_before_or_during_publish(
+    monkeypatch: pytest.MonkeyPatch, queued_before: bool
+) -> None:
+    """Check both sides of publication with an authenticated historical block."""
+    from lean_pool import queue_guard, review
+
+    prior_head, new_head = "a" * 40, "b" * 40
+    events = []
+    existing = {
+        "id": 12,
+        "node_id": "issue-comment-node",
+        "user": {"id": queue_guard.REVIEW_PUBLISHER_ID},
+        "body": _refactor_review_report(new_head),
+        "created_at": "2026-12-25T00:00:00Z",
+        "updated_at": "2026-12-26T00:00:00Z",
+    }
+    previous_block = _project_significance_report("block", prior_head)
+    monkeypatch.setattr(
+        queue_guard,
+        "review_comment_history",
+        lambda node_id: [(existing["created_at"], previous_block)],
+    )
+
+    def queue_pull(repository, number):
+        assert (repository, number) == ("LeanPool/lean-pool", 7)
+        events.append("read")
+        queued = queued_before != ("publish" in events)
+        return {
+            "id": "pull-node",
+            "mergeQueueEntry": {} if not queued else {"id": "entry"},
+        }
+
+    def run_gh(*args, stdin=None):
+        if args == ("api", "user", "--jq", ".id"):
+            return str(queue_guard.REVIEW_PUBLISHER_ID)
+        if args[:3] == ("api", "--paginate", "--slurp"):
+            return json.dumps([[existing]])
+        if args[:2] == ("api", "graphql"):
+            assert "id=pull-node" in args
+            assert any("dequeuePullRequest" in value for value in args)
+            events.append("withdraw")
+            return "entry"
+        assert args[:4] == (
+            "api",
+            "-X",
+            "PATCH",
+            "repos/LeanPool/lean-pool/issues/comments/12",
+        )
+        published = json.loads(stdin)["body"]
+        assert queue_guard.significance_verdict(published) == ("block", prior_head)
+        events.append("publish")
+
+    monkeypatch.setattr(review, "queue_pull", queue_pull)
+    monkeypatch.setattr(review, "run_gh", run_gh)
+    review.post_comment("7", _refactor_review_report(new_head), "LeanPool/lean-pool")
+    assert events == (
+        ["read", "withdraw", "publish", "read"]
+        if queued_before
+        else ["read", "publish", "read", "withdraw"]
+    )
 
 
 def test_render_pr_context_handles_an_empty_description() -> None:

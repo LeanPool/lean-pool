@@ -34,17 +34,17 @@ regularity is supplied separately below, through continuity or an `L²` realizat
 The integrals use the ambient measure. -/
 def HasZeroWeakDivergenceOn (Ω : Set ℝ^n) (Q : Fin n → ℝ^n → ℝ) : Prop :=
   ∀ φ : TestFunctionOn n Ω,
-    (∑ i, ∫ x, Q i x * (∂[i] φ.1.toFun) x) = 0
+    (∑ i, ∫ x, Q i x * (∂[i] φ.val.toFun) x) = 0
 
 private theorem integral_flux_test_eq_restrict
     (Q : ℝ^n → ℝ) (φ : TestFunctionOn n Ω) (i : Fin n) :
-    (∫ x, Q x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
-      ∫ x, Q x * (∂[i] φ.1.toFun) x := by
+    (∫ x, Q x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
+      ∫ x, Q x * (∂[i] φ.val.toFun) x := by
   apply setIntegral_eq_integral_of_forall_compl_eq_zero
   intro x hx
-  have hs := (tsupport_fderiv_apply_subset ℝ (f := φ.1.toFun)
-    (EuclideanSpace.single i (1 : ℝ))).trans φ.2
-  have hz : (∂[i] φ.1.toFun) x = 0 := by
+  have hs := (tsupport_fderiv_apply_subset ℝ (f := φ.val.toFun)
+    (EuclideanSpace.single i (1 : ℝ))).trans φ.property
+  have hz : (∂[i] φ.val.toFun) x = 0 := by
     by_contra hne
     exact hx (hs (subset_tsupport _ hne))
   rw [hz, mul_zero]
@@ -53,7 +53,7 @@ private theorem integral_flux_test_eq_restrict
 theorem HasZeroWeakDivergenceOn.mono {Q : Fin n → ℝ^n → ℝ}
     (hQ : HasZeroWeakDivergenceOn Ω Q) (hVΩ : V ⊆ Ω) :
     HasZeroWeakDivergenceOn V Q :=
-  fun φ ↦ hQ ⟨φ.1, φ.2.trans hVΩ⟩
+  fun φ ↦ hQ ⟨φ.val, φ.property.trans hVΩ⟩
 
 /-- Equality of fluxes on the domain preserves their weak divergence. -/
 theorem HasZeroWeakDivergenceOn.congr {Q R : Fin n → ℝ^n → ℝ}
@@ -68,7 +68,7 @@ theorem HasZeroWeakDivergenceOn.congr {Q R : Fin n → ℝ^n → ℝ}
   rw [← integral_flux_test_eq_restrict, ← integral_flux_test_eq_restrict]
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
-  exact congrArg (fun t : ℝ ↦ t * (∂[i] φ.1.toFun) x) ((hQR i hx).symm)
+  exact congrArg (fun t : ℝ ↦ t * (∂[i] φ.val.toFun) x) ((hQR i hx).symm)
 
 /-- An L² realization of a local flux identity satisfies the full H¹₀ equation. -/
 theorem HasZeroWeakDivergenceOn.pairing {Q : Fin n → ℝ^n → ℝ}
@@ -115,22 +115,22 @@ theorem HasZeroWeakDivergenceOn.partialDeriv
   let ψ := φ.iteratedPartialDeriv [k]
   have ht := hQ ψ
   have hp (i : Fin n) :
-      (∫ x, Q i x * (∂[i] ψ.1.toFun) x) =
-        -(∫ x, (∂[k] (Q i)) x * (∂[i] φ.1.toFun) x) := by
+      (∫ x, Q i x * (∂[i] ψ.val.toFun) x) =
+        -(∫ x, (∂[k] (Q i)) x * (∂[i] φ.val.toFun) x) := by
     rw [← integral_flux_test_eq_restrict, ← integral_flux_test_eq_restrict]
     have hw := hasWeakDerivativeOn_of_contDiffAt_one hΩ
       (fun x hx ↦ (hreg i).contDiffAt (hΩ.mem_nhds hx)) k
-    have hc : ∂[i] ψ.1.toFun = ∂[k] (φ.iteratedPartialDeriv [i]).1.toFun := by
-      have h := iteratedPartialDeriv_congr_perm_smooth φ.1.contDiff
+    have hc : ∂[i] ψ.val.toFun = ∂[k] (φ.iteratedPartialDeriv [i]).val.toFun := by
+      have h := iteratedPartialDeriv_congr_perm_smooth φ.val.contDiff
         (List.Perm.swap i k [])
-      change ∂[i] (φ.iteratedPartialDeriv [k]).1.toFun = _
+      change ∂[i] (φ.iteratedPartialDeriv [k]).val.toFun = _
       rw [TestFunctionOn.iteratedPartialDeriv_toFun,
         TestFunctionOn.iteratedPartialDeriv_toFun]
       simpa only [iteratedPartialDeriv, TestFunction.toFun_eq_coe] using h.symm
     rw [hc]
     simpa only [TestFunctionOn.iteratedPartialDeriv_toFun, iteratedPartialDeriv,
       List.length_cons, List.length_nil, Nat.zero_add, pow_one, neg_one_mul] using
-      hw (φ.iteratedPartialDeriv [i]).1 (φ.iteratedPartialDeriv [i]).2
+      hw (φ.iteratedPartialDeriv [i]).val (φ.iteratedPartialDeriv [i]).property
   simp_rw [hp] at ht
   simpa only [Finset.sum_neg_distrib, neg_eq_zero] using ht
 

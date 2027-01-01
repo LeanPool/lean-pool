@@ -170,7 +170,7 @@ theorem prefactor_mul_exp_le_frozenRare_pow
     _ = Real.exp (K - c * X) := by rw [← Real.exp_add]; ring_nf
     _ ≤ Real.exp (-((p : ℝ) * C⁻¹ * X)) := Real.exp_le_exp.mpr hexp
     _ = Real.exp (-(C⁻¹ * X)) ^ p := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
 

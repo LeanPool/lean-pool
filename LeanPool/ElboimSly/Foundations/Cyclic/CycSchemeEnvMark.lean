@@ -30,9 +30,9 @@ variable {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} {o : Outcome (CycS I d β)}
 
 /-- A jump of the path at `r + s` forces `s > 0` and `r + s ∈ CDisc`. -/
 theorem mem_CDisc_of_jump (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc ν ρ o)
-    (hfn : (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).1.fn r) :
+    (hfn : (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).val.fn r) :
     0 < CycScheme.sStar P sc (ρ, false) o ∧
-      (r + CycScheme.sStar P sc (ρ, false) o) ∈ CDisc (pth P ν k).1.fn := by
+      (r + CycScheme.sStar P sc (ρ, false) o) ∈ CDisc (pth P ν k).val.fn := by
   obtain ⟨hconst, hleft⟩ := quiet_facts hν h hg
   have hs : 0 < CycScheme.sStar P sc (ρ, false) o := by
     rcases eq_zero_or_pos (CycScheme.sStar P sc (ρ, false) o) with h0 | h0
@@ -41,16 +41,16 @@ theorem mem_CDisc_of_jump (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepG
   refine ⟨hs, ?_⟩
   have hpos : 0 < r + CycScheme.sStar P sc (ρ, false) o :=
     lt_of_le_of_lt bot_le (lt_add_of_pos_right r hs)
-  rw [(pth P ν k).1.mem_CDisc_iff hpos, hleft hs]
+  rw [(pth P ν k).val.mem_CDisc_iff hpos, hleft hs]
   exact fun hh => hfn hh.symm
 
 omit [Countable I] in
 /-- A ring on the front at `r + s` that is an atom of `ν` forces a jump at `r + s`. -/
 theorem jump_of_atom (hν : CycGood ν) (_h : EnvAt P ν k r ρ) {s : ℝ≥0} (hs : 0 < s)
-    (hleft : (pth P ν k).1.left (r + s) = (pth P ν k).1.fn r) {e : Edge d}
-    (he : Edge.Mem ((pth P ν k).1.fn r) e)
+    (hleft : (pth P ν k).val.left (r + s) = (pth P ν k).val.fn r) {e : Edge d}
+    (he : Edge.Mem ((pth P ν k).val.fn r) e)
     (hA : 1 ≤ ν {((dat P ν k).copy, (e, (dat P ν k).clock β (r + s)))}) :
-    (pth P ν k).1.fn (r + s) ≠ (pth P ν k).1.fn r := by
+    (pth P ν k).val.fn (r + s) ≠ (pth P ν k).val.fn r := by
   have hpos : 0 < r + s := lt_of_le_of_lt bot_le (lt_add_of_pos_right r hs)
   have h1 := (swap_rules hν k).2 (r + s) hpos e (by rw [hleft]; exact he) hA
   rw [hleft] at h1
@@ -64,13 +64,13 @@ theorem step_marked (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P 
     (hfl : ((CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) ≠
       CycScheme.hGl sc ρ (CycScheme.cur P (ρ, false))) :
     0 < CycScheme.sStar P sc (ρ, false) o ∧
-      ((r + CycScheme.sStar P sc (ρ, false) o) ∈ CDisc (pth P ν k).1.fn ∨
+      ((r + CycScheme.sStar P sc (ρ, false) o) ∈ CDisc (pth P ν k).val.fn ∨
         ∃ m : ℕ, ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ) = β * m) := by
   set s := CycScheme.sStar P sc (ρ, false) o with hsdef
   obtain ⟨hconst, hleft⟩ := quiet_facts hν h hg
-  by_cases hjump : (pth P ν k).1.fn (r + s) ≠ (pth P ν k).1.fn r
+  by_cases hjump : (pth P ν k).val.fn (r + s) ≠ (pth P ν k).val.fn r
   · exact ⟨(mem_CDisc_of_jump hν h hg hjump).1, Or.inl (mem_CDisc_of_jump hν h hg hjump).2⟩
-  have hfn : (pth P ν k).1.fn (r + s) = (pth P ν k).1.fn r := not_not.1 hjump
+  have hfn : (pth P ν k).val.fn (r + s) = (pth P ν k).val.fn r := not_not.1 hjump
   have hz : o.2 Set.univ = 0 := by
     by_contra hz
     obtain ⟨e1, he1, hs0, -, -, -, hat⟩ := fresh_conv hν h hg hz

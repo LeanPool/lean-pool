@@ -84,7 +84,7 @@ theorem general_65_testing_wellOrdered_designated (hW : IsWorkingPackageCore W)
     rw [mk_sigma]
     refine (sum_le_sum _ (fun _ => Gσ) fun v => (hlabv v).trans hLG).trans ?_
     rw [sum_const']
-    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hGinf) le_rfl).trans
+    exact (mul_le_mul' ((mk_lt_aleph0 S.Vertex).le.trans hGinf) le_rfl).trans
       (mul_eq_self hGinf).le
   -- the test cardinal `χ = 2 ^ (|c| + g σ + σ + b)`
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
@@ -160,14 +160,14 @@ theorem general_65_testing_wellOrdered_designated (hW : IsWorkingPackageCore W)
   have hagree : ∀ Y : Set (SupportTerm (SigLab fs) (sigArity fs) I),
       (∀ t ∈ Y, Designated 𝒜 κ t) → #Y ≤ g σ → N.natRel.AgreeOnTerms P₀ P₁ Y := by
     intro Y hY hYcard
-    let tm : ↥Y → SupportTerm (SigLab fs) (sigArity fs) I := fun y => y.1
+    let tm : ↥Y → SupportTerm (SigLab fs) (sigArity fs) I := fun y => y.val
     have hT : #↥Y ≤ Gσ := hYcard.trans hgG
     let c' : ↥Y → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) :=
       fun y => N.occ hμ I hI (tm y)
     have hTχ : #↥Y ≤ χ := (hT.trans hGlam).trans hlamχ.le
     have H0 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ (hz₀ hTχ c'))
       (W.diagram_trans _ _ _ _ _ _
-        ((diagEq_sumComm _ _ _ _).1 (h tm (fun y => hY y.1 y.2) hT)) (hz₁ hTχ c'))
+        ((diagEq_sumComm _ _ _ _).1 (h tm (fun y => hY y.val y.property) hT)) (hz₁ hTχ c'))
     rw [← ev₀ tm, ← ev₁ tm] at H0
     have hND : N.NatDiag (P₀.joint tm) (P₁.joint tm) :=
       N.natDiag_of_diagramEq (P₀.joint tm) (P₁.joint tm) hμ hμ J₀ J₁ hJ₀ hJ₁

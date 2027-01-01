@@ -40,7 +40,7 @@ variable {g h : C(ℝ, ℝ)}
 
 theorem futureDecay_add (hg : FutureDecay g) (hh : FutureDecay h) : FutureDecay (g + h) := by
   unfold FutureDecay at *
-  rw [ContinuousMap.coe_add]
+  rw [FunLike.coe_add]
   exact hg.atBot_add_atBot hh
 
 /-- The inner path `g - 2 G + sup_{· ≤ u} (h + G)` of SS23b (7.8). -/
@@ -54,7 +54,7 @@ theorem tandemInner_apply (g h : C(ℝ, ℝ)) (s : ℝ) :
 private theorem fsup_add_le (hg : FutureDecay g) (hh : FutureDecay h) (s : ℝ) :
     fsup (h + fsup g) s ≤ fsup h s + fsup g s := by
   refine fsup_le (futureDecay_add hh (fsup_futureDecay hg)) fun x hx => ?_
-  simp only [ContinuousMap.add_apply]
+  simp only [add_apply]
   linarith [le_fsup hh hx, fsup_antitone hg hx]
 
 theorem futureDecay_tandemInner (hg : FutureDecay g) (hh : FutureDecay h) :
@@ -75,7 +75,7 @@ private theorem star_le (hg : FutureDecay g) (hh : FutureDecay h) (t : ℝ) :
   refine fsup_le (futureDecay_tandemInner hg hh) fun s hs => ?_
   rw [tandemInner_apply]
   obtain ⟨u, hsu, hu⟩ := exists_fsup_eq hgh s
-  simp only [ContinuousMap.add_apply] at hu
+  simp only [add_apply] at hu
   rw [← hu]
   have hhu : h u ≤ fsup h s := le_fsup hh hsu
   have hGu : fsup g u ≤ fsup g s := fsup_antitone hg hsu
@@ -83,12 +83,12 @@ private theorem star_le (hg : FutureDecay g) (hh : FutureDecay h) (t : ℝ) :
   by_cases hGt : fsup g t ≤ fsup g s
   · have hMs : g s + fsup h s ≤ fsup (g + fsup h) t := by
       have := le_fsup hM hs
-      simpa only [ContinuousMap.add_apply] using this
+      simpa only [add_apply] using this
     linarith
   · obtain ⟨r, ⟨htr, hrs⟩, hr⟩ := exists_mem_Icc_eq_fsup hg (lt_of_not_ge hGt)
     have hMr : g r + fsup h r ≤ fsup (g + fsup h) t := by
       have := le_fsup hM htr
-      simpa only [ContinuousMap.add_apply] using this
+      simpa only [add_apply] using this
     have hhr : fsup h s ≤ fsup h r := fsup_antitone hh hrs
     linarith
 
@@ -137,7 +137,7 @@ private theorem le_star (hg : FutureDecay g) (hh : FutureDecay h) (t : ℝ) :
   have hgh := futureDecay_add hh hG
   have hK := futureDecay_tandemInner hg hh
   refine fsup_le (futureDecay_add hg (fsup_futureDecay hh)) fun s hs => ?_
-  simp only [ContinuousMap.add_apply]
+  simp only [add_apply]
   obtain ⟨u, hsu, hu⟩ := exists_fsup_eq hh s
   rw [← hu]
   have hgs : g s ≤ fsup g t := le_fsup hg hs
@@ -146,7 +146,7 @@ private theorem le_star (hg : FutureDecay g) (hh : FutureDecay h) (t : ℝ) :
     have hKw : tandemInner g h w ≤ fsup (tandemInner g h) t := le_fsup hK (hs.trans hsw)
     have hHw : h u + fsup g u ≤ fsup (h + fsup g) w := by
       have := le_fsup hgh hwu
-      simpa only [ContinuousMap.add_apply] using this
+      simpa only [add_apply] using this
     rw [tandemInner_apply, hgw, hGw] at hKw
     linarith
   · push Not at hex
@@ -158,7 +158,7 @@ private theorem le_star (hg : FutureDecay g) (hh : FutureDecay h) (t : ℝ) :
     have hKs : tandemInner g h s ≤ fsup (tandemInner g h) t := le_fsup hK hs
     have hHs : h u + fsup g u ≤ fsup (h + fsup g) s := by
       have := le_fsup hgh hsu
-      simpa only [ContinuousMap.add_apply] using this
+      simpa only [add_apply] using this
     have hGt : fsup g s ≤ fsup g t := fsup_antitone hg hs
     rw [tandemInner_apply] at hKs
     linarith
@@ -184,27 +184,27 @@ theorem queueD_tandem {Z₁ Z₂ B₁ : C(ℝ, ℝ)} (hg : FutureDecay (B₁ - Z
   -- Right side: `B¹ - D(Z², Z¹) = g + sup h - const`.
   have hR : B₁ - queueD Z₂ Z₁ = (g + fsup h) + ContinuousMap.const ℝ (-fsup h 0) := by
     ext t
-    simp only [g, h, queueD_apply, ContinuousMap.sub_apply, ContinuousMap.add_apply,
+    simp only [g, h, queueD_apply, sub_apply, add_apply,
       ContinuousMap.const_apply]
     ring
   -- Left side: `B² - Z² = (h + G) - const` and `D(Z¹,B¹) - D(Z²,B²) = inner + const`.
   have h2 : queueR Z₁ B₁ - Z₂ = (h + fsup g) + ContinuousMap.const ℝ (-fsup g 0) := by
     ext t
-    simp only [g, h, queueR_apply, ContinuousMap.sub_apply, ContinuousMap.add_apply,
+    simp only [g, h, queueR_apply, sub_apply, add_apply,
       ContinuousMap.const_apply]
     ring
   have hL : queueD Z₁ B₁ - queueD Z₂ (queueR Z₁ B₁) =
       tandemInner g h + ContinuousMap.const ℝ (2 * fsup g 0 - fsup (h + fsup g) 0) := by
     ext t
-    simp only [queueD_apply, h2, fsup_add_const hgh, ContinuousMap.sub_apply,
-      ContinuousMap.add_apply, ContinuousMap.const_apply, tandemInner_apply, queueR_apply]
-    simp only [g, h, ContinuousMap.sub_apply]
+    simp only [queueD_apply, h2, fsup_add_const hgh, sub_apply,
+      add_apply, ContinuousMap.const_apply, tandemInner_apply, queueR_apply]
+    simp only [g, h, sub_apply]
     ring
   ext t
   have h0 := fsup_add_fsup_tandemInner hg hh 0
   have ht := fsup_add_fsup_tandemInner hg hh t
   simp only [queueD_apply (queueD Z₂ (queueR Z₁ B₁)), queueD_apply (queueD Z₂ Z₁), hL, hR,
-    fsup_add_const hK, fsup_add_const hgh', ContinuousMap.add_apply, ContinuousMap.const_apply]
+    fsup_add_const hK, fsup_add_const hgh', add_apply, ContinuousMap.const_apply]
   rw [queueD_apply Z₁ B₁]
   linarith
 

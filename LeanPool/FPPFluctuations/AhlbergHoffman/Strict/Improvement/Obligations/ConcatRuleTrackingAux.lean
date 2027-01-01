@@ -73,11 +73,11 @@ theorem tracking_in_patch (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 → ℝ)) (
     (hw : ∀ v ∈ w.support, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       ‖frame ((1 / (n : ℝ)) • (toPlane v - θ • toPlane z))‖ ≤ r)
     (p : ParametrizedWalk) (S : ℤ) (hL : 1 ≤ w.length)
-    (hv : ∀ j : ℕ, j ≤ w.length → p.1.1 (S + j) = k • z + w.getVert j)
+    (hv : ∀ j : ℕ, j ≤ w.length → p.val.1 (S + j) = k • z + w.getVert j)
     (hc : ∀ u : ℝ, (S : ℝ) ≤ u → u ≤ (S : ℝ) + (w.length : ℝ) →
-      p.1.2 u = ((k : ℝ) + (u - S) / (w.length : ℝ)) / m)
+      p.val.2 u = ((k : ℝ) + (u - S) / (w.length : ℝ)) / m)
     (u : ℝ) (h1 : (S : ℝ) ≤ u) (h2 : u < (S : ℝ) + (w.length : ℝ)) :
-    ‖frame ((1 / (n : ℝ)) • walkPoint p u - p.1.2 u • d)‖ ≤ r := by
+    ‖frame ((1 / (n : ℝ)) • walkPoint p u - p.val.2 u • d)‖ ≤ r := by
   have hLpos : (0 : ℝ) < (w.length : ℝ) := by exact_mod_cast hL
   -- the position of `u` inside the patch
   obtain ⟨i, hi⟩ : ∃ i : ℤ, i = ⌊u⌋ := ⟨_, rfl⟩
@@ -100,24 +100,24 @@ theorem tracking_in_patch (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 → ℝ)) (
   have hθ0 : 0 ≤ θ := by rw [hθ]; exact div_nonneg (by linarith) hLpos.le
   have hθ1 : θ ≤ 1 := by
     rw [hθ, div_le_one hLpos]; linarith
-  have hclock : p.1.2 u = ((k : ℝ) + θ) / m := by rw [hθ]; exact hc u h1 h2.le
-  have hnom : p.1.2 u • d = (((k : ℝ) + θ) / ((n : ℕ+) : ℕ)) • toPlane z := by
+  have hclock : p.val.2 u = ((k : ℝ) + θ) / m := by rw [hθ]; exact hc u h1 h2.le
+  have hnom : p.val.2 u • d = (((k : ℝ) + θ) / ((n : ℕ+) : ℕ)) • toPlane z := by
     rw [hclock]
     exact nominal_smul_eq (n := (n : ℕ+)) (m := m) (n : ℕ+).pos (by omega) hzd _
   -- the two vertices
-  have hvi : p.1.1 i = k • z + w.getVert j := by rw [hij]; exact hv j (by omega)
-  have hvi1 : p.1.1 (i + 1) = k • z + w.getVert (j + 1) := by
+  have hvi : p.val.1 i = k • z + w.getVert j := by rw [hij]; exact hv j (by omega)
+  have hvi1 : p.val.1 (i + 1) = k • z + w.getVert (j + 1) := by
     have h5 : i + 1 = S + ((j + 1 : ℕ) : ℤ) := by push_cast; omega
     rw [h5]; exact hv (j + 1) hjL
   have hwp : walkPoint p u =
       (1 - f) • (toPlane (k • z) + toPlane (w.getVert j)) +
         f • (toPlane (k • z) + toPlane (w.getVert (j + 1))) := by
     have h6 : walkPoint p u =
-        (1 - (u - (i : ℝ))) • toPlane (p.1.1 i) + (u - (i : ℝ)) • toPlane (p.1.1 (i + 1)) := by
+        (1 - (u - (i : ℝ))) • toPlane (p.val.1 i) + (u - (i : ℝ)) • toPlane (p.val.1 (i + 1)) := by
       rw [hi]; rfl
     rw [h6, hvi, hvi1, toPlane_add', toPlane_add', hf]
   have hkz : toPlane (k • z) = (k : ℝ) • toPlane z := toPlane_zsmul' k z
-  have key : (1 / (n : ℝ)) • walkPoint p u - p.1.2 u • d =
+  have key : (1 / (n : ℝ)) • walkPoint p u - p.val.2 u • d =
       (1 - f) • ((1 / (n : ℝ)) • (toPlane (w.getVert j) - θ • toPlane z)) +
         f • ((1 / (n : ℝ)) • (toPlane (w.getVert (j + 1)) - θ • toPlane z)) := by
     rw [hnom, hwp, hkz]

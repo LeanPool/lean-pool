@@ -36,7 +36,7 @@ theorem one_sided_coordinate_gradient_tilts_mem_coalescingTilts
       (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (ξ : InteriorDirection) :
-    let a : ℝ := (ξ.1.1 : ℝ)
+    let a : ℝ := (ξ.val.1 : ℝ)
     let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
     let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
     let hleft : ℝ × ℝ :=
@@ -44,7 +44,7 @@ theorem one_sided_coordinate_gradient_tilts_mem_coalescingTilts
     let hright : ℝ × ℝ :=
       (-derivWithin U1 (Ioi 0) 0, -derivWithin U2 (Iio 0) 0)
     hleft ∈ coalescingTilts μ ∧ hright ∈ coalescingTilts μ := by
-  let a : ℝ := (ξ.1.1 : ℝ)
+  let a : ℝ := (ξ.val.1 : ℝ)
   let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
   let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
   let hleft : ℝ × ℝ :=
@@ -79,28 +79,28 @@ theorem one_sided_coordinate_gradient_tilts_mem_coalescingTilts
     ⟨hleft, ⟨ξ, hleftSupport⟩⟩
   let hrightSupportTilt : SupportTilt g :=
     ⟨hright, ⟨ξ, hrightSupport⟩⟩
-  have hξclosed : ξ.1 ∈ closedUnitDirections := by
-    change (ξ.1.1 : ℝ) + (ξ.1.2 : ℝ) = 1
-    exact ξ.2.2.2
+  have hξclosed : ξ.val ∈ closedUnitDirections := by
+    change (ξ.val.1 : ℝ) + (ξ.val.2 : ℝ) = 1
+    exact ξ.property.2.2
   -- The two support-coordinate endpoints are extreme in the full
   -- superdifferential at the same direction.
   have hleftExtreme :
       -hleftSupportTilt.val ∈
-        Set.extremePoints ℝ (quadrantSuperdifferential g ξ.1) :=
+        Set.extremePoints ℝ (quadrantSuperdifferential g ξ.val) :=
     extremePoint_quadrantSuperdifferential_of_support_coordinate_endpoint
       g hhom ξ hleftSupportTilt.val hleftSupport (Or.inl hleftEndpoint)
   have hrightExtreme :
       -hrightSupportTilt.val ∈
-        Set.extremePoints ℝ (quadrantSuperdifferential g ξ.1) :=
+        Set.extremePoints ℝ (quadrantSuperdifferential g ξ.val) :=
     extremePoint_quadrantSuperdifferential_of_support_coordinate_endpoint
       g hhom ξ hrightSupportTilt.val hrightSupport (Or.inr hrightEndpoint)
   -- The native producer returns membership in the original-space set H.
   have hleftMem : hleftSupportTilt.val ∈ coalescingTilts μ :=
     extreme_support_tilt_mem_coalescingTilts
-      μ hμ hmoment g hg hleftSupportTilt ξ.1 hξclosed hleftExtreme
+      μ hμ hmoment g hg hleftSupportTilt ξ.val hξclosed hleftExtreme
   have hrightMem : hrightSupportTilt.val ∈ coalescingTilts μ :=
     extreme_support_tilt_mem_coalescingTilts
-      μ hμ hmoment g hg hrightSupportTilt ξ.1 hξclosed hrightExtreme
+      μ hμ hmoment g hg hrightSupportTilt ξ.val hξclosed hrightExtreme
   change
     hleftSupportTilt.val ∈ coalescingTilts μ ∧
       hrightSupportTilt.val ∈ coalescingTilts μ

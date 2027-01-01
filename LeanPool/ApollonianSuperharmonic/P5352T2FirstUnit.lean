@@ -31,7 +31,7 @@ private theorem umem :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1),
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val),
         let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
         ∀ (x : GaussianInt), x ∈ FootprintVertices (P5352T2Sources K hk (1 : Fin (4 : ℕ))).1 ↔
             U x.re x.im ) := by
@@ -86,12 +86,12 @@ private theorem child :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (f : IntegerLatticeFunction),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → ((∀ y ∈
-            FootprintVertices (DiamondTile K.1), f y = DiamondOdometer K y) → (∀ (p : ℤ), ∀ (q :
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → ((∀ y ∈
+            FootprintVertices (DiamondTile K.val), f y = DiamondOdometer K y) → (∀ (p : ℤ), ∀ (q :
             ℤ), C p q → f ⟨p, q⟩ = P4207T1DiamondFormula ⟨p, q⟩)) ) := by
   classical
   intro K f k C cmem hA p q h
@@ -102,17 +102,17 @@ private theorem parent :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (s : Fin 4), ∀ (f :
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (s : Fin 4), ∀ (f :
             IntegerLatticeFunction), ∀ (B : Int),
         let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
         (∀ (x : GaussianInt), x ∈ FootprintVertices (P5352T2Sources K hk 1).1 ↔ U x.re x.im) →
-            ((∀ (y : GaussianInt), y - ((P5352T2PlacementData K.1 (0 : Fin (3 : ℕ))).2 s).1 ∈
+            ((∀ (y : GaussianInt), y - ((P5352T2PlacementData K.val (0 : Fin (3 : ℕ))).2 s).1 ∈
             FootprintVertices (P5352T2Sources K hk (1 : Fin (4 : ℕ))).1 → f y =
-            (P5352T2Sources K hk (1 : Fin (4 : ℕ))).2.1 (y - ((P5352T2PlacementData K.1 (0 :
-            Fin (3 : ℕ))).2 s).1) + ((P5352T2PlacementData K.1 (0 : Fin (3 : ℕ))).2 s).2.1.re *
-            y.re + ((P5352T2PlacementData K.1 (0 : Fin (3 : ℕ))).2 s).2.1.im * y.im + B) → (
-        let d := ((P5352T2PlacementData K.1 0).2 s).1
-        let a := ((P5352T2PlacementData K.1 0).2 s).2.1
+            (P5352T2Sources K hk (1 : Fin (4 : ℕ))).2.1 (y - ((P5352T2PlacementData K.val (0 :
+            Fin (3 : ℕ))).2 s).1) + ((P5352T2PlacementData K.val (0 : Fin (3 : ℕ))).2 s).2.1.re *
+            y.re + ((P5352T2PlacementData K.val (0 : Fin (3 : ℕ))).2 s).2.1.im * y.im + B) → (
+        let d := ((P5352T2PlacementData K.val 0).2 s).1
+        let a := ((P5352T2PlacementData K.val 0).2 s).2.1
         ∀ (p : ℤ), ∀ (q : ℤ), U (p - d.re) (q - d.im) → f ⟨p, q⟩ = (if p - d.re = (1 : ℤ) ∧ q -
             d.im = (1 : ℤ) then (1 : ℤ) else (0 : ℤ)) + a.re * p + a.im * q + B)) ) := by
   classical
@@ -127,20 +127,20 @@ private theorem covered :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (s : Fin 4), ∀ (z : GaussianInt),
-        let k : Int := K.1
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (s : Fin 4), ∀ (z : GaussianInt),
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
         let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → ((∀ (x :
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → ((∀ (x :
             GaussianInt), x ∈ FootprintVertices (P5352T2Sources K hk 1).1 ↔ U x.re x.im) → ((∀
             (y : GaussianInt), y = z ∨ y = z + (1 : GaussianInt) ∨ y = z - (1 : GaussianInt) ∨ y
             = z + ⟨(0 : ℤ), (1 : ℤ)⟩ ∨ y = z - ⟨(0 : ℤ), (1 : ℤ)⟩ → y ∈ FootprintVertices
-            (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 ∨ y - ((P5352T2PlacementData K.1 (0 :
+            (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 ∨ y - ((P5352T2PlacementData K.val (0 :
             Fin (3 : ℕ))).2 s).1 ∈ FootprintVertices (P5352T2Sources K hk (1 : Fin (4 : ℕ))).1)
             → (
-        let d := ((P5352T2PlacementData K.1 0).2 s).1
+        let d := ((P5352T2PlacementData K.val 0).2 s).1
         ∀ (p : ℤ), ∀ (q : ℤ), ⟨p, q⟩ = z ∨ ⟨p, q⟩ = z + (1 : GaussianInt) ∨ ⟨p, q⟩ = z - (1 :
             GaussianInt) ∨ ⟨p, q⟩ = z + ⟨(0 : ℤ), (1 : ℤ)⟩ ∨ ⟨p, q⟩ = z - ⟨(0 : ℤ), (1 : ℤ)⟩ → C
             p q ∨ U (p - d.re) (q - d.im)))) ) := by
@@ -171,7 +171,7 @@ private theorem hzAt199 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (z : GaussianInt),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
@@ -187,14 +187,14 @@ private theorem hmarkAt203 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (
-        let k : Int := K.1
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → (
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → (
         let r : GaussianInt := ⟨-k, k+1⟩
-        (⟨0,2*k⟩ : GaussianInt) - r ∈ FootprintVertices (DiamondTile K.1))) ) := by
+        (⟨0,2*k⟩ : GaussianInt) - r ∈ FootprintVertices (DiamondTile K.val))) ) := by
   classical
   intro K hk k C cmem r
   rw [cmem]
@@ -207,7 +207,7 @@ private theorem hlAt223 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (f : IntegerLatticeFunction), ∀ (B : Int),
-        let k : Int := K.1
+        let k : Int := K.val
         (∀ (p : Int), ∀ (q : Int), FourNeighborLaplacian f ⟨p,q⟩ = (f ⟨p+1,q⟩ - f ⟨p,q⟩) + (f
             ⟨p-1,q⟩ - f ⟨p,q⟩) + (f ⟨p,q+1⟩ - f ⟨p,q⟩) + (f ⟨p,q-1⟩ - f ⟨p,q⟩)) → ((f ⟨(1 : ℤ),
             (2 : ℤ) * k⟩ = -(k ^ (2 : ℕ) - k)) → ((f ⟨(0 : ℤ), (2 : ℤ) * k + (1 : ℤ)⟩ = -(k * ((2
@@ -226,7 +226,7 @@ private theorem hzAt234 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (z : GaussianInt),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
@@ -243,13 +243,13 @@ private theorem hmarkAt238 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → (
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → (
         let r : GaussianInt := ⟨-k, k+1⟩
-        (⟨-k,k⟩ : GaussianInt) - r ∉ FootprintVertices (DiamondTile K.1)) ) := by
+        (⟨-k,k⟩ : GaussianInt) - r ∉ FootprintVertices (DiamondTile K.val)) ) := by
   classical
   intro K k C cmem r
   rw [cmem]
@@ -262,8 +262,8 @@ private theorem haAt253 :
       classical
       exact
         ∀ (K : DiamondParameter),
-          (1 : ℕ) < K.1 →
-            let k : Int := K.1;
+          (1 : ℕ) < K.val →
+            let k : Int := K.val;
             (Int.natAbs (1 - k) : Int) = k - 1
     ) := by
   classical
@@ -276,8 +276,8 @@ private theorem hbAt256 :
       classical
       exact
         ∀ (K : DiamondParameter),
-          (1 : ℕ) < K.1 →
-            let k : Int := K.1;
+          (1 : ℕ) < K.val →
+            let k : Int := K.val;
             (Int.natAbs (1 - k) : Int) = k - 1 → (Int.natAbs (-k) : Int) = k
     ) := by
   classical
@@ -290,7 +290,7 @@ private theorem hzAt275 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (z : GaussianInt),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
@@ -306,14 +306,14 @@ private theorem hmarkAt279 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (
-        let k : Int := K.1
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → (
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → (
         let r : GaussianInt := ⟨k, -k-1⟩
-        (⟨0,0⟩ : GaussianInt) - r ∈ FootprintVertices (DiamondTile K.1))) ) := by
+        (⟨0,0⟩ : GaussianInt) - r ∈ FootprintVertices (DiamondTile K.val))) ) := by
   classical
   intro K hk k C cmem r
   rw [cmem]
@@ -342,7 +342,7 @@ private theorem hzAt305 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (z : GaussianInt),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
@@ -359,13 +359,13 @@ private theorem hmarkAt309 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let k : Int := K.1
+        let k : Int := K.val
         let C (p q : Int) : Prop :=
           0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
             -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
-        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im) → (
+        (∀ (x : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im) → (
         let r : GaussianInt := ⟨k, -k-1⟩
-        (⟨k,k⟩ : GaussianInt) - r ∉ FootprintVertices (DiamondTile K.1)) ) := by
+        (⟨k,k⟩ : GaussianInt) - r ∉ FootprintVertices (DiamondTile K.val)) ) := by
   classical
   intro K k C cmem r
   rw [cmem]
@@ -375,11 +375,11 @@ private theorem hmarkAt309 :
 
 end FirstUnitProof
 
-theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.val)
     (s : Fin 4) (f : IntegerLatticeFunction) (B : Int) (z : GaussianInt) :
     let A := P5352T2Sources K hk 0
     let D := P5352T2Sources K hk 1
-    let M := (P5352T2PlacementData K.1 0).2 s
+    let M := (P5352T2PlacementData K.val 0).2 s
     (∀ y, y ∈ FootprintVertices A.1 → f y = A.2.1 y) →
     (∀ y, y - M.1 ∈ FootprintVertices D.1 →
       f y = D.2.1 (y - M.1) + M.2.1.re*y.re + M.2.1.im*y.im + B) →
@@ -391,13 +391,13 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
     (z - M.2.2 ∉ FootprintVertices A.1 → FourNeighborLaplacian f z = 1) := by
 -- BODY
   classical
-  let k : Int := K.1
+  let k : Int := K.val
   let C (p q : Int) : Prop :=
     0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
       -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
   let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
   have cmem (x : GaussianInt) :
-      x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im :=
+      x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im :=
     (P5352T2DomainRows K x).1
   have umem (x : GaussianInt) :
       x ∈ FootprintVertices (P5352T2Sources K hk 1).1 ↔ U x.re x.im := FirstUnitProof.umem K hk x
@@ -409,15 +409,15 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
       t*(t-1)/2 - (t-1)*(t-2)/2 = t-1 := FirstUnitProof.triDiff t
   dsimp only
   intro hA hP hzA hzP hcov
-  change ∀ y, y ∈ FootprintVertices (DiamondTile K.1) →
+  change ∀ y, y ∈ FootprintVertices (DiamondTile K.val) →
     f y = DiamondOdometer K y at hA
   have child (p q : Int) (h : C p q) :
       f ⟨p,q⟩ = P4207T1DiamondFormula ⟨p,q⟩ := FirstUnitProof.child K f cmem hA p q h
   have center := (cmem z).mp hzA
   have unitCenter := (umem _).mp hzP
-  let d := ((P5352T2PlacementData K.1 0).2 s).1
-  let a := ((P5352T2PlacementData K.1 0).2 s).2.1
-  let r := ((P5352T2PlacementData K.1 0).2 s).2.2
+  let d := ((P5352T2PlacementData K.val 0).2 s).1
+  let a := ((P5352T2PlacementData K.val 0).2 s).2.1
+  let r := ((P5352T2PlacementData K.val 0).2 s).2.2
   have parent (p q : Int) (h : U (p-d.re) (q-d.im)) :
       f ⟨p,q⟩ = (if p-d.re = 1 ∧ q-d.im = 1 then 1 else 0) +
         a.re*p + a.im*q + B := FirstUnitProof.parent K hk s f B umem hP p q h
@@ -438,7 +438,7 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
     have hz : z = ⟨0,2*k⟩ := FirstUnitProof.hzAt199 K z center unitCenter he
     subst z
     have hmark : (⟨0,2*k⟩ : GaussianInt) - r ∈
-        FootprintVertices (DiamondTile K.1) := FirstUnitProof.hmarkAt203 K hk cmem
+        FootprintVertices (DiamondTile K.val) := FirstUnitProof.hmarkAt203 K hk cmem
     have hdiffN := parent 0 (2*k+1) (by dsimp [U]; omega)
     have hdiffZ := parent 0 (2*k) (by dsimp [U]; omega)
     norm_num at hdiffN hdiffZ
@@ -465,7 +465,7 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
     have hz : z = ⟨-k,k⟩ := FirstUnitProof.hzAt234 K z center unitCenter hn
     subst z
     have hmark : (⟨-k,k⟩ : GaussianInt) - r ∉
-        FootprintVertices (DiamondTile K.1) := FirstUnitProof.hmarkAt238 K cmem
+        FootprintVertices (DiamondTile K.val) := FirstUnitProof.hmarkAt238 K cmem
     have hdiffW := parent (-k-1) k (by dsimp [U]; omega)
     have hdiffZ := parent (-k) k (by dsimp [U]; omega)
     norm_num at hdiffW hdiffZ
@@ -499,7 +499,7 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
     have hz : z = ⟨0,0⟩ := FirstUnitProof.hzAt275 K z center unitCenter hw
     subst z
     have hmark : (⟨0,0⟩ : GaussianInt) - r ∈
-        FootprintVertices (DiamondTile K.1) := FirstUnitProof.hmarkAt279 K hk cmem
+        FootprintVertices (DiamondTile K.val) := FirstUnitProof.hmarkAt279 K hk cmem
     have hdiffS := parent 0 (-1) (by dsimp [U]; omega)
     have hdiffZ := parent 0 0 (by dsimp [U]; omega)
     norm_num at hdiffS hdiffZ
@@ -521,7 +521,7 @@ theorem P5352T2FirstUnit (K : DiamondParameter) (hk : 1 < K.1)
     have hz : z = ⟨k,k⟩ := FirstUnitProof.hzAt305 K z center unitCenter hs
     subst z
     have hmark : (⟨k,k⟩ : GaussianInt) - r ∉
-        FootprintVertices (DiamondTile K.1) := FirstUnitProof.hmarkAt309 K cmem
+        FootprintVertices (DiamondTile K.val) := FirstUnitProof.hmarkAt309 K cmem
     have hdiffE := parent (k+1) k (by dsimp [U]; omega)
     have hdiffZ := parent k k (by dsimp [U]; omega)
     norm_num at hdiffE hdiffZ

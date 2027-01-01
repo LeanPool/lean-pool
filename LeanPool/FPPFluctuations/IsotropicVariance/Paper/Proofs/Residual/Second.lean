@@ -104,7 +104,7 @@ theorem lintegral_sub_condExp_allSigma_le (X : Setting.{u} m) {n W : ℝ} (hn : 
     simp only [MeasurableSpace.comap_comp]
     refine le_antisymm (iSup₂_le fun i z => iSup_le fun hz => ?_) (iSup_le fun c => ?_)
     · exact le_iSup_of_le (⟨i, ⟨z, hz⟩⟩ : Gain.Bridge.BlockIdx L K o) le_rfl
-    · exact le_iSup₂_of_le c.1 c.2 (le_iSup_of_le c.2.2 le_rfl)
+    · exact le_iSup₂_of_le c.1 c.2 (le_iSup_of_le c.2.property le_rfl)
   set E := (Measure.infinitePi (regionLaw X.toNoiseModel (blockOf n W)))[Zt | allLabelSigma
     fun c : Gain.Bridge.BlockIdx L K o =>
       regionLabel X.toNoiseModel (blockOf n W c) (Λ.label c.1 c.2)] with hE

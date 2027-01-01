@@ -281,7 +281,7 @@ noncomputable def compWienerIntegralD12 (hB : IsPreBrownianReal B P) (L : ℝ≥
     (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖₊ ≤ K) (g : Lp ℝ 2 nonnegativeLebesgueMeasure) :
     D12 P :=
   ⟨(memLp_comp_of_deriv_le P hφ hK (wienerIntegral hB g)).toLp _,
-    (comp_mem_domD12 P hφ hK (wienerIntegralD12 hB L hL hgen g).2).1⟩
+    (comp_mem_domD12 P hφ hK (wienerIntegralD12 hB L hL hgen g).property).1⟩
 
 /-- **The Clark--Ocone integrand of `φ (∫ g dB)`** is the predictable projection of
 `φ' (∫ g dB) g(t)`. -/
@@ -317,7 +317,7 @@ noncomputable def compPiWienerIntegralD12 (hB : IsPreBrownianReal B P)
     {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 1 f) {K : ℝ} (hK : ∀ y, ‖fderiv ℝ f y‖ ≤ K)
     (g : Fin n → Lp ℝ 2 nonnegativeLebesgueMeasure) : D12 P :=
   ⟨(memLp_comp_pi P hf hK fun i ↦ wienerIntegral hB (g i)).toLp _,
-    (comp_pi_mem_domD12 P hf hK fun i ↦ (wienerIntegralD12 hB L hL hgen (g i)).2).1⟩
+    (comp_pi_mem_domD12 P hf hK fun i ↦ (wienerIntegralD12 hB L hL hgen (g i)).property).1⟩
 
 /-- **The Clark--Ocone integrand of `f (∫ g₁ dB, …, ∫ gₙ dB)`** is the predictable projection of
 `∑ᵢ ∂ᵢ f (∫ g dB) gᵢ(t)`. -/
@@ -362,10 +362,21 @@ theorem predictableDerivative_comp {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace
             (Lp.aestronglyMeasurable (F : Lp ℝ 2 P))))
         (C := K) (fun p ↦ by rw [← Real.norm_eq_abs]; exact_mod_cast hK ((F : Lp ℝ 2 P) p.2))
         (C.timeDerivative (mderivD12 P F))) := by
-  unfold predictableDerivative
-  rw [mderivD12_apply, ClarkOconeFamily.timeDerivative_apply, D12.coe_comp,
-    timeDerivative_mderivClosure_comp C.isPreBrownian C.coordinate C.coordinate_apply C.generated
-      hφ hK F.2, ClarkOconeFamily.timeDerivative_apply, mderivD12_apply]
+  have h1 : predictableDerivative C (D12.comp P hφ hK F) =
+      predictableProjection 𝓕 (timeDerivative C.isPreBrownian C.coordinate C.coordinate_apply
+        C.generated (mderivClosure P ((memLp_comp_of_deriv_le P hφ hK F).toLp _))) := by
+    rw [predictableDerivative, mderivD12_apply, ClarkOconeFamily.timeDerivative_apply, D12.coe_comp]
+  have h2 : timeDerivative C.isPreBrownian C.coordinate C.coordinate_apply C.generated
+      (mderivClosure P ((memLp_comp_of_deriv_le P hφ hK F).toLp _)) =
+      boundedSMul (aestronglyMeasurable_comp_snd (ν := nonnegativeLebesgueMeasure)
+          (hφ.continuous_deriv_one.comp_aestronglyMeasurable
+            (Lp.aestronglyMeasurable (F : Lp ℝ 2 P))))
+        (C := K) (fun p ↦ by rw [← Real.norm_eq_abs]; exact_mod_cast hK ((F : Lp ℝ 2 P) p.2))
+        (C.timeDerivative (mderivD12 P F)) := by
+    rw [ClarkOconeFamily.timeDerivative_apply, mderivD12_apply]
+    exact timeDerivative_mderivClosure_comp C.isPreBrownian C.coordinate C.coordinate_apply
+      C.generated hφ hK F.property
+  exact h1.trans (congrArg (predictableProjection 𝓕) h2)
 
 /-- **Energy identity for `φ (F)`**: `‖φ (F) - E[φ (F)]‖ = ‖Π (φ' (F) Dₜ F)‖`. -/
 theorem norm_comp_sub_expectationL2_eq {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
@@ -419,7 +430,7 @@ theorem clarkOcone_comp_pi {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
       C.coordinate_apply C.generated (mderivClosure P
         ((memLp_comp_pi P hf hK fun i ↦ (F i : Lp ℝ 2 P)).toLp _)))) at h
   rw [timeDerivative_mderivClosure_comp_pi C.isPreBrownian C.coordinate C.coordinate_apply
-    C.generated hf hK fun i ↦ (F i).2] at h
+    C.generated hf hK fun i ↦ (F i).property] at h
   simpa only [ClarkOconeFamily.timeDerivative_apply, mderivD12_apply] using h
 
 /-- **Clark--Ocone for `F · f (B t₁, …, B tₙ)`, `F ∈ 𝔻₁,₂` arbitrary**:
@@ -466,7 +477,7 @@ theorem norm_comp_sub_expectationL2_le {𝓕 : Filtration ℝ≥0 ‹MeasurableS
     ‖(D12.comp P hφ hK F : Lp ℝ 2 P) - expectationL2 (D12.comp P hφ hK F : Lp ℝ 2 P)‖ ≤
       K * ‖mderivD12 P F‖ :=
   (norm_sub_expectationL2_le_mderivD12 C (D12.comp P hφ hK F)).trans
-    (norm_mderivClosure_comp_le P hφ hK F.2)
+    (norm_mderivClosure_comp_le P hφ hK F.property)
 
 /-- **Poincaré-type estimate for multivariate composites**:
 `‖f (F) - E[f (F)]‖ ≤ K ∑ᵢ ‖D_cl Fᵢ‖` for `F₁, …, Fₙ ∈ 𝔻₁,₂` and `f` of class `C¹` with
@@ -477,7 +488,7 @@ theorem norm_compPi_sub_expectationL2_le {𝓕 : Filtration ℝ≥0 ‹Measurabl
     ‖(D12.compPi P hf hK F : Lp ℝ 2 P) - expectationL2 (D12.compPi P hf hK F : Lp ℝ 2 P)‖ ≤
       K * ∑ i, ‖mderivD12 P (F i)‖ :=
   (norm_sub_expectationL2_le_mderivD12 C (D12.compPi P hf hK F)).trans
-    (norm_mderivClosure_comp_pi_le P hf hK fun i ↦ (F i).2)
+    (norm_mderivClosure_comp_pi_le P hf hK fun i ↦ (F i).property)
 
 end Malliavin
 

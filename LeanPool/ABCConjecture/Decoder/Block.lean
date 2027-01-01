@@ -48,7 +48,7 @@ variable [Fintype ι]
 theorem sum_mapDomain_mk [AddCommMonoid M] (f : ι → σ →₀ M) :
     ∑ i, mapDomain (Prod.mk i) (f i) = joinAddEquiv f := by
   ext ⟨i, j⟩
-  rw [finsetSum_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+  rw [_root_.sum_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
   · exact mapDomain_apply_of_injective (Prod.mk_right_injective i) _ _
   · rintro k _ h
     apply mapDomain_of_notMem_range
@@ -88,7 +88,7 @@ theorem coeff_prod_rename (f : ι → MvPolynomial σ R) (d : ι → σ →₀ �
       ∑ m ∈ (f i).support, rename (Prod.mk i) (monomial m ((f i).coeff m)) := by
     conv_lhs => rw [(f i).as_sum, map_sum]
   simp only [expand, Finset.prod_univ_sum, prod_rename_monomial, coeff_sum,
-    coeff_monomial, EmbeddingLike.apply_eq_iff_eq, Finset.sum_ite_eq']
+    coeff_monomial, EmbeddingLike.apply_eq_iff_eq, Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · simp only [Fintype.mem_piFinset, mem_support_iff, not_forall, not_not] at h

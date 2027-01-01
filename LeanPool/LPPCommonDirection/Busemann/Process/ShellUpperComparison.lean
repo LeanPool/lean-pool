@@ -110,6 +110,26 @@ private theorem below_coordinate (n : ℕ) (δ : ℝ) (hδ : 0 < δ)
       have hh : (b : ℝ) < 3 * t := by linarith only [hbt, ht]
       simpa only [Int.cast_zero, sub_zero, t] using hh
 
+private theorem additive_ray_upper_le_window
+    (A : Lattice → Lattice → ℝ) (hA : isAdditive A) (V : Fin 2 → Lattice → ℝ)
+    (hUpper : ∀ (z : Lattice) (i : Fin 2), A z (z + finiteEdgeStep i) ≤ V i z)
+    (C : Finset Lattice) (hC : C.Nonempty) (n : ℕ) (hn : 0 < (n : ℝ)) (δ : ℝ)
+    (z : Lattice) (hz : z ∈ C) (i : Fin 2) (q : ℕ) (hq : q ≤ ⌊(n : ℝ) * δ⌋₊) :
+    A z (z + (q : ℤ) • finiteEdgeStep i) ≤
+      (n : ℝ) * C.sup' hC (fun u =>
+        (∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
+          |V i (u + (r : ℤ) • finiteEdgeStep i)|) / (n : ℝ)) := by
+  have hsum := additive_ray_upper A hA V hUpper z i q
+  have hinc : (∑ r ∈ Finset.range q, |V i (z + (r : ℤ) • finiteEdgeStep i)|) ≤
+      ∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1), |V i (z + (r : ℤ) • finiteEdgeStep i)| :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
+      (fun _ _ _ => abs_nonneg _)
+  have hs := Finset.le_sup' (fun u : Lattice =>
+    (∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
+      |V i (u + (r : ℤ) • finiteEdgeStep i)|) / (n : ℝ)) hz
+  have hs' := (div_le_iff₀ hn).1 hs
+  exact hsum.trans (hinc.trans (by nlinarith only [hs']))
+
 /-- Every native shell point has an upper comparison with an actual nonempty masked
 lower cell, including one-dimensional cells near the axes. This is the finite upper
 comparison in JR1810.03580v3, Appendix B, proof of B.3. -/
@@ -253,20 +273,8 @@ theorem shell_point_upper_bound_by_masked_rectangle
   refine ⟨p, hp, hmask, hmaskcard, rfl, hR, hgeom, ?_⟩
   have hray (z : Lattice) (hz : z ∈ C) (i : Fin 2) (q : ℕ)
       (hq : q ≤ ⌊(n : ℝ) * δ⌋₊) :
-      A z (z + (q : ℤ) • finiteEdgeStep i) ≤ (n : ℝ) * W i := by
-    have hsum := additive_ray_upper A hA V hUpper z i q
-    have hinc : (∑ r ∈ Finset.range q, |V i (z + (r : ℤ) • finiteEdgeStep i)|) ≤
-        ∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1), |V i (z + (r : ℤ) • finiteEdgeStep i)| :=
-      Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
-        (fun _ _ _ => abs_nonneg _)
-    have hs : (∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-        |V i (z + (r : ℤ) • finiteEdgeStep i)|) / (n : ℝ) ≤ W i := by
-      dsimp only [W]
-      exact Finset.le_sup' (fun u : Lattice =>
-        (∑ r ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-          |V i (u + (r : ℤ) • finiteEdgeStep i)|) / (n : ℝ)) hz
-    have hs' := (div_le_iff₀ hn).1 hs
-    exact hsum.trans (hinc.trans (by nlinarith only [hs']))
+      A z (z + (q : ℤ) • finiteEdgeStep i) ≤ (n : ℝ) * W i :=
+    additive_ray_upper_le_window A hA V hUpper C (Finset.insert_nonempty _ _) n hn δ z hz i q hq
   let M : ℝ := max |m 0| |m 1|
   have hM : 0 ≤ M := (abs_nonneg (m 0)).trans (le_max_left _ _)
   have hpoint (y : Lattice) (hy : y ∈ R p) :

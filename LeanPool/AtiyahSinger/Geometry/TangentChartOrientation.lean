@@ -153,7 +153,7 @@ theorem exists_pos_tangentChartTransition
     · change b.repr (L (b _, 0)).1 _ = b.repr (A (b _)) _
       rw [hfirst]
     · change b.repr (L (0, b _)).1 _ = 0
-      rw [hfirst, map_zero, map_zero, Finsupp.zero_apply]
+      rw [hfirst, map_zero, map_zero, zero_apply]
     · rfl
     · change b.repr (L (0, b _)).2 _ = b.repr (A (b _)) _
       rw [hvertical]

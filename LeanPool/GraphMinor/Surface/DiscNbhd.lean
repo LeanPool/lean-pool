@@ -39,43 +39,44 @@ theorem isManifoldPoint_of_chart {U : Set X} {O : Set ℂ} {j : X → ℂ} {k : 
     (hy : y ∈ U) : IsManifoldPoint y := by
   let P : ℂ → EuclideanHalfSpace 2 := fun z => if h : 0 ≤ z.re then ⟨complexPlane z, by
     rw [complexPlane_zero]; exact h⟩ else 0
-  have hP : ∀ z (hz : 0 ≤ z.re), (P z).1 = complexPlane z := fun z hz => by simp [P, hz]
-  let V : Set (EuclideanHalfSpace 2) := (fun p => complexPlane.symm p.1) ⁻¹' O
-  have hcs : Continuous fun p : EuclideanHalfSpace 2 => complexPlane.symm p.1 :=
-    complexPlane.symm.continuous.comp continuous_subtype_val
+  have hP : ∀ z (hz : 0 ≤ z.re), (P z).val = complexPlane z := fun z hz => by simp [P, hz]
+  let V : Set (EuclideanHalfSpace 2) := (fun p => complexPlane.symm p.val) ⁻¹' O
+  have hcs : Continuous fun p : EuclideanHalfSpace 2 => complexPlane.symm p.val :=
+    complexPlane.symm.continuous.comp continuous_subtypeVal
   have hV : IsOpen V := hO.preimage hcs
-  have hsz : ∀ p : EuclideanHalfSpace 2, complexPlane.symm p.1 ∈ halfPlane := fun p => by
-    change 0 ≤ (complexPlane.symm p.1).re
+  have hsz : ∀ p : EuclideanHalfSpace 2, complexPlane.symm p.val ∈ halfPlane := fun p => by
+    change 0 ≤ (complexPlane.symm p.val).re
     rw [← complexPlane_zero, complexPlane.apply_symm_apply]
-    exact p.2
-  have hPs : ∀ z (hz : z ∈ halfPlane), complexPlane.symm (P z).1 = z := fun z hz => by
+    exact p.property
+  have hPs : ∀ z (hz : z ∈ halfPlane), complexPlane.symm (P z).val = z := fun z hz => by
     rw [hP z hz, complexPlane.symm_apply_apply]
-  have hPV : ∀ x : U, P (j x.1) ∈ V := fun x => by
-    change complexPlane.symm (P (j x.1)).1 ∈ O
-    rw [hPs _ (hm x.2).2]
-    exact (hm x.2).1
-  have hcP : Continuous fun x : U => (P (j x.1)).1 := by
-    have h1 : Continuous fun x : U => j x.1 := continuousOn_iff_continuous_domRestrict.mp hj
+  have hPV : ∀ x : U, P (j x.val) ∈ V := fun x => by
+    change complexPlane.symm (P (j x.val)).val ∈ O
+    rw [hPs _ (hm x.property).2]
+    exact (hm x.property).1
+  have hcP : Continuous fun x : U => (P (j x.val)).val := by
+    have h1 : Continuous fun x : U => j x.val := continuousOn_iff_continuous_domRestrict.mp hj
     refine (complexPlane.continuous.comp h1).congr fun x => ?_
-    exact (hP _ (hm x.2).2).symm
+    exact (hP _ (hm x.property).2).symm
   refine ⟨U, V, hU, hV, hy, ⟨?_⟩⟩
-  refine { toFun := fun x => ⟨P (j x.1), hPV x⟩, invFun := fun p => ⟨k (complexPlane.symm p.1.1),
+  refine { toFun := fun x => ⟨P (j x.val),
+      hPV x⟩, invFun := fun p => ⟨k (complexPlane.symm p.val.val),
     ?_⟩,
            left_inv := fun x => ?_, right_inv := fun p => ?_, continuous_toFun
              := ?_, continuous_invFun := ?_ }
-  · exact hk' ⟨p.2, hsz p.1⟩
+  · exact hk' ⟨p.property, hsz p.val⟩
   · apply Subtype.ext
-    change k (complexPlane.symm (P (j x.1)).1) = x.1
-    rw [hPs _ (hm x.2).2]
-    exact hl x.2
+    change k (complexPlane.symm (P (j x.val)).val) = x.val
+    rw [hPs _ (hm x.property).2]
+    exact hl x.property
   · apply Subtype.ext
     apply Subtype.ext
-    change (P (j (k (complexPlane.symm p.1.1)))).1 = p.1.1
-    rw [hr ⟨p.2, hsz p.1⟩, hP _ (hsz p.1), complexPlane.apply_symm_apply]
+    change (P (j (k (complexPlane.symm p.val.val)))).val = p.val.val
+    rw [hr ⟨p.property, hsz p.val⟩, hP _ (hsz p.val), complexPlane.apply_symm_apply]
   · exact Continuous.subtype_mk (Continuous.subtype_mk hcP _) _
   · refine Continuous.subtype_mk ?_ _
-    have h1 : Continuous fun p : V => complexPlane.symm p.1.1 := hcs.comp continuous_subtype_val
-    exact hk.comp_continuous h1 fun p => ⟨p.2, hsz p.1⟩
+    have h1 : Continuous fun p : V => complexPlane.symm p.val.val := hcs.comp continuous_subtypeVal
+    exact hk.comp_continuous h1 fun p => ⟨p.property, hsz p.val⟩
 
 /-- The Möbius map of the closed disc without `u` onto the right half plane. -/
 noncomputable def mobC (u z : ℂ) : ℂ := (u + z) / (u - z)

@@ -132,7 +132,7 @@ theorem cj_base {c : CJ Γ} (hJ : JHyp c.J) {S : Set (Perm Γ)}
     (hcell : ∀ A ∈ c.J.Λ, ∀ a ∈ A, ∀ b ∈ A, a ≠ b → swap a b ∈ S)
     (hrest : ∀ a b : Γ, a ∉ c.J.V0 → (∀ A ∈ c.J.Λ, a ∉ A) → b ∉ c.J.V0 →
       (∀ A ∈ c.J.Λ, b ∉ A) → c.col a = c.col b → a ≠ b → swap a b ∈ S) :
-    ∀ (n : ℕ) (σ : Perm Γ), σ.support.card = n → σ • c = c → (∀ A ∈ c.J.Λ, σ • A = A) →
+    ∀ (n : ℕ) (σ : Perm Γ), σ.supportFinset.card = n → σ • c = c → (∀ A ∈ c.J.Λ, σ • A = A) →
       σ ∈ Subgroup.closure S := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -173,7 +173,7 @@ theorem cj_base {c : CJ Γ} (hJ : JHyp c.J) {S : Set (Perm Γ)}
   have hτc : (swap a (σ a) * σ) • c = c := by rw [mul_smul, hσ, hS _ hsw.1]
   have hτA : ∀ A ∈ c.J.Λ, (swap a (σ a) * σ) • A = A := fun A hA => by
     rw [mul_smul, hc A hA, hsw.2 A hA]
-  have hτ := ih _ (hn ▸ Equiv.Perm.card_support_swap_mul ha) _ rfl hτc hτA
+  have hτ := ih _ (hn ▸ Equiv.Perm.card_supportFinset_swap_mul ha) _ rfl hτc hτA
   have : σ = swap a (σ a) * (swap a (σ a) * σ) := by
     rw [← mul_assoc, swap_mul_self, one_mul]
   rw [this]
@@ -278,7 +278,7 @@ theorem cj_mem_jrest_iff {d : JData} (x : Fin m) :
     rw [cellAt, mem_setOf] at hxA
     exact jcell_none.1 hc i (Finset.mem_range.1 hi) hxA
   · rintro ⟨hV, hc⟩
-    refine ⟨x.2, hV, jcell_none.2 fun i hi hxi => ?_⟩
+    refine ⟨x.isLt, hV, jcell_none.2 fun i hi hxi => ?_⟩
     refine hc (cellAt m d.2.1 i) ?_ (by rw [cellAt, mem_setOf]; exact hxi)
     rw [jdec_Λ, famOf_eq_image]
     exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 hi, rfl⟩
@@ -419,7 +419,7 @@ theorem cjohnGensD_closure (hv : CJValid m e) :
     rw [Finset.mem_range] at hi
     rw [cellAt, mem_setOf] at ha hb
     refine ⟨swapPD m a.val b.val, mem_cjohnGensD.2 (Or.inl ⟨_, getD_mem_cell hi, a.val, b.val,
-      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.2 b.2⟩
+      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.isLt b.isLt⟩
   · intro a b haV hac hbV hbc hcol hab
     have hra := hr a haV hac
     have hrb := hr b hbV hbc
@@ -430,7 +430,7 @@ theorem cjohnGensD_closure (hv : CJValid m e) :
       omega
     refine ⟨swapPD m a.val b.val, mem_cjohnGensD.2 (Or.inr (Or.inl ⟨a.val, b.val,
       mem_pairsD.2 ⟨hra, hrb, fun e => hab (Fin.ext e.symm)⟩, hq, rfl⟩)),
-      denote_swapPD a.2 b.2⟩
+      denote_swapPD a.isLt b.isLt⟩
   · intro σ hσ A hA hσA
     have hσJ : σ • jdec m e.1 = jdec m e.1 := ((cj_smul_eq_iff σ _).1 hσ).1
     have hΛ := ((jo_smul_eq_iff σ _).1 hσJ).2.1

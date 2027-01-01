@@ -103,7 +103,7 @@ theorem qParam_add_period (h : ℝ) (hh : h ≠ 0) (z : ℂ) : 𝕢 h (z + h) = 
 
 theorem apply_eq_apply_of_hasDerivAt_zero {D : ℂ → ℂ}
     (hD : ∀ τ : ℍ, HasDerivAt D 0 ↑τ) (z w : ℍ) : D ↑z = D ↑w := by
-  have hmem : ∀ σ : ℍ, (↑σ : ℂ) ∈ {c : ℂ | 0 < c.im} := fun σ => σ.2
+  have hmem : ∀ σ : ℍ, (↑σ : ℂ) ∈ {c : ℂ | 0 < c.im} := fun σ => σ.coe_im_pos
   refine isOpen_upperHalfPlaneSet.is_const_of_fderiv_eq_zero
     ((convex_halfSpace_im_gt 0).isPreconnected)
     (fun x hx => ((hD ⟨x, hx⟩).differentiableAt).differentiableWithinAt)
@@ -168,19 +168,20 @@ theorem isBoundedAtImInfty_of_hasDerivAt_of_periodic {h : ℝ} (hh : 0 < h) {u v
     have := ((hv σ).sub (hG σ)).sub ((hasDerivAt_id (σ : ℂ)).const_mul L)
     convert this using 1
     all_goals first | rfl | simp
-  have hconst : ∀ τ : ℍ, v τ - G ↑τ - L * ↑τ = v I - G ↑I - L * ↑I := by
+  have hconst : ∀ τ : ℍ, v τ - G ↑τ - L * ↑τ =
+      v UpperHalfPlane.I - G ↑UpperHalfPlane.I - L * ↑UpperHalfPlane.I := by
     intro τ
-    have := apply_eq_apply_of_hasDerivAt_zero hD τ I
+    have := apply_eq_apply_of_hasDerivAt_zero hD τ UpperHalfPlane.I
     simp only [Function.comp_apply, ofComplex_apply] at this
     exact this
   have hL0 : L = 0 := by
-    have h1 := hconst ((h : ℝ) +ᵥ I)
-    have hvper : v ((h : ℝ) +ᵥ I) = v I := by
-      have := hv_per (I : ℂ)
+    have h1 := hconst ((h : ℝ) +ᵥ UpperHalfPlane.I)
+    have hvper : v ((h : ℝ) +ᵥ UpperHalfPlane.I) = v UpperHalfPlane.I := by
+      have := hv_per (UpperHalfPlane.I : ℂ)
       simp only [Function.comp_apply] at this
-      rw [ofComplex_coe_add_real I h, ofComplex_apply] at this
+      rw [ofComplex_coe_add_real UpperHalfPlane.I h, ofComplex_apply] at this
       exact this
-    have hGI : G ↑((h : ℝ) +ᵥ I) = G ↑I := by
+    have hGI : G ↑((h : ℝ) +ᵥ UpperHalfPlane.I) = G ↑UpperHalfPlane.I := by
       rw [coe_vadd, add_comm]
       exact hGper _
     rw [hvper, hGI, coe_vadd] at h1
@@ -200,7 +201,8 @@ theorem isBoundedAtImInfty_of_hasDerivAt_of_periodic {h : ℝ} (hh : 0 < h) {u v
     exact (hΨ q hq').continuousAt.continuousWithinAt
   obtain ⟨M, hM⟩ := (isCompact_closedBall (0:ℂ) r).exists_bound_of_continuousOn hΨcont
   rw [isBoundedAtImInfty_iff]
-  refine ⟨‖(↑h / (2 * π * Complex.I) : ℂ)‖ * M + ‖v I - G ↑I‖, h, fun τ hτ => ?_⟩
+  refine ⟨‖(↑h / (2 * π * Complex.I) : ℂ)‖ * M + ‖v UpperHalfPlane.I - G ↑UpperHalfPlane.I‖, h,
+    fun τ hτ => ?_⟩
   have hqr : 𝕢 h ↑τ ∈ closedBall (0:ℂ) r := by
     rw [mem_closedBall_zero_iff, hnormq, hr]
     apply Real.exp_le_exp.mpr
@@ -208,13 +210,14 @@ theorem isBoundedAtImInfty_of_hasDerivAt_of_periodic {h : ℝ} (hh : 0 < h) {u v
     rw [neg_mul, neg_mul, neg_div, neg_le_neg_iff]
     rw [le_div_iff₀ hh]
     nlinarith [Real.pi_pos]
-  have hvτ : v τ = G ↑τ + (v I - G ↑I) := by
+  have hvτ : v τ = G ↑τ + (v UpperHalfPlane.I - G ↑UpperHalfPlane.I) := by
     have := hconst τ
     rw [hL0] at this
     linear_combination this
   rw [hvτ]
-  calc ‖G ↑τ + (v I - G ↑I)‖ ≤ ‖G ↑τ‖ + ‖v I - G ↑I‖ := norm_add_le _ _
-    _ ≤ ‖(↑h / (2 * π * Complex.I) : ℂ)‖ * M + ‖v I - G ↑I‖ := by
+  calc ‖G ↑τ + (v UpperHalfPlane.I - G ↑UpperHalfPlane.I)‖
+      ≤ ‖G ↑τ‖ + ‖v UpperHalfPlane.I - G ↑UpperHalfPlane.I‖ := norm_add_le _ _
+    _ ≤ ‖(↑h / (2 * π * Complex.I) : ℂ)‖ * M + ‖v UpperHalfPlane.I - G ↑UpperHalfPlane.I‖ := by
         gcongr
         simp only [hGdef]
         rw [norm_mul]

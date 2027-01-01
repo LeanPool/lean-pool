@@ -106,6 +106,9 @@ theorem A_pos {s ρ : ℝ} (hs : 0 < s) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
   unfold A
   exact mul_pos hs (sub_pos.mpr (lambda_lt_one hρ0 hρ1))
 
+private theorem A_le_scale (s ρ : ℝ) (hs : 0 ≤ s) : A s ρ ≤ s :=
+  mul_le_of_le_one_right hs (sub_le_self 1 (lambda_nonneg ρ))
+
 theorem g_pos {s r : ℝ} (hr : -s < r) :
     0 < g s r := by
   unfold g
@@ -240,9 +243,7 @@ private theorem uniform_denominator_le
     d s ρ * (s + 1 / 2) ≤ 13 * s ^ 2 := by
   have hspos : 0 < s := by linarith
   have hA0 : 0 ≤ A s ρ := (A_pos hspos hρ0 hρ1).le
-  have hAleS : A s ρ ≤ s := by
-    unfold A lambda
-    nlinarith [sq_nonneg ρ]
+  have hAleS := A_le_scale s ρ hspos.le
   have hid := denominator_ratio_identity (ρ := ρ) hspos.ne'
   by_cases hs1 : s ≤ 1
   · have hA : A s ρ ≤ 1 := hAleS.trans hs1
@@ -254,14 +255,12 @@ private theorem uniform_denominator_le
       nlinarith
     have hlast : 1 / (2 * s ^ 2) ≤ 2 := by
       apply (div_le_iff₀ (by positivity : 0 < 2 * s ^ 2)).2
-      nlinarith [sq_nonneg (s - 1 / 2)]
+      linarith only [sq_nonneg (s - 1 / 2), hs]
     have hratio :
         d s ρ * (s + 1 / 2) / s ^ 2 ≤ 19 / 2 := by
       rw [hid]
       linarith
-    have hsSq : 0 < s ^ 2 := sq_pos_of_pos hspos
-    have := (div_le_iff₀ hsSq).1 hratio
-    nlinarith
+    exact (div_le_iff₀ (sq_pos_of_pos hspos)).1 (hratio.trans (by norm_num))
   · have hsone : 1 ≤ s := le_of_not_ge hs1
     by_cases hs8 : s ≤ 8
     · have hA : A s ρ ≤ 8 := hactive
@@ -273,7 +272,7 @@ private theorem uniform_denominator_le
         nlinarith
       have hlast : 1 / (2 * s ^ 2) ≤ 1 / 2 := by
         apply (div_le_iff₀ (by positivity : 0 < 2 * s ^ 2)).2
-        nlinarith [sq_nonneg (s - 1)]
+        linarith only [sq_nonneg (s - 1), hsone]
       have hratio :
           d s ρ * (s + 1 / 2) / s ^ 2 ≤ 13 := by
         rw [hid]
@@ -289,7 +288,7 @@ private theorem uniform_denominator_le
         nlinarith
       have hlast : 1 / (2 * s ^ 2) ≤ 1 / 2 := by
         apply (div_le_iff₀ (by positivity : 0 < 2 * s ^ 2)).2
-        nlinarith [sq_nonneg (s - 1)]
+        linarith only [sq_nonneg (s - 1), hsone]
       have hratio :
           d s ρ * (s + 1 / 2) / s ^ 2 ≤ 13 := by
         rw [hid]
@@ -377,12 +376,10 @@ theorem uniform_case
     simp only [g] at hsquare hlast ⊢
     linarith only [hzsq, hcauchy, hsquare, hlast, sq_nonneg (uniform s ρ)]
   · have hsUpper : s ≤ 1 / 2 := le_of_not_ge hsHalf
-    have hAleS : A s ρ ≤ s := by
-      unfold A lambda
-      nlinarith [sq_nonneg ρ]
+    have hAleS := A_le_scale s ρ hs.le
     have hdUpper : d s ρ ≤ (s + 1) ^ 2 := by
       unfold d
-      nlinarith [mul_nonneg hs.le (sub_nonneg.mpr hAleS)]
+      linarith only [mul_le_mul_of_nonneg_left hAleS hs.le]
     have hcoef :=
       uniform_small_scale_coefficient hs hsUpper (d_pos hs hρ0 hρ1) hdUpper
     have hlast :
@@ -400,7 +397,7 @@ theorem uniform_case
               (2 * d s ρ * (s + 1 / 2)) := by ring
     have hzle : uniform s ρ ^ 2 ≤ s ^ 2 := by
       rw [hzsq]
-      nlinarith [mul_le_mul_of_nonneg_right hlam1 (sq_nonneg s)]
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hlam1 (sq_nonneg s)
     have hcore := uniform_small_scale_quadratic hsUpper hr0 hr1
     have hsquare :
         0 ≤ g s r ^ 2 * uniform s ρ ^ 2 /
@@ -419,9 +416,7 @@ private theorem feedback_bracket_bound
     r * s + 13 * s ^ 2 / (2 * A s ρ) ≤
       bracket s r ρ (8 * s / A s ρ) := by
   have hApos := A_pos hs hρ0 hρ1
-  have hAle : A s ρ ≤ s := by
-    unfold A lambda
-    nlinarith [sq_nonneg ρ]
+  have hAle := A_le_scale s ρ hs.le
   have hsHalf : 0 < s + 1 / 2 := by linarith
   have hratio : s ^ 2 / (s + 1 / 2) ≤ s := by
     apply (div_le_iff₀ hsHalf).2
@@ -471,13 +466,13 @@ private theorem feedback_bracket_bound
   have hone :
       s / 2 ≤ s ^ 2 / (2 * A s ρ) := by
     apply (le_div_iff₀ (by positivity : 0 < 2 * A s ρ)).2
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hAle hs.le]
   have htwo :
       s / (2 * A s ρ) ≤ 8 * s ^ 2 / A s ρ ^ 2 := by
     have hleft : 0 ≤ s / (2 * A s ρ) := by positivity
     have hfac : 1 ≤ 16 * s / A s ρ := by
       apply (le_div_iff₀ hApos).2
-      nlinarith
+      linarith only [hAle, hs]
     calc
       s / (2 * A s ρ) =
           (s / (2 * A s ρ)) * 1 := by ring
@@ -520,9 +515,7 @@ private theorem feedback_delta_bounds
       1 + 2 * α ≤ δ ∧ δ ≤ (1 + α) ^ 2 := by
   dsimp
   have hApos := A_pos hs hρ0 hρ1
-  have hAle : A s ρ ≤ s := by
-    unfold A lambda
-    nlinarith [sq_nonneg ρ]
+  have hAle := A_le_scale s ρ hs.le
   have halpha0 : 0 ≤ 1 / A s ρ := by positivity
   have halpha8 : 1 / A s ρ ≤ 1 / 8 := by
     exact one_div_le_one_div_of_le (by norm_num) hA8
@@ -585,9 +578,9 @@ private theorem feedback_fraction_bound
     apply (div_le_iff₀ hden0).2
     have hpoly : 0 ≤ 3 / 8 + 5 / 2 * α - 37 * α ^ 2 := by
       have haux : 37 * α ^ 2 ≤ 37 / 8 * α := by
-        nlinarith [mul_nonneg hα0 (sub_nonneg.mpr hα8)]
-      nlinarith
-    nlinarith
+        linarith only [mul_le_mul_of_nonneg_left hα8 hα0]
+      linarith only [haux, hα8]
+    linarith only [hpoly]
   calc
     2 * lam * (1 + (13 / 2) * α) ^ 2 /
           (δ * (δ + 8 * lam * α))
@@ -621,7 +614,7 @@ private theorem feedback_quadratic_bound
       _ = 81 / 64 := by norm_num
   have hC : 41 / 8 ≤ (13 / 2 : ℝ) / δ := by
     apply (le_div_iff₀ hδpos).2
-    nlinarith
+    linarith only [hdelta81]
   have hsquare :
       0 ≤
         (δ + 8 * lam * α) *
@@ -645,9 +638,10 @@ private theorem feedback_quadratic_bound
       1 / 12 ≤ (13 / 2 : ℝ) / δ - 8 / 3 -
         2 * lam * (1 + (13 / 2) * α) ^ 2 /
           (δ * (δ + 8 * lam * α)) := by
-    nlinarith
-  have := mul_le_mul_of_nonneg_left hbracket hlam0
-  nlinarith
+    linarith only [hC, hfrac]
+  have hweighted := mul_le_mul_of_nonneg_left hbracket hlam0
+  linarith only [hsquare, hweighted]
+
 private theorem feedback_normalization
     {s r ρ : ℝ} (hs : 0 < s) (hρnonneg : 0 ≤ ρ) (hρ1 : ρ < 1) :
       (s / A s ρ) ^ 2 *
@@ -675,9 +669,7 @@ private theorem feedback_rate_bound
   let ω : ℝ := s / A s ρ
   have hωpos : 0 < ω := div_pos hs hApos
   have hωone : 1 ≤ ω := by
-    have hAle : A s ρ ≤ s := by
-      unfold A lambda
-      nlinarith [sq_nonneg ρ]
+    have hAle := A_le_scale s ρ hs.le
     exact (le_div_iff₀ hApos).2 (by simpa using hAle)
   have hfeedback : feedback s ρ = ρ * (8 * s / A s ρ) := by
     unfold feedback
@@ -695,8 +687,8 @@ private theorem feedback_rate_bound
     exact mul_nonneg hωpos.le (sub_nonneg.mpr hfrac)
   have hJω : J s ρ (8 * s / A s ρ) ≤ ω := by
     rw [hJ]
-    have : 0 ≤ 8 / A s ρ := by positivity
-    nlinarith
+    have hquotient : 0 ≤ 8 / A s ρ := by positivity
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left (sub_le_self 1 hquotient) hωpos.le
   have hrateCommon :=
     rateIncrement_eq_common
       (s := s) (ρ := ρ) (k := 8 * s / A s ρ)
@@ -742,17 +734,12 @@ theorem feedback_case
     unfold feedback uniform at hactive
     have hsρ : 0 < s * ρ := mul_pos hs hρ0
     have hmul := (div_le_iff₀ hApos).1 hactive
-    nlinarith
+    have hreorder : (s * ρ) * 8 = 8 * s * ρ := by ring
+    exact (mul_le_mul_iff_of_pos_left hsρ).mp (hreorder.trans_le hmul)
   let ω : ℝ := s / A s ρ
   let α : ℝ := 1 / A s ρ
   let u : ℝ := r / ω
   let δ : ℝ := d s ρ / (s * A s ρ)
-  have hωpos : 0 < ω := div_pos hs hApos
-  have hωone : 1 ≤ ω := by
-    have hAle : A s ρ ≤ s := by
-      unfold A lambda
-      nlinarith [sq_nonneg ρ]
-    exact (le_div_iff₀ hApos).2 (by simpa using hAle)
   obtain ⟨hα0, hα8, hδLower, hδUpper⟩ :=
     feedback_delta_bounds hs hρnonneg hρ1 hA8
   have hquad :=
@@ -881,8 +868,9 @@ private theorem floorJ_bound_large
           24 * (K + 1) * e * (K + e) /
             (K * (16 + K + e)) := by ring
   have hbase : 2 * K ^ 2 ≤ 5 * K ^ 2 - 3 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hK)
-      (by linarith : 0 ≤ K + 1)]
+    have hKSq : 1 ≤ K ^ 2 := by
+      simpa only [one_pow] using pow_le_pow_left₀ zero_le_one hK 2
+    linarith only [hKSq]
   have hfirst :
       2 * K ^ 2 + 2 * e ^ 2 - 8 * K * e / 3 ≤
         floorJ K e := by
@@ -893,7 +881,7 @@ private theorem floorJ_bound_large
     calc
       (K ^ 2 + e ^ 2) / 4
           ≤ 2 * K ^ 2 + 2 * e ^ 2 - 8 * K * e / 3 := by
-            nlinarith
+            linarith only [hsquare, sq_nonneg K, sq_nonneg e]
       _ ≤ floorJ K e := hfirst)
 private theorem floorJ_bound_small
     {K e : ℝ} (hK : 1 ≤ K) (he0 : 0 ≤ e) (heK : e ≤ K) :
@@ -1053,9 +1041,9 @@ private theorem floorR_lower
         (4 * K ^ 2 + 6 * K + e ^ 2) / 96 ≤
           (5 * K ^ 2 + 12 * K + 9 + 2 * e ^ 2 -
             2 * K * e - 6 * e) / 96 := by
-      nlinarith [sq_nonneg (K + 3 - e)]
+      linarith only [sq_nonneg (K + 3 - e)]
     unfold floorR
-    nlinarith [sq_nonneg K, sq_nonneg e]
+    linarith only [hsecond, hfirst, hK, sq_nonneg K, sq_nonneg e]
   · have hcase' :
         e * floorEta u v - K / 2 < 0 := by linarith
     have hinner :
@@ -1106,7 +1094,7 @@ private theorem floorR_lower
         floorJ K e / 96 ≤ floorR K e u v := by
       unfold floorR
       rw [← hJidentity]
-      linarith
+      linarith only [hfirstProduct, hsecondProduct, hthirdProduct]
     have hJ := floorJ_bound hK he0
     calc
       (K ^ 2 + e ^ 2) / 384 ≤ floorJ K e / 96 := by
@@ -1129,7 +1117,7 @@ private theorem floor_rate_bound
   have hsumSq :
       ((K + e) / 2) ^ 2 ≤ (K ^ 2 + e ^ 2) / 2 := by
     nlinarith [sq_nonneg (K - e)]
-  nlinarith [sq_nonneg e]
+  linarith only [hEllSq, hKSq, hsumSq, sq_nonneg e]
 
 private theorem floor_coordinate_bounds
     {K e u v : ℝ}
@@ -1174,7 +1162,7 @@ private theorem floor_coordinate_bounds
   have hetaDen : 0 < v + 1 + u := by positivity
   have hfactor :
       4 * (v ^ 2 - u ^ 2) ≤ 8 * (v - u) * v := by
-    nlinarith [sq_nonneg (v - u)]
+    linarith only [sq_nonneg (v - u)]
   have hcancel :
       (K + e) * u ≤ 8 * (v - u) := by
     have hmul :
@@ -1185,12 +1173,12 @@ private theorem floor_coordinate_bounds
   have hc :
       (K + e) / (16 + K + e) ≤ (v - u) / (v + u) := by
     apply (div_le_div_iff₀ hQden hvu).2
-    nlinarith
+    linarith only [hcancel]
   have heta :
       (v - u) / (v + u) ≤ floorEta u v := by
     unfold floorEta
     apply (div_le_div_iff₀ hvu hetaDen).2
-    nlinarith
+    linarith only [hu]
   exact ⟨hEll0, hEll1, hW0, hWUpper, hc.trans heta⟩
 
 /-- Minus-child scale in the floor coordinate system. -/
@@ -1443,7 +1431,7 @@ theorem floor_case
         4 * (floorV s ρ ^ 2 - floorU s ρ ^ 2) := by
     have huv : 0 < floorU s ρ * floorV s ρ := mul_pos hu hv
     have hmul := (le_div_iff₀ huv).1 hactiveF'
-    nlinarith
+    linarith only [hmul]
   obtain ⟨hEll0, hEll1, hW0, hWUpper, hEta⟩ :=
     floor_coordinate_bounds hK he0 hu hrel hfeedback
   have hResidual :=
@@ -1469,7 +1457,7 @@ theorem floor_case
         ≤ (floorK s r ρ ^ 2 + floorE r ^ 2) / 1000 := by
           exact div_le_div_of_nonneg_right hRate' (by norm_num)
     _ ≤ (floorK s r ρ ^ 2 + floorE r ^ 2) / 384 := by
-          nlinarith
+          exact div_le_div_of_nonneg_left henergy (by norm_num) (by norm_num)
     _ ≤ residual s r ρ (floorCap s r ρ) := hResidual'
 
 theorem equal_case
@@ -1746,7 +1734,7 @@ private theorem empty_floor_case
         ≤ (K ^ 2 + e ^ 2) / 1000 := by
           exact div_le_div_of_nonneg_right hRate' (by norm_num)
     _ ≤ (K ^ 2 + e ^ 2) / 384 := by
-          nlinarith
+          exact div_le_div_of_nonneg_left henergy (by norm_num) (by norm_num)
     _ ≤ emptyResidual s r (g s r) := hResidual'
 
 end Normalized

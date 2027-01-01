@@ -34,7 +34,7 @@ noncomputable def gradedPieceProjection (j : ℕ) : L →ₗ[ℚ] F.AssociatedGr
 theorem gradedPieceProjection_coordinate (j : ℕ) (v : L) (i : ι) :
     (F.associatedGradedBasis b ω hlayers).repr (F.gradedPieceProjection b ω hlayers j v) i =
       if ω i = j then b.repr v i else 0 := by
-  simp only [gradedPieceProjection, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [gradedPieceProjection, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, basisGradeProjection_repr]
 
 theorem gradedPieceProjection_eq_pieceMap (j : ℕ) (v : F.layer j) :
@@ -65,7 +65,7 @@ theorem real_gradedPieceProjection_coordinate (j : ℕ) (v : ℝ ⊗[ℚ] L) (i 
       F.gradedPieceProjection_coordinate, Basis.baseChange_repr_tmul]
     split_ifs <;> simp only [zero_smul]
   | add v z hv hz =>
-    simp only [map_add, Finsupp.add_apply, hv, hz]
+    simp only [map_add, add_apply, hv, hz]
     split_ifs <;> simp only [add_zero]
 
 theorem realGradedSymbolPolynomial_coefficient_of_polynomial
@@ -147,7 +147,7 @@ theorem associatedGradedBasis_projection_pieceMap (r j : ℕ) (x : F.layer j) :
   ext i
   rw [basisGradeProjection_repr, F.associatedGradedPieceMap_coordinate]
   split_ifs <;> simp_all only [F.associatedGradedPieceMap_coordinate,
-    map_zero, Finsupp.zero_apply, ite_true, ite_false, eq_comm, not_true_eq_false]
+    map_zero, zero_apply, ite_true, ite_false, eq_comm, not_true_eq_false]
 
 theorem associatedGradedBasis_projection_independent
     (c : Basis κ ℚ L) (ν : κ → ℕ)

@@ -259,7 +259,7 @@ theorem tj_dlCont {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α)}
   have hsub : ∀ (S : Finset V₂), S.map (Function.Embedding.subtype _) ⊆ V₂ := by
     intro S s hs
     obtain ⟨u, -, rfl⟩ := mem_map.1 hs
-    exact u.2
+    exact u.property
   unfold dlCont
   dsimp only
   split_ifs

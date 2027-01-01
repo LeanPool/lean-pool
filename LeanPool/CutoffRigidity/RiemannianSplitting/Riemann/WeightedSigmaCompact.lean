@@ -48,7 +48,7 @@ private theorem countable_net_of_finite_openPosMeasure {X : Type*} [EMetricSpace
           exact edist_triangle _ z _
         _ ≤ ((r / 2 : ℝ≥0) : ℝ≥0∞) + ((r / 2 : ℝ≥0) : ℝ≥0∞) := add_le_add h1.le h2.le
         _ = _ := by exact_mod_cast add_halves r
-    exact (not_le_of_gt (hs.prop x.2 y.2 (Subtype.val_injective.ne hxy))) hle
+    exact (not_le_of_gt (hs.prop x.property y.property (Subtype.val_injective.ne hxy))) hle
   have hpos (x : s) : 0 < μ (balls x) := Metric.isOpen_eball.measure_pos μ
     ⟨x, Metric.mem_eball_self hr'⟩
   have hcount := Measure.countable_meas_pos_of_disjoint_iUnion (μ := μ)

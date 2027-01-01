@@ -32,7 +32,7 @@ theorem candidate_eq (hn : 2 * latticeConstant g ≤ (n : ℝ)) (π : RoadPair P
     (hx : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 (candidateWall b
       face j)) x) u -
       (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (candidateWall b face j)).shift -
-      (copyWalk π (gridRoad g n 0 (candidateWall b face j)) x).1.2 u •
+      (copyWalk π (gridRoad g n 0 (candidateWall b face j)) x).val.2 u •
         copyDirection g (gridRoad g n 0 (candidateWall b face j)))‖ ≤ (g.s : ℝ) / 1000) :
     candidateControl π ap b face
       (mergeWorld (observationRegion g n (4 * ap.K + ap.rObs + ap.H + r₀ + 12) b) x y) j =
@@ -59,10 +59,11 @@ theorem candidate_eq (hn : 2 * latticeConstant g ≤ (n : ℝ)) (π : RoadPair P
   · rw [show occurrenceWindow π ap.H b (candidateWall b face j)
         (mergeWorld (observationRegion g n (4 * ap.K + ap.rObs + ap.H + r₀ + 12) b) x y) =
         {u | (copyWalk π (gridRoad g n 0 (candidateWall b face j))
-          (mergeWorld (observationRegion g n (4 * ap.K + ap.rObs + ap.H + r₀ + 12) b) x y)).1.2 u ∈
+          (mergeWorld (observationRegion g n (4 * ap.K + ap.rObs + ap.H + r₀ + 12) b) x y)).val.2 u
+              ∈
             Icc lo hi} from rfl,
       show occurrenceWindow π ap.H b (candidateWall b face j) x =
-        {u | (copyWalk π (gridRoad g n 0 (candidateWall b face j)) x).1.2 u ∈ Icc lo hi} from rfl,
+        {u | (copyWalk π (gridRoad g n 0 (candidateWall b face j)) x).val.2 u ∈ Icc lo hi} from rfl,
       hs.1, hs.2]
 
 /-- Candidate-wise equality preserves the least minimizing index and the four-face excess. -/

@@ -9,7 +9,8 @@ project:
     the star-gauge double count (Chapman–Lubotzky, Proposition 3.2), proved here only
     for Sym(3) in this same-degree counting convention. The upper bound comes from
     balanced replication of a k = 4 witness and of Kozlov's staircase seeds. Explicit
-    witnesses for k = 4, ..., 8 are checked by kernel-evaluated gauge exhaustions.
+    witnesses for k = 4, 6, 7, and 8 use kernel-evaluated gauge exhaustions for the lower bound.
+    The five-vertex witness gets its gauge lower bound from three edge-disjoint cycles.
     Not formalized, and only cited, are the general symmetric-group form of the Chapman–Lubotzky
     bound, the paper's cross-degree convention and its comparison (Proposition 10),
     the coefficient-subgroup minima (Proposition 5), and Section 5 beyond the displacement

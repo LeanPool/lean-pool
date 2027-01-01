@@ -50,7 +50,7 @@ private theorem unitOpenCubeSup_eq_eLpNorm_top
         (Set.range fun o : Option (UnitOpenCubePoint d) =>
           match o with
           | none => 0
-          | some x => f x.1) =
+          | some x => f x.val) =
       ENNReal.toReal
         (eLpNorm f ∞
           (volume.restrict (openCubeSet (originCube d 0)))) := by
@@ -61,7 +61,7 @@ private theorem unitOpenCubeSup_eq_eLpNorm_top
   let value : Option (UnitOpenCubePoint d) → ℝ := fun o =>
     match o with
     | none => 0
-    | some x => f x.1
+    | some x => f x.val
   let S : ℝ := sSup (Set.range value)
   let E : ℝ≥0∞ := eLpNorm f ∞ (volume.restrict U)
   have hU_open : IsOpen U := by
@@ -81,17 +81,17 @@ private theorem unitOpenCubeSup_eq_eLpNorm_top
     | none =>
         exact le_max_left 0 C
     | some x =>
-        have hxK : x.1 ∈ K := by
+        have hxK : x.val ∈ K := by
           apply Metric.ball_subset_closedBall
           rw [ball_cubeCenter_eq_openCubeSet]
-          exact x.2
-        have hfxC : f x.1 ≤ C := by
-          simpa only [Real.norm_eq_abs, abs_of_nonneg (hf_nonneg x.1)] using
-            hC x.1 hxK
+          exact x.property
+        have hfxC : f x.val ≤ C := by
+          simpa only [Real.norm_eq_abs, abs_of_nonneg (hf_nonneg x.val)] using
+            hC x.val hxK
         exact hfxC.trans (le_max_right 0 C)
   have hS_nonneg : 0 ≤ S := by
     exact le_csSup hvalue_bdd ⟨none, rfl⟩
-  have hpoint_le (x : UnitOpenCubePoint d) : f x.1 ≤ S := by
+  have hpoint_le (x : UnitOpenCubePoint d) : f x.val ≤ S := by
     exact le_csSup hvalue_bdd ⟨some x, rfl⟩
   have hae_norm_le :
       ∀ᵐ x ∂(volume.restrict U), ‖f x‖ ≤ S := by
@@ -116,16 +116,16 @@ private theorem unitOpenCubeSup_eq_eLpNorm_top
     | none =>
         exact ENNReal.toReal_nonneg
     | some x =>
-        change f x.1 ≤ E.toReal
+        change f x.val ≤ E.toReal
         by_contra hle
-        have hxlt : E.toReal < f x.1 := lt_of_not_ge hle
+        have hxlt : E.toReal < f x.val := lt_of_not_ge hle
         let V : Set (Vec d) := U ∩ f ⁻¹' Set.Ioi E.toReal
         have hV_open : IsOpen V :=
           hU_open.inter (isOpen_Ioi.preimage hf)
-        have hxV : x.1 ∈ V := ⟨x.2, hxlt⟩
+        have hxV : x.val ∈ V := ⟨x.property, hxlt⟩
         have hV_subset : V ⊆ U := inter_subset_left
         have hV_volume_pos : 0 < volume V :=
-          hV_open.measure_pos volume ⟨x.1, hxV⟩
+          hV_open.measure_pos volume ⟨x.val, hxV⟩
         have hV_restrict_pos : 0 < (volume.restrict U) V := by
           rw [Measure.restrict_apply hV_open.measurableSet]
           rw [inter_eq_left.mpr hV_subset]
@@ -165,10 +165,10 @@ theorem unitCubeValueNorm_eq_eLpNorm_top (j : ShellField d) :
         (Set.range fun o : Option (UnitOpenCubePoint d) =>
           match o with
           | none => 0
-          | some x => matrixOperatorNorm (j x.1)) = _
+          | some x => matrixOperatorNorm (j x.val)) = _
   refine unitOpenCubeSup_eq_eLpNorm_top
     (f := fun x : Vec d => matrixOperatorNorm (j x)) ?_ ?_
-  · exact continuous_matrixOperatorNorm.comp j.1.1.continuous
+  · exact continuous_matrixOperatorNorm.comp j.val.1.continuous
   · intro x
     exact matrixOperatorNorm_nonneg (j x)
 

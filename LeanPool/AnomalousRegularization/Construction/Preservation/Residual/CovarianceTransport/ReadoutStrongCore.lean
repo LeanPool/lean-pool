@@ -758,7 +758,7 @@ structure RoStrData (tp tf ν : ℝ) (b : ℝ → Vec 2 → Vec 2) (a da : ℝ �
   hAc : ∀ s ∈ Set.Icc tp tf, ∀ k, ContDiff ℝ 1 (fun x => A s x k)
   hAp : ∀ s ∈ Set.Icc tp tf, ∀ k, AVenhance.IsZ2Periodic (fun x => A s x k)
   hprim : ∀ x, ∀ s ∈ Set.Icc tp tf, a s x - a tp x = ∫ r in Set.Ioc tp s, da r x
-  hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.1.1 z.1.2)
+  hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.val.1 z.val.2)
   hB : ∃ B : ℝ → ℝ, IntegrableOn B (Set.Icc tp tf) ∧
     ∀ s ∈ Set.Icc tp tf, ∀ x ∈ AVenhance.unitCube, ‖da s x‖ ≤ B s
 

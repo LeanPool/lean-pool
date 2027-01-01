@@ -37,8 +37,10 @@ theorem canonicalModels_pi_fMinus_eq (N : ℕ) (κ : Kappa)
   funext t z
   by_cases ht : 0 < t
   · exact (hZ.2.1 τ hτ x t ht z).trans (hZ'.2.1 τ hτ x t ht z).symm
-  · have hz := parabolicSemigroup.eq_zero_of_nonpos (Z.pi x (Pi.single τ 1)).2 (le_of_not_gt ht)
-    have hz' := parabolicSemigroup.eq_zero_of_nonpos (Z'.pi x (Pi.single τ 1)).2 (le_of_not_gt ht)
+  · have hz := parabolicSemigroup.eq_zero_of_nonpos
+      (Z.pi x (Pi.single τ 1)).property (le_of_not_gt ht)
+    have hz' := parabolicSemigroup.eq_zero_of_nonpos
+      (Z'.pi x (Pi.single τ 1)).property (le_of_not_gt ht)
     rw [hz, hz']
 
 private theorem fMinus_of_source (τ : Symbol)
@@ -74,8 +76,8 @@ theorem canonicalModels_pi_integrated_source_eq (N : ℕ) (κ : Kappa)
   have hneg := (homogeneity_neg_iff_isFMinus κ τ).2
     ((mem_fMinus_iff_isFMinus τ).1 (fMinus_of_source τ hτ))
   have hdeg : (phi43RegularityStructure κ).deg τ < gamma κ := by
-    have hk := κ.2.1
-    change homogeneity κ τ < 1 + 3 * κ.1
+    have hk := κ.property.1
+    change homogeneity κ τ < 1 + 3 * κ.val
     linarith only [hneg, hk]
   have ha : (Pi.single τ 1 : Symbol → ℝ) ∈ phi43IntegrationSector := by
     rcases hτ with rfl | rfl | rfl | rfl
@@ -92,9 +94,9 @@ theorem canonicalModels_pi_integrated_source_eq (N : ℕ) (κ : Kappa)
     rw [h1, h2]
     simp only [realRegP, ite_eq_left ht, hg]
   · have hz := parabolicSemigroup.eq_zero_of_nonpos
-      (Z.pi x (phi43AbstractIntegration (Pi.single τ 1))).2 (le_of_not_gt ht)
+      (Z.pi x (phi43AbstractIntegration (Pi.single τ 1))).property (le_of_not_gt ht)
     have hz' := parabolicSemigroup.eq_zero_of_nonpos
-      (Z'.pi x (phi43AbstractIntegration (Pi.single τ 1))).2 (le_of_not_gt ht)
+      (Z'.pi x (phi43AbstractIntegration (Pi.single τ 1))).property (le_of_not_gt ht)
     rw [hz, hz']
 
 end RegularityStructures.Phi43

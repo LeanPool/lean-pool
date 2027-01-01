@@ -101,21 +101,35 @@ noncomputable def shadowComponent (x : IndJ J D) :
       ((singleFunctor (Rep k I) 0).map_isZero (isZero_zero _))
   | some a => eIso a.obj
 
+private lemma shadow_interval_naturality {a b : IntervalCat k I} (g : a ⟶ b) :
+    R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g)) ≫ (eIso b).hom =
+      (eIso a).hom ≫ (singleFunctor (Rep k I) 0).map g.hom := by
+  let compare : (Gfun k I).obj (resK a) ⟶ (Gfun k I).obj (resK b) :=
+    R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g))
+  change compare ≫ (eIso b).hom = _
+  have agreement : compare = (Gfun k I).map (resFunctor.map g) :=
+    R.e₀_comp_shadow_map (resFunctor.map g)
+  rw [agreement]
+  exact Gfun_map_resFunctor_comp_eIso g
+
 lemma shadowComponent_naturality {x y : IndJ J D} (f : x ⟶ y) :
     (R.F₁ hR ⋙ R.shadow).map f ≫ (shadowComponent R hR y).hom =
       (shadowComponent R hR x).hom ≫
         (indJIncl J D ⋙ rho0 D ⋙ singleFunctor (Rep k I) 0).map f := by
-  rcases x with _ | a <;> rcases y with _ | b
-  · exact R.isZero_shadow_Xc.eq_of_src _ _
-  · exact R.isZero_shadow_Xc.eq_of_src _ _
-  · exact ((singleFunctor (Rep k I) 0).map_isZero (isZero_zero _)).eq_of_tgt _ _
-  · as_aux_lemma =>
-      let g : a ⟶ b := f
-      change R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g.hom)) ≫
-        (eIso b.obj).hom = (eIso a.obj).hom ≫ (singleFunctor (Rep k I) 0).map g.hom.hom
-      exact (congrArg (· ≫ (eIso b.obj).hom)
-        (R.e₀_comp_shadow_map (resFunctor.map g.hom))).trans
-        (Gfun_map_resFunctor_comp_eIso g.hom)
+  cases x with
+  | none =>
+      have source : IsZero ((R.F₁ hR ⋙ R.shadow).obj none) := R.isZero_shadow_Xc
+      exact source.eq_of_src _ _
+  | some a =>
+      cases y with
+      | none =>
+          have target : IsZero ((indJIncl J D ⋙ rho0 D ⋙ singleFunctor (Rep k I) 0).obj none) :=
+            (singleFunctor (Rep k I) 0).map_isZero (isZero_zero _)
+          exact target.eq_of_tgt _ _
+      | some b =>
+          as_aux_lemma =>
+            let g : a ⟶ b := f
+            exact R.shadow_interval_naturality g.hom
 
 /-- `Γ ∘ F₁ ≅ single ∘ ρ` on the indecomposables of `C_J`. -/
 noncomputable def shadowF₁Iso :

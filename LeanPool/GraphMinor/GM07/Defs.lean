@@ -402,9 +402,9 @@ def mapDrawingHomeo {S' : Type v} [TopologicalSpace S'] (α : S ≃ₜ S') (H : 
       · rw [← α.image_closure]
         rcases hL with ⟨f, hf0, hf1⟩
         refine ⟨f.trans (α.image (closure e)), ?_, ?_⟩
-        · change α (f 0).1 = α u
+        · change α (f 0).val = α u
           rw [hf0]
-        · change α (f 1).1 = α v
+        · change α (f 1).val = α v
           rw [hf1]
     · right
       refine ⟨α u, ?_, ?_⟩

@@ -237,7 +237,7 @@ theorem exactConstantExtensionFinitePlace_frobeniusFiber_fixedPoint_sum
     (∑ g : pi ⁻¹' ({FiniteField.frobeniusAlgEquivOfAlgebraic C S} :
         Set (S ≃ₐ[C] S)),
       Nat.card (MulAction.fixedBy
-        (FinitePlaceUnderFiber C L (ExactConstantExtension C N S) P) g.1)) =
+        (FinitePlaceUnderFiber C L (ExactConstantExtension C N S) P) g.val)) =
       Nat.card (N ≃ₐ[L] N) := by
   classical
   let : Field (ExactConstantExtension C N S) :=
@@ -334,7 +334,7 @@ theorem exactConstantExtensionFinitePlace_frobeniusFiber_fixedPoint_sum
           Set (S ≃ₐ[C] S)),
         Nat.card (MulAction.fixedBy
           (FinitePlaceUnderFiber C L (ExactConstantExtension C N S) P)
-          g.1)) =
+          g.val)) =
         Nat.card pi.ker := hburnside
     _ = Nat.card (N ≃ₐ[L] N) := by
       rw [exactConstantExtensionConstantQuotient_ker C L N S hExact]

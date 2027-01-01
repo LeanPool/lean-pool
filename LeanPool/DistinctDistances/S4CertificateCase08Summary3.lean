@@ -148,10 +148,8 @@ private theorem bandRightLeftChecked :
   as_aux_lemma =>
     exact replaySummaryWithSharedEntries_eq_of_integerRows bandRightLeftCheckedIntegerRows
 
-private theorem bandRightRightCheckedIntegerRows :
-    replaySharedIntegerRows (caseY.get 8) (caseY.get 9)
-      bandRightRightRows = bandRightRightSummary := by
-  s4_check_equality
+s4_verify_integer_replay bandRightRightCheckedIntegerRows, 8,
+  bandRightRightRows, bandRightRightSummary, 1
 
 private theorem bandRightRightChecked :
     replaySummaryWithSharedEntries (caseY.get 8) (caseY.get 9)

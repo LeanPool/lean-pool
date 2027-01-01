@@ -310,13 +310,10 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
         ((toEuc : Vec d → EuclideanSpace ℝ (Fin d)) '' W) →
       IntegrableOn (fun y => F y ^ 2) W volume →
       0 < r → Metric.ball p r ⊆ W →
-      ‖fderiv ℝ (fderiv ℝ (F ∘ (toEuc.symm : EuclideanSpace ℝ (Fin d) → Vec d)))
-          (toEuc p)‖
-        ≤ CH * r⁻¹ * r⁻¹ * Real.sqrt ((volume W).toReal / r ^ d)
-            * normalizedL2On W F) :
+      ‖fderiv ℝ (fderiv ℝ (F ∘ (toEuc.symm : EuclideanSpace ℝ (Fin d) → Vec d))) (toEuc p)‖
+        ≤ CH * r⁻¹ * r⁻¹ * Real.sqrt ((volume W).toReal / r ^ d) * normalizedL2On W F) :
     normalizedL2On (truncatedWindow x m (n - 2)) (evenAffinePart x m j c' A')
-      ≤ Real.sqrt ((24 * (d : ℝ) + 1) * 4 ^ 2 + 2)
-          * (3 * (Real.sqrt ((1 / tt) ^ d)
+      ≤ Real.sqrt ((24 * (d : ℝ) + 1) * 4 ^ 2 + 2) * (3 * (Real.sqrt ((1 / tt) ^ d)
               * normalizedL2On (truncatedWindow x m (n - 2))
                   (fun y => V y - affineEval (c - vecDot A x) A y))
             + 3 * (|A i| * delta)
@@ -348,16 +345,13 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
     hf3R.mono_measure (Measure.restrict_mono hUR le_rfl)
   have hUpos : 0 < (volume (truncatedWindow x m (n - 2))).toReal :=
     volume_toReal_truncatedWindow_pos x hx (by omega)
-  have hUvol : (volume (truncatedWindow x m (n - 2))).toReal
-      ≤ ((3 : ℝ) ^ (n - 2)) ^ d :=
+  have hUvol : (volume (truncatedWindow x m (n - 2))).toReal ≤ ((3 : ℝ) ^ (n - 2)) ^ d :=
     (volume_toReal_truncatedWindow_bounds x hx (by omega)).2
-  have hf3harmR : HarmonicOnNhd
-      ((fun y => V y - affineEval (c' - vecDot A' x) A' y)
+  have hf3harmR : HarmonicOnNhd ((fun y => V y - affineEval (c' - vecDot A' x) A' y)
         ∘ (toEuc.symm : EuclideanSpace ℝ (Fin d) → Vec d))
       ((toEuc : Vec d → EuclideanSpace ℝ (Fin d)) '' reflectedWindow x m (n - 2)) :=
     harmonicOnNhd_sub_vec_affine hharm (c' - vecDot A' x) A'
-  obtain ⟨M, hM0, hMB, hMd⟩ := exists_hessian_value hx (by omega : n - 2 < m)
-    htt0 hdeltadef
+  obtain ⟨M, hM0, hMB, hMd⟩ := exists_hessian_value hx (by omega : n - 2 < m) htt0 hdeltadef
     (Tbox := coordBox (cornerPairTaylorLo x m (n - 2) i j delta)
       (cornerPairTaylorHi x m (n - 2) i j delta))
     (fun z hz => metricBall_subset_reflectedWindow_of_mem_cornerPairTaylor hx
@@ -368,23 +362,17 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
     (by omega : n - 2 < m) hupi hupj hdelta16
   have hD3U := coordBox_cornerPairSlab_pushed_subset_truncatedWindow hx
     (by omega : n - 2 < m) hupi hupj hdelta0 hdelta16
-  have hQ_vol : delta ^ d ≤ (volume (coordBox
-      (cornerPairSlabLo x m (n - 2) i j delta)
+  have hQ_vol : delta ^ d ≤ (volume (coordBox (cornerPairSlabLo x m (n - 2) i j delta)
       (cornerPairSlabHi x m (n - 2) i j))).toReal :=
-    volume_toReal_coordBox_ge_of_edges hdelta0
-      (cornerPairSlab_edge_ge hx (by omega) hdelta16)
-  have hD3_vol : delta ^ d ≤ (volume (coordBox
-      (fun l => cornerPairSlabLo x m (n - 2) i j delta l
+    volume_toReal_coordBox_ge_of_edges hdelta0 (cornerPairSlab_edge_ge hx (by omega) hdelta16)
+  have hD3_vol : delta ^ d ≤ (volume (coordBox (fun l => cornerPairSlabLo x m (n - 2) i j delta l
         - (delta • (basisVec j : Vec d)) l)
       (fun l => cornerPairSlabHi x m (n - 2) i j l
         - (delta • (basisVec j : Vec d)) l))).toReal := by
     refine volume_toReal_coordBox_ge_of_edges hdelta0 fun l => ?_
-    have h := cornerPairSlab_edge_ge hx (by omega : n - 2 < m)
-      (i := i) (j := j) hdelta16 l
-    change delta ≤ (cornerPairSlabHi x m (n - 2) i j l
-        - (delta • (basisVec j : Vec d)) l)
-      - (cornerPairSlabLo x m (n - 2) i j delta l
-        - (delta • (basisVec j : Vec d)) l)
+    have h := cornerPairSlab_edge_ge hx (by omega : n - 2 < m) (i := i) (j := j) hdelta16 l
+    change delta ≤ (cornerPairSlabHi x m (n - 2) i j l - (delta • (basisVec j : Vec d)) l)
+      - (cornerPairSlabLo x m (n - 2) i j delta l - (delta • (basisVec j : Vec d)) l)
     linarith only [h]
   have hδd0 : (0 : ℝ) < delta ^ d := by positivity
   have happ := normalizedL2On_evenAffinePart_slab_le (face := j)
@@ -402,12 +390,9 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
         (cornerPairSlabHi x m (n - 2) i j))) := by
     rw [oddAffinePart]
     exact memLp_affineEval_coordBox _ _ _ _
-  have hoddD3mem : MemLp (oddAffinePart x m i A) 2
-      (volume.restrict (coordBox
-        (fun l => cornerPairSlabLo x m (n - 2) i j delta l
-          - (delta • (basisVec j : Vec d)) l)
-        (fun l => cornerPairSlabHi x m (n - 2) i j l
-          - (delta • (basisVec j : Vec d)) l))) := by
+  have hoddD3mem : MemLp (oddAffinePart x m i A) 2 (volume.restrict (coordBox
+        (fun l => cornerPairSlabLo x m (n - 2) i j delta l - (delta • (basisVec j : Vec d)) l)
+        (fun l => cornerPairSlabHi x m (n - 2) i j l - (delta • (basisVec j : Vec d)) l))) := by
     rw [oddAffinePart]
     exact memLp_affineEval_coordBox _ _ _ _
   have hsplitQ : normalizedL2On (coordBox (cornerPairSlabLo x m (n - 2) i j delta)
@@ -422,8 +407,7 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
         (fun y => V y - affineEval (c' - vecDot A' x) A' y)
         = normalizedL2On (coordBox (cornerPairSlabLo x m (n - 2) i j delta)
           (cornerPairSlabHi x m (n - 2) i j))
-          (fun y => (V y - affineEval (c - vecDot A x) A y)
-            + oddAffinePart x m i A y) := by
+          (fun y => (V y - affineEval (c - vecDot A x) A y) + oddAffinePart x m i A y) := by
       congr 1
       funext y
       exact hsplit3 y
@@ -438,14 +422,11 @@ theorem corner_pairApp_le {m n : ℤ} {x : Vec d} {i j : Fin d} {V : Vec d → �
   have htrQ : normalizedL2On (coordBox (cornerPairSlabLo x m (n - 2) i j delta)
       (cornerPairSlabHi x m (n - 2) i j))
       (fun y => V y - affineEval (c - vecDot A x) A y)
-      ≤ Real.sqrt ((1 / tt) ^ d)
-          * normalizedL2On (truncatedWindow x m (n - 2))
+      ≤ Real.sqrt ((1 / tt) ^ d) * normalizedL2On (truncatedWindow x m (n - 2))
               (fun y => V y - affineEval (c - vecDot A x) A y) :=
     transfer_le hQU hUpos (lt_of_lt_of_le hδd0 hQ_vol) hfU.integrable_sq
-      (ratio_le_inv_t_pow ENNReal.toReal_nonneg hUvol hQ_vol hw0 htt0
-        hdeltadef rfl)
-  have htrD3 : normalizedL2On (coordBox
-      (fun l => cornerPairSlabLo x m (n - 2) i j delta l
+      (ratio_le_inv_t_pow ENNReal.toReal_nonneg hUvol hQ_vol hw0 htt0 hdeltadef rfl)
+  have htrD3 : normalizedL2On (coordBox (fun l => cornerPairSlabLo x m (n - 2) i j delta l
         - (delta • (basisVec j : Vec d)) l)
       (fun l => cornerPairSlabHi x m (n - 2) i j l
         - (delta • (basisVec j : Vec d)) l))

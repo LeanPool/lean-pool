@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fundamental localizers, duality, and W-equivalences over a base
+  description: Grothendieck's homotopy theory of small categories with respect to a fundamental
+    localizer W, building on the basic localizers of HomotopyTheoryOfCategories. Through the twisted
+    arrow category, a functor is in W exactly when its opposite is, which gives the dual of Quillen's
+    Theorem A and the invariance of asphericity under passage to the opposite category. A functor
+    bijective on connected components whose restrictions to the components are in W is in W. Over
+    a base S, fibrewise equivalences agree with local equivalences for W-proper maps and
+    with colocal equivalences for W-smooth maps. Direct image along S → T preserves local and
+    colocal W-equivalences. Total W₀-asphericity means nonemptiness together with connectedness
+    of the category of elements of each product of representables. The latter condition also
+    follows from total W-asphericity for W ⊆ W₀. B(ℤ/2) is totally W₋₁-aspherical but not
+    totally W∞-aspherical. On the side of localizations, Grothendieck's « emballage » theorem gives an
+    equivalence of localized categories induced by the inclusion of a full subcategory, a functor of
+    path categories induces a fully faithful right adjoint between two localizations, and in a
+    category with finite products, the fibrant objects give an equivalent localization when W
+    satisfies two-out-of-three, fibrations are closed under composition and pullback, and each
+    morphism factors as a weak equivalence with the left lifting property against fibrations
+    followed by a fibration. A separate base-change theorem uses pullbacks, right properness,
+    pullback stability of fibrations, W–fibration factorization, and composition and
+    postcomposition cancellation for W.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 55U35
+  - 18N40
+  - 18E35
+sources:
+- title: GrothendieckArchivesProofs CategoryTheory Lean formalization
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/CategoryTheory
+  authors: [Michel Hua]
+  type: software
+  relationship: adapts
+  license: Apache-2.0
+  note: The original Lean proofs in the Folder157 modules are adapted under standard names.
+- title: G. Maltsiniotis, La théorie de l'homotopie de Grothendieck, Astérisque 301 (2005)
+  id: https://www.numdam.org/item/AST_2005__301__R1_0/
+  relationship: formalizes
+  note: Fundamental localizers, aspherical functors, Theorem A and its dual, the invariance of
+    W under passage to the opposite category, and proper and smooth functors.
+- title: D.-C. Cisinski, Les préfaisceaux comme modèles des types d'homotopie, Astérisque 308 (2006)
+  id: https://www.numdam.org/item/AST_2006__308__R1_0/
+  relationship: background
+  note: Fundamental localizers, total asphericity, local W-equivalences over a base, and the
+    minimal fundamental localizer.
+- title: A. Grothendieck, Pursuing Stacks (1983)
+  id: https://arxiv.org/abs/2111.01000
+  relationship: background
+  note: Basic localizers, asphericity and the homotopy theory of small categories.
+- title: A. Grothendieck, Les Dérivateurs (1990–1991)
+  id: https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html
+  relationship: background
+  note: Localizers, W-equivalences over a base, and localizations of categories over a base.
+related_formalizations:
+- name: LeanPool.HomotopyTheoryOfCategories
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/HomotopyTheoryOfCategories
+  relationship: builds-on
+  note: Basic localizers, W₀, W₋₁, W∞, Theorem A and functors with an adjoint are imported from
+    this project.
+- name: GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/7be685a1013fd858c3273164d5514ccf0cd7908a/Grothendieck/CategoryTheory
+  relationship: adapts
+  note: The Lean proofs were first written there; they are restated here under standard names.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.FundamentalLocalizers.mem_iff_op
+  - declaration: LeanPool.FundamentalLocalizers.mem_of_isCoasphericalFunctor
+  - declaration: LeanPool.FundamentalLocalizers.mem_of_structuredArrow
+  - declaration: LeanPool.FundamentalLocalizers.isAspherical_op_iff
+  - declaration: LeanPool.FundamentalLocalizers.isAspherical_of_hasInitial
+  - declaration: LeanPool.FundamentalLocalizers.mem_of_bijective_of_components
+  - declaration: LeanPool.FundamentalLocalizers.preLeft_mem
+  - declaration: LeanPool.FundamentalLocalizers.isAspherical_W₀_iff
+  - declaration: LeanPool.FundamentalLocalizers.isTotallyAspherical_W₀_iff
+  - declaration: LeanPool.FundamentalLocalizers.not_WNeg₁_le_W₀
+  - declaration: LeanPool.FundamentalLocalizers.not_isTotallyAspherical_Winfty_singleObj
+  - declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isLocalEquivalence_of_isProper
+  - declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_isColocalEquivalence_of_isSmooth
+  - declaration: LeanPool.FundamentalLocalizers.isFiberwiseEquivalence_iff_of_fibration
+  - declaration: LeanPool.FundamentalLocalizers.IsLocalEquivalence.comp
+  - declaration: LeanPool.FundamentalLocalizers.IsColocalEquivalence.comp
+  - declaration: LeanPool.FundamentalLocalizers.localizedFunctor_quasiInverse
+  - declaration: LeanPool.FundamentalLocalizers.emballage
+  - declaration: LeanPool.FundamentalLocalizers.cBar_fullyFaithful
+  - declaration: LeanPool.FundamentalLocalizers.map_eq_of_llp
+  - declaration: LeanPool.FundamentalLocalizers.fibrantObjects_localization_equivalence
+  - declaration: LeanPool.FundamentalLocalizers.BaseChangeCube.mem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

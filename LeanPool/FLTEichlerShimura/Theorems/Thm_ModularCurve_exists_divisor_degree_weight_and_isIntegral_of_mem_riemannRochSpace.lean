@@ -641,7 +641,7 @@ theorem isIntegral_pair_of_mem_riemannRochSpace (m : ℕ)
       obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := v₀.toValuationSubring)
         (K := modularFunctionFieldBar N)).mp hint'
       rw [← hy]
-      exact y.2
+      exact y.property
     have := v₀.ord_nonneg_of_mem hmem
     omega
   have h1728ne : (1728 : AlgebraicClosure ℚ) ≠ 0 := by norm_num

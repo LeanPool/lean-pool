@@ -195,7 +195,7 @@ private theorem integrable_setIntegral_energy_of_test
     ⟨⟨toHilbertVectorL2OfVecField (hPmem 0 hP0),
       mem_admissibleL2Set.2 ⟨0, hPmem 0 hP0, rfl, hP0⟩⟩⟩
   obtain ⟨u, hu⟩ := TopologicalSpace.exists_dense_seq (admissibleL2Set U P)
-  choose w hwmem hwL hwP using fun n : ℕ => mem_admissibleL2Set.1 (u n).2
+  choose w hwmem hwL hwP using fun n : ℕ => mem_admissibleL2Set.1 (u n).property
   -- Step 4 preparation: strongly measurable representatives of the competitors.
   have hwrep : ∀ n : ℕ, ∃ v : Vec d → Vec d,
       StronglyMeasurable v ∧ w n =ᵐ[volume.restrict U] v := fun n =>

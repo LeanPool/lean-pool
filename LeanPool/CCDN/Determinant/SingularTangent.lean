@@ -39,7 +39,7 @@ lemma sub_homogeneousComponent_mem_origin_power {K σ : Type*} [CommRing K]
     f - homogeneousComponent k f ∈ idealOfVars σ K ^ (k + 1) := by
   rw [mem_pow_idealOfVars_iff'] at hf ⊢
   intro e he
-  rw [coeff_sub, coeff_homogeneousComponent]
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_homogeneousComponent]
   by_cases hk : e.degree = k
   · simp only [hk, ite_true, sub_self]
   · rw [ite_eq_right hk, sub_zero]

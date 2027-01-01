@@ -127,7 +127,8 @@ structure SB (c : Config) : Prop where
   q_inj : ∀ i < c.nreg 11, ∀ j < c.nreg 11, qu k c.nmem i = qu k c.nmem j → i = j
   q0 : 0 < c.nreg 11 ∧ qu k c.nmem 0 = 0
   mk01 : ∀ f < k, mark k c.nmem f = 0 ∨ mark k c.nmem f = 1
-  mk_iff : ∀ f < k, mark k c.nmem f = 1 ↔ ∃ i < c.nreg 11, qu k c.nmem i = f
+  mk_iff : ∀ f < k, mark k c.nmem f = 1 ↔ ∃ i <
+      c.nreg 11, qu k c.nmem i = f
   pd_ok : ∀ i, 1 ≤ i → i < c.nreg 11 →
     pd k c.nmem (qu k c.nmem i) / 3 = qu k c.nmem i ∧ pd k c.nmem (qu k c.nmem i) < 3 * k ∧
       T (pd k c.nmem (qu k c.nmem i)) = 0 ∧
@@ -309,7 +310,7 @@ theorem visit_exec (ht : Tri k A T) (hW : 11 * k + 4 ≤ W) (c : Config) (hJ : V
   have hAlt := ht.A_lt _ hx
   unfold visit
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   · rw [h5]; omega
   config_simp
   rw [h5, hTx] at *
@@ -318,7 +319,7 @@ theorem visit_exec (ht : Tri k A T) (hW : 11 * k + 4 ≤ W) (c : Config) (hJ : V
   · refine spec_ifLtN_true (by config_simp; rw [hT, h1]; omega) ?_
     unfold visitNT
     refine spec_seq ?_
-    exec_block
+    exec_known_block
     · config_simp; rw [hAx, h7, h3]; omega
     config_simp
     rw [hAx, h7, h3] at *
@@ -326,7 +327,7 @@ theorem visit_exec (ht : Tri k A T) (hW : 11 * k + 4 ≤ W) (c : Config) (hJ : V
     rw [hmv] at *
     rcases hJ.mk01 _ (show A (c.nreg 14) / 3 < k by omega) with hv | hv
     · refine spec_ifLtN_true (by config_simp; rw [hv, h1]; omega) ?_
-      exec_block
+      exec_known_block
       · config_simp; rw [h8]; omega
       · config_simp; rw [h9]; omega
       · config_simp; rw [h1]; omega
@@ -374,7 +375,7 @@ theorem deq_exec (hW : 11 * k + 4 ≤ W) (c : Config) (hI : IS k A T Fw W o c)
   have hu := hI.q_lt _ hlt
   have hq : c.nmem (c.nreg 9 + c.nreg 12) = qu k c.nmem (c.nreg 12) := by rw [h9]; rfl
   unfold deq
-  exec_block
+  exec_known_block
   · rw [h9]; omega
   · config_simp; rw [h1]; omega
   · config_simp; rw [hq, h3]; omega
@@ -422,7 +423,7 @@ theorem sStart_exec (hW : 11 * k + 4 ≤ W) (hk : 0 < k) (c : Config)
       (∀ a, a < 7 * k → c'.nmem a = c.nmem a) ∧ (∀ a, 11 * k ≤ a → c'.nmem a = c.nmem a) := by
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := hR
   unfold sStart
-  exec_block
+  exec_known_block
   · rw [h7, h0]; omega
   config_simp
   have hm : ∀ a, upd (upd c.nmem (c.nreg 7 + c.nreg 0) (c.nreg 1)) (c.nreg 9) (c.nreg 0) a =

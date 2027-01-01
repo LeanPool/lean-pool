@@ -316,7 +316,7 @@ theorem integrable_stripCellPotentialDatum_sq_closure (d : ℕ) [NeZero d] (hd :
       rw [stripCellPotentialDatum, meshCellBackgroundPotentialEnergy_eq,
         average_cubeDomain_eq_volumeAverage]
     rw [hEq]
-    exact ((hEmeas.comp measurable_subtype_coe).const_mul sinv).add
+    exact ((hEmeas.comp measurable_subtypeVal).const_mul sinv).add
       (measurable_vecNormSq_of_measurable' (measurable_fst.comp hloadmeas))
   refine (hGint.const_mul Cst).mono' (hdatum.pow_const 2).aestronglyMeasurable
     (Filter.Eventually.of_forall fun omega => ?_)
@@ -460,7 +460,7 @@ theorem integrable_stripCellFluxDatum_sq_closure (d : ℕ) [NeZero d] (hd : 2 �
       rw [stripCellFluxDatum, meshCellBackgroundFluxEnergy_eq,
         average_cubeDomain_eq_volumeAverage]
     rw [hEq]
-    exact ((hCmeas.comp measurable_subtype_coe).const_mul ((sig : ℝ))).add
+    exact ((hCmeas.comp measurable_subtypeVal).const_mul ((sig : ℝ))).add
       (measurable_vecNormSq_of_measurable' (measurable_snd.comp hloadmeas))
   refine (hGint.const_mul Cst).mono' (hdatum.pow_const 2).aestronglyMeasurable
     (Filter.Eventually.of_forall fun omega => ?_)

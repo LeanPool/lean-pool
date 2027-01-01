@@ -58,7 +58,7 @@ def domainExtension (f : U → ℝ) : Vec d → ℝ :=
 
 theorem measurable_domainExtension (hU : MeasurableSet U) {f : U → ℝ}
     (hf : Measurable f) : Measurable (domainExtension f) :=
-  (MeasurableEmbedding.subtype_coe hU).measurable_extend hf measurable_const
+  (MeasurableEmbedding.subtypeVal hU).measurable_extend hf measurable_const
 
 theorem abs_domainExtension_le {f : U → ℝ} {D : ℝ} (hfD : ∀ y, |f y| ≤ D)
     (x : Vec d) : |domainExtension f x| ≤ |D| := by
@@ -67,7 +67,7 @@ theorem abs_domainExtension_le {f : U → ℝ} {D : ℝ} (hfD : ∀ y, |f y| ≤
     exact (hfD ⟨x, hx⟩).trans (le_abs_self D)
   · have hnot : ¬ ∃ y : U, (y : Vec d) = x := by
       rintro ⟨y, rfl⟩
-      exact hx y.2
+      exact hx y.property
     have hzero : domainExtension f x = 0 := by
       simpa [domainExtension] using
         Function.extend_apply' f (0 : Vec d → ℝ) x hnot

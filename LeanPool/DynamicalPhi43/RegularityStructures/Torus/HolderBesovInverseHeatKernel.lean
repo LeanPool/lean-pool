@@ -81,16 +81,16 @@ private theorem inverseKernel_zero :
     torusDyadicInverseHeatKernel 0 =
       torusTensorFiniteKernel (fun _ : Fin 3 => torusLPInverseHeatProfile 1) 0 := by
   ext x
-  simp only [torusDyadicInverseHeatKernel, torusTensorFiniteKernel, ContinuousMap.sum_apply,
-    ContinuousMap.smul_apply, smul_eq_mul, torusDyadicFrequencySymbol_zero, inverseProfile_prod]
+  simp only [torusDyadicInverseHeatKernel, torusTensorFiniteKernel, sum_apply,
+    smul_apply, smul_eq_mul, torusDyadicFrequencySymbol_zero, inverseProfile_prod]
 
 private theorem inverseKernel_succ (n : ℕ) :
     torusDyadicInverseHeatKernel (n + 1) =
       torusTensorFiniteKernel (fun _ : Fin 3 => torusLPInverseHeatProfile 1) (n + 1) -
         torusTensorFiniteKernel (fun _ : Fin 3 => innerInverseHeatProfile) (n + 1) := by
   ext x
-  simp only [torusDyadicInverseHeatKernel, torusTensorFiniteKernel, ContinuousMap.sum_apply,
-    ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul, inverseProfile_prod,
+  simp only [torusDyadicInverseHeatKernel, torusTensorFiniteKernel, sum_apply,
+    sub_apply, smul_apply, smul_eq_mul, inverseProfile_prod,
     innerProfile_prod, torusDyadicFrequencySymbol_succ, Complex.ofReal_sub,
     sub_mul, Finset.sum_sub_distrib]
 

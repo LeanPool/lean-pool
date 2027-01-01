@@ -24,8 +24,8 @@ namespace PathLaws.DL
 /-- Lean floor stabilization for a dyadic coordinate, used in the omitted
 pre-extension argument for the rational-core criterion in DOV line 2680. -/
 private theorem dyadicMeshFloor_eventually_eq (t : DyadicClock) :
-    ∀ᶠ n : ℕ in atTop, (dyadicMeshFloor n t.1 : ℝ) = t.1 := by
-  obtain ⟨k, z, hz⟩ := t.2
+    ∀ᶠ n : ℕ in atTop, (dyadicMeshFloor n t.val : ℝ) = t.val := by
+  obtain ⟨k, z, hz⟩ := t.property
   filter_upwards [eventually_ge_atTop k] with n hn
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hn
   apply dyadicMeshFloor_eq _ _ (z * 2 ^ l)
@@ -35,32 +35,32 @@ private theorem dyadicMeshFloor_eventually_eq (t : DyadicClock) :
 
 /-- Lean floor stabilization for a dyadic coordinate above a signed dyadic
 origin, used in the omitted pre-extension argument for DOV line 2680. -/
-private theorem shiftedDyadicMeshFloor_eventually_eq (o t : DyadicClock) (h : o.1 ≤ t.1) :
+private theorem shiftedDyadicMeshFloor_eventually_eq (o t : DyadicClock) (h : o.val ≤ t.val) :
     ∀ᶠ n : ℕ in atTop,
-      o.1 + (((⌊(2 : ℝ) ^ n * (t.1 - o.1)⌋ : ℤ).toNat : ℕ) : ℝ) /
-        (2 : ℝ) ^ n = t.1 := by
+      o.val + (((⌊(2 : ℝ) ^ n * (t.val - o.val)⌋ : ℤ).toNat : ℕ) : ℝ) /
+        (2 : ℝ) ^ n = t.val := by
   let d : DyadicClock := dyadicClockAdd t (dyadicClockNeg o)
-  have hd : d.1 = t.1 - o.1 := by simp [d, dyadicClockAdd, dyadicClockNeg, sub_eq_add_neg]
+  have hd : d.val = t.val - o.val := by simp [d, dyadicClockAdd, dyadicClockNeg, sub_eq_add_neg]
   filter_upwards [dyadicMeshFloor_eventually_eq d] with n hn
   rw [dyadicMeshFloor_cast, hd] at hn
-  have hf : 0 ≤ (⌊(2 : ℝ) ^ n * (t.1 - o.1)⌋ : ℤ) :=
+  have hf : 0 ≤ (⌊(2 : ℝ) ^ n * (t.val - o.val)⌋ : ℤ) :=
     Int.floor_nonneg.mpr (mul_nonneg (by positivity) (sub_nonneg.mpr h))
-  have hc : (((⌊(2 : ℝ) ^ n * (t.1 - o.1)⌋ : ℤ).toNat : ℕ) : ℝ) =
-      ((⌊(2 : ℝ) ^ n * (t.1 - o.1)⌋ : ℤ) : ℝ) := by
+  have hc : (((⌊(2 : ℝ) ^ n * (t.val - o.val)⌋ : ℤ).toNat : ℕ) : ℝ) =
+      ((⌊(2 : ℝ) ^ n * (t.val - o.val)⌋ : ℤ) : ℝ) := by
     exact_mod_cast Int.toNat_of_nonneg hf
   rw [hc]
   linarith
 
 
 private theorem dyadic_div_zpow (t : DyadicClock) (b : ℤ) :
-    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (t.1 / (2 : ℝ) ^ b) = z := by
-  obtain ⟨k, z, hz⟩ := t.2
+    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (t.val / (2 : ℝ) ^ b) = z := by
+  obtain ⟨k, z, hz⟩ := t.property
   refine ⟨k + b.toNat, (2 : ℤ) ^ (-b).toNat * z, ?_⟩
   have hb : ((k + b.toNat : ℕ) : ℤ) - b = (k : ℤ) + ((-b).toNat : ℤ) := by omega
   calc
-    (2 : ℝ) ^ (k + b.toNat) * (t.1 / (2 : ℝ) ^ b) =
-        ((2 : ℝ) ^ (k + b.toNat) / (2 : ℝ) ^ b) * t.1 := by ring
-    _ = (2 : ℝ) ^ (-b).toNat * ((2 : ℝ) ^ k * t.1) := by
+    (2 : ℝ) ^ (k + b.toNat) * (t.val / (2 : ℝ) ^ b) =
+        ((2 : ℝ) ^ (k + b.toNat) / (2 : ℝ) ^ b) * t.val := by ring
+    _ = (2 : ℝ) ^ (-b).toNat * ((2 : ℝ) ^ k * t.val) := by
       rw [← zpow_natCast (2 : ℝ) (k + b.toNat), ← zpow_sub₀ (by norm_num), hb,
         zpow_add₀ (by norm_num), zpow_natCast, zpow_natCast]
       ring
@@ -76,43 +76,43 @@ private theorem dyadicBoxOrigin (B : CompactModulusDyadicBox) (j : Fin 4) :
   fin_cases j
   · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B 0 = z
     rw [h₀]
-    exact (dyadicClockNeg H).2
+    exact (dyadicClockNeg H).property
   · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B 1 = z
     rw [h₁]
-    exact (dyadicClockNeg H).2
+    exact (dyadicClockNeg H).property
   · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B 2 = z
     rw [h₂]
-    exact (dyadicClockNeg H).2
+    exact (dyadicClockNeg H).property
   · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B 3 = z
     rw [h₃]
     exact hpow B.ed
 
-private theorem clippedFloor_eventually_eq (o t : DyadicClock) (h : o.1 ≤ t.1)
+private theorem clippedFloor_eventually_eq (o t : DyadicClock) (h : o.val ≤ t.val)
     (b : ℤ) (offset rate : ℕ) (hrate : 0 < rate) :
     ∀ᶠ n : ℕ in atTop,
-      o.1 + (2 : ℝ) ^ b *
+      o.val + (2 : ℝ) ^ b *
         ((⌊(2 : ℝ) ^ clippedSubdivisionExponent offset rate n / (2 : ℝ) ^ b *
-          (t.1 - o.1)⌋ : ℤ).toNat : ℝ) / 2 ^ clippedSubdivisionExponent offset rate n =
-        t.1 := by
+          (t.val - o.val)⌋ : ℤ).toNat : ℝ) / 2 ^ clippedSubdivisionExponent offset rate n =
+        t.val := by
   -- This Lean-specific floor calculation supplies the pre-extension limit
   -- needed by the rational-core criterion in DOV line 2680.
   -- Normalize by the dyadic base mesh and use the shifted-floor identity at zero.
   let d := dyadicClockAdd t (dyadicClockNeg o)
-  let u : DyadicClock := ⟨d.1 / (2 : ℝ) ^ b, dyadic_div_zpow d b⟩
-  have hu : u.1 = (t.1 - o.1) / (2 : ℝ) ^ b := rfl
+  let u : DyadicClock := ⟨d.val / (2 : ℝ) ^ b, dyadic_div_zpow d b⟩
+  have hu : u.val = (t.val - o.val) / (2 : ℝ) ^ b := rfl
   let zero : DyadicClock := ⟨0, 0, 0, by simp⟩
   have hfloor := shiftedDyadicMeshFloor_eventually_eq zero u
-    (show 0 ≤ u.1 by rw [hu]; exact div_nonneg (sub_nonneg.mpr h) (by positivity))
+    (show 0 ≤ u.val by rw [hu]; exact div_nonneg (sub_nonneg.mpr h) (by positivity))
   -- Positive refinement rates eventually reach every subdivision depth.
   have hrate_top : Tendsto (fun n : ℕ => rate * n) atTop atTop :=
     tendsto_atTop_mono (fun n => Nat.le_mul_of_pos_left n hrate) tendsto_id
   have hdepth : Tendsto (clippedSubdivisionExponent offset rate) atTop atTop :=
     (tendsto_sub_atTop_nat offset).comp hrate_top
   filter_upwards [hdepth.eventually hfloor] with n hn
-  change 0 + ((⌊(2 : ℝ) ^ clippedSubdivisionExponent offset rate n * (u.1 - 0)⌋ : ℤ).toNat : ℝ) /
-    2 ^ clippedSubdivisionExponent offset rate n = u.1 at hn
-  have harg (r : ℝ) : r * ((t.1 - o.1) / (2 : ℝ) ^ b) =
-      r / (2 : ℝ) ^ b * (t.1 - o.1) := by ring
+  change 0 + ((⌊(2 : ℝ) ^ clippedSubdivisionExponent offset rate n * (u.val - 0)⌋ : ℤ).toNat : ℝ) /
+    2 ^ clippedSubdivisionExponent offset rate n = u.val at hn
+  have harg (r : ℝ) : r * ((t.val - o.val) / (2 : ℝ) ^ b) =
+      r / (2 : ℝ) ^ b * (t.val - o.val) := by ring
   rw [zero_add, sub_zero, hu, harg] at hn
   rw [mul_div_assoc, hn, ← mul_div_assoc,
     mul_div_cancel_left₀ _ (by positivity : (2 : ℝ) ^ b ≠ 0)]
@@ -150,7 +150,7 @@ private theorem compactBox_floor_eventually_eq (B : CompactModulusDyadicBox) (K 
   have hcoord (j : Fin 4) : ∀ᶠ n : ℕ in atTop, proj n j = z j := by
     obtain ⟨t, ht⟩ := hdy j
     have hr : 0 < compactEdgeRate i j := by fin_cases i <;> fin_cases j <;> decide
-    have htz : t.1 = z j := ht
+    have htz : t.val = z j := ht
     simpa only [proj, htz] using
       clippedFloor_eventually_eq ⟨_, dyadicBoxOrigin B j⟩ t (htz.symm ▸ hz j)
         (compactEdgeBaseExponent B j) (compactEdgeOffset B K j) (compactEdgeRate i j) hr
@@ -160,7 +160,7 @@ private theorem compactBox_floor_eventually_eq (B : CompactModulusDyadicBox) (K 
 private theorem corePoint_mem_compactBox (m : ℕ) (B : CompactModulusDyadicBox)
     (hb : B.b = (2 : ℝ) ^ (m + 2)) (hε : B.ε = ((2 : ℝ) ^ (m + 2))⁻¹)
     (p : DyadicSpatialCore) (hp : dyadicSpatialCorePoint p ∈ strictTimeDurationBox (m + 1)) :
-    (dyadicSpatialCorePoint p).1 ∈ compactModulusBox B := by
+    (dyadicSpatialCorePoint p).val ∈ compactModulusBox B := by
   have hlo := hp.1
   have hhi := hp.2
   have h0 := hlo 0
@@ -182,14 +182,14 @@ private theorem corePoint_mem_compactBox (m : ℕ) (B : CompactModulusDyadicBox)
 private theorem corePoint_coordinates_dyadic (p : DyadicSpatialCore)
     (hp : ((p.1.1 : ℝ) ∈ range (Subtype.val : DyadicClock → ℝ)) ∧
       ((p.1.2 : ℝ) ∈ range (Subtype.val : DyadicClock → ℝ))) :
-    ∀ j, (dyadicSpatialCorePoint p).1 j ∈ range (Subtype.val : DyadicClock → ℝ) := by
+    ∀ j, (dyadicSpatialCorePoint p).val j ∈ range (Subtype.val : DyadicClock → ℝ) := by
   intro j
   rw [dyadicSpatialCorePoint_val]
   fin_cases j
   · exact hp.1
   · exact hp.2
-  · exact mem_range_self p.2.1.1
-  · exact mem_range_self (dyadicClockAdd p.2.1.2 (dyadicClockNeg p.2.1.1))
+  · exact mem_range_self p.2.val.1
+  · exact mem_range_self (dyadicClockAdd p.2.val.2 (dyadicClockNeg p.2.val.1))
 
 private theorem scalar_modulus_tendsto_zero (R α γ : ℝ) (hR : 0 < R)
     (hα : 0 < α) (hγ : 0 < γ) :
@@ -254,16 +254,17 @@ private theorem compactEdge_realize (B : CompactModulusDyadicBox) (K : ℤ)
     (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) :
     (fun j => compactModulusBoxOrigin B j + (2 : ℝ) ^ compactEdgeBaseExponent B j *
-      (e.1.2 j : ℕ) / 2 ^ Depth[B,K,i,n,j]) = compactEdgeLowerVertex B K i n e ∧
+      (e.val.2 j : ℕ) / 2 ^ Depth[B,K,i,n,j]) = compactEdgeLowerVertex B K i n e ∧
     (fun j => compactModulusBoxOrigin B j + (2 : ℝ) ^ compactEdgeBaseExponent B j *
-      (anisotropicReplaceCoordinate (fun l => (e.1.2 l : ℕ)) e.1.1 ((e.1.2 e.1.1 : ℕ) + 1) j : ℝ) /
+      (anisotropicReplaceCoordinate (fun l => (e.val.2 l : ℕ)) e.val.1 ((e.val.2 e.val.1 : ℕ) +
+          1) j : ℝ) /
         2 ^ Depth[B,K,i,n,j]) = compactEdgeUpperVertex B K i n e := by
   constructor
   · funext j
     rw [compactEdgeLowerVertex, compactEdgeMesh_base_div B K hK]
     ring
   · funext j
-    by_cases hj : j = e.1.1
+    by_cases hj : j = e.val.1
     · subst j
       simp only [compactEdgeUpperVertex, compactEdgeLowerVertex, anisotropicReplaceCoordinate,
         ite_true, Nat.cast_add, Nat.cast_one, compactEdgeMesh_base_div B K hK]
@@ -286,36 +287,24 @@ The conditional inputs are `clipped_mesh_uniform_two_point_of_tendsto` from
 DL-PROVE-HL-CHAINING and `compactEdgeSlab_endpoints` from
 DL-PROVE-HL-EDGE-READOUT. -/
 theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
-    (h_clipped_mesh_uniform_two_point_of_tendsto :
-      ∀ (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p : Fin 4 → ℕ)
-    (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ)
-    (_hp : ∀ j, p j = 2 ∨ p j = 3)
-    (_hb : ∀ j, b j ≤ (p j : ℤ) * K)
-    (_hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)) (_hy : (∀ j, (o) j
-      ≤ (y) j ∧ (y) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j))
-    (_hxS : ∀ j, x j ∈ S j) (_hyS : ∀ j, y j ∈ S j)
-    (_hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b j)
-    (_hH : 0 ≤ H)
-    (_hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)
-      →
-      (∀ j, z j ∈ S j) → ∀ i : Fin 4,
-      Tendsto (fun n : ℕ => F ((fun coordPoint => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * (((fun
-        coordFloors => (⌊((2 : ℝ) ^ (clippedSubdivisionExponent (((((p)) (coordFloors) : ℤ) * ((K))
-        - ((b)) (coordFloors)).toNat)
+    (h_clipped_mesh_uniform_two_point_of_tendsto : ∀ (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p :
+    Fin 4 → ℕ) (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ) (_hp : ∀ j, p j = 2 ∨ p j
+    = 3) (_hb : ∀ j, b j ≤ (p j : ℤ) * K) (_hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ)
+    * (2 : ℝ) ^ (b) j)) (_hy : (∀ j, (o) j ≤ (y) j ∧ (y) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b)
+    j)) (_hxS : ∀ j, x j ∈ S j) (_hyS : ∀ j, y j ∈ S j) (_hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b
+    j) (_hH : 0 ≤ H) (_hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ)
+    * (2 : ℝ) ^ (b) j) → (∀ j, z j ∈ S j) → ∀ i : Fin 4, Tendsto (fun n : ℕ => F ((fun coordPoint
+    => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * (((fun coordFloors => (⌊((2 : ℝ) ^
+    (clippedSubdivisionExponent (((((p)) (coordFloors) : ℤ) * ((K)) - ((b)) (coordFloors)).toNat)
     ((if (coordFloors) = ((i)) then 1 else 2) * ((p)) (coordFloors)) ((n))) / (2 : ℝ) ^ (b)
-      coordFloors) *
-    ((z) coordFloors - (o) coordFloors)⌋ : ℤ).toNat)) coordPoint : ℝ) / 2 ^
-      (clippedSubdivisionExponent (((((p)) (coordPoint) : ℤ) * ((K)) - ((b)) (coordPoint)).toNat)
-    ((if (coordPoint) = ((i)) then 1 else 2) * ((p)) (coordPoint)) ((n))))))
-        atTop (𝓝 (F z)))
-    (_he : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4)
-        (v : AnisotropicGridVertex (fun coordWidths => (L) coordWidths * 2 ^
-          (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
-          (coordWidths)).toNat)
-    ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths)) ((n))))),
-      (j, v) ∈ anisotropicPositiveEdgeFamily (fun coordWidths => (L) coordWidths * 2 ^
-        (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
-        (coordWidths)).toNat)
+    coordFloors) * ((z) coordFloors - (o) coordFloors)⌋ : ℤ).toNat)) coordPoint : ℝ) / 2 ^
+    (clippedSubdivisionExponent (((((p)) (coordPoint) : ℤ) * ((K)) - ((b)) (coordPoint)).toNat)
+    ((if (coordPoint) = ((i)) then 1 else 2) * ((p)) (coordPoint)) ((n)))))) atTop (𝓝 (F z))) (_he
+    : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4) (v : AnisotropicGridVertex (fun coordWidths => (L)
+    coordWidths * 2 ^ (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
+    (coordWidths)).toNat) ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths))
+    ((n))))), (j, v) ∈ anisotropicPositiveEdgeFamily (fun coordWidths => (L) coordWidths * 2 ^
+    (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b)) (coordWidths)).toNat)
     ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths)) ((n)))) →
       |F ((fun coordPoint => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * ((
         anisotropicReplaceCoordinate (fun l => (v l : ℕ)) j ((v j : ℕ) + 1)) coordPoint : ℝ) / 2 ^
@@ -329,43 +318,36 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
         H * ((2 : ℝ) ^ b j / 2 ^ (clippedSubdivisionExponent ((((p) (j) : ℤ) * (K) - (b) (j)).toNat)
     ((if (j) = (i) then 1 else 2) * (p) (j)) (n))) ^ (1 / (p j : ℝ)) *
           ((n : ℝ) + 1) ^ (1 - 1 / (p j : ℝ))),
-    |F x - F y| ≤
-      2 * (504 * (∑' k : ℕ, ((k : ℝ) + 1) * (1 / 2 : ℝ) ^ k) + 1) * H *
+    |F x - F y| ≤ 2 * (504 * (∑' k : ℕ, ((k : ℝ) + 1) * (1 / 2 : ℝ) ^ k) + 1) * H *
       ∑ j : Fin 4, if x j = y j then 0 else
         |y j - x j| ^ (1 / (p j : ℝ)) *
-        (Real.log (2 * ((2 : ℝ) ^ K) ^ p j / |y j - x j|) / Real.log 2) ^
-          (1 - 1 / (p j : ℝ)))
-    (h_compactEdgeSlab_endpoints :
-      ∀ (B : CompactModulusDyadicBox) (K : ℤ)
+        (Real.log (2 * ((2 : ℝ) ^ K) ^ p j / |y j - x j|) / Real.log 2) ^ (1 - 1 / (p j : ℝ)))
+    (h_compactEdgeSlab_endpoints : ∀ (B : CompactModulusDyadicBox) (K : ℤ)
     (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) (upper : Bool),
     let p := if upper then compactEdgeUpperVertex B K i n e
       else compactEdgeLowerVertex B K i n e
     let I := compactEdgeSlab B K hK i n e upper
-    I.1.1.1 = p 2 ∧ I.1.2.1 = p 2 + p 3)
+    I.val.1.val = p 2 ∧ I.val.2.val = p 2 + p 3)
     (P : ProbabilityMeasure DyadicLandscape) (hEdges : (∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ B :
       CompactModulusDyadicBox,
     ∃ (K : ℤ) (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       Real.sqrt B.H ≤ (2 : ℝ) ^ K ∧ (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b ∧
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
-        ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
-          C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
-    ∃ G : DyadicLandscape → Field, Measurable G ∧
-      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f)
-        = (f) I) := by
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) * ((n : ℝ) +
+            1) ^ (1 / (if e.val.1.val
+        < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧ ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f}
+        ≤ C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
+    ∃ G : DyadicLandscape → Field, Measurable G ∧ ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval,
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = (f) I) := by
   classical
   apply exists_measurable_continuumDyadicExtension P
   obtain ⟨C, D, _, _, hboxes⟩ := hEdges
   -- Choose all the exhaustion boxes and their scale and random edge constants.
   choose B hb hε using fun m : ℕ =>
-    exists_compactModulusDyadicBox ((2 : ℝ) ^ (m + 2)) (((2 : ℝ) ^ (m + 2))⁻¹)
-      (by simpa using
+    exists_compactModulusDyadicBox ((2 : ℝ) ^ (m + 2)) (((2 : ℝ) ^ (m + 2))⁻¹) (by simpa using
         (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (show 1 ≤ m + 2 by omega)))
       (by positivity) (inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num)))
   choose K hK _ _ A _ hA hEdge _ using fun m => hboxes (B m)
@@ -376,12 +358,12 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
   -- Chaining takes a total field argument. Its values here are used at chart
   -- points whose dyadic start and end times determine a unique slab.
   obtain ⟨F, hF⟩ : ∃ F : (Fin 4 → ℝ) → ℝ,
-      ∀ z (I : DyadicInterval), (I.1.1.1 = z 2 ∧ I.1.2.1 = z 2 + z 3) →
+      ∀ z (I : DyadicInterval), (I.val.1.val = z 2 ∧ I.val.2.val = z 2 + z 3) →
         F z = dyadicStationary f I (z 0, z 1) := by
-    refine ⟨fun z => if hz : ∃ I : DyadicInterval, I.1.1.1 = z 2 ∧ I.1.2.1 = z 2 + z 3 then
+    refine ⟨fun z => if hz : ∃ I : DyadicInterval, I.val.1.val = z 2 ∧ I.val.2.val = z 2 + z 3 then
       dyadicStationary f (Classical.choose hz) (z 0, z 1) else 0, ?_⟩
     intro z I hI
-    let hz : ∃ J : DyadicInterval, J.1.1.1 = z 2 ∧ J.1.2.1 = z 2 + z 3 := ⟨I, hI⟩
+    let hz : ∃ J : DyadicInterval, J.val.1.val = z 2 ∧ J.val.2.val = z 2 + z 3 := ⟨I, hI⟩
     have hends := Classical.choose_spec hz
     have hsame : Classical.choose hz = I :=
       Subtype.ext (Prod.ext (Subtype.ext (hends.1.trans hI.1.symm))
@@ -391,13 +373,11 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
   have hpower (j : Fin 4) : compactEdgePower j = 2 ∨ compactEdgePower j = 3 := by
     fin_cases j <;> decide
   -- On each target grid the signed-origin projections eventually fix the whole point.
-  have hlim (z : Fin 4 → ℝ) (hz : ∀ j, compactModulusBoxOrigin (B m) j ≤ z j)
-      (hzS : ∀ j, z j ∈ S j) (i : Fin 4) :
-      Tendsto (fun n : ℕ => F (fun j => compactModulusBoxOrigin (B m) j +
-        (2 : ℝ) ^ compactEdgeBaseExponent (B m) j *
-          ((⌊(2 : ℝ) ^ Depth[B m,K m,i,n,j] / (2 : ℝ) ^ compactEdgeBaseExponent (B m) j *
-            (z j - compactModulusBoxOrigin (B m) j)⌋ : ℤ).toNat : ℝ) /
-          2 ^ Depth[B m,K m,i,n,j])) atTop (𝓝 (F z)) := by
+  have hlim (z : Fin 4 → ℝ) (hz : ∀ j, compactModulusBoxOrigin (B m) j ≤ z j) (hzS : ∀ j, z j ∈ S
+      j) (i : Fin 4) : Tendsto (fun n : ℕ => F (fun j => compactModulusBoxOrigin (B m) j + (2 : ℝ)
+      ^ compactEdgeBaseExponent (B m) j * ((⌊(2 : ℝ) ^ Depth[B m,K m,i,n,j] / (2 : ℝ) ^
+      compactEdgeBaseExponent (B m) j * (z j - compactModulusBoxOrigin (B m) j)⌋ : ℤ).toNat : ℝ) /
+      2 ^ Depth[B m,K m,i,n,j])) atTop (𝓝 (F z)) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [compactBox_floor_eventually_eq (B m) (K m) hz hzS i] with n hn
     exact (congrArg F hn).symm
@@ -405,8 +385,8 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
   have hgrid (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B m) (K m) i n) :
       |F (compactEdgeUpperVertex (B m) (K m) i n e) -
         F (compactEdgeLowerVertex (B m) (K m) i n e)| ≤
-        A m f * (compactEdgeMesh (B m) (K m) i e.1.1 n) ^ (1 / (compactEdgePower e.1.1 : ℝ)) *
-          ((n : ℝ) + 1) ^ (1 - 1 / (compactEdgePower e.1.1 : ℝ)) := by
+        A m f * (compactEdgeMesh (B m) (K m) i e.val.1 n) ^ (1 / (compactEdgePower e.val.1 : ℝ)) *
+          ((n : ℝ) + 1) ^ (1 - 1 / (compactEdgePower e.val.1 : ℝ)) := by
     have hlo := hF _ _ (h_compactEdgeSlab_endpoints (B m) (K m) (hK m) i n e false)
     have hhi := hF _ _ (h_compactEdgeSlab_endpoints (B m) (K m) (hK m) i n e true)
     simp only [Bool.false_eq_true, ite_false] at hlo
@@ -414,7 +394,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
     rw [hlo, hhi, abs_sub_comm]
     have he := hf m i n e
     unfold compactEdgeIncrement at he
-    by_cases h : e.1.1.val < 2 <;> norm_num [compactEdgePower, h] at he ⊢ <;> exact he
+    by_cases h : e.val.1.val < 2 <;> norm_num [compactEdgePower, h] at he ⊢ <;> exact he
   -- This Lean scalar limit makes the clipped chaining bound from DOV
   -- `L:levy-est` (line 752) vanish near zero for a common radius.
   let W : ℝ := 2 * (504 * (∑' k : ℕ, ((k : ℝ) + 1) * (1 / 2 : ℝ) ^ k) + 1) * A m f
@@ -429,8 +409,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
     have hsmall := (scalar_modulus_tendsto_zero
       (2 * ((2 : ℝ) ^ K m) ^ compactEdgePower j) _ _ (by positivity) hα hγ).const_mul W
     rw [mul_zero] at hsmall
-    obtain ⟨δ, hδ, hbound⟩ :=
-      Metric.tendsto_nhdsWithin_nhds.mp hsmall (ε / 8) (by positivity)
+    obtain ⟨δ, hδ, hbound⟩ := Metric.tendsto_nhdsWithin_nhds.mp hsmall (ε / 8) (by positivity)
     refine ⟨δ, hδ, fun r hr hlt => ?_⟩
     have hdist : dist r 0 < δ := by rwa [Real.dist_eq, sub_zero, abs_of_pos hr]
     have hh := hbound hr hdist
@@ -452,8 +431,8 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
     (parabolic_uniformContinuousOn (B m)) (ε / 2) (half_pos hεpos)
   refine ⟨min ρ η, lt_min hρ hη, ?_⟩
   intro p q hp hq hpdy hqdy hpq
-  let x := (dyadicSpatialCorePoint p).1
-  let y := (dyadicSpatialCorePoint q).1
+  let x := (dyadicSpatialCorePoint p).val
+  let y := (dyadicSpatialCorePoint q).val
   have hx := corePoint_mem_compactBox m (B m) (hb m) (hε m) p hp
   have hy := corePoint_mem_compactBox m (B m) (hb m) (hε m) q hq
   have hxy : dist x y < min ρ η := hpq
@@ -473,8 +452,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
       simpa only [compactEdgeOffset, compactEdgeRate_eq] using hlim z (fun j => (hz j).1) hzS i)
     (by
       intro i n
-      have hwidth : (fun j => compactModulusBoxWidth (B m) j *
-          2 ^ clippedSubdivisionExponent
+      have hwidth : (fun j => compactModulusBoxWidth (B m) j * 2 ^ clippedSubdivisionExponent
             (((compactEdgePower j : ℤ) * K m - compactEdgeBaseExponent (B m) j).toNat)
             ((if j = i then 1 else 2) * compactEdgePower j) n) =
           compactEdgeGridWidth (B m) (K m) i n := by
@@ -503,9 +481,8 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
             ((hcoord j).trans_le ((hρj j).trans (min_le_left _ _)))).le
       _ = ε / 2 := by simp; ring
   -- Subtract the correction before transferring the dyadic estimate to the rational core.
-  have hvalue (v : DyadicSpatialCore) :
-      f v.2 (v.1.1, v.1.2) =
-        F (dyadicSpatialCorePoint v).1 - Parabola[(dyadicSpatialCorePoint v).1] := by
+  have hvalue (v : DyadicSpatialCore) : f v.2 (v.1.1, v.1.2) =
+        F (dyadicSpatialCorePoint v).val - Parabola[(dyadicSpatialCorePoint v).val] := by
     rw [hF _ v.2]
     · simp [dyadicStationary, dyadicSpatialCorePoint_val]
     · rw [dyadicSpatialCorePoint_val]

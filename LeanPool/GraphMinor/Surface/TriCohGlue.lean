@@ -56,7 +56,7 @@ theorem rep_rel (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace
   let ψ : X → X → K := fun x x' => φ x x' + φ' x x'
   let u : Set X → X → K := fun Φ x => g Φ x + g' Φ x
   have hu : ∀ Φ ∈ 𝓕, Prim ψ Φ (u Φ) := fun Φ hΦ => (hg Φ hΦ).add (hg' Φ hΦ)
-  have hbase : ∀ Φ : Set X, ∃ a : V, Φ ∈ 𝓕 → a.1 ∈ Φ := fun Φ => by
+  have hbase : ∀ Φ : Set X, ∃ a : V, Φ ∈ 𝓕 → a.val ∈ Φ := fun Φ => by
     by_cases hΦ : Φ ∈ 𝓕
     · obtain ⟨a, b, c, -, -, -, hE⟩ := h.exists_verts hΦ
       have ha : a ∈ Φ ∩ V := hE ▸ Or.inl rfl
@@ -66,28 +66,30 @@ theorem rep_rel (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace
       have ha : a ∈ Φ' ∩ V := hE ▸ Or.inl rfl
       exact ⟨⟨a, ha.2⟩, fun h' => absurd h' hΦ⟩
   choose a₀ ha₀ using hbase
-  let v : Set X → X → K := fun Φ x => u Φ x + (u Φ (a₀ Φ).1 + w (a₀ Φ))
+  let v : Set X → X → K := fun Φ x => u Φ x + (u Φ (a₀ Φ).val + w (a₀ Φ))
   have hv : ∀ Φ ∈ 𝓕, Prim ψ Φ (v Φ) := fun Φ hΦ => (hu Φ hΦ).add_const _
-  have hvV : ∀ Φ ∈ 𝓕, ∀ b : V, b.1 ∈ Φ → v Φ b.1 = w b := fun Φ hΦ b hb => by
+  have hvV : ∀ Φ ∈ 𝓕, ∀ b : V, b.val ∈ Φ → v Φ b.val = w b := fun Φ hΦ b hb => by
     by_cases hab : (a₀ Φ) = b
     · simp only [v, ← hab]
-      have h1 : u Φ (a₀ Φ).1 + (u Φ (a₀ Φ).1 + w (a₀ Φ)) = (u Φ (a₀ Φ).1 + u Φ (a₀ Φ).1) + w (a₀ Φ)
+      have h1 : u Φ (a₀ Φ).val + (u Φ (a₀ Φ).val + w (a₀ Φ)) = (u Φ (a₀ Φ).val + u Φ (a₀ Φ).val) +
+          w (a₀ Φ)
         := by ring
       rw [h1, CharTwo.add_self_eq_zero, zero_add]
-    · have hab' : (a₀ Φ).1 ≠ b.1 := fun h' => hab (Subtype.ext h')
-      obtain ⟨e, he, hs, hi⟩ := h.face_pair hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).2⟩ ⟨hb, b.2⟩ hab'
+    · have hab' : (a₀ Φ).val ≠ b.val := fun h' => hab (Subtype.ext h')
+      obtain ⟨e, he, hs, hi⟩ := h.face_pair hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).property⟩ ⟨hb, b.property⟩ hab'
       have hs' := hs.trans (discBd_subset Φ)
       have h1 := congrFun hw ⟨e, he⟩
       rw [(h.cx hT).sum_ends ⟨e, he⟩ hab (h.cx_ends hT ⟨e, he⟩ _ _ hi), Pi.add_apply,
         hrep ⟨e, he⟩ Φ hΦ hs' _ (hi ▸ Or.inl rfl) _ (hi ▸ Or.inr rfl) hab',
         hrep' ⟨e, he⟩ Φ hΦ hs' _ (hi ▸ Or.inl rfl) _ (hi ▸ Or.inr rfl) hab'] at h1
-      have h2 : v Φ b.1 + w b = (u Φ b.1 + u Φ (a₀ Φ).1) + (w (a₀ Φ) + w b) := by
+      have h2 : v Φ b.val + w b = (u Φ b.val + u Φ (a₀ Φ).val) + (w (a₀ Φ) + w b) := by
         simp only [v]
         ring
       refine CharTwo.add_eq_zero.mp ?_
       rw [h2, h1]
-      have h3 : u Φ b.1 + u Φ (a₀ Φ).1 + (g Φ (a₀ Φ).1 + g Φ b.1 + (g' Φ (a₀ Φ).1 + g' Φ b.1)) =
-          (u Φ b.1 + u Φ b.1) + (u Φ (a₀ Φ).1 + u Φ (a₀ Φ).1) := by
+      have h3 : u Φ b.val + u Φ (a₀ Φ).val + (g Φ (a₀ Φ).val + g Φ b.val + (g' Φ (a₀ Φ).val +
+          g' Φ b.val)) =
+          (u Φ b.val + u Φ b.val) + (u Φ (a₀ Φ).val + u Φ (a₀ Φ).val) := by
         simp only [u]
         ring
       rw [h3, CharTwo.add_self_eq_zero, CharTwo.add_self_eq_zero, add_zero]
@@ -169,15 +171,15 @@ theorem rep_rel (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace
 /-- The value of a function on edges at a pair of vertices. -/
 noncomputable def Yf (E : Set (Set X)) (V : Set X) (y : E → K) (a b : X) : K := by
   classical
-  exact if h : ∃ e : E, e.1 ∩ V = {a, b} then y h.choose else 0
+  exact if h : ∃ e : E, e.val ∩ V = {a, b} then y h.choose else 0
 
 omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
 omit [T2Space X] in
-theorem Yf_eq (h : IsTriang V E 𝓕) (y : E → K) {a b : X} (e : E) (hi : e.1 ∩ V
+theorem Yf_eq (h : IsTriang V E 𝓕) (y : E → K) {a b : X} (e : E) (hi : e.val ∩ V
   = {a, b}) : Yf E V y a b = y e := by
   classical
-  have hex : ∃ e : E, e.1 ∩ V = {a, b} := ⟨e, hi⟩
-  have h1 : hex.choose = e := Subtype.ext (h.simple _ hex.choose.2 _ e.2
+  have hex : ∃ e : E, e.val ∩ V = {a, b} := ⟨e, hi⟩
+  have h1 : hex.choose = e := Subtype.ext (h.simple _ hex.choose.property _ e.property
     (hex.choose_spec.trans hi.symm))
   simp only [Yf, dite_eq_left hex, h1]
 
@@ -185,8 +187,8 @@ omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
 omit [T2Space X] in
 theorem Yf_self (h : IsTriang V E 𝓕) (y : E → K) (a : X) : Yf E V y a a = 0 := by
   classical
-  have hn : ¬ ∃ e : E, e.1 ∩ V = {a, a} := fun ⟨e, he⟩ => by
-    have h1 := h.ends_ncard e.2
+  have hn : ¬ ∃ e : E, e.val ∩ V = {a, a} := fun ⟨e, he⟩ => by
+    have h1 := h.ends_ncard e.property
     rw [he, pair_eq_singleton, ncard_singleton] at h1
     omega
   simp only [Yf, dite_eq_right hn]
@@ -195,10 +197,10 @@ omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
 omit [T2Space X] in
 theorem Yf_comm (h : IsTriang V E 𝓕) (y : E → K) (a b : X) : Yf E V y a b = Yf E V y b a := by
   classical
-  by_cases hex : ∃ e : E, e.1 ∩ V = {a, b}
+  by_cases hex : ∃ e : E, e.val ∩ V = {a, b}
   · obtain ⟨e, he⟩ := hex
     rw [h.Yf_eq y e he, h.Yf_eq y e (he.trans (pair_comm a b))]
-  · have hex' : ¬ ∃ e : E, e.1 ∩ V = {b, a} := by rwa [pair_comm b a]
+  · have hex' : ¬ ∃ e : E, e.val ∩ V = {b, a} := by rwa [pair_comm b a]
     simp only [Yf, dite_eq_right hex, dite_eq_right hex']
 
 omit [Fintype ↑V] [Fintype ↑𝓕] in
@@ -238,16 +240,16 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
   classical
   obtain ⟨hcpt, -, hint⟩ := id hT
   have hne : Nonempty X := ‹ConnectedSpace X›.toNonempty
-  let St : V → Set X := fun v => (⋃₀ {Φ ∈ 𝓕 | v.1 ∉ Φ})ᶜ
+  let St : V → Set X := fun v => (⋃₀ {Φ ∈ 𝓕 | v.val ∉ Φ})ᶜ
   have hStO : ∀ v, IsOpen (St v) := fun v => by
-    have hC : IsClosed (⋃₀ {Φ ∈ 𝓕 | v.1 ∉ Φ}) :=
-      (h.dis.fin.subset (fun _ (hΦ : _ ∈ {Φ ∈ 𝓕 | v.1 ∉ Φ}) => hΦ.1)).isClosed_sUnion
+    have hC : IsClosed (⋃₀ {Φ ∈ 𝓕 | v.val ∉ Φ}) :=
+      (h.dis.fin.subset (fun _ (hΦ : _ ∈ {Φ ∈ 𝓕 | v.val ∉ Φ}) => hΦ.1)).isClosed_sUnion
         fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
     exact hC.isOpen_compl
-  have hSt : ∀ v, ∀ x ∈ St v, ∀ Φ ∈ 𝓕, x ∈ Φ → v.1 ∈ Φ := fun v x hx Φ hΦ h1 => by
+  have hSt : ∀ v, ∀ x ∈ St v, ∀ Φ ∈ 𝓕, x ∈ Φ → v.val ∈ Φ := fun v x hx Φ hΦ h1 => by
     by_contra h2
     exact hx ⟨Φ, ⟨hΦ, h2⟩, h1⟩
-  have hStV : ∀ v : V, v.1 ∈ St v := fun v => by
+  have hStV : ∀ v : V, v.val ∈ St v := fun v => by
     rintro ⟨Φ, hΦ, h1⟩
     exact hΦ.2 h1
   have hcov : ∀ x : X, ∃ v, x ∈ St v := fun x => by
@@ -271,9 +273,9 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
   have hnorm : NormalSpace X := inferInstance
   obtain ⟨K₀, hK₀u, hK₀c, hK₀s⟩ := exists_subset_iUnion_closed_subset (u := St) isClosed_univ hStO
     (fun x _ => Set.toFinite _) (fun x _ => mem_iUnion.mpr (hcov x))
-  let C : V → Set X := fun v => insert v.1 (K₀ v)
+  let C : V → Set X := fun v => insert v.val (K₀ v)
   have hCc : ∀ v, IsClosed (C v) := fun v => by
-    have h1 := (isClosed_singleton (x := v.1)).union (hK₀c v)
+    have h1 := (isClosed_singleton (x := v.val)).union (hK₀c v)
     rwa [singleton_union] at h1
   have hCs : ∀ v, C v ⊆ St v := fun v => insert_subset (hStV v) (hK₀s v)
   have hs : ∀ x : X, ∃ v : V, x ∈ C v ∧ ∀ hx : x ∈ V, v = ⟨x, hx⟩ := fun x => by
@@ -302,9 +304,9 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
       · have h1 : (fun q : X × X => q.2) ⁻¹' (C v)ᶜ ∈ 𝓝 (p, p) :=
           continuous_snd.continuousAt.preimage_mem_nhds ((hCc v).isOpen_compl.mem_nhds hp)
         exact Filter.mem_of_superset h1 fun q hq h' => absurd h' hq
-  let φ : X → X → K := fun x x' => Yf E V y (s x).1 (s x').1
-  have hface : ∀ {Φ : Set X}, Φ ∈ 𝓕 → ∀ x ∈ Φ, (s x).1 ∈ Φ ∩ V := fun hΦ x hx =>
-    ⟨hSt _ x (hCs _ (hsC x)) _ hΦ hx, (s x).2⟩
+  let φ : X → X → K := fun x x' => Yf E V y (s x).val (s x').val
+  have hface : ∀ {Φ : Set X}, Φ ∈ 𝓕 → ∀ x ∈ Φ, (s x).val ∈ Φ ∩ V := fun hΦ x hx =>
+    ⟨hSt _ x (hCs _ (hsC x)) _ hΦ hx, (s x).property⟩
   refine ⟨φ, ⟨N, hN, fun x x' z h1 h2 h3 => ?_⟩, ⟨0, univ, fun _ => univ_mem,
     fun x hx => absurd (hint x) hx⟩, ?_⟩
   · have h1' := mem_iInter.mp h1
@@ -314,9 +316,9 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
     have zb : z ∈ St (s x') := (h2' (s x')).1 (hsC x')
     have zc : z ∈ St (s z) := hCs _ (hsC z)
     obtain ⟨Φ, hΦ, hz⟩ := h.exists_face z
-    exact h.Yf_add hT hy hΦ ⟨hSt _ z za Φ hΦ hz, (s x).2⟩ ⟨hSt _ z zb Φ hΦ hz,
-      (s x').2⟩ ⟨hSt _ z zc Φ hΦ hz, (s z).2⟩
-  · have hb : ∀ Φ : Set X, ∃ a₀ : V, Φ ∈ 𝓕 → a₀.1 ∈ Φ := fun Φ => by
+    exact h.Yf_add hT hy hΦ ⟨hSt _ z za Φ hΦ hz, (s x).property⟩ ⟨hSt _ z zb Φ hΦ hz,
+      (s x').property⟩ ⟨hSt _ z zc Φ hΦ hz, (s z).property⟩
+  · have hb : ∀ Φ : Set X, ∃ a₀ : V, Φ ∈ 𝓕 → a₀.val ∈ Φ := fun Φ => by
       by_cases hΦ : Φ ∈ 𝓕
       · obtain ⟨a, b, c, -, -, -, hE⟩ := h.exists_verts hΦ
         have ha : a ∈ Φ ∩ V := hE ▸ Or.inl rfl
@@ -326,21 +328,22 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
         have ha : a ∈ Φ' ∩ V := hE ▸ Or.inl rfl
         exact ⟨⟨a, ha.2⟩, fun h' => absurd h' hΦ⟩
     choose a₀ ha₀ using hb
-    refine ⟨fun Φ x => Yf E V y (a₀ Φ).1 (s x).1, fun Φ hΦ p hp => ?_,
+    refine ⟨fun Φ x => Yf E V y (a₀ Φ).val (s x).val, fun Φ hΦ p hp => ?_,
       fun e Φ hΦ hs' a ha b hb hab => ?_⟩
     · obtain ⟨A, hA, B, hB, hAB⟩ := mem_nhds_prod_iff.mp (hN p)
       refine ⟨A ∩ B, inter_mem hA hB, fun x hx x' hx' => ?_⟩
-      have h1 := h.Yf_add hT hy hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).2⟩ (hface hΦ x hx.2) (hface hΦ x' hx'.2)
-      change Yf E V y (s x).1 (s x').1 = Yf E V y (a₀ Φ).1 (s x).1 + Yf E V y (a₀ Φ).1 (s x').1
+      have h1 := h.Yf_add hT hy hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).property⟩ (hface hΦ x hx.2) (hface hΦ x' hx'.2)
+      change Yf E V y (s x).val (s x').val = Yf E V y (a₀ Φ).val (s x).val +
+          Yf E V y (a₀ Φ).val (s x').val
       rw [← h1, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
-    · have h1 := h.Yf_add hT hy hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).2⟩ ⟨hs' ha.1, ha.2⟩ ⟨hs' hb.1, hb.2⟩
-      have hsa : (s a).1 = a := by rw [hsV a ha.2]
-      have hsb : (s b).1 = b := by rw [hsV b hb.2]
-      have hi : e.1 ∩ V = {a, b} := by
-        have hsub : ({a, b} : Set X) ⊆ e.1 ∩ V := insert_subset ha (singleton_subset_iff.mpr hb)
-        exact (eq_of_subset_of_ncard_le hsub (by rw [h.ends_ncard e.2,
+    · have h1 := h.Yf_add hT hy hΦ ⟨ha₀ Φ hΦ, (a₀ Φ).property⟩ ⟨hs' ha.1, ha.2⟩ ⟨hs' hb.1, hb.2⟩
+      have hsa : (s a).val = a := by rw [hsV a ha.2]
+      have hsb : (s b).val = b := by rw [hsV b hb.2]
+      have hi : e.val ∩ V = {a, b} := by
+        have hsub : ({a, b} : Set X) ⊆ e.val ∩ V := insert_subset ha (singleton_subset_iff.mpr hb)
+        exact (eq_of_subset_of_ncard_le hsub (by rw [h.ends_ncard e.property,
           ncard_pair hab]) (Set.toFinite _)).symm
-      change y e = Yf E V y (a₀ Φ).1 (s a).1 + Yf E V y (a₀ Φ).1 (s b).1
+      change y e = Yf E V y (a₀ Φ).val (s a).val + Yf E V y (a₀ Φ).val (s b).val
       rw [hsa, hsb, ← h.Yf_eq y e hi, ← h1, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
 
 omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
@@ -353,8 +356,8 @@ omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
 omit [T2Space X] in
 theorem nonempty_verts (h : IsTriang V E 𝓕) [ConnectedSpace X] : Nonempty V := by
   obtain ⟨Φ⟩ := h.nonempty_faces
-  obtain ⟨a, b, c, -, -, -, hE⟩ := h.exists_verts Φ.2
-  have ha : a ∈ Φ.1 ∩ V := hE ▸ Or.inl rfl
+  obtain ⟨a, b, c, -, -, -, hE⟩ := h.exists_verts Φ.property
+  have ha : a ∈ Φ.val ∩ V := hE ▸ Or.inl rfl
   exact ⟨⟨a, ha.2⟩⟩
 
 omit [TopologicalSpace X] [T2Space X] [Fintype ↑E] in
@@ -369,8 +372,8 @@ theorem card_kCl (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpac
   classical
   set Z := LinearMap.ker (h.cx hT).M.mulVecLin with hZ
   set B := (LinearMap.range (h.cx hT).N.mulVecLin).comap Z.subtype with hB
-  have hch : ∀ φ : KSet X K, ∃ y : Z, Rep V E 𝓕 φ.1 y.1 := fun φ => by
-    obtain ⟨y, hy, hr⟩ := h.exists_rep hT φ.2.1
+  have hch : ∀ φ : KSet X K, ∃ y : Z, Rep V E 𝓕 φ.val y.val := fun φ => by
+    obtain ⟨y, hy, hr⟩ := h.exists_rep hT φ.property.1
     exact ⟨⟨y, LinearMap.mem_ker.mpr hy⟩, hr⟩
   choose yf hyf using hch
   let f : KSet X K → Z ⧸ B := fun φ => Submodule.Quotient.mk (yf φ)
@@ -378,26 +381,26 @@ theorem card_kCl (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpac
     obtain ⟨w, hw⟩ := h.rep_coboundary hT (hyf φ) (hyf φ') hr
     refine (Submodule.Quotient.eq B).mpr ?_
     refine ⟨w, ?_⟩
-    change (h.cx hT).N.mulVec w = (yf φ).1 - (yf φ').1
+    change (h.cx hT).N.mulVec w = (yf φ).val - (yf φ').val
     rw [hw, sub_fn]
   let F : KCl X K → Z ⧸ B := Quotient.lift f hrespect
   have hF : Function.Bijective F := by
     constructor
     · refine Quotient.ind₂ fun φ φ' he => Quotient.sound ?_
       obtain ⟨w, hw⟩ := (Submodule.Quotient.eq B).mp (show f φ = f φ' from he)
-      refine h.rep_rel hT φ.2.1 φ'.2.1 (hyf φ) (hyf φ') (w := w) ?_
-      have hw' : (h.cx hT).N.mulVec w = (yf φ).1 - (yf φ').1 := hw
+      refine h.rep_rel hT φ.property.1 φ'.property.1 (hyf φ) (hyf φ') (w := w) ?_
+      have hw' : (h.cx hT).N.mulVec w = (yf φ).val - (yf φ').val := hw
       rw [hw', sub_fn]
     · intro q
       induction q using Submodule.Quotient.induction_on with
       | H y =>
-        obtain ⟨φ, h1, h2, h3⟩ := h.exists_coc hT (LinearMap.mem_ker.mp y.2)
+        obtain ⟨φ, h1, h2, h3⟩ := h.exists_coc hT (LinearMap.mem_ker.mp y.property)
         refine ⟨Quotient.mk _ ⟨φ, h1, h2⟩, ?_⟩
         refine (Submodule.Quotient.eq B).mpr ?_
         have hw := h.rep_coboundary hT (hyf ⟨φ, h1, h2⟩) h3 (.refl φ)
         obtain ⟨w, hw⟩ := hw
         refine ⟨w, ?_⟩
-        change (h.cx hT).N.mulVec w = (yf ⟨φ, h1, h2⟩).1 - y.1
+        change (h.cx hT).N.mulVec w = (yf ⟨φ, h1, h2⟩).val - y.val
         rw [hw, sub_fn]
   have h9 : Nat.card (Z ⧸ B) = Nat.card (ZMod 2) ^ Module.finrank (ZMod 2) (Z ⧸ B)
     := Module.natCard_eq_pow_finrank

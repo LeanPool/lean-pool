@@ -134,7 +134,7 @@ theorem hasSEFormD_tree (P : Params) {F : Type} [Fintype F] [DecidableEq F]
   have hle : ∑ s, (κ s).order ≤ 2 := by omega
   have hN := QED.ChainProof.Quick.le_sum_order κ
   obtain _ | _ | _ | N := N
-  · exact t.1.elim0
+  · exact t.val.elim0
   · obtain ⟨k, rfl⟩ : ∃ k, κ = QED.WickModel.oneVertex k :=
       ⟨κ 0, QED.WickModel.eq_oneVertex κ⟩
     have hk : k = .fermionCt := by
@@ -177,7 +177,7 @@ theorem hasSEFormD_tree (P : Params) {F : Type} [Fintype F] [DecidableEq F]
     push_cast
     ring
   · obtain rfl := QED.WickModel.eq_gauge2_of_sum_order_le hle
-    exact (t.2 rfl).elim
+    exact (t.property rfl).elim
   · omega
 
 /-- **The order-`e⁴` self-energy has a covariant limit**, from the eight class obligations. -/

@@ -137,8 +137,8 @@ theorem toList_subseqPerm_eq_standardizeList (τ : Perm) (b : Fin τ.len → Boo
     let V : Finset (Fin τ.len) := S.image τ.perm
     have hV : V.card = S.card := Finset.card_image_of_injective S τ.perm.injective
     let eVal : Fin S.card ≃o V := V.orderIsoOfFin hV
-    change (eVal.symm ⟨τ.perm (ePos i).1, _⟩) < (eVal.symm ⟨τ.perm (ePos j).1, _⟩) ↔
-      τ.perm (ePos i).1 < τ.perm (ePos j).1
+    change (eVal.symm ⟨τ.perm (ePos i).val, _⟩) < (eVal.symm ⟨τ.perm (ePos j).val, _⟩) ↔
+      τ.perm (ePos i).val < τ.perm (ePos j).val
     exact eVal.symm.lt_iff_lt
   have htoList := toList_eq_standardizeList_of_le (σ := subseqPerm τ S) (τ := τ) f hle_f
   rw [htoList]
@@ -154,13 +154,13 @@ theorem toList_subseqPerm_eq_standardizeList (τ : Perm) (b : Fin τ.len → Boo
       rw [List.mem_ofFn, List.mem_filter]
       constructor
       · rintro ⟨idx, rfl⟩
-        have hmem : (ePos idx).1 ∈ S := (ePos idx).2
+        have hmem : (ePos idx).val ∈ S := (ePos idx).property
         rw [Finset.mem_filter] at hmem
         exact ⟨List.mem_finRange _, hmem.2⟩
       · rintro ⟨_, hbx⟩
         have hmem : x ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hbx⟩
         refine ⟨ePos.symm ⟨x, hmem⟩, ?_⟩
-        change (ePos (ePos.symm ⟨x, hmem⟩)).1 = x
+        change (ePos (ePos.symm ⟨x, hmem⟩)).val = x
         simp
   unfold maskVals
   rw [← hpos_list, List.map_ofFn]

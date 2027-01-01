@@ -41,7 +41,7 @@ supplies Minkowski for
 Three obligations remain, and this module proves them for the exact instance.
 
 1. *The coefficient.*  `bRef = affineCoefficient q _ ⇑(normalizedCenteredCoeff
-   a abar hS).1` is exactly the representative of the `affinePullbackCoeffSpace q _
+   a abar hS).val` is exactly the representative of the `affinePullbackCoeffSpace q _
    (normalizedCenteredCoeff a abar hS)`
    (`affinePullbackCoeffSpace_ae`), whose `CoeffSpace` membership *is* the
    almost-everywhere ellipticity, and whose representative is strongly
@@ -172,12 +172,12 @@ the closed pullback ball. -/
 theorem memVectorL2_pullbackGrad_closedNormBall [NeZero d]
     {abar : Mat d} (hS : (symmPart abar).PosDef) (a : CoeffSpace d) (R : ℝ)
     {u : Vec d → ℝ} {Du : Vec d → Vec d}
-    (hu : MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du) :
+    (hu : MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du) :
     MemVectorL2 (closedNormBall d R)
       fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
         (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) := by
   obtain ⟨lam, Lam, c, hlam, -, hell, hac⟩ :=
-    a.2.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
+    a.property.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
   have hDu : MemVectorL2 (ellipsoid abar R) Du :=
     memVectorL2_grad_of_memH1a (Lam := Lam) hlam hell (isBounded_ellipsoid hS R)
       ((memH1a_congr_coeff hac u Du).mp hu)
@@ -217,7 +217,7 @@ theorem exactRootBallTriangle (d : ℕ) [NeZero d] : ExactRootBallTriangle d := 
     (Matrix.isUnit_iff_isUnit_det _).mp (normalizedRoot_posDef_of_posDef hS).isUnit
   obtain ⟨lam, Lam, hlam, hle, hell⟩ :=
     (affinePullbackCoeffSpace (Selection.normalizedRoot (symmPart abar)) hqdet
-      (normalizedCenteredCoeff a abar hS)).2.exists_ae_isEllipticMatrix_restrict
+      (normalizedCenteredCoeff a abar hS)).property.exists_ae_isEllipticMatrix_restrict
       (measurableSet_closedNormBall d R) (isBounded_closedNormBall d R)
   exact weightedGradNorm_sub_le_add_of_aeElliptic
     (measurableSet_closedNormBall d R) (volume_closedNormBall_ne_top' R) hlam hle

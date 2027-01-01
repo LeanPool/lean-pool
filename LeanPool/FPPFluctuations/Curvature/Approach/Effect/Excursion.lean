@@ -30,7 +30,7 @@ theorem approach_reducedCost_eq_of_no_changed_dart (μ : PtNorm 1) (t : ℝ) {L 
       reducedCost μ t (deriv (slopeCost μ) t) ω p := by
   apply approach_reducedCost_eq
   intro e he
-  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.1 ∈ p.darts.map Dart.edge from he)
+  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.val ∈ p.darts.map Dart.edge from he)
   have hed : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext heq
   rw [← hed]
   exact hout _ (hp d hd)

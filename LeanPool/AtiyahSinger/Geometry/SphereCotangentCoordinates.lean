@@ -55,7 +55,7 @@ def orthogonalSpherePoleDiffeomorph (r : ℕ) (atInfinity : Bool) :
     contMDiff_invFun := by
       intro x
       exact ((hs.1 x x.property).contMDiffAt (e.open_source.mem_nhds x.property)).comp x
-        (contMDiff_subtype_val (n := ∞) x) }
+        (contMDiff_subtypeVal (n := ∞) x) }
 
 /-- The actual inverse normalized chart is a local diffeomorphism into the native sphere. -/
 theorem isLocalDiffeomorph_orthogonalSphereNormalizedChart_symm (r : ℕ) (atInfinity : Bool) :

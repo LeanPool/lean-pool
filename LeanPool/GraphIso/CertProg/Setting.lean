@@ -58,7 +58,7 @@ theorem strH_injective (hC : CertSetting G n) : Function.Injective hC.strH := by
   rw [injective_iff_map_eq_one]
   intro g hg
   apply Subtype.ext
-  apply hC.faithful g.1 g.2
+  apply hC.faithful g.val g.property
   intro j hj
   have := congrArg (fun π : Perm (Fin n) => (π ⟨j.val, hj⟩).val) hg
   simp only [Perm.one_apply] at this
@@ -80,7 +80,7 @@ theorem strR_injective : Function.Injective (strR hC) :=
 theorem strR_surjective : Function.Surjective (strR hC) := MonoidHom.rangeRestrict_surjective _
 
 theorem strR_apply_val (g : G) (j : Fin n) :
-    (((strR hC g : Perm (Fin n)) j : Fin n) : ℕ) = (g.1 ⟨j.val, by have := hC.le; omega⟩).val :=
+    (((strR hC g : Perm (Fin n)) j : Fin n) : ℕ) = (g.val ⟨j.val, by have := hC.le; omega⟩).val :=
   rfl
 
 /-- `φ` is the base action transported to the restricted group. -/
@@ -105,7 +105,7 @@ def toStab (φ : strGroup hC →* Perm (Fin (N - n))) (A : Finset (Fin (N - n)))
   ((H.subgroupOf G).map (strR hC)).comap (stabA φ A).subtype
 
 theorem mem_toStab {A : Finset (Fin (N - n))} {H : Subgroup (Perm (Fin N))}
-    {s : stabA φ A} : s ∈ toStab φ A H ↔ ∀ g : G, strR hC g = s.1 → (g : Perm (Fin N)) ∈ H := by
+    {s : stabA φ A} : s ∈ toStab φ A H ↔ ∀ g : G, strR hC g = s.val → (g : Perm (Fin N)) ∈ H := by
   simp only [toStab, Subgroup.mem_comap, Subgroup.coe_subtype, Subgroup.mem_map,
     Subgroup.mem_subgroupOf]
   constructor
@@ -113,7 +113,7 @@ theorem mem_toStab {A : Finset (Fin (N - n))} {H : Subgroup (Perm (Fin N))}
     rw [← strR_injective hC (hgs.trans hg'.symm)]
     exact hg
   · intro h
-    obtain ⟨g, hg⟩ := strR_surjective hC s.1
+    obtain ⟨g, hg⟩ := strR_surjective hC s.val
     exact ⟨g, h g hg, hg⟩
 
 theorem mem_toStab_strR {A : Finset (Fin (N - n))} {H : Subgroup (Perm (Fin N))} (g : G)
@@ -142,7 +142,7 @@ theorem toStab_eq_top (hφ : IsPhi hC φ) {A : Finset (Fin (N - n))} {H : Subgro
   intro g hg
   apply hH
   rw [← mem_stabA_strR hφ, hg]
-  exact s.2
+  exact s.property
 
 /-- **The stabilizer of a string position.** -/
 theorem toStab_pointStab {A : Finset (Fin (N - n))} {H : Subgroup (Perm (Fin N))} (i : Fin N)
@@ -150,8 +150,8 @@ theorem toStab_pointStab {A : Finset (Fin (N - n))} {H : Subgroup (Perm (Fin N))
     toStab φ A (pointStab H i) =
       toStab φ A H ⊓ stabilizer (stabA φ A) (⟨i.val, hi⟩ : Fin n) := by
   ext s
-  obtain ⟨g, hg⟩ := strR_surjective hC s.1
-  have hs : s = ⟨strR hC g, hg ▸ s.2⟩ := Subtype.ext hg.symm
+  obtain ⟨g, hg⟩ := strR_surjective hC s.val
+  have hs : s = ⟨strR hC g, hg ▸ s.property⟩ := Subtype.ext hg.symm
   rw [Subgroup.mem_inf, hs, mem_toStab_strR, mem_toStab_strR, mem_pointStab, mem_stabilizer_iff]
   refine and_congr Iff.rfl ?_
   have e := strR_apply_val hC g ⟨i.val, hi⟩
@@ -175,30 +175,30 @@ theorem toStab_pointwiseStab (hφ : IsPhi hC φ) {A : Finset (Fin (N - n))}
     {H : Subgroup (Perm (Fin N))} :
     toStab φ A (pointwiseStab H (basePosSet A)) = toStab φ A H ⊓ (psiA φ A).ker := by
   ext s
-  obtain ⟨g, hg⟩ := strR_surjective hC s.1
-  have hs : s = ⟨strR hC g, hg ▸ s.2⟩ := Subtype.ext hg.symm
+  obtain ⟨g, hg⟩ := strR_surjective hC s.val
+  have hs : s = ⟨strR hC g, hg ▸ s.property⟩ := Subtype.ext hg.symm
   rw [Subgroup.mem_inf, hs, mem_toStab_strR, mem_toStab_strR, MonoidHom.mem_ker]
   simp only [pointwiseStab, Subgroup.mem_mk]
   refine and_congr Iff.rfl ?_
   constructor
   · intro h
     ext a
-    have ha := h (basePos a.1) ⟨a.1, a.2, rfl⟩
-    have hb := baseHom_apply (hG := hC.base) g a.1
+    have ha := h (basePos a.val) ⟨a.val, a.property, rfl⟩
+    have hb := baseHom_apply (hG := hC.base) g a.val
     rw [ha] at hb
-    have hb' : baseHom G n hC.base g a.1 = a.1 := by
+    have hb' : baseHom G n hC.base g a.val = a.val := by
       apply Fin.ext
       have := congrArg Fin.val hb
       simp only [basePos] at this
       omega
     simp only [Perm.coe_one, id_eq]
-    change ((psiA φ A _ a : Fin (N - n)) : ℕ) = a.1.val
+    change ((psiA φ A _ a : Fin (N - n)) : ℕ) = a.val.val
     rw [psiA_apply_coe]
-    change ((φ (strR hC g) a.1 : Fin (N - n)) : ℕ) = a.1.val
+    change ((φ (strR hC g) a.val : Fin (N - n)) : ℕ) = a.val.val
     rw [hφ, hb']
   · intro h v ⟨a, ha, hv⟩
     subst hv
-    have hpa : psiA φ A ⟨strR hC g, hg ▸ s.2⟩ ⟨a, ha⟩ = ⟨a, ha⟩ := by rw [h]; rfl
+    have hpa : psiA φ A ⟨strR hC g, hg ▸ s.property⟩ ⟨a, ha⟩ = ⟨a, ha⟩ := by rw [h]; rfl
     have hpa' := congrArg Subtype.val hpa
     rw [psiA_apply_coe] at hpa'
     have hpa'' : baseHom G n hC.base g a = a := by

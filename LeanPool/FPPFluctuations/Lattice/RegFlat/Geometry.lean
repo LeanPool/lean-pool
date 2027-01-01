@@ -73,7 +73,7 @@ theorem regLinear_vtx (μ : PtNorm 1) (t b : ℝ) (a a' x y : ℤ) :
 private theorem reg_support_pt2_pos (μ : PtNorm 1) (t b : ℝ)
     (hb : ∀ u : ℝ, slopeCost μ t + b * (u - t) ≤ slopeCost μ u)
     {a : ℝ} (ha : 0 < a) (x : ℝ) :
-    (slopeCost μ t - b * t) * a + b * x ≤ μ.1 (pt2 a x) := by
+    (slopeCost μ t - b * t) * a + b * x ≤ μ.val (pt2 a x) := by
   have h := mul_le_mul_of_nonneg_left (hb (x / a)) ha.le
   have hp : pt2 a x = a • pt2 1 (x / a) := by
     rw [← reg_pt2_smul, mul_one, show a * (x / a) = x by field_simp]
@@ -87,7 +87,7 @@ private theorem reg_support_pt2_pos (μ : PtNorm 1) (t b : ℝ)
 theorem regLinear_le_timeConstant (μ : PtNorm 1) (t b : ℝ)
     (hb : ∀ u : ℝ, slopeCost μ t + b * (u - t) ≤ slopeCost μ u)
     (a a' x y : ℤ) :
-    regLinear μ t b (vtx a x) (vtx a' y) ≤ μ.1 (point (vtx a' y) - point (vtx a x)) := by
+    regLinear μ t b (vtx a x) (vtx a' y) ≤ μ.val (point (vtx a' y) - point (vtx a x)) := by
   rw [regLinear_vtx, reg_point_sub_vtx]
   generalize (a' : ℝ) - a = d
   generalize (y : ℝ) - x = z
@@ -96,8 +96,8 @@ theorem regLinear_le_timeConstant (μ : PtNorm 1) (t b : ℝ)
   have hdr : 0 < d + r := by dsimp [r]; linarith only [neg_le_abs d]
   have h := reg_support_pt2_pos μ t b hb hdr (z + r * t)
   rw [reg_pt2_add] at h
-  have hnorm := map_add_le_add μ.1 (pt2 d z) (pt2 r (r * t))
-  have hray : μ.1 (pt2 r (r * t)) = r * slopeCost μ t := by
+  have hnorm := map_add_le_add μ.val (pt2 d z) (pt2 r (r * t))
+  have hray : μ.val (pt2 r (r * t)) = r * slopeCost μ t := by
     rw [show pt2 r (r * t) = r • pt2 1 t by rw [← reg_pt2_smul, mul_one],
       map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hr]
     rfl
@@ -125,15 +125,15 @@ theorem regForwardCharge_abs_le (μ : PtNorm 1) (t b : ℝ) (a a' x y : ℤ) :
     exact h _ _
 
 theorem reg_timeConstant_sub_charge_ge (μ : PtNorm 1) (t b κ : ℝ)
-    (hb : |b| ≤ μ.1 (pt2 0 1) - κ) (a a' x y : ℤ) :
+    (hb : |b| ≤ μ.val (pt2 0 1) - κ) (a a' x y : ℤ) :
     κ * |(y : ℝ) - x| -
-      (μ.1 (pt2 1 0) + |slopeCost μ t - b * t|) * |(a' : ℝ) - a| ≤
-        μ.1 (point (vtx a' y) - point (vtx a x)) - regForwardCharge μ t b a a' x y := by
+      (μ.val (pt2 1 0) + |slopeCost μ t - b * t|) * |(a' : ℝ) - a| ≤
+        μ.val (point (vtx a' y) - point (vtx a x)) - regForwardCharge μ t b a a' x y := by
   let d : ℝ := (a' : ℝ) - a
   let z : ℝ := (y : ℝ) - x
   have hs : pt2 0 z = pt2 d z + pt2 (-d) 0 := by
     rw [← reg_pt2_add, add_neg_cancel, add_zero]
-  have h := map_add_le_add μ.1 (pt2 d z) (pt2 (-d) 0)
+  have h := map_add_le_add μ.val (pt2 d z) (pt2 (-d) 0)
   rw [← hs] at h
   rw [show pt2 0 z = z • pt2 0 1 by rw [← reg_pt2_smul, mul_zero, mul_one],
     show pt2 (-d) 0 = (-d) • pt2 1 0 by rw [← reg_pt2_smul, mul_one, mul_zero],
@@ -141,7 +141,7 @@ theorem reg_timeConstant_sub_charge_ge (μ : PtNorm 1) (t b κ : ℝ)
   have hc := (le_abs_self (regForwardCharge μ t b a a' x y)).trans
     (regForwardCharge_abs_le μ t b a a' x y)
   rw [reg_point_sub_vtx]
-  change κ * |z| - _ ≤ μ.1 (pt2 d z) - _
+  change κ * |z| - _ ≤ μ.val (pt2 d z) - _
   change _ ≤ |slopeCost μ t - b * t| * |d| + |b| * |z| at hc
   nlinarith only [h, hc, mul_le_mul_of_nonneg_right hb (abs_nonneg z)]
 

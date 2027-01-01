@@ -52,7 +52,7 @@ noncomputable def process {d : ℕ} (w : ProcessSample d) : Measure (E d) :=
 
 /-- The cube cloud is measurable for the Giry sigma-algebra. -/
 theorem measurable_cubeCloud {d : ℕ} (z : Fin d → ℤ) : Measurable (cubeCloud z) :=
-  (Measure.measurable_map _ measurable_subtype_coe).comp measurable_cloud
+  (Measure.measurable_map _ measurable_subtypeVal).comp measurable_cloud
 
 /-- The constructed random measure is Giry-measurable. -/
 theorem measurable_process {d : ℕ} : Measurable (process : ProcessSample d → Measure (E d)) := by
@@ -67,8 +67,8 @@ theorem measurable_process {d : ℕ} : Measurable (process : ProcessSample d →
 theorem cubeCloud_apply {d : ℕ} (z : Fin d → ℤ) (w : CloudSample (cube z))
     {B : Set (E d)} (hB : MeasurableSet B) :
     cubeCloud z w B = (cloudCount (Subtype.val ⁻¹' B) w : ℝ≥0∞) := by
-  rw [cubeCloud, Measure.map_apply measurable_subtype_coe hB,
-    cloud_apply (hB.preimage measurable_subtype_coe)]
+  rw [cubeCloud, Measure.map_apply measurable_subtypeVal hB,
+    cloud_apply (hB.preimage measurable_subtypeVal)]
 
 /-- Cubes outside the index image of a region contribute exactly zero mass. -/
 theorem cubeCloud_apply_eq_zero {d : ℕ} (z : Fin d → ℤ) (w : CloudSample (cube z))
@@ -78,7 +78,7 @@ theorem cubeCloud_apply_eq_zero {d : ℕ} (z : Fin d → ℤ) (w : CloudSample (
     apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     exact hz ⟨x.val, hx, x.property⟩
-  rw [cubeCloud, Measure.map_apply measurable_subtype_coe hB, hempty, measure_empty]
+  rw [cubeCloud, Measure.map_apply measurable_subtypeVal hB, hempty, measure_empty]
 
 /-- Every constructed outcome is a locally finite counting measure. -/
 theorem process_counting {d : ℕ} (w : ProcessSample d) :
@@ -98,7 +98,7 @@ theorem process_counting {d : ℕ} (w : ProcessSample d) :
 theorem cubeUniform_preimage {d : ℕ} (z : Fin d → ℤ) {B : Set (E d)}
     (hB : MeasurableSet B) :
     cubeUniform z (Subtype.val ⁻¹' B) = volume (B ∩ cube z) := by
-  rw [← Measure.map_apply measurable_subtype_coe hB, map_cubeUniform,
+  rw [← Measure.map_apply measurable_subtypeVal hB, map_cubeUniform,
     Measure.restrict_apply hB]
 
 /-- The natural count contributed by a finite family of cubes. -/
@@ -111,7 +111,7 @@ theorem measurable_finiteCubeCount {d : ℕ} (F : Finset (Fin d → ℤ))
     {B : Set (E d)} (hB : MeasurableSet B) : Measurable (finiteCubeCount F B) := by
   unfold finiteCubeCount
   exact Finset.measurable_sum F (fun z _ =>
-    (measurable_cloudCount (hB.preimage measurable_subtype_coe)).comp (measurable_pi_apply z))
+    (measurable_cloudCount (hB.preimage measurable_subtypeVal)).comp (measurable_pi_apply z))
 
 /-- An exact finite-sum representation of a bounded-region count, for any covering cube family. -/
 theorem process_apply_eq_finiteCubeCount {d : ℕ} (F : Finset (Fin d → ℤ))
@@ -128,7 +128,7 @@ theorem hasLaw_cubeCount {d : ℕ} (lam : ℝ≥0) (z : Fin d → ℤ)
     HasLaw (fun w : ProcessSample d => cloudCount (Subtype.val ⁻¹' B) (w z))
       (poissonMeasure (lam * (volume (B ∩ cube z)).toNNReal)) (processLaw d lam) := by
   have hlaw := (hasLaw_cloudCount (cubeUniform z) lam
-    (hB.preimage measurable_subtype_coe)).comp
+    (hB.preimage measurable_subtypeVal)).comp
     (measurePreserving_eval_infinitePi (fun z => cloudLaw lam (cubeUniform z)) z).hasLaw
   simpa only [cubeUniform_preimage z hB, processLaw, Function.comp_def, Function.eval] using hlaw
 
@@ -136,7 +136,7 @@ theorem hasLaw_cubeCount {d : ℕ} (lam : ℝ≥0) (z : Fin d → ℤ)
 theorem iIndepFun_cubeCounts {d : ℕ} (lam : ℝ≥0) {B : Set (E d)} (hB : MeasurableSet B) :
     iIndepFun (fun z (w : ProcessSample d) => cloudCount (Subtype.val ⁻¹' B) (w z))
       (processLaw d lam) :=
-  iIndepFun_infinitePi (fun _z => measurable_cloudCount (hB.preimage measurable_subtype_coe))
+  iIndepFun_infinitePi (fun _z => measurable_cloudCount (hB.preimage measurable_subtypeVal))
 
 /-- A finite sum of independent natural Poisson variables has the summed rate. -/
 theorem hasLaw_finset_sum_poisson {ι Ω : Type*} [MeasurableSpace Ω]
@@ -159,7 +159,7 @@ theorem hasLaw_finiteCubeCount {d : ℕ} (lam : ℝ≥0) (F : Finset (Fin d → 
     HasLaw (finiteCubeCount F B)
       (poissonMeasure (∑ z ∈ F, lam * (volume (B ∩ cube z)).toNNReal)) (processLaw d lam) := by
   have hh := hasLaw_finset_sum_poisson
-    (fun z => (measurable_cloudCount (hB.preimage measurable_subtype_coe)).comp
+    (fun z => (measurable_cloudCount (hB.preimage measurable_subtypeVal)).comp
       (measurable_pi_apply z))
     (iIndepFun_cubeCounts lam hB) (fun z => hasLaw_cubeCount lam z hB) F
   have heq : (∑ z ∈ F, (fun w : ProcessSample d => cloudCount (Subtype.val ⁻¹' B) (w z))) =

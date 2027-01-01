@@ -88,7 +88,7 @@ theorem lawR_singleton (hF : ∀ x, F {x} = 0) (x : ℝ) : lawR F {x} = 0 := by
       ext y
       simp only [mem_preimage, mem_singleton_iff, mem_empty_iff_false, iff_false]
       intro h
-      exact hx (h ▸ y.2)
+      exact hx (h ▸ y.val_nonneg)
     rw [this, measure_empty]
 
 /-- The distribution function of an atomless law is continuous. -/
@@ -370,17 +370,21 @@ theorem measure_compl_goodSet (hF : ∀ x, F {x} = 0) : F (goodSet F)ᶜ = 0 := 
   have hbdd : BddBelow (S q) := ⟨0, fun _ _ => bot_le⟩
   set a := sInf (S q) with ha
   have hclosed : IsClosed (S q) := by
-    have hc := continuous_G hF
-    exact (isClosed_le continuous_subtype_val continuous_const).inter
-      (isClosed_eq (hc.comp continuous_subtype_val) continuous_const)
+    have hc : Continuous (fun t : ℝ≥0 => G F t) :=
+      (continuous_G hF).comp NNReal.continuous_coe
+    have hle : IsClosed {t : ℝ≥0 | (t : ℝ) ≤ (q : ℝ)} :=
+      isClosed_le NNReal.continuous_coe continuous_const
+    have heq : IsClosed {t : ℝ≥0 | G F t = G F q} := isClosed_eq hc continuous_const
+    change IsClosed ({t : ℝ≥0 | (t : ℝ) ≤ (q : ℝ)} ∩ {t : ℝ≥0 | G F t = G F q})
+    exact hle.inter heq
   have haS : a ∈ S q := hclosed.csInf_mem hne hbdd
   have hsubI : S q ⊆ Icc a ((q : ℝ).toNNReal) := by
     intro t ht
     refine ⟨csInf_le hbdd ht, ?_⟩
-    rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ ((a.2).trans haS.1)]
+    rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ ((a.val_nonneg).trans haS.1)]
     exact ht.1
   refine measure_mono_null hsubI ?_
-  have hq0 : (0 : ℝ) ≤ q := (a.2).trans haS.1
+  have hq0 : (0 : ℝ) ≤ q := (a.val_nonneg).trans haS.1
   have hIcc : Icc a (q : ℝ).toNNReal ⊆ {a} ∪ (Iic (q : ℝ).toNNReal \ Iic a) := by
     intro t ht
     rcases ht.1.lt_or_eq with h | h

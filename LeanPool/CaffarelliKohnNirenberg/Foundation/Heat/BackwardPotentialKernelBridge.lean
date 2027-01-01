@@ -68,12 +68,7 @@ lemma heatConv_spatial_kernel_transfer
     have houter : HasFDerivAt u (fderiv ℝ u (x - y)) (x - y) :=
       ((hu.differentiable (by simp)) (x - y)).hasFDerivAt
     have hinner : HasFDerivAt (fun z : Vec3 => x - z)
-        (-ContinuousLinearMap.id ℝ Vec3) y := by
-      convert (hasFDerivAt_const x y).sub (hasFDerivAt_id y) using 1
-      · funext z
-        rfl
-      · ext z
-        simp
+        (-(1 : Vec3 →L[ℝ] Vec3)) y := (hasFDerivAt_id y).const_sub x
     exact (houter.comp y hinner).differentiableAt
   have hgd : Continuous (fun y : Vec3 =>
       (fderiv ℝ g y) (CKN.basisVec i)) := by

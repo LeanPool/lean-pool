@@ -497,6 +497,172 @@ So |g| > 0 a.e. Phase 5 forces g to have constant sign.
 But ⟨e₀, g⟩ = 0 with e₀ > 0 and |g| > 0 contradicts constant sign.
 -/
 
+private theorem false_of_opposite_abs_eigenvalues {Ω : Type*} [MeasureSpace Ω]
+    [(ae (volume : Measure Ω)).NeBot]
+    (T : Lp ℝ 2 (volume : Measure Ω) →L[ℝ] Lp ℝ 2 (volume : Measure Ω))
+    (hT_pi : IsPositivityImproving' T) {lam₀ : ℝ} (hlam₀ : 0 < lam₀)
+    (g : Lp ℝ 2 (volume : Measure Ω)) (hg_ne : g ≠ 0)
+    (h_eigen_neg : T g = (-lam₀) • g)
+    (h_T_abs_g : T (|g| : Lp ℝ 2 _) = lam₀ • (|g| : Lp ℝ 2 _)) : False := by
+  -- Now: Tg = -lam₀ g, T|g| = lam₀|g|
+  -- T(|g| + g) = T|g| + Tg = lam₀|g| + (-lam₀)g = lam₀(|g| - g)
+  -- T(|g| - g) = T|g| - Tg = lam₀|g| - (-lam₀)g = lam₀(|g| + g)
+  -- Let p = |g| + g ≥ 0 and q = |g| - g ≥ 0.
+  -- Tp = lam₀ q and Tq = lam₀ p.
+  set p := (|g| : Lp ℝ 2 _) + g with p_def
+  set q := (|g| : Lp ℝ 2 _) - g with q_def
+  have hp_nonneg : 0 ≤ p := by
+    rw [← Lp.coeFn_nonneg]
+    filter_upwards [Lp.coeFn_add (|g| : Lp ℝ 2 _) g, Lp.coeFn_abs g]
+      with x hadd habs
+    rw [show (p : (Ω) → ℝ) x =
+        ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd]
+    simp only [Pi.add_apply, Pi.zero_apply]
+    rw [habs]; linarith [neg_abs_le ((g : (Ω) → ℝ) x)]
+  have hq_nonneg : 0 ≤ q := by
+    rw [← Lp.coeFn_nonneg]
+    filter_upwards [Lp.coeFn_sub (|g| : Lp ℝ 2 _) g, Lp.coeFn_abs g]
+      with x hsub habs
+    rw [show (q : (Ω) → ℝ) x =
+        ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub]
+    simp only [Pi.sub_apply, Pi.zero_apply]
+    rw [habs]; linarith [le_abs_self ((g : (Ω) → ℝ) x)]
+  -- Tp = lam₀ q
+  have hTp : T p = lam₀ • q := by
+    rw [p_def, map_add, h_T_abs_g, h_eigen_neg, q_def,
+        smul_sub, neg_smul]; abel
+  -- Tq = lam₀ p
+  have hTq : T q = lam₀ • p := by
+    rw [q_def, map_sub, h_T_abs_g, h_eigen_neg, p_def,
+        smul_add, neg_smul]; abel
+  -- At least one of p, q is nonzero (both zero ⟹ g = 0)
+  have h_not_both_zero : p ≠ 0 ∨ q ≠ 0 := by
+    by_contra h; push Not at h; obtain ⟨hp0, hq0⟩ := h
+    apply hg_ne
+    have h2g : (2 : ℝ) • g = p - q := by
+      change (2 : ℝ) • g = (|g| : Lp ℝ 2 _) + g - ((|g| : Lp ℝ 2 _) - g)
+      module
+    rw [show g = (2 : ℝ)⁻¹ • ((2 : ℝ) • g) from by
+          rw [inv_smul_smul₀ two_ne_zero],
+        h2g, hp0, hq0, sub_self, smul_zero]
+  -- WLOG p ≠ 0 (the q ≠ 0 case is symmetric)
+  -- If p ≠ 0: T positivity-improving + p ≥ 0, p ≠ 0 ⟹ Tp > 0 a.e.
+  -- Tp = lam₀ q, so q > 0 a.e.
+  -- Similarly Tq = lam₀ p > 0 a.e. ⟹ p > 0 a.e.
+  -- p > 0 means |g(x)| + g(x) > 0, i.e., g(x) > -|g(x)|, always true unless g(x) ≤ 0
+  -- But |g(x)| + g(x) > 0 implies g(x) > -|g(x)|:
+  --   if g(x) ≥ 0: |g| + g = 2g > 0, so g > 0. ✓
+  --   if g(x) < 0: |g| + g = -g + g = 0, not > 0. (no)
+  -- So p > 0 a.e. means g > 0 a.e.
+  -- And q > 0 means |g| - g > 0:
+  --   if g(x) ≥ 0: |g| - g = 0, not > 0. (no)
+  -- Contradiction: can't have both g > 0 a.e. and |g(x)| - g(x) > 0 a.e.
+  rcases h_not_both_zero with hp_ne | hq_ne
+  · -- p ≠ 0, p ≥ 0: Tp > 0 a.e.
+    have hTp_pos := hT_pi p hp_nonneg hp_ne
+    -- Tp = lam₀ q: so lam₀ q > 0 a.e., hence q > 0 a.e. (since lam₀ > 0)
+    have hq_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
+        0 < (q : (Ω) → ℝ) x := by
+      have hTp_eq : (T p : (Ω) → ℝ) =ᵐ[volume]
+          (lam₀ • q : Lp ℝ 2 _) := by rw [hTp]
+      filter_upwards [hTp_pos, hTp_eq,
+          Lp.coeFn_smul lam₀ q] with x hpos heq hsmul
+      rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
+      exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
+        (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
+    -- q > 0 a.e. means |g(x)| - g(x) > 0 a.e.
+    -- Similarly: Tq = lam₀ p, q ≠ 0 (since q > 0 a.e.)
+    have hq_ne' : q ≠ 0 := by
+      intro h; rw [h] at hq_pos
+      have : ∀ᵐ x ∂(volume : Measure (Ω)), (0 : ℝ) < 0 := by
+        filter_upwards [hq_pos, Lp.coeFn_zero ℝ 2 volume] with x hp hz
+        rwa [hz] at hp
+      exact absurd this.exists.choose_spec (lt_irrefl 0)
+    have hTq_pos := hT_pi q hq_nonneg hq_ne'
+    -- Tq = lam₀ p > 0 a.e., so p > 0 a.e.
+    have hp_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
+        0 < (p : (Ω) → ℝ) x := by
+      have hTq_eq : (T q : (Ω) → ℝ) =ᵐ[volume]
+          (lam₀ • p : Lp ℝ 2 _) := by rw [hTq]
+      filter_upwards [hTq_pos, hTq_eq,
+          Lp.coeFn_smul lam₀ p] with x hpos heq hsmul
+      rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
+      exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
+        (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
+    -- p > 0 a.e. means |g(x)| + g(x) > 0, so g(x) > -|g(x)|
+    -- q > 0 a.e. means |g(x)| - g(x) > 0, so g(x) < |g(x)|
+    -- Combined: -|g(x)| < g(x) < |g(x)|
+    -- But for g(x) ≥ 0: |g(x)| + g(x) = 2g(x) > 0 → g(x) > 0
+    --   and |g(x)| - g(x) = 0, contradicting q(x) > 0
+    -- So we get contradiction a.e.
+    have : ∀ᵐ x ∂(volume : Measure (Ω)), False := by
+      filter_upwards [hp_pos, hq_pos,
+          Lp.coeFn_add (|g| : Lp ℝ 2 _) g,
+          Lp.coeFn_sub (|g| : Lp ℝ 2 _) g,
+          Lp.coeFn_abs g] with x hpx hqx hadd hsub habs
+      rw [show (p : (Ω) → ℝ) x =
+          ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd,
+          Pi.add_apply] at hpx
+      rw [show (q : (Ω) → ℝ) x =
+          ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub,
+          Pi.sub_apply] at hqx
+      rw [habs] at hpx hqx
+      -- hpx : 0 < |g x| + g x, hqx : 0 < |g x| - g x
+      -- These imply g x > -|g x| and g x < |g x|
+      -- Adding: 0 < 2|g x|, so |g x| > 0, so g x ≠ 0
+      -- If g x > 0: |g x| = g x, so hqx gives 0 < g x - g x = 0. False.
+      -- If g x < 0: |g x| = -g x, so hpx gives 0 < -g x + g x = 0. False.
+      -- If g x = 0: hpx gives 0 < 0. False.
+      rcases lt_trichotomy ((g : (Ω) → ℝ) x) 0 with hneg | hzero | hpos_x
+      · rw [abs_of_neg hneg] at hpx; linarith
+      · rw [hzero, abs_zero] at hpx; linarith
+      · rw [abs_of_pos hpos_x] at hqx; linarith
+    exact absurd this.exists.choose_spec id
+  · -- q ≠ 0 case: symmetric argument
+    have hTq_pos := hT_pi q hq_nonneg hq_ne
+    have hp_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
+        0 < (p : (Ω) → ℝ) x := by
+      have hTq_eq : (T q : (Ω) → ℝ) =ᵐ[volume]
+          (lam₀ • p : Lp ℝ 2 _) := by rw [hTq]
+      filter_upwards [hTq_pos, hTq_eq,
+          Lp.coeFn_smul lam₀ p] with x hpos heq hsmul
+      rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
+      exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
+        (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
+    have hp_ne' : p ≠ 0 := by
+      intro h; rw [h] at hp_pos
+      have : ∀ᵐ x ∂(volume : Measure (Ω)), (0 : ℝ) < 0 := by
+        filter_upwards [hp_pos, Lp.coeFn_zero ℝ 2 volume] with x hp hz
+        rwa [hz] at hp
+      exact absurd this.exists.choose_spec (lt_irrefl 0)
+    have hTp_pos := hT_pi p hp_nonneg hp_ne'
+    have hq_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
+        0 < (q : (Ω) → ℝ) x := by
+      have hTp_eq : (T p : (Ω) → ℝ) =ᵐ[volume]
+          (lam₀ • q : Lp ℝ 2 _) := by rw [hTp]
+      filter_upwards [hTp_pos, hTp_eq,
+          Lp.coeFn_smul lam₀ q] with x hpos heq hsmul
+      rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
+      exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
+        (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
+    have : ∀ᵐ x ∂(volume : Measure (Ω)), False := by
+      filter_upwards [hp_pos, hq_pos,
+          Lp.coeFn_add (|g| : Lp ℝ 2 _) g,
+          Lp.coeFn_sub (|g| : Lp ℝ 2 _) g,
+          Lp.coeFn_abs g] with x hpx hqx hadd hsub habs
+      rw [show (p : (Ω) → ℝ) x =
+          ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd,
+          Pi.add_apply] at hpx
+      rw [show (q : (Ω) → ℝ) x =
+          ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub,
+          Pi.sub_apply] at hqx
+      rw [habs] at hpx hqx
+      rcases lt_trichotomy ((g : (Ω) → ℝ) x) 0 with hneg | hzero | hpos_x
+      · rw [abs_of_neg hneg] at hpx; linarith
+      · rw [hzero, abs_zero] at hpx; linarith
+      · rw [abs_of_pos hpos_x] at hqx; linarith
+    exact absurd this.exists.choose_spec id
+
 /-- Phase 7: All eigenvalues other than lam₀ satisfy |μ| < lam₀. -/
 theorem spectral_gap {Ω : Type*} [MeasureSpace Ω] [(ae (volume : Measure Ω)).NeBot]
     (T : Lp ℝ 2 (volume : Measure (Ω)) →L[ℝ]
@@ -597,165 +763,8 @@ theorem spectral_gap {Ω : Type*} [MeasureSpace Ω] [(ae (volume : Measure Ω)).
         field_simp
       have h_T_abs_g : T (|g| : Lp ℝ 2 _) = lam₀ • (|g| : Lp ℝ 2 _) := by
         rw [h_abs_eig, h_rq]; simp
-      -- Now: Tg = -lam₀ g, T|g| = lam₀|g|
-      -- T(|g| + g) = T|g| + Tg = lam₀|g| + (-lam₀)g = lam₀(|g| - g)
-      -- T(|g| - g) = T|g| - Tg = lam₀|g| - (-lam₀)g = lam₀(|g| + g)
-      -- Let p = |g| + g ≥ 0 and q = |g| - g ≥ 0.
-      -- Tp = lam₀ q and Tq = lam₀ p.
-      set p := (|g| : Lp ℝ 2 _) + g with p_def
-      set q := (|g| : Lp ℝ 2 _) - g with q_def
-      have hp_nonneg : 0 ≤ p := by
-        rw [← Lp.coeFn_nonneg]
-        filter_upwards [Lp.coeFn_add (|g| : Lp ℝ 2 _) g, Lp.coeFn_abs g]
-          with x hadd habs
-        rw [show (p : (Ω) → ℝ) x =
-            ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd]
-        simp only [Pi.add_apply, Pi.zero_apply]
-        rw [habs]; linarith [neg_abs_le ((g : (Ω) → ℝ) x)]
-      have hq_nonneg : 0 ≤ q := by
-        rw [← Lp.coeFn_nonneg]
-        filter_upwards [Lp.coeFn_sub (|g| : Lp ℝ 2 _) g, Lp.coeFn_abs g]
-          with x hsub habs
-        rw [show (q : (Ω) → ℝ) x =
-            ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub]
-        simp only [Pi.sub_apply, Pi.zero_apply]
-        rw [habs]; linarith [le_abs_self ((g : (Ω) → ℝ) x)]
-      -- Tp = lam₀ q
       have h_eigen_neg : T g = (-lam₀) • g := by rw [h_eigen_clm, hmu_eq]
-      have hTp : T p = lam₀ • q := by
-        rw [p_def, map_add, h_T_abs_g, h_eigen_neg, q_def,
-            smul_sub, neg_smul]; abel
-      -- Tq = lam₀ p
-      have hTq : T q = lam₀ • p := by
-        rw [q_def, map_sub, h_T_abs_g, h_eigen_neg, p_def,
-            smul_add, neg_smul]; abel
-      -- At least one of p, q is nonzero (both zero ⟹ g = 0)
-      have h_not_both_zero : p ≠ 0 ∨ q ≠ 0 := by
-        by_contra h; push Not at h; obtain ⟨hp0, hq0⟩ := h
-        apply hg_ne
-        have h2g : (2 : ℝ) • g = p - q := by
-          change (2 : ℝ) • g = (|g| : Lp ℝ 2 _) + g - ((|g| : Lp ℝ 2 _) - g)
-          module
-        rw [show g = (2 : ℝ)⁻¹ • ((2 : ℝ) • g) from by
-              rw [inv_smul_smul₀ two_ne_zero],
-            h2g, hp0, hq0, sub_self, smul_zero]
-      -- WLOG p ≠ 0 (the q ≠ 0 case is symmetric)
-      -- If p ≠ 0: T positivity-improving + p ≥ 0, p ≠ 0 ⟹ Tp > 0 a.e.
-      -- Tp = lam₀ q, so q > 0 a.e.
-      -- Similarly Tq = lam₀ p > 0 a.e. ⟹ p > 0 a.e.
-      -- p > 0 means |g(x)| + g(x) > 0, i.e., g(x) > -|g(x)|, always true unless g(x) ≤ 0
-      -- But |g(x)| + g(x) > 0 implies g(x) > -|g(x)|:
-      --   if g(x) ≥ 0: |g| + g = 2g > 0, so g > 0. ✓
-      --   if g(x) < 0: |g| + g = -g + g = 0, not > 0. (no)
-      -- So p > 0 a.e. means g > 0 a.e.
-      -- And q > 0 means |g| - g > 0:
-      --   if g(x) ≥ 0: |g| - g = 0, not > 0. (no)
-      -- Contradiction: can't have both g > 0 a.e. and |g(x)| - g(x) > 0 a.e.
-      rcases h_not_both_zero with hp_ne | hq_ne
-      · -- p ≠ 0, p ≥ 0: Tp > 0 a.e.
-        have hTp_pos := hT_pi p hp_nonneg hp_ne
-        -- Tp = lam₀ q: so lam₀ q > 0 a.e., hence q > 0 a.e. (since lam₀ > 0)
-        have hq_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
-            0 < (q : (Ω) → ℝ) x := by
-          have hTp_eq : (T p : (Ω) → ℝ) =ᵐ[volume]
-              (lam₀ • q : Lp ℝ 2 _) := by rw [hTp]
-          filter_upwards [hTp_pos, hTp_eq,
-              Lp.coeFn_smul lam₀ q] with x hpos heq hsmul
-          rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
-          exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
-            (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
-        -- q > 0 a.e. means |g(x)| - g(x) > 0 a.e.
-        -- Similarly: Tq = lam₀ p, q ≠ 0 (since q > 0 a.e.)
-        have hq_ne' : q ≠ 0 := by
-          intro h; rw [h] at hq_pos
-          have : ∀ᵐ x ∂(volume : Measure (Ω)), (0 : ℝ) < 0 := by
-            filter_upwards [hq_pos, Lp.coeFn_zero ℝ 2 volume] with x hp hz
-            rwa [hz] at hp
-          exact absurd this.exists.choose_spec (lt_irrefl 0)
-        have hTq_pos := hT_pi q hq_nonneg hq_ne'
-        -- Tq = lam₀ p > 0 a.e., so p > 0 a.e.
-        have hp_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
-            0 < (p : (Ω) → ℝ) x := by
-          have hTq_eq : (T q : (Ω) → ℝ) =ᵐ[volume]
-              (lam₀ • p : Lp ℝ 2 _) := by rw [hTq]
-          filter_upwards [hTq_pos, hTq_eq,
-              Lp.coeFn_smul lam₀ p] with x hpos heq hsmul
-          rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
-          exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
-            (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
-        -- p > 0 a.e. means |g(x)| + g(x) > 0, so g(x) > -|g(x)|
-        -- q > 0 a.e. means |g(x)| - g(x) > 0, so g(x) < |g(x)|
-        -- Combined: -|g(x)| < g(x) < |g(x)|
-        -- But for g(x) ≥ 0: |g(x)| + g(x) = 2g(x) > 0 → g(x) > 0
-        --   and |g(x)| - g(x) = 0, contradicting q(x) > 0
-        -- So we get contradiction a.e.
-        have : ∀ᵐ x ∂(volume : Measure (Ω)), False := by
-          filter_upwards [hp_pos, hq_pos,
-              Lp.coeFn_add (|g| : Lp ℝ 2 _) g,
-              Lp.coeFn_sub (|g| : Lp ℝ 2 _) g,
-              Lp.coeFn_abs g] with x hpx hqx hadd hsub habs
-          rw [show (p : (Ω) → ℝ) x =
-              ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd,
-              Pi.add_apply] at hpx
-          rw [show (q : (Ω) → ℝ) x =
-              ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub,
-              Pi.sub_apply] at hqx
-          rw [habs] at hpx hqx
-          -- hpx : 0 < |g x| + g x, hqx : 0 < |g x| - g x
-          -- These imply g x > -|g x| and g x < |g x|
-          -- Adding: 0 < 2|g x|, so |g x| > 0, so g x ≠ 0
-          -- If g x > 0: |g x| = g x, so hqx gives 0 < g x - g x = 0. False.
-          -- If g x < 0: |g x| = -g x, so hpx gives 0 < -g x + g x = 0. False.
-          -- If g x = 0: hpx gives 0 < 0. False.
-          rcases lt_trichotomy ((g : (Ω) → ℝ) x) 0 with hneg | hzero | hpos_x
-          · rw [abs_of_neg hneg] at hpx; linarith
-          · rw [hzero, abs_zero] at hpx; linarith
-          · rw [abs_of_pos hpos_x] at hqx; linarith
-        exact absurd this.exists.choose_spec id
-      · -- q ≠ 0 case: symmetric argument
-        have hTq_pos := hT_pi q hq_nonneg hq_ne
-        have hp_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
-            0 < (p : (Ω) → ℝ) x := by
-          have hTq_eq : (T q : (Ω) → ℝ) =ᵐ[volume]
-              (lam₀ • p : Lp ℝ 2 _) := by rw [hTq]
-          filter_upwards [hTq_pos, hTq_eq,
-              Lp.coeFn_smul lam₀ p] with x hpos heq hsmul
-          rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
-          exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
-            (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
-        have hp_ne' : p ≠ 0 := by
-          intro h; rw [h] at hp_pos
-          have : ∀ᵐ x ∂(volume : Measure (Ω)), (0 : ℝ) < 0 := by
-            filter_upwards [hp_pos, Lp.coeFn_zero ℝ 2 volume] with x hp hz
-            rwa [hz] at hp
-          exact absurd this.exists.choose_spec (lt_irrefl 0)
-        have hTp_pos := hT_pi p hp_nonneg hp_ne'
-        have hq_pos : ∀ᵐ x ∂(volume : Measure (Ω)),
-            0 < (q : (Ω) → ℝ) x := by
-          have hTp_eq : (T p : (Ω) → ℝ) =ᵐ[volume]
-              (lam₀ • q : Lp ℝ 2 _) := by rw [hTp]
-          filter_upwards [hTp_pos, hTp_eq,
-              Lp.coeFn_smul lam₀ q] with x hpos heq hsmul
-          rw [heq, hsmul, Pi.smul_apply, smul_eq_mul] at hpos
-          exact (mul_pos_iff.mp hpos).elim (fun ⟨_, h⟩ => h)
-            (fun ⟨h, _⟩ => absurd h (not_lt.mpr hlam₀.le))
-        have : ∀ᵐ x ∂(volume : Measure (Ω)), False := by
-          filter_upwards [hp_pos, hq_pos,
-              Lp.coeFn_add (|g| : Lp ℝ 2 _) g,
-              Lp.coeFn_sub (|g| : Lp ℝ 2 _) g,
-              Lp.coeFn_abs g] with x hpx hqx hadd hsub habs
-          rw [show (p : (Ω) → ℝ) x =
-              ((|g| + g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hadd,
-              Pi.add_apply] at hpx
-          rw [show (q : (Ω) → ℝ) x =
-              ((|g| - g : Lp ℝ 2 _) : (Ω) → ℝ) x from rfl, hsub,
-              Pi.sub_apply] at hqx
-          rw [habs] at hpx hqx
-          rcases lt_trichotomy ((g : (Ω) → ℝ) x) 0 with hneg | hzero | hpos_x
-          · rw [abs_of_neg hneg] at hpx; linarith
-          · rw [hzero, abs_zero] at hpx; linarith
-          · rw [abs_of_pos hpos_x] at hqx; linarith
-        exact absurd this.exists.choose_spec id
+      exact false_of_opposite_abs_eigenvalues T hT_pi hlam₀ g hg_ne h_eigen_neg h_T_abs_g
 
 /-! ## Spectral decomposition of the Rayleigh quotient -/
 
@@ -839,13 +848,13 @@ theorem exists_pos_eigenvalue {Ω : Type*} [MeasureSpace Ω]
   have h_ae := (integral_eq_zero_iff_of_nonneg_ae h_nn h_int).mp h_eq
   -- |bj| = 0 a.e. from product = 0 a.e. and T|bj| > 0 a.e.
   have h_abs_ae : ∀ᵐ x ∂(volume : Measure (Ω)),
-      (|b j| : Lp ℝ 2 (volume : Measure (Ω))).1 x = 0 := by
+      (|b j| : Lp ℝ 2 (volume : Measure (Ω))).val x = 0 := by
     filter_upwards [h_ae, hT_pos] with x hp hTp
     simp only [Pi.zero_apply] at hp
     exact (mul_eq_zero.mp hp).resolve_left (ne_of_gt hTp)
   -- |bj| = 0 in Lp: f =ᵐ 0 → eLpNorm = 0 → ‖f‖ = 0 → f = 0
   have h_snorm : MeasureTheory.eLpNorm
-      ((|b j| : Lp ℝ 2 (volume : Measure (Ω))).1) 2 volume = 0 := by
+      ((|b j| : Lp ℝ 2 (volume : Measure (Ω))).val) 2 volume = 0 := by
     rw [(eLpNorm_eq_zero_iff (by norm_num : (2 : ENNReal) ≠ 0)).mpr h_abs_ae]
   have h_norm_zero : ‖(|b j| : Lp ℝ 2 (volume : Measure (Ω)))‖ = 0 := by
     simp [Lp.norm_def, h_snorm]
@@ -902,10 +911,10 @@ theorem jentzsch_theorem_proved {Ω : Type*} [MeasureSpace Ω] [(ae (volume : Me
     rw [Set.not_finite] at h_inf
     -- Extract an injective sequence from the infinite set
     set emb := h_inf.natEmbedding {i : ι | ε < |eigenval i|}
-    let s : ℕ → ι := fun k => (emb k).1
+    let s : ℕ → ι := fun k => (emb k).val
     have hs_inj : Function.Injective s := by
       intro a b h; exact emb.injective (Subtype.val_injective h)
-    have hs_mem : ∀ k, ε < |eigenval (s k)| := fun k => (emb k).2
+    have hs_mem : ∀ k, ε < |eigenval (s k)| := fun k => (emb k).property
     -- The sequence T(b(s n)) lies in the compact set closure(T(closedBall 0 1))
     have h_in_ball : ∀ k, b (s k) ∈ Metric.closedBall (0 : Lp ℝ 2 _) 1 := by
       intro k; rw [Metric.mem_closedBall, dist_zero_right, h_norm_one]

@@ -52,16 +52,16 @@ lemma IsHermInvolution.isUnit : IsUnit J := .of_mul_eq_one _ mul_self
 lemma IsHermInvolution.mem_unitary :
   J ∈ _root_.unitary _ := by simp [Unitary.mem_iff, isHermitian.star_eq, mul_self]
 
-@[simp] lemma U.norm_det : ‖g.1.1.det‖ = 1 :=
+@[simp] lemma U.norm_det : ‖g.val.val.det‖ = 1 :=
   CStarRing.norm_coe_unitary (det (IsHermInvolution.det_ne_zero J).isUnit g)
 
 open CStarRing Matrix.Norms.L2Operator
 
-lemma U.norm_inv : ‖g⁻¹.1.1‖ = ‖g.1.1‖ := by simp [↓coe_inv IsHermInvolution.mul_self,
+lemma U.norm_inv : ‖g⁻¹.val.val‖ = ‖g.val.val‖ := by simp [↓coe_inv IsHermInvolution.mul_self,
   norm_mul_mem_unitary,
   norm_mem_unitary_mul, IsHermInvolution.mem_unitary, Matrix.l2_opNorm_conjTranspose]
 
-lemma U.one_le_norm [Nonempty n] : 1 ≤ ‖g.1.1‖ := by
-  simpa [← pow_two, ↓norm_inv] using norm_mul_le g⁻¹.1.1 g
+lemma U.one_le_norm [Nonempty n] : 1 ≤ ‖g.val.val‖ := by
+  simpa [← pow_two, ↓norm_inv] using norm_mul_le g⁻¹.val.val g
 
 end GRH

@@ -161,7 +161,7 @@ theorem brownianChamberEntranceContinuousLaw_sublinear {n : ℕ}
         (brownianChamberEntranceGlobalRestrict a q ha) = brownianChamberEntranceWindow n a q) :
     ∀ᵐ X ∂(P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))),
       ∀ ε : ℝ, 0 < ε → ∃ T : ℝ≥0, ∀ t : {t : ℝ≥0 // 0 < t},
-        T ≤ t.1 → ‖fun i => X i t‖ / (t.1 : ℝ) < ε := by
+        T ≤ t.val → ‖fun i => X i t‖ / (t.val : ℝ) < ε := by
   -- Intersect the Borel–Cantelli events over reciprocal thresholds.
   have hae : ∀ᵐ X ∂(P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))),
       ∀ m : ℕ, {k : ℕ | ENNReal.ofReal ((1 / (m + 1 : ℝ)) * (2 : ℝ) ^ k) ≤
@@ -177,9 +177,9 @@ theorem brownianChamberEntranceContinuousLaw_sublinear {n : ℕ}
   obtain ⟨N, hN⟩ := (hX m).bddAbove
   refine ⟨(2 : ℝ≥0) ^ (N + 1), ?_⟩
   intro t ht
-  have ht1 : 1 ≤ t.1 := (one_le_pow₀ (by norm_num : (1 : ℝ≥0) ≤ 2)).trans ht
+  have ht1 : 1 ≤ t.val := (one_le_pow₀ (by norm_num : (1 : ℝ≥0) ≤ 2)).trans ht
   obtain ⟨k, hklo, hkhi'⟩ := exists_nat_pow_near ht1 (show (1 : ℝ≥0) < 2 by norm_num)
-  have hkhi : t.1 ≤ (2 : ℝ≥0) ^ k + 2 ^ k := by
+  have hkhi : t.val ≤ (2 : ℝ≥0) ^ k + 2 ^ k := by
     have heq : (2 : ℝ≥0) ^ (k + 1) = 2 ^ k + 2 ^ k := by rw [pow_succ]; ring
     exact hkhi'.le.trans_eq heq
   -- The bracketing index is beyond the finitely many exceptional indices.
@@ -202,26 +202,26 @@ theorem brownianChamberEntranceContinuousLaw_sublinear {n : ℕ}
   -- Evaluate all rows in the corresponding compact window.
   let a := ((NNReal.sqrt 2) ^ k) ^ 2
   have ha : 0 < a := pow_pos (pow_pos (NNReal.sqrt_pos.mpr (by norm_num)) k) 2
-  have hta : a ≤ t.1 := by simpa only [a, brownianChamberEntrance_sqrt_two_pow_sq] using hklo
-  have htb : t.1 ≤ a + a := by simpa only [a, brownianChamberEntrance_sqrt_two_pow_sq] using hkhi
+  have hta : a ≤ t.val := by simpa only [a, brownianChamberEntrance_sqrt_two_pow_sq] using hklo
+  have htb : t.val ≤ a + a := by simpa only [a, brownianChamberEntrance_sqrt_two_pow_sq] using hkhi
   let u : Set.Icc (0 : ℝ) (((a * 1 : ℝ≥0) : ℝ)) :=
-    ⟨(t.1 : ℝ) - a, sub_nonneg.mpr (by exact_mod_cast hta), by
+    ⟨(t.val : ℝ) - a, sub_nonneg.mpr (by exact_mod_cast hta), by
       simp only [mul_one]
-      have htbR : (t.1 : ℝ) ≤ (a : ℝ) + a := by exact_mod_cast htb
+      have htbR : (t.val : ℝ) ≤ (a : ℝ) + a := by exact_mod_cast htb
       linarith only [htbR]⟩
   have heval (i : Fin n) : brownianChamberEntranceGlobalRestrict a (a * 1) ha X i u = X i t := by
     change X i _ = X i t
     congr 1
     apply Subtype.ext
-    apply Subtype.ext
+    apply NNReal.eq
     exact add_sub_cancel _ _
   have hvec : ‖fun i => X i t‖ ≤ ‖brownianChamberEntranceGlobalRestrict a (a * 1) ha X‖ := by
     apply (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2
     intro i
     rw [← heval i]
     exact (ContinuousMap.norm_coe_le_norm _ u).trans (norm_le_pi_norm _ i)
-  have htime : (0 : ℝ) < t.1 := by exact_mod_cast t.2
-  have hpow : (2 : ℝ) ^ k ≤ t.1 := by exact_mod_cast hklo
+  have htime : (0 : ℝ) < t.val := by exact_mod_cast t.property
+  have hpow : (2 : ℝ) ^ k ≤ t.val := by exact_mod_cast hklo
   apply (div_lt_iff₀ htime).2
   have hgood' : ‖brownianChamberEntranceGlobalRestrict a (a * 1) ha X‖ <
       (1 / (m + 1 : ℝ)) * (2 : ℝ) ^ k := hgood
@@ -237,7 +237,7 @@ theorem brownianChamberEntranceContinuousLaw_sublinear_tendsto {n : ℕ}
       (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
         (brownianChamberEntranceGlobalRestrict a q ha) = brownianChamberEntranceWindow n a q) :
     ∀ᵐ X ∂(P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))),
-      Filter.Tendsto (fun t : {t : ℝ≥0 // 0 < t} => ‖fun i => X i t‖ / (t.1 : ℝ))
+      Filter.Tendsto (fun t : {t : ℝ≥0 // 0 < t} => ‖fun i => X i t‖ / (t.val : ℝ))
         Filter.atTop (nhds 0) := by
   -- Convert the uniform epsilon bounds to the metric filter criterion.
   filter_upwards [brownianChamberEntranceContinuousLaw_sublinear P hP] with X hX
@@ -246,8 +246,8 @@ theorem brownianChamberEntranceContinuousLaw_sublinear_tendsto {n : ℕ}
   obtain ⟨T, hT⟩ := hX ε hε
   refine ⟨⟨T + 1, by positivity⟩, ?_⟩
   intro t ht
-  have htT : T ≤ t.1 := (le_add_of_nonneg_right (by positivity : (0 : ℝ≥0) ≤ 1)).trans ht
-  have hn : 0 ≤ ‖fun i => X i t‖ / (t.1 : ℝ) := div_nonneg (norm_nonneg _) t.1.2
+  have htT : T ≤ t.val := (le_add_of_nonneg_right (by positivity : (0 : ℝ≥0) ≤ 1)).trans ht
+  have hn : 0 ≤ ‖fun i => X i t‖ / (t.val : ℝ) := div_nonneg (norm_nonneg _) t.val.val_nonneg
   simpa only [dist_zero_right, Real.norm_eq_abs, abs_of_nonneg hn] using hT t htT
 
 end PathLaws

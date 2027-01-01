@@ -97,7 +97,7 @@ theorem card_edgeFinset_add_compl {V : Type*} [Fintype V] [DecidableEq V] (C : S
   have huniv : C.edgeFinset ∪ Cᶜ.edgeFinset = (⊤ : SimpleGraph (V)).edgeFinset := by
     ext e
     induction e using Sym2.inductionOn with
-    | hf x y =>
+    | mk x y =>
       have := fun h => C.ne_of_adj (a := x) (b := y) h
       simp only [Finset.mem_union, mem_edgeFinset, mem_edgeSet, compl_adj, top_adj]
       tauto

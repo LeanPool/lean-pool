@@ -45,7 +45,7 @@ omit [MeasurableSpace Ω] [DecidableEq ι] in
 theorem finiteSupTail_subset_iUnion
     {s : Finset ι} (hs : s.Nonempty) {X : ι → Ω → ℝ} {T : ℝ} :
     {ω | T < s.sup' hs (fun i => X i ω)} ⊆
-      ⋃ i : {i // i ∈ s}, {ω | T < X i.1 ω} := by
+      ⋃ i : {i // i ∈ s}, {ω | T < X i.val ω} := by
   intro ω hω
   change T < s.sup' hs (fun i => X i ω) at hω
   obtain ⟨i, hi, hTi⟩ := (Finset.lt_sup'_iff hs).1 hω
@@ -57,15 +57,15 @@ theorem measureReal_finiteSupTail_le_sum
     {μ : Measure Ω} [IsFiniteMeasure μ]
     {s : Finset ι} (hs : s.Nonempty) {X : ι → Ω → ℝ} {T : ℝ} :
     μ.real {ω | T < s.sup' hs (fun i => X i ω)} ≤
-      ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.1 ω} := by
+      ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.val ω} := by
   calc
     μ.real {ω | T < s.sup' hs (fun i => X i ω)}
-        ≤ μ.real (⋃ i : {i // i ∈ s}, {ω | T < X i.1 ω}) :=
+        ≤ μ.real (⋃ i : {i // i ∈ s}, {ω | T < X i.val ω}) :=
           measureReal_mono (μ := μ)
             (finiteSupTail_subset_iUnion (Ω := Ω) hs)
-    _ ≤ ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.1 ω} :=
+    _ ≤ ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.val ω} :=
           measureReal_iUnion_fintype_le (μ := μ)
-            (f := fun i : {i // i ∈ s} => {ω | T < X i.1 ω})
+            (f := fun i : {i // i ∈ s} => {ω | T < X i.val ω})
 
 omit [DecidableEq ι] in
 /-- Common-tail version of `measureReal_finiteSupTail_le_sum`. -/
@@ -78,10 +78,10 @@ theorem measureReal_finiteSupTail_le_card_mul
       (s.card : ℝ) * R := by
   calc
     μ.real {ω | T < s.sup' hs (fun i => X i ω)}
-        ≤ ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.1 ω} :=
+        ≤ ∑ i : {i // i ∈ s}, μ.real {ω | T < X i.val ω} :=
           measureReal_finiteSupTail_le_sum (μ := μ) hs
     _ ≤ ∑ _i : {i // i ∈ s}, R := by
-          exact Finset.sum_le_sum fun i _hi => hR i.1 i.2
+          exact Finset.sum_le_sum fun i _hi => hR i.val i.property
     _ = (s.card : ℝ) * R := by
           simp
 

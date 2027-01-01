@@ -237,14 +237,8 @@ def interiorSeed (ξlo c θ : ℝ) (Cneg : ℕ → ℕ → ℝ) (Qneg : ℕ → 
   Cwt := Cwt
   Cvj := Cvj
 
-/-- The exact conclusion, with its source premises, from the five ingredients. -/
-theorem scalar_package_interior_thresholds_of_ingredients
-    (hscale : InteriorDriftScaleStatement) (hgap : CellQuietGapStatement)
-    (hsmooth : InteriorHighSmoothingStatement) (hweights : CellChartWeightsStatement)
-    (hneg : CellNegativeAdjointStatement)
-    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
-    (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2) (q : ℝ) (hq : IsAdmissibleQ α s q)
-    (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ) :
+/-- The interior scalar-package conclusion including the threshold bounds. -/
+abbrev InteriorScalarThresholdEstimate (α q : ℝ) (ζ : ℝ → ℝ) : Prop :=
     ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ Λ : ℕ, Λ₀ ≤ Λ → ∃ g₀ ξ₀ ξmax c Cg : ℝ, 0 < g₀ ∧ 0 < ξmax ∧
       ξmax < ξ₀ ∧ 0 < c ∧ 0 < Cg ∧
       ∀ ξlo : ℝ, 0 < ξlo → 2 * ξlo ≤ ξmax →
@@ -285,7 +279,17 @@ theorem scalar_package_interior_thresholds_of_ingredients
                 (reg.joins : ℝ) ≤ T / ocTau α q Λ m + 4 ∧
                 Nonempty (ScalarPackage K (ν / B) G (ocCellDrift α q Λ ζ m ν y₀)
                   (ta / ocEll q Λ m ν ^ 2) (T / ocEll q Λ m ν ^ 2)
-                  (Real.sqrt ((ν / B) / (T / ocEll q Λ m ν ^ 2))) reg) := by
+                  (Real.sqrt ((ν / B) / (T / ocEll q Λ m ν ^ 2))) reg)
+
+/-- The exact conclusion, with its source premises, from the five ingredients. -/
+theorem scalar_package_interior_thresholds_of_ingredients
+    (hscale : InteriorDriftScaleStatement) (hgap : CellQuietGapStatement)
+    (hsmooth : InteriorHighSmoothingStatement) (hweights : CellChartWeightsStatement)
+    (hneg : CellNegativeAdjointStatement)
+    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
+    (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2) (q : ℝ) (hq : IsAdmissibleQ α s q)
+    (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ) :
+    InteriorScalarThresholdEstimate α q ζ := by
   classical
   let Cw := constructedGraphBudget
   have hCw : 0 ≤ Cw := constructedGraphBudget_pos.le

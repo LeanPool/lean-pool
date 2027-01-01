@@ -200,10 +200,10 @@ theorem norm_exp_I_mul_boostPhase_le_exp {m s κ : ℝ} (hs : 2 ≤ s) {ζ : ℂ
 /-- A pointwise bound needs to be checked only on the supports of `F` and `G`:
 if `A ≤ B` whenever `x ∈ U` and `y ∈ V`, then `A |F(x)| |G(y)| ≤ B |F(x)| |G(y)|`. -/
 theorem mul_abs_mul_abs_le_of_tsupport {F G : RealTestFunction} {U V : Set Spacetime}
-    (hF : tsupport F.1 ⊆ U) (hG : tsupport G.1 ⊆ V) {A B : ℝ} {x y : Spacetime}
-    (h : x ∈ U → y ∈ V → A ≤ B) : A * (|F.1 x| * |G.1 y|) ≤ B * (|F.1 x| * |G.1 y|) := by
-  by_cases hx : x ∈ tsupport F.1
-  · by_cases hy : y ∈ tsupport G.1
+    (hF : tsupport F.val ⊆ U) (hG : tsupport G.val ⊆ V) {A B : ℝ} {x y : Spacetime}
+    (h : x ∈ U → y ∈ V → A ≤ B) : A * (|F.val x| * |G.val y|) ≤ B * (|F.val x| * |G.val y|) := by
+  by_cases hx : x ∈ tsupport F.val
+  · by_cases hy : y ∈ tsupport G.val
     · exact mul_le_mul_of_nonneg_right (h (hF hx) (hG hy))
         (mul_nonneg (abs_nonneg _) (abs_nonneg _))
     · simp [image_eq_zero_of_notMem_tsupport hy]
@@ -260,16 +260,16 @@ theorem integrable_exp_neg_mul_dispersion (m : ℝ) {c : ℝ} (hc : 0 < c) :
 
 /-- `(x, y) ↦ |F(x)| |G(y)|` is integrable on `Spacetime × Spacetime`. -/
 theorem integrable_abs_mul_abs_testFunction (F G : RealTestFunction) :
-    Integrable (fun z : Spacetime × Spacetime => |F.1 z.1| * |G.1 z.2|)
+    Integrable (fun z : Spacetime × Spacetime => |F.val z.1| * |G.val z.2|)
       ((volume : Measure Spacetime).prod volume) :=
-  ((continuous_testFunction F).integrable_of_hasCompactSupport F.2.2).abs.mul_prod
-    ((continuous_testFunction G).integrable_of_hasCompactSupport G.2.2).abs
+  ((continuous_testFunction F).integrable_of_hasCompactSupport F.property.2).abs.mul_prod
+    ((continuous_testFunction G).integrable_of_hasCompactSupport G.property.2).abs
 
 /-- For `c > 0` the majorant `(𝐩, x, y) ↦ e^{-c ω_m(𝐩)} |F(x)| |G(y)|` is integrable on
 `ℝ³ × (Spacetime × Spacetime)`. -/
 theorem integrable_stripMajorant (m : ℝ) {c : ℝ} (hc : 0 < c) (F G : RealTestFunction) :
     Integrable (fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
-      Real.exp (-(c * dispersion m q.1)) * (|F.1 q.2.1| * |G.1 q.2.2|))
+      Real.exp (-(c * dispersion m q.1)) * (|F.val q.2.1| * |G.val q.2.2|))
       ((volume : Measure (EuclideanSpace ℝ (Fin 3))).prod
         ((volume : Measure Spacetime).prod volume)) :=
   (integrable_exp_neg_mul_dispersion m hc).mul_prod (integrable_abs_mul_abs_testFunction F G)
@@ -280,16 +280,16 @@ theorem integrable_stripMajorant (m : ℝ) {c : ℝ} (hc : 0 < c) (F G : RealTes
 `∫ Φ(𝐩, ζ) dν(𝐩)` on `ℝ³ × (Spacetime × Spacetime)` (`stripIntegral_eq_integral_prod`). -/
 noncomputable def stripIntegrand (m : ℝ) (F G : RealTestFunction) (ζ : ℂ)
     (q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime)) : ℂ :=
-  Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1)) * ((F.1 q.2.1 : ℝ) : ℂ) *
-    ((G.1 q.2.2 : ℝ) : ℂ) * ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ)
+  Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1)) * ((F.val q.2.1 : ℝ) : ℂ) *
+    ((G.val q.2.2 : ℝ) : ℂ) * ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ)
 
 /-- The `ζ`-derivative of `stripIntegrand` (`hasDerivAt_stripIntegrand`):
 `(𝐩, x, y) ↦ e^{iψ} (i ∂_ζ ψ) F(x) G(y) / (2(2π)³ ω_m(𝐩))` with `ψ = ψ_m(ζ, 𝐩, y - x)`. -/
 noncomputable def stripIntegrandDeriv (m : ℝ) (F G : RealTestFunction) (ζ : ℂ)
     (q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime)) : ℂ :=
   Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1)) *
-      (Complex.I * boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)) * ((F.1 q.2.1 : ℝ) : ℂ) *
-    ((G.1 q.2.2 : ℝ) : ℂ) * ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ)
+      (Complex.I * boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)) * ((F.val q.2.1 : ℝ) : ℂ) *
+    ((G.val q.2.2 : ℝ) : ℂ) * ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ)
 
 /-- `G(ζ) = ∫ Φ(𝐩, ζ) dν(𝐩)` with `dν = d³p / (2(2π)³ ω_m(𝐩))`, the function of the complex
 rapidity `ζ` that is holomorphic (`hasDerivAt_stripIntegral`) and constant
@@ -313,10 +313,10 @@ theorem continuous_stripIntegrand {m : ℝ} (hm : m ≠ 0) (F G : RealTestFuncti
       boostPhase m ζ q.1 (q.2.2 - q.2.1) :=
     continuous_boostPhase_comp m ζ continuous_fst (continuous_snd.snd.sub continuous_snd.fst)
   have hF : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
-      ((F.1 q.2.1 : ℝ) : ℂ) :=
+      ((F.val q.2.1 : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((continuous_testFunction F).comp continuous_snd.fst)
   have hG : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
-      ((G.1 q.2.2 : ℝ) : ℂ) :=
+      ((G.val q.2.2 : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((continuous_testFunction G).comp continuous_snd.snd)
   have hw : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
       ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ) :=
@@ -334,10 +334,10 @@ theorem continuous_stripIntegrandDeriv {m : ℝ} (hm : m ≠ 0) (F G : RealTestF
     continuous_boostPhaseDeriv_comp m ζ continuous_fst
       (continuous_snd.snd.sub continuous_snd.fst)
   have hF : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
-      ((F.1 q.2.1 : ℝ) : ℂ) :=
+      ((F.val q.2.1 : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((continuous_testFunction F).comp continuous_snd.fst)
   have hG : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
-      ((G.1 q.2.2 : ℝ) : ℂ) :=
+      ((G.val q.2.2 : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((continuous_testFunction G).comp continuous_snd.snd)
   have hw : Continuous fun q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime) =>
       ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ) :=
@@ -350,18 +350,18 @@ theorem hasDerivAt_stripIntegrand (m : ℝ) (F G : RealTestFunction) (ζ : ℂ)
     (q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime)) :
     HasDerivAt (fun ζ => stripIntegrand m F G ζ q) (stripIntegrandDeriv m F G ζ q) ζ :=
   ((((hasDerivAt_boostPhase m q.1 (q.2.2 - q.2.1) ζ).const_mul Complex.I).cexp.mul_const
-    ((F.1 q.2.1 : ℝ) : ℂ)).mul_const ((G.1 q.2.2 : ℝ) : ℂ)).mul_const
+    ((F.val q.2.1 : ℝ) : ℂ)).mul_const ((G.val q.2.2 : ℝ) : ℂ)).mul_const
     (((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) : ℝ) : ℂ))
 
 /-- On the closed strip, with `κ ≤ sin(Im ζ) e^{-|Re ζ|}`:
 `|stripIntegrand m F G ζ (𝐩, x, y)| ≤ m⁻¹ e^{-κ (s - 2) ω_m(𝐩)} |F(x)| |G(y)|`. -/
 theorem norm_stripIntegrand_le {m s κ : ℝ} (hm : 0 < m) (hs : 2 ≤ s) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     {ζ : ℂ} (h0 : 0 ≤ ζ.im) (hπ : ζ.im ≤ Real.pi)
     (hκ : κ ≤ Real.sin ζ.im * Real.exp (-|ζ.re|))
     (q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime)) :
     ‖stripIntegrand m F G ζ q‖ ≤
-      1 / m * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.1 q.2.1| * |G.1 q.2.2|)) := by
+      1 / m * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.val q.2.1| * |G.val q.2.2|)) := by
   have hK : 0 < 2 * (2 * Real.pi) ^ 3 := by positivity
   have hωpos : 0 < dispersion m q.1 := dispersion_pos hm.ne' q.1
   have hwpos : 0 < 1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) :=
@@ -378,30 +378,31 @@ theorem norm_stripIntegrand_le {m s κ : ℝ} (hm : 0 < m) (hs : 2 ≤ s) {F G :
     (fun hx hy => norm_exp_I_mul_boostPhase_le_exp (m := m) hs h0 hπ hκ q.1 hx hy)
   have hnorm : ‖stripIntegrand m F G ζ q‖ =
       ‖Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1))‖ *
-        (|F.1 q.2.1| * |G.1 q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1)) := by
+        (|F.val q.2.1| * |G.val q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1)) := by
     simp only [stripIntegrand, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hwpos]
     ring
   rw [hnorm]
   calc ‖Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1))‖ *
-        (|F.1 q.2.1| * |G.1 q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1))
-      ≤ Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.1 q.2.1| * |G.1 q.2.2|) * (1 / m) :=
+        (|F.val q.2.1| * |G.val q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1))
+      ≤ Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.val q.2.1| * |G.val q.2.2|) * (1 / m) :=
         mul_le_mul hE hwle hwpos.le
           (mul_nonneg (Real.exp_pos _).le (mul_nonneg (abs_nonneg _) (abs_nonneg _)))
-    _ = 1 / m * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.1 q.2.1| * |G.1 q.2.2|)) := by
+    _ = 1 / m *
+        (Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (|F.val q.2.1| * |G.val q.2.2|)) := by
         ring
 
 /-- On the closed strip, with `κ ≤ sin(Im ζ) e^{-|Re ζ|}` and `|cosh ζ|, |sinh ζ| ≤ M`:
 `|stripIntegrandDeriv m F G ζ (𝐩, x, y)| ≤ 2 (s + 2) M e^{-κ (s - 2) ω_m(𝐩)} |F(x)| |G(y)|`
 (the factor `ω_m(𝐩)` of `∂_ζ ψ` is cancelled by the weight). -/
 theorem norm_stripIntegrandDeriv_le {m s κ M : ℝ} (hm : 0 < m) (hs : 2 ≤ s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 ≤ ζ.im)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 ≤ ζ.im)
     (hπ : ζ.im ≤ Real.pi) (hκ : κ ≤ Real.sin ζ.im * Real.exp (-|ζ.re|))
     (hc : ‖Complex.cosh ζ‖ ≤ M) (hsh : ‖Complex.sinh ζ‖ ≤ M)
     (q : EuclideanSpace ℝ (Fin 3) × (Spacetime × Spacetime)) :
     ‖stripIntegrandDeriv m F G ζ q‖ ≤
       2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-        (|F.1 q.2.1| * |G.1 q.2.2|)) := by
+        (|F.val q.2.1| * |G.val q.2.2|)) := by
   have hK : 0 < 2 * (2 * Real.pi) ^ 3 := by positivity
   have hωpos : 0 < dispersion m q.1 := dispersion_pos hm.ne' q.1
   have hwpos : 0 < 1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1) :=
@@ -427,34 +428,34 @@ theorem norm_stripIntegrandDeriv_le {m s κ M : ℝ} (hm : 0 < m) (hs : 2 ≤ s)
       exact mul_le_mul h1 (h2.trans h4) (norm_nonneg _) (Real.exp_pos _).le)
   have hnorm : ‖stripIntegrandDeriv m F G ζ q‖ =
       ‖Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1))‖ *
-        ‖boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)‖ * (|F.1 q.2.1| * |G.1 q.2.2|) *
+        ‖boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)‖ * (|F.val q.2.1| * |G.val q.2.2|) *
         (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1)) := by
     simp only [stripIntegrandDeriv, norm_mul, Complex.norm_I, one_mul, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hwpos]
     ring
   have hB : 0 ≤ 2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-      (|F.1 q.2.1| * |G.1 q.2.2|)) :=
+      (|F.val q.2.1| * |G.val q.2.2|)) :=
     mul_nonneg (mul_nonneg (mul_nonneg zero_le_two (by linarith)) hM)
       (mul_nonneg (Real.exp_pos _).le (mul_nonneg (abs_nonneg _) (abs_nonneg _)))
   rw [hnorm]
   calc ‖Complex.exp (Complex.I * boostPhase m ζ q.1 (q.2.2 - q.2.1))‖ *
-        ‖boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)‖ * (|F.1 q.2.1| * |G.1 q.2.2|) *
+        ‖boostPhaseDeriv m ζ q.1 (q.2.2 - q.2.1)‖ * (|F.val q.2.1| * |G.val q.2.2|) *
         (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1))
       ≤ Real.exp (-(κ * (s - 2) * dispersion m q.1)) * (2 * dispersion m q.1 * (s + 2) * M) *
-          (|F.1 q.2.1| * |G.1 q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1)) :=
+          (|F.val q.2.1| * |G.val q.2.2|) * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1)) :=
         mul_le_mul_of_nonneg_right hE hwpos.le
     _ = 2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-          (|F.1 q.2.1| * |G.1 q.2.2|)) *
+          (|F.val q.2.1| * |G.val q.2.2|)) *
           (dispersion m q.1 * (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m q.1))) := by ring
     _ ≤ 2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-          (|F.1 q.2.1| * |G.1 q.2.2|)) * 1 := mul_le_mul_of_nonneg_left hωw hB
+          (|F.val q.2.1| * |G.val q.2.2|)) * 1 := mul_le_mul_of_nonneg_left hωw hB
     _ = 2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-          (|F.1 q.2.1| * |G.1 q.2.2|)) := mul_one _
+          (|F.val q.2.1| * |G.val q.2.2|)) := mul_one _
 
 /-- For `0 < Im ζ < π`, `stripIntegrand m F G ζ` is integrable on `ℝ³ × (Spacetime × Spacetime)`
 (`m > 0`, `s > 2`, supports in the two double cones). -/
 theorem integrable_stripIntegrand {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     {ζ : ℂ} (h0 : 0 < ζ.im) (hπ : ζ.im < Real.pi) :
     Integrable (stripIntegrand m F G ζ)
       ((volume : Measure (EuclideanSpace ℝ (Fin 3))).prod
@@ -470,8 +471,8 @@ theorem integrable_stripIntegrand {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : R
 /-- **Fubini**: for `0 < Im ζ < π`, `G(ζ) = ∫ Φ(𝐩, ζ) dν(𝐩)` is the integral of `stripIntegrand`
 over the product measure on `ℝ³ × (Spacetime × Spacetime)`. -/
 theorem stripIntegral_eq_integral_prod {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 < ζ.im)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 < ζ.im)
     (hπ : ζ.im < Real.pi) :
     stripIntegral m F G ζ = ∫ q, stripIntegrand m F G ζ q
       ∂((volume : Measure (EuclideanSpace ℝ (Fin 3))).prod
@@ -491,7 +492,7 @@ theorem stripIntegral_eq_integral_prod {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
 `s 𝐞₁`, `G(ζ) = ∫ Φ(𝐩, ζ) dν(𝐩)` has a complex derivative at every `ζ₀` with
 `0 < Im ζ₀ < π`. -/
 theorem hasDerivAt_stripIntegral {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     {ζ₀ : ℂ} (h0 : 0 < ζ₀.im) (hπ : ζ₀.im < Real.pi) :
     HasDerivAt (stripIntegral m F G)
       (∫ q, stripIntegrandDeriv m F G ζ₀ q
@@ -523,7 +524,7 @@ theorem hasDerivAt_stripIntegral {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : Re
       ((volume : Measure Spacetime).prod volume))
     (F := stripIntegrand m F G) (F' := stripIntegrandDeriv m F G) (x₀ := ζ₀)
     (bound := fun q => 2 * (s + 2) * M * (Real.exp (-(κ * (s - 2) * dispersion m q.1)) *
-      (|F.1 q.2.1| * |G.1 q.2.2|)))
+      (|F.val q.2.1| * |G.val q.2.2|)))
     (hopen.mem_nhds hmem)
     (Filter.Eventually.of_forall fun ζ =>
       (continuous_stripIntegrand hm.ne' F G ζ).aestronglyMeasurable)
@@ -544,8 +545,8 @@ theorem hasDerivAt_stripIntegral {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : Re
 /-- `G(ζ) = ∫ Φ(𝐩, ζ) dν(𝐩)` is complex differentiable at every point of the open strip
 `0 < Im ζ < π` (`m > 0`, `s > 2`, supports in the two double cones). -/
 theorem differentiableAt_stripIntegral {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 < ζ.im)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) {ζ : ℂ} (h0 : 0 < ζ.im)
     (hπ : ζ.im < Real.pi) : DifferentiableAt ℂ (stripIntegral m F G) ζ :=
   (hasDerivAt_stripIntegral hm hs hF hG h0 hπ).differentiableAt
 
@@ -559,7 +560,7 @@ theorem stripIntegral_add_ofReal {m : ℝ} (hm : m ≠ 0) (σ : ℝ) (F G : Real
 /-- The complex derivative of `G` vanishes on the open strip: it equals the derivative in the real
 direction, and `G` is constant in `Re ζ`. -/
 theorem deriv_stripIntegral_eq_zero {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     {ζ₀ : ℂ} (h0 : 0 < ζ₀.im) (hπ : ζ₀.im < Real.pi) :
     deriv (stripIntegral m F G) ζ₀ = 0 := by
   have hd : HasDerivAt (stripIntegral m F G) (deriv (stripIntegral m F G) ζ₀) ζ₀ :=
@@ -584,8 +585,8 @@ theorem deriv_stripIntegral_eq_zero {m s : ℝ} (hm : 0 < m) (hs : 2 < s) {F G :
 at the origin and `G` in the unit double cone at `s 𝐞₁`, `G(ζ₁) = G(ζ₂)` for all `ζ₁`, `ζ₂` with
 `0 < Im ζ₁, Im ζ₂ < π` (`G` is holomorphic with vanishing derivative on the convex open strip). -/
 theorem stripIntegral_eq_of_mem_strip {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) {ζ₁ ζ₂ : ℂ} (h₁0 : 0 < ζ₁.im)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) {ζ₁ ζ₂ : ℂ} (h₁0 : 0 < ζ₁.im)
     (h₁π : ζ₁.im < Real.pi) (h₂0 : 0 < ζ₂.im) (h₂π : ζ₂.im < Real.pi) :
     stripIntegral m F G ζ₁ = stripIntegral m F G ζ₂ := by
   have hopen : IsOpen (Complex.im ⁻¹' Set.Ioo 0 Real.pi) :=
@@ -602,8 +603,8 @@ theorem stripIntegral_eq_of_mem_strip {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
 `θ₁, θ₂ ∈ (0, π)` (`m > 0`, `s > 2`, `F` supported in the unit double cone at the origin, `G` in
 the unit double cone at `s 𝐞₁`). -/
 theorem integral_boostPhaseIntegral_mul_I_eq {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) {θ₁ θ₂ : ℝ} (h₁0 : 0 < θ₁)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) {θ₁ θ₂ : ℝ} (h₁0 : 0 < θ₁)
     (h₁π : θ₁ < Real.pi) (h₂0 : 0 < θ₂) (h₂π : θ₂ < Real.pi) :
     ∫ p, boostPhaseIntegral m F G p ((θ₁ : ℂ) * Complex.I) *
         ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p) : ℝ) : ℂ) =
@@ -618,8 +619,8 @@ theorem integral_boostPhaseIntegral_mul_I_eq {m s : ℝ} (hm : 0 < m) (hs : 2 < 
 /-- **Stage E** (the form used in stage G): for `θ ∈ (0, π)`,
 `∫ Φ(𝐩, iθ) dν(𝐩) = ∫ Φ(𝐩, iπ/2) dν(𝐩)`. -/
 theorem integral_boostPhaseIntegral_eq_on_strip {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) :
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) :
     ∀ θ : ℝ, 0 < θ → θ < Real.pi →
       ∫ p, boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I) *
           ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p) : ℝ) : ℂ) =
@@ -632,8 +633,8 @@ theorem integral_boostPhaseIntegral_eq_on_strip {m s : ℝ} (hm : 0 < m) (hs : 2
 `θ ↦ ∫ Φ(𝐩, iθ) dν(𝐩)` is continuous on `[0, π]`, then its boundary values at `θ = 0` and
 `θ = π` agree (it is constant on `(0, π)`), hence `Im ⟨κ_m F, κ_m G⟩ = 0`. -/
 theorem im_oneParticleInner_eq_zero_of_continuousOn {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     (hcont : ContinuousOn (fun θ : ℝ => ∫ p, boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I) *
       ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p) : ℝ) : ℂ)) (Set.Icc 0 Real.pi)) :
     (oneParticleInner m F G).im = 0 := by

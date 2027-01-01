@@ -42,13 +42,13 @@ theorem IsContinuousBrownianIntegral.memLp_and_zero_provider
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I) :
     (∀ u : Set.Iic T, MemLp (I u) 2 P) ∧
-      ∀ᵐ ω ∂P, I ⟨0, T.2⟩ ω = 0 := by
+      ∀ᵐ ω ∂P, I ⟨0, T.val_nonneg⟩ ω = 0 := by
   -- Transfer square integrability from the deterministic-endpoint L² classes.
   have hmem : ∀ u : Set.Iic T, MemLp (I u) 2 P :=
     fun u => (Lp.memLp _).ae_eq (hI.2.2 u).symm
   refine ⟨hmem, ?_⟩
   -- At zero the completed operator vanishes, by the elementary identity and density.
-  have hz := hI.2.2 ⟨0, T.2⟩
+  have hz := hI.2.2 ⟨0, T.val_nonneg⟩
   rw [brownianIntegralL2_zero hB i f] at hz
   exact hz.trans (Lp.coeFn_zero (E := ℝ) (p := 2) (μ := P))
 
@@ -67,10 +67,10 @@ theorem IsContinuousBrownianIntegral.martingale_provider
       ∀ u : Set.Iic T, MemLp (I u) 2 P := by
   -- The conditional-mean identity passes from elementary sums through L² completion.
   have hc (s t : Set.Iic T) (hst : s ≤ t) :
-      P[I t | ℱ s.1] =ᵐ[P] I s :=
+      P[I t | ℱ s.val] =ᵐ[P] I s :=
     (condExp_congr_ae (hI.2.2 t)).trans
       ((condExp_brownianIntegralL2 hB i s t hst f).trans (hI.2.2 s).symm)
-  refine ⟨⟨fun u => (hI.1 u).stronglyMeasurable, hc⟩, ?_⟩
+  refine ⟨⟨fun u => (hI.1 u).stronglyMeasurable, fun hst => hc _ _ hst⟩, ?_⟩
   exact hI.memLp_and_zero_provider.1
 
 /-- Continuous Brownian integral versions of the same L² input are
@@ -104,7 +104,7 @@ theorem IsContinuousBrownianIntegral.elementary_provider
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (H : PredictableElementary ℱ T P)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) :
     ∀ᵐ ω ∂P, ∀ u : Set.Iic T, I u ω = H.brownianSum B i u ω := by
   -- The extension characterization identifies each deterministic elementary sum.
   have hfixed (u : Set.Iic T) : I u =ᵐ[P] H.brownianSum B i u :=
@@ -164,24 +164,24 @@ theorem brownianIntegralL2_grid_maximal_provider
   have : IsProbabilityMeasure P := hB.probability
   -- Conditional expectations give adapted representatives without completing the filtration.
   let V : Set.Iic T → Ω → ℝ := fun v =>
-    P[(brownianIntegralL2 hB i v f : Ω → ℝ) | ℱ v.1]
+    P[(brownianIntegralL2 hB i v f : Ω → ℝ) | ℱ v.val]
   have hV (v : Set.Iic T) : V v =ᵐ[P] (brownianIntegralL2 hB i v f : Ω → ℝ) :=
     condExp_brownianIntegralL2 hB i v v le_rfl f
   have hmem (v : Set.Iic T) : MemLp (V v) 2 P :=
     (Lp.memLp _).ae_eq (hV v).symm
   have hmart (s t : Set.Iic T) (hst : s ≤ t) :
-      P[V t | ℱ s.1] =ᵐ[P] V s :=
+      P[V t | ℱ s.val] =ᵐ[P] V s :=
     (condExp_congr_ae (hV t)).trans
       ((condExp_brownianIntegralL2 hB i s t hst f).trans (hV s).symm)
   let X : Set.Iic T → Ω → ℝ := fun v ω => ‖V v ω‖
-  have hmX (v : Set.Iic T) : Measurable[ℱ v.1] (X v) :=
+  have hmX (v : Set.Iic T) : Measurable[ℱ v.val] (X v) :=
     stronglyMeasurable_condExp.norm.measurable
   have hX (v : Set.Iic T) : MemLp (X v) 2 P := (hmem v).norm
   have hsub (s t : Set.Iic T) (hst : s ≤ t) :
-      X s ≤ᵐ[P] P[X t | ℱ s.1] := by
-    filter_upwards [norm_condExp_le (m := ℱ s.1) (μ := P) (V t), hmart s t hst]
+      X s ≤ᵐ[P] P[X t | ℱ s.val] := by
+    filter_upwards [norm_condExp_le (m := ℱ s.val) (μ := P) (V t), hmart s t hst]
       with ω hnorm hcond
-    exact (show ‖V s ω‖ ≤ P[X t | ℱ s.1] ω from hcond ▸ hnorm)
+    exact (show ‖V s ω‖ ≤ P[X t | ℱ s.val] ω from hcond ▸ hnorm)
   have hmax := grid_maximal_sq_le_four (ℱ := finiteHorizonFiltration ℱ T)
     hmX hX (fun v ω => norm_nonneg (V v ω)) hsub grid hgrid u hbound
   -- The square of the maximum of absolute values equals the maximum of the squares.
@@ -225,7 +225,7 @@ theorem exists_measurable_continuousMap_version
     have heq : (fun ω => Z ω u) = N.piecewise (fun _ => 0) (X u) := by
       funext ω
       by_cases hω : ω ∈ N
-      · simp only [Z, dite_eq_left hω, ContinuousMap.zero_apply, Set.piecewise, ite_eq_left hω]
+      · simp only [Z, dite_eq_left hω, zero_apply, Set.piecewise, ite_eq_left hω]
       · simp only [Z, dite_eq_right hω, ContinuousMap.coe_mk, Set.piecewise, ite_eq_right hω]
     rw [heq]
     exact Measurable.piecewise hmN measurable_const (hm u)
@@ -299,7 +299,7 @@ theorem memLp_continuousMap_of_grid_bound
   have hfatou := Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall hbound)
     (fun n => (hM n).aestronglyMeasurable) hmnorm (Eventually.of_forall hlim)
   have hZ : MemLp Z 2 P := by
-    change eLpNorm Z 2 P < ∞
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     rw [← eLpNorm_norm _ hmZ.aestronglyMeasurable]
     exact hfatou.trans_lt ENNReal.ofReal_lt_top
   refine ⟨hZ, ?_⟩
@@ -326,7 +326,7 @@ theorem brownianIntegralPath_memLp
   intro grid hne
   let top : Set.Iic T := ⟨T, le_rfl⟩
   have hmax := (brownianIntegralL2_grid_maximal_provider hB i f top grid hne
-    (fun v _ => v.2)).2.2
+    (fun v _ => v.property)).2.2
   have heq : (fun ω => grid.sup' hne (fun u => (Z ω u) ^ 2)) =ᵐ[P]
       (fun ω => grid.sup' hne (fun u => (brownianIntegralL2 hB i u f ω) ^ 2)) := by
     filter_upwards [(ae_ball_iff grid.countable_toSet).2 (fun u _ => hZ u)] with ω hω
@@ -352,7 +352,7 @@ theorem IsContinuousBrownianIntegral.exists_uniform_elementary_approximation
     (H : ℕ → PredictableElementary ℱ T P)
     (v : ℕ → Lp ℝ 2 (timeProbabilityMeasure T P))
     (hv : ∀ n, ∀ᵐ z ∂timeProbabilityMeasure T P, v n z = (H n).process z.1 z.2)
-    (hlim : Tendsto v atTop (𝓝 f.1)) :
+    (hlim : Tendsto v atTop (𝓝 f.val)) :
     ∃ ns : ℕ → ℕ, StrictMono ns ∧ ∀ᵐ ω ∂P, ∀ ε : ℝ, 0 < ε →
       ∀ᶠ n in atTop, ∀ u : Set.Iic T,
         ‖(H (ns n)).brownianSum B i u ω - I u ω‖ < ε := by
@@ -365,7 +365,7 @@ theorem IsContinuousBrownianIntegral.exists_uniform_elementary_approximation
       ∀ᵐ ω ∂P, ∀ u, W ω u = (H n).brownianSum B i u ω - I u ω := by
     apply exists_measurable_continuousMap_version
     · intro u
-      exact (((H n).measurable_brownianSum_provider hB i u).sub (hI.1 u)).mono (ℱ.le u.1) le_rfl
+      exact (((H n).measurable_brownianSum_provider hB i u).sub (hI.1 u)).mono (ℱ.le u.val) le_rfl
     filter_upwards [(H n).continuous_brownianSum hB i, hI.2.1] with ω hc hMc
     exact hc.sub hMc
   choose W hmW hW using hex
@@ -416,14 +416,14 @@ theorem exists_continuousBrownianIntegral_provider
   classical
   have : IsProbabilityMeasure P := hB.probability
   -- Approximate the input by actual elementary processes in time-probability L².
-  obtain ⟨H, g, hg, hglim⟩ := (mem_elementaryIntegralDomain_iff_provider f.1).mp f.2
+  obtain ⟨H, g, hg, hglim⟩ := (mem_elementaryIntegralDomain_iff_provider f.val).mp f.property
   let F : ℕ → elementaryIntegralDomain ℱ T P := fun n =>
     elementaryDomainInclusion ⟨g n, H n, hg n⟩
   have hF : Tendsto F atTop (𝓝 f) := tendsto_subtype_rng.mpr hglim
   have hversions (n : ℕ) : ∃ Z : Ω → C(Set.Iic T, ℝ), Measurable Z ∧
       ∀ᵐ ω ∂P, ∀ u, Z ω u = (H n).brownianSum B i u ω :=
     exists_measurable_continuousMap_version
-      (fun u => ((H n).measurable_brownianSum_provider hB i u).mono (ℱ.le u.1) le_rfl)
+      (fun u => ((H n).measurable_brownianSum_provider hB i u).mono (ℱ.le u.val) le_rfl)
       ((H n).continuous_brownianSum hB i)
   choose Z hmZ hZ using hversions
   have hZF (n : ℕ) (u : Set.Iic T) :
@@ -444,7 +444,7 @@ theorem exists_continuousBrownianIntegral_provider
       filter_upwards [hZF n u, hZF m u,
         Lp.coeFn_sub (brownianIntegralL2 hB i u (F n)) (brownianIntegralL2 hB i u (F m))]
         with ω hn hm hsub
-      simp only [Pi.sub_apply, ContinuousMap.sub_apply] at *
+      simp only [Pi.sub_apply, sub_apply] at *
       rw [hsub, hn, hm]
     obtain ⟨hmem, hnorm⟩ := brownianIntegralPath_memLp hB i (F n - F m)
       (Z n - Z m) ((hmZ n).sub (hmZ m)) hdiff
@@ -501,7 +501,7 @@ theorem exists_continuousBrownianIntegral_provider
     have hv := (continuous_eval_const u).tendsto (L ω) |>.comp hconv
     simpa only [Function.comp_def, hpath, hcommonω] using hv
   have hi := tendstoInMeasure_of_tendsto_ae
-    (fun n => ((H (ns n)).measurable_brownianSum_provider hB i u).mono (ℱ.le u.1) le_rfl
+    (fun n => ((H (ns n)).measurable_brownianSum_provider hB i u).mono (ℱ.le u.val) le_rfl
       |>.aestronglyMeasurable) hpoint
   have hL2 := tendsto_brownianIntegralL2_provider hB i u F f hF
   have hint := (tendstoInMeasure_of_tendsto_Lp hL2).comp hns.tendsto_atTop
@@ -527,9 +527,9 @@ theorem IsContinuousBrownianIntegral.localization_consistency_provider
     (hI : IsContinuousBrownianIntegral hB i f I)
     (hJ : IsContinuousBrownianIntegral hB i g J)
     (τ : Ω → Set.Iic T)
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hfg : ∀ᵐ z ∂timeProbabilityMeasure T P,
-      z.1 ≤ (τ z.2).1 → f.1 z = g.1 z) :
+      z.1 ≤ (τ z.2).val → f.val z = g.val z) :
     ∀ᵐ ω ∂P, ∀ u : Set.Iic T, u ≤ τ ω → I u ω = J u ω := by
   classical
   have : IsProbabilityMeasure P := hB.probability
@@ -539,13 +539,13 @@ theorem IsContinuousBrownianIntegral.localization_consistency_provider
     have hl := hI.linear_provider hJ 1 (-1)
     rw [show (-1 : ℝ) • g = -g from neg_one_smul ℝ g] at hl
     simpa only [q, M, one_smul, one_mul, neg_one_mul, sub_eq_add_neg] using hl
-  have hzero : ∀ᵐ z ∂timeProbabilityMeasure T P, z.1 ≤ (τ z.2).1 → q.1 z = 0 := by
-    filter_upwards [hfg, Lp.coeFn_sub f.1 g.1] with z hz hsub
+  have hzero : ∀ᵐ z ∂timeProbabilityMeasure T P, z.1 ≤ (τ z.2).val → q.val z = 0 := by
+    filter_upwards [hfg, Lp.coeFn_sub f.val g.val] with z hz hsub
     intro ht
-    change (f.1 - g.1) z = 0
+    change (f.val - g.val) z = 0
     rw [hsub, Pi.sub_apply, hz ht, sub_self]
   -- Elementary approximation converges in the continuous uniform path norm.
-  obtain ⟨H, v, hv, hlim⟩ := (mem_elementaryIntegralDomain_iff_provider q.1).mp q.2
+  obtain ⟨H, v, hv, hlim⟩ := (mem_elementaryIntegralDomain_iff_provider q.val).mp q.property
   let F : ℕ → elementaryIntegralDomain ℱ T P := fun n =>
     elementaryDomainInclusion ⟨v n, H n, hv n⟩
   have hF : Tendsto F atTop (𝓝 q) := tendsto_subtype_rng.mpr hlim
@@ -559,16 +559,16 @@ theorem IsContinuousBrownianIntegral.localization_consistency_provider
   -- Round bounded stops as in the elementary identity; the stopped energy tends to zero.
   have hfixed (u : Set.Iic T) : (fun ω => M (min (τ ω) u) ω) =ᵐ[P] 0 := by
     let σ : Ω → Set.Iic T := fun ω => min (τ ω) u
-    have hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)) := by
-      convert hτ.min_const u.1 using 1
+    have hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)) := by
+      convert hτ.min_const u.val using 1
     choose d hd hsum using (fun n => (H (ns n)).stopped_input hB i σ hσ)
     have hbound (n) : ‖d n‖ ≤ ‖F (ns n) - q‖ := by
-      change ‖(d n).1‖ ≤ ‖(F (ns n)).1 - q.1‖
+      change ‖(d n).val‖ ≤ ‖(F (ns n)).val - q.val‖
       apply Lp.norm_le_norm_of_ae_le
-      filter_upwards [hd n, hv (ns n), hzero, Lp.coeFn_sub (F (ns n)).1 q.1]
+      filter_upwards [hd n, hv (ns n), hzero, Lp.coeFn_sub (F (ns n)).val q.val]
         with z hdz hvz hz hsub
-      change (F (ns n)).1 z = (H (ns n)).process z.1 z.2 at hvz
-      by_cases ht : z.1 ≤ (σ z.2).1
+      change (F (ns n)).val z = (H (ns n)).process z.1 z.2 at hvz
+      by_cases ht : z.1 ≤ (σ z.2).val
       · rw [hdz, ite_eq_left ht, hsub, Pi.sub_apply, hvz,
           hz (ht.trans (min_le_left _ _)), sub_zero]
       · rw [hdz, ite_eq_right ht, norm_zero]; exact norm_nonneg _

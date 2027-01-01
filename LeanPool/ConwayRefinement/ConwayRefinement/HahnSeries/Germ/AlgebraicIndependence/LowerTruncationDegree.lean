@@ -696,32 +696,32 @@ theorem exists_lt_forall_degree_homogeneous_leibniz_le
       exists_lt_forall_degree_monomial_leibniz_le hV hwt t d hd0 (hFt d hd)
     exact ⟨lam, hw ▸ hlam, hbound⟩
   choose lamOf hlamOf hboundOf using hchoice
-  set L : {d // d ∈ F.support} → NatOrdinal.{u} := fun d ↦ lamOf d.1 d.2 with hL
+  set L : {d // d ∈ F.support} → NatOrdinal.{u} := fun d ↦ lamOf d.val d.property with hL
   refine ⟨F.support.attach.sup L, ?_, fun γ hγ ↦ ?_⟩
   · refine Finset.sup_lt_iff (pos_iff_ne_zero.mpr hc) |>.mpr ?_
     intro d _
-    exact hlamOf d.1 d.2
+    exact hlamOf d.val d.property
   · have hFsum : F = ∑ d ∈ F.support.attach,
-        MvPolynomial.C (F.coeff d.1) * MvPolynomial.monomial d.1 (1 : K) := by
+        MvPolynomial.C (F.coeff d.val) * MvPolynomial.monomial d.val (1 : K) := by
       conv_lhs => rw [F.as_sum]
       rw [← Finset.sum_attach F.support
         (fun d ↦ MvPolynomial.monomial d (F.coeff d))]
       refine Finset.sum_congr rfl fun d _ ↦ ?_
       rw [MvPolynomial.C_mul_monomial, mul_one]
     have hleft : translatedTruncLE γ (aeval V F) =
-        ∑ d ∈ F.support.attach, F.coeff d.1 •
-          translatedTruncLE γ (aeval V (MvPolynomial.monomial d.1 (1 : K))) := by
+        ∑ d ∈ F.support.attach, F.coeff d.val •
+          translatedTruncLE γ (aeval V (MvPolynomial.monomial d.val (1 : K))) := by
       conv_lhs => rw [hFsum]
       rw [map_sum, map_sum]
       refine Finset.sum_congr rfl fun d _ ↦ ?_
       rw [map_mul, MvPolynomial.aeval_C, ← Algebra.smul_def, translatedTruncLE_smul]
     have hright : ∑ i ∈ t, aeval V (MvPolynomial.pderiv i F) * translatedTruncLE γ (V i) =
-        ∑ d ∈ F.support.attach, F.coeff d.1 •
+        ∑ d ∈ F.support.attach, F.coeff d.val •
           ∑ i ∈ t, aeval V (MvPolynomial.pderiv i
-            (MvPolynomial.monomial d.1 (1 : K))) * translatedTruncLE γ (V i) := by
+            (MvPolynomial.monomial d.val (1 : K))) * translatedTruncLE γ (V i) := by
       have hinner : ∀ i ∈ t, aeval V (MvPolynomial.pderiv i F) * translatedTruncLE γ (V i) =
-          ∑ d ∈ F.support.attach, F.coeff d.1 •
-            (aeval V (MvPolynomial.pderiv i (MvPolynomial.monomial d.1 (1 : K))) *
+          ∑ d ∈ F.support.attach, F.coeff d.val •
+            (aeval V (MvPolynomial.pderiv i (MvPolynomial.monomial d.val (1 : K))) *
               translatedTruncLE γ (V i)) := by
         intro i _
         conv_lhs => rw [hFsum]
@@ -733,19 +733,19 @@ theorem exists_lt_forall_degree_homogeneous_leibniz_le
       exact Finset.sum_congr rfl fun d _ ↦ (Finset.smul_sum).symm
     rw [hleft, hright, ← Finset.sum_sub_distrib]
     have hcongr : ∀ d ∈ F.support.attach,
-        F.coeff d.1 • translatedTruncLE γ
-            (aeval V (MvPolynomial.monomial d.1 (1 : K))) -
-          F.coeff d.1 • ∑ i ∈ t, aeval V (MvPolynomial.pderiv i
-            (MvPolynomial.monomial d.1 (1 : K))) * translatedTruncLE γ (V i) =
-          F.coeff d.1 •
-            (translatedTruncLE γ (aeval V (MvPolynomial.monomial d.1 (1 : K))) -
+        F.coeff d.val • translatedTruncLE γ
+            (aeval V (MvPolynomial.monomial d.val (1 : K))) -
+          F.coeff d.val • ∑ i ∈ t, aeval V (MvPolynomial.pderiv i
+            (MvPolynomial.monomial d.val (1 : K))) * translatedTruncLE γ (V i) =
+          F.coeff d.val •
+            (translatedTruncLE γ (aeval V (MvPolynomial.monomial d.val (1 : K))) -
               ∑ i ∈ t, aeval V (MvPolynomial.pderiv i
-                (MvPolynomial.monomial d.1 (1 : K))) * translatedTruncLE γ (V i)) :=
+                (MvPolynomial.monomial d.val (1 : K))) * translatedTruncLE γ (V i)) :=
       fun d _ ↦ (smul_sub _ _ _).symm
     rw [Finset.sum_congr rfl hcongr]
     refine (ν).map_sum_le_of_forall_le _ _ _ fun d _ ↦ ?_
     refine (degree_smul_le _ _).trans ?_
-    exact (hboundOf d.1 d.2 γ hγ).trans
+    exact (hboundOf d.val d.property γ hγ).trans
       (WithBot.coe_le_coe.mpr (Finset.le_sup (f := L) (Finset.mem_attach _ d)))
 
 /-- **The differentiated relation.** If a weighted homogeneous polynomial of nonzero degree
@@ -922,7 +922,7 @@ theorem componentsGE_mul_mem_span_of_polynomialSyzygy
       Finsupp.weight wt d ≤ lam)
     (v' : ι) (hv' : v' ∈ t) {τ : NatOrdinal.{u}} (hτ : lam < τ) :
     MvPolynomial.componentsGE wt τ (MvPolynomial.pderiv v' F * P v') ∈
-      Ideal.span (Set.range fun j : {j : ι // j ∈ t ∧ j ≠ v'} ↦ MvPolynomial.pderiv j.1 F) := by
+      Ideal.span (Set.range fun j : {j : ι // j ∈ t ∧ j ≠ v'} ↦ MvPolynomial.pderiv j.val F) := by
   classical
   -- the whole combination has nothing that high
   have hzero : MvPolynomial.componentsGE wt τ (∑ i ∈ t, MvPolynomial.pderiv i F * P i) = 0 :=
@@ -937,13 +937,13 @@ theorem componentsGE_mul_mem_span_of_polynomialSyzygy
   refine neg_mem ?_
   -- the remaining partial derivatives are homogeneous
   have hhom : ∀ j : {j : ι // j ∈ t ∧ j ≠ v'},
-      ∃ β, IsWeightedHomogeneous wt (MvPolynomial.pderiv j.1 F) β := by
+      ∃ β, IsWeightedHomogeneous wt (MvPolynomial.pderiv j.val F) β := by
     intro j
-    by_cases h : ∃ β, β + wt j.1 = c
+    by_cases h : ∃ β, β + wt j.val = c
     · obtain ⟨β, hβ⟩ := h
-      exact ⟨β, MvPolynomial.isWeightedHomogeneous_pderiv wt hF j.1 hβ⟩
+      exact ⟨β, MvPolynomial.isWeightedHomogeneous_pderiv wt hF j.val hβ⟩
     · exact ⟨0, by
-        rw [MvPolynomial.pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.1 h]
+        rw [MvPolynomial.pderiv_eq_zero_of_isWeightedHomogeneous wt hF j.val h]
         exact MvPolynomial.isWeightedHomogeneous_zero _ _ _⟩
   choose β hβ using hhom
   have : Finite {j : ι // j ∈ t ∧ j ≠ v'} :=

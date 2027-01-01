@@ -677,9 +677,9 @@ private lemma gaussian_lintegral_rotate_eq
 
 private lemma fourier_mk_eq_exp
     (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
       Complex.exp (Complex.I * (n : ℂ) * θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   simp only [T, HermiteLEAN.T]
   push_cast
@@ -688,7 +688,8 @@ private lemma fourier_mk_eq_exp
 private lemma annulusRotationInvariantCircle
     {d : ℕ} (j : MultiIndex d) (t : Circle) (z : CSpace d) :
     z ∈ productAnnulus j ↔
-      (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q) ∈ productAnnulus j := by
+      (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) *
+          z q) ∈ productAnnulus j := by
   induction t using Quotient.inductionOn with
   | h θ =>
       rw [fourier_mk_eq_exp]
@@ -823,7 +824,7 @@ theorem annulusRotationAveraging
         ∫⁻ z : CSpace d,
             if _h : z ∈ productAnnulus j then
               ∫⁻ t : Hermite1DimdLEAN.Circle,
-                  F (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
+                  F (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
                     ∂ AddCircle.haarAddCircle
             else 0
           ∂ gaussianMeasure d
@@ -840,38 +841,39 @@ theorem annulusRotationAveraging
     ∫⁻ z : CSpace d,
         if h : z ∈ productAnnulus j then
           ∫⁻ t : Hermite1DimdLEAN.Circle,
-              F (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
+              F (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
                 ∂ AddCircle.haarAddCircle
         else 0
       ∂ gaussianMeasure d
       = ∫⁻ z : CSpace d,
           ∫⁻ t : Hermite1DimdLEAN.Circle,
-              G (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
+              G (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
                 ∂ AddCircle.haarAddCircle
           ∂ gaussianMeasure d := by
             refine lintegral_congr_ae ?_
             filter_upwards with z
             by_cases hz : z ∈ productAnnulus j
-            · simp only [hz, ↓reduceDIte, fourier_apply, one_smul]
+            · simp only [hz, ↓reduceDIte, AddCircle.fourier_apply, one_smul]
               refine lintegral_congr_ae ?_
               filter_upwards with t
               have hrot :
-                  (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q) ∈
+                  (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q) ∈
                     productAnnulus j :=
                 (annulusRotationInvariantCircle (j := j) (t := t) (z := z)).mp hz
               have hrot' :
                   (fun q => ((AddCircle.toCircle t : _root_.Circle) : ℂ) * z q) ∈
-                    productAnnulus j := by simpa [fourier_one] using hrot
+                    productAnnulus j := by simpa [AddCircle.fourier_one] using hrot
               simp only [G]
               simp_all
             · have hzero :
                 ∫⁻ t : Hermite1DimdLEAN.Circle,
-                    G (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
+                    G (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
                   ∂ AddCircle.haarAddCircle = 0 := by
                     refine lintegral_eq_zero_of_ae_eq_zero ?_
                     filter_upwards with t
                     have hrot :
-                        (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q) ∉
+                        (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) *
+                            z q) ∉
                           productAnnulus j := fun hz' =>
                       hz ((annulusRotationInvariantCircle (j := j) (t := t) (z := z)).mpr hz')
                     simp only [G, Pi.zero_apply]
@@ -879,13 +881,14 @@ theorem annulusRotationAveraging
               simp_all
     _ = ∫⁻ t : Hermite1DimdLEAN.Circle,
           ∫⁻ z : CSpace d,
-              G (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
+              G (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) t : ℂ) * z q)
             ∂ gaussianMeasure d
         ∂ AddCircle.haarAddCircle := by
           rw [MeasureTheory.lintegral_lintegral_swap]
           · have hpair :
                 Measurable (fun p : CSpace d × Hermite1DimdLEAN.Circle =>
-                  G (fun q => (fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) p.2 : ℂ) * p.1 q)) := by
+                  G (fun q => (AddCircle.fourier (T := Hermite1DimdLEAN.T) (1 : ℤ) p.2 : ℂ) *
+                      p.1 q)) := by
                   refine hG.comp ?_
                   fun_prop
             exact hpair.aemeasurable
@@ -894,7 +897,7 @@ theorem annulusRotationAveraging
         ∂ AddCircle.haarAddCircle := by
           refine lintegral_congr_ae ?_
           filter_upwards with t
-          simpa [fourier_one] using
+          simpa [AddCircle.fourier_one] using
             (gaussian_lintegral_rotate_eq (ω := AddCircle.toCircle t) (g := G))
     _ = ∫⁻ z : CSpace d, G z ∂ gaussianMeasure d := by
           simp_all

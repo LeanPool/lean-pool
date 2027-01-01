@@ -212,7 +212,7 @@ theorem abs_matrix_entry_le_l2_opNorm {d : ℕ} (A : Mat d) (i j : Fin d) :
     simp [Matrix.mulVec]
   have hcoord : ‖y i‖ ≤ ‖y‖ := PiLp.norm_apply_le y i
   have hop : ‖y‖ ≤ ‖A‖ * ‖e‖ := by
-    simpa only [y] using Matrix.l2_opNorm_mulVec A e
+    exact Matrix.l2_opNorm_mulVec A e
   calc
     |A i j| = ‖y i‖ := by rw [hyi, Real.norm_eq_abs]
     _ ≤ ‖y‖ := hcoord

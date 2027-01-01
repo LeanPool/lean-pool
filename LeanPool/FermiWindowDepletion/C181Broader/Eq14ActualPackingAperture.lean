@@ -70,12 +70,12 @@ theorem eq14_actual_packing_aperture {d : ℕ} (A : Set (PhysicalSpace d)) (hA :
   intro R q hR hq
   refine ⟨?_, ?_⟩
   · intro i
-    obtain ⟨j, _, hij⟩ := Finset.mem_map.1 i.2
+    obtain ⟨j, _, hij⟩ := Finset.mem_map.1 i.property
     change j.val = i.val at hij
     rw [← hij]
     exact (eq14_concentric_subcube_dilate hR j.val).trans
       (smul_set_mono (((eq14_concentric_subcube_subset_closed_cell hh hq j.val).trans
-        j.2).trans interior_subset))
+        j.property).trans interior_subset))
   · intro i j hne
     have hij : i.val ≠ j.val := fun h => hne (Subtype.ext h)
     exact (disjoint_frequencyCell (mul_pos hR hh) hij).mono

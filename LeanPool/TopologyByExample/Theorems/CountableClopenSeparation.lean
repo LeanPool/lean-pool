@@ -58,7 +58,7 @@ theorem exists_relatively_clopen_separator_of_countable_locallyCompact {X : Type
     ∃ W, IsOpen W ∧ A ⊆ W ∧ W ⊆ H ∩ U ∧ IsOpen (H \ W) := by
   let : LocallyCompactSpace H := hH.isOpenEmbedding_subtypeVal.locallyCompactSpace
   obtain ⟨Z, hZ, hAZ, hZU⟩ := exists_clopen_separator_of_countable_locallyCompact
-    hA (hU.preimage continuous_subtype_val) (fun x hx ↦ hAU hx)
+    hA (hU.preimage continuous_subtypeVal) (fun x hx ↦ hAU hx)
   refine ⟨Subtype.val '' Z, hH.isOpenEmbedding_subtypeVal.isOpenMap Z hZ.isOpen, ?_, ?_, ?_⟩
   · intro x hx
     exact ⟨⟨x, hAH hx⟩, hAZ hx, rfl⟩

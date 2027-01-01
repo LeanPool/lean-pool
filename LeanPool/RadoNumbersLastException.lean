@@ -6,7 +6,7 @@ Authors: Tyler B. Hughes
 
 module
 
-public import LeanPool.RadoNumbersLastException.UpperHalf
+public import LeanPool.RadoNumbersLastException.BoundaryValue
 
 /-!
 # The Last Exception for Two-Colour Rado Numbers

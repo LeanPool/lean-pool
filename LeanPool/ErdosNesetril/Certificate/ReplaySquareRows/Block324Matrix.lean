@@ -1,0 +1,82 @@
+/-
+Copyright (c) 2026 Abhishek Methuku. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Abhishek Methuku
+-/
+/- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
+module
+public import LeanPool.ErdosNesetril.Certificate.ReplaySquareRows.Block315Input
+public import LeanPool.ErdosNesetril.Certificate.ReplayMatrixTiles
+public import LeanPool.ErdosNesetril.Replay.Matrix.Block324.B000
+
+/-! Check the exact matrix and square-decomposition data for the flag certificate for block
+324. -/
+
+@[expose] public section
+
+section
+namespace EN.Certificate.ReplaySquareRows.Block324
+
+
+/-- The matrix row groups, in row order. -/
+noncomputable def matrixParts : List (List (List Int)) := [matrixPart0, matrixPart8,
+    matrixPart16, matrixPart24, matrixPart32, matrixPart40, matrixPart48, matrixPart56,
+    matrixPart64, matrixPart72, matrixPart80, matrixPart88]
+
+/-- The complete matrix of integer numerators in row order. -/
+noncomputable def matrixRows : List (List Int) := matrixParts.flatten
+
+/-- The number of complete matrix rows covered by this tile. -/
+noncomputable def tileWidth (tile : Fin 12) : ℕ := min 8 (95 - 8 * tile.val)
+
+/-- The integer numerator rows stored together in one matrix tile. -/
+noncomputable def tileRows (tile : Fin 12) : List (List Int) := #[matrixPart0, matrixPart8,
+    matrixPart16, matrixPart24, matrixPart32, matrixPart40, matrixPart48, matrixPart56,
+    matrixPart64, matrixPart72, matrixPart80, matrixPart88][tile.val]!
+
+theorem tileRows_eq (tile : Fin 12) : tileRows tile =
+    squareRowsFrom block 95 4503599627370496 (8 * tile.val) (tileWidth tile) := by
+  fin_cases tile
+  · exact matrixPartChecked0
+  · exact matrixPartChecked8
+  · exact matrixPartChecked16
+  · exact matrixPartChecked24
+  · exact matrixPartChecked32
+  · exact matrixPartChecked40
+  · exact matrixPartChecked48
+  · exact matrixPartChecked56
+  · exact matrixPartChecked64
+  · exact matrixPartChecked72
+  · exact matrixPartChecked80
+  · exact matrixPartChecked88
+
+/-- The matrix tile containing the selected row. -/
+noncomputable def tileFor (i : Fin 95) : Fin 12 := ⟨i.val / 8, by have := i.isLt; omega⟩
+
+/-- The integer numerator row recovered from its position in the tiled matrix. -/
+noncomputable def matrixRow (i : Fin 95) : List Int := ((tileRows (tileFor i))[i.val % 8]?).getD []
+
+theorem matrixRow_eq (i : Fin 95) : matrixRow i = List.ofFn (fun j : Fin 95 =>
+    replaySquareNumerator block 4503599627370496 i.val j.val) := by
+  have hlt : i.val % 8 < tileWidth (tileFor i) := by
+    have hi := i.isLt
+    simp only [tileWidth, tileFor, lt_min_iff]
+    omega
+  have hi : 8 * (tileFor i).val + i.val % 8 = i.val := by
+    change 8 * (i.val / 8) + i.val % 8 = i.val
+    omega
+  rw [matrixRow, tileRows_eq, squareRowsFrom, List.getElem?_ofFn, dite_eq_left hlt,
+    Option.getD_some]
+  simp only [hi]
+
+/-- The rational matrix reconstructed from the integer numerator rows and scale. -/
+noncomputable def matrixQ (i j : Fin 95) : ℚ := (((matrixRow i)[j.val]?.getD 0 : Int) : ℚ) /
+    4503599627370496
+
+theorem matrixQ_eq (i j : Fin 95) : matrixQ i j = replaySquareCoefficient block i.val j.val :=
+  replaySquareCoefficient_of_row block 95 4503599627370496 i.val _ (matrixRow_eq i) denOK (by
+    decide) j
+
+
+end EN.Certificate.ReplaySquareRows.Block324
+end

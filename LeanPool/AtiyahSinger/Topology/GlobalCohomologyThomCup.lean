@@ -77,7 +77,7 @@ theorem relativeSingularCochainCupMap_bijective_of_bundle_generator
             (ContinuousMap.subtypeVal (singularCechIntersection U a))
             (fun _ hx ↦ hx) r t)) := by
     let inc : C(BundleTotalOver r E (S m a), TotalSpace (EuclideanSpace ℝ (Fin r)) E) :=
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     change Function.Bijective (fun z : singularCohomology R (BundleTotalOver r E (S m a)) q ↦
       relativeSingularCohomologyAction R (bundleNonzeroOver r E (S m a)) q r z
         (relativeSingularCohomologyPullback R inc

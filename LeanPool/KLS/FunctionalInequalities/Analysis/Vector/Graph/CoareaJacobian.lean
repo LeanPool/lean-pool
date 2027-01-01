@@ -181,7 +181,7 @@ theorem isVectorGraphSplitting_orthogonal (P : Submodule ℝ V) :
     IsVectorGraphSplitting P.subtypeₗᵢ (Pᗮ).subtypeₗᵢ where
   perp := by
     intro y z
-    exact (Submodule.mem_orthogonal P (z : V)).1 z.2 (y : V) y.2
+    exact (Submodule.mem_orthogonal P (z : V)).1 z.property (y : V) y.property
   split := by
     intro x
     have h1 : (P.subtypeₗᵢ (graphProj P.subtypeₗᵢ x) : V) = P.starProjection x := by

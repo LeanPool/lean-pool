@@ -75,7 +75,7 @@ private def siteEquiv {c : ℕ} (t : Row c) (U : Type) :
 
 private theorem siteEquiv_apply {c : ℕ} (t : Row c) (U : Type)
     (f : Fin (quotientCenterCount t) → U) (i : Fin c) :
-    (siteEquiv t U f).1 i = f (quotientCenter t i) := rfl
+    (siteEquiv t U f).val i = f (quotientCenter t i) := rfl
 
 /-- Exact graph-only evaluation of a chosen covariance basis term, before
 multiplication by its graph-independent interpolant coefficient. -/

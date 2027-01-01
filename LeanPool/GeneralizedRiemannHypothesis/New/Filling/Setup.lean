@@ -52,18 +52,18 @@ structure Filling where
   [hasFiniteType_columnLevel : IsLevel columnLevel]
   /-- The Bessel system at each infinite place. -/
   besselSys : InfinitePlace E → BesselSystem 𝔰 b (numInfPlaces E)
-  piBar_mul_star : piBar * star piBar.1 = N
+  piBar_mul_star : piBar * star piBar.val = N
   N_prime : N.Prime
-  N_split (w : FinPlace E) : v (piBar.1 w) = 1 ∨ w.q = N ∧ v (piBar.1 (star w)) = 1
+  N_split (w : FinPlace E) : v (piBar.val w) = 1 ∨ w.q = N ∧ v (piBar.val (star w)) = 1
   piBar_mem : ↑piBar ∈ Ô E
   levelPrime_prime i : (levelPrime i).Prime ∧ levelPrime i ≠ N
   le_levelPrime i : b ^ 10 ≤ levelPrime i
   levelPrime_le i : levelPrime i ≤ b ^ 11
   chosenPlaces_q i : ∀ w ∈ chosenPlaces i, w.q = levelPrime i
-  chosenPlaces_injective : (·.2.1 : (Σ i, chosenPlaces i) → _).Injective
+  chosenPlaces_injective : (·.2.val : (Σ i, chosenPlaces i) → _).Injective
   star_notMem_chosenPlaces {i j w} : w ∈ chosenPlaces i → star w ∉ chosenPlaces j
   g_dvd_iff r : ↑(levelPrime 0 * levelPrime 1) ∣ r ↔
-    ∀ p : Σ i, chosenPlaces i, reduceAt p.2 r = 0 ∧ reduceAt p.2.1 (star r) = 0
+    ∀ p : Σ i, chosenPlaces i, reduceAt p.2 r = 0 ∧ reduceAt p.2.val (star r) = 0
   card_chosenPlaces i : card (chosenPlaces i) = numInfPlaces E
   star_ϖ : star ϖ = -ϖ
   span_ϖ : differentIdeal ℤ _ = .span {ϖ}
@@ -117,7 +117,7 @@ abbrev GFin := (S.latMiddle (𝔸f E)).G
 /-- The finite group Gq (or 𝐆): the product, over i = 0,1 and the chosen places w above qᵢ, of
 the general linear groups of
 rank dim V over the residue fields at w. -/
-abbrev GRes := ∀ i (w : S.chosenPlaces i), GL 𝔰.BesselIndex (ResField w.1)
+abbrev GRes := ∀ i (w : S.chosenPlaces i), GL 𝔰.BesselIndex (ResField w.val)
 
 /-- The set of tuples choosing, for each infinite place v, one coordinate index of the Bessel
 system at v. -/
@@ -143,7 +143,7 @@ def latStabilizer := (intGL _ (Ô E)).subgroupOf S.GFin
 modulo each chosen place above q₀ and q₁. -/
 protected def reduction : S.latStabilizer →* S.GRes := .pi fun i ↦
   .pi fun w : S.chosenPlaces i ↦
-    (intGL.map (reduceAt w.1)).comp (S.GFin.subtype.subgroupComap _)
+    (intGL.map (reduceAt w.val)).comp (S.GFin.subtype.subgroupComap _)
 
 /-- The principal congruence subgroup K(g): the kernel of the reduction from K to Gq, as a
 subgroup of the finite adelic unitary group. -/
@@ -162,7 +162,7 @@ inverse of the scale of e_a on e*_a. -/
 def basisScale : 𝔰.BesselIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
     ((1 ⊕ᵥ fun _ ↦ s 𝔰.ϱ) ⊕ᵥ (s ·)⁻¹)
 
-attribute [local simp] zero_lt_iff forall_fin_succ' splitGram middleGram pow_mul' fieldEq
+attribute [local simp] _root_.pos_iff_ne_zero forall_fin_succ' splitGram middleGram pow_mul' fieldEq
   discr_ne_zero
 
 lemma map_splitGram_ratMiddle {R'} [CommRing R'] (f : R →+* R') : (S.ratMiddle R).splitGram.map f =
@@ -214,7 +214,8 @@ lemma frameScaleProd_pos : 0 < S.frameScaleProd := prod_pos (by simp [prod_pos])
 normalised basis at v. -/
 def basisScaleGL := diagGL (.mk0 _ <| S.basisScale_ne_zero v ·)
 
-lemma gram_basisScaleGL : (S.basisScaleGL v).1ᴴ * (S.ratMiddle ℂ).splitGram * (S.basisScaleGL v).1 =
+lemma gram_basisScaleGL : (S.basisScaleGL v).valᴴ * (S.ratMiddle ℂ).splitGram *
+    (S.basisScaleGL v).val =
   (𝔰.middleGram 1).splitGram := by simp_all [basisScaleGL, basisScale, ← ext_iff, ← ofReal_pow]
 
 /-- The invertible matrix over the finite adeles whose columns are the lattice basis of V
@@ -281,7 +282,7 @@ put y_v in `frameBox` `boxSize`; ∑_{γ∈𝐔_c(g)} a(γ)ω(γy) = 1 if a sums
 𝐔⁰_c(g)γ. -/
 def IsBoxPartition (ω : _ → ENNReal) := Measurable ω ∧
   (∀ y v, ω y ≠ 0 → InCut (y v) S.b → y v ∈ frameBox S.boxSize) ∧ (∀ y (a : S.classUnip c → _),
-  (∀ γ, ∑' u : (S.classUnip₀ c).subgroupOf _, a (u.1 * γ) = 1) → ∑' γ, a γ * ω (S.ratToInf γ *
+  (∀ γ, ∑' u : (S.classUnip₀ c).subgroupOf _, a (u.val * γ) = 1) → ∑' γ, a γ * ω (S.ratToInf γ *
   y) = 1) ∧ (∀ y, ω y ≤ 1) ∧ ∀ s y, (∀ v, s v ∈ besselU0 ⊔ besselH) → ω (s * y) = ω y
 
 /-- For y in G_∞ and a tuple i of indices, the product over infinite places v of the i_v-th
@@ -347,11 +348,11 @@ class IsAdmissible where
     (1 + S.b⁻¹ ^ 9) * S.mainEnergy * S.besselDegree * 𝔰.openCellConst ^ numInfPlaces E /
     volÔ E ^ 𝔰.n * (S.unipCovolume * S.frameScaleProd / card S.BesselCoord) ^ 2
 
-lemma adelicToInf_apply : (S.adelicToInf γ v).1 i j = (γ.1 i j).1 v *
+lemma adelicToInf_apply : (S.adelicToInf γ v).val i j = (γ.val i j).1 v *
   (S.basisScale v j / S.basisScale v i) := by simp! [adelicToInf, basisScaleGL, U.map, diagGL]
 
-@[simp] lemma ratToInf_apply : (S.ratToInf γ v).1 i j =
-  Φ v (γ.1 i j) * (S.basisScale v j / S.basisScale v i) := adelicToInf_apply ..
+@[simp] lemma ratToInf_apply : (S.ratToInf γ v).val i j =
+  Φ v (γ.val i j) * (S.basisScale v j / S.basisScale v i) := adelicToInf_apply ..
 
 lemma coe_ratToFin : S.ratToFin γ = S.latBasis⁻¹ * .map (algebraMap E _) γ * S.latBasis := rfl
 
@@ -360,12 +361,13 @@ instance : Countable (S.G E) := Units.val_injective.injOn.injective.countable
 /-- For a finite family f of basis indices and a compact set C, only finitely many points of C
 have the form (submatrix on rows and columns f of the rescaled u at v)_v with u ∈ 𝐔_c(g). -/
 lemma finite_classUnip_inter_compact {m} [Finite m] (f : m → _) {C} (hC : IsCompact C) : (C ∩ range
-  fun (u : S.classUnip c) v ↦ (S.ratToInf u v).1.1.submatrix f f).Finite := .subset (.pi' fun v ↦
+  fun (u : S.classUnip c) v ↦ (S.ratToInf u v).val.val.submatrix f f).Finite :=
+  .subset (.pi' fun v ↦
   .pi' fun i ↦ .pi' fun j ↦ (isCovolOneLattice_ratAdeles.finite_preimage ((hC.prod (isCompact_intGL
   isCompact_Ô)).image_auto fun p ↦ ((p.1 · i j) * (S.basisScale · (f i)) / (S.basisScale · (f j)),
-  (S.latBasis * (S.h c).1 * p.2 / (S.latBasis * (S.h c).1) :) (f i) (f j)))).image (Φ v · * _))
+  (S.latBasis * (S.h c).val * p.2 / (S.latBasis * (S.h c).val) :) (f i) (f j)))).image (Φ v · * _))
   (by rintro _ ⟨h, ⟨u, _, k, _⟩, ⟨⟩⟩ v i j
-      exact ⟨_, ⟨(_, _), ⟨h, k.2⟩, by aesop (add simp [coe_ratToFin, mul_assoc])⟩,
+      exact ⟨_, ⟨(_, _), ⟨h, k.property⟩, by aesop (add simp [coe_ratToFin, mul_assoc])⟩,
         (ratToInf_apply ..).symm⟩)
 
 /-- The image of a subgroup K of 𝐔_c(g) at the infinite places is discrete and has a cutoff: a
@@ -377,7 +379,8 @@ lemma exists_cutoff_classUnip {c}
     (tendsto_cofinite_cocompact_iff.2 fun _ ↦ .of_injOn (fun ⟨_, u, _, rfl⟩ ↦ (⟨·, u, rfl⟩))
     Units.val_injective.injOn.injective.comp_left.injOn.injective.injOn ∘
     S.finite_classUnip_inter_compact c id)
-  (hasCutoff_count _).1.imp fun _ h ↦ ⟨h.1, ((((K.equivMapOfInjective _ fun _ ↦ by simp [funext_iff,
+  (hasCutoff_count _).out.imp fun _ h ↦
+      ⟨h.1, ((((K.equivMapOfInjective _ fun _ ↦ by simp [funext_iff,
     ↓Subtype.ext_iff, ↓Units.ext_iff, ← ext_iff, (RingHom.injective _).eq_iff]).tsum_eq _).trans
   (lintegral_count _).symm).trans <| h.2 ·), this, h⟩
 
@@ -408,18 +411,18 @@ lemma abs_kappa_eq : |S.kappa v| = S.g * ‖Φ v S.ϖ‖ / (2 * π) :=
   S.N) * Φ v (S.frameProducts γ a b) := by
   let D := S.basisScaleGL v
   let J := (S.ratMiddle E).splitGram
-  let A := γ.1.1.map (Φ v)
-  have image : (S.ratToInf γ v).1.1 = (D⁻¹).1 * A * D.1 := rfl
-  have gram : (𝔰.middleGram (1 : ℂ)).splitGram = D.1ᴴ * J.map (Φ v) * D.1 := by
+  let A := γ.val.val.map (Φ v)
+  have image : (S.ratToInf γ v).val.val = (D⁻¹).val * A * D.val := rfl
+  have gram : (𝔰.middleGram (1 : ℂ)).splitGram = D.valᴴ * J.map (Φ v) * D.val := by
     rw [S.map_splitGram_ratMiddle E (Φ v)]
     exact (S.gram_basisScaleGL v).symm
-  have products : (𝔰.middleGram (1 : ℂ)).splitGram * (S.ratToInf γ v).1.1 =
-      D.1ᴴ * (J * γ.1.1).map (Φ v) * D.1 := by
+  have products : (𝔰.middleGram (1 : ℂ)).splitGram * (S.ratToInf γ v).val.val =
+      D.valᴴ * (J * γ.val.val).map (Φ v) * D.val := by
     rw [gram, image]
     calc
-      _ = D.1ᴴ * J.map (Φ v) * (D.1 * (D⁻¹).1) * A * D.1 := by noncomm_ring
+      _ = D.valᴴ * J.map (Φ v) * (D.val * (D⁻¹).val) * A * D.val := by noncomm_ring
       _ = _ := by simp [A, Matrix.map_mul, Matrix.mul_assoc]
-  have scale : D.1 = diagonal (S.basisScale v) := rfl
+  have scale : D.val = diagonal (S.basisScale v) := rfl
   let s : ℂ := (√(S.N : ℝ) : ℝ)
   have scaleSquare : s ^ 2 = (S.N : ℂ) := by
     rw [show s = (√(S.N : ℝ) : ℝ) from rfl, ← Complex.ofReal_pow,
@@ -428,16 +431,16 @@ lemma abs_kappa_eq : |S.kappa v| = S.g * ‖Φ v S.ϖ‖ / (2 * π) :=
   have weights (x y z : ℂ) : x / s * z * (y / s) = x * y / S.N * z := by
     rw [mul_right_comm (x / s), div_mul_div_comm, ← pow_two, scaleSquare]
   intro a b
-  change ((𝔰.middleGram (1 : ℂ)).splitGram * (S.ratToInf γ v).1.1)
+  change ((𝔰.middleGram (1 : ℂ)).splitGram * (S.ratToInf γ v).val.val)
       (𝔰.besselFrame a) (𝔰.besselFrame b) =
     ↑(S.kappa v ^ (𝔰.ϱ - a) * S.kappa v ^ (𝔰.ϱ - b) / S.N) *
-      Φ v ((J * γ.1.1) (𝔰.besselFrame a) (𝔰.besselFrame b))
+      Φ v ((J * γ.val.val) (𝔰.besselFrame a) (𝔰.besselFrame b))
   rw [products, scale, Matrix.diagonal_conjTranspose]
   simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.map_apply, Pi.star_apply,
     S.basisScale_besselFrame, Complex.star_def]
   simpa [s, Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_pow] using
     weights (S.kappa v ^ (𝔰.ϱ - a)) (S.kappa v ^ (𝔰.ϱ - b))
-      (Φ v ((J * γ.1.1) (𝔰.besselFrame a) (𝔰.besselFrame b)))
+      (Φ v ((J * γ.val.val) (𝔰.besselFrame a) (𝔰.besselFrame b)))
 
 lemma det_submatrix_realFrameGram_ratToInf {n} [Fintype n] (e : n → _) :
   ((realFrameGram (S.ratToInf γ v)).submatrix e e).det = (∏ a, delta% S.frameScaleSq v (e a)) * Φ v
@@ -447,7 +450,7 @@ lemma det_submatrix_realFrameGram_ratToInf {n} [Fintype n] (e : n → _) :
 lemma unipCovolume_pos : 0 < S.unipCovolume := div_pos (by bound) S.frameScaleProd_pos
 
 /-- The integer g = q₀q₁ as a unit of the finite adeles of E. -/
-def gIdele : (𝔸f E)ˣ := .map (algebraMap E _).1 (.mk0 S.g (by simp))
+def gIdele : (𝔸f E)ˣ := .map (algebraMap E _).toMonoidHom (.mk0 S.g (by simp))
 
 /-- For u in the finite adelic unitary group, the number ψ_f(−σ(u)/gϖ), where σ(u) sums the
 entries just above the diagonal in the frame block of u. -/
@@ -455,7 +458,7 @@ def unipotentChar (u : S.GFin) := S.selfDualChar (S.gIdele⁻¹ * simpleRootSum 
 
 /-- The element s of Gq agrees: integral u, u' ∈ 𝐔 with ū s = s ū' have the same value of
 `Filling.unipotentChar`. -/
-def Agrees := ∀ u u', u.1 ∈ besselU → u'.1 ∈ besselU → S.reduction u * s = s * S.reduction u' →
+def Agrees := ∀ u u', u.val ∈ besselU → u'.val ∈ besselU → S.reduction u * s = s * S.reduction u' →
   S.unipotentChar u = S.unipotentChar u'
 
 /-- A set T of rational elements is stable if u⁻¹γu' ∈ T for all γ ∈ T and all rational points

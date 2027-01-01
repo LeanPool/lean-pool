@@ -189,7 +189,7 @@ private theorem lintegral_iSup_sq_drift_step_le
   calc ∫⁻ ω, (⨆ m : ℕ, (‖dyadicRunMax D T m ω‖₊ : ℝ≥0∞)) ^ 2 ∂P
       ≤ ∫⁻ ω, (‖∫ s in Set.Icc (0 : ℝ) T,
           |b₂ p ω s - b₁ p ω s| ∂volume‖₊ : ℝ≥0∞) ^ 2 ∂P :=
-        MeasureTheory.lintegral_mono_ae (hptw.mono fun ω h => pow_le_pow_left' h 2)
+        MeasureTheory.lintegral_mono_ae (hptw.mono fun ω h => pow_le_pow_left h 2)
     _ ≤ ENNReal.ofReal T * ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
           (‖|b₂ p ω s - b₁ p ω s|‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P :=
         LevyStochCalc.Ito.Picard.lintegral_sq_setIntegral_le
@@ -282,7 +282,7 @@ theorem lintegral_iSup_sq_norm_version_sub_le
     calc ∫⁻ ω, (⨆ t : Set.Icc (0 : ℝ) T, (‖Y (t : ℝ) ω - X (t : ℝ) ω‖₊ : ℝ≥0∞)) ^ 2 ∂P
         ≤ ∫⁻ ω, ((n : ℝ≥0∞) ^ 2 * ∑ p : Fin n, (S p ω) ^ 2) ∂P := by
           refine MeasureTheory.lintegral_mono fun ω => ?_
-          refine le_trans (pow_le_pow_left' (hdom ω) 2) ?_
+          refine le_trans (pow_le_pow_left (hdom ω) 2) ?_
           simpa using sq_sum_le_card_sq_mul (Finset.univ : Finset (Fin n)) fun p => S p ω
       _ = (n : ℝ≥0∞) ^ 2 * ∑ p : Fin n, ∫⁻ ω, (S p ω) ^ 2 ∂P := by
           rw [MeasureTheory.lintegral_const_mul' _ _ (by finiteness),
@@ -320,7 +320,7 @@ theorem lintegral_iSup_sq_norm_version_sub_le
         + ⨆ m : ℕ, (‖dyadicRunMax M T m ω‖₊ : ℝ≥0∞) := by
       simp only [hSdef, hcongr]
       exact iSup_dyadicRunMax_add_le D M T ω
-    exact le_trans (pow_le_pow_left' hle 2) (add_sq_le_four_mul _ _)
+    exact le_trans (pow_le_pow_left hle 2) (add_sq_le_four_mul _ _)
   -- the drift part, by Cauchy–Schwarz on the window
   have hΔbfin : ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
       (‖|b₂ p ω s - b₁ p ω s|‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤ := by

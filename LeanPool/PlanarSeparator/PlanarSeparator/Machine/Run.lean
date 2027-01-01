@@ -215,7 +215,7 @@ theorem setup_exec :
   have h1 : P.data.getD 1 0 = m := hIn.m_eq
   have hr : ∀ r, initConfig.nreg r = 0 := fun _ => rfl
   unfold setup
-  exec_block
+  exec_known_block
   all_goals try (config_simp; (try simp only [hr, h0, h1]); omega)
   refine ⟨by omega, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, rfl, rfl⟩

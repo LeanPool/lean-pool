@@ -61,7 +61,7 @@ private def
 
 private theorem Elliptic.HigherHomology.surfaceMappingTorusHomeomorph_comp_fibreIntoSurface
     (j : Elliptic.Kind) (p : Elliptic.FixedPeriod j) :
-    (surfaceMappingTorusHomeomorph j p :
+    ((surfaceMappingTorusHomeomorph j p).toContinuousMap :
             C(Elliptic.Surface j p j.twist (Elliptic.mainTwist_admissible j),
               mappingTorusModel j)).comp
         (fibreIntoSurface j p) =
@@ -95,8 +95,8 @@ private theorem Elliptic.HigherHomology.surfaceMappingTorusHomology_fibre (j : E
 
 private def Elliptic.HigherHomology.mappingTorusProductCover (j : Elliptic.Kind) :
     C(MappingTorus.Circle × PeriodTorusHigherHomology.ProductTorus 3, mappingTorusModel j) :=
-  (MappingTorusQuotient.mappingTorusHomeomorph j.order (fibreTorusHomeomorph j)
-          (fibreTorusHomeomorph_pow_order j) :
+  ((MappingTorusQuotient.mappingTorusHomeomorph j.order (fibreTorusHomeomorph j)
+          (fibreTorusHomeomorph_pow_order j)).toContinuousMap :
         C(surfaceProductQuotient j, mappingTorusModel j)).comp
     ⟨MappingTorusQuotient.project j.order (fibreTorusHomeomorph j)
         (fibreTorusHomeomorph_pow_order j),
@@ -106,12 +106,12 @@ private def Elliptic.HigherHomology.mappingTorusProductCover (j : Elliptic.Kind)
 private theorem
     Elliptic.HigherHomology.surfaceMappingTorusHomeomorph_comp_periodCover (j : Elliptic.Kind)
     (p : Elliptic.FixedPeriod j) :
-    (surfaceMappingTorusHomeomorph j p :
+    ((surfaceMappingTorusHomeomorph j p).toContinuousMap :
             C(Elliptic.Surface j p j.twist (Elliptic.mainTwist_admissible j),
               mappingTorusModel j)).comp
         (periodCover j p j.twist (Elliptic.mainTwist_admissible j)) =
       (mappingTorusProductCover j).comp
-        (splitPeriodTorusHomeomorph j p.val :
+        ((splitPeriodTorusHomeomorph j p.val).toContinuousMap :
           C(p.val.Torus, MappingTorus.Circle × PeriodTorusHigherHomology.ProductTorus 3)) :=
   rfl
 
@@ -561,7 +561,7 @@ private theorem Elliptic.HigherHomology.fibreHomologyMonodromy_zero (j : Ellipti
   apply torusH0Coordinates.injective
   exact
     PeriodTorusHigherHomology.connectedHomologyZeroEquiv_natural
-      (fibreTorusHomeomorph j :
+      ((fibreTorusHomeomorph j).toContinuousMap :
         C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
       a
 

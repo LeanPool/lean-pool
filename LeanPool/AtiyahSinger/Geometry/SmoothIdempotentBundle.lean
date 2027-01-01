@@ -161,20 +161,20 @@ theorem nonempty_smoothComplexBundleAtlas
         rw [continuousOn_iff_continuous_domRestrict]
         let base : (π Unit (fun x ↦ p.fiber x) ⁻¹' U x₀) → U x₀ :=
           fun z ↦ ⟨z.val.proj, z.property⟩
-        have hbaseU : Continuous base := (hbase.comp continuous_subtype_val).subtype_mk _
+        have hbaseU : Continuous base := (hbase.comp continuous_subtypeVal).subtype_mk _
         have hLc : Continuous (fun x : U x₀ ↦ L x₀ x.val) :=
           (continuousOn_iff_continuous_domRestrict.mp (hL x₀).continuousOn)
-        apply (hbase.comp continuous_subtype_val).prodMk
+        apply (hbase.comp continuous_subtypeVal).prodMk
         apply Continuous.subtype_mk
         exact continuous_const.matrix_mulVec
-          ((hLc.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtype_val))
+          ((hLc.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtypeVal))
       continuousOn_invFun := by
         apply Continuous.continuousOn
         apply continuous_induced_rng.mpr
         exact continuous_fst.prodMk
           ((hA.continuous.comp continuous_fst).matrix_mulVec
             (((hT x₀).continuous.comp continuous_fst).matrix_mulVec
-              (continuous_subtype_val.comp continuous_snd))) }
+              (continuous_subtypeVal.comp continuous_snd))) }
   let c (x₀ : M) : p.fiber x₀ ≃L[ℂ]
       (Fin (Module.finrank ℂ (p.fiber x₀)) → ℂ) :=
     (Module.finBasis ℂ (p.fiber x₀)).equivFun.toContinuousLinearEquiv

@@ -1047,8 +1047,17 @@ local elab "reduceBellmanPolynomial" : conv => Lean.Elab.Tactic.withMainContext 
     (← bellmanReductionDepth prepare expression) expression
   Lean.Elab.Tactic.Conv.updateLhs value proof
 
+-- Transport the Boolean check after the chart has been reduced to explicit coefficients.
+private theorem allNonnegative3_of_eq {p q : Poly3} (h : p = q)
+    (hq : allNonnegative3 q = true) : allNonnegative3 p = true :=
+  h.symm ▸ hq
+
 local macro "checkStagedBellmanChart" : tactic =>
-  `(tactic| (conv_lhs => { arg 1; reduceBellmanPolynomial }; rfl))
+  `(tactic|
+    (refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+     case reduction =>
+       conv_lhs => reduceBellmanPolynomial
+     case checked => rfl))
 
 -- The kernel decision handles forms that would need to force the source chart.
 local elab "checkBellmanChart" : tactic => Lean.Elab.Tactic.withoutRecover do

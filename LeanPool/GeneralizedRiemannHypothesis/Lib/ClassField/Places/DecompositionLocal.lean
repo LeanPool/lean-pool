@@ -62,32 +62,35 @@ lemma exists_comap_intQpBar_eq (h : A p < 1) : ∃ e, (intQpBar p).comap e = A :
 on K. Then the decomposition group of the place induced by j acts on QBar_p, compatibly with
 j, as the Galois group of QBar_p over K_v. -/
 lemma nonempty_isCompletionEmb_of_isPadicAt (H : IsPadicAt v p A j) :
-  Nonempty (IsCompletionEmb v p Γ A j) := have := continuousSMul_of_algebraMap _ _ H.1
-  let C := a.2.fieldRange.toIntermediateField
+  Nonempty (IsCompletionEmb v p Γ A j) := have := continuousSMul_of_algebraMap _ _ H.continuous
+  let C := a.algebraMap.fieldRange.toIntermediateField
     (a.linearMap.range.isClosed_of_finiteDimensional.closure_eq.le <|
-    padic_mem_topologicalClosure a.2.fieldRange ·)
-  (exists_inducesPlace K Γ H.3).rec fun J ⟨⟨_, e⟩, o, r⟩ ↦ let := compHom ..
+    padic_mem_topologicalClosure a.algebraMap.fieldRange ·)
+  (exists_inducesPlace K Γ H.comap_eq).rec fun J ⟨⟨_, e⟩, o, r⟩ ↦ let := compHom ..
     ⟨{ this, H, isGalois_iff_isGalois_bot.1 (.tower_top_intermediateField C),
       isLocalGalois_localFieldOf o
       with commutes.1 g y _ := by simpa [a.smul_def] using .inl ((v.denseRange_algebraMap K).eq
-            (by simp [← H.4, e]) (H.1.const_smul _) ..), dvr := H.2 ▸ inferInstance
-           finite_residue := H.2 ▸ inferInstance, isInvariant.1 _ h :=
+            (by simp [← H.map_algebraMap, e]) (H.continuous.const_smul _) ..),
+            dvr := H.valRingBelow_eq ▸ inferInstance
+           finite_residue := H.valRingBelow_eq ▸ inferInstance, isInvariant.1 _ h :=
              (fixedFieldOf_fixingSubgroup C).le fun ⟨g, G⟩ ↦
-             ((r g).2 (H.4 · ▸ G ⟨_, _, rfl⟩)).rec (by bound), equivariant := (symm ∘' e ·) }⟩
+             ((r g).2 (H.map_algebraMap · ▸ G ⟨_, _, rfl⟩)).rec (by
+                 bound), equivariant := (symm ∘' e ·) }⟩
 
 lemma IsPadicAt.residueCard_eq (H : IsPadicAt v p A j) : _root_.GRH.residueCard (LocField v)
-  (intQpBar p) = v.q := by rw! [_root_.GRH.residueCard, H.2]; apply card_ResField
+  (intQpBar p) = v.q := by rw! [_root_.GRH.residueCard, H.valRingBelow_eq]; apply card_ResField
 
 lemma IsPadicAt.isUniformiser_iff {π : LocField v} (H : IsPadicAt v p A j) :
   IsUniformiser (intQpBar p) π ↔ Valued.v π = .exp (-1) :=
-  isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring ..).2 H.2) ⟨_, v_uniformizer _⟩
+  isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring ..).2 H.valRingBelow_eq) ⟨_,
+      v_uniformizer _⟩
 
 /-- If the valuation subring A of an algebraic closure Ω of the number field K lies over v,
 there are a prime p, a continuous embedding K_v → ℚBar_p and an equivariant K-embedding Ω →
 ℚBar_p inducing A, the decomposition group acting as Gal(ℚBar_p/K_v) (`IsCompletionEmb`). -/
 lemma IsPlaceOver.exists_isCompletionEmb (h : IsPlaceOver A v) :
     ∃ p f a j, Nonempty (IsCompletionEmb (f := f) (a := a) v p Γ A j) := by
-  choose p _ _ l P using v.1.exists_prime_and_absNorm_eq_pow
+  choose p _ _ l P using v.asIdeal.exists_prime_and_absNorm_eq_pow
   have := mk P.1; obtain ⟨j, rfl⟩ := exists_comap_intQpBar_eq (h.valuation_natCast_lt_one_iff.2 l)
   obtain ⟨φ, a, b, c⟩ := (isPlaceOver_placeOfEmb j).unique h ▸ exists_placeOfEmb_extension _
   algebraize [φ]
@@ -129,25 +132,27 @@ include h
 absolute Galois group of the henselian local field F, whose residue field has N v elements,
 and uniformisers of K at v remain uniformisers in F. -/
 lemma decompGroup_spec : IsLocalGalois (decompGroup Γ A) (fixedFieldOf (decompGroup Γ A)) A ∧
-  residueCard (fixedFieldOf (decompGroup Γ A)) A = v.q ∧ ∀ {π : Kˣ}, IsUniformiser A π.1 →
-  IsUniformiser A (π.map (algebraMap K (fixedFieldOf (decompGroup Γ A))).1).1 := by
+  residueCard (fixedFieldOf (decompGroup Γ A)) A = v.q ∧ ∀ {π : Kˣ}, IsUniformiser A π.val →
+  IsUniformiser A (π.map (algebraMap K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := by
   let ⟨p, _, _, j, ⟨F⟩⟩ := h.exists_isCompletionEmb Γ
   let φ := comp F.ringEquivFixedPoints.symm.toRingHom (j.restrict (fixedFieldOf (decompGroup Γ A)) _
-    fun _ e ↦ (by simp [← F.4, e ·]))
+    fun _ e ↦ (by simp [← F.equivariant, e ·]))
   have c x : φ (Algebra.cast x) = _ := RingHom.injective _ (.trans (by aesop) (F.map_algebraMap x))
-  obtain ⟨O⟩ := (by ext; simpa [← F.comap_eq, φ] using! congr(φ _ ∈ $F.valRingBelow_eq) :
+  obtain ⟨O⟩ := (by ext; simpa [← F.comap_eq, φ] using! congr(φ _ ∈ $(F.valRingBelow_eq)) :
     valRingBelow _ A =
     (Valued.v.comap φ).valuationSubring), (⟨(v.valuation_exists_uniformizer K).imp'
     Algebra.cast (by simp_all [v_algebraMap_eq_valuation])⟩ : (Valued.v.comap φ).IsNontrivial)
   have s : ((residue _).comp (φ.restrict _ _ O.le) ·).Surjective := (algebraMap_ResField_surjective
     v).forall.2 (⟨⟨_, algebraMap_ringOfIntegers_mem _ ·⟩, congr(residue _ ⟨$(c _), _⟩)⟩)
-  have q := ker_eq_maximalIdeal _ s ▸ (quotientKerEquivOfSurjective s).1
-  use ⟨(·.2), O ▸ inferInstance, .of_equiv _ q.symm⟩, card_ResField v ▸ Nat.card_congr
+  have q := ker_eq_maximalIdeal _ s ▸ (quotientKerEquivOfSurjective s).toEquiv
+  use ⟨(·.property), O ▸ inferInstance, .of_equiv _ q.symm⟩, card_ResField v ▸ Nat.card_congr
     q, by simp; grind [isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring ..).2 O),
     v_algebraMap_eq_valuation, comap_apply, isUniformiser_iff]
 
 lemma exists_uniformiser : ∃ π : Kˣ, v.valuation K π = exp (-1) ∧ IsUniformiser A (π.map (algebraMap
-  K (fixedFieldOf (decompGroup Γ A))).1).1 := have ⟨π, e⟩ := v.valuation_exists_uniformizer K
+  K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val :=
+  have ⟨π, e⟩ :=
+    v.valuation_exists_uniformizer K
   ⟨mk0 π (by grind [exp_pos]), e, (h.decompGroup_spec Γ).2.2 (h.isUniformiser_iff.2 e)⟩
 
 lemma ordRat_fixedFieldOf_decompGroup : ordRat (fixedFieldOf (decompGroup Γ A)) A =
@@ -177,7 +182,8 @@ lemma ordRat_ofBase (x : Kˣ) : ordRat K A (ofBase Γ Ω (.ofMul x)) = -(v.valua
 equals that of x at A. -/
 lemma ordRat_smul (g : Γ) x : ordRat K (g • A) (unitsRep g x) = ordRat K A x :=
   (h.exists_uniformiser Γ).rec fun π _ ↦ eq_of_forall_le_iff
-  fun q ↦ by simpa [(ofBase Γ Ω _).2 g, ordRat_ofBase (v := v), smul, *, pos, ← den_mul_eq_num]
+  fun q ↦ by simpa [(ofBase Γ Ω _).property g, ordRat_ofBase (v := v), smul, *, pos,
+      ← den_mul_eq_num]
   using ((h.smul g).ordRat_nonneg_iff (unitsRep g _)).trans (.trans A.smul_mem_pointwise_smul_iff
   (h.ordRat_nonneg_iff (q.den • x - q.num • ofBase Γ Ω (.ofMul π))).symm)
 
@@ -191,17 +197,19 @@ q_v, ord_L = ord_K. -/
 lemma ramification_in_tower (U : Subgroup Γ) [O :
   Fact U.IsOpen] {L} [Field L] [EmbeddedNumberField L]
   [IsProGalois U L Ω] [Algebra K L] [IsScalarTower K L Ω] {w : FinPlace L} (h' : IsPlaceOver A w) :
-  let e := w.1.ramificationIdx (𝓞 K); (decompGroup Γ A ≤ U → w.q = v.q ∧ ordRat L A = ordRat K A) ∧
-  (inertiaGroup Γ A ≤ U → e = 1) ∧ U.relIndex (decompGroup Γ A) = e * w.1.inertiaDeg (𝓞 K) := by
+  let e := w.asIdeal.ramificationIdx (𝓞 K); (decompGroup Γ A ≤ U → w.q = v.q ∧ ordRat L A =
+      ordRat K A) ∧
+  (inertiaGroup Γ A ≤ U → e = 1) ∧ U.relIndex (decompGroup Γ A) = e *
+      w.asIdeal.inertiaDeg (𝓞 K) := by
   obtain ⟨⟨G, ⟨a⟩⟩, ⟨π⟩⟩ := h.decompGroup_spec Γ, h.exists_uniformiser Γ,
-    LiesOver.mk congr($(h.unique h'.isPlaceOver_below).1)
-  obtain ⟨_, _, ⟨⟨n, ⟨q⟩⟩⟩⟩ := (G.of_finite (id ⟨U.subgroupOf _, O.1.preimage_val⟩)).2.1
+    LiesOver.mk congr($(h.unique h'.isPlaceOver_below).asIdeal)
+  obtain ⟨_, _, ⟨⟨n, ⟨q⟩⟩⟩⟩ := (G.of_finite (id ⟨U.subgroupOf _, O.out.preimage_val⟩)).2.1
   erw [← (fixedFieldOf (U.subgroupOf _)).copy_eq (fixedFieldOf (decompGroup U A)) (by aesop), a,
     (h'.decompGroup_spec U).2.1, FinPlace.q,
     h.ordRat_fixedFieldOf_decompGroup Γ, h'.ordRat_fixedFieldOf_decompGroup U,
-    ← absNorm_pow_inertiaDeg v.1, Nat.pow_right_inj v.one_lt_q] at *
-  cases by simpa [*, h.ordRat_ofBase, ← v.valuation_liesOver L, ramificationIdx'_eq_ramificationIdx,
-    v.3] using (congrArg _ (ext (u := (ofBase Γ Ω (.ofMul π)).1)
+    ← absNorm_pow_inertiaDeg v.asIdeal, Nat.pow_right_inj v.one_lt_q] at *
+  cases by simpa [*, h.ordRat_ofBase, ← v.valuation_liesOver L, v.ne_bot]
+    using (congrArg _ (ext (u := (ofBase Γ Ω (.ofMul π)).val)
       (IsScalarTower.algebraMap_apply ..))).trans (h'.ordRat_ofBase (Γ := U) (π.map _))
   exact ⟨(by simp_all [U.subgroupOf_eq_top.2 ·]), q ▸ by tauto⟩
 

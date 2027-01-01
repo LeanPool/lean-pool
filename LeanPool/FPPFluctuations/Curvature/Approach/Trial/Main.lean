@@ -133,19 +133,15 @@ private theorem trial_walk_exists (μ : PtNorm 1) (t : ℝ) {L : ℕ} {a b y w :
 
 /-- The layered trial estimate (pl:3844–3849), conditional on the published free trial,
 layer repair, interval frequency, and scale growth estimates. -/
-theorem layered_trial_of_useful_of_inputs
-    (h_profile_trial_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-          (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a : ℤ, ∀ h : ℝ,
-            ENNReal.ofReal c ≤ P {ω |
-              (stripTime a (a + s) ω (vtx a (round (t * a + h))) (vtx (a + s) (round (t * (a + s) +
-              h)))).toReal -
-                tangentLine μ t (deriv (slopeCost μ) t)
-                  (vtx (a + s) (round (t * (a + s) + h)) - vtx a (round (t * a + h))) <
-                -(c * scaleR μ s t)}) ∧
-          ∀ R : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a : ℤ,
-            ∀ h : ℝ, ∀ x y : Vertex 1, |x.1 - a| ≤ R → |x.2 0 - round (t * a + h)| ≤ R →
+theorem layered_trial_of_useful_of_inputs (h_profile_trial_of_useful : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ), (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,
+    ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a : ℤ, ∀ h : ℝ, ENNReal.ofReal c ≤ P {ω | (stripTime
+    a (a + s) ω (vtx a (round (t * a + h))) (vtx (a + s) (round (t * (a + s) + h)))).toReal -
+    tangentLine μ t (deriv (slopeCost μ) t)
+    (vtx (a + s) (round (t * (a + s) + h)) - vtx a (round (t * a + h))) < -(c * scaleR μ s t)}) ∧
+    ∀ R : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a : ℤ, ∀ h : ℝ, ∀
+    x y : Vertex 1, |x.1 - a| ≤ R → |x.2 0 - round (t * a + h)| ≤ R →
               |y.1 - (a + s)| ≤ R → |y.2 0 - round (t * (a + s) + h)| ≤ R →
               ENNReal.ofReal c ≤ P {ω | (passageTime ω x y : ℝ) -
                 tangentLine μ t (deriv (slopeCost μ) t) (y - x) < -(c * scaleR μ s t)})
@@ -164,41 +160,31 @@ theorem layered_trial_of_useful_of_inputs
                   layeredTime (k ^ 19) i j ω y w} ≤
                 ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))))
     (h_intervalZ_tail_and_freq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-          ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
-          ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
-            (∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
-              ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 :
-              ℝ)) → ∀ h : ℝ,
-                Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧
-                (∀ ω ω' : Config 1, (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e)
-                →
-                    ω e = ω' e) →
-                  intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω =
-                    intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
-                ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε
-                Cε ω} ≤
-                  ENNReal.ofReal (C * Real.exp (-c * s ^ κ))) ∧
-            ∀ lam : ℝ, 0 < lam → ∀ lam₁ lam₂ : ℝ, 0 < lam₁ → lam₁ < lam₂ → lam₂ < 1 / 20 →
-              ∀ δ₀ D : ℝ, 0 < δ₀ → 0 < D → ∃ Z C : ℝ, 1 ≤ Z ∧ 0 < C ∧ ∃ k₀ : ℕ,
-                ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
-                  P {ω | ∃ i₀ y₀ : ℤ, |i₀ * ((k : ℤ) ^ 19)| ≤ (k ^ 20 : ℤ) ^ 3 ∧ |y₀| ≤ (k ^ 20 : ℤ)
-                  ^ 3 ∧
-                    δ₀ * (radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).card <
-                      (((radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).filter fun j =>
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
+        (_hμ : IsTimeConstant P μ), ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧ ∀ ε : ℝ,
+        0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε → (∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0
+        < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ a b : ℤ, a < b →
+        ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) → ∀ h : ℝ,
+        Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧ (∀ ω ω' : Config 1,
+        (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e) → ω e = ω' e) → intervalZ
+        μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω = intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
+        ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω}
+        ≤ ENNReal.ofReal (C * Real.exp (-c * s ^ κ))) ∧ ∀ lam : ℝ, 0 < lam → ∀ lam₁ lam₂ : ℝ, 0 <
+        lam₁ → lam₁ < lam₂ → lam₂ < 1 / 20 → ∀ δ₀ D : ℝ, 0 < δ₀ → 0 < D → ∃ Z C : ℝ, 1 ≤ Z ∧ 0 < C
+        ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → P {ω | ∃ i₀ y₀ : ℤ, |i₀ *
+        ((k : ℤ) ^ 19)| ≤ (k ^ 20 : ℤ) ^ 3 ∧ |y₀| ≤ (k ^ 20 : ℤ) ^ 3 ∧ δ₀ *
+        (radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).card <
+        (((radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).filter fun j =>
                         ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 *
                         ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)))
                           c₁ uStar ε Cε lam i₀ ((2 : ℝ) ^ j * (k ^ 19)) ω).card : ℝ)} ≤
                     ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)))
     (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights
-          P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+          P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
           ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
-            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧ c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -280,8 +266,7 @@ theorem layered_trial_of_useful_of_inputs
     exact one_le_pow₀ hQ1
   -- The repair cost grows at most quadratically in k, while Q grows at least quartically.
   have hbudget : E ≤ (η / 4) * Q := by
-    have hquad : 16 * Cr ≤ (k : ℝ) ^ 2 * (η * g) :=
-      (div_le_iff₀ (mul_pos hη hg)).mp (hks k hks')
+    have hquad : 16 * Cr ≤ (k : ℝ) ^ 2 * (η * g) := (div_le_iff₀ (mul_pos hη hg)).mp (hks k hks')
     calc
       E ≤ Cr * (4 * (k : ℝ) ^ 2) := by
         dsimp [E]

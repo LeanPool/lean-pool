@@ -3,8 +3,14 @@
 The build job records the input hash from each planned module's Lake
 trace. The publisher requires the expected stages and checks that each
 expected module has an archive in its shard's map. It only accepts
-regular files named by valid mappings. Stages must agree on shared
-mappings and bytes, and each artifact must match its Lake content hash.
+regular files named by valid mappings, and each artifact must match its
+Lake content hash. Files of one name must hold the same bytes in every stage.
+
+A stage also maps what its projects import from another stage's projects. If
+the two compiled such a module to different bytes, the stage that was planned
+to build it decides. Modules compiled against the other copy are then not found
+by a build; the next publication replaces them. Stages must agree on everything
+that no stage was planned to build, such as the linter plugin.
 
 Usage:
     merge-lake-cache-stages.py record STAGE --trace-root TRACE_ROOT MODULE ...
@@ -231,7 +237,8 @@ def collect(
     )
     rows: dict[str, str] = {}
     sources: dict[str, Path] = {}
-    input_hashes: set[str] = set()
+    planned: dict[str, str] = {}
+    disputed: set[str] = set()
     for shard, expected in sorted(plan.items()):
         stage = stages / shard
         if stage.is_symlink() or not stage.is_dir():
@@ -239,18 +246,27 @@ def collect(
         stage_rows = read_stage(stage)
         recorded = read_object(stage / MODULES_NAME)
         inputs = check_module_rows(stage, recorded, expected, stage_rows)
-        if inputs & input_hashes:
+        if inputs & planned.keys():
             raise StageError(f"{stage}: stages reuse a module input hash")
-        input_hashes.update(inputs)
+        planned |= {input_hash: stage_rows[input_hash] for input_hash in inputs}
         check_files(stage, set(stage_rows.values()))
         for input_hash, artifact in stage_rows.items():
             if rows.setdefault(input_hash, artifact) != artifact:
-                raise StageError(f"shards disagree on the outputs of {input_hash}")
+                disputed.add(input_hash)
             path = stage / artifact
             source = sources.setdefault(artifact, path)
             if source != path and digest(source) != digest(path):
                 raise StageError(f"shards hold different bytes for {artifact}")
-    return rows, sources
+    if unplanned := sorted(disputed - planned.keys()):
+        raise StageError(f"shards disagree on the outputs of {unplanned[:5]}")
+    if disputed:
+        print(
+            f"::warning::{len(disputed)} modules were compiled to different bytes in "
+            "two shards; the copies of the shards planned to build them are published."
+        )
+    rows |= planned
+    published = set(rows.values())
+    return rows, {name: path for name, path in sources.items() if name in published}
 
 
 def merge(stages: Path, output: Path, plan_path: Path, lean: str = "lean") -> int:

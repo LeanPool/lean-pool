@@ -207,12 +207,12 @@ theorem exists_clauseOne_final_one (d : ℕ) (dimension : 2 ≤ d) :
       refine isUglyJEstimate_mono_E2 hC0.le (Real.rpow_nonneg (by norm_num) _)
         (hae j n hnj) ?_
       exact hugly M m L m E omega (s : ℝ) (annularLambdaConstant d Ccg) C
-        (hSall m) le_rfl hL s.2 hs14 hsg hmem.2 hCl (hlam omega hmem) hsignlow
+        (hSall m) le_rfl hL s.property hs14 hsg hmem.2 hCl (hlam omega hmem) hsignlow
         hCconst j n hjm hnj
     · -- the transposed leg: the field leg at the negated sample
       intro j n hjm hnj
       have hraw := hugly M m L m E (Cutoff.negateCutoffSample omega) (s : ℝ)
-        (annularLambdaConstant d Ccg) C (hSall m) le_rfl hL s.2 hs14 hsg
+        (annularLambdaConstant d Ccg) C (hSall m) le_rfl hL s.property hs14 hsg
         (hmemN omega hmem).2 hCl
         (hlam (Cutoff.negateCutoffSample omega) (hmemN omega hmem)) hsignlow
         hCconst j n hjm hnj

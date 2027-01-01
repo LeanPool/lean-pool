@@ -25,7 +25,7 @@ theorem restricted_model_lower_from_two_e19 {N : ℕ} (ho : Odd N) (hn : 2 * 10 
   have hp : 0 < (N : ℝ) := lt_of_lt_of_le (by norm_num) hn'
   have hL : 44 ≤ Real.log N := by
     apply (Real.le_log_iff_exp_le hp).mpr
-    calc Real.exp 44 = Real.exp 1 ^ 44 := by rw [← Real.exp_nat_mul]; norm_num
+    calc Real.exp 44 = Real.exp 1 ^ 44 := by rw [← Real.exp_natCast_mul]; norm_num
          _ ≤ (2.7182818286 : ℝ) ^ 44 := pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le _
          _ ≤ 2 * 10 ^ 19 := by norm_num
          _ ≤ _ := hn'

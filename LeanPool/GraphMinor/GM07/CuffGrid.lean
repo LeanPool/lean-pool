@@ -695,6 +695,90 @@ private theorem outer_disc_hit_pulls_back_to_boundary
   by_contra hb
   exact hnotΔ (hτint (hGiU hy).1 hb) h
 
+private theorem exists_disc_grid_aux [T2Space S] [T2Space T] [ConnectedSpace S] (j : S → T)
+    (hcj : IsClosedEmbedding j) (G : Drawing S) (D₁ Δ₂ : Set T) (r s : ℕ) (hii' : Injective j)
+    (E : Set T) {R : Type} [TopologicalSpace R] [T2Space R] (hRc : IsClosedSurface R)
+    (hRs : IsSphere R) (τ : T → R) (hD₁E : D₁ ⊆ E) (hκi : InjOn (τ ∘ j) (j ⁻¹' E)) (Γ : Drawing R)
+    (θ : R → S) (hθc : ContinuousOn θ (τ ∘ j '' j ⁻¹' E)) (hθl : LeftInvOn θ (τ ∘ j) (j ⁻¹' E))
+    (ρ : R → T) (hρl : LeftInvOn ρ τ E) (hD₁' : IsClosedDisc (τ '' D₁)) (D₂' : Set R)
+    (hD₂' : IsClosedDisc D₂') (hd : Disjoint (τ '' D₁) D₂') (hU₁ : Γ.U ∩ τ '' D₁ ⊆ Γ.V)
+    (hi₁ : Disjoint Γ.U (discInt (τ '' D₁))) (hU₂ : Γ.U ∩ D₂' ⊆ Γ.V)
+    (hi₂ : Disjoint Γ.U (discInt D₂'))
+    (hhi : ∀ (B : Set R), IsClosedDisc B → τ '' D₁ ⊆ B → Disjoint (discInt D₂') B → discBd B ∩ Γ.U ⊆
+      Γ.V → r ≤ (discBd B ∩ Γ.U).ncard)
+    (hhii : ∀ (L : Set R) (u v : R), IsLineWithEnds L u v → u ∈ discBd (τ '' D₁) → v ∈ discBd D₂' →
+      L ∩ Γ.U ⊆ Γ.V → Disjoint L (discInt (τ '' D₁)) → Disjoint L (discInt D₂') → s ≤ (L ∩
+      Γ.V).ncard) :
+    let A : Set T := Δ₂ \ discInt D₁
+    let Gi : Drawing S := G.span (j ⁻¹' A) {e | j '' e ⊆ A}
+    Gi.E = {e | j '' e ⊆ A} ∩ G.E →
+    Gi.V ⊆ G.V ∩ j ⁻¹' A →
+    Gi.U ⊆ j ⁻¹' A →
+    Gi.U ⊆ j ⁻¹' E →
+    Γ.U = τ ∘ j '' Gi.U →
+    Γ.V = τ ∘ j '' Gi.V →
+    Γ.E = image (τ ∘ j) '' Gi.E →
+    let κ : S → R := τ ∘ j
+    let Δ' : Set R := τ '' Δ₂
+    (∀ {y : S}, y ∈ Gi.U → κ y ∈ τ '' D₁ → j y ∈ discBd D₁) →
+    (∀ {y : S}, y ∈ Gi.U → κ y ∈ D₂' → j y ∈ discBd Δ₂) →
+    (∀ {B : Set R}, Disjoint (discInt D₂') B → B ⊆ Δ') →
+    (∀ {B : Set R}, B ⊆ Δ' → ρ '' B ⊆ Δ₂) →
+    (∀ {B : Set R}, B ⊆ Δ' → ContinuousOn ρ B) →
+    (∀ {B : Set R}, B ⊆ Δ' → InjOn ρ B) →
+    ∃ (P : Fin r → Drawing S) (u : Fin r → S) (v : Fin r → S) (B : Fin s → Drawing S) (E : Fin s →
+      Set T), (∀ (i : Fin r), (P i).IsSubdrawing G ∧ j (u i) ∈ discBd D₁ ∧ j (v i) ∈ discBd Δ₂ ∧ (P
+      i).IsPathBetween (u i) (v i) ∧ j '' (P i).U ⊆ Δ₂ \ discInt D₁) ∧ (∀ (i i' : Fin r), i ≠ i' →
+      Disjoint (P i).V (P i').V) ∧ (∀ (l : Fin s), (B l).IsSubdrawing G ∧ (B l).IsCircuit ∧
+      IsClosedDisc (E l) ∧ discBd (E l) = j '' (B l).U ∧ D₁ ⊆ E l ∧ E l ⊆ Δ₂) ∧ (∀ (l l' : Fin s), l
+      ≤ l' → E l ⊆ E l') ∧ (∀ (l l' : Fin s), l ≠ l' → Disjoint (B l).V (B l').V) ∧ ∀ (i : Fin r) (l
+      : Fin s), ∃ (Q : Drawing S) (x : S) (y : S), Q.IsSubdrawing G ∧ Q.U = (P i).U ∩ (B l).U ∧ Q.V
+      = (P i).V ∩ (B l).V ∧ Q.IsPathBetween x y := by
+  classical
+  intro A Gi hGiE hGiV hGiU hGiK hΓU hΓV hΓE κ Δ' hκD₁ hκD₂ hA₁ hρin hρcon hρinj
+  obtain ⟨p₁, hp₁⟩ := hD₁'.nonempty_discInt
+  obtain ⟨p₂, hp₂⟩ := hD₂'.nonempty_discInt
+  have : CompactSpace R := hRc.1
+  have : ConnectedSpace R := by
+    obtain ⟨e⟩ := hRs
+    exact e.symm.surjective.connectedSpace e.symm.continuous
+  obtain ⟨P', u', v', B', E', hP, hPd, hB, hEm, hBd, hQ⟩ := exists_cylinder_grid hRc hRs Γ hD₁'
+    hD₂' hd hU₁ hi₁ hU₂ hi₂ hp₁ hp₂ hhi hhii
+  have hθκ : ∀ {x}, x ∈ Gi.U → θ (κ x) = x := fun {x} hx => hθl (hGiK hx)
+  have hΓK : Γ.U ⊆ κ '' (j ⁻¹' E) := by
+    rw [hΓU]
+    exact image_mono hGiK
+  have hκθ : ∀ {y}, y ∈ Γ.U → κ (θ y) = y := fun {y} hy => by
+    rw [hΓU] at hy
+    obtain ⟨x, hx, rfl⟩ := hy
+    rw [hθκ hx]
+  have hpull : ∀ D' : Drawing R, D'.IsSubdrawing Γ → D'.U.Nonempty → ∃ D : Drawing S,
+    D.IsSubdrawing G ∧ κ '' D.U = D'.U ∧ κ '' D.V = D'.V ∧ D.U ⊆ Gi.U ∧ D.U = θ '' D'.U ∧ D.V
+      = θ '' D'.V ∧ D.E = image θ '' D'.E := fun D' hD' hne => by
+    exact pull_subdrawing_from_grid (S := S) (T := T) (j := j) (G := G) E R τ A hGiE hGiV Γ hΓU
+      hΓV hΓE  θ hθc hθκ hΓK hκθ D' hD' hne
+  have hnonU : ∀ {X : Drawing R} {a b : R}, X.IsPathBetween a b → X.U.Nonempty := fun {X a b} h
+    => by
+    obtain ⟨W, -, hV, -⟩ := h
+    exact ⟨a, X.V_subset_U (by rw [hV]; exact W.start_mem_support)⟩
+  have hthe : ∀ {D' : Drawing R}, D'.IsSubdrawing Γ → InjOn θ D'.U := fun {D'} hD' x hx y hy e => by
+    rw [← hκθ (hD'.U_subset hx), ← hκθ (hD'.U_subset hy), e]
+  have hcthe : ∀ {D' : Drawing R}, D'.IsSubdrawing Γ → ContinuousOn θ D'.U := fun {D'} hD'
+    => hθc.mono (hD'.U_subset.trans hΓK)
+  have hPex : ∀ i, ∃ (D : Drawing S), D.IsSubdrawing G ∧ κ '' D.U = (P' i).U ∧ κ '' D.V = (P' i).V
+    ∧ D.U ⊆ Gi.U ∧ D.IsPathBetween (θ (u' i)) (θ (v' i)) := fun i => by
+    exact pull_grid_paths (S := S) (T := T) (G := G) (D₁ := D₁) (r := r) R τ Gi Γ κ θ D₂' P' u' v'
+      hP hpull hnonU hthe hcthe i
+  choose P hPs hPU hPV hPG hPp using hPex
+  have hBex : ∀ l, ∃ (D : Drawing S), D.IsSubdrawing G ∧ κ '' D.U = (B' l).U ∧ κ '' D.V = (B' l).V
+    ∧ D.U ⊆ Gi.U := fun l => by
+    exact pull_grid_circuits (S := S) (G := G) (s := s) R Gi Γ κ θ p₁ p₂ B' E' hB hpull l
+  choose B hBs hBU hBV hBG using hBex
+  exact transport_disc_grid (S := S) (T := T) (j := j) hcj (G := G) (D₁ := D₁) (Δ₂ := Δ₂) (r :=
+    r) (s := s) hii' E R hRc τ hD₁E  Gi hGiU hκi hGiK Γ hΓV  θ ρ hρl hD₁'  D₂' hD₂' hκD₁
+    hκD₂ hi₁ hi₂ hA₁ hρin hρcon hρinj p₁ hp₁ p₂ hp₂ P' u' v' B' E' hP hPd hB hEm hBd hQ hθκ hκθ
+    hpull hnonU hthe hcthe P hPs hPU hPV hPG hPp B hBs hBU hBV hBG
+
 /-- **The portion between two discs.** Let `D₁` lie strictly inside `Δ₂`, with `G`-normal
 boundaries. If all discs between them have at least `r` vertices on their boundaries, and all lines
 across have at least `s` vertices, then there are `r` paths and `s` circuits between them, with
@@ -877,48 +961,8 @@ theorem exists_disc_grid [T2Space S] [T2Space T] [ConnectedSpace S] (hT : ∀ x 
       := s) hii E R τ hΔ₂E hD₁E  Γ ρ hρl hD₁b  hΔb D₂' hD₂b hτint₁ hnormal hcount hA₁ hρimg
       hρin hρcon hρinj L u v h3 h4 h5 h6 h7 h8
   -- the grid in the sphere
-  obtain ⟨p₁, hp₁⟩ := hD₁'.nonempty_discInt
-  obtain ⟨p₂, hp₂⟩ := hD₂'.nonempty_discInt
-  have : CompactSpace R := hRc.1
-  have : ConnectedSpace R := by
-    obtain ⟨e⟩ := hRs
-    exact e.symm.surjective.connectedSpace e.symm.continuous
-  obtain ⟨P', u', v', B', E', hP, hPd, hB, hEm, hBd, hQ⟩ := exists_cylinder_grid hRc hRs Γ hD₁'
-    hD₂' hd hU₁ hi₁ hU₂ hi₂ hp₁ hp₂ hhi hhii
-  have hθκ : ∀ {x}, x ∈ Gi.U → θ (κ x) = x := fun {x} hx => hθl (hGiK hx)
-  have hΓK : Γ.U ⊆ κ '' (j ⁻¹' E) := by
-    rw [hΓU]
-    exact image_mono hGiK
-  have hκθ : ∀ {y}, y ∈ Γ.U → κ (θ y) = y := fun {y} hy => by
-    rw [hΓU] at hy
-    obtain ⟨x, hx, rfl⟩ := hy
-    rw [hθκ hx]
-  have hpull : ∀ D' : Drawing R, D'.IsSubdrawing Γ → D'.U.Nonempty → ∃ D : Drawing S,
-    D.IsSubdrawing G ∧ κ '' D.U = D'.U ∧ κ '' D.V = D'.V ∧ D.U ⊆ Gi.U ∧ D.U = θ '' D'.U ∧ D.V
-      = θ '' D'.V ∧ D.E = image θ '' D'.E := fun D' hD' hne => by
-    exact pull_subdrawing_from_grid (S := S) (T := T) (j := j) (G := G) E R τ A hGiE hGiV Γ hΓU
-      hΓV hΓE  θ hθc hθκ hΓK hκθ D' hD' hne
-  have hnonU : ∀ {X : Drawing R} {a b : R}, X.IsPathBetween a b → X.U.Nonempty := fun {X a b} h
-    => by
-    obtain ⟨W, -, hV, -⟩ := h
-    exact ⟨a, X.V_subset_U (by rw [hV]; exact W.start_mem_support)⟩
-  have hthe : ∀ {D' : Drawing R}, D'.IsSubdrawing Γ → InjOn θ D'.U := fun {D'} hD' x hx y hy e => by
-    rw [← hκθ (hD'.U_subset hx), ← hκθ (hD'.U_subset hy), e]
-  have hcthe : ∀ {D' : Drawing R}, D'.IsSubdrawing Γ → ContinuousOn θ D'.U := fun {D'} hD'
-    => hθc.mono (hD'.U_subset.trans hΓK)
-  have hPex : ∀ i, ∃ (D : Drawing S), D.IsSubdrawing G ∧ κ '' D.U = (P' i).U ∧ κ '' D.V = (P' i).V
-    ∧ D.U ⊆ Gi.U ∧ D.IsPathBetween (θ (u' i)) (θ (v' i)) := fun i => by
-    exact pull_grid_paths (S := S) (T := T) (G := G) (D₁ := D₁) (r := r) R τ Gi Γ κ θ D₂' P' u' v'
-      hP hpull hnonU hthe hcthe i
-  choose P hPs hPU hPV hPG hPp using hPex
-  have hBex : ∀ l, ∃ (D : Drawing S), D.IsSubdrawing G ∧ κ '' D.U = (B' l).U ∧ κ '' D.V = (B' l).V
-    ∧ D.U ⊆ Gi.U := fun l => by
-    exact pull_grid_circuits (S := S) (G := G) (s := s) R Gi Γ κ θ p₁ p₂ B' E' hB hpull l
-  choose B hBs hBU hBV hBG using hBex
-  exact transport_disc_grid (S := S) (T := T) (j := j) hcj (G := G) (D₁ := D₁) (Δ₂ := Δ₂) (r :=
-    r) (s := s) hii' E R hRc τ hD₁E  Gi hGiU hκi hGiK Γ hΓV  θ ρ hρl hD₁'  D₂' hD₂' hκD₁
-    hκD₂ hi₁ hi₂ hA₁ hρin hρcon hρinj p₁ hp₁ p₂ hp₂ P' u' v' B' E' hP hPd hB hEm hBd hQ hθκ hκθ
-    hpull hnonU hthe hcthe P hPs hPU hPV hPG hPp B hBs hBU hBV hBG
+  exact exists_disc_grid_aux j hcj G D₁ Δ₂ r s hii' E hRc hRs τ hD₁E hκi Γ θ hθc hθl ρ hρl hD₁' D₂'
+    hD₂' hd hU₁ hi₁ hU₂ hi₂ hhi hhii hGiE hGiV hGiU hGiK hΓU hΓV hΓE hκD₁ hκD₂ hA₁ hρin hρcon hρinj
 
 
 end GraphMinor.GM07

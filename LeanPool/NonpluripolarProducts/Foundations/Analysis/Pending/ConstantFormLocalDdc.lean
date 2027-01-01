@@ -41,7 +41,7 @@ theorem localDc_smul_const_form_at {n q : ℕ}
     funext y
     ext v
     simpa only [ContinuousAlternatingMap.compContinuousLinearMap_apply,
-      ContinuousAlternatingMap.smul_apply] using
+      smul_apply] using
       congrArg (fun A : RealForm n (2 * q) => f y • A v) hγ
   have hc : extDeriv (fun _ : ComplexModel n => (γ : RealForm n (2 * q))) x = 0 := by
     ext v

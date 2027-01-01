@@ -288,7 +288,7 @@ lemma Near.close (laws : Laws) {q : Price K (Sites ι r b)} (h : c.Near (q.pull 
     (low : q (scaffold K ι r b).obj ≤
       J ι r b * (baseline (q.pull Sum.inl) + c.price c.T)) (x : Hidden ι r b) :
     q.d (.inr x) (.inl (mark r b x.val)) ≤ r.h^2 * c.allowance := by
-  let i : Cell ι r := ⟨_, cell_box b.pos x.2⟩
+  let i : Cell ι r := ⟨_, cell_box b.pos x.property⟩
   have w : q.width (span b i) ≤ r.h^2 * c.allowance := by
     rw [allowance, mul_add]
     exact (sub_le_iff_le_add'.mp (width_gap laws q low i)).trans

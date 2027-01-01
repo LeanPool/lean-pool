@@ -93,23 +93,23 @@ theorem ratFuncCoefficientAlgHom_inftyValuation (z : RatFunc K) :
 /-- Coefficient extension restricted to the infinity valuation rings. -/
 def ratFuncInfinityIntegersRingHom :
     RatFuncInfinityIntegers K →+* RatFuncInfinityIntegers E where
-  toFun z := ⟨ratFuncCoefficientAlgHom K E z.1, by
-    change RatFunc.inftyValuation E (ratFuncCoefficientAlgHom K E z.1) ≤ 1
-    rw [ratFuncCoefficientAlgHom_inftyValuation K E z.1]
-    exact z.2⟩
+  toFun z := ⟨ratFuncCoefficientAlgHom K E z.val, by
+    change RatFunc.inftyValuation E (ratFuncCoefficientAlgHom K E z.val) ≤ 1
+    rw [ratFuncCoefficientAlgHom_inftyValuation K E z.val]
+    exact z.property⟩
   map_one' := Subtype.ext (map_one (ratFuncCoefficientAlgHom K E))
   map_mul' x y :=
-    Subtype.ext (map_mul (ratFuncCoefficientAlgHom K E) x.1 y.1)
+    Subtype.ext (map_mul (ratFuncCoefficientAlgHom K E) x.val y.val)
   map_zero' := Subtype.ext (map_zero (ratFuncCoefficientAlgHom K E))
   map_add' x y :=
-    Subtype.ext (map_add (ratFuncCoefficientAlgHom K E) x.1 y.1)
+    Subtype.ext (map_add (ratFuncCoefficientAlgHom K E) x.val y.val)
 
 @[simp]
 theorem ratFuncInfinityIntegersRingHom_coe
     (z : RatFuncInfinityIntegers K) :
     ((ratFuncInfinityIntegersRingHom K E z :
         RatFuncInfinityIntegers E) : RatFunc E) =
-      ratFuncCoefficientAlgHom K E z.1 := rfl
+      ratFuncCoefficientAlgHom K E z.val := rfl
 
 theorem ratFuncInfinityIntegersRingHom_injective :
     Function.Injective (ratFuncInfinityIntegersRingHom K E) := by
@@ -128,8 +128,8 @@ noncomputable instance ratFuncInfinityIntegersRingHom_isLocalHom :
     have hx' := (Valuation.Integers.isUnit_iff_valuation_eq_one
       (Valuation.integer.integers (RatFunc.inftyValuation E))).mp hx
     change RatFunc.inftyValuation E
-      (ratFuncCoefficientAlgHom K E x.1) = 1 at hx'
-    rw [ratFuncCoefficientAlgHom_inftyValuation K E x.1] at hx'
+      (ratFuncCoefficientAlgHom K E x.val) = 1 at hx'
+    rw [ratFuncCoefficientAlgHom_inftyValuation K E x.val] at hx'
     exact hx'
 
 /-- The maximal ideal at infinity over `E` contracts to the maximal ideal at

@@ -72,7 +72,7 @@ theorem cylinder_side (j : J) (t : I) (z : Boundary n) :
 theorem glue : ∃ f : C(X,Y),
     (∀ x : a.lower, f x.val = (E.e x).val) ∧
     ∀ j z, f (a.chart j z) = E.cylinder j (1,z) := by
-  let l : C(a.lower,Y) := ⟨fun x => (E.e x).val, continuous_subtype_val.comp E.e.continuous⟩
+  let l : C(a.lower,Y) := ⟨fun x => (E.e x).val, continuous_subtypeVal.comp E.e.continuous⟩
   let d (j : J) := (E.cylinder j).comp (AttachEquivCylinder.top n)
   apply Cells.glue a l d
   intro j z hz

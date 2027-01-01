@@ -49,220 +49,205 @@ instance [arith_fp f n] : nzPattern_n ℚ f n := {
 def fluteF (f : ℕ × ℕ → ℚ) (n m : ℕ) (i : ℕ) : ℕ :=
   ((f (i % (n - 1) + 1, m)).num).toNat
 
-/-- The flute associated to an arithmetic frieze pattern of height `n ≥ 2`. -/
-def friezeToFlute (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp f n] : flute n := by
-  have pos : ∀ i, fluteF f n m i > 0 := by
-    intro i
-    have zero_lt_n_sub_one : 0 < n - 1 :=
-        calc 0 < 1 := by simp
-            _≤ 2 - 1 := by simp
-            _≤  n - 1 := Nat.sub_le_sub_right hn 1
-    unfold fluteF
-    simp only [gt_iff_lt, Int.lt_toNat, Nat.cast_zero, Rat.num_pos]
-    have a₁ : 1 ≤ i%(n-1) + 1 := by omega
-    have a₂ : i%(n-1) + 1 ≤ n :=
-        calc i%(n-1) + 1
-            ≤ (n - 1) + 1 :=
-              Nat.add_le_add_right (Nat.le_of_lt (Nat.mod_lt i zero_lt_n_sub_one)) 1
-            _≤ n := by omega
-    exact arith_fp.positive (i%(n-1) + 1) m a₁ a₂   --finish if 1 < (n-1) and i%(n-1) ≠ 0
-  have hd : fluteF f n m 0 = 1 := by
-    unfold fluteF
-    simp [arith_fp.topBordOnes n m]
-  have period : ∀ i, fluteF f n m i = fluteF f n m (i + (n-1)) := by
-    intro i
-    unfold fluteF
-    simp                  --finish if i%(n-1) ≠ 0
-  have div : ∀ i, fluteF f n m (i + 1) ∣ (fluteF f n m (i) + fluteF f n m (i + 2)) := by
-    intro i
-    unfold fluteF
-    by_cases n_eq_two : n=2
-    · simp [n_eq_two]
-      simp [Nat.mod_one]                             --finish if n=2
-    by_cases n_eq_three : n=3
-    · by_cases i_even : i%2 = 0
-      · have i_plus_one_odd : (i+1)%2 = 1 := by omega
-        have i_plus_two_even : (i+2)%2 = 0 := by rw[Nat.add_mod_right i 2, i_even]
-        simp only [n_eq_three, Nat.add_one_sub_one, Nat.add_mod_right]
-        simp only [i_plus_one_odd, Nat.reduceAdd, i_even, zero_add]
-        rw[@pattern_n.topBordOnes ℚ _ f n _ m]
-        simp only [Rat.num_ofNat, Int.toNat_one, Nat.reduceAdd]
-        have this : f (2, m) * f (2, m + 1) = 2 :=
-            calc f (2, m) * f (2, m + 1) = f (2, m) * f (2, m + 1) - 1 + 1 := by simp
-                  _= f (3, m)*f (1, m + 1) + 1 := by
-                    rw[@pattern_n.diamond ℚ _ f n _ 1 (m) (by omega)]
-                  _= f (3, m) * 1 + 1 := by rw[@pattern_n.topBordOnes ℚ _ f n _ (m+1)]
-                  _= f (n, m) * 1 + 1 := by rw[n_eq_three]
-                  _= 1 * 1 + 1 := by rw[@pattern_n.botBordOnes_n ℚ _ f n _ (m)]
-                  _= 2 := by ring
-        have this.num : (f (2, m)).num * (f (2, m + 1)).num = 2 := by
-          have key : (f (2, m)).num * (f (2, m + 1)).num = (f (2, m) * f (2, m + 1)).num := by
-            simp [Rat.mul_num, arith_fp.integral n]
-          simp [key, this]
-        have this.num.toNat : (f (2, m)).num.toNat * (f (2, m + 1)).num.toNat = 2 := by
-          have h₃ : 0 ≤ (f (2,m)).num := by
-            exact le_of_lt (Rat.num_pos.mpr (@arith_fp.positive f n _ 2 m (by omega) (by omega)))
-          have h₄ : 0 ≤ (f (2,m+1)).num := by
-            exact le_of_lt (Rat.num_pos.mpr
-              (@arith_fp.positive f n _ 2 (m+1) (by omega) (by omega)))
-          zify; rw [Int.toNat_of_nonneg h₃, Int.toNat_of_nonneg h₄, this.num]
-        nth_rewrite 2 [← this.num.toNat]
-        simp                                              --finish if n=3, i_even
-      · have i_plus_one_even : (i+1)%2 = 0 := by omega
-        simp only [n_eq_three, Nat.add_one_sub_one, i_plus_one_even, zero_add, Nat.add_mod_right]
-        rw[@pattern_n.topBordOnes ℚ _ f n _ m]
-        simp                                          --finish if n=3, i_odd
-    -- now do 4 ≤ n
-    have four_le_n : 4 ≤ n := by omega
-    have one_lt_n_sub_one : 1 < n - 1 := by omega
-    have two_lt_n_sub_one : 2 < n - 1 := by omega
-    by_cases boundary : (i + 1) % (n - 1) = 0
-    · -- finish boundary case if (i + 1) % (n - 1) = 0
-      simp[boundary, arith_fp.topBordOnes n m]
-    by_cases boundary' : (i + 2) % (n - 1) = 0
-    · -- this now makes sense as n ≥ 4
-      have i_mod_n_sub_one_eq_n_sub_three : (i) % (n - 1) = n - 3 :=
-          calc (i) % (n - 1) = (i + (n - 1)) % (n - 1) :=  by simp
-              _= (i + (n - 1) + 2 - 2) % (n - 1) := by simp
-              _= (i + 2 + (n - 1) - 2) % (n - 1) := by rw[add_right_comm]
-              _= (i + 2 + ((n - 1) - 2)) % (n - 1) := by
-                  rw[Nat.add_sub_assoc (Nat.le_of_lt two_lt_n_sub_one) (i+2)]
-              _= ((i + 2) % (n - 1) + ((n - 1) - 2) % (n - 1)) % (n - 1) := by rw[Nat.add_mod]
-              _= (((n - 1) - 2) % (n - 1)) % (n - 1) := by simp [boundary']
-              _= ((n - 1) - 2) % (n - 1) := by rw[Nat.mod_mod]
-              _= (n - 3) % (n - 1) := by rw[Nat.sub_sub n 1 2]
-              _= n - 3 := by rw[Nat.mod_eq_of_lt (by omega)]
-      have i_plus_one_mod_n_sub_one_eq_n_sub_two : (i + 1) % (n - 1) = n - 2 := by
-          rw[Nat.add_mod]
-          rw[i_mod_n_sub_one_eq_n_sub_three, Nat.mod_eq_of_lt (one_lt_n_sub_one)]
-          rw[Nat.mod_eq_of_lt (by omega)]
-          omega
-      simp only [i_plus_one_mod_n_sub_one_eq_n_sub_two, i_mod_n_sub_one_eq_n_sub_three, boundary',
-        zero_add]
-      have BordOnes : f (1,m) = f (n,m) := by
-          rw[@pattern_n.topBordOnes ℚ _ f n _ m]
-          rw[@pattern_n.botBordOnes_n ℚ _ f n _ m]
-      rw[BordOnes]
-      have a₁ : n - 3 + 1 = n - 2 := by omega
-      have a₂ : n = n - 2 + 2 := by omega
-      rw[a₁]
-      nth_rewrite 3 [a₂]
-      have continuant3 : (f ((n-2), m)) + (f ((n-2) + 1 + 1, m)) =
-          (f (2, m + (n-2))) * (f ((n-2)+ 1,m)) := by
-        rw[pattern_nContinuant1 ℚ f n (n-2) (by omega) m]
-        simp
-      have continuant3.num : (f ((n - 2), m)).num + (f ((n - 2) + 1 + 1, m)).num =
-          (f (2, m + ((n - 2)))).num * (f ((n - 2) + 1,m)).num := by
-        have key₁ : (f ((n - 2), m)).num + (f ((n - 2) + 1 + 1, m)).num =
-            (f ((n - 2), m) + f ((n - 2) + 1 + 1, m)).num := by
-          simp only [Rat.add_num_den, arith_fp.integral n ((n - 2)) m, Nat.cast_one, one_mul,
-            Rat.divInt_ofNat]
-          simp only [arith_fp.integral n ((n - 2) + 1 + 1) m, Nat.cast_one, mul_one]
-          rw [Rat.mkRat_one]
-          norm_cast
-        have key₂ : (f (2, m + ((n - 2)))).num * (f ((n - 2) + 1,m)).num =
-            (f (2, m + ((n - 2))) * f ((n - 2) + 1,m)).num := by
-          simp [Rat.mul_num, arith_fp.integral n 2 (m + ((n - 2))),
-            arith_fp.integral n ((n - 2) + 1) m]
-        simp [key₁, key₂, continuant3]
-      have continuant3.num.toNat :
-          (f ((n - 2), m)).num.toNat + (f ((n - 2) + 1 + 1, m)).num.toNat =
-          (f (2, m + ((n - 2)))).num.toNat * (f ((n - 2) + 1,m)).num.toNat := by
-        have h₂ : 0 ≤ (f ((n - 2), m)).num := by
-          exact le_of_lt (Rat.num_pos.mpr
-            (@arith_fp.positive f n _ ((n - 2)) m (by omega) (by omega)))
-        have h₃ : 0 ≤ (f ((n - 2) + 1 + 1, m)).num := by
-          exact le_of_lt (Rat.num_pos.mpr
-            (@arith_fp.positive f n _ ((n - 2) + 1 + 1) m (by omega) (by omega)))
-        have h₄ : 0 ≤ (f (2, m + ((n - 2)))).num := by
-          exact le_of_lt (Rat.num_pos.mpr
-            (@arith_fp.positive f n _ 2 (m + ((n - 2))) (by omega) (by omega)))
-        have h₅ : 0 ≤ (f ((n - 2) + 1,m)).num := by
-          exact le_of_lt (Rat.num_pos.mpr
-            (@arith_fp.positive f n _ ((n - 2) + 1) m (by omega) (by omega)))
-        zify
-        rw [Int.toNat_of_nonneg h₂, Int.toNat_of_nonneg h₃, Int.toNat_of_nonneg h₄,
-          Int.toNat_of_nonneg h₅, continuant3.num]
-      -- finish boundary' case if (i + 2) % (n - 1) = 0
-      simp[continuant3.num.toNat]
-    have i_plus_one_mod_n_sub_one_bd_below : 1 ≤ (i + 1) % (n - 1) := by
-        rw[Nat.one_le_iff_ne_zero]
-        simp[boundary]
-    have i_mod_n_sub_one_bd_above : (i) % (n - 1) < (n - 1) := Nat.mod_lt (i) (by omega)
-    -- These three feed some linarith's below, don't delete
-    have i_plus_one_mod_n_sub_one_bd_above : (i + 1) % (n - 1) < (n - 1) :=
-      Nat.mod_lt (i+1) (by omega)
-    have i_plus_two_mod_n_sub_one_bd_above : (i + 2) % (n - 1) < (n - 1) :=
-      Nat.mod_lt (i+2) (by omega)
-    have a₀₁ : (i) % (n - 1) + (1) % (n - 1) < n - 1 := by
-        rw[Nat.mod_eq_of_lt (one_lt_n_sub_one)]
-        by_contra boundary_neg
-        rw [Nat.not_lt] at boundary_neg
-        apply boundary
-        have this : i % (n - 1) + 1 = n - 1 := by omega
-        rw[Nat.add_mod, Nat.mod_eq_of_lt (one_lt_n_sub_one), this]
-        simp
-    have a₁ : (i + 1) % (n - 1) = (i) % (n - 1) + 1 := by
-        rw[Nat.add_mod_of_add_mod_lt a₀₁]
-        simp only [Nat.add_left_cancel_iff]
-        rw[Nat.mod_eq_of_lt (by omega)]
-    have a₀₂ : (i) % (n - 1) + (2) % (n - 1) < n - 1 := by
-        rw[Nat.mod_eq_of_lt (two_lt_n_sub_one)]
-        by_contra boundary_neg
-        rw [Nat.not_lt] at boundary_neg
-        apply boundary'
-        have this : n - 1 = i % (n - 1) + 2 := by omega
-        rw[Nat.add_mod]
-        rw[Nat.mod_eq_of_lt (two_lt_n_sub_one)]
-        rw[← this]
-        simp
-    have a₂ : (i + 2) % (n - 1) = (i) % (n - 1) + 2 := by
-        rw[Nat.add_mod_of_add_mod_lt (a₀₂)]
-        simp only [Nat.add_left_cancel_iff]
-        rw[Nat.mod_eq_of_lt (by omega)]
-    rw[a₁,a₂, add_right_comm]
-    have h₁ : i % (n - 1) + 1 ≤ n - 1 :=
-        calc  i % (n - 1) + 1 ≤ (i) % (n - 1) + (1) % (n - 1) := by
-                rw[Nat.mod_eq_of_lt (one_lt_n_sub_one)]
-              _≤ n - 1 := Nat.le_of_lt (a₀₁)
-    have continuant : (f (i % (n - 1) + 1, m)) + (f (i % (n - 1) + 1 + 1 + 1, m)) =
-        (f (2, m + (i % (n - 1) + 1))) * (f (i % (n - 1) + 1 + 1,m)) := by
-      rw[pattern_nContinuant1 ℚ f n (i % (n - 1) + 1) h₁ m]
+/-- The flute sequence of an arithmetic frieze pattern is positive. -/
+theorem fluteF_pos (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp f n] (i : ℕ) :
+    fluteF f n m i > 0 := by
+  have zero_lt_n_sub_one : 0 < n - 1 :=
+      calc 0 < 1 := by simp
+          _≤ 2 - 1 := by simp
+          _≤  n - 1 := Nat.sub_le_sub_right hn 1
+  unfold fluteF
+  simp only [gt_iff_lt, Int.lt_toNat, Nat.cast_zero, Rat.num_pos]
+  have a₁ : 1 ≤ i%(n-1) + 1 := by omega
+  have a₂ : i%(n-1) + 1 ≤ n :=
+      calc i%(n-1) + 1
+          ≤ (n - 1) + 1 :=
+            Nat.add_le_add_right (Nat.le_of_lt (Nat.mod_lt i zero_lt_n_sub_one)) 1
+          _≤ n := by omega
+  exact arith_fp.positive (i%(n-1) + 1) m a₁ a₂   --finish if 1 < (n-1) and i%(n-1) ≠ 0
+
+/-- The flute sequence of an arithmetic frieze pattern starts with one. -/
+theorem fluteF_zero (f : ℕ × ℕ → ℚ) (n m : ℕ) [arith_fp f n] : fluteF f n m 0 = 1 := by
+  unfold fluteF
+  simp [arith_fp.topBordOnes n m]
+
+/-- The flute sequence of a frieze pattern of height `n` has period `n - 1`. -/
+theorem fluteF_period (f : ℕ × ℕ → ℚ) (n m : ℕ) (i : ℕ) :
+    fluteF f n m i = fluteF f n m (i + (n-1)) := by
+  unfold fluteF
+  simp                  --finish if i%(n-1) ≠ 0
+
+/-- The divisibility relation of the flute sequence for height `3`. -/
+private theorem fluteF_dvd_of_eq_three (f : ℕ × ℕ → ℚ) (n m : ℕ) [arith_fp f n]
+    (n_eq_three : n = 3) (i : ℕ) :
+    fluteF f n m (i + 1) ∣ (fluteF f n m (i) + fluteF f n m (i + 2)) := by
+  unfold fluteF
+  by_cases i_even : i%2 = 0
+  · have i_plus_one_odd : (i+1)%2 = 1 := by omega
+    have i_plus_two_even : (i+2)%2 = 0 := by rw[Nat.add_mod_right i 2, i_even]
+    simp only [n_eq_three, Nat.add_one_sub_one, Nat.add_mod_right]
+    simp only [i_plus_one_odd, Nat.reduceAdd, i_even, zero_add]
+    rw[@pattern_n.topBordOnes ℚ _ f n _ m]
+    simp only [Rat.num_ofNat, Int.toNat_one, Nat.reduceAdd]
+    have this : f (2, m) * f (2, m + 1) = 2 :=
+        calc f (2, m) * f (2, m + 1) = f (2, m) * f (2, m + 1) - 1 + 1 := by simp
+              _= f (3, m)*f (1, m + 1) + 1 := by
+                rw[@pattern_n.diamond ℚ _ f n _ 1 (m) (by omega)]
+              _= f (3, m) * 1 + 1 := by rw[@pattern_n.topBordOnes ℚ _ f n _ (m+1)]
+              _= f (n, m) * 1 + 1 := by rw[n_eq_three]
+              _= 1 * 1 + 1 := by rw[@pattern_n.botBordOnes_n ℚ _ f n _ (m)]
+              _= 2 := by ring
+    have this.num : (f (2, m)).num * (f (2, m + 1)).num = 2 := by
+      have key : (f (2, m)).num * (f (2, m + 1)).num = (f (2, m) * f (2, m + 1)).num := by
+        simp [Rat.mul_num, arith_fp.integral n]
+      simp [key, this]
+    have this.num.toNat : (f (2, m)).num.toNat * (f (2, m + 1)).num.toNat = 2 := by
+      have h₃ : 0 ≤ (f (2,m)).num := by
+        exact le_of_lt (Rat.num_pos.mpr (@arith_fp.positive f n _ 2 m (by omega) (by omega)))
+      have h₄ : 0 ≤ (f (2,m+1)).num := by
+        exact le_of_lt (Rat.num_pos.mpr
+          (@arith_fp.positive f n _ 2 (m+1) (by omega) (by omega)))
+      zify; rw [Int.toNat_of_nonneg h₃, Int.toNat_of_nonneg h₄, this.num]
+    nth_rewrite 2 [← this.num.toNat]
+    simp                                              --finish if n=3, i_even
+  · have i_plus_one_even : (i+1)%2 = 0 := by omega
+    simp only [n_eq_three, Nat.add_one_sub_one, i_plus_one_even, zero_add, Nat.add_mod_right]
+    rw[@pattern_n.topBordOnes ℚ _ f n _ m]
+    simp                                          --finish if n=3, i_odd
+
+/-- The three-term continuant relation between the entries of a frieze pattern, in `ℕ`. -/
+private theorem arith_fp_continuant_toNat (f : ℕ × ℕ → ℚ) (n m : ℕ) [arith_fp f n] (j : ℕ)
+    (one_le_j : 1 ≤ j) (j_add_two_le_n : j + 2 ≤ n) :
+    (f (j, m)).num.toNat + (f (j + 1 + 1, m)).num.toNat =
+      (f (2, m + j)).num.toNat * (f (j + 1, m)).num.toNat := by
+  have continuant : (f (j, m)) + (f (j + 1 + 1, m)) =
+      (f (2, m + j)) * (f (j + 1,m)) := by
+    rw[pattern_nContinuant1 ℚ f n j (by omega) m]
+    simp
+  have continuant.num : (f (j, m)).num + (f (j + 1 + 1, m)).num =
+      (f (2, m + j)).num * (f (j + 1,m)).num := by
+    have key₁ : (f (j, m)).num + (f (j + 1 + 1, m)).num =
+        (f (j, m) + f (j + 1 + 1, m)).num := by
+      simp only [Rat.add_num_den, arith_fp.integral n j m, Nat.cast_one, one_mul,
+        Rat.divInt_ofNat]
+      simp only [arith_fp.integral n (j + 1 + 1) m, Nat.cast_one, mul_one]
+      rw [Rat.mkRat_one]
+      norm_cast
+    have key₂ : (f (2, m + j)).num * (f (j + 1,m)).num =
+        (f (2, m + j) * f (j + 1,m)).num := by
+      simp [Rat.mul_num, arith_fp.integral n 2 (m + j),
+        arith_fp.integral n (j + 1) m]
+    simp [key₁, key₂, continuant]
+  have h₂ : 0 ≤ (f (j, m)).num := by
+    exact le_of_lt (Rat.num_pos.mpr
+      (@arith_fp.positive f n _ j m (by omega) (by omega)))
+  have h₃ : 0 ≤ (f (j + 1 + 1, m)).num := by
+    exact le_of_lt (Rat.num_pos.mpr
+      (@arith_fp.positive f n _ (j + 1 + 1) m (by omega) (by omega)))
+  have h₄ : 0 ≤ (f (2, m + j)).num := by
+    exact le_of_lt (Rat.num_pos.mpr
+      (@arith_fp.positive f n _ 2 (m + j) (by omega) (by omega)))
+  have h₅ : 0 ≤ (f (j + 1,m)).num := by
+    exact le_of_lt (Rat.num_pos.mpr
+      (@arith_fp.positive f n _ (j + 1) m (by omega) (by omega)))
+  zify
+  rw [Int.toNat_of_nonneg h₂, Int.toNat_of_nonneg h₃, Int.toNat_of_nonneg h₄,
+    Int.toNat_of_nonneg h₅, continuant.num]
+
+/-- The divisibility relation of the flute sequence when `i + 2` is a multiple of the period. -/
+private theorem fluteF_dvd_of_add_two_mod (f : ℕ × ℕ → ℚ) (n m : ℕ) [arith_fp f n]
+    (four_le_n : 4 ≤ n) (i : ℕ) (boundary' : (i + 2) % (n - 1) = 0) :
+    fluteF f n m (i + 1) ∣ (fluteF f n m (i) + fluteF f n m (i + 2)) := by
+  unfold fluteF
+  have one_lt_n_sub_one : 1 < n - 1 := by omega
+  have two_lt_n_sub_one : 2 < n - 1 := by omega
+  -- this now makes sense as n ≥ 4
+  have i_mod_n_sub_one_eq_n_sub_three : (i) % (n - 1) = n - 3 :=
+      calc (i) % (n - 1) = (i + (n - 1)) % (n - 1) :=  by simp
+          _= (i + (n - 1) + 2 - 2) % (n - 1) := by simp
+          _= (i + 2 + (n - 1) - 2) % (n - 1) := by rw[add_right_comm]
+          _= (i + 2 + ((n - 1) - 2)) % (n - 1) := by
+              rw[Nat.add_sub_assoc (Nat.le_of_lt two_lt_n_sub_one) (i+2)]
+          _= ((i + 2) % (n - 1) + ((n - 1) - 2) % (n - 1)) % (n - 1) := by rw[Nat.add_mod]
+          _= (((n - 1) - 2) % (n - 1)) % (n - 1) := by simp [boundary']
+          _= ((n - 1) - 2) % (n - 1) := by rw[Nat.mod_mod]
+          _= (n - 3) % (n - 1) := by rw[Nat.sub_sub n 1 2]
+          _= n - 3 := by rw[Nat.mod_eq_of_lt (by omega)]
+  have i_plus_one_mod_n_sub_one_eq_n_sub_two : (i + 1) % (n - 1) = n - 2 := by
+      rw[Nat.add_mod]
+      rw[i_mod_n_sub_one_eq_n_sub_three, Nat.mod_eq_of_lt (one_lt_n_sub_one)]
+      rw[Nat.mod_eq_of_lt (by omega)]
+      omega
+  simp only [i_plus_one_mod_n_sub_one_eq_n_sub_two, i_mod_n_sub_one_eq_n_sub_three, boundary',
+    zero_add]
+  have BordOnes : f (1,m) = f (n,m) := by
+      rw[@pattern_n.topBordOnes ℚ _ f n _ m]
+      rw[@pattern_n.botBordOnes_n ℚ _ f n _ m]
+  rw[BordOnes]
+  have a₁ : n - 3 + 1 = n - 2 := by omega
+  have a₂ : n = n - 2 + 2 := by omega
+  rw[a₁]
+  nth_rewrite 3 [a₂]
+  -- finish boundary' case if (i + 2) % (n - 1) = 0
+  simp[arith_fp_continuant_toNat f n m (n - 2) (by omega) (by omega)]
+
+/-- Each term of the flute sequence of an arithmetic frieze pattern divides the sum of its two
+neighbours. -/
+theorem fluteF_dvd (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp f n] (i : ℕ) :
+    fluteF f n m (i + 1) ∣ (fluteF f n m (i) + fluteF f n m (i + 2)) := by
+  by_cases n_eq_two : n=2
+  · unfold fluteF
+    simp [n_eq_two]
+    simp [Nat.mod_one]                             --finish if n=2
+  by_cases n_eq_three : n=3
+  · exact fluteF_dvd_of_eq_three f n m n_eq_three i
+  -- now do 4 ≤ n
+  unfold fluteF
+  have four_le_n : 4 ≤ n := by omega
+  have one_lt_n_sub_one : 1 < n - 1 := by omega
+  have two_lt_n_sub_one : 2 < n - 1 := by omega
+  by_cases boundary : (i + 1) % (n - 1) = 0
+  · -- finish boundary case if (i + 1) % (n - 1) = 0
+    simp[boundary, arith_fp.topBordOnes n m]
+  by_cases boundary' : (i + 2) % (n - 1) = 0
+  · exact fluteF_dvd_of_add_two_mod f n m four_le_n i boundary'
+  have i_mod_n_sub_one_bd_above : (i) % (n - 1) < (n - 1) := Nat.mod_lt (i) (by omega)
+  have i_plus_one_mod_n_sub_one_bd_above : (i + 1) % (n - 1) < (n - 1) :=
+    Nat.mod_lt (i+1) (by omega)
+  have i_plus_two_mod_n_sub_one_bd_above : (i + 2) % (n - 1) < (n - 1) :=
+    Nat.mod_lt (i+2) (by omega)
+  have a₀₁ : (i) % (n - 1) + (1) % (n - 1) < n - 1 := by
+      rw[Nat.mod_eq_of_lt (one_lt_n_sub_one)]
+      by_contra boundary_neg
+      rw [Nat.not_lt] at boundary_neg
+      apply boundary
+      have this : i % (n - 1) + 1 = n - 1 := by omega
+      rw[Nat.add_mod, Nat.mod_eq_of_lt (one_lt_n_sub_one), this]
       simp
-    have continuant.num : (f (i % (n - 1) + 1, m)).num + (f (i % (n - 1) + 1 + 1 + 1, m)).num =
-        (f (2, m + (i % (n - 1) + 1))).num * (f (i % (n - 1) + 1 + 1,m)).num := by
-      have key₁ : (f (i % (n - 1) + 1, m)).num + (f (i % (n - 1) + 1 + 1 + 1, m)).num =
-          (f (i % (n - 1) + 1, m) + f (i % (n - 1) + 1 + 1 + 1, m)).num := by
-        simp only [Rat.add_num_den, arith_fp.integral n (i % (n - 1) + 1) m, Nat.cast_one, one_mul,
-          Rat.divInt_ofNat]
-        simp only [arith_fp.integral n (i % (n - 1) + 1 + 1 + 1) m, Nat.cast_one, mul_one]
-        rw [Rat.mkRat_one]
-        norm_cast
-      have key₂ : (f (2, m + (i % (n - 1) + 1))).num * (f (i % (n - 1) + 1 + 1,m)).num =
-          (f (2, m + (i % (n - 1) + 1)) * f (i % (n - 1) + 1 + 1,m)).num := by
-        simp [Rat.mul_num, arith_fp.integral n 2 (m + (i % (n - 1) + 1)),
-          arith_fp.integral n (i % (n - 1) + 1 + 1) m]
-      simp [key₁, key₂, continuant]
-    have continuant.num.toNat :
-        (f (i % (n - 1) + 1, m)).num.toNat + (f (i % (n - 1) + 1 + 1 + 1, m)).num.toNat =
-        (f (2, m + (i % (n - 1) + 1))).num.toNat * (f (i % (n - 1) + 1 + 1,m)).num.toNat := by
-      have h₂ : 0 ≤ (f (i % (n - 1) + 1, m)).num := by
-        exact le_of_lt (Rat.num_pos.mpr
-          (@arith_fp.positive f n _ (i % (n - 1) + 1) m (by omega) (by omega)))
-      have h₃ : 0 ≤ (f (i % (n - 1) + 1 + 1 + 1, m)).num := by
-        exact le_of_lt (Rat.num_pos.mpr
-          (@arith_fp.positive f n _ (i % (n - 1) + 1 + 1 + 1) m (by omega) (by omega)))
-      have h₄ : 0 ≤ (f (2, m + (i % (n - 1) + 1))).num := by
-        exact le_of_lt (Rat.num_pos.mpr
-          (@arith_fp.positive f n _ 2 (m + (i % (n - 1) + 1)) (by omega) (by omega)))
-      have h₅ : 0 ≤ (f (i % (n - 1) + 1 + 1,m)).num := by
-        exact le_of_lt (Rat.num_pos.mpr
-          (@arith_fp.positive f n _ (i % (n - 1) + 1 + 1) m (by omega) (by omega)))
-      zify
-      rw [Int.toNat_of_nonneg h₂, Int.toNat_of_nonneg h₃, Int.toNat_of_nonneg h₄,
-        Int.toNat_of_nonneg h₅, continuant.num]
-    simp[continuant.num.toNat]
-  exact ⟨fluteF f n m, pos, hd, period, div⟩
+  have a₁ : (i + 1) % (n - 1) = (i) % (n - 1) + 1 := by
+      rw[Nat.add_mod_of_add_mod_lt a₀₁]
+      simp only [Nat.add_left_cancel_iff]
+      rw[Nat.mod_eq_of_lt (by omega)]
+  have a₀₂ : (i) % (n - 1) + (2) % (n - 1) < n - 1 := by
+      rw[Nat.mod_eq_of_lt (two_lt_n_sub_one)]
+      by_contra boundary_neg
+      rw [Nat.not_lt] at boundary_neg
+      apply boundary'
+      have this : n - 1 = i % (n - 1) + 2 := by omega
+      rw[Nat.add_mod]
+      rw[Nat.mod_eq_of_lt (two_lt_n_sub_one)]
+      rw[← this]
+      simp
+  have a₂ : (i + 2) % (n - 1) = (i) % (n - 1) + 2 := by
+      rw[Nat.add_mod_of_add_mod_lt (a₀₂)]
+      simp only [Nat.add_left_cancel_iff]
+      rw[Nat.mod_eq_of_lt (by omega)]
+  rw[a₁,a₂, add_right_comm]
+  simp[arith_fp_continuant_toNat f n m (i % (n - 1) + 1) (by omega) (by omega)]
+
+/-- The flute associated to an arithmetic frieze pattern of height `n ≥ 2`. -/
+def friezeToFlute (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp f n] : flute n :=
+  ⟨fluteF f n m, fluteF_pos f n m hn, fluteF_zero f n m, fluteF_period f n m, fluteF_dvd f n m hn⟩
 
 
 

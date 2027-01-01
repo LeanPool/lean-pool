@@ -26,7 +26,7 @@ open PathLaws.BrownianBridgeGibbs PathLaws.WholeLine
 /-- Joint evaluation of a finite family of row-time pairs (Corwin–Hammond,
 Proposition 3.6). -/
 def lineFiniteEval (A : Finset (ℕ × ℝ)) (L : LineEnsemble) : A → ℝ :=
-  fun a => L a.1.1 a.1.2
+  fun a => L a.val.1 a.val.2
 
 /-- Finite row-time evaluations determine a line ensemble law, using
 `PathLaws.eq_of_finset_eval_map_eq_on_dense` and projective uniqueness. -/
@@ -37,34 +37,34 @@ theorem lineEnsemble_law_ext (P Q : ProbabilityMeasure LineEnsemble)
   apply ProbabilityMeasure.toMeasure_injective
   -- Identify the joint path law on each finite family of rows.
   let R : (F : Finset ℕ) → Measure (F → C(ℝ, ℝ)) :=
-    fun F => P.toMeasure.map (fun L i => L i.1)
-  have heq (F : Finset ℕ) : P.toMeasure.map (fun L (i : F) => L i.1) =
-      Q.toMeasure.map (fun L (i : F) => L i.1) := by
+    fun F => P.toMeasure.map (fun L i => L i.val)
+  have heq (F : Finset ℕ) : P.toMeasure.map (fun L (i : F) => L i.val) =
+      Q.toMeasure.map (fun L (i : F) => L i.val) := by
     let b : (F → C(ℝ, ℝ)) → C(ℝ, F → ℝ) := bundleProfiles
     have hb : Continuous b := continuous_bundleProfiles_provider
-    have hpaths : (P.toMeasure.map (fun L (i : F) => L i.1)).map b =
-        (Q.toMeasure.map (fun L (i : F) => L i.1)).map b := by
+    have hpaths : (P.toMeasure.map (fun L (i : F) => L i.val)).map b =
+        (Q.toMeasure.map (fun L (i : F) => L i.val)).map b := by
       -- Bundle the selected rows and compare their finite spatial evaluations.
       apply PathLaws.eq_of_finset_eval_map_eq_on_dense _ _ univ dense_univ
       intro T
       -- Reindex the rectangular row-time family into the prescribed joint law.
-      let A : Finset (ℕ × ℝ) := F.product (T.image (fun t => t.1))
+      let A : Finset (ℕ × ℝ) := F.product (T.image (fun t => t.val))
       let r : (A → ℝ) → (T → F → ℝ) := fun v t i =>
-        v ⟨(i.1, t.1.1), Finset.mem_product.mpr ⟨i.2,
-          Finset.mem_image.mpr ⟨t, t.2, rfl⟩⟩⟩
+        v ⟨(i.val, t.val.val), Finset.mem_product.mpr ⟨i.property,
+          Finset.mem_image.mpr ⟨t, t.property, rfl⟩⟩⟩
       have hr : Measurable r := .of_eval fun t => .of_eval fun i => measurable_pi_apply _
       have ha : Measurable (lineFiniteEval A) :=
         .of_eval fun a => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply _)
       have hh := congrArg (fun M : ProbabilityMeasure (A → ℝ) => M.toMeasure.map r) (h A)
       simp only [ProbabilityMeasure.toMeasure_map, Measure.map_map hr ha] at hh
-      have ht : Measurable (fun f : C(ℝ, F → ℝ) => fun t : T => f t.1.1) :=
+      have ht : Measurable (fun f : C(ℝ, F → ℝ) => fun t : T => f t.val.val) :=
         .of_eval fun t => ContinuousMap.measurable_eval _
-      have hf : Measurable (fun L : LineEnsemble => fun i : F => L i.1) :=
-        .of_eval fun i => measurable_pi_apply i.1
+      have hf : Measurable (fun L : LineEnsemble => fun i : F => L i.val) :=
+        .of_eval fun i => measurable_pi_apply i.val
       rw [Measure.map_map ht hb.measurable, Measure.map_map (ht.comp hb.measurable) hf,
         Measure.map_map ht hb.measurable, Measure.map_map (ht.comp hb.measurable) hf]
-      change P.toMeasure.map (fun (L : LineEnsemble) (t : T) (i : F) => L i.1 t.1.1) =
-        Q.toMeasure.map (fun (L : LineEnsemble) (t : T) (i : F) => L i.1 t.1.1)
+      change P.toMeasure.map (fun (L : LineEnsemble) (t : T) (i : F) => L i.val t.val.val) =
+        Q.toMeasure.map (fun (L : LineEnsemble) (t : T) (i : F) => L i.val t.val.val)
       exact hh
     -- Unbundling recovers the finite joint path laws.
     have hu : Measurable (unbundleProfiles (ι := F))
@@ -110,7 +110,7 @@ theorem lineEnsemble_weak_limit
   obtain ⟨P, φ, hφ, hP⟩ :=
     exists_subseq_tendsto_of_countable_marginals (fun _ : ℕ => C(ℝ, ℝ)) Q hrow
   have heval (A : Finset (ℕ × ℝ)) : Continuous (lineFiniteEval A) :=
-    continuous_pi fun a => (continuous_eval_const a.1.2).comp (continuous_apply a.1.1)
+    continuous_pi fun a => (continuous_eval_const a.val.2).comp (continuous_apply a.val.1)
   have hlimit : ∀ A, P.map (lineFiniteEval A) = ν A := by
     intro A
     -- Continuous evaluations carry the same subsequence to both limits.

@@ -21,7 +21,7 @@ namespace PathLaws.Queues
 
 /-- The queue departure path, centered so that its value at zero is zero. -/
 noncomputable def d (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) : ℝ :=
-  p.1.2 y + q β p y - q β p 0
+  p.val.2 y + q β p y - q β p 0
 
 end PathLaws.Queues
 

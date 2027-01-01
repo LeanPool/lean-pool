@@ -223,8 +223,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
     let H : TashkinovHierarchy ett base := C.hierarchy;
     let A : TreeSequence G e0 := HierarchyStarredStage H (Fin.last H.dividerCount);
     let ell : ℕ := T.length - A.length;
-    let Ty : TreeSequence G e0 :=
-     TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ))) T.length)
+    let Ty : TreeSequence G e0 := TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ))) T.length)
       (le_min (le_trans A.positive (Nat.le_add_right _ _)) T.positive)
       (Nat.min_le_right (A.length + (ell - (1 : ℕ))) T.length);
     ColoredVertexSetElementary G phi (TreeSequenceVertexSet Ty))
@@ -233,8 +232,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
     let H : TashkinovHierarchy ett base := C.hierarchy;
     let A : TreeSequence G e0 := HierarchyStarredStage H (Fin.last H.dividerCount);
     let ell : ℕ := T.length - A.length;
-    let Ty : TreeSequence G e0 :=
-     TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ))) T.length)
+    let Ty : TreeSequence G e0 := TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ))) T.length)
       (le_min (le_trans A.positive (Nat.le_add_right _ _)) T.positive)
       (Nat.min_le_right (A.length + (ell - (1 : ℕ))) T.length);
     alpha ∈ TreeMissingColors phi Ty ∧ beta ∈ TreeMissingColors phi Ty)
@@ -249,8 +247,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
      H.stage (⟨H.dividerCount, by omega⟩ : Fin (H.dividerCount + (2 : ℕ)));
     let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
     let Dn : Finset (Fin k) := TashkinovStoredColors ett.series.data n;
-    (0 : ℕ) < H.dividerCount ∧ alpha ∈ TreeMissingColors phi Tnq ∨
-     H.dividerCount = (0 : ℕ) ∧
+    (0 : ℕ) < H.dividerCount ∧ alpha ∈ TreeMissingColors phi Tnq ∨ H.dividerCount = (0 : ℕ) ∧
       (alpha ∈ TreeMissingColors phi Tn ∨ alpha ∈ TreeMissingColors phi A ∧ alpha ∉ Dn ∧ beta ∉ Dn))
    (hdisjoint :
     let va : V := T.vertex (HierarchyFirstMissingPosition phi T alpha);
@@ -262,16 +259,13 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
    let A : TreeSequence G e0 := HierarchyStarredStage H q;
    let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
    let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
-   ∀ (hsproper : IsProperEdgeColoring G sigma) (hsone : IsOneEdgeUncolored sigma e0)
-    (houtside :
-     ∀ (r : Fin (C.hierarchy.dividerCount + (1 : ℕ))) (c : Fin k),
-      c = alpha ∨ c = beta →
+   ∀ (hsproper : IsProperEdgeColoring G sigma) (hsone : IsOneEdgeUncolored sigma e0) (houtside :
+     ∀ (r : Fin (C.hierarchy.dividerCount + (1 : ℕ))) (c : Fin k), c = alpha ∨ c = beta →
        c ∈ TreeMissingColors phi (HierarchyStarredStage C.hierarchy r) →
         TreeColorSetClosed G phi (HierarchyStarredStage C.hierarchy r) ({ c } : Finset (Fin k)) →
          OutsideKempeRecoloring (HierarchyStarredStage C.hierarchy r) phi sigma alpha beta)
     (preStepElementary :
-     let i : Fin ett.rounds :=
-      (⟨ett.rounds - (1 : ℕ),
+     let i : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ),
         have this : (0 : ℕ) < ett.rounds := C.positive;
         Decidable.byContradiction fun (a : ¬ett.rounds - (1 : ℕ) < ett.rounds) ↦ by omega⟩ :
        Fin ett.rounds);
@@ -280,13 +274,11 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
     (hmissing : ∀ v ∈ TreeSequenceVertexSet A, MissingColors G sigma v = MissingColors G phi v)
     (hq : (0 : ℕ) < H.dividerCount),
     let Dn : Finset (Fin k) := TashkinovStoredColors ett.series.data n;
-    ∀
-     (hstable :
+    ∀ (hstable :
       if ett.series.data.kind n = some TashkinovExtensionKind.PE then
        CombinedStableColoring Tn base.closure Dn phi sigma
       else StableColoring Tn Dn phi sigma)
-     (trans :
-      ∀ {U W Z : TreeSequence G e0} (hUW : TreeSequenceInitialSegment U W)
+     (trans : ∀ {U W Z : TreeSequence G e0} (hUW : TreeSequenceInitialSegment U W)
        (hWZ : TreeSequenceInitialSegment W Z), TreeSequenceInitialSegment U Z)
      (hA : A = H.stage q.castSucc) (hAT : TreeSequenceInitialSegment A T)
      (ordinaryToA :
@@ -304,21 +296,13 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
      let ettP : ExtendedTashkinovTree G k e0 input A phi :=
       {
        rounds := ett0.rounds, roundsPositive := ett0.roundsPositive, series := ett0.series,
-       abovePenultimate :=
-        ((Eq.symm
-          (id
-           (congrArg
-            (fun (_a : TreeSequence G e0) ↦
+       abovePenultimate := ((Eq.symm (id (congrArg (fun (_a : TreeSequence G e0) ↦
              TreeSequenceInitialSegment
               (ett0.series.data.tree (⟨ett0.rounds, by omega⟩ : Fin (ett0.rounds + (2 : ℕ)))) _a)
             hA))) ▸
          ett0.abovePenultimate),
        strictAbovePenultimate := by rw [hA]; exact ett0.strictAbovePenultimate,
-       belowFinal :=
-        ((Eq.symm
-          (id
-           (congrArg
-            (fun (_a : TreeSequence G e0) ↦
+       belowFinal := ((Eq.symm (id (congrArg (fun (_a : TreeSequence G e0) ↦
              TreeSequenceInitialSegment _a
               (ett0.series.data.tree (Fin.last (ett0.rounds + (1 : ℕ)))))
             hA))) ▸
@@ -363,10 +347,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
          terminalStage := Eq.trans H0.terminalStage (Eq.symm hA), nested := H0.nested,
          strict := H0.strict, dividerPosition := dividerP, dividerPositive := H0.dividerPositive,
          dividerIncreasing := H0.dividerIncreasing,
-         dividerStage := fun (i : Fin H0.dividerCount) ↦
-          ((Eq.symm
-            (id
-             (congrArg
+         dividerStage := fun (i : Fin H0.dividerCount) ↦ ((Eq.symm (id (congrArg
               (Eq (H0.stage (⟨(↑i : ℕ) + (1 : ℕ), by omega⟩ : Fin (H0.dividerCount + (2 : ℕ)))))
               (TreeSequencePrefix.congr_simp A (H.stage q.castSucc) hA (↑(dividerP i) : ℕ)
                (↑(H0.dividerPosition i) : ℕ)
@@ -391,10 +372,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
          coreInsideFirst := H0.coreInsideFirst : TashkinovHierarchy ettP baseP };
        ∀ (hc : HP.dividerCount + (1 : ℕ) = H.dividerCount)
         (pStage :
-         ∀ (j : Fin (HP.dividerCount + (2 : ℕ))),
-          HP.stage j =
-           H.stage
-            (⟨(↑j : ℕ),
+         ∀ (j : Fin (HP.dividerCount + (2 : ℕ))), HP.stage j = H.stage (⟨(↑j : ℕ),
               have this : (↑j : ℕ) < HP.dividerCount + (2 : ℕ) := j.isLt;
               Decidable.byContradiction fun (a : ¬(↑j : ℕ) < H.dividerCount + (2 : ℕ)) ↦ by omega⟩ :
              Fin (H.dividerCount + (2 : ℕ))))
@@ -412,9 +390,7 @@ private abbrev helperCaseContinuation1156Conditions.{u_1, u_2} : Prop :=
            ∃ (hcount : K.dividerCount + (1 : ℕ) = C.hierarchy.dividerCount),
             baseA.core = base.core ∧
              baseA.closure = base.closure ∧
-              (∀ (j : Fin (K.dividerCount + (2 : ℕ))),
-                K.stage j =
-                 C.hierarchy.stage
+              (∀ (j : Fin (K.dividerCount + (2 : ℕ))), K.stage j = C.hierarchy.stage
                   (⟨(↑j : ℕ), by omega⟩ : Fin (C.hierarchy.dividerCount + (2 : ℕ)))) ∧
                (∀ (j : Fin (K.dividerCount + (1 : ℕ))),
                  HierarchyStoredColorsAt K j =

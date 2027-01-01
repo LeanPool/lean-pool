@@ -76,10 +76,10 @@ open HahnSeries ModularCurve AlgebraicCurve
 
 theorem solution (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
     (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
+    SamePlace ψ.val ψ'.val ↔
       ∃ m ∈ monodromy (AlgebraicClosure ℚ),
         (↑m : HahnSeries ℚ (AlgebraicClosure ℚ) →ₐ[AlgebraicClosure ℚ]
-          HahnSeries ℚ (AlgebraicClosure ℚ)).comp ψ.1 = ψ'.1 := by
+          HahnSeries ℚ (AlgebraicClosure ℚ)).comp ψ.val = ψ'.val := by
   rw [ModularCurve.samePlace_iff_exists_hahnTwist]
   constructor
   · rintro ⟨χ, hχ, h⟩
@@ -104,10 +104,10 @@ public section publicSection
 open HahnSeries ModularCurve AlgebraicCurve
 theorem ModularCurve.samePlace_iff_exists_monodromy (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
     (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
+    SamePlace ψ.val ψ'.val ↔
       ∃ m ∈ monodromy (AlgebraicClosure ℚ),
         (↑m : HahnSeries ℚ (AlgebraicClosure ℚ) →ₐ[AlgebraicClosure ℚ]
-          HahnSeries ℚ (AlgebraicClosure ℚ)).comp ψ.1 = ψ'.1 :=
+          HahnSeries ℚ (AlgebraicClosure ℚ)).comp ψ.val = ψ'.val :=
   solution N j₀ ψ ψ'
 
 end publicSection

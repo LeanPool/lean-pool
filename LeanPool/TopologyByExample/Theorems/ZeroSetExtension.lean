@@ -93,7 +93,7 @@ theorem continuous_value {f : X → Y} (hf : Continuous f) :
   obtain ⟨g, hg, hgF, hgV⟩ :=
     CompletelyRegularSpace.completely_regular_isOpen (value f F) V hV hF
   let Z : ZeroSet Y := ⟨{y | (1 / 2 : ℝ) ≤ g y},
-    isZeroSet_ge (continuous_subtype_val.comp hg) (1 / 2)⟩
+    isZeroSet_ge (continuous_subtypeVal.comp hg) (1 / 2)⟩
   have hFn : F ∉ basic (pullback hf Z) := by
     intro h
     have hm := value_mem_of_mem hf F Z h
@@ -107,7 +107,7 @@ theorem continuous_value {f : X → Y} (hf : Continuous f) :
   have hGi : value f G ∈ interior (Z : Set Y) := by
     apply mem_interior_iff_mem_nhds.mpr
     have hopen : IsOpen {y | (1 / 2 : ℝ) < g y} :=
-      isOpen_lt continuous_const (continuous_subtype_val.comp hg)
+      isOpen_lt continuous_const (continuous_subtypeVal.comp hg)
     refine mem_of_superset (hopen.mem_nhds ?_) (fun y h ↦ by
       change (1 / 2 : ℝ) ≤ g y
       exact le_of_lt h)
@@ -124,7 +124,7 @@ theorem continuous_value {f : X → Y} (hf : Continuous f) :
     (f x) {value f (pure x)} isClosed_singleton
       (by simpa only [mem_singleton_iff, eq_comm] using hne)
   let Z : ZeroSet Y := ⟨{y | (g y : ℝ) = 0},
-    ⟨fun y ↦ g y, continuous_subtype_val.comp hg, rfl⟩⟩
+    ⟨fun y ↦ g y, continuous_subtypeVal.comp hg, rfl⟩⟩
   have hZ : pullback hf Z ∈ (pure x).val := (mem_pure x _).mpr (by
     change (g (f x) : ℝ) = 0
     rw [hg0]; rfl)

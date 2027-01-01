@@ -304,7 +304,7 @@ theorem coarse_ellipticity_lower_branchPayload_two_le_of_finiteQPresplit
     linarith [hsigma.2]
   obtain ⟨Ydet, Y, hdom, hdet, hYmeas, htail⟩ :=
     twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQPresplit
-      M m r hr hs hgap hCprof (Annealed.sigmaBar M (m - 1)).2.le
+      M m r hr hs hgap hCprof (Annealed.sigmaBar M (m - 1)).property.le
       hsigmaTail hUnonneg hUmeas hUqsum hUlinsum ha hasum hUO hbudget hdepth
   refine ⟨Ydet, Y, hdom, ?_, hYmeas, htail⟩
   intro omega

@@ -119,7 +119,7 @@ theorem vertex_nonempty (hd : DimLETwo (univ : Set X)) (x : X) :
 def wind (n : ℤ) : C(Disk 1,unitCircle) :=
   ⟨fun z => (((Charts.time z : ℝ) * (n : ℝ) : ℝ) : unitCircle),
     QuotientAddGroup.continuous_mk.comp
-      ((continuous_subtype_val.comp Charts.time.continuous).mul continuous_const)⟩
+      ((continuous_subtypeVal.comp Charts.time.continuous).mul continuous_const)⟩
 
 theorem wind_boundary (n : ℤ) (z : Boundary 1) :
     wind n ⟨z.val,sphere_subset_closedBall z.property⟩ = 0 := by
@@ -191,7 +191,7 @@ theorem variation (w : edge X → ℤ) (g : C(graph X, ℝ))
     g (point (right e)) - g (point (left e)) = (w e : ℝ) := by
   let d : I → ℝ := fun t => g (path e t) - (t : ℝ) * (w e : ℝ)
   have hc : Continuous d := (g.continuous.comp (path e).continuous).sub
-    (continuous_subtype_val.mul continuous_const)
+    (continuous_subtypeVal.mul continuous_const)
   have hz (t : I) : (↑(d t) : AddCircle (1 : ℝ)) = 0 := by
     unfold d
     rw [AddCircle.coe_sub,hg,phi_apply,sub_self]

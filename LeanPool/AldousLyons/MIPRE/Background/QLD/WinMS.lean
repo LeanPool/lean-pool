@@ -366,7 +366,7 @@ theorem item_magicSquare [StarModule ℂ 𝒜] (hM : ‖M.ψ‖ = 1) (hPA : ∀ 
     (fun c => msPOVM PA c.val.omega) (fun c x => isPVMIn_msPOVM hPA c.val.omega x)
     (fun c => msPOVM PB c.val.omega)
     (fun c => msEps hm M PA PB c.val.omega) (fun c => msEps_nonneg hM _)
-    fun c => one_sub_povmValue_ms_le (gam_ne_zero_of_mem_acommSet c.2)
+    fun c => one_sub_povmValue_ms_le (gam_ne_zero_of_mem_acommSet c.property)
   rw [Finset.sum_coe_sort acommSet fun c => (Fintype.card (Content F m) : ℝ)⁻¹ *
       M.swap.stateSqNorm (MS.anti (msPOVM PB c.omega)),
     Finset.sum_coe_sort acommSet fun c => (Fintype.card (Content F m) : ℝ)⁻¹ *

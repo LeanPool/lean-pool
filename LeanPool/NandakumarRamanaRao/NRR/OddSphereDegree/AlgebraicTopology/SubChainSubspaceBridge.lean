@@ -31,7 +31,7 @@ variable {R : Type} [CommRing R] {X : TopCat.{0}}
 
 /-- The continuous inclusion of a subspace into the ambient space. -/
 def sInclusion (S : Set X) : TopCat.of S ⟶ X :=
-  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
 @[simp] theorem sInclusion_hom_apply (S : Set X) (x : S) :
     (ConcreteCategory.hom (sInclusion S)) x = (x : X) := rfl
@@ -40,7 +40,7 @@ theorem isSubordinate_pushSimplex_sInclusion (S : Set X) (n : ℕ)
     (τ : singularSimplices (TopCat.of S) n) :
     IsSubordinate S (pushSimplex (sInclusion S) n τ) := by
   rintro _ ⟨x, rfl⟩
-  exact (singularSimplexAsContinuousMap (TopCat.of S) n τ x).2
+  exact (singularSimplexAsContinuousMap (TopCat.of S) n τ x).property
 
 theorem pushSimplex_sInclusion_injective (S : Set X) (n : ℕ) :
     Function.Injective (pushSimplex (sInclusion S) n) := by

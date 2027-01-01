@@ -128,9 +128,13 @@ def ofRat (q : ℚ) : RationalTangentDisc := ⟨axisPt q, axisPt_mem_carrier q�
 /-- The space is nonempty. -/
 instance : Nonempty RationalTangentDisc := ⟨ofRat 0⟩
 
+/-- Points of the open upper half-plane, seen in the Niemytzki plane, lie in `carrier`. -/
+theorem ofUpper_mem_carrier (q : {q : ℝ × ℝ // 0 < q.2}) : Niemytzki.ofUpper q ∈ carrier :=
+  mem_carrier_of_pos (by simpa using q.property)
+
 /-- The inclusion of the open upper half-plane, with its Euclidean topology. -/
 def ofHalfPlane (q : {q : ℝ × ℝ // 0 < q.2}) : RationalTangentDisc :=
-  ⟨Niemytzki.ofUpper q, mem_carrier_of_pos (by simpa using q.property)⟩
+  ⟨Niemytzki.ofUpper q, ofUpper_mem_carrier q⟩
 
 /-- The inclusion of the open upper half-plane is continuous. -/
 theorem continuous_ofHalfPlane : Continuous ofHalfPlane :=
@@ -231,14 +235,14 @@ def upperHomeomorph : upper ≃ₜ {q : ℝ × ℝ // 0 < q.2} where
     simp [upperToHalfPlane, ofHalfPlane, val, Niemytzki.ofUpper]))
   right_inv q := Subtype.ext (by simp [upperToHalfPlane, ofHalfPlane, val])
   continuous_toFun :=
-    ((continuous_toPlane.comp continuous_val).comp continuous_subtype_val).subtype_mk _
+    ((continuous_toPlane.comp continuous_val).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := continuous_ofHalfPlane.subtype_mk _
 
 /-- The points on the `x`-axis form a discrete subspace: they map injectively and continuously
 into the `x`-axis of the Niemytzki plane, which is discrete. -/
 instance : DiscreteTopology axisPart :=
   DiscreteTopology.of_continuous_injective (f := fun p : axisPart ↦ (⟨p.val.val, p.property⟩ :
-    Niemytzki.axis)) ((continuous_val.comp continuous_subtype_val).subtype_mk _)
+    Niemytzki.axis)) ((continuous_val.comp continuous_subtypeVal).subtype_mk _)
     fun p q h ↦ Subtype.ext (val_injective (by have := congrArg Subtype.val h; exact this))
 
 /-- **The rational tangent disc topology is completely metrizable**: it is metrizable, and the

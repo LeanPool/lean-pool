@@ -142,7 +142,7 @@ noncomputable def circleEquivSphere : Circle ≃ sphere (0 : Plane) 1 where
   invFun w := ⟨complexLIE.symm w, by
     change complexLIE.symm w ∈ sphere (0 : ℂ) 1
     rw [mem_sphere_zero_iff_norm, complexLIE.symm.norm_map, ← mem_sphere_zero_iff_norm]
-    exact w.2⟩
+    exact w.property⟩
   left_inv z := by ext; simp [complexLIE.symm_apply_apply]
   right_inv w := by ext; simp [complexLIE.apply_symm_apply]
 
@@ -150,7 +150,7 @@ noncomputable def circleEquivSphere : Circle ≃ sphere (0 : Plane) 1 where
 noncomputable def circleHomeoSphere : Circle ≃ₜ sphere (0 : Plane) 1 :=
   Continuous.homeoOfEquivCompactToT2 (f := circleEquivSphere) <| by
     apply Continuous.subtype_mk
-    exact complexLIE.continuous.comp continuous_subtype_val
+    exact complexLIE.continuous.comp continuous_subtypeVal
 
 /-- **Circle model bridge** (as requested): `sphere (0:Plane) 1 ≃ₜ Circle`. -/
 noncomputable def spherePlaneHomeoCircle : sphere (0 : Plane) 1 ≃ₜ Circle :=
@@ -214,7 +214,7 @@ noncomputable def arcHomeoIcc {a b : ℝ} (h : b - a < 2 * π) :
     (Icc a b) ≃ₜ (param '' Icc a b) :=
   Continuous.homeoOfEquivCompactToT2
     (f := Equiv.Set.imageOfInjOn param (Icc a b) (param_injOn h))
-    (continuous_induced_rng.2 (continuous_param.comp continuous_subtype_val))
+    (continuous_induced_rng.2 (continuous_param.comp continuous_subtypeVal))
 
 /-- **Closed arc ≃ₜ unitInterval.** A closed arc `param '' Icc a b` with
 `a < b` and `b - a < 2π` is homeomorphic to the unit interval. -/
@@ -273,7 +273,7 @@ theorem arc_interior_isPathConnected {X : Type*} [TopologicalSpace X] {A : Set X
   -- the parametrizing map from `Ioo 0 1 ⊆ ℝ`
   set g : ℝ → X := fun s => ((e.symm (Set.projIcc 0 1 (by norm_num) s) : A) : X) with hg
   have hgcont : Continuous g :=
-    continuous_subtype_val.comp (e.symm.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (e.symm.continuous.comp continuous_projIcc)
   have hIoo : IsPathConnected (Set.Ioo (0 : ℝ) 1) :=
     (convex_Ioo (0 : ℝ) 1).isPathConnected ⟨1 / 2, by norm_num⟩
   have himg : g '' Set.Ioo (0 : ℝ) 1 = A \ {x, y} := by
@@ -284,7 +284,7 @@ theorem arc_interior_isPathConnected {X : Type*} [TopologicalSpace X] {A : Set X
       have hsI : s ∈ Set.Icc (0 : ℝ) 1 := ⟨hs.1.le, hs.2.le⟩
       have hproj : Set.projIcc (0 : ℝ) 1 (by norm_num) s = ⟨s, hsI⟩ :=
         Set.projIcc_of_mem _ hsI
-      refine ⟨(e.symm _).2, ?_⟩
+      refine ⟨(e.symm _).property, ?_⟩
       rintro (hgx | hgy)
       · -- g s = x is impossible
         have heq : e.symm (Set.projIcc (0 : ℝ) 1 (by norm_num) s) = ⟨x, hx⟩ :=
@@ -329,7 +329,7 @@ theorem arc_interior_isPathConnected {X : Type*} [TopologicalSpace X] {A : Set X
           have : e ⟨p, hpA⟩ = e ⟨y, hy⟩ := by rw [← ht, h, h1e]
           exact absurd (congrArg Subtype.val (e.injective this)) hpy
       have htmem : (t : ℝ) ∈ Set.Ioo (0 : ℝ) 1 := by
-        refine ⟨lt_of_le_of_ne t.2.1 ?_, lt_of_le_of_ne t.2.2 ?_⟩
+        refine ⟨lt_of_le_of_ne t.property.1 ?_, lt_of_le_of_ne t.property.2 ?_⟩
         · intro h; exact htne0 (Subtype.ext h.symm)
         · intro h; exact htne1 (Subtype.ext h)
       refine ⟨(t : ℝ), htmem, ?_⟩
@@ -601,10 +601,10 @@ theorem cover : IsCoveringMap ((↑) : ℝ → AddCircle (1 : ℝ)) :=
 
 /-- The once-around loop `t ↦ ↑t` in `AddCircle 1`. -/
 noncomputable def acLoop : C(I, AddCircle (1 : ℝ)) :=
-  ⟨fun t => ((t : ℝ) : AddCircle (1 : ℝ)), cover.continuous.comp continuous_subtype_val⟩
+  ⟨fun t => ((t : ℝ) : AddCircle (1 : ℝ)), cover.continuous.comp continuous_subtypeVal⟩
 
 /-- The lift of `acLoop` to `ℝ` starting at `0`: the identity `t ↦ ↑t`. -/
-noncomputable def idLift : C(I, ℝ) := ⟨fun t => (t : ℝ), continuous_subtype_val⟩
+noncomputable def idLift : C(I, ℝ) := ⟨fun t => (t : ℝ), continuous_subtypeVal⟩
 
 @[simp] lemma acLoop_apply (t : I) : acLoop t = ((t : ℝ) : AddCircle (1 : ℝ)) := rfl
 @[simp] lemma idLift_apply (t : I) : idLift t = (t : ℝ) := rfl
@@ -677,14 +677,17 @@ noncomputable def diskPt (t s : I) : Plane :=
 
 lemma diskPt_mem (t s : I) : diskPt t s ∈ closedBall (0 : Plane) 1 := by
   have hv : (sLoop s : Plane) ∈ closedBall (0 : Plane) 1 :=
-    sphere_subset_closedBall (sLoop s).2
+    sphere_subset_closedBall (sLoop s).property
   have hw : (sBase : Plane) ∈ closedBall (0 : Plane) 1 :=
-    sphere_subset_closedBall sBase.2
+    sphere_subset_closedBall sBase.property
   exact convex_closedBall 0 1 hv hw (by unit_interval) (by unit_interval) (by ring)
 
 lemma continuous_diskPt : Continuous (fun p : I × I => diskPt p.1 p.2) := by
-  unfold diskPt
-  fun_prop
+  have parameter : Continuous (fun p : I × I => (p.1 : ℝ)) :=
+    continuous_subtypeVal.comp continuous_fst
+  have loop : Continuous (fun p : I × I => (sLoop p.2 : Plane)) :=
+    continuous_subtypeVal.comp (sLoop.continuous.comp continuous_snd)
+  exact ((continuous_const.sub parameter).smul loop).add (parameter.smul continuous_const)
 
 /-- The contraction as a continuous map into the disk. -/
 noncomputable def diskMap : C(I × I, closedBall (0 : Plane) 1) :=
@@ -702,7 +705,7 @@ theorem no_retraction (ρ : C(closedBall (0 : Plane) 1, closedBall (0 : Plane) 1
   -- The homotopy `H t s = ρ ((1-t)·loop s + t·base)`, valued in the sphere.
   set H : C(I × I, sphere (0 : Plane) 1) :=
     ⟨fun p => ⟨(ρ (diskMap p) : Plane), hrange _⟩,
-      (map_continuous ρ |>.comp (map_continuous diskMap)).subtype_val.subtype_mk _⟩ with hH
+      (map_continuous ρ |>.comp (map_continuous diskMap)).subtypeVal.subtype_mk _⟩ with hH
   refine ⟨{
     toContinuousMap := H
     map_zero_left := ?_
@@ -713,7 +716,7 @@ theorem no_retraction (ρ : C(closedBall (0 : Plane) 1, closedBall (0 : Plane) 1
     have hmem : (diskMap (0, s) : Plane) ∈ sphere (0 : Plane) 1 := by
       change diskPt 0 s ∈ _
       simp only [diskPt, Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
-      exact (sLoop s).2
+      exact (sLoop s).property
     apply Subtype.ext
     change (ρ (diskMap (0, s)) : Plane) = (sLoop s : Plane)
     rw [hid _ hmem]
@@ -725,7 +728,7 @@ theorem no_retraction (ρ : C(closedBall (0 : Plane) 1, closedBall (0 : Plane) 1
     have hmem : (diskMap (1, s) : Plane) ∈ sphere (0 : Plane) 1 := by
       change diskPt 1 s ∈ _
       simp only [diskPt, Set.Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
-      exact sBase.2
+      exact sBase.property
     apply Subtype.ext
     change (ρ (diskMap (1, s)) : Plane) = (sBase : Plane)
     rw [hid _ hmem]
@@ -741,7 +744,7 @@ theorem no_retraction (ρ : C(closedBall (0 : Plane) 1, closedBall (0 : Plane) 1
     have hmem : (diskMap (t, s) : Plane) ∈ sphere (0 : Plane) 1 := by
       change diskPt t s ∈ _
       simp only [diskPt, hs', ← add_smul, sub_add_cancel, one_smul]
-      exact sBase.2
+      exact sBase.property
     apply Subtype.ext
     change (ρ (diskMap (t, s)) : Plane) = (sLoop s : Plane)
     rw [hid _ hmem, hs']
@@ -792,7 +795,7 @@ omit hf in
 lemma Ccoef_nonpos (x) : Ccoef f x ≤ 0 := by
   rw [Ccoef, sub_nonpos]
   have : ‖(f x : Plane)‖ ≤ 1 := by
-    have := (f x).2; rw [mem_closedBall, dist_zero_right] at this; exact this
+    have := (f x).property; rw [mem_closedBall, dist_zero_right] at this; exact this
   nlinarith [norm_nonneg (f x : Plane)]
 
 lemma discr_nonneg (x) : 0 ≤ discr f x := by
@@ -847,7 +850,7 @@ lemma rhoPt_of_mem_sphere (x : closedBall (0 : Plane) 1)
     rw [dvec, inner_sub_right, real_inner_self_eq_norm_sq, hxn]; norm_num
   have hcs : ⟪(x : Plane), (f x : Plane)⟫ ≤ 1 := by
     have hfn : ‖(f x : Plane)‖ ≤ 1 := by
-      have := (f x).2; rwa [mem_closedBall, dist_zero_right] at this
+      have := (f x).property; rwa [mem_closedBall, dist_zero_right] at this
     calc ⟪(x : Plane), (f x : Plane)⟫ ≤ ‖(x : Plane)‖ * ‖(f x : Plane)‖ := real_inner_le_norm _ _
       _ ≤ 1 * 1 := by rw [hxn]; exact mul_le_mul le_rfl hfn (norm_nonneg _) (by norm_num)
       _ = 1 := by norm_num
@@ -866,11 +869,11 @@ lemma rhoPt_of_mem_sphere (x : closedBall (0 : Plane) 1)
 
 omit hf in
 lemma continuous_fval : Continuous fun x : closedBall (0 : Plane) 1 => (f x : Plane) :=
-  continuous_subtype_val.comp (map_continuous f)
+  continuous_subtypeVal.comp (map_continuous f)
 
 omit hf in
 lemma continuous_dvec : Continuous (dvec f) :=
-  continuous_subtype_val.sub (continuous_fval f)
+  continuous_subtypeVal.sub (continuous_fval f)
 
 omit hf in
 lemma continuous_Acoef : Continuous (Acoef f) :=
@@ -931,11 +934,13 @@ noncomputable def ballScale (R : ℝ) (hR : 0 < R) :
     closedBall (0 : Plane) R ≃ₜ closedBall (0 : Plane) 1 where
   toFun x := ⟨R⁻¹ • (x : Plane), by
     rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
-    have hx : ‖(x : Plane)‖ ≤ R := by have := x.2; rwa [mem_closedBall, dist_zero_right] at this
+    have hx : ‖(x : Plane)‖ ≤ R := by have := x.property; rwa [mem_closedBall,
+        dist_zero_right] at this
     rw [inv_mul_le_iff₀ hR]; simpa using hx⟩
   invFun y := ⟨R • (y : Plane), by
     rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hR]
-    have hy : ‖(y : Plane)‖ ≤ 1 := by have := y.2; rwa [mem_closedBall, dist_zero_right] at this
+    have hy : ‖(y : Plane)‖ ≤ 1 := by have := y.property; rwa [mem_closedBall,
+        dist_zero_right] at this
     nlinarith [norm_nonneg (y : Plane)]⟩
   left_inv x := by ext; simp [smul_smul, mul_inv_cancel₀ hR.ne']
   right_inv y := by ext; simp [smul_smul, inv_mul_cancel₀ hR.ne']
@@ -1029,15 +1034,15 @@ theorem brouwerFPT : ∀ s : Set Plane, Convex ℝ s → IsCompact s → s.Nonem
   intro s hconv hcomp hne f
   obtain ⟨R, hR, hsub⟩ := hcomp.isBounded.subset_closedBall_lt 0 0
   let incl : C(s, closedBall (0 : Plane) R) :=
-    ⟨fun y => ⟨(y : Plane), hsub y.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun y => ⟨(y : Plane), hsub y.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let r : C(closedBall (0 : Plane) R, s) :=
     ⟨fun x => ⟨projFun hconv hcomp hne (x : Plane), projFun_mem hconv hcomp hne (x : Plane)⟩,
-      ((continuous_projFun hconv hcomp hne).comp continuous_subtype_val).subtype_mk _⟩
+      ((continuous_projFun hconv hcomp hne).comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := brouwer_ball R hR (incl.comp (f.comp r))
   refine ⟨r x, ?_⟩
   apply Subtype.ext
   have hval : (f (r x) : Plane) = (x : Plane) := congrArg Subtype.val hx
-  have hxs : (x : Plane) ∈ s := by rw [← hval]; exact (f (r x)).2
+  have hxs : (x : Plane) ∈ s := by rw [← hval]; exact (f (r x)).property
   have hrx : ((r x : s) : Plane) = (x : Plane) := projFun_eq_self hconv hcomp hne hxs
   change (f (r x) : Plane) = ((r x : s) : Plane)
   rw [hval, hrx]
@@ -1239,8 +1244,8 @@ theorem crossing (hbr : BrouwerFPT) {a b c d : ℝ} (_hab : a ≤ b) (_hcd : c �
       · exact eA
       · exact eB
   -- Continuity ingredients.
-  have hc0 : Continuous (fun p : Plane => p 0) := by fun_prop
-  have hc1 : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hc0 : Continuous (fun p : Plane => p 0) := PiLp.continuous_apply 2 _ 0
+  have hc1 : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   have mt0 : MapsTo (fun p : Plane => p 0) Q (Icc (-1 : ℝ) 1) := fun p hp => hQ0 p hp
   have mt1 : MapsTo (fun p : Plane => p 1) Q (Icc (-1 : ℝ) 1) := fun p hp => hQ1 p hp
   have hHx0 : ContinuousOn (fun p : Plane => h (p 0) 0) Q :=
@@ -1281,11 +1286,11 @@ theorem crossing (hbr : BrouwerFPT) {a b c d : ℝ} (_hab : a ≤ b) (_hcd : c �
     obtain ⟨hb0, hb1⟩ := hbound p hp
     exact ⟨mem_Icc.2 (abs_le.1 hb0), mem_Icc.2 (abs_le.1 hb1)⟩
   -- Package as a self-map of `Q` and apply Brouwer.
-  let f : C(Q, Q) := ⟨fun p => ⟨F p.1, hmaps p.2⟩, by
+  let f : C(Q, Q) := ⟨fun p => ⟨F p.val, hmaps p.property⟩, by
     apply Continuous.subtype_mk; exact hFcont.domRestrict⟩
   obtain ⟨x, hx⟩ := hbr Q hconv hcomp hne0 f
   set p₀ : Plane := (x : Plane) with hp0def
-  have hp0Q : p₀ ∈ Q := x.2
+  have hp0Q : p₀ ∈ Q := x.property
   have hN := hNpos p₀ hp0Q
   have hfix : F p₀ = p₀ := congrArg Subtype.val hx
   have hfix0 : p₀ 0 = (v (p₀ 1) 0 - h (p₀ 0) 0) / N p₀ := by
@@ -1533,8 +1538,8 @@ theorem arc_not_separates (hbr : BrouwerFPT) {A : Set Plane}
   have : TietzeExtension ↥A := TietzeExtension.of_homeo φ
   obtain ⟨g, hg⟩ := ContinuousMap.exists_restrict_eq hAcl (ContinuousMap.id ↥A)
   set ρ : Plane → Plane := fun x => (g x : Plane) with hρdef
-  have hρcont : Continuous ρ := continuous_subtype_val.comp g.continuous
-  have hρmem : ∀ x, ρ x ∈ A := fun x => (g x).2
+  have hρcont : Continuous ρ := continuous_subtypeVal.comp g.continuous
+  have hρmem : ∀ x, ρ x ∈ A := fun x => (g x).property
   have hρid : ∀ a ∈ A, ρ a = a := by
     intro a ha
     have h1 := DFunLike.congr_fun hg ⟨a, ha⟩
@@ -1663,8 +1668,8 @@ theorem arc_not_separates (hbr : BrouwerFPT) {A : Set Plane}
     have hDne : D.Nonempty := ⟨o, by rw [hDdef]; exact mem_closedBall_self hRpos.le⟩
     -- Package as a self-map of `D` and apply Brouwer.
     let F : C(↥D, ↥D) :=
-      ⟨fun z => ⟨Φ z.1, hΦD z.1 z.2⟩,
-        Continuous.subtype_mk (hΦcont.comp continuous_subtype_val) _⟩
+      ⟨fun z => ⟨Φ z.val, hΦD z.val z.property⟩,
+        Continuous.subtype_mk (hΦcont.comp continuous_subtypeVal) _⟩
     obtain ⟨x, hx⟩ := hbr D hDconv hDcomp hDne F
     set x0 : Plane := (x : Plane) with hx0
     have hfix : Φ x0 = x0 := congrArg Subtype.val hx
@@ -1766,7 +1771,7 @@ theorem component_boundary_eq (hbr : BrouwerFPT)
   have hcsA0 : CompactSpace ↥A₀ := isCompact_iff_compactSpace.mp hA0closed.isCompact
   have eImg : (↥A₀) ≃ₜ (↥A) :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.Set.image r A₀ hinj)
-      (continuous_induced_rng.2 (hcont.comp continuous_subtype_val))
+      (continuous_induced_rng.2 (hcont.comp continuous_subtypeVal))
   have eA : A ≃ₜ unitInterval := eImg.symm.trans e0
   -- `A ⊆ range r`, `frontier U ⊆ A`, and a point of `range r ∖ A`.
   have hAr : A ⊆ range r := by
@@ -2075,7 +2080,7 @@ theorem exists_ymax_on_axis (hbr : BrouwerFPT)
   have hne : Jax.Nonempty := by
     obtain ⟨p, hpr, hp0, _⟩ := segment_meets_curve hbr hcont hinj hm hp hfar
     exact ⟨p, hpr, hp0⟩
-  have hcy : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hcy : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   obtain ⟨l, hlJax, hlmax⟩ :=
     hJaxcpt.exists_isMaxOn hne (f := fun p : Plane => p 1) hcy.continuousOn
   refine ⟨l, hlJax.1, hlJax.2, ?_⟩
@@ -2091,13 +2096,13 @@ private lemma planar_arc_homeo {K : Set Plane} {A : Set ↥K}
     (e : A ≃ₜ unitInterval) : Nonempty (((↑) '' A : Set Plane) ≃ₜ unitInterval) := by
   have : CompactSpace ↥A := e.symm.compactSpace
   let k : ↥A → Plane := fun a => ((a : ↥K) : Plane)
-  have hkc : Continuous k := continuous_subtype_val.comp continuous_subtype_val
+  have hkc : Continuous k := continuous_subtypeVal.comp continuous_subtypeVal
   have hki : Injective k := Subtype.coe_injective.comp Subtype.coe_injective
   have hemb : Topology.IsEmbedding k := (hkc.isClosedEmbedding hki).isEmbedding
   have hrange : Set.range k = ((↑) '' A : Set Plane) := by
     ext y
     constructor
-    · rintro ⟨a, rfl⟩; exact ⟨a.1, a.2, rfl⟩
+    · rintro ⟨a, rfl⟩; exact ⟨a.val, a.property, rfl⟩
     · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩
   exact ⟨((Homeomorph.setCongr hrange).symm.trans hemb.toHomeomorph.symm).trans e⟩
 
@@ -2150,11 +2155,11 @@ theorem jordan_arcs (hbr : BrouwerFPT)
     (isCompact_iff_compactSpace.mpr hn2.some.symm.compactSpace).isClosed
   -- transport path-connectedness of the arc interiors down to the plane
   have hpcB1 : IsPathConnected (B₁ \ {!₂[(-1 : ℝ), 0], !₂[(1 : ℝ), 0]}) := by
-    have h := hpcA1.image (continuous_subtype_val (p := fun z => z ∈ range r))
+    have h := hpcA1.image (continuous_subtypeVal (p := fun z => z ∈ range r))
     rwa [Set.image_sdiff Subtype.coe_injective, Set.image_insert_eq, Set.image_singleton,
       hJx, hJy] at h
   have hpcB2 : IsPathConnected (B₂ \ {!₂[(-1 : ℝ), 0], !₂[(1 : ℝ), 0]}) := by
-    have h := hpcA2.image (continuous_subtype_val (p := fun z => z ∈ range r))
+    have h := hpcA2.image (continuous_subtypeVal (p := fun z => z ∈ range r))
     rwa [Set.image_sdiff Subtype.coe_injective, Set.image_insert_eq, Set.image_singleton,
       hJx, hJy] at h
   -- `l` lies in `range r = B₁ ∪ B₂`; label the containing arc `J_n`
@@ -2181,13 +2186,13 @@ theorem arc_isPathConnected {J : Set Plane} (e : ↥J ≃ₜ unitInterval) :
   have h1 : IsPathConnected (univ : Set unitInterval) := isPathConnected_univ
   have h2 := h1.image
     (show Continuous (fun x : unitInterval => ((e.symm x : ↥J) : Plane)) from
-      continuous_subtype_val.comp e.symm.continuous)
+      continuous_subtypeVal.comp e.symm.continuous)
   rw [Set.image_univ] at h2
   have hrange : (Set.range fun x : unitInterval => ((e.symm x : ↥J) : Plane)) = J := by
     ext p
     simp only [Set.mem_range]
     constructor
-    · rintro ⟨x, rfl⟩; exact (e.symm x).2
+    · rintro ⟨x, rfl⟩; exact (e.symm x).property
     · intro hp; exact ⟨e ⟨p, hp⟩, by simp⟩
   rwa [hrange] at h2
 
@@ -2222,7 +2227,7 @@ private noncomputable def pathOfPiece {f : ℝ → Plane}
     (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) : Path (f (-1)) (f 1) :=
   Path.mk ⟨fun s : unitInterval => f (2 * (s : ℝ) - 1), by
       refine hf.comp_continuous (by fun_prop) (fun s => ?_)
-      have hs := s.2; rw [Set.mem_Icc] at hs ⊢
+      have hs := s.property; rw [Set.mem_Icc] at hs ⊢
       constructor <;> [linarith [hs.1]; linarith [hs.2]]⟩
     (by norm_num [Set.Icc.coe_zero]) (by norm_num [Set.Icc.coe_one])
 
@@ -2233,7 +2238,7 @@ private lemma pathOfPiece_range {f : ℝ → Plane}
   simp only [Set.mem_range, Set.mem_image, Set.mem_Icc]
   constructor
   · rintro ⟨s, rfl⟩
-    have hs := s.2; rw [Set.mem_Icc] at hs
+    have hs := s.property; rw [Set.mem_Icc] at hs
     exact ⟨2 * (s : ℝ) - 1, ⟨by linarith [hs.1], by linarith [hs.2]⟩, rfl⟩
   · rintro ⟨y, ⟨hy1, hy2⟩, rfl⟩
     refine ⟨⟨(y + 1) / 2, by rw [Set.mem_Icc]; constructor <;> linarith⟩, ?_⟩
@@ -2329,10 +2334,21 @@ theorem exists_ymin_Jn_axis {J_n : Set Plane} (hJncl : IsClosed J_n)
     hJncl.inter (isClosed_eq (by fun_prop) continuous_const)
   have hJmcpt : IsCompact Jm := hcpt.of_isClosed_subset hcl hsub
   have hne : Jm.Nonempty := ⟨l, hlJn, hl0⟩
-  have hcy : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hcy : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   obtain ⟨m, hmJm, hmmin⟩ :=
     hJmcpt.exists_isMinOn hne (f := fun p : Plane => p 1) hcy.continuousOn
   exact ⟨m, hmJm.1, hmJm.2, fun p hpJn hp0 => hmmin (show p ∈ Jm from ⟨hpJn, hp0⟩)⟩
+
+private theorem continuous_affine_segment (left right : Plane) :
+    Continuous (fun t : ℝ => left + ((t + 1) / 2) • (right - left)) :=
+  continuous_const.add (((continuous_id.add continuous_const).div_const 2).smul continuous_const)
+
+private theorem affine_coordinate_mem_Icc {x y lo hi t : ℝ}
+    (hx : x ∈ Icc lo hi) (hy : y ∈ Icc lo hi) (ht : t ∈ Icc (-1 : ℝ) 1) :
+    x + ((t + 1) / 2) * (y - x) ∈ Icc lo hi := by
+  have parameter : (t + 1) / 2 ∈ Icc (0 : ℝ) 1 :=
+    ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+  exact (convex_Icc lo hi).add_smul_sub_mem hx hy parameter
 
 /-- **The vertical segment `m → s` meets `J_s`.** With `s = !₂[0,-2]` (below the
 rectangle's bottom edge), the axis segment from the interior point `m ∈ J_n` down to
@@ -2402,8 +2418,8 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   set f3 : ℝ → Plane := fun t => l + ((t + 1) / 2) • (nn - l) with hf3def
   obtain ⟨f2, hf2cont, hf2m, hf2l, hf2mem⟩ :=
     arc_path (hpcJn.joinedIn m ⟨hmJn, hmab⟩ l ⟨hlJn, hlab⟩)
-  have hf1cont : ContinuousOn f1 (Icc (-1 : ℝ) 1) := (by fun_prop : Continuous f1).continuousOn
-  have hf3cont : ContinuousOn f3 (Icc (-1 : ℝ) 1) := (by fun_prop : Continuous f3).continuousOn
+  have hf1cont : ContinuousOn f1 (Icc (-1 : ℝ) 1) := (continuous_affine_segment s m).continuousOn
+  have hf3cont : ContinuousOn f3 (Icc (-1 : ℝ) 1) := (continuous_affine_segment l nn).continuousOn
   have hf1_1 : f1 1 = m := by simp [hf1def]
   have hf1_m1 : f1 (-1) = s := by simp [hf1def]
   have hf3_1 : f3 1 = nn := by simp [hf3def]
@@ -2417,30 +2433,22 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   -- the three pieces stay in the rectangle
   have hf1x : ∀ t, f1 t 0 = 0 := fun t => by simp [hf1def, hs0, hm0]
   have hf3x : ∀ t, f3 t 0 = 0 := fun t => by simp [hf3def, hl0, hn0]
-  have hf1y_le : ∀ t ∈ Icc (-1 : ℝ) 1, f1 t 1 ≤ m 1 := by
-    intro t ht; rw [mem_Icc] at ht
+  have hf1y : ∀ t ∈ Icc (-1 : ℝ) 1, f1 t 1 ∈ Icc (-2 : ℝ) (m 1) := by
+    intro t ht
     simp only [hf1def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hs1]
-    nlinarith [ht.1, ht.2, hm1lb]
-  have hf1y_ge : ∀ t ∈ Icc (-1 : ℝ) 1, (-2 : ℝ) ≤ f1 t 1 := by
-    intro t ht; rw [mem_Icc] at ht
-    simp only [hf1def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hs1]
-    nlinarith [ht.1, ht.2, hm1lb]
-  have hf3y_ge : ∀ t ∈ Icc (-1 : ℝ) 1, l 1 ≤ f3 t 1 := by
-    intro t ht; rw [mem_Icc] at ht
+    exact affine_coordinate_mem_Icc ⟨le_rfl, hm1lb⟩ ⟨hm1lb, le_rfl⟩ ht
+  have hf3y : ∀ t ∈ Icc (-1 : ℝ) 1, f3 t 1 ∈ Icc (l 1) (2 : ℝ) := by
+    intro t ht
     simp only [hf3def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hn1]
-    nlinarith [ht.1, ht.2, hl1ub]
-  have hf3y_le : ∀ t ∈ Icc (-1 : ℝ) 1, f3 t 1 ≤ 2 := by
-    intro t ht; rw [mem_Icc] at ht
-    simp only [hf3def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hn1]
-    nlinarith [ht.1, ht.2, hl1lb, hl1ub]
+    exact affine_coordinate_mem_Icc ⟨le_rfl, hl1ub⟩ ⟨hl1ub, le_rfl⟩ ht
   have hbound : ∀ z ∈ (f1 '' Icc (-1 : ℝ) 1 ∪ f2 '' Icc (-1 : ℝ) 1) ∪ f3 '' Icc (-1 : ℝ) 1,
       z 0 ∈ Icc (-1 : ℝ) 1 ∧ z 1 ∈ Icc (-2 : ℝ) 2 := by
     rintro z ((⟨t1, ht1, rfl⟩ | ⟨t2, ht2, rfl⟩) | ⟨t3, ht3, rfl⟩)
     · exact ⟨by rw [hf1x]; norm_num,
-        mem_Icc.2 ⟨hf1y_ge t1 ht1, le_trans (hf1y_le t1 ht1) hm1ub⟩⟩
+        mem_Icc.2 ⟨(hf1y t1 ht1).1, le_trans ((hf1y t1 ht1).2) hm1ub⟩⟩
     · exact hrect (hJnr (hf2mem t2 ht2).1)
     · exact ⟨by rw [hf3x]; norm_num,
-        mem_Icc.2 ⟨le_trans hl1lb (hf3y_ge t3 ht3), hf3y_le t3 ht3⟩⟩
+        mem_Icc.2 ⟨le_trans hl1lb ((hf3y t3 ht3).1), (hf3y t3 ht3).2⟩⟩
   have hcE : ∀ t ∈ Icc (-1 : ℝ) 1, c t 0 ∈ Icc (-1 : ℝ) 1 ∧ c t 1 ∈ Icc (-2 : ℝ) 2 :=
     fun t ht => hbound (c t) (hcmem t ht)
   -- the concatenation is a bottom-to-top path, so it must meet `J_s`
@@ -2449,7 +2457,7 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   rcases hcmem t ht with (⟨t1, ht1, ht1e⟩ | ⟨t2, ht2, ht2e⟩) | ⟨t3, ht3, ht3e⟩
   · -- on the lower axis segment: contradicts `hcon` (height `≤ m 1`)
     have hct0 : c t 0 = 0 := by rw [← ht1e]; exact hf1x t1
-    have hcty : c t 1 ≤ m 1 := by rw [← ht1e]; exact hf1y_le t1 ht1
+    have hcty : c t 1 ≤ m 1 := by rw [← ht1e]; exact (hf1y t1 ht1).2
     exact absurd (hcon (c t) hctJs hct0) (not_lt.2 hcty)
   · -- on the middle piece: lands in `J_n \ {a,b}`, disjoint from `J_s`
     have hctJn : c t ∈ J_n := ht2e ▸ (hf2mem t2 ht2).1
@@ -2459,7 +2467,7 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
     exact hctnab this
   · -- on the upper axis segment: forced to equal `l`, but `l ∉ J_s`
     have hct0 : c t 0 = 0 := by rw [← ht3e]; exact hf3x t3
-    have hcty_ge : l 1 ≤ c t 1 := by rw [← ht3e]; exact hf3y_ge t3 ht3
+    have hcty_ge : l 1 ≤ c t 1 := by rw [← ht3e]; exact (hf3y t3 ht3).1
     have hcty_le : c t 1 ≤ l 1 := hlmax (c t) (hJsr hctJs) hct0
     have hcty : c t 1 = l 1 := le_antisymm hcty_le hcty_ge
     have hctl : c t = l := by ext i; fin_cases i <;> simp [hct0, hl0, hcty]
@@ -3304,7 +3312,8 @@ private lemma isPreconnected_rect_compl :
 /-- Straight segment from `P` to `Q`, reparametrized on `[-1,1]`. -/
 private noncomputable def segP (P Q : Plane) : ℝ → Plane := fun t => P + ((t + 1) / 2) • (Q - P)
 
-private lemma segP_cont (P Q : Plane) : Continuous (segP P Q) := by unfold segP; fun_prop
+private lemma segP_cont (P Q : Plane) : Continuous (segP P Q) :=
+  continuous_affine_segment P Q
 
 private lemma segP_neg1 (P Q : Plane) : segP P Q (-1) = P := by simp [segP]
 
@@ -3343,19 +3352,8 @@ corresponding coordinates. -/
 private lemma segP_coord_mem_Icc {P Q : Plane} (i : Fin 2) {lo hi : ℝ}
     (hP : P i ∈ Icc lo hi) (hQ : Q i ∈ Icc lo hi) {t : ℝ} (ht : t ∈ Icc (-1 : ℝ) 1) :
     segP P Q t i ∈ Icc lo hi := by
-  rw [mem_Icc] at hP hQ ht
-  rw [segP_coord, mem_Icc]
-  have hs0 : (0 : ℝ) ≤ (t + 1) / 2 := by linarith [ht.1]
-  have hs1 : (t + 1) / 2 ≤ 1 := by linarith [ht.2]
-  constructor
-  · nlinarith [mul_nonneg hs0 (by linarith [hQ.1] : (0 : ℝ) ≤ Q i - lo),
-      mul_nonneg (by linarith [hs1] : (0 : ℝ) ≤ 1 - (t + 1) / 2) (by linarith [hP.1] : (0 : ℝ) ≤ P
-        i -
-        lo)]
-  · nlinarith [mul_nonneg hs0 (by linarith [hQ.2] : (0 : ℝ) ≤ hi - Q i),
-      mul_nonneg (by linarith [hs1] : (0 : ℝ) ≤ 1 - (t + 1) / 2) (by linarith [hP.2] : (0 : ℝ) ≤
-        hi -
-        P i)]
+  rw [segP_coord]
+  exact affine_coordinate_mem_Icc hP hQ ht
 
 /-- **Maehara Step B (normalized).** Uniqueness of the bounded component in
 normalized coordinates (farthest pair at `!₂[-1,0]`, `!₂[1,0]`). Any bounded
@@ -3706,20 +3704,22 @@ theorem step_B_normalized (hbr : BrouwerFPT)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_up _ ?_ ?_
         · rw [segP_coord, hn0, hl0]; ring
-        · rw [segP_coord, hn1]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hlE1.2]
+        · exact (segP_coord_mem_Icc 1 (by rw [hn1]; exact ⟨hlE1.2, le_rfl⟩)
+            ⟨le_rfl, hlE1.2⟩ hu).1
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         exact fun hW => hWsub hW (hJnr (hlm_mem u hu).1)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_mid _ ?_ ?_ ?_
         · rw [segP_coord, hm0, hp0]; ring
-        · rw [segP_coord]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hpm_lt.le]
-        · rw [segP_coord]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hpm_lt.le]
+        · exact (segP_coord_mem_Icc 1 ⟨hpm_lt.le, le_rfl⟩ ⟨le_rfl, hpm_lt.le⟩ hu).1
+        · exact (segP_coord_mem_Icc 1 ⟨hpm_lt.le, le_rfl⟩ ⟨le_rfl, hpm_lt.le⟩ hu).2
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         exact fun hW => hWsub hW (hJsr (hpq_mem u hu).1)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_down _ ?_ ?_
         · rw [segP_coord, hq0, hs0]; ring
-        · rw [segP_coord, hs1]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hqE1.1]
+        · exact (segP_coord_mem_Icc 1 ⟨hqE1.1, le_rfl⟩
+            (by rw [hs1]; exact ⟨le_rfl, hqE1.1⟩) hu).2
     -- `a, b ∈ closure W` (frontier of a component is the whole curve)
     have hfrW : frontier W = range r := by
       have hexists : ∃ y ∈ (range r)ᶜ,
@@ -3834,10 +3834,10 @@ theorem jordan_curve_of_brouwer (hbr : BrouwerFPT)
     intro z
     by_cases hzb : IsBounded (connectedComponentIn (range r)ᶜ z.val)
     · right
-      exact (Counting.connectedComponents_subtype_eq_iff z.2 hx₁S).mpr
-        (step_B_bounded_unique hbr hcont hinj z.val z.2 x₁ hx₁S hzb hx₁b)
+      exact (Counting.connectedComponents_subtype_eq_iff z.property hx₁S).mpr
+        (step_B_bounded_unique hbr hcont hinj z.val z.property x₁ hx₁S hzb hx₁b)
     · left
-      exact (Counting.connectedComponents_subtype_eq_iff z.2 hx₀S).mpr
+      exact (Counting.connectedComponents_subtype_eq_iff z.property hx₀S).mpr
         (unbounded_component_unique r hcont hzb hx₀u)
   exact Counting.nat_card_connectedComponents_eq_two a b hab hcover
 
@@ -3991,7 +3991,7 @@ theorem lintegral_enorm_derivWithin_le_eVariationOn {f : ℝ → F} {a b : ℝ}
   let D : ℝ → F := (Icc a b).indicator (derivWithin f (Icc a b))
   have hp_mono : Monotone p := fun x y hxy ↦ by
     exact_mod_cast Set.monotone_projIcc hab.le hxy
-  have hp_mem : MapsTo p univ (Icc a b) := fun t _ ↦ (Set.projIcc a b hab.le t).2
+  have hp_mem : MapsTo p univ (Icc a b) := fun t _ ↦ (Set.projIcc a b hab.le t).property
   have hD_cont : ContinuousOn (derivWithin f (Icc a b)) (Icc a b) :=
     hf.continuousOn_derivWithin (uniqueDiffOn_Icc hab) (by norm_num)
   obtain ⟨C, hCpos, hC⟩ :=
@@ -4009,8 +4009,8 @@ theorem lintegral_enorm_derivWithin_le_eVariationOn {f : ℝ → F} {a b : ℝ}
   have hp_bv : BoundedVariationOn p univ := by
     apply MonotoneOn.boundedVariationOn (hp_mono.monotoneOn univ) (C := max |a| |b|)
     intro t _
-    exact (abs_le_max_abs_abs (Set.projIcc a b hab.le t).2.1
-      (Set.projIcc a b hab.le t).2.2)
+    exact (abs_le_max_abs_abs (Set.projIcc a b hab.le t).property.1
+      (Set.projIcc a b hab.le t).property.2)
   have hg_bv : BoundedVariationOn g univ := hK.comp_boundedVariationOn hp_mem hp_bv
   have hg_cont : Continuous g := hg_lip.continuous
   have hright : Function.rightLim g = g := by
@@ -5161,7 +5161,7 @@ theorem IsJordanCurve.not_subsingleton (h : IsJordanCurve C) : ¬ C.Subsingleton
   obtain ⟨e⟩ := h
   intro hsub
   exact Circle.neg_ne_self 1
-    (e.symm.injective (Subtype.ext (hsub (e.symm (-1)).2 (e.symm 1).2)))
+    (e.symm.injective (Subtype.ext (hsub (e.symm (-1)).property (e.symm 1).property)))
 
 /-- **A Jordan curve is carried to a Jordan curve by a continuous injection.** Only continuity and
 injectivity *on the curve* are needed, the curve supplying the compactness that upgrades them to a
@@ -5215,7 +5215,7 @@ noncomputable def jordanParam (e : C ≃ₜ Circle) : Circle → X :=
 
 /-- The parametrization `TauCeti.jordanParam` of a Jordan curve by the circle is continuous. -/
 lemma continuous_jordanParam (e : C ≃ₜ Circle) : Continuous (jordanParam e) :=
-  continuous_subtype_val.comp e.symm.continuous
+  continuous_subtypeVal.comp e.symm.continuous
 
 /-- The parametrization `TauCeti.jordanParam` of a Jordan curve by the circle is injective: this is
 the simplicity of the curve. -/
@@ -5233,7 +5233,7 @@ curve. -/
 lemma range_jordanParam (e : C ≃ₜ Circle) : range (jordanParam e) = C := by
   refine subset_antisymm ?_ fun x hx => ⟨e ⟨x, hx⟩, by simp [jordanParam]⟩
   rintro _ ⟨u, rfl⟩
-  exact (e.symm u).2
+  exact (e.symm u).property
 
 /-- The defining equation of `TauCeti.jordanParam`: the parameter `u` names the point `e.symm u` of
 the curve, read in the ambient space. This is the general application lemma, so a consumer never has
@@ -5328,7 +5328,7 @@ instance locallyConnectedSpace_sphere (c : ℂ) (r : ℝ) : LocallyConnectedSpac
       have : (0 : ℝ) ≤ r := h ▸ norm_nonneg (z - c)
       linarith
     rw [hempty]
-    exact ⟨fun x => absurd x.2 (notMem_empty _)⟩
+    exact ⟨fun x => absurd x.property (notMem_empty _)⟩
   · have hparam :
         sphere c r = (fun θ : ℝ => c + r * exp (θ * I)) '' Icc (-Real.pi) Real.pi := by
       ext z
@@ -5631,7 +5631,7 @@ private theorem IsJordanCurve.exists_sphere_parametrization {Γ : Set Point}
     ⟨e p.val, mem_sphere_zero_iff_norm.mpr (by
       rw [e.norm_map]
       exact mem_sphere_zero_iff_norm.mp p.property)⟩
-  have hφc : Continuous φ := (e.continuous.comp continuous_subtype_val).subtype_mk _
+  have hφc : Continuous φ := (e.continuous.comp continuous_subtypeVal).subtype_mk _
   have hφi : Function.Injective φ := by
     intro p q h
     apply Subtype.ext
@@ -6580,7 +6580,7 @@ private theorem relative_arg_of_frame_eq_pos_I {t : Real.Angle} {v w : Point}
   have heq : starRingEnd ℂ ((D : ℂ) * Complex.I) * frameComplex t w =
       (D : ℂ) * (starRingEnd ℂ Complex.I * frameComplex t w) := by
     simp [mul_assoc]
-  rw [heq, Complex.arg_real_mul _ hD]
+  rw [heq, Complex.arg_ofReal_mul hD]
   exact arg_conj_I_mul_of_re_pos hw
 
 private theorem relative_arg_of_frame_eq_neg_I {t : Real.Angle} {v w : Point}
@@ -6593,7 +6593,7 @@ private theorem relative_arg_of_frame_eq_neg_I {t : Real.Angle} {v w : Point}
   have heq : starRingEnd ℂ (-(D : ℂ) * Complex.I) * frameComplex t w =
       (D : ℂ) * (starRingEnd ℂ (-Complex.I) * frameComplex t w) := by
     simp [mul_assoc]
-  rw [heq, Complex.arg_real_mul _ hD]
+  rw [heq, Complex.arg_ofReal_mul hD]
   exact arg_conj_neg_I_mul_of_re_pos hw
 
 /-- The midpoint of a nontrivial segment traversed on `[s,t]` is avoided by the cyclic
@@ -6686,7 +6686,7 @@ private theorem jordan_counterclockwise_of_winding_one
           exact hzcompl
         obtain ⟨W, hWopen, hzW, hWeq⟩ :=
           curveWinding_locally_constant_off_range hab.le hx hclosed hzout
-        exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtype_val, hzW,
+        exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtypeVal, hzW,
           fun z' hz' ↦ hWeq z'.val hz'⟩
       have hrangeBounded : Bornology.IsBounded (Set.range x) :=
         by simpa only [Set.image_univ] using (isCompact_univ.image hx).isBounded
@@ -6746,7 +6746,7 @@ private theorem jordan_counterclockwise_of_winding_one
       exact this
     obtain ⟨W, hWopen, hzW, hWeq⟩ :=
       curveWinding_locally_constant_off_range hab.le hx hclosed hzout
-    exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtype_val, hzW,
+    exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtypeVal, hzW,
       fun z' hz' ↦ hWeq z'.val hz'⟩
   exact (hlcU.apply_eq_of_preconnectedSpace ⟨p, hpU⟩ ⟨q, hqU⟩).trans hwinding_q
 
@@ -6843,10 +6843,10 @@ private theorem supporting_segment_argument_corrections (P Q : Point) (θ : Real
     rw [hframe_sq]
     simpa using hε
   have harg_tm : Complex.arg ((d / 2 : ℝ) * Complex.I) = Real.pi / 2 := by
-    rw [Complex.arg_real_mul _ (half_pos hd), Complex.arg_I]
+    rw [Complex.arg_ofReal_mul (half_pos hd), Complex.arg_I]
   have harg_sm : Complex.arg (-((d / 2 : ℝ) * Complex.I)) = -Real.pi / 2 := by
     rw [show -((d / 2 : ℝ) * Complex.I) = (d / 2 : ℝ) * (-Complex.I) by ring,
-      Complex.arg_real_mul _ (half_pos hd), Complex.arg_neg_I]
+      Complex.arg_ofReal_mul (half_pos hd), Complex.arg_neg_I]
     ring
   have hneg_frame_sm : -frameComplex θ (P - m) = (d / 2 : ℝ) * Complex.I := by
     rw [hframe_sm]
@@ -7000,7 +7000,7 @@ theorem jordan_counterclockwise_of_supporting_segment
   let doubleParam : Set.Icc (0 : ℝ) 1 → Set.Icc (0 : ℝ) 2 := fun u ↦
     ⟨2 * (u : ℝ), by constructor <;> nlinarith [u.property.1, u.property.2]⟩
   have hdouble : Continuous doubleParam := by
-    exact Continuous.subtype_mk (continuous_const.mul continuous_subtype_val) _
+    exact Continuous.subtype_mk (continuous_const.mul continuous_subtypeVal) _
   let y₁ : Set.Icc (0 : ℝ) 1 → Point := y ∘ doubleParam
   have hy₁ : Continuous y₁ := hy.comp hdouble
   have hy₁qLift : IsCurveAngleLift y₁ q
@@ -7196,8 +7196,8 @@ private theorem exists_Icc_coe_image_of_compact_connected_Ioo {a b : ℝ}
     {S : Set (Set.Ioo a b)} (hS : IsCompact S) (hconn : IsConnected S) :
     ∃ l u : ℝ, ((fun t : Set.Ioo a b ↦ (t : ℝ)) '' S) = Set.Icc l u := by
   let T := (fun t : Set.Ioo a b ↦ (t : ℝ)) '' S
-  have hTc : IsCompact T := hS.image continuous_subtype_val
-  have hTconn : IsConnected T := hconn.image _ continuous_subtype_val.continuousOn
+  have hTc : IsCompact T := hS.image continuous_subtypeVal
+  have hTconn : IsConnected T := hconn.image _ continuous_subtypeVal.continuousOn
   exact ⟨sInf T, sSup T, eq_Icc_of_connected_compact hTconn hTc⟩
 
 private theorem exists_Icc_pullback_of_compact_connected_puncturedLoop
@@ -7307,8 +7307,8 @@ theorem image_complement_interval_of_closed_injOn
       exact ht.elim (not_le_of_gt hs.1) (not_le_of_gt hs.2)
     · have hte : t = ⟨b, hab, le_rfl⟩ := by
         apply Subtype.ext
-        exact le_antisymm t.2.2 (le_of_not_gt htb)
-      have hab' : a < b := hal.trans_le l.2.2
+        exact le_antisymm t.property.2 (le_of_not_gt htb)
+      have hab' : a < b := hal.trans_le l.property.2
       have hsa : s = ⟨a, le_rfl, hab⟩ :=
         hinj hsb hab' (heq.trans ((congrArg x hte).trans hclosed.symm))
       have : (l : ℝ) < a := by
@@ -8610,7 +8610,7 @@ private lemma positiveGraphLoop_apply_base (ha : f a = 0) {u : ℝ} (hu : u ∈ 
 private lemma continuous_positiveGraphLoop (hab : a < b) (hf : ContinuousOn f (Set.Icc a b))
     (ha : f a = 0) : Continuous (positiveGraphLoop a b f) := by
   unfold positiveGraphLoop
-  apply continuous_if_le continuous_subtype_val continuous_const
+  apply continuous_if_le continuous_subtypeVal continuous_const
   · refine (PiLp.continuous_toLp (2 : ENNReal) fun _ : Fin 2 ↦ ℝ).comp_continuousOn
       (ContinuousOn.matrixVecCons (by fun_prop)
         (ContinuousOn.matrixVecCons (hf.comp (by fun_prop) ?_) continuousOn_const))
@@ -8762,7 +8762,7 @@ private lemma isJordanCurve_range_positiveGraphLoop (hab : a < b)
   have htau := TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair hγinj hδinj hmeet
   rw [range_positiveGraphLoop hab ha, ← hrangeγ, ← hrangeδ]
   obtain ⟨e⟩ := htau
-  refine ⟨fun z ↦ (e.symm z : Point), continuous_subtype_val.comp e.symm.continuous,
+  refine ⟨fun z ↦ (e.symm z : Point), continuous_subtypeVal.comp e.symm.continuous,
     fun z w h ↦ e.symm.injective (Subtype.ext h), Set.Subset.antisymm ?_ ?_⟩
   · rintro z ⟨w, rfl⟩
     exact (e.symm w).property
@@ -8774,7 +8774,7 @@ positive tangent direction, so it is counterclockwise. -/
 private lemma isOrientedJordanParametrization_positiveGraphLoop (hab : a < b)
     (hf : ContinuousOn f (Set.Icc a b)) (ha : f a = 0) (hb : f b = 0)
     (hpos : ∀ x ∈ Set.Ioo a b, 0 < f x) :
-    IsOrientedJordanParametrization (by norm_num : (0 : ℝ) ≤ 2)
+    IsOrientedJordanParametrization zero_le_two
       (Set.range (positiveGraphLoop a b f)) true (positiveGraphLoop a b f) := by
   have hL : (0 : ℝ) < b - a := sub_pos.mpr hab
   set θ : Real.Angle := ((-(Real.pi / 2) : ℝ) : Real.Angle) with hθ
@@ -8877,8 +8877,8 @@ private lemma jordanInterior_range_positiveGraphLoop_of_components (hab : a < b)
       · rw [h, hb] at h4
         linarith
       · exact h
-  have hcoord0 : Continuous fun q : Point ↦ q 0 := by fun_prop
-  have hcoord1 : Continuous fun q : Point ↦ q 1 := by fun_prop
+  have hcoord0 : Continuous fun q : Point ↦ q 0 := PiLp.continuous_apply 2 _ 0
+  have hcoord1 : Continuous fun q : Point ↦ q 1 := PiLp.continuous_apply 2 _ 1
   have hUopen : IsOpen U := by
     rw [isOpen_iff_mem_nhds]
     rintro p ⟨h1, h2, h3, h4⟩
@@ -8979,7 +8979,7 @@ end PositiveGraph
 theorem positiveGraphLoop_counterclockwise (a b : ℝ) (hab : a < b) (f : ℝ → ℝ)
     (hf : ContinuousOn f (Set.Icc a b)) (ha : f a = 0) (hb : f b = 0)
     (hpos : ∀ x ∈ Set.Ioo a b, 0 < f x) :
-    IsOrientedJordanParametrization (by norm_num : (0 : ℝ) ≤ 2)
+    IsOrientedJordanParametrization zero_le_two
       (Set.range (positiveGraphLoop a b f)) true (positiveGraphLoop a b f) ∧
     jordanInterior (Set.range (positiveGraphLoop a b f)) =
       {p : Point | a < p 0 ∧ p 0 < b ∧ 0 < p 1 ∧ p 1 < f (p 0)} :=

@@ -30,11 +30,10 @@ def candidate23IndexedGrouped054MediumBasis : Fin 8 → BinaryWindowBasis :=
     sharedBinaryWindowBasisR128Via512, sharedBinaryWindowBasisR128Via512,
     sharedBinaryWindowBasisR128Via512, sharedBinaryWindowBasisR128Via512]
 
-/-- The candidate 23 indexed grouped 054 medium entry data used in the quadratic-form certificates.
--/
-def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
-    IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  (#[⟨507, (7, 15, 15), 1996, 0, ⟨-2, -4, -1, 0, 5, -9, 31⟩, 4, 4122, 11,
+/-- Chunk 0 of the table `candidate23IndexedGrouped054MediumEntry`. -/
+def candidate23IndexedGrouped054MediumEntryChunk0 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨507, (7, 15, 15), 1996, 0, ⟨-2, -4, -1, 0, 5, -9, 31⟩, 4, 4122, 11,
             [(0, 0), (1, 0), (2, 0), (2, 1), (1, 1), (3, 1), (0, 1), (3, 0), (4, 1),
               (-1, 1), (5, 1), (3, 2), (5, 2)],
             []⟩,
@@ -177,8 +176,12 @@ def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
           ⟨612, (7, 10, 21), 2416, 6, ⟨-2, -4, -1, -5, 5, -3, 31⟩, 4, 4989, 11,
             [(0, 0), (1, 0), (2, 0), (1, 1), (2, 1), (0, 1), (3, 1), (3, 0), (-1, 1),
               (4, 1), (-2, 1), (4, 0), (2, 2), (3, 2), (5, 2)],
-            []⟩,
-          ⟨617, (5, 15, 24), 2440, 2, ⟨-2, -6, -1, 0, 5, 0, 31⟩, 4, 5039, 11,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate23IndexedGrouped054MediumEntry`. -/
+def candidate23IndexedGrouped054MediumEntryChunk1 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨617, (5, 15, 24), 2440, 2, ⟨-2, -6, -1, 0, 5, 0, 31⟩, 4, 5039, 11,
             [(0, 0), (1, 0), (2, 0), (1, 1), (0, 1), (2, 1), (-1, 1), (3, 0), (3, 1),
               (-2, 1), (4, 1), (3, 2)],
             []⟩,
@@ -321,8 +324,12 @@ def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
           ⟨724, (7, 10, 33), 2848, 6, ⟨-2, -4, -1, -5, 5, 9, 31⟩, 4, 5881, 11,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (-2, 1), (1, 1), (3, 0), (2, 1),
               (4, 0), (3, 1), (-4, 1), (-1, 2)],
-            []⟩,
-          ⟨728, (6, 12, 27), 2869, 1, ⟨-2, -5, -1, -3, 5, 3, 31⟩, 4, 5925, 11,
+            []⟩]
+
+/-- Chunk 2 of the table `candidate23IndexedGrouped054MediumEntry`. -/
+def candidate23IndexedGrouped054MediumEntryChunk2 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨728, (6, 12, 27), 2869, 1, ⟨-2, -5, -1, -3, 5, 3, 31⟩, 4, 5925, 11,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (2, 1), (3, 0), (-2, 1),
               (3, 1), (4, 0), (4, 1), (1, 2), (5, 0), (-4, 1), (-1, 2)],
             []⟩,
@@ -462,8 +469,12 @@ def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
           ⟨838, (7, 15, 26), 3316, 7, ⟨-2, -4, -1, 0, 5, 2, 31⟩, 4, 6847, 11,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (3, 0), (2, 1), (-2, 1),
               (3, 1), (4, 0), (-3, 1), (4, 1), (5, 0), (-4, 1), (1, 2)],
-            []⟩,
-          ⟨841, (7, 14, 29), 3328, 1, ⟨-2, -4, -1, -1, 5, 5, 31⟩, 4, 6872, 11,
+            []⟩]
+
+/-- Chunk 3 of the table `candidate23IndexedGrouped054MediumEntry`. -/
+def candidate23IndexedGrouped054MediumEntryChunk3 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨841, (7, 14, 29), 3328, 1, ⟨-2, -4, -1, -1, 5, 5, 31⟩, 4, 6872, 11,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (1, 1), (3, 0), (-2, 1), (2, 1),
               (-3, 1), (4, 0), (3, 1), (-4, 1), (4, 1), (5, 0), (1, 2)],
             []⟩,
@@ -606,7 +617,17 @@ def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
           ⟨955, (10, 15, 24), 3805, 0, ⟨-2, -1, -1, 0, 5, 0, 31⟩, 4, 7857, 11,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (3, 0), (-1, 1), (2, 1), (-2, 1),
               (4, 0), (3, 1), (-3, 1), (5, 0), (5, 1), (1, 2), (-1, 2)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 23 indexed grouped 054 medium entry data used in the quadratic-form certificates.
+-/
+def candidate23IndexedGrouped054MediumEntry (r : Fin 143) :
+    IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
+    (
+        (candidate23IndexedGrouped054MediumEntryChunk0 ++
+          candidate23IndexedGrouped054MediumEntryChunk1 ++
+          candidate23IndexedGrouped054MediumEntryChunk2 ++
+          candidate23IndexedGrouped054MediumEntryChunk3).toArray :
         Array (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963)).getD
     r.val
     ⟨507, (7, 15, 15), 1996, 0, ⟨-2, -4, -1, 0, 5, -9, 31⟩, 4, 4122, 11,

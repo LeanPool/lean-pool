@@ -34,7 +34,7 @@ variable {β : ℝ} [Fact (0 < β)]
 noncomputable def rep (y : AddCircle β) : ℝ := (AddCircle.equivIoc β 0 y : ℝ)
 
 theorem rep_mem (y : AddCircle β) : rep y ∈ Ioc 0 β := by
-  have := (AddCircle.equivIoc β 0 y).2
+  have := (AddCircle.equivIoc β 0 y).property
   simpa [rep] using this
 
 theorem coe_rep (y : AddCircle β) : ((rep y : ℝ) : AddCircle β) = y :=
@@ -45,7 +45,7 @@ theorem rep_coe {s : ℝ} (hs : s ∈ Ioc 0 β) : rep (s : AddCircle β) = s := 
   exact AddCircle.equivIoc_coe_of_mem this
 
 theorem measurable_rep : Measurable (rep : AddCircle β → ℝ) :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIoc β 0).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIoc β 0).measurable
 
 /-- `∫_{rep ∈ (0,h]} G = ∫_{(0,h]} G(↑s) ds` on the circle. -/
 theorem setLIntegral_rep (G : AddCircle β → ℝ≥0∞) (hG : Measurable G) {h : ℝ≥0}

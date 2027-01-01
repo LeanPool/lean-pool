@@ -42,8 +42,8 @@ theorem IsFlat.mono {Y Y' : Set S} (h : IsFlat Y) (hs : Y' ⊆ Y) : IsFlat Y' :=
 theorem joinedIn_line_sdiff {R : Set S} {u x a : S} (hR : IsLineWithEnds R u x) (ha : a ∈ R)
   (hne : a ≠ u) : JoinedIn (R \ {u}) a x := by
   obtain ⟨f, h0, h1⟩ := hR
-  let g : unitInterval → S := fun t => (f t).1
-  have hg : Continuous g := continuous_subtype_val.comp f.continuous
+  let g : unitInterval → S := fun t => (f t).val
+  have hg : Continuous g := continuous_subtypeVal.comp f.continuous
   have hconv : IsPathConnected (Ioc (0 : ℝ) 1) :=
     (convex_Ioc 0 1).isPathConnected ⟨1, by norm_num, le_rfl⟩
   have hu : ∀ t : unitInterval, 0 < (t : ℝ) → g t ≠ u := fun t ht e => by
@@ -54,13 +54,13 @@ theorem joinedIn_line_sdiff {R : Set S} {u x a : S} (hR : IsLineWithEnds R u x) 
   let s := f.symm ⟨a, ha⟩
   have hs : g s = a := by simp [g, s]
   have hs0 : 0 < (s : ℝ) := by
-    rcases eq_or_lt_of_le (s.2.1 : (0 : ℝ) ≤ s) with h | h
+    rcases eq_or_lt_of_le (s.property.1 : (0 : ℝ) ≤ s) with h | h
     · have : s = 0 := Subtype.ext h.symm
       rw [this] at hs
       exact (hne (hs.symm.trans h0)).elim
     · exact h
   have hmem : ∀ t ∈ Ioc (0 : ℝ) 1, t ∈ Icc (0 : ℝ) 1 := fun t ht => ⟨ht.1.le, ht.2⟩
-  obtain ⟨γ, hγ⟩ := hconv.joinedIn _ ⟨hs0, s.2.2⟩ 1 ⟨by norm_num, le_rfl⟩
+  obtain ⟨γ, hγ⟩ := hconv.joinedIn _ ⟨hs0, s.property.2⟩ 1 ⟨by norm_num, le_rfl⟩
   let c : C(unitInterval, unitInterval) := ⟨fun t => ⟨γ t, hmem _ (hγ t)⟩, Continuous.subtype_mk
     γ.continuous _⟩
   refine ⟨⟨⟨fun t => g (c t), hg.comp c.continuous⟩, ?_, ?_⟩, fun t => ?_⟩
@@ -71,7 +71,7 @@ theorem joinedIn_line_sdiff {R : Set S} {u x a : S} (hR : IsLineWithEnds R u x) 
     change g (c 1) = x
     rw [this]
     exact h1
-  · exact ⟨(f (c t)).2, hu _ (hγ t).1⟩
+  · exact ⟨(f (c t)).property, hu _ (hγ t).1⟩
 
 /-- A set that holds an `O`-arc except for at most one point, and a point `x` of the `O`-arc, is
 arc-connected. -/
@@ -295,7 +295,8 @@ theorem Flat.isFlat {A : Set S} (hA : Flat A) : IsFlat A := fun φ hφ => by
     ⟨⟨fun t => ⟨φ (arcParam 1 t), trivial⟩, by fun_prop⟩, rfl, Subtype.ext (by simp [a])⟩
   have hγ : ∀ u, γ u ∈ (Subtype.val ⁻¹' A : Set (univ : Set S)) := fun u => hφ ⟨_, rfl⟩
   have hh : γ.Homotopic (Path.refl a) := hK' _ _ hγ fun _ => by simpa using hγ 0
-  exact ⟨a.1, a.2, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.1) γ (Path.refl a)
+  exact ⟨a.val, a.property,
+      closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.val) γ (Path.refl a)
     (fun _ => rfl) (fun _ => rfl) hh⟩
 
 /-- **Adding a disc that joins two pieces of a flat open set.** Let `c₁` and `c₂` be disjoint

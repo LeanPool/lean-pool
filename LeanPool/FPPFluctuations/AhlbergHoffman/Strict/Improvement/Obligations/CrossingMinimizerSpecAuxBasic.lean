@@ -58,8 +58,8 @@ theorem isAdmissibleCrossing_bypass (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (
 /-- Loop erasure does not increase the cost of a crossing. -/
 theorem linkCost_bypass_le (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : World π.U (Bool × ℤ))
     (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')) :
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')) :
     linkCost π φ j k x a a' γ.bypass ≤ linkCost π φ j k x a a' γ := by
   have hc : walkCost x.1 γ.bypass ≤ walkCost x.1 γ := by
     unfold walkCost

@@ -72,10 +72,10 @@ theorem zetaN_le_of_window (hd : 1 ≤ d) (hβ : 1 < β) (h₁ : ZetaProc f w₁
       positivity
     linarith
   have hne := window_inter_nonempty (isLocIco_stepRelaxedSet' hd hβ (h₁.fin ω))
-    (isLocIco_stepRelaxedSet' hd hβ (h₂.fin ω)) t.2 hh hq (W₁ t t.2 htT)
+    (isLocIco_stepRelaxedSet' hd hβ (h₂.fin ω)) t.val_nonneg hh hq (W₁ t t.val_nonneg htT)
     (W₂ t hs0 htT)
   obtain ⟨u, ⟨hu1, hu2⟩, hu3, hu4⟩ := hne
-  have hu0 : 0 ≤ u := t.2.trans hu3
+  have hu0 : 0 ≤ u := t.val_nonneg.trans hu3
   have hmemU : (u.toNNReal : ℝ) ∈ zetaU β w₁ α₁ w₂ α₂ ω := by
     rw [Real.coe_toNNReal _ hu0]; exact ⟨hu1, hu2⟩
   unfold zetaN

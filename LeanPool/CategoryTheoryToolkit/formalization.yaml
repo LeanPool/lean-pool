@@ -20,7 +20,10 @@ project:
     other forms, for use by these statements, Beck's monadicity and comonadicity theorems
     as equivalences (a variant of Mac Lane, Theorem VI.7.1, for an equivalence rather
     than an isomorphism of categories), and the exactness criteria for pullback and
-    pushout squares in abelian categories.
+    pushout squares in abelian categories. A functor that preserves monomorphisms and
+    equalizers and is injective on the subobjects of every object is faithful and
+    reflects isomorphisms. If it also preserves binary products and is bijective on
+    subobjects, it is fully faithful.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -32,15 +35,30 @@ classification:
   - 18E05
   - 18N40
   - 20C99
+  - 18A20
+  - 18A22
 sources:
 - title: Category theory toolkit
   id: https://ncatlab.org/nlab/show/idempotent+adjunction
   relationship: formalizes
+- title: Alderliefste, morphisms from ramification domains defined by finite group actions
+    correspond to torsors lifting clopen partitions
+  id: https://hexagonmath.org/2612.04464v2
+  relationship: formalizes
+  note: Lemma 2.3 and the first step of Theorem 2.4 give the subobject criterion for a left
+    exact functor. The note is AI-produced and has not been checked by a person.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
   note: 'Source revision recorded on import: 210cb3fdc18bac5b3d1741a5c7f8435f29388ab6.'
+- name: GrothendieckArchivesProofs subobject criterion proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/cb28e183b061430a27282ddb48bf91109ff164c1/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
+  relationship: adapts
+  note: This AI-assisted development supplies the injectivity-only criteria for
+    faithfulness and reflection of isomorphisms. Its fullness proof adapts direction ⇐
+    of Grothendieck's Proposition (ii), cote 29, p. 216, on exact functors between
+    multigaloisian categories. Proposition (i) uses reflection of initial objects.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -52,6 +70,9 @@ status:
   - declaration: Rep.isEquivalence_resFunctor_iff
   - declaration: CategoryTheory.CommSq.isSemiCartesian_iff_exists_factorisation
   - declaration: CategoryTheory.SemiadditiveOfBinaryBiproducts.preadditiveOfWeakMonoEpiInvertible
+  - declaration: CategoryTheory.Functor.faithful_of_injective_subobjectMap
+  - declaration: CategoryTheory.Functor.reflectsIsomorphisms_of_injective_subobjectMap
+  - declaration: CategoryTheory.Functor.full_of_bijective_subobjectMap
 automation:
   methods:
   - method: other

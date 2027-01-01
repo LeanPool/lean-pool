@@ -94,7 +94,7 @@ theorem exists_uniform_polynomial_bound (c h : E) (Q H : E →L[ℝ] E) {a : ℝ
     rw [heq]
     nlinarith [sq_nonneg (a * ‖x‖ - 2 * D)]
   have hpow : (1 + ‖x‖) ^ k ≤ Real.exp (k * ‖x‖) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     gcongr
     simpa only [add_comm] using Real.add_one_le_exp ‖x‖
   calc

@@ -203,30 +203,71 @@ lemma isSubsumBlock_redEmb1 (hx : Y n F ≤ x.natAbs) :
     · exact ncb.2.symm
   exact fun h ↦ Y_le_natAbs_redEmb1 h hx
 
+private def localComplRank (s : Finset (Fin (n + 5))) (hk : n + 2 = n + 5 - #s)
+    (i : Fin (n + 2)) : Fin (n + 5) :=
+  sᶜ.orderEmbOfFin (by simp [card_compl]) (i.cast hk)
+
+private def localTupReduce (a : Fin (n + 5) → ℤ) (s : Finset (Fin (n + 5)))
+    (hk : n + 2 = n + 5 - #s) : Fin (n + 3) → ℤ :=
+  Fin.lastCases (∑ i ∈ s, a i) fun i ↦ a (localComplRank s hk i)
+
 lemma tupReduce_tup {c₁ : n + 2 = n + 5 - #(univ.map redEmb1)} :
     tupReduce (tup n F x) (univ.map redEmb1) c₁ = vwTup (VW n F) := by
+  have hreduce : tupReduce (tup n F x) (univ.map redEmb1) c₁ =
+      localTupReduce (tup n F x) (univ.map redEmb1) c₁ := rfl
+  rw [hreduce]
   ext i
-  unfold tupReduce
   cases i using lastCases with
   | last =>
-    simp_rw [lastCases_last, sum_map, sum_univ_three, redEmb1_apply]
+    change Fin.lastCases (motive := fun _ : Fin (n + 3) ↦ ℤ)
+        (∑ j ∈ univ.map redEmb1, tup n F x j)
+        (fun i ↦ tup n F x (localComplRank (univ.map redEmb1) c₁ i)) (Fin.last _) = _
+    rw [Fin.lastCases_last]
+    simp only [sum_map, sum_univ_three, redEmb1_apply]
     simp only [reduceNatAdd, tup_natAdd_two, tup_natAdd_three, tup_natAdd_four]
     have : last (n + 2) = natAdd n (2 : Fin 3) := by ext; simp
-    simp_rw [this, vwTup, addCases_right]
+    rw [this]
+    unfold vwTup
+    simp only [addCases_right]
     ring
   | cast i =>
-    have : complRank (univ.map redEmb1) c₁ = castAdd 3 := by
+    change Fin.lastCases (motive := fun _ : Fin (n + 3) ↦ ℤ)
+        (∑ j ∈ univ.map redEmb1, tup n F x j)
+        (fun i ↦ tup n F x (localComplRank (univ.map redEmb1) c₁ i)) i.castSucc = _
+    rw [Fin.lastCases_castSucc]
+    have : localComplRank (univ.map redEmb1) c₁ = castAdd 3 := by
       refine (orderEmbOfFin_unique _ (fun i ↦ ?_) ?_).symm
       · simp_rw [mem_compl, mem_map, mem_univ, true_and, redEmb1_apply, not_exists,
           natAdd_natAdd, cast_eq_self, ← Fin.val_inj, val_natAdd, val_castAdd]
         omega
       · exact (castAddOrderEmb _).strictMono
-    simp_rw [lastCases_castSucc, this, tup, vwTup]
+    rw [this]
     cases i using addCases with
-    | left i => rw [castAdd_castAdd, cast_eq_self, addCases_left, castSucc_castAdd, addCases_left]
+    | left i =>
+      rw [castAdd_castAdd, cast_eq_self, castSucc_castAdd]
+      rw [tup_castAdd]
+      unfold vwTup
+      simp only [addCases_left]
     | right i =>
-      rw [castAdd_natAdd, cast_eq_self, addCases_right, castSucc_natAdd, addCases_right]
-      fin_cases i <;> rfl
+      rw [castAdd_natAdd, cast_eq_self, castSucc_natAdd]
+      cases i using Fin.cases with
+      | zero =>
+        unfold vwTup
+        simp only [addCases_right]
+        rw [show castAdd 3 (0 : Fin 2) = (0 : Fin (2 + 3)) by ext; rfl]
+        simp only [Fin.castSucc_zero]
+        rw [tup_natAdd_zero]
+      | succ i =>
+        cases i using Fin.cases with
+        | zero =>
+          unfold vwTup
+          simp only [addCases_right]
+          rw [show castAdd 3 (Fin.succ 0) = (1 : Fin (2 + 3)) by ext; rfl]
+          simp only [Fin.succ_zero_eq_one]
+          rw [tup_natAdd_one]
+          change -((VW n F).w : ℤ) = -((VW n F).w : ℤ)
+          rfl
+        | succ i => exact Fin.elim0 i
 
 theorem strongSSC_tup (hx : Y n F ≤ x.natAbs) : StrongSSC (tup n F x) := by
   have c : n + 2 = n + 5 - #(univ.map (redEmb1 (n := n))) := by simp

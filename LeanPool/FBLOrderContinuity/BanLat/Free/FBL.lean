@@ -70,7 +70,7 @@ namespace FunctionSpace
 
 /-- The underlying continuous function on the weak-star dual unit ball. -/
 def toContinuousMap (f : FunctionSpace E) : C(FVLv.dualUnitBall E, ℝ) :=
-  f.1
+  f.val
 
 /-- Regard a continuous function on the weak-star dual unit ball as an element of the
 ambient function space, provided its extended free norm is finite. -/
@@ -100,7 +100,7 @@ end FunctionSpace
 /-- The finiteness assertion built into `FunctionSpace`. -/
 theorem freeNormExt_lt_top (f : FunctionSpace E) :
     freeNormExt E (f : C(FVLv.dualUnitBall E, ℝ)) < ⊤ :=
-  f.2
+  f.property
 
 /-- The real-valued free norm on the finite-free-norm function space. -/
 noncomputable def freeNorm (f : FunctionSpace E) : ℝ :=
@@ -139,7 +139,7 @@ theorem freeNormExt_smul (c : ℝ) (f : C(FVLv.dualUnitBall E, ℝ)) :
   congr with φ
   rw [ENNReal.mul_iSup]
   congr with hφ
-  simp only [ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
   rw [← ENNReal.ofReal_mul (abs_nonneg c)]
   congr 1
   rw [Finset.mul_sum]
@@ -223,7 +223,7 @@ theorem normAdmissible_singleton (φ : FVLv.dualUnitBall E) :
   intro x hx
   simp only [Fin.sum_univ_one]
   have hφmem : WeakDual.toStrongDual (φ : WeakDual ℝ E) ∈
-      Metric.closedBall (0 : StrongDual ℝ E) 1 := φ.2
+      Metric.closedBall (0 : StrongDual ℝ E) 1 := φ.property
   rw [Metric.mem_closedBall] at hφmem
   have hφ : ‖WeakDual.toStrongDual (φ : WeakDual ℝ E)‖ ≤ 1 := by
     rwa [dist_eq_norm, sub_zero] at hφmem
@@ -261,7 +261,7 @@ theorem freeNormExt_dualEval_le (x : E) :
   intro n φ hφ
   by_cases hx : x = 0
   · subst x
-    simp [FVLv.dualEval]
+    simp [FVLv.dualEval_apply]
   · have hxpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
     have hscale_norm : ‖‖x‖⁻¹ • x‖ ≤ 1 := by
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hxpos.le),
@@ -341,7 +341,7 @@ instance instNormedAddCommGroupFunctionSpace : NormedAddCommGroup (FunctionSpace
         have hne : freeNormExt E (f : C(FVLv.dualUnitBall E, ℝ)) +
             freeNormExt E (g : C(FVLv.dualUnitBall E, ℝ)) ≠ ⊤ := by
           rw [ENNReal.add_ne_top]
-          exact ⟨ne_of_lt f.2, ne_of_lt g.2⟩
+          exact ⟨ne_of_lt f.property, ne_of_lt g.property⟩
         exact (ENNReal.toReal_mono hne
           (freeNormExt_add_le E (f : C(FVLv.dualUnitBall E, ℝ))
             (g : C(FVLv.dualUnitBall E, ℝ)))).trans ENNReal.toReal_add_le
@@ -418,7 +418,7 @@ instance instNormedVectorLatticeFunctionSpace :
   solid := by
     intro f g hfg
     change freeNorm E f ≤ freeNorm E g
-    apply ENNReal.toReal_mono (ne_of_lt g.2)
+    apply ENNReal.toReal_mono (ne_of_lt g.property)
     apply freeNormExt_mono_abs
     intro φ
     exact hfg φ
@@ -591,7 +591,7 @@ namespace FBL
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 instance instCoeFunctionSpace : Coe (FBL E) (FunctionSpace E) where
-  coe f := f.1
+  coe f := f.val
 
 instance instCoeFun : CoeFun (FBL E) (fun _ => FVLv.dualUnitBall E → ℝ) where
   coe f := (f : FunctionSpace E)
@@ -664,10 +664,10 @@ theorem of_injective : Function.Injective (of : E → FBL E) := by
 
 /-- The copy of the concrete free vector lattice from `FVLv.lean` inside `FBL E`. -/
 def ofFVLv : FVLv E →ₗ[ℝ] FBL E := by
-  exact (FVLv.lift (ofLinear (E := E))).toLinearMap
+  exact (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E))).toLinearMap
 
 @[simp]
-theorem ofFVLv_of (x : E) : ofFVLv (FVLv.of x) = of x := by
+theorem ofFVLv_of (x : E) : ofFVLv (E := E) (FVLv.of x) = of x := by
   change FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) (FVLv.of x) = of x
   exact FVLv.lift_of (T := ofLinear (E := E)) x
 
@@ -688,7 +688,7 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
     have hy : (y : FunctionSpace E) ∈
         VectorSublattice.generated (Set.range (dualEval E : E → FunctionSpace E)) := by
       simp only [freeVectorLattice] at y
-      exact y.2
+      exact y.property
     change (y : FunctionSpace E) ∈
         (VectorSublattice.generated (Set.range (dualEval E : E → FunctionSpace E)) :
           Set (FunctionSpace E)) at hy
@@ -696,11 +696,11 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
       (Set.range (dualEval E : E → FunctionSpace E))] at hy
     simp only [Set.mem_iUnion, LLexpr.combinations, Set.mem_range] at hy
     obtain ⟨n, z, e, hz⟩ := hy
-    choose x hx using fun i : Fin n => (z i).2
+    choose x hx using fun i : Fin n => (z i).property
     refine ⟨LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e, ?_⟩
     apply Subtype.ext
     have hmap :
-        ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
+        ofFVLv (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
           LLexpr.eval (fun i : Fin n => of (x i)) e := by
       have hof (f : FVLv E) :
           ofFVLv (E := E) f = FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) f := rfl
@@ -711,7 +711,7 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
         LLexpr.map_eval (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)))
           (fun i : Fin n => FVLv.of (x i)) e
     calc
-      ((ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) : FunctionSpace E)
+      ((ofFVLv (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) : FunctionSpace E)
           = ((LLexpr.eval (fun i : Fin n => of (x i)) e : FBL E) : FunctionSpace E) := by
             rw [hmap]
       _ = LLexpr.eval (fun i : Fin n => dualEval E (x i)) e := by
@@ -749,7 +749,7 @@ noncomputable def linCombEval {n : ℕ} {Y : Type*} [AddCommGroup Y] [Module ℝ
 theorem finiteSup_subtype_eq {n : ℕ} {Y : Type*} [AddCommGroup Y] [Lattice Y]
     [IsOrderedAddMonoid Y] [VectorLattice Y] (A : LLexpr.SupLinearCombination n)
     [Nonempty {p // p ∈ A.coeffs}] (y : Fin n → Y) :
-    finiteSup (fun a : {p // p ∈ A.coeffs} => linCombEval a.1 y) = A.eval y := by
+    finiteSup (fun a : {p // p ∈ A.coeffs} => linCombEval a.val y) = A.eval y := by
   let emb : {p // p ∈ A.coeffs} ↪ (Fin n → ℝ) :=
     ⟨Subtype.val, fun _ _ h => Subtype.ext h⟩
   have huniv : (Finset.univ : Finset {p // p ∈ A.coeffs}) = A.coeffs.attach := by
@@ -765,8 +765,8 @@ theorem finiteSup_subtype_eq {n : ℕ} {Y : Type*} [AddCommGroup Y] [Lattice Y]
   have hsmap : (A.coeffs.attach.map emb).Nonempty := by
     simpa [hmap] using A.nonempty
   calc
-    finiteSup (fun a : {p // p ∈ A.coeffs} => linCombEval a.1 y)
-        = A.coeffs.attach.sup' hsattach (fun a => linCombEval a.1 y) := by
+    finiteSup (fun a : {p // p ∈ A.coeffs} => linCombEval a.val y)
+        = A.coeffs.attach.sup' hsattach (fun a => linCombEval a.val y) := by
           simp [finiteSup, huniv]
     _ = (A.coeffs.attach.map emb).sup' hsmap
           (fun a => linCombEval a y) := by
@@ -804,24 +804,24 @@ theorem supLinearCombination_exists_tuple {n : ℕ} (A : LLexpr.SupLinearCombina
   have hm : m + 1 = Fintype.card I := by
     dsimp [m]
     exact Nat.succ_pred_eq_of_pos (Fintype.card_pos_iff.mpr hI)
-  let a : Fin (m + 1) → Fin n → ℝ := fun i => ((e.symm (finCongr hm i)).1)
+  let a : Fin (m + 1) → Fin n → ℝ := fun i => ((e.symm (finCongr hm i)).val)
   refine ⟨m, a, ?_⟩
   intro Y _ _ _ _ y
   let : Nonempty I := hI
   have h₁ :
       finiteSup (fun i : Fin (m + 1) => linCombEval (a i) y) =
-        finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).1) y) := by
+        finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).val) y) := by
     simpa [a] using
       (finiteSup_comp_equiv (finCongr hm)
-        (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).1) y))
+        (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).val) y))
   have h₂ :
-      finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).1) y) =
-        finiteSup (fun i : I => linCombEval i.1 y) := by
-    exact finiteSup_comp_equiv e.symm (fun i : I => linCombEval i.1 y)
+      finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).val) y) =
+        finiteSup (fun i : I => linCombEval i.val y) := by
+    exact finiteSup_comp_equiv e.symm (fun i : I => linCombEval i.val y)
   calc
     finiteSup (fun i : Fin (m + 1) => linCombEval (a i) y)
-        = finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).1) y) := h₁
-    _ = finiteSup (fun i : I => linCombEval i.1 y) := h₂
+        = finiteSup (fun i : Fin (Fintype.card I) => linCombEval ((e.symm i).val) y) := h₁
+    _ = finiteSup (fun i : I => linCombEval i.val y) := h₂
     _ = A.eval y := finiteSup_subtype_eq A y
 
 theorem finiteSup_map_vecLatHom {ι Y Z : Type*} [Fintype ι] [Nonempty ι]
@@ -876,13 +876,13 @@ theorem liftFVLv_supSubLinearCombination {m p n : ℕ} (T : E →L[ℝ] X)
 
 theorem ofFVLv_linearCombination_apply {n : ℕ}
     (x : Fin n → E) (a : Fin n → ℝ) (φ : FVLv.dualUnitBall E) :
-    (ofFVLv (fvlvLinearCombination x a) : FBL E) φ =
+    (ofFVLv (E := E) (fvlvLinearCombination x a) : FBL E) φ =
       dualLinearCombination x a φ := by
   let ev : FBL E →ₗ[ℝ] ℝ :=
     { toFun := fun f => f φ
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  change ev (ofFVLv (fvlvLinearCombination x a)) = dualLinearCombination x a φ
+  change ev (ofFVLv (E := E) (fvlvLinearCombination x a)) = dualLinearCombination x a φ
   change
       ev
         (liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap)
@@ -904,7 +904,7 @@ def evalAtFBL (φ : FVLv.dualUnitBall E) : VecLatHom (FBL E) ℝ where
 theorem ofFVLv_supSubLinearCombination_apply {m p n : ℕ}
     (x : Fin n → E) (a : Fin (m + 1) → Fin n → ℝ)
     (b : Fin (p + 1) → Fin n → ℝ) (φ : FVLv.dualUnitBall E) :
-    (ofFVLv
+    (ofFVLv (E := E)
         (finiteSup (fun i : Fin (m + 1) => fvlvLinearCombination x (a i)) -
           finiteSup (fun j : Fin (p + 1) => fvlvLinearCombination x (b j))) :
         FBL E) φ =
@@ -1001,7 +1001,7 @@ theorem isLUB_strongDual_apply_finiteSup {ι : Type*} [Fintype ι] [Nonempty ι]
       · calc
           ∑ i, StrongDual.toOrderDualSpace (ψi i) =
               StrongDual.toOrderDualSpaceLinear (∑ i, ψi i) := by
-                simp [StrongDual.toOrderDualSpaceLinear]
+                exact (map_sum StrongDual.toOrderDualSpaceLinear ψi Finset.univ).symm
           _ = StrongDual.toOrderDualSpace ψ := by rw [hsum]; rfl
       · simpa [StrongDual.toOrderDualSpace_apply] using hr
     · rintro ⟨φi, hφi0, hsum, hr⟩
@@ -1013,7 +1013,7 @@ theorem isLUB_strongDual_apply_finiteSup {ι : Type*} [Fintype ι] [Nonempty ι]
       · calc
           ∑ i, StrongDual.ofOrderDualSpace (φi i) =
               StrongDual.equivOrderDualSpace.symm (∑ i, φi i) := by
-                simp [StrongDual.equivOrderDualSpace]
+                exact (map_sum StrongDual.equivOrderDualSpace.symm φi Finset.univ).symm
           _ = ψ := by
                 rw [hsum]
                 ext x
@@ -1358,8 +1358,13 @@ theorem norm_liftFVLv_le (T : E →L[ℝ] X) (f : FVLv E) :
 
 theorem dist_liftFVLv_le (T : E →L[ℝ] X) (f g : FVLv E) :
     dist (liftFVLv T f) (liftFVLv T g) ≤ ‖T‖ * dist (ofFVLv (E := E) f) (ofFVLv (E := E) g) := by
-  rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← LinearMap.map_sub]
-  exact norm_liftFVLv_le (T := T) (f - g)
+  calc
+    dist (liftFVLv T f) (liftFVLv T g) = ‖liftFVLv T (f - g)‖ :=
+      (dist_eq_norm _ _).trans (congrArg norm ((liftFVLv T).toLinearMap.map_sub f g)).symm
+    _ ≤ ‖T‖ * ‖ofFVLv (E := E) (f - g)‖ := norm_liftFVLv_le (T := T) (f - g)
+    _ = ‖T‖ * dist (ofFVLv (E := E) f) (ofFVLv (E := E) g) :=
+      congrArg (‖T‖ * ·) ((congrArg norm ((ofFVLv (E := E)).map_sub f g)).trans
+        (dist_eq_norm _ _).symm)
 
 /-- The continuous extension of the algebraic lift to the free Banach lattice. -/
 noncomputable def liftAux (T : E →L[ℝ] X) : FBL E →L[ℝ] X :=
@@ -1381,7 +1386,8 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       map_sup' := ?_
       map_inf' := ?_ }
   · intro y z
-    let e : FVLv E × FVLv E → FBL E × FBL E := fun p => (ofFVLv p.1, ofFVLv p.2)
+    let e : FVLv E × FVLv E → FBL E × FBL E :=
+      fun p => (ofFVLv (E := E) p.1, ofFVLv (E := E) p.2)
     have he : DenseRange e := (denseRange_ofFVLv (E := E)).prodMap (denseRange_ofFVLv (E := E))
     have hg : Continuous fun p : FBL E × FBL E => liftAux T (p.1 ⊔ p.2) :=
       (liftAux T).continuous.comp (continuous_fst.sup continuous_snd)
@@ -1394,16 +1400,19 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       he.equalizer hg hh (by
         funext p
         rcases p with ⟨f, g⟩
-        have hof_sup : ofFVLv (f ⊔ g) = ofFVLv f ⊔ ofFVLv g := by
+        have hof_sup : ofFVLv (E := E) (f ⊔ g) = ofFVLv (E := E) f ⊔ ofFVLv (E := E) g := by
           change liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) (f ⊔ g) =
             liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) f ⊔
               liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) g
           exact map_sup _ _ _
-        change liftAux T (ofFVLv f ⊔ ofFVLv g) = liftAux T (ofFVLv f) ⊔ liftAux T (ofFVLv g)
-        rw [← hof_sup, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv, map_sup])
+        change liftAux T (ofFVLv (E := E) f ⊔ ofFVLv (E := E) g) =
+          liftAux T (ofFVLv (E := E) f) ⊔ liftAux T (ofFVLv (E := E) g)
+        rw [← hof_sup, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv]
+        exact (liftFVLv T).map_sup' f g)
     exact congrFun hEq (y, z)
   · intro y z
-    let e : FVLv E × FVLv E → FBL E × FBL E := fun p => (ofFVLv p.1, ofFVLv p.2)
+    let e : FVLv E × FVLv E → FBL E × FBL E :=
+      fun p => (ofFVLv (E := E) p.1, ofFVLv (E := E) p.2)
     have he : DenseRange e := (denseRange_ofFVLv (E := E)).prodMap (denseRange_ofFVLv (E := E))
     have hg : Continuous fun p : FBL E × FBL E => liftAux T (p.1 ⊓ p.2) :=
       (liftAux T).continuous.comp (continuous_fst.inf continuous_snd)
@@ -1416,13 +1425,15 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       he.equalizer hg hh (by
         funext p
         rcases p with ⟨f, g⟩
-        have hof_inf : ofFVLv (f ⊓ g) = ofFVLv f ⊓ ofFVLv g := by
+        have hof_inf : ofFVLv (E := E) (f ⊓ g) = ofFVLv (E := E) f ⊓ ofFVLv (E := E) g := by
           change liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) (f ⊓ g) =
             liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) f ⊓
               liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) g
           exact map_inf _ _ _
-        change liftAux T (ofFVLv f ⊓ ofFVLv g) = liftAux T (ofFVLv f) ⊓ liftAux T (ofFVLv g)
-        rw [← hof_inf, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv, map_inf])
+        change liftAux T (ofFVLv (E := E) f ⊓ ofFVLv (E := E) g) =
+          liftAux T (ofFVLv (E := E) f) ⊓ liftAux T (ofFVLv (E := E) g)
+        rw [← hof_inf, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv]
+        exact (liftFVLv T).map_inf' f g)
     exact congrFun hEq (y, z)
 
 /-- The extension from `E` to `X`, bundled as a bounded linear operator. -/
@@ -1437,7 +1448,7 @@ theorem liftContinuousLinearMap_apply (T : E →L[ℝ] X) (f : FBL E) :
 @[simp]
 theorem lift_of (T : E →L[ℝ] X) (x : E) : lift T (of x) = T x := by
   rw [← ofFVLv_of]
-  change liftAux T (ofFVLv (FVLv.of x)) = T x
+  change liftAux T (ofFVLv (E := E) (FVLv.of x)) = T x
   rw [liftAux_ofFVLv]
   exact liftFVLv_of T x
 

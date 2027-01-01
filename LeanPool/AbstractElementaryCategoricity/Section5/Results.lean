@@ -55,7 +55,7 @@ def setInclusionOrderEmbed {α : Type u} [Preorder α] {s t : Set α} (h : s ⊆
 /-- An order embedding restricts to an order embedding onto the image of a subset. -/
 def orderEmbedImage {α β : Type u} [LinearOrder α] [LinearOrder β] (f : α ↪o β) (s : Set α) :
     s ↪o (f '' s : Set β) where
-  toFun x := ⟨f x.1, ⟨x.1, x.2, rfl⟩⟩
+  toFun x := ⟨f x.val, ⟨x.val, x.property, rfl⟩⟩
   inj' := by
     intro a b h
     exact Subtype.ext (f.injective (Subtype.ext_iff.mp h))
@@ -76,7 +76,7 @@ noncomputable def orderIsoImage {α β : Type u} [LinearOrder α] [LinearOrder �
     (f : α ↪o β) (s : Set α) : s ≃o (f '' s : Set β) where
   toEquiv := Equiv.ofBijective (orderEmbedImage f s) ⟨(orderEmbedImage f s).injective, by
     intro y
-    obtain ⟨x, hx, hxy⟩ := y.2
+    obtain ⟨x, hx, hxy⟩ := y.property
     refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
     exact hxy⟩
   map_rel_iff' := by
@@ -154,7 +154,7 @@ theorem lemma_5_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     let _ : Nonempty s := hsNe
     let _ : Nonempty u :=
       let ⟨x⟩ := htNe
-      ⟨⟨x.1, Or.inr x.2⟩⟩
+      ⟨⟨x.val, Or.inr x.property⟩⟩
     let emb : s ↪o u :=
       (orderEmbedImage f s).trans (setInclusionOrderEmbed (Set.subset_union_left (s :=
         im) (t := t)))

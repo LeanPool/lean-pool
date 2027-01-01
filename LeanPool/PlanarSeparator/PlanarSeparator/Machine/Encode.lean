@@ -9,7 +9,9 @@ Authors: Robert D. Barish
 module
 
 public import LeanPool.PlanarSeparator.PlanarSeparator.Machine.Top
+public import LeanPool.PlanarSeparator.WordRAM.Machine.IsWord
 public import Mathlib.Data.List.GetD
+meta import LeanPool.PlanarSeparator.WordRAM.Machine.KernelRfl
 
 /-!
 # The input `sepInput` of the specification
@@ -65,7 +67,7 @@ theorem enc_sepInput (hdi : ∀ d d' : G.Dart, d.fst < d'.fst → di d < di d') 
   ofs_mono u v huv _ := card_le_card fun d hd => by
     simp only [mem_filter, mem_univ, true_and] at hd ⊢; omega
   ofs_n := by
-    rw [ofsI, filter_true_of_mem fun d _ => d.fst.2, card_univ, Fintype.card_congr di,
+    rw [ofsI, filter_true_of_mem fun d _ => d.fst.isLt, card_univ, Fintype.card_congr di,
       Fintype.card_fin]
   blk d := by
     simp only [Equiv.refl_apply, ofsI]
@@ -85,7 +87,7 @@ theorem enc_sepInput (hdi : ∀ d d' : G.Dart, d.fst < d'.fst → di d < di d') 
       have : range (di d + 1) ⊆ ((univ : Finset G.Dart).filter fun d' =>
           (d'.fst : ℕ) < d.fst + 1).map (di.toEmbedding.trans (Fin.valEmbedding)) := by
         intro x hx
-        have hx' : x < m := lt_of_lt_of_le (mem_range.1 hx) (di d).2
+        have hx' : x < m := lt_of_lt_of_le (mem_range.1 hx) (di d).isLt
         refine mem_map.2 ⟨di.symm ⟨x, hx'⟩, ?_, by simp⟩
         simp only [mem_filter, mem_univ, true_and]
         by_contra h
@@ -148,13 +150,12 @@ theorem sepInput_le {W : ℕ} (hW : 16 * m + 12 * n + 3 * ∑ v, w v + 22 ≤ W)
     · have := card_le_card (filter_subset (fun d : G.Dart => (d.fst : ℕ) < v) univ)
       rw [card_univ, hm] at this; omega
     · have := hwle v; omega
-    · have := ((di.symm i).fst).2; omega
-    · have := (di (di.symm i).symm).2; omega
-    · have := (di (R.rot (di.symm i))).2; omega
+    · have := ((di.symm i).fst).isLt; omega
+    · have := (di (di.symm i).symm).isLt; omega
+    · have := (di (R.rot (di.symm i))).isLt; omega
 
-/-- **The target `SeparatorMachine`.** -/
-theorem separatorMachine_holds : SeparatorMachine := by
-  refine ⟨compile sepProg 0 ++ [Instr.halt], ?_⟩
+private theorem separatorProgram_correct :
+    SeparatorProgramCorrect (compile sepProg 0 ++ [Instr.halt]) := by
   intro n m G _ R hR w di hdi W hW
   have hE := enc_sepInput R w di hdi
   have hIn := inHolds_sepInput R w di
@@ -164,6 +165,16 @@ theorem separatorMachine_holds : SeparatorMachine := by
     rw [hsum]; unfold memTop; omega
   obtain ⟨out, h1, h2⟩ := sepProg_sepOut hR w hE hIn hW' (sepInput_le R w di hW)
   exact ⟨out, h1, h2⟩
+
+/-- The separator program uses only word instructions and satisfies the machine specification. -/
+theorem wordSeparatorMachine_holds : WordSeparatorMachine :=
+  ⟨compile sepProg 0 ++ [Instr.halt], Stmt.isWord_compile_halt (by kernel_rfl),
+    separatorProgram_correct⟩
+
+/-- The separator program satisfies the original machine specification. -/
+theorem separatorMachine_holds : SeparatorMachine := by
+  obtain ⟨program, _, correctness⟩ := wordSeparatorMachine_holds
+  exact ⟨program, correctness⟩
 
 end SepProg
 

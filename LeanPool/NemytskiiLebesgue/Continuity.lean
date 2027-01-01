@@ -87,7 +87,8 @@ lemma memLp_nemytskii_of_growth_of_aestronglyMeasurable
     · filter_upwards [hfuaCpq] with ω hω
       rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg (f ω (u ω))) q.toReal)]
       exact Real.rpow_le_rpow (norm_nonneg (f ω (u ω))) hω ENNReal.toReal_nonneg
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (ne_zero_of_ge_one h1q) hq hfu]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ne_zero_of_ge_one h1q),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (ne_zero_of_ge_one h1q) hq hfu]
   · apply ENNReal.rpow_lt_top_of_nonneg
     · positivity
     · convert integrble.right.ne using 1
@@ -360,6 +361,7 @@ private lemma memLp_norm_add_tsum_dist_of_eastronglyMeas_of_memLp
         (eventually_atTop.← ⟨0, ↓↓(le_trans (by solve_by_elim) (Summable.sum_le_tsum _ ↓↓(by
           positivity) CompleteLattice.summable))⟩)
   apply hup.norm.add
+  apply (memLp_iff_eLpNorm_of_ne_zero (ne_zero_of_ge_one h1p)).mpr
   apply eLpNorm_sum.trans_lt
   have hnorm (n : ℕ) :
       eLpNorm (fun ω => ‖g n ω - u ω‖) p μ = eLpNorm (g n - u) p μ :=
@@ -416,7 +418,8 @@ theorem IsCaratheodory.nemytskii_seqContinuous_of_aestronglyMeas_of_growth
     / q).toReal) q μ :=
     have ae_memLp_comp : MemLp (fun ω : Ω => (‖u ω‖ + ∑' n : ℕ, ‖uₙ (s (s' n)) ω - u ω‖) ^ (p /
       q).toReal) q μ := by
-      convert huss'.norm_rpow_div (p / q) using 1
+      convert huss'.norm_rpow_div (.inl (ne_zero_of_ge_one h1p))
+        (ENNReal.div_ne_top hp (ne_zero_of_ge_one h1q)) using 1
       · ext x
         rw [Real.norm_of_nonneg (add_nonneg (norm_nonneg _) (tsum_nonneg ↓(norm_nonneg _)))]
       · rw [ENNReal.div_div_cancel] <;> aesop

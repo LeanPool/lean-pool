@@ -92,7 +92,7 @@ theorem integrable_mixedKernelFrequencyWeight (u : ι → V) (v : κ → V)
     (K : SchwartzMap V ℂ) :
     Integrable (fun ξ => mixedKernelFrequencyWeight u v ξ * ‖(𝓕 K) ξ‖ ^ 2) := by
   have hi (L : SchwartzMap V ℂ) : Integrable (fun ξ => ‖(𝓕 L) ξ‖ ^ 2) :=
-    ((𝓕 L).memLp 2).norm.integrable_sq
+    ((𝓕 L).memLp 2 two_ne_zero).norm.integrable_sq
   simp_rw [mixedKernelFrequencyWeight_mul_norm_sq]
   exact (((hi K).add (integrable_finsetSum _ (fun i _ => hi (∂_{u i} K)))).add
     (integrable_finsetSum _ (fun j _ => hi (∂_{v j} K)))).add
@@ -141,7 +141,7 @@ theorem integral_mixedKernelFrequencyWeight (u : ι → V) (v : κ → V)
     (∫ ξ, mixedKernelFrequencyWeight u v ξ * ‖(𝓕 K) ξ‖ ^ 2) =
       mixedKernelDerivativeEnergy u v K := by
   have hi (L : SchwartzMap V ℂ) : Integrable (fun ξ => ‖(𝓕 L) ξ‖ ^ 2) :=
-    ((𝓕 L).memLp 2).norm.integrable_sq
+    ((𝓕 L).memLp 2 two_ne_zero).norm.integrable_sq
   calc
     _ = ∫ ξ, ‖(𝓕 K) ξ‖ ^ 2 + (∑ i, ‖(𝓕 (∂_{u i} K)) ξ‖ ^ 2) +
         (∑ j, ‖(𝓕 (∂_{v j} K)) ξ‖ ^ 2) +

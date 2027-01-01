@@ -66,7 +66,7 @@ theorem baseWin_valid (n N : ℕ) : (baseWin n N).Valid N := by
 theorem baseWin_denote (n N : ℕ) : (baseWin n N).denote N = baseSet n N := by
   ext u
   simp only [baseWin, WinData.denote_ofPoints, Set.mem_ofPred_eq, mem_basePts, baseSet]
-  exact ⟨fun h => h.1, fun h => ⟨h, u.2⟩⟩
+  exact ⟨fun h => h.1, fun h => ⟨h, u.isLt⟩⟩
 
 section Programs
 
@@ -156,7 +156,7 @@ theorem pointwiseStab_base_eq {N : ℕ} {G : Subgroup (Perm (Fin N))} {n : ℕ}
     simp only [Perm.coe_one, id_eq]
     omega
   · rintro ⟨g', hg', rfl⟩
-    refine ⟨g'.2, fun u hu => ?_⟩
+    refine ⟨g'.property, fun u hu => ?_⟩
     rw [SetLike.mem_coe, MonoidHom.mem_ker] at hg'
     have h := baseHom_apply (hG := hG) g' ⟨u.val - n, lt_of_mem_baseSet hu⟩
     rw [hg', Perm.coe_one, id_eq, basePos_sub hu] at h
@@ -285,8 +285,8 @@ theorem mapsWindowBy_base_iff {n N : ℕ} {G : Subgroup (Perm (Fin N))}
   constructor
   · intro h
     ext j
-    have hj := h j.val j.2
-    rw [getD_basePts j.2, getD_basePts (hπ.fwd_lt j j.2), ← key j] at hj
+    have hj := h j.val j.isLt
+    rw [getD_basePts j.isLt, getD_basePts (hπ.fwd_lt j j.isLt), ← key j] at hj
     rw [PermData.val_denote_apply hπ]
     omega
   · intro h j hj
@@ -311,11 +311,11 @@ theorem RunsWithin.liftProg (hO : MeetsContractOn DV liftOps X.O)
   have hbw := baseWin_valid n N
   have hbwd := baseWin_denote n N
   obtain ⟨g, hg⟩ := hπG
-  have hgr : PermData.denote N (PermData.ofPerm g.1) ∈ GensData.denote N gs := by
+  have hgr : PermData.denote N (PermData.ofPerm g.val) ∈ GensData.denote N gs := by
     rw [PermData.denote_ofPerm]
-    exact g.2
+    exact g.property
   have hpre : GroupPre DV .lift ((N, gs, d), (baseWin n N, π)) := by
-    refine ⟨hGv, hbw, by rw [hbwd]; exact hG, ?_, ⟨PermData.ofPerm g.1,
+    refine ⟨hGv, hbw, by rw [hbwd]; exact hG, ?_, ⟨PermData.ofPerm g.val,
       PermData.valid_ofPerm _, hgr, ?_⟩⟩
     · rw [baseWin, WinData.ofPoints_fst, length_basePts]
       exact hπ
@@ -719,7 +719,7 @@ theorem pointStabs_spec (hO : MeetsContractOn DV stabOps X.O)
           have hrmem : r ∈ reps := List.get_mem reps i
           set h := (PermData.denote N r)⁻¹ * g with hh_def
           have hj : SameOrbit (GensData.denote N ks) u (h ⟨u, hu.2⟩).val :=
-            ⟨hu.2, (h ⟨u, hu.2⟩).2, h, hi, rfl⟩
+            ⟨hu.2, (h ⟨u, hu.2⟩).isLt, h, hi, rfl⟩
           obtain ⟨vt, hvt, hvt1⟩ := List.mem_map.1 ((hfst _).2 hj)
           obtain ⟨hvtv, hvtH, hvtu⟩ := htr vt hvt
           have hx : PermData.mul r vt.2 ∈ prodReps reps tr :=
@@ -961,7 +961,7 @@ theorem denote_swapPair {m i j k l : ℕ} (hi : i < m) (hj : j < m) (hk : k < m)
       swap (⟨i, hi⟩ : Fin m) ⟨j, hj⟩ * swap (⟨k, hk⟩ : Fin m) ⟨l, hl⟩ := by
   ext x
   rw [PermData.val_denote_apply (swapPair_valid hi hj hk hl hij hkl hik hil hjk hjl),
-    get_swapPair_fst x.2, Perm.mul_apply]
+    get_swapPair_fst x.isLt, Perm.mul_apply]
   unfold sp
   simp only [swap_apply_def, Fin.ext_iff]
   by_cases h₁ : x.val = i <;> by_cases h₂ : x.val = j <;> by_cases h₃ : x.val = k <;>
@@ -996,7 +996,7 @@ theorem setStab_eq_closure {N n : ℕ} {G : Subgroup (Perm (Fin N))}
       (Recursion.blockStab (baseHom G n hG) (finsetOf (N - n) A)).map G.subtype := by
   set A' := finsetOf (N - n) A
   -- the base point `a` sits at position `n + a`
-  have hpos : ∀ (a : Fin (N - n)) (g : G), g.1 (basePos a) = basePos (baseHom G n hG g a) :=
+  have hpos : ∀ (a : Fin (N - n)) (g : G), g.val (basePos a) = basePos (baseHom G n hG g a) :=
     fun a g => (baseHom_apply g a).symm
   apply le_antisymm
   · rw [Subgroup.closure_le]
@@ -1020,11 +1020,11 @@ theorem setStab_eq_closure {N n : ℕ} {G : Subgroup (Perm (Fin N))}
   · rintro g ⟨g', hg', rfl⟩
     have hσ : baseHom G n hG g' • A' = A' := MulAction.mem_stabilizer_iff.1 hg'
     obtain ⟨h, hhS, hhG, hagree⟩ := hgen _ hσ
-    have hk : h⁻¹ * g'.1 ∈ pointwiseStab G {v : Fin N | v.val ∈ A.map (n + ·)} := by
-      refine ⟨mul_mem (inv_mem hhG) g'.2, fun v hv => ?_⟩
+    have hk : h⁻¹ * g'.val ∈ pointwiseStab G {v : Fin N | v.val ∈ A.map (n + ·)} := by
+      refine ⟨mul_mem (inv_mem hhG) g'.property, fun v hv => ?_⟩
       simp only [Set.mem_ofPred_eq, List.mem_map] at hv
       obtain ⟨a, ha, hva⟩ := hv
-      have haN : a < N - n := by have := v.2; omega
+      have haN : a < N - n := by have := v.isLt; omega
       set a' : Fin (N - n) := ⟨a, haN⟩
       have ha' : a' ∈ A' := mem_finsetOf.2 ha
       have hv' : v = basePos a' := by
@@ -1037,8 +1037,8 @@ theorem setStab_eq_closure {N n : ℕ} {G : Subgroup (Perm (Fin N))}
       rw [hinv, ← hagree a' ha']
       congr 1
       exact Perm.inv_eq_iff_eq.2 rfl
-    have : g'.1 = h * (h⁻¹ * g'.1) := by group
-    change g'.1 ∈ _
+    have : g'.val = h * (h⁻¹ * g'.val) := by group
+    change g'.val ∈ _
     rw [this]
     exact mul_mem (Subgroup.closure_mono Set.subset_union_left hhS)
       (Subgroup.subset_closure (Set.mem_union_right _ hk))
@@ -1086,17 +1086,17 @@ theorem star_gen {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hG : IsInvariant G (
       ∃ (ha : a₀ < N - n) (ha' : (⟨a₀, ha⟩ : Fin (N - n)) ∈ A'), P (swap ⟨⟨a₀, ha⟩, ha'⟩ x) := by
     intro x hx
     have hxr : (x : Fin (N - n)).val ∈ rest := by
-      have := mem_finsetOf.1 x.2
+      have := mem_finsetOf.1 x.property
       rcases List.mem_cons.1 this with h | h
       · exact absurd h hx
       · exact h
     obtain ⟨r, hrS, hrG, hform⟩ := hswap _ hxr
-    have hrx := hform x x.2
+    have hrx := hform x x.property
     simp only [hx, ↓reduceIte] at hrx
-    have ha : a₀ < N - n := hrx ▸ (baseHom G n hG ⟨r, hrG⟩ x).2
+    have ha : a₀ < N - n := hrx ▸ (baseHom G n hG ⟨r, hrG⟩ x).isLt
     have ha' : (⟨a₀, ha⟩ : Fin (N - n)) ∈ A' := mem_finsetOf.2 List.mem_cons_self
     refine ⟨ha, ha', r, Subgroup.subset_closure hrS, hrG, fun b => ?_⟩
-    have hb := hform b b.2
+    have hb := hform b b.property
     ext
     rw [hb, swap_apply_def]
     by_cases h₁ : (b : Fin (N - n)).val = a₀

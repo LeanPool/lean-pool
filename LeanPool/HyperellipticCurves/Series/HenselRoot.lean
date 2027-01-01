@@ -79,7 +79,7 @@ theorem eval_newton_step_mem {g : O[X]} {b c : O} {k : ℕ} (hk : 1 ≤ k)
     g.eval (b - c * g.eval b) ∈ maximalIdeal O ^ (k + 1) := by
   set δ := -(c * g.eval b) with hδ
   have hδmem : δ ∈ maximalIdeal O ^ k := neg_mem (Ideal.mul_mem_left _ _ hb)
-  obtain ⟨r, hr⟩ := g.binomExpansion b δ
+  obtain ⟨r, hr⟩ := g.binom_expansion b δ
   rw [show b - c * g.eval b = b + δ by rw [hδ]; ring, hr,
     show g.eval b + g.derivative.eval b * δ = g.eval b * (1 - c * g.derivative.eval b) from
       by rw [hδ]; ring]

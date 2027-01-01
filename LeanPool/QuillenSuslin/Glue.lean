@@ -155,12 +155,12 @@ theorem glue_fst_isLocalizedModule (f : R) (hf : IsUnit (algebraMap R S₁ f))
       rw [h1, map_smul, ← hs, algebraMap_smul]
       rfl
     exact ⟨⟨⟨_, hmem⟩, s⟩, rfl⟩
-  · have hx := (mem_glue α x).mp x.2
-    have hx' := (mem_glue α x').mp x'.2
-    have h1 : x.1.1 = x'.1.1 := h
+  · have hx := (mem_glue α x).mp x.property
+    have hx' := (mem_glue α x').mp x'.property
+    have h1 : x.val.1 = x'.val.1 := h
     rw [h1, hx'] at hx
     obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers f)
-      (f := (TensorProduct.mk S₂ T N₂ 1).restrictScalars R) (x₁ := x.1.2) (x₂ := x'.1.2)
+      (f := (TensorProduct.mk S₂ T N₂ 1).restrictScalars R) (x₁ := x.val.2) (x₂ := x'.val.2)
       (by simpa using hx.symm)
     refine ⟨c, Subtype.ext (Prod.ext ?_ ?_)⟩
     · simp [h1]
@@ -173,12 +173,12 @@ def glueSnd (α : T ⊗[S₁] N₁ ≃ₗ[T] T ⊗[S₂] N₂) : glue (R := R) �
 /-- Gluing along `α` and along `α⁻¹` give isomorphic modules, by swapping the factors. -/
 def glueSwap (α : T ⊗[S₁] N₁ ≃ₗ[T] T ⊗[S₂] N₂) :
     glue (R := R) α ≃ₗ[R] glue (R := R) α.symm where
-  toFun x := ⟨(x.1.2, x.1.1), by
+  toFun x := ⟨(x.val.2, x.val.1), by
     rw [mem_glue, LinearEquiv.symm_apply_eq]
-    exact ((mem_glue α x.1).mp x.2).symm⟩
-  invFun x := ⟨(x.1.2, x.1.1), by
+    exact ((mem_glue α x.val).mp x.property).symm⟩
+  invFun x := ⟨(x.val.2, x.val.1), by
     rw [mem_glue]
-    exact ((LinearEquiv.symm_apply_eq α).mp ((mem_glue α.symm x.1).mp x.2)).symm⟩
+    exact ((LinearEquiv.symm_apply_eq α).mp ((mem_glue α.symm x.val).mp x.property)).symm⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -258,7 +258,7 @@ theorem exists_finite_projective_glue_aux (hfg : IsCoprime f g) (M₁ M₂ : Typ
       (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
   have hflat : Module.Flat R (glue (R := R) α) := by
     refine Module.flat_of_isLocalized_span R (glue (R := R) α) ({f, g} : Set R) hspan
-      (fun r => LocalizedModule (Submonoid.powers r.1) (glue (R := R) α))
+      (fun r => LocalizedModule (Submonoid.powers r.val) (glue (R := R) α))
       (fun r => LocalizedModule.mkLinearMap _ _) fun ⟨r, hr⟩ => ?_
     rcases hr with rfl | rfl
     · have : Module.Flat R Rf := IsLocalization.flat Rf (Submonoid.powers r)
@@ -269,8 +269,8 @@ theorem exists_finite_projective_glue_aux (hfg : IsCoprime f g) (M₁ M₂ : Typ
       exact Module.Flat.of_linearEquiv (IsLocalizedModule.iso _ (glueSnd (R := R) α))
   have hfp : Module.FinitePresentation R (glue (R := R) α) := by
     refine Module.FinitePresentation.of_localizationSpan' ({f, g} : Set R) hspan
-      (Rₚ := fun r => Localization.Away r.1)
-      (Mₚ := fun r => LocalizedModule (Submonoid.powers r.1) (glue (R := R) α))
+      (Rₚ := fun r => Localization.Away r.val)
+      (Mₚ := fun r => LocalizedModule (Submonoid.powers r.val) (glue (R := R) α))
       (fun r => LocalizedModule.mkLinearMap _ _) fun ⟨r, hr⟩ => ?_
     rcases hr with rfl | rfl
     · exact finitePresentation_localizedModule r Rf (glueFst (R := R) α)

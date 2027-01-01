@@ -403,7 +403,8 @@ private abbrev spliceMatchWindowArraysRPrime
                                   (primaryField ω) (auxField ω) W +
                               (↑(Sstar * scaleR μ (↑r : ℝ) t) : EReal)
 
-private theorem splice_match_window_arrays :
+/-- The conclusion of `splice_match_window_arrays`. -/
+private abbrev SpliceMatchWindowArraysConclusion : Prop :=
     ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
     (UsefulLaw F) →
     ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
@@ -432,21 +433,13 @@ private theorem splice_match_window_arrays :
     ∀ (ξ' : ℝ) (aL : ℝ) (aU : ℝ) (aH : ℝ) (aR : ℝ),
     (C * b ^ β ≤ ξ / (10 : ℝ)) →
     ∀ (aE : ℝ),
-    (∀ (x : ℝ),
-        (0 : ℝ) ≤ x →
-          x ≤ (3 : ℝ) * aE →
-            C * x ^ β ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20 : ℝ) ∧
-              Cr * x ^ βr ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20 : ℝ)) →
+    (∀ (x : ℝ), (0 : ℝ) ≤ x → x ≤ (3 : ℝ) * aE → C * x ^ β ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20
+        : ℝ) ∧ Cr * x ^ βr ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20 : ℝ)) →
     ∀ (u : ℝ),
     ((0 : ℝ) < u) →
     (u ≤ (1 / 128 : ℝ)) →
-    (∀ (h l : ℝ),
-        (0 : ℝ) ≤ h →
-          h ≤ u →
-            (0 : ℝ) ≤ l →
-              l ≤ u →
-                u + D₁ * (h + l) ^ (1 / 20 : ℝ) ≤ b ∧
-                  (3 : ℝ) * u + (2 : ℝ) * K * ((2 : ℝ) * b + l) ^ (1 / 20 : ℝ) ≤ ξ) →
+    (∀ (h l : ℝ), (0 : ℝ) ≤ h → h ≤ u → (0 : ℝ) ≤ l → l ≤ u → u + D₁ * (h + l) ^ (1 / 20 : ℝ) ≤ b
+        ∧ (3 : ℝ) * u + (2 : ℝ) * K * ((2 : ℝ) * b + l) ^ (1 / 20 : ℝ) ≤ ξ) →
     let a : ℝ := min (min aL aU) (min (min aH aR) (min aE u));
     ∀ (h : ℝ) (εv : ℝ),
     ((0 : ℝ) < h) →
@@ -465,20 +458,18 @@ private theorem splice_match_window_arrays :
     ∀ (kB : ℕ) (k : ℕ) (t : ℝ) (r : ℕ) (pr : LayerProblem) (o : Site),
     (o ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) (respShift μ k t) pr.m) →
     ∀ (ō : Site),
-    (ō ∈
-        siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) (respShift μ k t)
-          (respLayers (h₀ / (100 : ℝ)) k)) →
+    (ō ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) (respShift μ k t) (respLayers (h₀ / (100 : ℝ))
+        k)) →
     ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1)),
-    ∀ (πw : (g : Bool) →
-        Cls →
-          FullWalk (k ^ (19 : ℕ)) (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) g).m),
+    ∀ (πw : (g : Bool) → Cls → FullWalk (k ^ (19 : ℕ)) (pairProblem pr (refProblem μ t (h₀ / (100
+        : ℝ)) k) g).m),
     ∀ (z : PairSample) (z' : PairSample) (ζ : PairSample) (e : Bool) (f : Bool),
-    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō
-        πw z z' ζ e f) →
+    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ e f) →
     (kB ≤ k ∧ kC ≤ k) →
     (@spliceMatchWindowArraysUPrime μ h₀ C β D b h εv k t r pr o ō S z z' ζ e f) →
-    (@spliceMatchWindowArraysHPrime μ h₀ hitConstant hitExponent C₂ D Hs h εv k t r pr o ō S
-      box πw z z' ζ e f) →
+    (@spliceMatchWindowArraysHPrime μ h₀ hitConstant hitExponent C₂ D Hs h εv k t r pr o ō S box
+      πw z z' ζ e f) →
     (@spliceMatchWindowArraysRPrime μ h₀ C₂ Cr βr D₀ D Hs ξ h εv k t r pr o ō S box πw z z' ζ e f)
       →
     let L : ℕ := k ^ (19 : ℕ);
@@ -503,18 +494,16 @@ private theorem splice_match_window_arrays :
     ((2 : ℕ) ≤ k) →
     ((0 : ℝ) < scaleR μ (↑r : ℝ) t) →
     ((0 : ℝ) < scaleW μ (↑r : ℝ) t) →
-    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleR μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤
-        a * scaleR μ (↑r : ℝ) t) →
-    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleW μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤
-        a * scaleW μ (↑r : ℝ) t) →
+    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleR μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤ a * scaleR μ
+        (↑r : ℝ) t) →
+    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleW μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤ a * scaleW μ
+        (↑r : ℝ) t) →
     ((↑k : ℝ) ^ (19 : ℕ) / (↑r : ℝ) ≤ a) →
     ((↑k : ℝ) ^ (19 : ℕ) ≤ (↑r : ℝ)) →
     ((↑r : ℝ) ≤ (4 : ℝ) * ((↑k : ℝ) ^ (20 : ℕ)) ^ (101 / 100 : ℝ) / ((2 : ℝ) * B)) →
-    (∀ (m d : ℕ),
-        ∀ o ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) d m,
-          (8 : ℝ) * (↑r : ℝ) ≤ (↑o.1 : ℝ) * (↑k : ℝ) ^ (19 : ℕ) ∧
-            (↑o.1 : ℝ) * (↑k : ℝ) ^ (19 : ℕ) + (8 : ℝ) * (↑r : ℝ) ≤
-              (↑m : ℝ) * (↑k : ℝ) ^ (19 : ℕ)) →
+    (∀ (m d : ℕ), ∀ o ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) d m, (8 : ℝ) * (↑r : ℝ) ≤ (↑o.1 :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ) ∧ (↑o.1 : ℝ) * (↑k : ℝ) ^ (19 : ℕ) + (8 : ℝ) * (↑r : ℝ) ≤ (↑m :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ)) →
     ((1 : ℕ) ≤ L) →
     ((0 : ℝ) < (↑L : ℝ)) →
     ((↑L : ℝ) ≤ (↑r : ℝ)) →
@@ -528,102 +517,56 @@ private theorem splice_match_window_arrays :
     (s = (2 : ℕ) ^ q) →
     ((1 : ℕ) ≤ s) →
     (h * (↑r : ℝ) = (↑s : ℝ) * (↑L : ℝ)) →
-    (∀ (J : Cls),
-        (ArraysMatchOn
-            (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
-              (scaleW μ (↑r : ℝ) t) (-1 : ℤ))
-            (fun (y' : ℤ) ↦
-              arrival μ t (k ^ (19 : ℕ))
-                (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f) J
-                (primaryField (sampleOf f z))
-                ((pairSite o ō f).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-                (y' +
-                  if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
-            fun (y' : ℤ) ↦
-            arrival μ t (k ^ (19 : ℕ))
-              (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J
-              (primaryField
-                (assignment
-                  (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D
-                    (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                  (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f
-                  (completion
-                    (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
-                      (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                    (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ)))
-              ((pairSite o ō e).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-              (y' +
-                if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))) ∧
-          ArraysMatchOn
-            (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
-              (scaleW μ (↑r : ℝ) t) (-1 : ℤ))
-            (fun (y' : ℤ) ↦
-              secArrival μ t (k ^ (19 : ℕ))
-                (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f) J (sampleOf f z)
-                ((pairSite o ō f).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-                (y' +
-                  if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
-            fun (y' : ℤ) ↦
-            secArrival μ t (k ^ (19 : ℕ))
-              (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J
-              (assignment
-                (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D
-                  (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f
-                (completion
-                  (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
-                    (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                  (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ))
-              ((pairSite o ō e).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-              (y' +
-                if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))) ∧
-      (ArraysMatchOn
-          (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
-            (scaleW μ (↑r : ℝ) t) (1 : ℤ))
-          (fun (y' : ℤ) ↦
-            continuation μ t (k ^ (19 : ℕ))
-              (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f)
-              (primaryField (sampleOf f z))
-              ((pairSite o ō f).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-              (y' +
-                if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
-          fun (y' : ℤ) ↦
-          continuation μ t (k ^ (19 : ℕ))
-            (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e)
-            (primaryField
-              (assignment
-                (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D
-                  (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f
-                (completion
-                  (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
-                    (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                  (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ)))
-            ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-            (y' +
-              if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))) ∧
-        ArraysMatchOn
-          (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
-            (scaleW μ (↑r : ℝ) t) (1 : ℤ))
-          (fun (y' : ℤ) ↦
-            secContinuation μ t (k ^ (19 : ℕ))
-              (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f) (sampleOf f z)
-              ((pairSite o ō f).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-              (y' +
-                if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
-          fun (y' : ℤ) ↦
-          secContinuation μ t (k ^ (19 : ℕ))
-            (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e)
-            (assignment
-              (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D
-                (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-              (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f
-              (completion
-                (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
-                  (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
-                (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ))
-            ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊)
-            (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)) := by
+    (∀ (J : Cls), (ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
+        (scaleW μ (↑r : ℝ) t) (-1 : ℤ)) (fun (y' : ℤ) ↦ arrival μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) J (primaryField (sampleOf f z)) ((pairSite o ō f).1
+        - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) *
+        (↑(respShift μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ arrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J (primaryField (assignment
+        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ))
+        (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion
+        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k
+        t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ))) ((pairSite o ō e).1 - ⌊h *
+        (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k
+        t) : ℤ) else (0 : ℤ))) ∧ ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o
+        (↑r : ℝ) h b (scaleW μ (↑r : ℝ) t) (-1 : ℤ)) (fun (y' : ℤ) ↦ secArrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f) J (sampleOf f z) ((pairSite o ō
+        f).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) *
+        (↑(respShift μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ secArrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J (assignment (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
+        (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^
+        (19 : ℕ)) (respShift μ k t) o ō) z' ζ)) ((pairSite o ō e).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 :
+        ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))) ∧
+        (ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b (scaleW μ
+        (↑r : ℝ) t) (1 : ℤ)) (fun (y' : ℤ) ↦ continuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) (primaryField (sampleOf f z)) ((pairSite o ō f).1 +
+        ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) * (↑(respShift
+        μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ continuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) e) (primaryField (assignment (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
+        (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^
+        (19 : ℕ)) (respShift μ k t) o ō) z' ζ))) ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19
+        : ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
+        ∧ ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b (scaleW μ
+        (↑r : ℝ) t) (1 : ℤ)) (fun (y' : ℤ) ↦ secContinuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) (sampleOf f z) ((pairSite o ō f).1 + ⌊h * (↑r : ℝ)
+        / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ)
+        else (0 : ℤ))) fun (y' : ℤ) ↦ secContinuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) e) (assignment (scaledBox t (↑r : ℝ) (scaleW μ (↑r :
+        ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ))
+        (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
+        (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k
+        t) o ō) z' ζ)) ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if e =
+        true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))
+
+/-- The proof of `splice_match_window_arrays`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem splice_match_window_arrays_core :
+    SpliceMatchWindowArraysConclusion := by
+  unfold SpliceMatchWindowArraysConclusion
   intro F probabilityF hU P probabilityP hP μ hμ c₁ uStar ε Cε lam h₀ Cpl Bpl Z hZ D₁ B hB CB kC
     hcompact K C β hitConstant hitExponent C₂ Cr βr D₀ hD₀' D hDC₂ hD₁D hD Hs ξ hξ hξ₁ b hb'
     ξ' aL aU aH aR hbCost aE herror u hu hu' hrate a h εv hh hhbar hh' hεv hεvbar haEC
@@ -813,9 +756,168 @@ private theorem splice_match_window_arrays :
       (primaryField τ) (siteVertex L d (os f)) hrρ hrpos hWpos V hstart hcost
       (fun v hv hu => (hrange v hv hu).trans hD₀'), hrange⟩
 
-/-- Conclusions (i)–(ii) of y:main, conditional on the row-forcing and restoration theorems. -/
-theorem matchConclusionAt_of_frame_of_inputs
-    (h_row_hit_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+private theorem splice_match_window_arrays :
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
+    (UsefulLaw F) →
+    ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
+    (IsIIDWeights P F) →
+    ∀ (μ : PtNorm 1),
+    (IsTimeConstant P μ) →
+    ∀ (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (Cpl : ℝ) (Bpl : ℝ) (Z : ℝ),
+    ((1 : ℝ) ≤ Z) →
+    ∀ (D₁ : ℝ),
+    let B : ℝ := max (4 : ℝ) D₁;
+    ((4 : ℝ) ≤ B) →
+    ∀ (CB : ℝ) (kC : ℕ),
+    (@spliceMatchWindowArrayscompact μ c₁ uStar ε Cε lam B CB kC) →
+    let K : ℝ := CB * ((1 : ℝ) + Z) ^ CB;
+    ∀ (C : ℝ) (β : ℝ) (hitConstant : ℝ) (hitExponent : ℝ) (C₂ : ℝ) (Cr : ℝ) (βr : ℝ) (D₀ : ℝ),
+    (D₁ ≤ D₀) →
+    ∀ (D : ℝ),
+    (C₂ < D / (2 : ℝ)) →
+    (D₁ ≤ D) →
+    ((0 : ℝ) ≤ D) →
+    ∀ (Hs : ℝ) (ξ : ℝ),
+    ((0 : ℝ) < ξ) →
+    (ξ ≤ (1 : ℝ)) →
+    ∀ (b : ℝ),
+    (b < (1 / 4 : ℝ)) →
+    ∀ (ξ' : ℝ) (aL : ℝ) (aU : ℝ) (aH : ℝ) (aR : ℝ),
+    (C * b ^ β ≤ ξ / (10 : ℝ)) →
+    ∀ (aE : ℝ),
+    (∀ (x : ℝ), (0 : ℝ) ≤ x → x ≤ (3 : ℝ) * aE → C * x ^ β ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20
+        : ℝ) ∧ Cr * x ^ βr ≤ min (min ξ ξ') (min b (1 : ℝ)) / (20 : ℝ)) →
+    ∀ (u : ℝ),
+    ((0 : ℝ) < u) →
+    (u ≤ (1 / 128 : ℝ)) →
+    (∀ (h l : ℝ), (0 : ℝ) ≤ h → h ≤ u → (0 : ℝ) ≤ l → l ≤ u → u + D₁ * (h + l) ^ (1 / 20 : ℝ) ≤ b
+        ∧ (3 : ℝ) * u + (2 : ℝ) * K * ((2 : ℝ) * b + l) ^ (1 / 20 : ℝ) ≤ ξ) →
+    let a : ℝ := min (min aL aU) (min (min aH aR) (min aE u));
+    ∀ (h : ℝ) (εv : ℝ),
+    ((0 : ℝ) < h) →
+    (h ≤ a) →
+    (h < (1 / 16 : ℝ)) →
+    ((0 : ℝ) < εv) →
+    (εv ≤ a) →
+    (a ≤ aE ∧ a ≤ u) →
+    (ℕ) →
+    (ℕ) →
+    (ℕ) →
+    (ℕ) →
+    (ℕ) →
+    (ℕ) →
+    (ℕ) →
+    ∀ (kB : ℕ) (k : ℕ) (t : ℝ) (r : ℕ) (pr : LayerProblem) (o : Site),
+    (o ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) (respShift μ k t) pr.m) →
+    ∀ (ō : Site),
+    (ō ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) (respShift μ k t) (respLayers (h₀ / (100 : ℝ))
+        k)) →
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1)),
+    ∀ (πw : (g : Bool) → Cls → FullWalk (k ^ (19 : ℕ)) (pairProblem pr (refProblem μ t (h₀ / (100
+        : ℝ)) k) g).m),
+    ∀ (z : PairSample) (z' : PairSample) (ζ : PairSample) (e : Bool) (f : Bool),
+    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ e f) →
+    (kB ≤ k ∧ kC ≤ k) →
+    (@spliceMatchWindowArraysUPrime μ h₀ C β D b h εv k t r pr o ō S z z' ζ e f) →
+    (@spliceMatchWindowArraysHPrime μ h₀ hitConstant hitExponent C₂ D Hs h εv k t r pr o ō S box
+      πw z z' ζ e f) →
+    (@spliceMatchWindowArraysRPrime μ h₀ C₂ Cr βr D₀ D Hs ξ h εv k t r pr o ō S box πw z z' ζ e f)
+      →
+    let L : ℕ := k ^ (19 : ℕ);
+    let d : ℕ := respShift μ k t;
+    let pb : Bool → LayerProblem := pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k);
+    let _os : Bool → Site := pairSite o ō;
+    let Q : ℝ := scaleR μ (↑r : ℝ) t;
+    let W : ℝ := scaleW μ (↑r : ℝ) t;
+    let A : Vertex 1 := siteShift L d o ō;
+    let Cbox : Set RCoord := scaledBox t (↑r : ℝ) W (1 : ℝ) D (siteVertex L d o);
+    let Hbox : Set RCoord := scaledBox t (↑r : ℝ) W h D (siteVertex L d o);
+    let _ω : RSample := assignment Cbox A e f (completion Hbox A z' ζ);
+    let _τ : RSample := sampleOf f z;
+    let M : Bool → Cls → EReal := fun (g : Bool) (J : Cls) ↦ levelMin μ t L (pb g) J (primaryField
+      (sampleOf g z));
+    let gain : ℝ := (∑ i : Fin 4, S i) * Q;
+    let errU : ℝ := C * (h + εv + (↑L : ℝ) / (↑r : ℝ)) ^ β * Q;
+    let _errR : ℝ := Cr * (h + εv + (↑L : ℝ) / (↑r : ℝ)) ^ βr * Q;
+    let errW : ℝ := C * b ^ β * Q + errU;
+    let _budgetE : Cls → EReal := fun (J : Cls) ↦ M e J + (↑(-gain + errW) : EReal);
+    let _budgetF : Cls → EReal := fun (J : Cls) ↦ M f J + (↑(ξ * Q) : EReal);
+    ((2 : ℕ) ≤ k) →
+    ((0 : ℝ) < scaleR μ (↑r : ℝ) t) →
+    ((0 : ℝ) < scaleW μ (↑r : ℝ) t) →
+    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleR μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤ a * scaleR μ
+        (↑r : ℝ) t) →
+    (Cpl * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bpl * scaleW μ (↑(k ^ (19 : ℕ)) : ℝ) t ≤ a * scaleW μ
+        (↑r : ℝ) t) →
+    ((↑k : ℝ) ^ (19 : ℕ) / (↑r : ℝ) ≤ a) →
+    ((↑k : ℝ) ^ (19 : ℕ) ≤ (↑r : ℝ)) →
+    ((↑r : ℝ) ≤ (4 : ℝ) * ((↑k : ℝ) ^ (20 : ℕ)) ^ (101 / 100 : ℝ) / ((2 : ℝ) * B)) →
+    (∀ (m d : ℕ), ∀ o ∈ siteSet h₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) d m, (8 : ℝ) * (↑r : ℝ) ≤ (↑o.1 :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ) ∧ (↑o.1 : ℝ) * (↑k : ℝ) ^ (19 : ℕ) + (8 : ℝ) * (↑r : ℝ) ≤ (↑m :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ)) →
+    ((1 : ℕ) ≤ L) →
+    ((0 : ℝ) < (↑L : ℝ)) →
+    ((↑L : ℝ) ≤ (↑r : ℝ)) →
+    ((0 : ℝ) < (↑r : ℝ)) →
+    (|t| ≤ (5 / 4 : ℝ)) →
+    ∀ (q : ℕ) (m : ℕ),
+    let n : ℕ := (2 : ℕ) ^ m;
+    ((↑r : ℝ) = (8 : ℝ) * (↑n : ℝ) * (↑L : ℝ)) →
+    ((↑r : ℝ) = (2 : ℝ) * (↑((4 : ℕ) * n) : ℝ) * (↑L : ℝ)) →
+    let s : ℕ := ⌊h * (↑r : ℝ) / (↑L : ℝ)⌋₊;
+    (s = (2 : ℕ) ^ q) →
+    ((1 : ℕ) ≤ s) →
+    (h * (↑r : ℝ) = (↑s : ℝ) * (↑L : ℝ)) →
+    (∀ (J : Cls), (ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b
+        (scaleW μ (↑r : ℝ) t) (-1 : ℤ)) (fun (y' : ℤ) ↦ arrival μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) J (primaryField (sampleOf f z)) ((pairSite o ō f).1
+        - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) *
+        (↑(respShift μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ arrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J (primaryField (assignment
+        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ))
+        (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion
+        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k
+        t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) z' ζ))) ((pairSite o ō e).1 - ⌊h *
+        (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k
+        t) : ℤ) else (0 : ℤ))) ∧ ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o
+        (↑r : ℝ) h b (scaleW μ (↑r : ℝ) t) (-1 : ℤ)) (fun (y' : ℤ) ↦ secArrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) f) J (sampleOf f z) ((pairSite o ō
+        f).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) *
+        (↑(respShift μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ secArrival μ t (k ^ (19 : ℕ))
+        (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J (assignment (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
+        (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^
+        (19 : ℕ)) (respShift μ k t) o ō) z' ζ)) ((pairSite o ō e).1 - ⌊h * (↑r : ℝ) / (↑(k ^ (19 :
+        ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ))) ∧
+        (ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b (scaleW μ
+        (↑r : ℝ) t) (1 : ℤ)) (fun (y' : ℤ) ↦ continuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) (primaryField (sampleOf f z)) ((pairSite o ō f).1 +
+        ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) * (↑(respShift
+        μ k t) : ℤ) else (0 : ℤ))) fun (y' : ℤ) ↦ continuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) e) (primaryField (assignment (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o))
+        (siteShift (k ^ (19 : ℕ)) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^
+        (19 : ℕ)) (respShift μ k t) o ō) z' ζ))) ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19
+        : ℕ)) : ℝ)⌋₊) (y' + if e = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)))
+        ∧ ArraysMatchOn (windowHeights t (k ^ (19 : ℕ)) (respShift μ k t) o (↑r : ℝ) h b (scaleW μ
+        (↑r : ℝ) t) (1 : ℤ)) (fun (y' : ℤ) ↦ secContinuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) f) (sampleOf f z) ((pairSite o ō f).1 + ⌊h * (↑r : ℝ)
+        / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if f = true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ)
+        else (0 : ℤ))) fun (y' : ℤ) ↦ secContinuation μ t (k ^ (19 : ℕ)) (pairProblem pr
+        (refProblem μ t (h₀ / (100 : ℝ)) k) e) (assignment (scaledBox t (↑r : ℝ) (scaleW μ (↑r :
+        ℝ) t) (1 : ℝ) D (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ))
+        (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
+        (siteVertex (k ^ (19 : ℕ)) (respShift μ k t) o)) (siteShift (k ^ (19 : ℕ)) (respShift μ k
+        t) o ō) z' ζ)) ((pairSite o ō e).1 + ⌊h * (↑r : ℝ) / (↑(k ^ (19 : ℕ)) : ℝ)⌋₊) (y' + if e =
+        true then (ō.2 - o.2) * (↑(respShift μ k t) : ℤ) else (0 : ℤ)) :=
+  splice_match_window_arrays_core
+
+/-- The statement assumed as `h_row_hit_of_useful` in `matchConclusionAt_of_frame_of_inputs`. -/
+private abbrev RowHitOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -870,8 +972,12 @@ theorem matchConclusionAt_of_frame_of_inputs
             |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.pre.getVert m)| ≤ C₂) ∧
           (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r v| ≤ C₂) ∧
           (∀ m : ℕ, m ≤ a₂ →
-            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂))
-    (h_restore_key_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂)
+
+/-- The statement assumed as `h_restore_key_of_useful` in `matchConclusionAt_of_frame_of_inputs`.
+-/
+private abbrev RestoreKeyOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -945,10 +1051,10 @@ theorem matchConclusionAt_of_frame_of_inputs
               (((if clsOf l = J then 0 else ξ / 2) * scaleR μ r t - err : ℝ) : EReal) ≤
             levelMin μ t (k ^ 19) pf (clsOf l) (primaryField (sampleOf f z)) +
               optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W +
-              ((Sstar * scaleR μ r t : ℝ) : EReal))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+              ((Sstar * scaleR μ r t : ℝ) : EReal)
+
+/-- The conclusion of `matchConclusionAt_of_frame_of_inputs`. -/
+private abbrev MatchConclusionAtOfFrameOfInputsConclusion (μ : PtNorm 1) : Prop :=
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
     ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
@@ -979,7 +1085,17 @@ theorem matchConclusionAt_of_frame_of_inputs
         e f →
       MatchConclusionAt μ t k h₀ B₀ pr D h b (∑ i, S i) r o ō z
         (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
-          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f := by
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f
+
+/-- The proof of `matchConclusionAt_of_frame_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem matchConclusionAt_of_frame_of_inputs_core
+    (h_row_hit_of_useful : RowHitOfUsefulInput)
+    (h_restore_key_of_useful : RestoreKeyOfUsefulInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    MatchConclusionAtOfFrameOfInputsConclusion μ := by
+  unfold MatchConclusionAtOfFrameOfInputsConclusion
   intro c₁ uStar hc₁ huStar huStar'
   obtain ⟨εL, hεL, hlocal⟩ := splice_localization_of_inputs upper_competitor_of_useful
     h_row_hit_of_useful h_restore_key_of_useful F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
@@ -1157,5 +1273,175 @@ theorem matchConclusionAt_of_frame_of_inputs
     hεv hεvbar haEC
     kD kN kL kU kH kR kE kB k t r pr o ho ō hō S box πw z z' ζ e f hF hkBC hU' hH' hR' hk₂ hQ
     hWpos hπslack hπoffset hratio hLr hBr hsites hL hLpos hLr' hrpos ht' q m hrs hrs' hsd hs₁ hsr
+
+/-- Conclusions (i)–(ii) of y:main, conditional on the row-forcing and restoration theorems. -/
+theorem matchConclusionAt_of_frame_of_inputs
+    (h_row_hit_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
+    ∃ C β C₂ : ℝ, 0 < C ∧ 0 < β ∧ 0 < C₂ ∧ ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
+    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
+    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
+    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
+    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
+      k₀ ≤ k →
+    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+      (z z' ζ : PairSample) (e f : Bool),
+      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ
+        e f →
+      let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
+      let _pf := pairProblem pr (refProblem μ t (h₀ / 100) k) f
+      let oe := pairSite o ō e
+      let _of := pairSite o ō f
+      let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t)
+        o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)
+      let _err := C * (h + εv + ((k ^ 19 : ℕ) : ℝ) / r) ^ β * scaleR μ r t
+      let Sstar := ∑ i, S i
+      ∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) oe.2) →
+      ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ,
+        optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W ≤
+          levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z)) +
+            (((-Sstar + 1) * scaleR μ r t : ℝ) : EReal) →
+        (∃ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+          Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃) ∧
+        ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+          Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
+          (∀ m : ℕ, b₁ ≤ m → m ≤ W.pre.length →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.pre.getVert m)| ≤ C₂) ∧
+          (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r v| ≤ C₂) ∧
+          (∀ m : ℕ, m ≤ a₂ →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂))
+    (h_restore_key_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∀ C₂ : ℝ, 0 < C₂ →
+    ∃ C β : ℝ, 0 < C ∧ 0 < β ∧ ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
+    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
+    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
+    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
+    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
+      k₀ ≤ k →
+    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+      (z z' ζ : PairSample) (e f : Bool),
+      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ
+        e f →
+      let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
+      let pf := pairProblem pr (refProblem μ t (h₀ / 100) k) f
+      let oe := pairSite o ō e
+      let of := pairSite o ō f
+      let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t)
+        o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)
+      let err := C * (h + εv + ((k ^ 19 : ℕ) : ℝ) / r) ^ β * scaleR μ r t
+      let Sstar := ∑ i, S i
+      ∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) oe.2) →
+      ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ,
+        optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W ≤
+          levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z)) +
+            (((-Sstar + 1) * scaleR μ r t : ℝ) : EReal) →
+        ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+          Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
+          (∀ m : ℕ, b₁ ≤ m → m ≤ W.pre.length →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.pre.getVert m)| ≤ C₂) ∧
+          (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r v| ≤ C₂) ∧
+          (∀ m : ℕ, m ≤ a₂ →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂) →
+        ∃ R : FullWalk (k ^ 19) pf.m,
+          (∀ y : Edge 1, InBands (k ^ 19) r oe y →
+            (y ∈ walkEdgeSet W.pre ∨ y ∈ walkEdgeSet W.post ↔
+              edgeShift (siteShift (k ^ 19) (respShift μ k t) oe of) y ∈ walkEdgeSet R.walk)) ∧
+          (∀ v ∈ R.walk.support, |scaledU (siteVertex (k ^ 19) (respShift μ k t) of) r v| ≤ 8 →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) of) r v| ≤ D₀) ∧
+          walkCutHeight (k ^ 19) ((of.1 : ℤ) - ⌊h * r / (k ^ 19 : ℕ)⌋₊) R.walk =
+            W.cutHeight (oe.1 - ⌊h * r / (k ^ 19 : ℕ)⌋₊) + (of.2 - oe.2) * respShift μ k t ∧
+          (∀ σ : ℤ, (σ = 1 ∨ σ = -1) →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) of) r
+                (cutPoint (k ^ 19) of.1 R.walk) -
+              scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r
+                (cutSite (k ^ 19) ((oe.1 : ℤ) + σ * ⌊h * r / (k ^ 19 : ℕ)⌋₊)
+                  (W.cutHeight ((oe.1 : ℤ) + σ * ⌊h * r / (k ^ 19 : ℕ)⌋₊).toNat))| ≤
+              err / scaleR μ r t) ∧
+          fullValue μ t (k ^ 19) pf (clsOf l) (primaryField (sampleOf f z)) R +
+              levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z)) +
+              (((if clsOf l = J then 0 else ξ / 2) * scaleR μ r t - err : ℝ) : EReal) ≤
+            levelMin μ t (k ^ 19) pf (clsOf l) (primaryField (sampleOf f z)) +
+              optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W +
+              ((Sstar * scaleR μ r t : ℝ) : EReal))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
+ ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
+    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
+    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
+    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
+    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
+      k₀ ≤ k →
+    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+      (z z' ζ : PairSample) (e f : Bool),
+      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ
+        e f →
+      MatchConclusionAt μ t k h₀ B₀ pr D h b (∑ i, S i) r o ō z
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f :=
+  matchConclusionAt_of_frame_of_inputs_core h_row_hit_of_useful h_restore_key_of_useful F hU P hP
+    μ hμ
 
 end FPPCurvature

@@ -86,7 +86,7 @@ structure FullCharacterPackage (G : Type u) [AddCommGroup G] where
   character_limit :
     ∀ (c : Code) (j : CharacterIndex),
       Tendsto
-        (fun n ↦ character j ((codeEquiv c).1 (subsequence c n)))
+        (fun n ↦ character j ((codeEquiv c).val (subsequence c n)))
         (ultrafilter c)
         (𝓝 (character j (limitPoint c)))
 
@@ -141,7 +141,7 @@ theorem initial_t2Space (C : FullCharacterPackage G) :
 /-- The selected subsequence converges to its prescribed point in the initial topology. -/
 theorem prepared_tendsto_limitPoint (C : FullCharacterPackage G) (c : C.Code) :
     Tendsto
-      (fun n ↦ (C.codeEquiv c).1 (C.subsequence c n))
+      (fun n ↦ (C.codeEquiv c).val (C.subsequence c n))
       (C.ultrafilter c)
       (@nhds G C.initialTopology (C.limitPoint c)) := by
   let : TopologicalSpace G := C.initialTopology
@@ -155,7 +155,7 @@ theorem hasNonzeroLimitProperty (C : FullCharacterPackage G) :
   intro s hs
   let encoded : InjectiveSequence' G := ⟨s, hs⟩
   let c : C.Code := C.codeEquiv.symm encoded
-  have hcoded : (C.codeEquiv c).1 = s :=
+  have hcoded : (C.codeEquiv c).val = s :=
     congrArg Subtype.val (C.codeEquiv.apply_symm_apply encoded)
   refine ⟨C.subsequence c, C.limitPoint c, C.ultrafilter c,
     C.subsequence_strictMono c, C.limitPoint_ne_zero c,

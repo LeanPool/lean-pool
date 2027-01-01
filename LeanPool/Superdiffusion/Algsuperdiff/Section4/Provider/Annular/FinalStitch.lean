@@ -295,15 +295,15 @@ private theorem annularTranslatedGradient_squareBound :
   have hstep : (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) L))
+          (Provider.Stream.shellIncrement omega.val (n - 2) L))
       ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+              (Provider.Stream.shellIncrement omega.val (n - 2) m))
         + (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 m L)) := by
+              (Provider.Stream.shellIncrement omega.val m L)) := by
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left hsplit (Real.rpow_nonneg (by norm_num) _)
   have hsq := pow_le_pow_left₀ (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
@@ -311,27 +311,27 @@ private theorem annularTranslatedGradient_squareBound :
   have hxy : ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))
       + (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 m L))) ^ 2
+            (Provider.Stream.shellIncrement omega.val m L))) ^ 2
       ≤ 2 * ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+              (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
         + 2 * ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 m L))) ^ 2 := by
+              (Provider.Stream.shellIncrement omega.val m L))) ^ 2 := by
     linarith only [sq_nonneg ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))
       - (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 m L)))]
+            (Provider.Stream.shellIncrement omega.val m L)))]
   linarith only [hsq, hxy, hXsq, hYsq]
 
 theorem annularErrorAtomMax_nonneg (M : ABKModel d) (s : ℝ)
@@ -370,7 +370,7 @@ private theorem annularResponse_uniformDirectionBound :
   have hL2 : ((3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
       Cutoff.localCubeControl n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
       ≤ annularL2Block M m omega j n := by
     rw [annularL2Block]
     refine pow_le_pow_left₀ (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
@@ -379,27 +379,27 @@ private theorem annularResponse_uniformDirectionBound :
       (Proportion.le_fmax
         (f := fun w => Cutoff.localCubeControl n
           (ShellField.translate (Support.triadicLatticePoint n w)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))) hv)
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))) hv)
       (Real.rpow_nonneg (by norm_num) _)
   -- the fourth (`gradN`) slot: the head/tail split
-  have hsplit := shellW1InfGradNorm_translate_shellIncrement_add_le n v omega.1
+  have hsplit := shellW1InfGradNorm_translate_shellIncrement_add_le n v omega.val
     (by omega : n - 2 ≤ m) hmL
   have hX0 : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m)) :=
+          (Provider.Stream.shellIncrement omega.val (n - 2) m)) :=
     mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Support.shellW1InfGradNorm_nonneg n _)
   have hY0 : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 m L)) :=
+          (Provider.Stream.shellIncrement omega.val m L)) :=
     mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Support.shellW1InfGradNorm_nonneg n _)
   have hXsq : ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
       ≤ annularGradBlock M m omega j n := by
     rw [annularGradBlock]
     refine pow_le_pow_left₀ hX0 ?_ 2
@@ -407,18 +407,18 @@ private theorem annularResponse_uniformDirectionBound :
     exact Proportion.le_fmax
       (f := fun w => Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n w)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))) hv
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))) hv
   have hYsq : ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 m L))) ^ 2
+          (Provider.Stream.shellIncrement omega.val m L))) ^ 2
       ≤ gradTailSq M m omega := by
     have hle := shellGaugeTail_le_tsum_of_eventG1 M m homega (L := L) hnm hvcube
     exact pow_le_pow_left₀ hY0 hle 2
   have h4 : ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) L))) ^ 2
+          (Provider.Stream.shellIncrement omega.val (n - 2) L))) ^ 2
       ≤ 2 * annularGradBlock M m omega j n + 2 * gradTailSq M m omega  :=
         @annularTranslatedGradient_squareBound (d) (M) (m) (L) (omega) (j) (n) (v) (hsplit) (hXsq)
           (hYsq)
@@ -509,22 +509,22 @@ theorem exists_uglyJEstimate_annulus_of_eventG1 (d : ℕ) (dimension : 2 ≤ d) 
     Real.rpow_nonneg (by norm_num) _
   -- the fifth (`gradM`) slot
   have h5 : ((3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
-      Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L)) ^ 2
+      Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L)) ^ 2
       ≤ gradTailSq M m omega := by
     have hbase := Support.shellW1InfGradNorm_translate_shellIncrement_le m
-      (0 : Fin d → ℤ) omega.1 m L
+      (0 : Fin d → ℤ) omega.val m L
     rw [triadicLatticePoint_zero m] at hbase
     simp only [shellField_translate_zero] at hbase
     have hstep : (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
-        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L)
+        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L)
         ≤ ∑' k : {k : ℤ // m ≤ k},
             (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-              * Support.shellW1InfGradNorm m (omega.1 k.1) := by
+              * Support.shellW1InfGradNorm m (omega.val k.val) := by
       refine le_trans (mul_le_mul_of_nonneg_left hbase
         (Real.rpow_nonneg (by norm_num) _)) ?_
       exact sum_gradTailFam_Ioc_le_tsum M m homega L
     have hnn : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
-        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L) :=
+        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L) :=
       mul_nonneg (Real.rpow_nonneg (by norm_num) _)
         (Support.shellW1InfGradNorm_nonneg m _)
     exact pow_le_pow_left₀ hnn hstep 2

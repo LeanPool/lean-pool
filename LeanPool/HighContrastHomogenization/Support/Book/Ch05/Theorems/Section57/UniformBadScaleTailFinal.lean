@@ -47,10 +47,7 @@ theorem
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-        let ctop : ℝ :=
-          min (t - αbad)
-            (min (b - αbad)
-              (min ((t - αbad) * (1 + b / a))
+        let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
                 (b - αbad * (1 + b / a))))
         let η : ℝ := ((d : ℕ) : ℝ)
         let w : ℝ := ((3 ^ d : ℕ) : ℝ)
@@ -71,10 +68,7 @@ theorem
         αbad * (1 + b / a) < b →
         αbad < a →
         t ≤ b →
-        ∃ R : ℕ,
-          (∀ q : ℕ, R ≤ q →
-            C₀ * (q : ℝ) ≤
-              Real.exp ((Real.log ρgap / 2) * (q : ℝ))) ∧
+        ∃ R : ℕ, (∀ q : ℕ, R ≤ q → C₀ * (q : ℝ) ≤ Real.exp ((Real.log ρgap / 2) * (q : ℝ))) ∧
           ∀ {P : Ch04.RestrictionCoeffLaw d}
             (hP : Ch04.RestrictionLawCarrier P)
             (hStruct : Ch04.RestrictionStructuralLaw P)

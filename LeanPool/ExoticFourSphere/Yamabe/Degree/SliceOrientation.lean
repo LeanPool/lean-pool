@@ -65,13 +65,13 @@ theorem chart_if
   obtain ⟨U, hU, hUo, hm⟩ := mem_nhds_iff.mp (he.and (hleft.and ho))
   refine ⟨U, hUo, hm, isOpenEmbedding_iff_continuous_injective_isOpenMap.mpr
     ⟨continuous_iff_continuousAt.mpr fun n => ?_, ?_, isOpenMap_iff_nhds_le.mpr fun n => ?_⟩⟩
-  · exact (hU n.2).1.comp continuous_subtype_val.continuousAt
+  · exact (hU n.property).1.comp continuous_subtypeVal.continuousAt
   · intro n n' eqn
-    exact Subtype.ext (hh.injective <| (hU n.2).2.1.symm.trans <|
-      (congrArg d eqn).trans (hU n'.2).2.1)
+    exact Subtype.ext (hh.injective <| (hU n.property).2.1.symm.trans <|
+      (congrArg d eqn).trans (hU n'.property).2.1)
   · change _ ≤ map (e ∘ Subtype.val) _
     rw [← map_map, hUo.isOpenEmbedding_subtypeVal.map_nhds_eq]
-    exact (hU n.2).2.2
+    exact (hU n.property).2.2
 
 variable {Z T E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -134,7 +134,7 @@ theorem Sliced.exists_lift (s : Sliced q F D h z m)
     rw [g.apply_symm_apply]
     change i y = g.toContinuousLinearMap (a.symm y)
     rw [hg]
-    exact Prod.ext (show 0 = D _ from Eq.symm (a.symm y).2)
+    exact Prod.ext (show 0 = D _ from Eq.symm (a.symm y).property)
       (((ha _).symm.trans (a.apply_symm_apply y)).symm)
   · change hG.localInverse G g z (i _) = _
     rw [hi]

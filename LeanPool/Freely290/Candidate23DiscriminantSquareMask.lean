@@ -94,8 +94,9 @@ private theorem candidate23DiscriminantOmitted_eq :
     candidate23DiscriminantOmitted = (2 ^ 7689 - 1) ^^^ candidate23DiscriminantMask := by
   decide +kernel
 
-private def candidate23DiscriminantSquares (r : ℕ) : ℕ :=
-  (#[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate23DiscriminantSquares`. -/
+private def candidate23DiscriminantSquaresChunk0 : List ℕ :=
+  [freelyPackedNat%[
       0x10000000000000000,
       4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
       0x0000000000000000000000000001000000000000000000000000000000000000,
@@ -250,8 +251,11 @@ private def candidate23DiscriminantSquares (r : ℕ) : ℕ :=
               0x0000000002000000000000000000000000020000000000000000000000020000,
               0x0000000000000000020000000000000000000200000000000000000200000000,
               0x0000000200000000000002000000000002000000000200000002000002000202
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 1 of the table `candidate23DiscriminantSquares`. -/
+private def candidate23DiscriminantSquaresChunk1 : List ℕ :=
+  [freelyPackedNat%[
               0x100000000000000000000000000000000000000000,
               4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000001000000000000000000000000000000000000000000000000000000000,
@@ -406,7 +410,10 @@ private def candidate23DiscriminantSquares (r : ℕ) : ℕ :=
               0x0000000002000000000000000000000000020000000000000000000000020000,
               0x0000000000000000020000000000000000000200000000000000000200000000,
               0x0000000200000000000002000000000002000000000200000002000002000202
-            ]] :
+            ]]
+
+private def candidate23DiscriminantSquares (r : ℕ) : ℕ :=
+    ((candidate23DiscriminantSquaresChunk0 ++ candidate23DiscriminantSquaresChunk1).toArray :
         Array ℕ).getD
     r 0
 

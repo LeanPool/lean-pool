@@ -738,8 +738,8 @@ theorem theorem_3_2_proof [Fintype ι] {E : Set β} {κ : Set β → ℤ} {𝒜 
     have himg_sub : kappaSum κ T '' S₁ ⊆
         (fun f : F → Set β ↦ ∑ p : F, κ (f p)) '' {f : F → Set β | ∀ p, f p ∈ subFin} := by
       rintro _ ⟨α, hα, rfl⟩
-      refine ⟨fun p ↦ α p.1.1 p.1.2, fun p ↦ ?_, ?_⟩
-      · have hp : IsTreeIncidence T p.1.1 p.1.2 := (Finset.mem_filter.1 p.2).2
+      refine ⟨fun p ↦ α p.val.1 p.val.2, fun p ↦ ?_, ?_⟩
+      · have hp : IsTreeIncidence T p.val.1 p.val.2 := (Finset.mem_filter.1 p.property).2
         exact hα.subset_of_inc hp
       · exact Finset.sum_attach F fun p ↦ κ (α p.1 p.2)
     exact (hmapFin.image _).subset himg_sub

@@ -307,10 +307,10 @@ lemma ae_eventually_incSum_lt [IsProbabilityMeasure μ] (hz : IsMarkovChain μ �
           mul_le_mul_right (hM.trans hmom) _
       _ = ENNReal.ofReal (exp (-(t * (ε * n)) + n * (t ^ 2 * c ^ 2))) := by
           rw [← ENNReal.ofReal_pow (exp_pos _).le, ← ENNReal.ofReal_mul (exp_pos _).le,
-            ← exp_nat_mul, ← exp_add]
+            ← exp_natCast_mul, ← exp_add]
       _ ≤ ENNReal.ofReal (exp (-κ) ^ n) := by
           refine ENNReal.ofReal_le_ofReal ?_
-          rw [← exp_nat_mul]
+          rw [← exp_natCast_mul]
           refine exp_le_exp.2 ?_
           have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
           nlinarith

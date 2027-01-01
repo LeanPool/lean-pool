@@ -96,7 +96,7 @@ theorem norm_rellichEmbL_sub_le (hΩm : MeasurableSet Ω) (hΩb : IsBounded Ω) 
     ‖rellichEmbL hΩm hΩb hd hq U - rellichEmbL hΩm hΩb hd hq V‖
       ≤ ‖embL2 Ω U - embL2 Ω V‖ ^ θ * (2 * (sobolevConst d : ℝ) * d) ^ (1 - θ) := by
   set W : H1amb Ω := ((U - V : H01 Ω) : H1amb Ω) with hW
-  have hWmem : W ∈ H01 Ω := (U - V : H01 Ω).2
+  have hWmem : W ∈ H01 Ω := (U - V : H01 Ω).property
   have hcoe := coeFn_rellichEmbL_sub hΩm hΩb hd hq U V
   -- The `L²` end is the distance of the images under `embL2`.
   have h2 : eLpNorm (W 0) 2 (volume.restrict Ω) = ‖embL2 Ω U - embL2 Ω V‖ₑ := by
@@ -271,7 +271,8 @@ theorem rellichEmbL_isCompact_of_le (hΩm : MeasurableSet Ω) (hΩb : IsBounded 
     funext U
     rw [Function.comp_apply, embL2_apply]
     exact MemLp.toLp_congr
-      (memLp_of_mem_H01 (eLpNorm_le_of_mem_H01_of_isBounded hΩm hΩb hd hq U.2))
+      (memLp_iff_eLpNorm_of_isFiniteMeasure.mpr
+        (memLp_of_mem_H01 (eLpNorm_le_of_mem_H01_of_isBounded hΩm hΩb hd hq U.property)))
       ((Lp.memLp ((U : H1amb Ω) 0)).mono_exponent hq2) Filter.EventuallyEq.rfl
   rw [hfun]
   exact (embL2_isCompact hΩm hΩb).clm_comp (lqOfL2 (Ω := Ω) hq2)

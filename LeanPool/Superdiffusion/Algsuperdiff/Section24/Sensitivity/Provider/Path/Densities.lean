@@ -58,7 +58,7 @@ theorem volumeAverage_congr_ae {U : Set (Vec d)} {f g : Vec d → ℝ}
 /-- The frozen perturbation body evaluated at a point. -/
 theorem perturbCoeffOn_toCoeffField_apply (U : Domain d) (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (t : ℝ) (x : Vec d) :
-    (perturbCoeffOn U a h t).toCoeffField x = a.toCoeffField x + t • h.1.1 x :=
+    (perturbCoeffOn U a h t).toCoeffField x = a.toCoeffField x + t • h.val.val x :=
   rfl
 
 /-- At `t = 0` the canonical path starts at the base field, up to a null set. -/
@@ -104,19 +104,19 @@ def pathQuadraticTerm {U : Domain d} (a : CoeffOn U)
 a point where the perturbation is skew. -/
 theorem blockEnergyDensityAt_perturbCoeffOn {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (t : ℝ) {x : Vec d}
-    (hx : symmPart (h.1.1 x) = 0) (X : BlockVec d) :
+    (hx : symmPart (h.val.val x) = 0) (X : BlockVec d) :
     blockEnergyDensityAt (perturbCoeffOn U a h t) X x =
       blockEnergyDensityAt a X x
-        + t * (-vecDot (matVecMul (h.1.1 x) X.1)
+        + t * (-vecDot (matVecMul (h.val.val x) X.1)
             ((blockMatVecMul (blockMatrixField a x) X).2))
-        + t ^ 2 * ((1 / 2 : ℝ) * vecDot (matVecMul (h.1.1 x) X.1)
+        + t ^ 2 * ((1 / 2 : ℝ) * vecDot (matVecMul (h.val.val x) X.1)
             (matVecMul (symmPart (a.toCoeffField x))⁻¹
-              (matVecMul (h.1.1 x) X.1))) := by
+              (matVecMul (h.val.val x) X.1))) := by
   unfold blockEnergyDensityAt
   simp only [blockMatrixField_eq_blockMatrixOfCoeff]
   rw [show (perturbCoeffOn U a h t).toCoeffField x =
-      a.toCoeffField x + t • h.1.1 x from rfl]
-  have hg : symmPart (t • h.1.1 x) = 0 := by
+      a.toCoeffField x + t • h.val.val x from rfl]
+  have hg : symmPart (t • h.val.val x) = 0 := by
     rw [symmPart_smul, hx, smul_zero]
   rw [blockQuadForm_add_skew (a.toCoeffField x) hg X]
   simp only [smul_matVecMul, matVecMul_smul, vecDot_smul_left, vecDot_smul_right]
@@ -129,9 +129,9 @@ theorem blockEnergyDensity_expansion_ae {U : Domain d} (a : CoeffOn U)
     (fun x => blockEnergyDensityAt (perturbCoeffOn U a h t) (X.eval x) x)
       =ᵐ[volumeMeasureOn (U : Set (Vec d))]
     fun x => blockEnergyDensityAt a (X.eval x) x
-      + t * pathLinearDensity a h.1.1 X x
-      + t ^ 2 * pathQuadraticDensity a h.1.1 X x := by
-  filter_upwards [h.2] with x hx
+      + t * pathLinearDensity a h.val.val X x
+      + t ^ 2 * pathQuadraticDensity a h.val.val X x := by
+  filter_upwards [h.property] with x hx
   rw [blockEnergyDensityAt_perturbCoeffOn a h t hx (X.eval x)]
   rfl
 
@@ -277,7 +277,7 @@ theorem integrableOn_pathLinearDensity {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) {X : DoubledField d}
     (hpot : MemVectorL2 (U : Set (Vec d)) X.potential)
     (hflux : MemVectorL2 (U : Set (Vec d)) X.flux) :
-    IntegrableOn (pathLinearDensity a h.1 X) (U : Set (Vec d)) := by
+    IntegrableOn (pathLinearDensity a h.val X) (U : Set (Vec d)) := by
   have hmul :=
     Algsuperdiff.Section24.memVectorL2_matVecMul_of_lInfMatrixFieldOn U h hpot
   have hdot := integrableOn_vecDot_of_memVectorL2 hmul
@@ -289,7 +289,7 @@ perturbations. -/
 theorem integrableOn_pathQuadraticDensity {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) {X : DoubledField d}
     (hpot : MemVectorL2 (U : Set (Vec d)) X.potential) :
-    IntegrableOn (pathQuadraticDensity a h.1 X) (U : Set (Vec d)) := by
+    IntegrableOn (pathQuadraticDensity a h.val X) (U : Set (Vec d)) := by
   have hmul :=
     Algsuperdiff.Section24.memVectorL2_matVecMul_of_lInfMatrixFieldOn U h hpot
   have hdot := integrableOn_vecDot_of_memVectorL2 hmul

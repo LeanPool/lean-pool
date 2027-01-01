@@ -182,7 +182,7 @@ theorem slabBary_bounds_exp {n c d : ℝ} (hc : 0 < c) (hcd : c < d) (hdn : d < 
   set E := Real.exp (2 * L)
   have hE0 : 0 < E := Real.exp_pos _
   have hEi : Real.exp (-(2 * L)) = E⁻¹ := Real.exp_neg _
-  have h6L : Real.exp (6 * L) = E ^ 3 := by simp only [E]; rw [← Real.exp_nat_mul]; ring_nf
+  have h6L : Real.exp (6 * L) = E ^ 3 := by simp only [E]; rw [← Real.exp_natCast_mul]; ring_nf
   have h6Li : Real.exp (-(6 * L)) = (E ^ 3)⁻¹ := by rw [Real.exp_neg, h6L]
   rw [hEi] at h1 h3 h5
   rw [h6L, h6Li]

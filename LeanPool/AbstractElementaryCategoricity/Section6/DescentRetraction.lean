@@ -304,8 +304,8 @@ theorem infra_617_almost_id_bound'
       #{i : ι // ∃ b : β, (r i).onVertex (Z b).1 (incl.onVertex (Z b).1 (Z b).2) ≠ (Z b).2} ≤
         #(⋃ z, hitSet z) := by
     refine mk_le_of_injective (f := fun i =>
-      (⟨i.1, ?_⟩ : ↥(⋃ z, hitSet z))) ?_
-    · rcases i.2 with ⟨b, hp⟩
+      (⟨i.val, ?_⟩ : ↥(⋃ z, hitSet z))) ?_
+    · rcases i.property with ⟨b, hp⟩
       exact Set.mem_iUnion.mpr ⟨b, hp⟩
     · rintro ⟨i, hi⟩ ⟨j, hj⟩ h
       exact Subtype.ext (congrArg Subtype.val (by simpa using h))
@@ -441,32 +441,22 @@ theorem infra_617_from_retractions
       (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
       toA htoA (Equiv.refl dIdx) := by
   classical
-  let hν : ν ∈ P.eligible := hνC.1
-  let hμ : μ ∈ P.eligible := hμC.1
+  let hν : ν ∈ P.eligible := hνC.1; let hμ : μ ∈ P.eligible := hμC.1
   let p := asTuple incl' hincl' d
   let q := asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)
-  let σ : Cardinal.{u} := max #dIdx aleph0
-  have hσ : aleph0 ≤ σ := le_max_right _ _
-  have hσν : σ < ν := max_lt hd (P.aleph0_lt hν)
-  have hidx : #dIdx ≤ σ := le_max_left _ _
-  have hrecν : ν ∈ recursionClosedLevels P σ :=
-    infra_615_recursionClosed P hνC hσ hσν
+  let σ : Cardinal.{u} := max #dIdx aleph0; have hσ : aleph0 ≤ σ := le_max_right _ _
+  have hσν : σ < ν := max_lt hd (P.aleph0_lt hν); have hidx : #dIdx ≤ σ := le_max_left _ _
+  have hrecν : ν ∈ recursionClosedLevels P σ := infra_615_recursionClosed P hνC hσ hσν
   have hκ0 : Order.succ σ < ν :=
-    (Order.succ_le_of_lt (cantor σ)).trans_lt
-      (hν.1.working.strongLimit.isStrongPrelimit hσν)
+    (Order.succ_le_of_lt (cantor σ)).trans_lt (hν.1.working.strongLimit.isStrongPrelimit hσν)
   have hσSuccν : Order.succ σ ≤ ν := le_of_lt hκ0
-  let τ : Cardinal.{u} := σ
-  let κ : Cardinal.{u} := Order.succ τ
-  have hτ : aleph0 ≤ τ := hσ
-  have hτν : τ < ν := hσν
-  have hκ : aleph0 ≤ κ := hτ.trans (Order.le_succ _)
-  have hκν : κ < ν := hκ0
+  let τ : Cardinal.{u} := σ; let κ : Cardinal.{u} := Order.succ τ
+  have hτ : aleph0 ≤ τ := hσ; have hτν : τ < ν := hσν
+  have hκ : aleph0 ≤ κ := hτ.trans (Order.le_succ _); have hκν : κ < ν := hκ0
   have hlen : τ + aleph0 < κ := by
-    have : τ + aleph0 = τ := add_eq_left hτ hτ
-    exact this.symm ▸ Order.lt_succ τ
+    have : τ + aleph0 = τ := add_eq_left hτ hτ; exact this.symm ▸ Order.lt_succ τ
   obtain ⟨κIndex, hκcard, e, _⟩ := infra_617_pick_subindex (ι := ι) hιcard (le_of_lt hκν)
-  have himg' : ∀ i, ∀ x : U'.model.carrier,
-      ∃ y : A'.model.carrier,
+  have himg' : ∀ i, ∀ x : U'.model.carrier, ∃ y : A'.model.carrier,
         toA.onVertex PUnit.unit y =
           (r i).onVertex PUnit.unit (toU.onVertex PUnit.unit x) := himg
   let restr : κIndex →
@@ -483,8 +473,7 @@ theorem infra_617_from_retractions
       # {k : κIndex //
           ¬ P.scheme.DiagramEq (X := p.host) (Y := A')
             (typeJoint (p := p) Z) (seqJoint (familyS k) Z)} ≤ #β + aleph0 := by
-    intro β Z hβ
-    let Zp : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
+    intro β Z hβ; let Zp : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
       fun b => pushOcc toA (Z b)
     have hExc := infra_617_almost_id_bound' (P := P) r incl halmost Zp
     let Bad := {k : κIndex //
@@ -496,20 +485,17 @@ theorem infra_617_from_retractions
         (∀ b : β, (r (e k)).onVertex (Zp b).1 (incl.onVertex (Zp b).1 (Zp b).2) = (Zp b).2) →
         P.scheme.DiagramEq (X := p.host) (Y := A')
           (typeJoint (p := p) Z) (seqJoint (familyS k) Z) := by
-      intro k hfix
-      have hjointν : #(dIdx ⊕ β) < ν := by
+      intro k hfix; have hjointν : #(dIdx ⊕ β) < ν := by
         rw [mk_sum, lift_id, lift_id]
         exact add_lt_of_lt (P.aleph0_le hν) hd (hβ.trans_lt hτν)
       have hjointμ : #(dIdx ⊕ β) < μ := hjointν.trans_le hνμ
       -- typeJoint p Z  --toU→  typeJoint q Zp
       have hToU : P.scheme.DiagramEq (X := p.host) (Y := q.host)
           (typeJoint (p := p) Z) (typeJoint (p := q) Zp) := by
-        have hpush :=
-          P.scheme.diagram_preserved p.host q.host toU htoU
+        have hpush := P.scheme.diagram_preserved p.host q.host toU htoU
             (typeJoint (p := p) Z) hjointν hjointμ
         have heq : (fun i => toU.mapOcc (typeJoint (p := p) Z i)) = typeJoint (p := q) Zp := by
-          funext i
-          cases i with
+          funext i; cases i with
           | inl j => rfl
           | inr b =>
             dsimp only [SystemArrow.mapOcc, typeJoint, Zp]
@@ -520,29 +506,25 @@ theorem infra_617_from_retractions
       have hR : P.scheme.DiagramEq (X := q.host) (Y := A)
           (typeJoint (p := q) Zp)
           (seqJoint (fun j => pushOcc toA (familyS k j)) Zp) := by
-        have hpush :=
-          P.scheme.diagram_preserved q.host A (r (e k)) trivial
+        have hpush := P.scheme.diagram_preserved q.host A (r (e k)) trivial
             (typeJoint (p := q) Zp) hjointμ hjointμ
         have heq : (fun i => (r (e k)).mapOcc (typeJoint (p := q) Zp i)) =
             seqJoint (fun j => pushOcc toA (familyS k j)) Zp := by
-          funext i
-          cases i with
+          funext i; cases i with
           | inl j =>
             dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint, q, familyS]
             congr 1
             exact (infra_617_restr_comp A U A' U' toA toU (r (e k)) (himg' (e k))
               (d j).2).symm
           | inr b =>
-            dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint, Zp]
-            congr 1
+            dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint, Zp]; congr 1
             exact hfix b
         exact heq ▸ hpush
       -- seqJoint familyS Z  --toA→  push family ++ Zp
       have hToA : P.scheme.DiagramEq (X := A') (Y := A)
           (seqJoint (familyS k) Z)
           (seqJoint (fun j => pushOcc toA (familyS k j)) Zp) := by
-        have hraw :=
-          P.scheme.diagram_preserved A' A toA htoA
+        have hraw := P.scheme.diagram_preserved A' A toA htoA
             (seqJoint (familyS k) Z) hjointν hjointμ
         simpa [seqJoint_pushOcc] using hraw
       -- chain
@@ -559,12 +541,10 @@ theorem infra_617_from_retractions
         by_contra hnone
         have hfix : ∀ b, (r (e k)).onVertex (Zp b).1
             (incl.onVertex (Zp b).1 (Zp b).2) = (Zp b).2 := fun b => by
-          by_contra hne
-          exact hnone ⟨b, hne⟩
+          by_contra hne; exact hnone ⟨b, hne⟩
         exact hk (hgood k hfix)⟩
     have hφ : Injective φ := by
-      intro ⟨k, hk⟩ ⟨k', hk'⟩ h
-      exact Subtype.ext (e.injective (congrArg Subtype.val h))
+      intro ⟨k, hk⟩ ⟨k', hk'⟩ h; exact Subtype.ext (e.injective (congrArg Subtype.val h))
     exact (mk_le_of_injective hφ).trans hExc
   let seq : ApproximationSequence p :=
     { τ := τ
@@ -573,19 +553,15 @@ theorem infra_617_from_retractions
       concat_bounded := hconcat
       few_exceptions := hfew }
   have hκbound : seq.τ + aleph0 < #seq.κIndex := by
-    change τ + aleph0 < #κIndex
-    rw [hκcard]
-    exact hlen
+    change τ + aleph0 < #κIndex; rw [hκcard]; exact hlen
   -- majority on queries in A
   have hmaj : ∀ {β : Type u}
       (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
       #β ≤ seq.τ →
       ∃ Z0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A'),
         IsMajorityValue seq Z0 q.hν q.host (typeJoint (p := q) Z) := by
-    intro β Z hβ
-    have hβν : #β < ν := hβ.trans_lt hτν
-    obtain ⟨Z0, hmove⟩ :=
-      infra_617_move_query (P := P) hνμ toA htoA seq Z hβ hβν
+    intro β Z hβ; have hβν : #β < ν := hβ.trans_lt hτν
+    obtain ⟨Z0, hmove⟩ := infra_617_move_query (P := P) hνμ toA htoA seq Z hβ hβν
     refine ⟨Z0, ?_⟩
     change # {k : κIndex //
         ¬ P.scheme.DiagramEq (X := A') (Y := q.host)
@@ -600,31 +576,25 @@ theorem infra_617_from_retractions
         (∀ b : β, (r (e k)).onVertex (Z b).1 (incl.onVertex (Z b).1 (Z b).2) = (Z b).2) →
         P.scheme.DiagramEq (X := A') (Y := q.host)
           (seqJoint (familyS k) Z0) (typeJoint (p := q) Z) := by
-      intro k hfix
-      have hjointν : #(dIdx ⊕ β) < ν := by
-        rw [mk_sum, lift_id, lift_id]
-        exact add_lt_of_lt (P.aleph0_le hν) hd hβν
+      intro k hfix; have hjointν : #(dIdx ⊕ β) < ν := by
+        rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt (P.aleph0_le hν) hd hβν
       have hjointμ : #(dIdx ⊕ β) < μ := hjointν.trans_le hνμ
       have hMove := hmove k
       have hR : P.scheme.DiagramEq (X := q.host) (Y := A)
           (typeJoint (p := q) Z)
           (seqJoint (fun j => pushOcc toA (familyS k j)) Z) := by
-        have hpush :=
-          P.scheme.diagram_preserved q.host A (r (e k)) trivial
+        have hpush := P.scheme.diagram_preserved q.host A (r (e k)) trivial
             (typeJoint (p := q) Z) hjointμ hjointμ
         have heq : (fun i => (r (e k)).mapOcc (typeJoint (p := q) Z i)) =
             seqJoint (fun j => pushOcc toA (familyS k j)) Z := by
-          funext i
-          cases i with
+          funext i; cases i with
           | inl j =>
             dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint, q, familyS]
             congr 1
             exact (infra_617_restr_comp A U A' U' toA toU (r (e k)) (himg' (e k))
               (d j).2).symm
           | inr b =>
-            dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint]
-            congr 1
-            exact hfix b
+            dsimp [SystemArrow.mapOcc, pushOcc, typeJoint, seqJoint]; congr 1; exact hfix b
         exact heq ▸ hpush
       exact P.scheme.diagram_trans A' A q.host
         (seqJoint (familyS k) Z0)
@@ -636,12 +606,10 @@ theorem infra_617_from_retractions
         by_contra hnone
         have hfix : ∀ b, (r (e k)).onVertex (Z b).1
             (incl.onVertex (Z b).1 (Z b).2) = (Z b).2 := fun b => by
-          by_contra hne
-          exact hnone ⟨b, hne⟩
+          by_contra hne; exact hnone ⟨b, hne⟩
         exact hk (hgood k hfix)⟩
     have hφ : Injective φ := by
-      intro ⟨k, _⟩ ⟨k', _⟩ h
-      exact Subtype.ext (e.injective (congrArg Subtype.val h))
+      intro ⟨k, _⟩ ⟨k', _⟩ h; exact Subtype.ext (e.injective (congrArg Subtype.val h))
     exact (mk_le_of_injective hφ).trans hExc
   exact infra_617_isFreeLift P σ hσ hνμ hrecν hσSuccν toA htoA toU htoU incl hincl
     incl' hincl' hsq d seq hidx hd hτν hκbound hmaj

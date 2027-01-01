@@ -212,15 +212,16 @@ theorem cellReferenceValue_mean_zero {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ
   rw [integral_finsetSum]
   · simp_rw [integral_const_mul]
     have hz (k : {k : ℤ // Odd k}) :
-        (∫ z in unitCube, ocPulseCorrector α q Λ ζ m ν k.1 u
+        (∫ z in unitCube, ocPulseCorrector α q Λ ζ m ν k.val u
           (y₀ + ocEpsilon q Λ m • z) j) = 0 :=
-      cellPulseCorrector_mean_zero hΛ k.2 ν u y₀ j
+      cellPulseCorrector_mean_zero hΛ k.property ν u y₀ j
     simp_rw [hz, mul_zero]
     simp only [Finset.sum_const_zero, mul_zero]
   · intro k hk
-    have hp : Continuous (fun z : Vec 2 => ocPulseCorrector α q Λ ζ m ν k.1 u
+    have hp : Continuous (fun z : Vec 2 => ocPulseCorrector α q Λ ζ m ν k.val u
         (y₀ + ocEpsilon q Λ m • z) j) :=
-      (CycleReference.pulseCorrector_component_contDiff k.2 ν u j).continuous.comp (by fun_prop)
+      (CycleReference.pulseCorrector_component_contDiff k.property ν u j).continuous.comp
+        (by fun_prop)
     exact (AVenhance.Infra.Parabolic.WeakUniqueness.weak_continuous_memL2On
       (continuous_const.mul hp)).integrable (by norm_num)
 

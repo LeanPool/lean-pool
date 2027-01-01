@@ -46,28 +46,28 @@ theorem hasSum_localized_source_cross_index {μ s R : ℝ}
     (hW : ∀ x ∈ W, ∀ j, ‖(x - spatialAxisDisplacement s 0) j‖ ≤ R / 2)
     (u : SourceTestSpace hμ U) (v : SourceTestSpace hμ W) :
     HasSum (fun i => spatialCrossCoefficient μ s R i *
-      spatialCrossLeftMoment i u.1 * spatialCrossRightMoment s i v.1)
+      spatialCrossLeftMoment i u.val * spatialCrossRightMoment s i v.val)
       (inner ℝ (sourceEmbedding hμ U (u : SourceHilbert hμ U))
         (sourceEmbedding hμ W (v : SourceHilbert hμ W))) := by
   let f : SpatialMomentIndex → ℝ := fun k =>
-    (spatialFieldMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.1.1 k.1 *
-      centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.1.1 k.2
+    (spatialFieldMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.val.1 k.1 *
+      centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.val.1 k.2
   let g : SpatialMomentIndex → ℝ := fun k =>
-    (spatialMomentumMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.1.2 k.1 *
-      centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.1.2 k.2
+    (spatialMomentumMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.val.2 k.1 *
+      centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.val.2 k.2
   have hf : Summable f := by
-    have ht := (hasSum_spatialFourier_field_moments hμ hs hR hsep u.1.1
-      (spatialTestTranslate (-(spatialAxisDisplacement s 0)) v.1.1)
-      (fun x hx j => hU x (u.2.1 (subset_tsupport _ hx)) j)
-      (spatialTestTranslate_back_coordinate_bound hW v.1.1 v.2.1)).summable
+    have ht := (hasSum_spatialFourier_field_moments hμ hs hR hsep u.val.1
+      (spatialTestTranslate (-(spatialAxisDisplacement s 0)) v.val.1)
+      (fun x hx j => hU x (u.property.1 (subset_tsupport _ hx)) j)
+      (spatialTestTranslate_back_coordinate_bound hW v.val.1 v.property.1)).summable
     simpa only [f, spatialTestMoment_eq_ofReal, centeredSpatialTestMoment,
       Complex.reCLM_apply, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       mul_zero, zero_mul, sub_zero, add_zero] using ht.mapL Complex.reCLM
   have hg : Summable g := by
-    have ht := (hasSum_spatialFourier_momentum_moments hμ hs hR hsep u.1.2
-      (spatialTestTranslate (-(spatialAxisDisplacement s 0)) v.1.2)
-      (fun x hx j => hU x (u.2.2 (subset_tsupport _ hx)) j)
-      (spatialTestTranslate_back_coordinate_bound hW v.1.2 v.2.2)).summable
+    have ht := (hasSum_spatialFourier_momentum_moments hμ hs hR hsep u.val.2
+      (spatialTestTranslate (-(spatialAxisDisplacement s 0)) v.val.2)
+      (fun x hx j => hU x (u.property.2 (subset_tsupport _ hx)) j)
+      (spatialTestTranslate_back_coordinate_bound hW v.val.2 v.property.2)).summable
     simpa only [g, spatialTestMoment_eq_ofReal, centeredSpatialTestMoment,
       Complex.reCLM_apply, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       mul_zero, zero_mul, sub_zero, add_zero] using ht.mapL Complex.reCLM

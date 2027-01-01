@@ -282,7 +282,7 @@ theorem ext' {M N : POVMIn X R} (h : ∀ x, M.op x = N.op x) : M = N := by
   obtain rfl : m = n := funext fun x => Subtype.ext (h x)
   rfl
 
-theorem star_op (M : POVMIn X R) (x : X) : star (M.op x) = M.op x := (M.mats x).2
+theorem star_op (M : POVMIn X R) (x : X) : star (M.op x) = M.op x := (M.mats x).property
 
 theorem sum_op (M : POVMIn X R) : ∑ x, M.op x = 1 := by
   rw [show (∑ x, M.op x) = ((∑ x, M.mats x : selfAdjoint R) : R) from

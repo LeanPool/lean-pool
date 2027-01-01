@@ -909,9 +909,9 @@ private theorem helper_continuation_462.{u_1, u_2} :
       hglobalD helemD hclosedD hgammaDef hexact _ h hhends heffect hhColor a0 ha0ends a1 ha1ends
       hpath hlength j0 hj0 hj0le j1 hj1 j2 hj2 j3 hj3 j4 hj4 hj4le horientation htreeY hpTwo
       hlengthT hlengthD hrLt hbaseZ
-  have hdeltaUnusedOriginal : d.1 ∉ TreeUsedColors phi T := by
+  have hdeltaUnusedOriginal : d.val ∉ TreeUsedColors phi T := by
     have hu := (ScheideGlobalMaximumUnused G k e0 phi T C.globally_maximum).1
-    exact fun hd => (Finset.disjoint_left.mp hu) d.2 hd
+    exact fun hd => (Finset.disjoint_left.mp hu) d.property hd
   have originalEdgeFixed : ∀ (q : ℕ) (hq : q < T.length), 1 ≤ q →
       phiD (T.edge ⟨q, hq⟩) = phi (T.edge ⟨q, hq⟩) := by
     intro q hq hqpos
@@ -926,14 +926,14 @@ private theorem helper_continuation_462.{u_1, u_2} :
       apply hdeltaUnusedOriginal
       simp only [TreeUsedColors, Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨⟨q, hq⟩, hqpos, by simpa [heq] using D.f0_color d⟩
-  have hf1D : phiD R.f1 = some d.1 := by
+  have hf1D : phiD R.f1 = some d.val := by
     have hf := ScheideReplacementPairFixed G k e0 phi T C D d R R.f1
       (Or.inl (by
         change R.u1 ∈ G.ends R.f1
         rw [R.f1_ends]
         simp []))
     simpa [phiD, gamma] using hf.trans R.f1_color
-  have hf2D : phiD R.f2 = some d.1 := by
+  have hf2D : phiD R.f2 = some d.val := by
     have hf := ScheideReplacementPairFixed G k e0 phi T C D d R R.f2
       (Or.inr (by
         change R.u2 ∈ G.ends R.f2
@@ -1042,7 +1042,7 @@ private theorem helper_continuation_462.{u_1, u_2} :
         · have hjlast : j.val = T.length - 2 ∨ j.val = T.length - 1 := by
             have hl := R.replacement_length
             omega
-          have hdc : d.1 = c := by
+          have hdc : d.val = c := by
             rcases hjlast with hjlast | hjlast
             · have hedge : R.replacementTree.edge j = R.f1 := by
                 calc
@@ -1251,7 +1251,7 @@ theorem ScheideSymmetricReplacementPathOrder {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     let gamma := C.gamma (D.gammaIndex d)
-    let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+    let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
     ∀ (beta : Fin k) (v z : V)
       (p : (TwoColorIncidenceGraph G phiD gamma beta).Walk
         (Sum.inl v) (Sum.inl z)),
@@ -1260,7 +1260,7 @@ theorem ScheideSymmetricReplacementPathOrder {V E : Type*}
             C.blockVertex (D.gammaIndex d) 1} →
       beta ∈ MissingColors G phiD v → beta ∈ MissingColors G phi v →
       beta ∈ TreeFreeColors phiD R.replacementTree →
-      beta ≠ d.1 → beta ≠ gamma →
+      beta ≠ d.val → beta ≠ gamma →
       ScheideDefectiveChainPath R.replacementTree phiD gamma beta v z p →
       ∃ (h : E) (i0 i1 i2 i3 i4 qv qf : Fin (p.length + 1)),
         phiD h = some beta ∧
@@ -1290,7 +1290,7 @@ theorem ScheideSymmetricReplacementPathOrder {V E : Type*}
   dsimp only
   intro beta v z p hv hbetaD hbetaOld hbetaFree hbetaDelta hbetaGamma hp
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let X := TreeSequenceVertexSet T
   let Xd := TreeSequenceVertexSet R.replacementTree
   let Z := X \ {C.blockVertex (D.gammaIndex d) 0,
@@ -1350,7 +1350,7 @@ theorem ScheideSymmetricReplacementPathOrder {V E : Type*}
       (by simpa [gamma] using hbetaGamma) ⟨v, hv, hbetaOld⟩
   have hhne0 : h ≠ D.f0 d := by
     intro heq
-    have hc : beta = d.1 := Option.some.inj
+    have hc : beta = d.val := Option.some.inj
       (hhOldColor.symm.trans (heq ▸ D.f0_color d))
     exact hbetaDelta hc
   have hblock0X : C.blockVertex (D.gammaIndex d) 0 ∈ X := by

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.FlenstedJensen.PsiBasic
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
@@ -36,7 +37,7 @@ conj(m_ν(k)) ψ_λ(xkb) dk is c_Λ ψ_λ(x)ψ_λ(b), c_Λ = ∫_K |m_Λ|², if 
 The proof reduces the integral to a circle mean of the lowest K-type coefficient. -/
 lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @HasGap n _ ε l h) (x b :
   USign ε) {ν} (hν : IsKDominant ε (-l) ν) (hz : ν = l.lowestKType ∨ ν - l.lowestKType ∉
-  l.rootCone) : ∫ k, conj (weightMinors ν k.1) * l.dsCoeff ↑(x * k * b) ∂haarK ε = if ν =
+  l.rootCone) : ∫ k, conj (weightMinors ν k.val) * l.dsCoeff ↑(x * k * b) ∂haarK ε = if ν =
   l.lowestKType then l.lowestKType.kTypeNormSq * (l.dsCoeff x * l.dsCoeff b) else 0 := by
   obtain ⟨o, ho, N, hN, hz⟩ : ∃ o, _ ∧ ∃ N : ℕ, N = o ⬝ᵥ (ν - l.lowestKType) ∧
     (N = 0 ↔ ν = l.lowestKType) := hz.elim (⟨-l, by simp [·]⟩) (not_forall₂.1 · |>.imp fun o h ↦
@@ -45,7 +46,7 @@ lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @Has
   obtain ⟨⟨T, D⟩, c, _, rfl, ca, _⟩ := (by grind [IsKDominant, mt (ho _ _), HasGap, Pi.neg_apply,
     paramAddRho] : (Unit → IsKDominant ε o ν) ∧ IsKDominant 1 (-o) (-paramAddRho l)),
     exists_analytic_path (.inl rfl) b (by simp)
-  let S y (k : maxCompactU ε) := k.1.1.1ᴴ * y * k
+  let S y (k : maxCompactU ε) := k.val.val.valᴴ * y * k
   obtain ⟨I, p, Z⟩ := neg_injective.comp oj, l.analyticAt_dsCoeff,
     isCompact_univ.eventually_forall_mem (x₀ := 1) (fun y k ↦ S ((blockDiagPart ε x)⁻¹ * x) k * y)
     {z | z.IsAccretive} (by simp [S, IsAccretive.setOf_mem_nhds])
@@ -61,7 +62,7 @@ lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @Has
   choose U W A C tC _ _ P _ e using by simpa [S, -Subtype.forall] using h
   let G (j k : maxCompactU ε) y := weightMinors l.lowestKType (blockDiagPart ε x * j) * conj
     (weightMinors l.lowestKType k) / weightMinors (-paramAddRho l) (S ((blockDiagPart ε x)⁻¹ *
-    x) j * y); have : Continuous (fun j k ↦ weightMinors ν (k * j⁻¹).1 * G j k
+    x) j * y); have : Continuous (fun j k ↦ weightMinors ν (k * j⁻¹).val * G j k
     (S (c t) k)).uncurry := by unfold G S; fun_prop (disch := simp [U])
   simp only; rw [dsCoeff, dsCoeff_eq_flenstedJensen hg (one_mem _) (by simpa using W 1),
     flenstedJensen, flenstedJensen]; field_simp
@@ -70,9 +71,9 @@ lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @Has
     this)).2.trans (integral_eq_of_circle_mean (fun θ ↦ map_mul_right_eq_self _ (1,
     diagTorusK (θ.toCircle ^ o ·))) (integrable_of_compactSpace this) fun (j, k) ↦ .trans ?_
     (((isHolOfWeight_weightMinors oj k T).circle_mean_weightMinors oj T (fun _ ↦ mem_maxCompactU.1
-    j⁻¹.2) (fun s ↦ s ^ N * G j k (A k s) / diagChar (-paramAddRho l) (C k)) ?_).trans ?_)))
+    j⁻¹.property) (fun s ↦ s ^ N * G j k (A k s) / diagChar (-paramAddRho l) (C k)) ?_).trans ?_)))
   · congr with k; rw [dsCoeff_eq_flenstedJensen hg (mul_mem (blockDiagPart_mem x) (mem_maxCompactU.1
-      k.2)), flenstedJensen] <;> simp [G, S, mul_assoc, ← maxCompactU.coe_inv]
+      k.property)), flenstedJensen] <;> simp [G, S, mul_assoc, ← maxCompactU.coe_inv]
     simpa [S, mul_assoc, ← maxCompactU.coe_inv] using U 1 k
   · congr with θ; set s := θ.toCircle; have :=
       D.weightMinors_mul_borel I (P k s s.norm_coe.le j).det_ne_zero
@@ -82,7 +83,8 @@ lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @Has
     rw [mul_assoc, ← (A k s).mul_assoc, ← e] at this
     simp [G, S, mul_assoc, conj_weightMinors, dotProduct, diagChar, hN, ← _root_.zpow_mul,
       ← zpow_sum_of_ne_zero,
-      mul_sub, zpow_sub₀, ← s.coe_inv_eq_conj, ← zpow_natCast s.1] at *; simp [*]; field_simp; simp
+      mul_sub, zpow_sub₀, ← s.coe_inv_eq_conj, ← zpow_natCast s.val] at *; simp [*]; field_simp;
+      simp
   · simp_intro s r
     fun_prop (disch := simp [*, S, -det_mul, IsAccretive.det_ne_zero])
   simp [zero_pow_eq]; grind

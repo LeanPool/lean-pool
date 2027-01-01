@@ -661,8 +661,12 @@ private theorem mixed_certificates :
   classical
   intro mixedNeighbors mixedDecode mixedBlock mixedComponents mixedSelection mixedTreeVertices
       mixedTreeCheck mixedInTrees mixedOutTrees mixedInHubs j
-  revert j
-  decide +kernel
+  -- Each batch covers two junction rows of seven nonempty selections each.
+  refine Fin.addCases (m := 14) (n := 28) ?_ ?_ j
+  · decide +kernel
+  · refine Fin.addCases (m := 14) (n := 14) ?_ ?_
+    · decide +kernel
+    · decide +kernel
 
 private theorem mixed_patches :
     (by

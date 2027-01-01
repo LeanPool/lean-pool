@@ -72,6 +72,44 @@ private theorem derivative_of_product_chart
       ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩).toContinuousLinearEquiv
   exact ⟨E, hf.hasFDerivAt⟩
 
+private theorem differentiableAt_parameter_slice {P : Type*} [NormedAddCommGroup P]
+    [NormedSpace ℝ P] {S : Set (P × ℝ)} (hS : IsOpen S) {g : P → ℝ → ℝ}
+    (hg : ContDiffOn ℝ ∞ (fun q : P × ℝ ↦ g q.1 q.2) S) {p : P} {t : ℝ} (hpt : (p, t) ∈ S) :
+    DifferentiableAt ℝ (g p) t :=
+  ((hg.contDiffAt (hS.mem_nhds hpt)).comp t
+    (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt (by simp)
+
+private theorem contDiffOn_deriv_parameter_slice {P : Type*} [NormedAddCommGroup P]
+    [NormedSpace ℝ P] {S : Set (P × ℝ)} (hS : IsOpen S) {g : P → ℝ → ℝ}
+    (hg : ContDiffOn ℝ ∞ (fun q : P × ℝ ↦ g q.1 q.2) S) :
+    ContDiffOn ℝ ∞ (fun q : P × ℝ ↦ deriv (g q.1) q.2) S := by
+  have hdg := (hg.fderiv_of_isOpen hS (show (∞ : WithTop ℕ∞) + 1 ≤ ∞ by simp)).clm_apply
+    (contDiffOn_const (c := ((0 : P), (1 : ℝ))))
+  apply hdg.congr
+  intro q hq
+  have hc : DifferentiableAt ℝ (fun q : P × ℝ ↦ g q.1 q.2) q :=
+    (hg.contDiffAt (hS.mem_nhds hq)).differentiableAt (by simp)
+  have he := (hc.hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) q.1 q.2)).fderiv
+  exact congrArg (fun L : ℝ →L[ℝ] ℝ ↦ L 1) he
+
+private theorem shear_equiv_of_ne_zero (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) (a b : ℝ)
+    (he : ∀ w : ℝ × ℝ, L w = (w.1 + a * w.2, b * w.1 + w.2)) (hd : 1 - a * b ≠ 0) :
+    ∃ A : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), (A : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) = L := by
+  have hi : Function.Injective L := by
+    apply (injective_iff_map_eq_zero L).mpr
+    intro w hw
+    have hw' : w.1 + a * w.2 = 0 ∧ b * w.1 + w.2 = 0 := by
+      simpa only [he, Prod.mk_eq_zero] using hw
+    have h2 : (1 - a * b) * w.2 = 0 := by nlinarith [congrArg (fun x ↦ b * x) hw'.1]
+    have hz2 := (mul_eq_zero.mp h2).resolve_left hd
+    apply Prod.ext
+    · dsimp
+      rw [hz2, mul_zero, add_zero] at hw'
+      exact hw'.1
+    · exact hz2
+  exact ⟨(LinearEquiv.ofBijective L.toLinearMap
+    ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩).toContinuousLinearEquiv, rfl⟩
+
 /-- The explicit graph coordinate map has one common source square, a common output
 square, and jointly smooth fiber inverses on its full image near the base parameter.
 
@@ -140,28 +178,11 @@ theorem graphStraighteningChart {m : ℕ}
   have hD : IsOpen D := hU.prod (isOpen_Ioo.prod isOpen_Ioo)
   have h0 : (0 : ℝ) ∈ Ioo (-R) R := ⟨neg_neg_of_pos hR, hR⟩
   have hD0 : (p₀, (0 : ℝ × ℝ)) ∈ D := ⟨hp₀, h0, h0⟩
-  have hslice (g : (Fin m → ℝ) → ℝ → ℝ)
-      (hg : ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × ℝ ↦ g q.1 q.2) S)
-      (p : Fin m → ℝ) (hp : p ∈ U) (t : ℝ) (ht : t ∈ Ioo (-R) R) :
-      DifferentiableAt ℝ (g p) t := by
-    exact ((hg.contDiffAt (hS.mem_nhds ⟨hp, ht⟩)).comp t
-      (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt (by simp)
-  have hpartial (g : (Fin m → ℝ) → ℝ → ℝ)
-      (hg : ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × ℝ ↦ g q.1 q.2) S) :
-      ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × ℝ ↦ deriv (g q.1) q.2) S := by
-    have hdg := (hg.fderiv_of_isOpen hS (show (∞ : WithTop ℕ∞) + 1 ≤ ∞ by simp)).clm_apply
-      (contDiffOn_const (c := ((0 : Fin m → ℝ), (1 : ℝ))))
-    apply hdg.congr
-    intro q hq
-    have hc : DifferentiableAt ℝ (fun q : (Fin m → ℝ) × ℝ ↦ g q.1 q.2) q :=
-      (hg.contDiffAt (hS.mem_nhds hq)).differentiableAt (by simp)
-    have he := (hc.hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) q.1 q.2)).fderiv
-    exact congrArg (fun L : ℝ →L[ℝ] ℝ ↦ L 1) he
   have ha : ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × (ℝ × ℝ) ↦ a q.1 q.2) D :=
-    (hpartial hu hhu).comp (contDiffOn_fst.prodMk contDiffOn_snd.snd)
+    (contDiffOn_deriv_parameter_slice hS hhu).comp (contDiffOn_fst.prodMk contDiffOn_snd.snd)
       (fun (q : (Fin m → ℝ) × (ℝ × ℝ)) (hq : q ∈ D) ↦ ⟨hq.1, hq.2.2⟩)
   have hb : ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × (ℝ × ℝ) ↦ b q.1 q.2) D :=
-    (hpartial hs hhs).comp (contDiffOn_fst.prodMk contDiffOn_snd.fst)
+    (contDiffOn_deriv_parameter_slice hS hhs).comp (contDiffOn_fst.prodMk contDiffOn_snd.fst)
       (fun (q : (Fin m → ℝ) × (ℝ × ℝ)) (hq : q ∈ D) ↦ ⟨hq.1, hq.2.1⟩)
   have hK : ContDiffOn ℝ ∞ (fun q : (Fin m → ℝ) × (ℝ × ℝ) ↦ K q.1 q.2) D :=
     (contDiffOn_snd.fst.add (hhu.comp (contDiffOn_fst.prodMk contDiffOn_snd.snd)
@@ -171,8 +192,8 @@ theorem graphStraighteningChart {m : ℕ}
   have hKd (p : Fin m → ℝ) (hp : p ∈ U) (z : ℝ × ℝ) (hz : z ∈ B₀) :
       DifferentiableAt ℝ (K p) z ∧ ∀ w : ℝ × ℝ,
         fderiv ℝ (K p) z w = (w.1 + a p z * w.2, b p z * w.1 + w.2) := by
-    have hs' := (hslice hs hhs p hp z.1 hz.1).hasDerivAt
-    have hu' := (hslice hu hhu p hp z.2 hz.2).hasDerivAt
+    have hs' := (differentiableAt_parameter_slice hS hhs ⟨hp, hz.1⟩).hasDerivAt
+    have hu' := (differentiableAt_parameter_slice hS hhu ⟨hp, hz.2⟩).hasDerivAt
     have hfirst := (hasFDerivAt_fst (p := z)).add
       (hu'.hasFDerivAt.comp z (hasFDerivAt_snd (p := z)))
     have hk := hfirst.prodMk
@@ -186,23 +207,8 @@ theorem graphStraighteningChart {m : ℕ}
         HasFDerivAt (K p) (A : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) z ∧
           ∀ w : ℝ × ℝ, A w = (w.1 + a p z * w.2, b p z * w.1 + w.2) := by
     obtain ⟨hk, he⟩ := hKd p hp z hz
-    let L := fderiv ℝ (K p) z
-    have hi : Function.Injective L := by
-      apply (injective_iff_map_eq_zero L).mpr
-      intro w hw
-      have hw' : w.1 + a p z * w.2 = 0 ∧ b p z * w.1 + w.2 = 0 := by
-        simpa only [L, he, Prod.mk_eq_zero] using hw
-      have h2 : d p z * w.2 = 0 := by dsimp [d]; nlinarith [congrArg (fun x ↦ b p z * x) hw'.1]
-      have hz2 := (mul_eq_zero.mp h2).resolve_left hd
-      apply Prod.ext
-      · dsimp
-        rw [hz2, mul_zero, add_zero] at hw'
-        exact hw'.1
-      · exact hz2
-    let A : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ) :=
-      (LinearEquiv.ofBijective L.toLinearMap
-        ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩).toContinuousLinearEquiv
-    exact ⟨A, hk.hasFDerivAt, he⟩
+    obtain ⟨A, hA⟩ := shear_equiv_of_ne_zero (fderiv ℝ (K p) z) (a p z) (b p z) he hd
+    exact ⟨A, hA ▸ hk.hasFDerivAt, fun w ↦ (congrArg (fun L ↦ L w) hA).trans (he w)⟩
   let F : ((Fin m → ℝ) × (ℝ × ℝ)) → ((Fin m → ℝ) × (ℝ × ℝ)) :=
     fun q ↦ (q.1, K q.1 q.2)
   have hF : ContDiffOn ℝ ∞ F D := contDiffOn_fst.prodMk hK

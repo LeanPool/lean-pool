@@ -54,7 +54,7 @@ theorem traceMeasure_smul {r : ℕ} {T : LocalProductCurrent n U r}
     (hT : IsPositive T) {c : ℝ} (hc : 0 ≤ c) :
     (hT.smul hc).traceMeasure = Real.toNNReal c • hT.traceMeasure := by
   change ((hT.smul hc).traceMeasureOn).map Subtype.val = _
-  rw [traceMeasureOn_smul hT hc, Measure.map_smul _ measurable_subtype_coe.aemeasurable]
+  rw [traceMeasureOn_smul hT hc, Measure.map_smul _ measurable_subtypeVal.aemeasurable]
   rfl
 
 /-- The trace of the product with `D = 2π ddᶜ` is scaled by `(2π)^q`. -/

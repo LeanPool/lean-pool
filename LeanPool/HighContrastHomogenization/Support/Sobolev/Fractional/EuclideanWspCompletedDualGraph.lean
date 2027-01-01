@@ -76,7 +76,7 @@ noncomputable instance instCompleteSpaceCubeEuclideanWspGraphAmbient {d : ℕ}
 @[expose]
 noncomputable def cubeEuclideanWspGraphFieldScale {d : ℕ} (Q : TriadicCube d)
     (s : FractionalOrder) : ℝ :=
-  cubeScaleFactor Q ^ (-s.1)
+  cubeScaleFactor Q ^ (-s.val)
 
 namespace CubeEuclideanWspSmoothTest
 
@@ -152,14 +152,14 @@ private theorem cubeEuclideanWspKernel_smoothTest_add {d : ℕ} {Q : TriadicCube
       cubeEuclideanWspKernel s p h.toField + cubeEuclideanWspKernel s p k.toField := by
   funext z
   rw [cubeEuclideanWspKernel_apply, toField_add]
-  change (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) • HilbertVec.ofVec
+  change (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) • HilbertVec.ofVec
       ((h.toField z.1 + k.toField z.1) - (h.toField z.2 + k.toField z.2)) =
-    (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+    (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       HilbertVec.ofVec (h.toField z.1 - h.toField z.2) +
-    (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+    (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       HilbertVec.ofVec (k.toField z.1 - k.toField z.2)
   rw [add_sub_add_comm]
-  change (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) • (HilbertVec.ofVecL d)
+  change (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) • (HilbertVec.ofVecL d)
       ((h.toField z.1 - h.toField z.2) + (k.toField z.1 - k.toField z.2)) = _
   rw [(HilbertVec.ofVecL d).map_add, smul_add]
   simp only [HilbertVec.ofVecL_apply]
@@ -173,11 +173,11 @@ private theorem cubeEuclideanWspKernel_smoothTest_smul {d : ℕ} {Q : TriadicCub
   rw [cubeEuclideanWspKernel_apply, toField_smul, Pi.smul_apply, Pi.smul_apply,
     Pi.smul_apply, cubeEuclideanWspKernel_apply]
   rw [← smul_sub]
-  change (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+  change (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       HilbertVec.ofVec (c • (h.toField z.1 - h.toField z.2)) =
-    c • ((euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+    c • ((euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       HilbertVec.ofVec (h.toField z.1 - h.toField z.2))
-  change (euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+  change (euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
     (HilbertVec.ofVecL d) (c • (h.toField z.1 - h.toField z.2)) = _
   rw [(HilbertVec.ofVecL d).map_smul, smul_smul, smul_smul, mul_comm]
   simp only [HilbertVec.ofVecL_apply]

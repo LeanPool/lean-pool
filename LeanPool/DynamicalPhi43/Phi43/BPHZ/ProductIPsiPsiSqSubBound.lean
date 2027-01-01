@@ -36,7 +36,7 @@ open RegularityStructures
 /-- **`q`-th moment of the two-mollifier difference of `Q_t Π_x I(Ψ)Ψ² (x)`.** -/
 theorem regPi_iPsiPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -53,9 +53,10 @@ theorem regPi_iPsiPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (F
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiPsiSq + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hθκ : θ ≤ κ.1 / 2 := by linarith
+  have hθκ : θ ≤ κ.val / 2 := by linarith
   obtain ⟨C₂, hC₂, h2⟩ :=
-    hairerIPsiPsiSqField_semigroup_sub_second_moment_le.{u} N hρ hρ' κ.2.1 κ.2.2 hθ hθκ
+    hairerIPsiPsiSqField_semigroup_sub_second_moment_le.{u} N hρ hρ'
+      κ.property.1 κ.property.2 hθ hθκ
   obtain ⟨A, hA, hAm⟩ := hairerIPsiPsiSqField_semigroup_sub_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₂, by positivity, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' Cst Cst' hW hε hε' hξ hξ' hC1 hC1' hg hg' t ht x
@@ -98,7 +99,8 @@ theorem regPi_iPsiPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (F
     rw [integral_congr_ae (hpow (2 * q)), integral_congr_ae (hpow 2)]
     exact hmom
   have h2' : ∫ ω, |∫ y, parabolicSemigroup.kernel t x y * F ω y| ^ 2 ∂P ≤
-      (C₂ * (max ε ε') ^ (2 * θ)) * (t ^ (1 / 4 : ℝ)) ^ (2 * (1 / 2 - 3 * κ.1) + κ.1 - 2 * θ) := by
+      (C₂ * (max ε ε') ^ (2 * θ)) *
+        (t ^ (1 / 4 : ℝ)) ^ (2 * (1 / 2 - 3 * κ.val) + κ.val - 2 * θ) := by
     simp only [sq_abs]
     rw [integral_congr_ae (hpow 2)]
     exact h2 hW hε hε' hξ hξ' ht0 ht1 x

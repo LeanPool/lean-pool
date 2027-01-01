@@ -43,13 +43,13 @@ noncomputable def quadraticArtinCurveEquivUnitPoints
     (h2 : (2 : F) ≠ 0) :
     QuadraticArtinCurvePoints p c ≃ ArtinUnitPoints p c where
   toFun z := by
-    let u := z.1.1 ^ p - z.1.1
-    let t : F := (u + z.1.2) / 2
+    let u := z.val.1 ^ p - z.val.1
+    let t : F := (u + z.val.2) / 2
     have ht : t ≠ 0 := by
       intro htz
-      have hsum : u + z.1.2 = 0 := (div_eq_zero_iff).mp htz |>.resolve_right h2
-      have hy : z.1.2 = -u := by linear_combination hsum
-      have hz := z.2
+      have hsum : u + z.val.2 = 0 := (div_eq_zero_iff).mp htz |>.resolve_right h2
+      have hy : z.val.2 = -u := by linear_combination hsum
+      have hz := z.property
       dsimp [u] at hy ⊢
       rw [hy] at hz
       have h4 : (4 : F) ≠ 0 := by
@@ -58,13 +58,13 @@ noncomputable def quadraticArtinCurveEquivUnitPoints
       apply hc
       apply (mul_eq_zero.mp ?_).resolve_left h4
       linear_combination hz
-    refine ⟨(z.1.1, Units.mk0 t ht), ?_⟩
+    refine ⟨(z.val.1, Units.mk0 t ht), ?_⟩
     change u = t + c / t
-    have hz := z.2
-    have hprod : (u + z.1.2) * (u - z.1.2) = 4 * c := by
+    have hz := z.property
+    have hprod : (u + z.val.2) * (u - z.val.2) = 4 * c := by
       dsimp [u] at hz ⊢
       linear_combination -hz
-    have hquot : c / t = (u - z.1.2) / 2 := by
+    have hquot : c / t = (u - z.val.2) / 2 := by
       apply (div_eq_iff ht).2
       dsimp [t]
       field_simp [h2]
@@ -75,13 +75,13 @@ noncomputable def quadraticArtinCurveEquivUnitPoints
     field_simp [h2]
     ring
   invFun z := by
-    let u := z.1.1 ^ p - z.1.1
-    let t : F := z.1.2
-    refine ⟨(z.1.1, 2 * t - u), ?_⟩
+    let u := z.val.1 ^ p - z.val.1
+    let t : F := z.val.2
+    refine ⟨(z.val.1, 2 * t - u), ?_⟩
     change (2 * t - u) ^ 2 = u ^ 2 - 4 * c
-    have hz := z.2
+    have hz := z.property
     change u = t + c / t at hz
-    have ht : t ≠ 0 := z.1.2.ne_zero
+    have ht : t ≠ 0 := z.val.2.ne_zero
     field_simp at hz
     linear_combination -4 * hz
   left_inv z := by
@@ -106,12 +106,12 @@ noncomputable def artinUnitEquivSigmaFiber
     ArtinUnitPoints p c ≃
       (t : (GaloisField p n)ˣ) ×
         ArtinSchreierFiber p n ((t : GaloisField p n) + c / (t : GaloisField p n)) where
-  toFun z := ⟨z.1.2, ⟨z.1.1, by
+  toFun z := ⟨z.val.2, ⟨z.val.1, by
     rw [artinSchreierLinear_apply]
-    exact z.2⟩⟩
-  invFun z := ⟨(z.2.1, z.1), by
+    exact z.property⟩⟩
+  invFun z := ⟨(z.2.val, z.1), by
     rw [← artinSchreierLinear_apply]
-    exact z.2.2⟩
+    exact z.2.property⟩
   left_inv z := by rfl
   right_inv z := by rfl
 
@@ -125,7 +125,7 @@ theorem card_artinSchreierFiber
   · exact card_artinSchreierFiber_of_trace_eq_zero p n hn b hb
   · have : IsEmpty (ArtinSchreierFiber p n b) := ⟨by
       intro x
-      have hmem : b ∈ (artinSchreierLinear p n).range := ⟨x, x.2⟩
+      have hmem : b ∈ (artinSchreierLinear p n).range := ⟨x, x.property⟩
       rw [artin_range_eq_trace_ker p n hn, LinearMap.mem_ker] at hmem
       exact hb hmem⟩
     exact Nat.card_eq_zero.mpr (Or.inl inferInstance)
@@ -202,12 +202,12 @@ theorem card_quadraticArtinCurve_eq_hyperelliptic
     (kloostermanCurvePolynomial p n c)
   let e : QuadraticArtinCurvePoints p
       (algebraMap (ZMod p) (GaloisField p n) c) ≃ ↑s :=
-    { toFun := fun z => ⟨z.1, by
+    { toFun := fun z => ⟨z.val, by
         simpa [s, hyperellipticAffinePointFinset,
-          eval_kloostermanCurvePolynomial] using z.2⟩
-      invFun := fun z => ⟨z.1, by
+          eval_kloostermanCurvePolynomial] using z.property⟩
+      invFun := fun z => ⟨z.val, by
         simpa [s, hyperellipticAffinePointFinset,
-          eval_kloostermanCurvePolynomial] using z.2⟩
+          eval_kloostermanCurvePolynomial] using z.property⟩
       left_inv := fun z => by rfl
       right_inv := fun z => by rfl }
   calc

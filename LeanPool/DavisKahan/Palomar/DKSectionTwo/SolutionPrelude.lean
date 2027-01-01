@@ -45,8 +45,8 @@ variable {F : Type w} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 operator-norm distance from `T` to the operators of rank at most `n`.  `a₀ T =
 ‖T‖`, and for a compact operator this is the usual decreasing sequence. -/
 noncomputable def singularValue (T : E →L[𝕜] F) (n : ℕ) : ℝ :=
-  ⨅ R : {R : E →L[𝕜] F // LinearMap.rank (R.1 : E →ₗ[𝕜] F) ≤ (n : Cardinal)},
-    ‖T - R.1‖
+  ⨅ R : {R : E →L[𝕜] F // LinearMap.rank (R.toLinearMap : E →ₗ[𝕜] F) ≤ (n : Cardinal)},
+    ‖T - R.val‖
 
 end SingularValues
 
@@ -357,15 +357,15 @@ noncomputable def block (A : E →ₗ.[𝕜] E) (U : Submodule 𝕜 E)
       add_mem' := fun hx hy => A.domain.add_mem hx hy
       smul_mem' := fun c _ hx => A.domain.smul_mem c hx }
   toFun :=
-    { toFun := fun x => ⟨A ⟨((x : U) : E), x.2⟩, h.2.2.1 _ ((x : U)).2⟩
+    { toFun := fun x => ⟨A ⟨((x : U) : E), x.property⟩, h.2.2.1 _ ((x : U)).property⟩
       map_add' := fun x y => by
         apply Subtype.ext
         exact congrArg (fun z : A.domain => (A z : E)) (Subtype.ext rfl) |>.trans
-          (A.map_add ⟨((x : U) : E), x.2⟩ ⟨((y : U) : E), y.2⟩)
+          (A.map_add ⟨((x : U) : E), x.property⟩ ⟨((y : U) : E), y.property⟩)
       map_smul' := fun c x => by
         apply Subtype.ext
         exact congrArg (fun z : A.domain => (A z : E)) (Subtype.ext rfl) |>.trans
-          (A.map_smul c ⟨((x : U) : E), x.2⟩) }
+          (A.map_smul c ⟨((x : U) : E), x.property⟩) }
 
 /-- Adding a bounded operator to a partial map, on the same domain. -/
 noncomputable def addBounded (A : E →ₗ.[𝕜] E) (V : E →L[𝕜] E) : E →ₗ.[𝕜] E where

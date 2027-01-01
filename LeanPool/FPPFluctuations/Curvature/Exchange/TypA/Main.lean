@@ -177,15 +177,8 @@ abbrev TypicalFirstMomentInput : Prop :=
         C * ((k : ℝ) ^ 20) ^ ε
 
 open Classical in
-/-- The mass bound of Proposition x:typical, conditional on the good-marks, window and
-first-moment estimates. The constants follow the schedule in pl:5000–5004. -/
-theorem typical_mass_of_useful_of_inputs
-    (h_marks_good : TypicalGoodMarksInput)
-    (h_marks_window : TypicalWindowInput)
-    (h_mass_bound_of_useful : TypicalFirstMomentInput)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+/-- The conclusion of `typical_mass_of_useful_of_inputs`. -/
+private abbrev TypicalMassOfUsefulOfInputsConclusion (F : Measure ℝ≥0) (μ : PtNorm 1) : Prop :=
     ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →
     ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
@@ -217,7 +210,17 @@ theorem typical_mass_of_useful_of_inputs
             ξ ξ' b h η pstar CT (Sstar r) r o ō (Test o ō r) (T o ō r) (E o ō r)) →
         exchangeMass F μ t k h₀ B₀ pr (fun o ō => (TypicalSet F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z
         Cpl Bpl D₁ D₀ D ξ ξ' b h B pstar o ō (Test o ō) (T o ō))ᶜ.indicator 1) ≤
-          ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-cU)) := by
+          ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-cU))
+
+open Classical in
+/-- The proof of `typical_mass_of_useful_of_inputs`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem typical_mass_of_useful_of_inputs_core (h_marks_good : TypicalGoodMarksInput)
+    (h_marks_window : TypicalWindowInput) (h_mass_bound_of_useful : TypicalFirstMomentInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    TypicalMassOfUsefulOfInputsConclusion F μ := by
+  unfold TypicalMassOfUsefulOfInputsConclusion
   obtain ⟨c₁, uStar, hc₁, huStar, huStar', hInterval⟩ := intervalZ_tail_and_freq F hU P hP μ hμ
   obtain ⟨εW, hεW, hWindow⟩ := h_marks_window F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
   obtain ⟨εC, hεC, hCenter⟩ := typA_center_simultaneous F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
@@ -408,5 +411,50 @@ theorem typical_mass_of_useful_of_inputs
     (hWindowError k (by omega)) htestA htestB hmass
     (by simpa only [Nat.cast_pow, Int.cast_natCast] using hwindow) hoptions hcenter hA
     (hWeight k (by omega) t ht h₀ pr) hShellProb hTestProb hGuardProb
+
+open Classical in
+/-- The mass bound of Proposition x:typical, conditional on the good-marks, window and
+first-moment estimates. The constants follow the schedule in pl:5000–5004. -/
+theorem typical_mass_of_useful_of_inputs
+    (h_marks_good : TypicalGoodMarksInput)
+    (h_marks_window : TypicalWindowInput)
+    (h_mass_bound_of_useful : TypicalFirstMomentInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+    ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∃ h₁ : ℝ, 0 < h₁ ∧ h₁ ≤ 1 / 10000 ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ →
+    ∃ B₀bar : ℝ, 0 < B₀bar ∧ ∀ B₀ : ℝ, B₀bar ≤ B₀ →
+    ∃ Z : ℝ, 1 ≤ Z ∧ ∃ Cpl Bpl D₁ : ℝ, 0 < Cpl ∧ 0 < Bpl ∧ 1 ≤ D₁ ∧
+    ∀ D₀ D : ℝ, D₁ ≤ D₀ → D₀ + 2 ≤ D → ∃ ξ : ℝ, 0 < ξ ∧ ξ ≤ 1 ∧ ∀ b : ℝ, 0 < b → b < 1 / 4 →
+    ∃ ξ' : ℝ, 0 < ξ' ∧ ξ' ≤ 1 ∧ ∃ hbar : ℝ, 0 < hbar ∧ ∀ h : ℝ, 0 < h → h ≤ hbar → h < 1 / 16 →
+    ∃ η : ℝ, 0 < η ∧ ∀ (pstar : ℝ) (CT : ℝ≥0∞), 0 < pstar → CT ≠ ⊤ → ∃ B₁ : ℕ, 1 ≤ B₁ ∧
+    ∀ B : ℕ, B₁ ≤ B →
+    ∃ cU C : ℝ, 0 < cU ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀
+    pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∀ (Test : Site → Site → ℕ → Set PairSample)
+        (T : (o ō : Site) → (r : ℕ) → LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
+          (pairRegion (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t) o))
+            (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
+        (E : Site → Site → ℕ → Set (PairSample × Fresh)) (Sstar : ℕ → ℝ),
+        (∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^
+        19) (respShift μ k t) (respLayers (h₀ / 100) k),
+          ∀ r ∈ markRadii h₀ k, IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D
+            ξ ξ' b h η pstar CT (Sstar r) r o ō (Test o ō r) (T o ō r) (E o ō r)) →
+        exchangeMass F μ t k h₀ B₀ pr (fun o ō => (TypicalSet F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z
+        Cpl Bpl D₁ D₀ D ξ ξ' b h B pstar o ō (Test o ō) (T o ō))ᶜ.indicator 1) ≤
+          ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-cU)) :=
+  typical_mass_of_useful_of_inputs_core h_marks_good h_marks_window h_mass_bound_of_useful F hU P
+    hP μ hμ
 
 end FPPCurvature

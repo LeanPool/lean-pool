@@ -230,7 +230,7 @@ theorem degree_shift_lt (d e : ℕ) (i : Fin (d + 1))
   intro n hn
   rw [Polynomial.coeff_X_pow_mul']
   split_ifs with h
-  · have hp := Polynomial.mem_degreeLT.mp p.2
+  · have hp := Polynomial.mem_degreeLT.mp p.property
     rw [Polynomial.degree_lt_iff_coeff_zero] at hp
     exact hp (n - i.val) (by have hi := i.isLt; omega)
   · rfl
@@ -371,7 +371,7 @@ theorem sourceTensor_coordinate_change (d e : ℕ) :
       have hsum := congrArg (fun p => (DeterminantBasis.basis K (d + e)).repr
           (boundedMultiply K d e i p) k)
         ((originalBasis K e).sum_repr (DeterminantBasis.basis K e j))
-      simpa only [map_sum, map_smul, Finset.sum_apply', Finsupp.smul_apply,
+      simpa only [map_sum, map_smul, sum_apply, smul_apply,
         smul_eq_mul] using hsum
     _ = adaptedTensor K d e i j k := boundedMultiply_adapted_coordinates d e i j k
 

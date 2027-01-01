@@ -158,11 +158,11 @@ theorem verticalLine_pointAt_appendPoint
       simp
     simpa [AxisParallelLine.pointAt, appendPoint, lastCoord,
       Nat.lt_irrefl] using congrArg Fin.val hzero
-  · have him : i.1 < params.m := by
-      have hi_lt : i.1 < params.m + 1 := by simpa [Parameters.next] using i.2
-      by_cases hlt : i.1 < params.m
+  · have him : i.val < params.m := by
+      have hi_lt : i.val < params.m + 1 := by simpa [Parameters.next] using i.isLt
+      by_cases hlt : i.val < params.m
       · exact hlt
-      · have hi_eq : i.1 = params.m := by omega
+      · have hi_eq : i.val = params.m := by omega
         have hi_last : i = lastCoord params := by
           apply Fin.ext
           simp [lastCoord, hi_eq]

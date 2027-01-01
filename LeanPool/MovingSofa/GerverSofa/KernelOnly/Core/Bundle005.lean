@@ -9,6 +9,7 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle004
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle003
 
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
+import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.RoundedJacobianRows
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
 import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 /-!
@@ -4075,6 +4076,17 @@ theorem jacobianCache_eq :
       qTarget) (Iff.of_eq (congrArg (fun matrix => intervalMatrixRowBound matrix i < qTarget)
         (SparseRowReplay.preconditioned_eq fullY jacobianCache)))
 
+-- Round before summing the products, so the row checks avoid large rational sums.
+@[instance_reducible] private def decideRoundedRow (i : Fin 22) :
+    Decidable (intervalMatrixRowBound (preconditionedJacobian fullY jacobianCache) i < qTarget) :=
+  if checked : GridRow.row 1000000 fullY jacobianCache i < 10000 then
+    isTrue (by
+      apply GridRow.row_sound 1000000 (by decide)
+      have threshold : (1000000 : ℚ) * qTarget = 10000 := by norm_num [qTarget]
+      rw [Int.cast_ofNat, threshold]
+      exact_mod_cast checked)
+  else decideSparseRow i
+
 end GerverSofa.PartALeanCert
 
 end
@@ -4223,7 +4235,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_0_lt :
     intervalMatrixRowBound fullPJ (0 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4336,7 +4348,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_1_lt :
     intervalMatrixRowBound fullPJ (1 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4449,7 +4461,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_2_lt :
     intervalMatrixRowBound fullPJ (2 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4562,7 +4574,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_3_lt :
     intervalMatrixRowBound fullPJ (3 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4675,7 +4687,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_4_lt :
     intervalMatrixRowBound fullPJ (4 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4788,7 +4800,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_5_lt :
     intervalMatrixRowBound fullPJ (5 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4939,7 +4951,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_6_lt :
     intervalMatrixRowBound fullPJ (6 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5052,7 +5064,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_7_lt :
     intervalMatrixRowBound fullPJ (7 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5165,7 +5177,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_8_lt :
     intervalMatrixRowBound fullPJ (8 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5278,7 +5290,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_9_lt :
     intervalMatrixRowBound fullPJ (9 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5391,7 +5403,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_10_lt :
     intervalMatrixRowBound fullPJ (10 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5542,7 +5554,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_11_lt :
     intervalMatrixRowBound fullPJ (11 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5655,7 +5667,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_12_lt :
     intervalMatrixRowBound fullPJ (12 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5768,7 +5780,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_13_lt :
     intervalMatrixRowBound fullPJ (13 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5881,7 +5893,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_14_lt :
     intervalMatrixRowBound fullPJ (14 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5994,7 +6006,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_15_lt :
     intervalMatrixRowBound fullPJ (15 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6145,7 +6157,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_16_lt :
     intervalMatrixRowBound fullPJ (16 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6258,7 +6270,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_17_lt :
     intervalMatrixRowBound fullPJ (17 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6371,7 +6383,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_18_lt :
     intervalMatrixRowBound fullPJ (18 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6484,7 +6496,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_19_lt :
     intervalMatrixRowBound fullPJ (19 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6597,7 +6609,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_20_lt :
     intervalMatrixRowBound fullPJ (20 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6710,7 +6722,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_21_lt :
     intervalMatrixRowBound fullPJ (21 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -7891,7 +7903,7 @@ def scaledResidualExprList : List Expr :=
 
 /-- Select one of the two scaled residual expressions for the angle system. -/
 def scaledResidualExpr (i : Fin 2) : Expr :=
-  scaledResidualExprList.getD i.1 (ec 0)
+  scaledResidualExprList.getD i.val (ec 0)
 
 /-- Both ASTs belong to LeanCert's fully proved core and AD fragment. -/
 theorem scaledResidualExpr_supported :
@@ -9482,7 +9494,7 @@ def nodeTime (i : Nat) : ℝ := (nodeCoeff i : ℝ) * Real.pi
 
 /-- Physical closed cell. -/
 def cellSet (i : Cell) : Set ℝ :=
-  Set.Icc (nodeTime i.1) (nodeTime (i.1 + 1))
+  Set.Icc (nodeTime i.val) (nodeTime (i.val + 1))
 
 /-- Semantic containment in a planar interval box. -/
 def PointContains (z : RatInterval × RatInterval) (p : Point) : Prop :=
@@ -9645,17 +9657,17 @@ theorem nodeTime_mono {i j : Nat} (hij : i ≤ j) :
   exact div_le_div_of_nonneg_right hijR (by norm_num)
 
 theorem cellTimeInterval_contains_start (i : Cell) :
-    Contains (cellTimeInterval i) (nodeTime i.1) := by
+    Contains (cellTimeInterval i) (nodeTime i.val) := by
   apply contains_intervalHull_left
   simpa [nodeTime, nodeCoeff, ExactReplay.scale] using
-    (RatInterval.contains_scale (a := nodeCoeff i.1)
+    (RatInterval.contains_scale (a := nodeCoeff i.val)
       ExactReplay.piI_contains_pi)
 
 theorem cellTimeInterval_contains_end (i : Cell) :
-    Contains (cellTimeInterval i) (nodeTime (i.1 + 1)) := by
+    Contains (cellTimeInterval i) (nodeTime (i.val + 1)) := by
   apply contains_intervalHull_right
   simpa [nodeTime, nodeCoeff, ExactReplay.scale] using
-    (RatInterval.contains_scale (a := nodeCoeff (i.1 + 1))
+    (RatInterval.contains_scale (a := nodeCoeff (i.val + 1))
       ExactReplay.piI_contains_pi)
 
 theorem cellTimeInterval_contains {i : Cell} {t : ℝ}
@@ -9666,7 +9678,7 @@ theorem cellTimeInterval_contains {i : Cell} {t : ℝ}
 /-! ## The Part A root is enclosed coordinatewise -/
 
 theorem root_coord_contains (k : Fin 22) :
-    Contains (ExactReplay.getI ExactReplay.fullInputBox k.1)
+    Contains (ExactReplay.getI ExactReplay.fullInputBox k.val)
       (PartALeanCert.fullRoot k) := by
   exact ((Romik.inputBox_exact PartALeanCert.fullRoot).1
     PartALeanCert.fullRoot_mem).2 k
@@ -10116,171 +10128,171 @@ private theorem tau_lt_node63 :
   linarith
 
 private theorem phase1_cell {i : Cell} {t : ℝ}
-    (ht : t ∈ cellSet i) (hphase : t ≤ params.phi) : i.1 ≤ 1 := by
+    (ht : t ∈ cellSet i) (hphase : t ≤ params.phi) : i.val ≤ 1 := by
   by_contra hnot
-  have hi : 2 ≤ i.1 := by omega
-  have h2i : nodeTime 2 ≤ nodeTime i.1 := nodeTime_mono hi
+  have hi : 2 ≤ i.val := by omega
+  have h2i : nodeTime 2 ≤ nodeTime i.val := nodeTime_mono hi
   linarith [phi_lt_node2, ht.1]
 
 private theorem phase2_cell {i : Cell} {t : ℝ}
     (ht : t ∈ cellSet i) (hlo : params.phi < t)
-    (hhi : t ≤ params.theta) : 1 ≤ i.1 ∧ i.1 ≤ 27 := by
+    (hhi : t ≤ params.theta) : 1 ≤ i.val ∧ i.val ≤ 27 := by
   constructor
   · by_contra hnot
-    have hi0 : i.1 = 0 := by omega
+    have hi0 : i.val = 0 := by omega
     have hend : t ≤ nodeTime 1 := by simpa [cellSet, hi0] using ht.2
     linarith [node1_lt_phi]
   · by_contra hnot
-    have hi : 28 ≤ i.1 := by omega
-    have h28i : nodeTime 28 ≤ nodeTime i.1 := nodeTime_mono hi
+    have hi : 28 ≤ i.val := by omega
+    have h28i : nodeTime 28 ≤ nodeTime i.val := nodeTime_mono hi
     linarith [theta_lt_node28, ht.1]
 
 private theorem phase3_cell {i : Cell} {t : ℝ}
     (ht : t ∈ cellSet i) (hlo : params.theta < t)
     (hhi : t ≤ Real.pi / 2 - params.theta) :
-    27 ≤ i.1 ∧ i.1 ≤ 36 := by
+    27 ≤ i.val ∧ i.val ≤ 36 := by
   constructor
   · by_contra hnot
-    have hi : i.1 + 1 ≤ 27 := by omega
-    have hend : nodeTime (i.1 + 1) ≤ nodeTime 27 := nodeTime_mono hi
+    have hi : i.val + 1 ≤ 27 := by omega
+    have hend : nodeTime (i.val + 1) ≤ nodeTime 27 := nodeTime_mono hi
     linarith [node27_lt_theta, ht.2]
   · by_contra hnot
-    have hi : 37 ≤ i.1 := by omega
-    have h37i : nodeTime 37 ≤ nodeTime i.1 := nodeTime_mono hi
+    have hi : 37 ≤ i.val := by omega
+    have h37i : nodeTime 37 ≤ nodeTime i.val := nodeTime_mono hi
     linarith [eta_lt_node37, ht.1]
 
 private theorem phase4_cell {i : Cell} {t : ℝ}
     (ht : t ∈ cellSet i)
     (hlo : Real.pi / 2 - params.theta < t)
     (hhi : t ≤ Real.pi / 2 - params.phi) :
-    36 ≤ i.1 ∧ i.1 ≤ 62 := by
+    36 ≤ i.val ∧ i.val ≤ 62 := by
   constructor
   · by_contra hnot
-    have hi : i.1 + 1 ≤ 36 := by omega
-    have hend : nodeTime (i.1 + 1) ≤ nodeTime 36 := nodeTime_mono hi
+    have hi : i.val + 1 ≤ 36 := by omega
+    have hend : nodeTime (i.val + 1) ≤ nodeTime 36 := nodeTime_mono hi
     linarith [node36_lt_eta, ht.2]
   · by_contra hnot
-    have hi : 63 ≤ i.1 := by omega
-    have h63i : nodeTime 63 ≤ nodeTime i.1 := nodeTime_mono hi
+    have hi : 63 ≤ i.val := by omega
+    have h63i : nodeTime 63 ≤ nodeTime i.val := nodeTime_mono hi
     linarith [tau_lt_node63, ht.1]
 
 private theorem phase5_cell {i : Cell} {t : ℝ}
     (ht : t ∈ cellSet i)
-    (hlo : Real.pi / 2 - params.phi < t) : 62 ≤ i.1 := by
+    (hlo : Real.pi / 2 - params.phi < t) : 62 ≤ i.val := by
   by_contra hnot
-  have hi : i.1 + 1 ≤ 62 := by omega
-  have hend : nodeTime (i.1 + 1) ≤ nodeTime 62 := nodeTime_mono hi
+  have hi : i.val + 1 ≤ 62 := by omega
+  have hend : nodeTime (i.val + 1) ≤ nodeTime 62 := nodeTime_mono hi
   linarith [node62_lt_tau, ht.2]
 
 /-! ## Every literal path branch is contained in the selected cell hull -/
 
 private theorem cellPath_contains_piece1 {i : Cell} {t : ℝ}
     (htCell : t ∈ cellSet i) (htPhys : t ∈ physicalInterval)
-    (hi : i.1 ≤ 1) :
+    (hi : i.val ≤ 1) :
     PointContains (cellPathInterval i) (Romik.path1 params t) := by
   have h := cellPiece1_contains htCell htPhys
-  by_cases h0 : i.1 = 0
+  by_cases h0 : i.val = 0
   · simpa [cellPathInterval, h0] using h
-  · have h1 : i.1 = 1 := by omega
+  · have h1 : i.val = 1 := by omega
     simpa [cellPathInterval, h0, h1] using pointContains_hull_left h
 
 private theorem cellPath_contains_piece2 {i : Cell} {t : ℝ}
     (htCell : t ∈ cellSet i) (htPhys : t ∈ physicalInterval)
-    (hi : 1 ≤ i.1 ∧ i.1 ≤ 27) :
+    (hi : 1 ≤ i.val ∧ i.val ≤ 27) :
     PointContains (cellPathInterval i) (Romik.path2 params t) := by
   have h := cellPiece2_contains htCell htPhys
-  by_cases h1 : i.1 = 1
-  · have h0 : i.1 ≠ 0 := by omega
+  by_cases h1 : i.val = 1
+  · have h0 : i.val ≠ 0 := by omega
     simpa [cellPathInterval, h0, h1] using pointContains_hull_right h
-  by_cases h27 : i.1 = 27
-  · have h0 : i.1 ≠ 0 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
+  by_cases h27 : i.val = 27
+  · have h0 : i.val ≠ 0 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27] using pointContains_hull_left h
-  · have h0 : i.1 ≠ 0 := by omega
-    have h26 : i.1 ≤ 26 := by omega
+  · have h0 : i.val ≠ 0 := by omega
+    have h26 : i.val ≤ 26 := by omega
     simpa [cellPathInterval, h0, h1, h26] using h
 
 private theorem cellPath_contains_piece3 {i : Cell} {t : ℝ}
     (htCell : t ∈ cellSet i) (htPhys : t ∈ physicalInterval)
-    (hi : 27 ≤ i.1 ∧ i.1 ≤ 36) :
+    (hi : 27 ≤ i.val ∧ i.val ≤ 36) :
     PointContains (cellPathInterval i) (Romik.path3 params t) := by
   have h := cellPiece3_contains htCell htPhys
-  by_cases h27 : i.1 = 27
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
+  by_cases h27 : i.val = 27
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27] using pointContains_hull_right h
-  by_cases h36 : i.1 = 36
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27n : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
+  by_cases h36 : i.val = 36
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27n : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27n, h35, h36] using
       pointContains_hull_left h
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27n : i.1 ≠ 27 := by omega
-    have h35 : i.1 ≤ 35 := by omega
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27n : i.val ≠ 27 := by omega
+    have h35 : i.val ≤ 35 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27n, h35] using h
 
 private theorem cellPath_contains_piece4 {i : Cell} {t : ℝ}
     (htCell : t ∈ cellSet i) (htPhys : t ∈ physicalInterval)
-    (hi : 36 ≤ i.1 ∧ i.1 ≤ 62) :
+    (hi : 36 ≤ i.val ∧ i.val ≤ 62) :
     PointContains (cellPathInterval i) (Romik.path4 params t) := by
   have h := cellPiece4_contains htCell htPhys
-  by_cases h36 : i.1 = 36
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27 : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
+  by_cases h36 : i.val = 36
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27 : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27, h35, h36] using
       pointContains_hull_right h
-  by_cases h62 : i.1 = 62
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27 : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
-    have h36n : i.1 ≠ 36 := by omega
-    have h61 : ¬ i.1 ≤ 61 := by omega
+  by_cases h62 : i.val = 62
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27 : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
+    have h36n : i.val ≠ 36 := by omega
+    have h61 : ¬ i.val ≤ 61 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27, h35, h36n, h61, h62] using
       pointContains_hull_left h
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27 : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
-    have h36n : i.1 ≠ 36 := by omega
-    have h61 : i.1 ≤ 61 := by omega
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27 : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
+    have h36n : i.val ≠ 36 := by omega
+    have h61 : i.val ≤ 61 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27, h35, h36n, h61] using h
 
 private theorem cellPath_contains_piece5 {i : Cell} {t : ℝ}
     (htCell : t ∈ cellSet i) (htPhys : t ∈ physicalInterval)
-    (hi : 62 ≤ i.1) :
+    (hi : 62 ≤ i.val) :
     PointContains (cellPathInterval i) (Romik.path5 params t) := by
   have h := cellPiece5_contains htCell htPhys
-  by_cases h62 : i.1 = 62
-  · have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27 : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
-    have h36 : i.1 ≠ 36 := by omega
-    have h61 : ¬ i.1 ≤ 61 := by omega
+  by_cases h62 : i.val = 62
+  · have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27 : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
+    have h36 : i.val ≠ 36 := by omega
+    have h61 : ¬ i.val ≤ 61 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27, h35, h36, h61, h62] using
       pointContains_hull_right h
-  · have h63 : i.1 = 63 := by omega
-    have h0 : i.1 ≠ 0 := by omega
-    have h1 : i.1 ≠ 1 := by omega
-    have h26 : ¬ i.1 ≤ 26 := by omega
-    have h27 : i.1 ≠ 27 := by omega
-    have h35 : ¬ i.1 ≤ 35 := by omega
-    have h36 : i.1 ≠ 36 := by omega
-    have h61 : ¬ i.1 ≤ 61 := by omega
-    have h62n : i.1 ≠ 62 := by omega
+  · have h63 : i.val = 63 := by omega
+    have h0 : i.val ≠ 0 := by omega
+    have h1 : i.val ≠ 1 := by omega
+    have h26 : ¬ i.val ≤ 26 := by omega
+    have h27 : i.val ≠ 27 := by omega
+    have h35 : ¬ i.val ≤ 35 := by omega
+    have h36 : i.val ≠ 36 := by omega
+    have h61 : ¬ i.val ≤ 61 := by omega
+    have h62n : i.val ≠ 62 := by omega
     simpa [cellPathInterval, h0, h1, h26, h27, h35, h36, h61, h62n,
       h63] using h
 

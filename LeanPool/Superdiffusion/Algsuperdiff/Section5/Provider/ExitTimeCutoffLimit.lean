@@ -84,14 +84,14 @@ theorem tendsto_l2_exitTime_cutoff (M : ABKModel d)
     (omega : Field.FullSample d M.gamma) (y : Vec d) (n : ℤ) (i : Fin d)
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     (hu : ∀ L : ℤ, IsDirichletSolutionAt
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) y n (u L) (linearAxisDatum i))
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) y n (u L) (linearAxisDatum i))
     (hv : IsDirichletSolutionAt (Field.streamCoefficient M.nu omega) y n v
       (linearAxisDatum i)) :
     Tendsto (fun L : ℤ => Real.sqrt
         (∫ x in cubeSetAt y n, ((u L).toFun x - v.toFun x) ^ (2 : ℕ) ∂volume))
       atTop (𝓝 0) := by
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
-  obtain ⟨C, hC⟩ := Field.fullTailGood_sharp omega.2
+  obtain ⟨C, hC⟩ := Field.fullTailGood_sharp omega.property
   obtain ⟨ell, hell⟩ := exists_cubeSetAt_subset_openCubeSet y n
   have hgamma : M.gamma < 1 := by
     have := M.shellPrefix.gamma_le_quarter
@@ -116,12 +116,12 @@ theorem exit_time_bounds_on_good_cube_stream (d : ℕ) (hdim : 2 ≤ d) (cstar :
       ∀ n : ℤ,
       ∀ (y : Vec d) (i : Fin d),
       ∀ omega : Field.FullSample d M.gamma,
-        omega.1 ∈ qEvent M Creg Cev n y ep →
+        omega.val ∈ qEvent M Creg Cev n y ep →
       ∀ (u : ℤ → H1Function (cubeSetAt y n)) (uRep : ℤ → Vec d → ℝ)
         (v : H1Function (cubeSetAt y n)) (vRep : Vec d → ℝ)
         (w : H1Function (cubeSetAt y n)) (wRep : Vec d → ℝ),
         (∀ L : ℤ, IsDirichletSolutionAt
-          ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) y n (u L)
+          ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) y n (u L)
             (linearAxisDatum i)) →
         (∀ L : ℤ, IsCubeRepresentative y n (u L) (uRep L)) →
         IsDirichletSolutionAt (fun _ => (Annealed.sigmaBar M n : ℝ) • (1 : Mat d)) y n v
@@ -147,7 +147,7 @@ theorem exit_time_bounds_on_good_cube_stream (d : ℕ) (hdim : 2 ≤ d) (cstar :
     refine le_on_open_subset_of_tendsto_l2 (isOpen_cubeSetAt y n) (subset_refl _)
       huRep hwRep ?_ hlim hx
     refine Filter.eventually_atTop.2 ⟨n, fun L hL z hz => ?_⟩
-    have hbound := (hmain M hcs hgam ep hep n y i omega.1 homega L hL (u L) v
+    have hbound := (hmain M hcs hgam ep hep n y i omega.val homega L hL (u L) v
       (uRep L) vRep (fun t => ENNReal.ofReal (uRep L t)) (hu L) hv (huRep L) hvRep
       (fun _ _ => rfl)).1 z hz
     exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hCpos.le hTpos.le)).1 hbound
@@ -155,7 +155,7 @@ theorem exit_time_bounds_on_good_cube_stream (d : ℕ) (hdim : 2 ≤ d) (cstar :
     refine ge_on_open_subset_of_tendsto_l2 (isOpen_cubeSetAt y (n - 1)) hsubcube
       huRep hwRep ?_ hlim hx
     refine Filter.eventually_atTop.2 ⟨n, fun L hL z hz => ?_⟩
-    have hbound := (hmain M hcs hgam ep hep n y i omega.1 homega L hL (u L) v
+    have hbound := (hmain M hcs hgam ep hep n y i omega.val homega L hL (u L) v
       (uRep L) vRep (fun t => ENNReal.ofReal (uRep L t)) (hu L) hv (huRep L) hvRep
       (fun _ _ => rfl)).2 hepc z hz
     by_contra hcon

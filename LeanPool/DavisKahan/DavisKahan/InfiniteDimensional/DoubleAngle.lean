@@ -291,12 +291,12 @@ private theorem spectrum_restrict_reflection_conjugate
   have hΦmem : ∀ x : ↥U,
       ((V.reflectionOperator : E →L[𝕜] E) ∘L U.subtypeL) x ∈
         reflectedSubspace V U := fun x =>
-    Submodule.mem_map.mpr ⟨(x : E), x.2, rfl⟩
+    Submodule.mem_map.mpr ⟨(x : E), x.property, rfl⟩
   have hΨmem : ∀ y : ↥(reflectedSubspace V U),
       ((V.reflectionOperator : E →L[𝕜] E) ∘L
         (reflectedSubspace V U).subtypeL) y ∈ U := by
     intro y
-    obtain ⟨u, hu, huy⟩ := Submodule.mem_map.mp y.2
+    obtain ⟨u, hu, huy⟩ := Submodule.mem_map.mp y.property
     have hval : ((V.reflectionOperator : E →L[𝕜] E) ∘L
         (reflectedSubspace V U).subtypeL) y = u := by
       change V.reflectionOperator (y : E) = u

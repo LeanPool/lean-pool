@@ -83,7 +83,7 @@ theorem exists_lattice_of_free [Nontrivial A] (P : Type v) [AddCommGroup P] [Mod
     have := hli (fun i => algebraMap A[X] L (c i * σ)) h0 i
     rw [← map_zero (algebraMap A[X] L)] at this
     exact (mul_right_mem_nonZeroDivisors_eq_zero_iff
-      (monicSubmonoid_le_nonZeroDivisors σ.2)).mp (hinjL this)
+      (monicSubmonoid_le_nonZeroDivisors σ.property)).mp (hinjL this)
   have hpt : ∀ p, ∃ u : S, (u : A[X]) • p ∈ LinearMap.range F := by
     intro p
     obtain ⟨τ, hτ⟩ := IsLocalization.exist_integer_multiples S Finset.univ (b.repr (μ p))
@@ -100,7 +100,7 @@ theorem exists_lattice_of_free [Nontrivial A] (P : Type v) [AddCommGroup P] [Mod
       Submonoid.coe_mul, ← mul_assoc]
   obtain ⟨k, g, hg⟩ := Module.Finite.exists_fin (R := A[X]) (M := P)
   choose u hu using fun j => hpt (g j)
-  refine ⟨n, F, ∏ j, (u j : A[X]), hinj, monic_prod_of_monic _ _ fun j _ => (u j).2, ?_⟩
+  refine ⟨n, F, ∏ j, (u j : A[X]), hinj, monic_prod_of_monic _ _ fun j _ => (u j).property, ?_⟩
   intro p
   have hle : Submodule.span A[X] (Set.range g) ≤
       (LinearMap.range F).comap ((∏ j, (u j : A[X])) • LinearMap.id) := by

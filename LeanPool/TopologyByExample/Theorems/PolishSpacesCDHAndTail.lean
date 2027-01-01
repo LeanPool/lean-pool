@@ -630,7 +630,7 @@ theorem plane_countableDenseHomogeneous : CountableDenseHomogeneousSpace (ℝ ×
 private def openRightHalfCircle : Set Circle := {z : Circle | 0 < (z : ℂ).re}
 
 private lemma isOpen_openRightHalfCircle : IsOpen openRightHalfCircle :=
-  isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtype_val)
+  isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtypeVal)
 
 /-- Homeomorphism between `Ioo (-1 : ℝ) 1` and the open right half-circle sending `0` to `1`. -/
 private def openRightHalfCircleHomeomorph :
@@ -674,11 +674,11 @@ private def openRightHalfCircleHomeomorph :
     continuous_toFun := by
       refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
       have hre : Continuous (fun y : Ioo (-1 : ℝ) 1 ↦ Real.sqrt (1 - (y : ℝ) ^ 2)) :=
-        Real.continuous_sqrt.comp (continuous_const.sub (continuous_subtype_val.pow 2))
+        Real.continuous_sqrt.comp (continuous_const.sub (continuous_subtypeVal.pow 2))
       exact (Complex.equivRealProdCLM.symm.continuous.comp
-        (hre.prodMk continuous_subtype_val)).congr fun y ↦ Complex.ext (by simp) (by simp)
+        (hre.prodMk continuous_subtypeVal)).congr fun y ↦ Complex.ext (by simp) (by simp)
     continuous_invFun := continuous_induced_rng.2
-      (Complex.continuous_im.comp (continuous_subtype_val.comp continuous_subtype_val)) }
+      (Complex.continuous_im.comp (continuous_subtypeVal.comp continuous_subtypeVal)) }
 
 /-- Glue a map that is continuous on an open set `W` and equals the identity outside a closed
 subset `K ⊆ W` into a globally continuous map. -/
@@ -721,9 +721,9 @@ private lemma continuousOn_torusChart :
       (Ioo (-1 : ℝ) 1 × Ioo (-1 : ℝ) 1) :=
     fun q ↦ (⟨q.val.1, q.property.1⟩, ⟨q.val.2, q.property.2⟩)
   have heDom : Continuous eDom :=
-    ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
-  refine (continuous_subtype_val.comp (torusChartHomeomorph.continuous.comp heDom)).congr fun q ↦ ?_
+    ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
+  refine (continuous_subtypeVal.comp (torusChartHomeomorph.continuous.comp heDom)).congr fun q ↦ ?_
   change (torusChartHomeomorph (eDom q)).val = torusChart q.val
   dsimp only [torusChart, eDom]
   rw [dite_eq_left ⟨q.property.1, q.property.2⟩]
@@ -762,7 +762,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
   have h1W : ((1, 1) : Circle × Circle) ∈ W := by
     rw [← hΦ0]; exact (Φ zeroPt).property
   have hU₀W : IsOpen (Φ ⁻¹' (Subtype.val ⁻¹' (U₀ ∩ W))) :=
-    ((hU₀o.inter hWo).preimage continuous_subtype_val).preimage Φ.continuous
+    ((hU₀o.inter hWo).preimage continuous_subtypeVal).preimage Φ.continuous
   have h0in : zeroPt ∈ Φ ⁻¹' (Subtype.val ⁻¹' (U₀ ∩ W)) := by
     change (Φ zeroPt).val ∈ U₀ ∩ W
     rw [hΦ0]
@@ -794,7 +794,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
     exact (hr₀ hdist).1
   let V_box : Set (Ioo (-1 : ℝ) 1 × Ioo (-1 : ℝ) 1) := Metric.ball zeroPt (r / 2)
   let V₀ : Set (Circle × Circle) := Subtype.val '' (Φ '' V_box)
-  have hV₀o : IsOpen V₀ := hWo.isOpenMap_subtype_val _ (Φ.isOpenMap _ Metric.isOpen_ball)
+  have hV₀o : IsOpen V₀ := hWo.isOpenMap_subtypeVal _ (Φ.isOpenMap _ Metric.isOpen_ball)
   have h1V₀ : ((1, 1) : Circle × Circle) ∈ V₀ :=
     ⟨Φ zeroPt, ⟨zeroPt, Metric.mem_ball_self (half_pos hrpos), rfl⟩, hΦ0⟩
   have hV₀_sub : V₀ ⊆ U₀ := by
@@ -900,8 +900,8 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
     calc h₀Inv z = h₀Inv (h₀Fun z) := by rw [hsupp_K z hzK]
       _ = z := hleft0 z
   have hinc_cont : Continuous inc :=
-    (continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)
   have hcontW_fwd : ContinuousOn h₀Fun W := by
     rw [continuousOn_iff_continuous_domRestrict]
     have h1 : Continuous (fun z : W ↦ hE (inc (Φ.symm z))) :=
@@ -1405,10 +1405,10 @@ private lemma continuous_inCube : Continuous inCube :=
   (continuous_const.prodMk continuous_id).subtype_mk _
 
 private lemma continuous_retTail : Continuous retTail :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 private lemma continuous_retCube : Continuous retCube :=
-  continuous_snd.comp continuous_subtype_val
+  continuous_snd.comp continuous_subtypeVal
 
 /-- `HilbertCubeWithTail` is compact. -/
 theorem compactSpace : CompactSpace HilbertCubeWithTail :=
@@ -1456,10 +1456,10 @@ theorem contractibleSpace : ContractibleSpace HilbertCubeWithTail := by
     continuous_toFun := by
       refine Continuous.subtype_mk ?_ _
       refine ((unitInterval.continuous_symm.comp continuous_fst).mul
-        (continuous_fst.comp (continuous_subtype_val.comp continuous_snd))).prodMk ?_
+        (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd))).prodMk ?_
       exact continuous_pi fun n ↦ (unitInterval.continuous_symm.comp continuous_fst).mul
         ((continuous_apply n).comp
-          (continuous_snd.comp (continuous_subtype_val.comp continuous_snd)))
+          (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)))
     map_zero_left := fun p ↦ by
       apply Subtype.ext
       apply Prod.ext
@@ -1851,9 +1851,9 @@ private lemma mem_cutPoints_inTail {t : unitInterval} (ht1 : t ≠ 1) :
     let U : Set HilbertCubeWithTail := {q | (q.val.1 : ℝ) < (t : ℝ)}
     let V : Set HilbertCubeWithTail := {q | (t : ℝ) < (q.val.1 : ℝ)}
     have hUo : IsOpen U :=
-      isOpen_lt (continuous_subtype_val.comp continuous_retTail) continuous_const
+      isOpen_lt (continuous_subtypeVal.comp continuous_retTail) continuous_const
     have hVo : IsOpen V :=
-      isOpen_lt continuous_const (continuous_subtype_val.comp continuous_retTail)
+      isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_retTail)
     have hcov : ({inTail t}ᶜ : Set HilbertCubeWithTail) ⊆ U ∪ V := by
       intro q hq
       rcases lt_trichotomy (q.val.1 : ℝ) (t : ℝ) with h | h | h

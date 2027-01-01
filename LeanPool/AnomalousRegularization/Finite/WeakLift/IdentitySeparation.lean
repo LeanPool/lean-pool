@@ -53,7 +53,7 @@ theorem weak_lift_iteration_from : WeakLiftIterationFromStatement := by
       ∃ (g : CompIn (stage (m + n)).comps → Vec 2 → ℝ)
         (r : Representation (CompSpace (stage (m + n)).comps)),
         IsRepresentationAt (D.eps (m + n)) (K n) r ∧
-        r.value = compField (fun v => weakMass D N J η v.1) (fun x v => g v x) ∧
+        r.value = compField (fun v => weakMass D N J η v.val) (fun x v => g v x) ∧
         W (m + n) t g = W m t g₀ ∧
         representedSize s (K n) (D.eps (m + n)) r ≤
           (ENNReal.ofReal Cstep) ^ n * representedSize s (K₀ + 3) (D.eps m) r₀ := by
@@ -65,7 +65,7 @@ theorem weak_lift_iteration_from : WeakLiftIterationFromStatement := by
         (show ∃ (g : CompIn (stage m).comps → Vec 2 → ℝ)
           (r : Representation (CompSpace (stage m).comps)),
           IsRepresentationAt (D.eps m) (K₀ + 3) r ∧
-          r.value = compField (fun v => weakMass D N J η v.1) (fun x v => g v x) ∧
+          r.value = compField (fun v => weakMass D N J η v.val) (fun x v => g v x) ∧
           W m t g = W m t g₀ ∧
           representedSize s (K₀ + 3) (D.eps m) r ≤
             representedSize s (K₀ + 3) (D.eps m) r₀ from
@@ -102,10 +102,10 @@ theorem weak_lift_iteration_from : WeakLiftIterationFromStatement := by
     let v₀ : CompIn (stage (M + J)).comps := ⟨⟨0, []⟩, hmem⟩
     have hv (v : CompIn (stage (M + J)).comps) : v = v₀ := by
       apply Subtype.ext
-      have hv' : v.1 ∈ (stage (M + J)).comps := v.2
+      have hv' : v.val ∈ (stage (M + J)).comps := v.property
       simp only [hcomps, Finset.mem_singleton] at hv'
       exact hv'
-    have hmass (v : CompIn (stage (M + J)).comps) : 0 < weakMass D N J η v.1 := by
+    have hmass (v : CompIn (stage (M + J)).comps) : 0 < weakMass D N J η v.val := by
       rw [hv v]
       norm_num [v₀, weakMass]
     rw [compReadoutCLM_compField _ _ hmass]
@@ -177,32 +177,32 @@ theorem weak_readoutMatrix_entry (D : OCData) (N J m : ℕ) (η : ℝ)
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ)
     (hη : 0 ≤ η) {S S' : Finset Comp} (v : CompIn S) (c : CompIn S') :
     0 ≤ readoutMatrix m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
-      (fun c : CompIn S' => weakMass D N J η c.1) v c ∧
+      (fun v : CompIn S => weakMass D N J η v.val)
+      (fun c : CompIn S' => weakMass D N J η c.val) v c ∧
     readoutMatrix m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
-      (fun c : CompIn S' => weakMass D N J η c.1) v c ≤ 1 := by
+      (fun v : CompIn S => weakMass D N J η v.val)
+      (fun c : CompIn S' => weakMass D N J η c.val) v c ≤ 1 := by
   classical
   unfold readoutMatrix
   dsimp only
   split_ifs with hp
   · rw [← hp]
     have hpos := weakMass_pos D N J η hN hJ
-      (fun i => (Scales.epsilon_basic (m := i) hq hΛ).1) (compParent m c.1)
-    have hratio : (Real.sqrt (weakMass D N J η (compParent m c.1)))⁻¹ *
-        Real.sqrt (weakMass D N J η c.1) ≤ 1 := by
+      (fun i => (Scales.epsilon_basic (m := i) hq hΛ).1) (compParent m c.val)
+    have hratio : (Real.sqrt (weakMass D N J η (compParent m c.val)))⁻¹ *
+        Real.sqrt (weakMass D N J η c.val) ≤ 1 := by
       rw [← div_eq_inv_mul, div_le_one (Real.sqrt_pos.mpr hpos)]
-      exact Real.sqrt_le_sqrt (weakMass_parent_le D N J m η hN hJ hq hΛ hη c.1)
-    have hcoeff := readout_coefficient_le_one hq hΛ hη m c.1
-    have hcoeff0 : 0 ≤ D.eps (m - 1) ^ (η * (compWord m c.1).length) :=
+      exact Real.sqrt_le_sqrt (weakMass_parent_le D N J m η hN hJ hq hΛ hη c.val)
+    have hcoeff := readout_coefficient_le_one hq hΛ hη m c.val
+    have hcoeff0 : 0 ≤ D.eps (m - 1) ^ (η * (compWord m c.val).length) :=
       Real.rpow_nonneg (Scales.epsilon_basic (m := m - 1) hq hΛ).1.le _
     constructor
     · exact mul_nonneg (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) hcoeff0)
         (Real.sqrt_nonneg _)
     · calc
-        _ = ((Real.sqrt (weakMass D N J η (compParent m c.1)))⁻¹ *
-            Real.sqrt (weakMass D N J η c.1)) *
-            D.eps (m - 1) ^ (η * (compWord m c.1).length) := by ring
+        _ = ((Real.sqrt (weakMass D N J η (compParent m c.val)))⁻¹ *
+            Real.sqrt (weakMass D N J η c.val)) *
+            D.eps (m - 1) ^ (η * (compWord m c.val).length) := by ring
         _ ≤ 1 * 1 := mul_le_mul hratio hcoeff hcoeff0 zero_le_one
         _ = 1 := one_mul 1
   · exact ⟨le_rfl, zero_le_one⟩
@@ -304,8 +304,8 @@ theorem weak_readoutCLM_norm_le_card (D : OCData) (N J m : ℕ) (η C : ℝ)
     (hη : 0 ≤ η) {S S' : Finset Comp} (hS : (S.card : ℝ) ≤ C)
     (hS' : (S'.card : ℝ) ≤ C) (hC : 0 ≤ C) :
     ‖readoutCLM m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
-      (fun c : CompIn S' => weakMass D N J η c.1)‖ ≤ C := by
+      (fun v : CompIn S => weakMass D N J η v.val)
+      (fun c : CompIn S' => weakMass D N J η c.val)‖ ≤ C := by
   classical
   apply readoutCLM_norm_le_schur _ _ _ _ _ _ hC
   · exact fun v c => (weak_readoutMatrix_entry D N J m η hN hJ hq hΛ hη v c).1
@@ -473,13 +473,14 @@ theorem obs_cutoff_sum_one (α q : ℝ) (Λ i : ℕ) (t : ℝ)
   classical
   let T := ocObsPulses α q Λ i t t
   let U := T.subtype Odd
-  have hs : Function.support (fun p : OddSlot => ocCutoff α q Λ i p.1 t) ⊆ (↑U : Set OddSlot) := by
+  have hs : Function.support (fun p : OddSlot => ocCutoff α q Λ i p.val t) ⊆
+    (↑U : Set OddSlot) := by
     intro p hp
-    exact Finset.mem_subtype.mpr (active_cutoff_mem_obs hτ p.2 hp)
+    exact Finset.mem_subtype.mpr (active_cutoff_mem_obs hτ p.property hp)
   have hsum := WeakEntryProofs.ocCutoff_finsum_one α q Λ i hτ t
   rw [finsum_eq_sum_of_support_subset _ hs] at hsum
-  have he : (∑ p ∈ U, ocCutoff α q Λ i p.1 t) = ∑ k ∈ T, ocCutoff α q Λ i k t := by
-    apply Finset.sum_bij (fun p _ => p.1)
+  have he : (∑ p ∈ U, ocCutoff α q Λ i p.val t) = ∑ k ∈ T, ocCutoff α q Λ i k t := by
+    apply Finset.sum_bij (fun p _ => p.val)
     · intro p hp
       exact Finset.mem_subtype.mp hp
     · intro p _ r _ h
@@ -501,37 +502,37 @@ theorem weak_chart_inverse (D : OCData) (i : ℕ) (t s : ℝ) (x : Vec 2) :
 theorem weak_readout_normalized (D : OCData) (N J i : ℕ) (η : ℝ)
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ)
     {S S' : Finset Comp} (g : CompIn S' → Vec 2 → ℝ) (x : Vec 2) :
-    readoutCLM i (D.eps (i - 1)) η (fun v : CompIn S => weakMass D N J η v.1)
-        (fun v : CompIn S' => weakMass D N J η v.1)
-        (compField (fun v => weakMass D N J η v.1) (fun x v => g v x) x) =
-      toCompSpace (fun v : CompIn S => weakMass D N J η v.1)
-        (fun v => ∑ c : CompIn S', if compParent i c.1 = v.1 then
-          (D.eps (i - 1) ^ η) ^ (compWord i c.1).length * g c x else 0) := by
+    readoutCLM i (D.eps (i - 1)) η (fun v : CompIn S => weakMass D N J η v.val)
+        (fun v : CompIn S' => weakMass D N J η v.val)
+        (compField (fun v => weakMass D N J η v.val) (fun x v => g v x) x) =
+      toCompSpace (fun v : CompIn S => weakMass D N J η v.val)
+        (fun v => ∑ c : CompIn S', if compParent i c.val = v.val then
+          (D.eps (i - 1) ^ η) ^ (compWord i c.val).length * g c x else 0) := by
   classical
   ext v
   change (∑ c : CompIn S', readoutMatrix i (D.eps (i - 1)) η _ _ v c *
-      ((Real.sqrt (weakMass D N J η c.1))⁻¹ * g c x)) =
-    (Real.sqrt (weakMass D N J η v.1))⁻¹ * _
+      ((Real.sqrt (weakMass D N J η c.val))⁻¹ * g c x)) =
+    (Real.sqrt (weakMass D N J η v.val))⁻¹ * _
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro c _
   dsimp only [readoutMatrix]
   split_ifs
   · have hp := WeakEntryProofs.weakMass_pos D N J η hN hJ
-      (fun m => (Scales.epsilon_basic (m := m) hq hΛ).1) c.1
+      (fun m => (Scales.epsilon_basic (m := m) hq hΛ).1) c.val
     rw [Real.rpow_mul_natCast (x := D.eps (i - 1)) (Scales.epsilon_basic (m := i - 1) hq hΛ).1.le]
-    have hn : Real.sqrt (weakMass D N J η c.1) ≠ 0 := (Real.sqrt_pos.mpr hp).ne'
+    have hn : Real.sqrt (weakMass D N J η c.val) ≠ 0 := (Real.sqrt_pos.mpr hp).ne'
     calc
-      _ = ((Real.sqrt (weakMass D N J η v.1))⁻¹ *
-          (D.eps (i - 1) ^ η) ^ (compWord i c.1).length * g c x) *
-          (Real.sqrt (weakMass D N J η c.1) * (Real.sqrt (weakMass D N J η c.1))⁻¹) := by ring
+      _ = ((Real.sqrt (weakMass D N J η v.val))⁻¹ *
+          (D.eps (i - 1) ^ η) ^ (compWord i c.val).length * g c x) *
+          (Real.sqrt (weakMass D N J η c.val) * (Real.sqrt (weakMass D N J η c.val))⁻¹) := by ring
       _ = _ := by rw [mul_inv_cancel₀ hn, mul_one, mul_assoc]
   · simp only [zero_mul, mul_zero]
 
 /-- The scalar weak glued field minus its input is exactly its positive-degree part. -/
 theorem weak_glued_positive_difference {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     (i N depth sX sZ : ℕ) (G : GenStage D ScalarH Dm bw j₀)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hl : IsWeakReadoutLifts i N depth sX sZ G Cc) (t : ℝ)
@@ -592,12 +593,12 @@ theorem weak_identity_separation : WeakIdentitySeparationStatement := by
   rw [hrx]
   rw [hread]
   ext v
-  change (Real.sqrt (weakMass D N J η v.1))⁻¹ *
+  change (Real.sqrt (weakMass D N J η v.val))⁻¹ *
       weakGluedLift i N (J * R) (stage i) (CcR i) t
         (weakReadoutStep i η (stage i) (stage (i - 1)) g) v x -
-      (Real.sqrt (weakMass D N J η v.1))⁻¹ *
+      (Real.sqrt (weakMass D N J η v.val))⁻¹ *
         weakReadoutStep i η (stage i) (stage (i - 1)) g v x =
-    (Real.sqrt (weakMass D N J η v.1))⁻¹ *
+    (Real.sqrt (weakMass D N J η v.val))⁻¹ *
       weakGluedLift i N (J * R) (stage i) (positiveLiftCoefficients (CcR i)) t
         (weakReadoutStep i η (stage i) (stage (i - 1)) g) v x
   rw [← mul_sub, weak_glued_positive_difference i N (J * R) sX sZ (stage i) (CcR i)

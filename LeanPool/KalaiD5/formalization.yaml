@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Kalai's face-count conjecture in dimension five
+  description: >-
+    Proves that every centrally symmetric five-dimensional polytope has at least
+    243 nonempty faces, with equality precisely for Hanner polytopes.
+  authors:
+    - Jesús A. De Loera
+    - Ethan Fang
+    - Shengtao Guo
+    - Junwei Lu
+    - Santiago Morales
+    - Yuan Yao
+    - Hailun Zheng
+  license: Apache-2.0
+classification:
+  msc2020: [52B05, 52B11, 52B12]
+sources:
+  - title: "Kalai's 3^d conjecture in dimension five: long proof"
+    relationship: formalizes
+    id: https://github.com/smoralesduarte/kalai-d5-long/tree/7b4f7cc9fb100822fd756844fc40ceb785919e76
+  - title: The number of faces of centrally-symmetric polytopes
+    relationship: background
+    id: doi:10.1007/bf01788696
+    authors: [Gil Kalai]
+  - title: A Short Certified Proof of Kalai's 3^d Conjecture in Dimension Five
+    relationship: background
+    id: arXiv:2612.32282
+related_formalizations:
+  - name: "Kalai's 3^d conjecture in dimension five: long proof"
+    relationship: adapts
+    id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000167&version=1
+    note: The upstream source revision is 7b4f7cc9fb100822fd756844fc40ceb785919e76.
+status:
+  main_results:
+    - declaration: KalaiD5.kalai_d5_bound
+    - declaration: KalaiD5.kalai_d5_equality
+    - declaration: KalaiD5.kalai_d5_equality_std
+    - declaration: KalaiD5.exists_polytope_faceCount_eq_two_hundred_forty_three
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5, GPT-6 Astra]
+      framework: Claude Code
+  notes: >-
+    The authors wrote the comparator statements and supervised the project.
+    Claude Opus 5.5 agents wrote the proofs. GPT-6 Astra assisted planning.
+    The upstream development records comparator checks in Lean, nanoda, and
+    con-ron.
+review:
+  status: self-assessed
+  notes: The upstream team checked the formal statements and comparator verdicts.

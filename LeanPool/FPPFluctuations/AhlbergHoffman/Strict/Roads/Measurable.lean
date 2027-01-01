@@ -29,25 +29,25 @@ local instance : BorelSpace Plane := ⟨rfl⟩
 
 variable {Ω : Type*} [MeasurableSpace Ω] {R : Ω → ParametrizedWalk}
 
-theorem measurable_cutParameter (hR : Measurable (fun q => (R q).1)) (t : ℝ) :
+theorem measurable_cutParameter (hR : Measurable (fun q => (R q).val)) (t : ℝ) :
     Measurable (fun q => cutParameter (R q) t) := by
   apply measurable_of_Iic
   intro u
   have he : (fun q => cutParameter (R q) t) ⁻¹' Iic u =
-      {q | t ≤ (R q).1.2 u} := by
+      {q | t ≤ (R q).val.2 u} := by
     ext q
     exact cutParameter_le_iff (R q) t u
   rw [he]
   exact measurableSet_le measurable_const
     ((continuous_eval_const u).measurable.comp (measurable_snd.comp hR))
 
-theorem measurable_walkVertex (hR : Measurable (fun q => (R q).1))
-    {k : Ω → ℤ} (hk : Measurable k) : Measurable (fun q => (R q).1.1 (k q)) := by
+theorem measurable_walkVertex (hR : Measurable (fun q => (R q).val))
+    {k : Ω → ℤ} (hk : Measurable k) : Measurable (fun q => (R q).val.1 (k q)) := by
   have he : Measurable (fun p : (ℤ → ℤ × ℤ) × ℤ => p.1 p.2) :=
     measurable_from_prod_countable_left fun i => measurable_pi_apply i
   exact he.comp ((measurable_fst.comp hR).prodMk hk)
 
-theorem measurable_walkPoint (hR : Measurable (fun q => (R q).1))
+theorem measurable_walkPoint (hR : Measurable (fun q => (R q).val))
     {u : Ω → ℝ} (hu : Measurable u) : Measurable (fun q => walkPoint (R q) (u q)) := by
   have hf : Measurable (fun q => ⌊u q⌋) := Int.measurable_floor.comp hu
   have hc : Measurable (fun q => u q - (⌊u q⌋ : ℤ)) :=
@@ -57,7 +57,7 @@ theorem measurable_walkPoint (hR : Measurable (fun q => (R q).1))
     (measurable_walkVertex hR (hf.add_const 1))
   exact ((measurable_const.sub hc).smul hv).fun_add (hc.smul hw)
 
-theorem measurable_cutPoint (hR : Measurable (fun q => (R q).1)) (t : ℝ) :
+theorem measurable_cutPoint (hR : Measurable (fun q => (R q).val)) (t : ℝ) :
     Measurable (fun q => walkPoint (R q) (cutParameter (R q) t)) :=
   measurable_walkPoint hR (measurable_cutParameter hR t)
 

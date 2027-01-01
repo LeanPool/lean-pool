@@ -97,7 +97,7 @@ lemma Range.rounding (w : Range i n P U H N L r) (hT : (T : ℝ) ≤ exp r) :
   apply le_trans _ w.wide
   apply (mul_le_mul w.pmax (pow_le_pow_left₀ (by positivity) h5 (T * i))
     (by positivity) (by positivity)).trans
-  rw [← exp_nat_mul, ← exp_add, exp_le_exp, Nat.cast_mul]
+  rw [← exp_natCast_mul, ← exp_add, exp_le_exp, Nat.cast_mul]
   linarith only [h7, h8, hw]
 
 lemma Range.envelope (w : Range i n P U H N L r) (hT : (T : ℝ) ≤ exp r)
@@ -112,7 +112,7 @@ lemma Range.envelope (w : Range i n P U H N L r) (hT : (T : ℝ) ≤ exp r)
     unfold perSlot
     positivity
   apply (pow_le_pow_left₀ hr0 h _).trans
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   linarith only [hi]
 
 /-- The dependence on the number i of slots is linear in the exponent. -/
@@ -190,7 +190,7 @@ lemma Tests.loss (h : Tests R C p B r) :
   have hc : 0 < (C : ℝ) := Nat.cast_pos.mpr (by have := h.exponent; omega)
   have hp : 0 ≤ p + C := by linarith only [h.p_lower, hc]
   have he := pow_le_pow_left₀ hp h.maxLog C
-  rw [← exp_nat_mul, show (C : ℝ) * (r / (16 * C))=r / 16 by field_simp] at he
+  rw [← exp_natCast_mul, show (C : ℝ) * (r / (16 * C))=r / 16 by field_simp] at he
   linarith only [he, h.maxPeriod]
 
 lemma Tests.power (h : Tests R C p B r) :

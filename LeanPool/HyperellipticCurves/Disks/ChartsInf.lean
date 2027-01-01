@@ -190,7 +190,7 @@ theorem redPoint_diskPointInf (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree)
   · apply redPoint_eq_infinity_of_lt
     rw [map_inv₀]
     refine (one_lt_inv₀ ?_).mpr ?_
-    · refine zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr ?_)
+    · refine pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr ?_)
       exact (map_ne_zero_iff _ (IsFractionRing.injective O K)).mpr (infRoot_ne_zero f hf ht ht0)
     · rw [HeightOneSpectrum.valuation_lt_one_iff_mem]; exact infRoot_mem f hf ht
 
@@ -211,7 +211,7 @@ theorem tParam_diskPointInf (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree) {
 
 /-- The infinity parametrization is injective. -/
 theorem diskPointInf_injective (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree) :
-    Function.Injective fun t : maximalIdeal O ↦ diskPointInf (K := K) f hf hodd t.2 := by
+    Function.Injective fun t : maximalIdeal O ↦ diskPointInf (K := K) f hf hodd t.property := by
   intro t₁ t₂ h
   have := congrArg CurvePoint.tParam h
   rw [tParam_diskPointInf, tParam_diskPointInf] at this
@@ -237,7 +237,7 @@ theorem eq_infRoot_of_solve {f : O[X]} (hf : f.Monic) {t₀ u₀ : O}
 /-- The infinity parametrization is surjective onto the residue disk of `∞_bar`. -/
 theorem diskPointInf_surjective (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree)
     {P : CurvePoint K (f.map (algebraMap O K))} (hP : redPoint P = .infinity) :
-    ∃ t : maximalIdeal O, diskPointInf f hf hodd t.2 = P := by
+    ∃ t : maximalIdeal O, diskPointInf f hf hodd t.property = P := by
   have : Fact (Odd f.natDegree) := ⟨hodd⟩
   cases P with
   | infinity => exact ⟨⟨0, zero_mem _⟩, diskPointInf_zero f hf hodd⟩
@@ -278,8 +278,8 @@ noncomputable def diskParamInf (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree
     (maximalIdeal O) ≃ ResidueDisk (K := K)
         (CurvePoint.infinity : CurvePoint (ResidueField O) (f.map (residue O))) :=
   Equiv.ofBijective
-    (fun t ↦ ⟨diskPointInf f hf hodd t.2,
-      mem_residueDisk.mpr (redPoint_diskPointInf f hf hodd t.2)⟩)
+    (fun t ↦ ⟨diskPointInf f hf hodd t.property,
+      mem_residueDisk.mpr (redPoint_diskPointInf f hf hodd t.property)⟩)
     ⟨fun _ _ h ↦ diskPointInf_injective f hf hodd (congrArg Subtype.val h),
      fun ⟨_, hP⟩ ↦
       let ⟨t, ht⟩ := diskPointInf_surjective f hf hodd (mem_residueDisk.mp hP)

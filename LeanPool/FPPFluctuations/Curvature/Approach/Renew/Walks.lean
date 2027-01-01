@@ -31,7 +31,7 @@ theorem renew_cost_eq_of_avoids (μ : PtNorm 1) (t : ℝ) {S : Set (Edge 1)} (ω
       reducedCost μ t (deriv (slopeCost μ) t) ω p := by
   apply approach_reducedCost_eq
   intro e he
-  obtain ⟨d, hd, hde⟩ := List.mem_map.mp (show e.1 ∈ p.darts.map Dart.edge from he)
+  obtain ⟨d, hd, hde⟩ := List.mem_map.mp (show e.val ∈ p.darts.map Dart.edge from he)
   have heq : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext hde
   rw [← heq]
   exact refill_apply_of_notMem _ _ (hp d hd)

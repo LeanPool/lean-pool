@@ -98,7 +98,7 @@ lemma push_image (w : SupportedIn A x) : SupportedIn (f '' A) ((mapChains f).f x
 -- inclusion from subspace. Show range precisely masks A. General isInducing & injective.
 
 /-- Subtype map defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
-def subtypeMap (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+def subtypeMap (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 lemma embed_range (w : IsEmbedding f) : LinearMap.range
     ((mapChains f).f : ChainGroup k X n →ₗ[k] ChainGroup k Y n) =
     (supportedComplex k (Set.range f)).S := by
@@ -143,8 +143,9 @@ lemma subspaceInclusion_bij : ∀ n, Bijective (@(subspaceInclusion (k := k) A).
   intro n; refine ⟨fun x y h => injective_mapChains _ (show Injective (subtypeMap A) from
     Subtype.val_injective) ?_, fun y => ?_⟩
   · exact congrArg Subtype.val h
-  have h := show y.1 ∈ LinearMap.range ((mapChains (subtypeMap A)).f
-    : ChainGroup k A n →ₗ[k] ChainGroup k X n) from (subspaceInclusion_range A).ge y.2; obtain
+  have h := show y.val ∈ LinearMap.range ((mapChains (subtypeMap A)).f
+    : ChainGroup k A n →ₗ[k] ChainGroup k X n) from (subspaceInclusion_range A).ge y.property;
+        obtain
     ⟨x,hx⟩ := h; exact ⟨x,Subtype.ext hx⟩
 lemma subspaceInclusion_iso : (subspaceInclusion A (k := k)).QuasiIso :=
     Hom.quasiIso_of_bijective _ (subspaceInclusion_bij _)

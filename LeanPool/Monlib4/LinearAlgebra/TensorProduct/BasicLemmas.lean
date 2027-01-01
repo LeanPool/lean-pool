@@ -46,13 +46,13 @@ theorem comm_commutes {g : M ⊗[R] N →ₗ[R] P} {h : M ⊗[R] N →ₗ[R] Q} 
     (TensorProduct.comm R P Q).toLinearMap ∘ₗ TensorProduct.map g h =
       TensorProduct.map h g ∘ₗ
         (TensorProduct.comm R (M ⊗[R] N) (M ⊗[R] N)).toLinearMap := by
-  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, TensorProduct.map_apply, TensorProduct.comm_tmul, forall₂_true_iff]
 
 theorem comm_commutes' {g : M →ₗ[R] M} {h : M →ₗ[R] R} :
     (TensorProduct.comm R M R).toLinearMap ∘ₗ TensorProduct.map g h =
       TensorProduct.map h g ∘ₗ (TensorProduct.comm R M M).toLinearMap := by
-  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, TensorProduct.map_apply, TensorProduct.comm_tmul,
     forall₂_true_iff]
 
@@ -84,7 +84,7 @@ theorem comm_map {R : Type _} [CommSemiring R] {M N P Q : Type _} [AddCommMonoid
     [Module R P] [Module R Q] (f : M →ₗ[R] P) (t : N →ₗ[R] Q) :
     (TensorProduct.comm R P Q).toLinearMap ∘ₗ TensorProduct.map f t =
       TensorProduct.map t f ∘ₗ (TensorProduct.comm R M N).toLinearMap := by
-  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.map_apply, TensorProduct.comm_tmul, TensorProduct.map_apply, forall₂_true_iff]
 
 theorem comm_symm_map {R : Type _} [CommSemiring R] {M N P Q : Type _}
@@ -93,7 +93,7 @@ theorem comm_symm_map {R : Type _} [CommSemiring R] {M N P Q : Type _}
     (t : N →ₗ[R] Q) :
     (TensorProduct.comm R P Q).symm.toLinearMap ∘ₗ TensorProduct.map t f =
       TensorProduct.map f t ∘ₗ (TensorProduct.comm R M N).symm.toLinearMap := by
-  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.map_apply, TensorProduct.comm_symm_tmul, TensorProduct.map_apply,
     forall₂_true_iff]
 
@@ -158,9 +158,9 @@ theorem tmul_eq_zero {R : Type _} [Field R] {M N : Type _} [AddCommGroup M]
   · intro h
     apply_fun (b₁.tensorProduct b₂).repr at h
     simp only [Module.Basis.tensorProduct_repr_tmul_apply, DFunLike.ext_iff, Prod.forall,
-      map_zero, Finsupp.zero_apply, smul_eq_zero] at h
+      map_zero, zero_apply, smul_eq_zero] at h
     simp only [Module.Basis.ext_elem_iff b₁, Module.Basis.ext_elem_iff b₂, map_zero,
-      Finsupp.zero_apply, ← forall_or_left, ← forall_or_right]
+      zero_apply, ← forall_or_left, ← forall_or_right]
     exact fun _ _ => or_comm.mp (h _ _)
   · rintro (rfl | rfl)
     · exact TensorProduct.zero_tmul _ _
@@ -225,5 +225,5 @@ theorem TensorProduct.of_basis_eq_span {𝕜 : Type _} {E : Type _} {F : Type _}
         ← TensorProduct.smul_tmul_smul, ← TensorProduct.tmul_sum, ← TensorProduct.sum_tmul,
         Module.Basis.sum_repr])
     (fun a b ha hb => by
-      simp_rw [_root_.map_add, Finsupp.add_apply, add_smul, Finset.sum_add_distrib]
+      simp_rw [_root_.map_add, add_apply, add_smul, Finset.sum_add_distrib]
       rw [← ha, ← hb])

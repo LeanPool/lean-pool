@@ -36,7 +36,7 @@ public theorem problem_exists_retraction_of_isBeatPoint.{u_1} :
           (∀ (y : { y : X // y ≠ x }), (r : X → { y : X // y ≠ x }) (↑y : X) = y) ∧
             (ContinuousMap.comp
                   { toFun := Subtype.val (p := fun (y : X) ↦ y ≠ x),
-                    continuous_toFun := continuous_subtype_val (p := fun (y : X) ↦ y ≠ x) :
+                    continuous_toFun := continuous_subtypeVal (p := fun (y : X) ↦ y ≠ x) :
                     C({ y : X // y ≠ x }, X) }
                   r).HomotopicRel
               (ContinuousMap.id X) {y : X | y ≠ x} :=

@@ -229,7 +229,7 @@ private theorem continuation
   · have : PreconnectedSpace (Icc (0 : ℝ) 1) :=
       Subtype.preconnectedSpace isPreconnected_Icc
     exact Degree.absDegree?_family (f := fp) (fun p => hf p)
-      (fun p x => (hc p x).comp_param continuous_subtype_val.continuousAt)
+      (fun p x => (hc p x).comp_param continuous_subtypeVal.continuousAt)
       islands ⟨0, le_rfl, zero_le_one⟩ ⟨1, zero_le_one, le_rfl⟩
 
 end Continuation

@@ -18,6 +18,8 @@ vectors (known result; see Lib.DiscreteSeries.Rigidity.CasimirGrowth). -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix InnerProductSpace Fintype Norms.L2Operator Real Int
 
 
@@ -35,7 +37,8 @@ lemma HCParam.IsKHighest.coeffMap_eq_zero [InnerProductSpace ℂ H] {ρ ν} {x :
   obtain ⟨⟨R, r⟩, X, Y, rfl⟩ := Finite.exists_le (|ν ·|.toNat), exists_eq_expU_mul_expU g
   have k (Y : unitaryLie _) g (hy : ∀ s, ∀ v ∈ ρ.filtration ε x s, c g v = 0) :=
     let rec f (m s : ℕ) v (hv : v ∈ ρ.filtration ε x s) : ∀ t ∈ unitInterval, ‖c (g * expU (t • Y))
-      v‖ ≤ exp (m * -exp (-exp 1 * ((card n + 1) ^ 4 * ‖Y.1‖ + 1) * t)) * (exp (R + 1 + s) * (|D| *
+      v‖ ≤ exp (m * -exp (-exp 1 * ((card n + 1) ^ 4 * ‖Y.val‖ + 1) * t)) *
+          (exp (R + 1 + s) * (|D| *
       ‖v‖ + 1)) := have ⟨p, q⟩ := hx.norm_apply_le_of_mem_filtration i (toNat_le.1 <| r ·) hv Y
       image_norm_le_of_norm_deriv_right_lt_deriv_boundary (HasDerivAt.continuousOn (by tauto))
       (fun t _ ↦ (hd ..).hasDerivWithinAt) (by
@@ -62,7 +65,7 @@ lemma HCParam.IsKHighest.coeffMap_eq_zero [InnerProductSpace ℂ H] {ρ ν} {x :
   simpa using k Y _ (k X 1 hy) 0 _ ρ.self_mem_filtration
 
 include hd in lemma IsDerivedAction.isCoeffMap [NormedSpace ℂ H] (φ : X →L[ℂ] H) :
-  ρ.IsCoeffMap fun g ↦ (φ ∘L ϖ g).1 ∘ₗ ι := by
+  ρ.IsCoeffMap fun g ↦ (φ ∘L ϖ g).toLinearMap ∘ₗ ι := by
   intro _ Y v t
   convert! HasDerivAt.map_clm ((sub_self t ▸ hd Y v).comp_sub_const ..) (φ ∘L _)
   simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.coe_comp,
@@ -91,19 +94,19 @@ lemma IsUnitaryRep.exists_innerProductSpace : ∃ (H : type_of% X) (_ : NormedAd
   exact congrArg Real.sqrt (congrArg Complex.re (hp.invariant g x x))
 
 lemma IsUnitaryRep.form_apply_eq_form_inv_apply g x y : B x (ϖ g y) =
-  B (ϖ g⁻¹ x) y := by simp [← hp.2 g⁻¹ x, rep_apply_apply]
+  B (ϖ g⁻¹ x) y := by simp [← hp.invariant g⁻¹ x, rep_apply_apply]
 
 include hd
 
 lemma IsDerivedAction.form_E_eq_sign_mul a b v w : B (ι (ρ.E a b v)) (ι w) =
-  (ε a * ε b).1 * B (ι v) (ι (ρ.E b a w)) :=
+  (ε a * ε b).val * B (ι v) (ι (ρ.E b a w)) :=
   have k Y := (HasDerivAt.map_clm (hd Y v) (B _)).star.unique (by
     convert HasDerivAt.map_clm (hd (-Y) w) (B (ι v))
-    simp only [hp.form_apply_eq_form_inv_apply, RCLike.star_def, hp.3, inv_inv, smul_neg]
+    simp only [hp.form_apply_eq_form_inv_apply, RCLike.star_def, hp.conj_symm, inv_inv, smul_neg]
     rcongr
     simp [← Matrix.exp_neg])
   have m z := k ⟨(z * ε b : ℂ) • single a b 1 - (star z * ε a) • single b a 1,
     ext (by simp [signMatrix]; grind)⟩; by rcases m (ε b), m (.I * ε b); simp_all
-    [hp.3, -smul_single, mul_assoc, ← cast_mul]; grind [Complex.I_sq]
+    [hp.conj_symm, -smul_single, mul_assoc, ← cast_mul]; grind [Complex.I_sq]
 
 end GRH

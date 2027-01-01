@@ -26,12 +26,12 @@ open scoped NNReal
 namespace LPP.Busemann
 
 private theorem interiorDirection_eq_of_first_coord_eq
-    (ξ η : InteriorDirection) (hfirst : (ξ.1.1 : ℝ) = (η.1.1 : ℝ)) : ξ = η := by
+    (ξ η : InteriorDirection) (hfirst : (ξ.val.1 : ℝ) = (η.val.1 : ℝ)) : ξ = η := by
   apply Subtype.ext
   apply Prod.ext
   · exact NNReal.coe_injective hfirst
   · apply NNReal.coe_injective
-    linarith only [ξ.2.2.2, η.2.2.2, hfirst]
+    linarith only [ξ.property.2.2, η.property.2.2, hfirst]
 
 /-- Strict gaps at both axes make the actual interior support face compact.
 This is the conditional compactness step for the face endpoints in
@@ -40,10 +40,10 @@ theorem isCompact_supportFace_of_strict_axis_gaps
     (g : Quadrant → ℝ) (hgcont : Continuous g)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (h : SupportTilt g)
-    (hgap₁ : g (1, 0) < -h.1.1) (hgap₂ : g (0, 1) < -h.1.2) :
+    (hgap₁ : g (1, 0) < -h.val.1) (hgap₂ : g (0, 1) < -h.val.2) :
     IsCompact (supportFace g h) := by
   let K : Set Quadrant := {z | (z.1 : ℝ) + (z.2 : ℝ) = 1 ∧
-    g z = (-h.1.1) * (z.1 : ℝ) + (-h.1.2) * (z.2 : ℝ)}
+    g z = (-h.val.1) * (z.1 : ℝ) + (-h.val.2) * (z.2 : ℝ)}
   have hfirst : Continuous (fun z : Quadrant => (z.1 : ℝ)) :=
     NNReal.continuous_coe.comp continuous_fst
   have hsecond : Continuous (fun z : Quadrant => (z.2 : ℝ)) :=
@@ -93,20 +93,20 @@ theorem isCompact_supportFace_of_strict_axis_gaps
       exact (ne_of_lt hgap₁) hcontact
     exact ⟨lt_of_le_of_ne (zero_le) (Ne.symm hnonzero₁),
       lt_of_le_of_ne (zero_le) (Ne.symm hnonzero₂)⟩
-  obtain ⟨ξ, hξ⟩ := h.2
+  obtain ⟨ξ, hξ⟩ := h.property
   have hmajorant :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.1 hhom).mp hξ).1
+    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.val hhom).mp hξ).1
   -- Euler contact identifies the actual face image with this closed contact set.
   have himage : (Subtype.val : InteriorDirection → Quadrant) '' supportFace g h = K := by
     ext z
     constructor
     · rintro ⟨η, hη, rfl⟩
-      exact ⟨η.2.2.2,
-        ((supportsAt_iff_through_origin_majorant_and_contact g η h.1 hhom).mp hη).2⟩
+      exact ⟨η.property.2.2,
+        ((supportsAt_iff_through_origin_majorant_and_contact g η h.val hhom).mp hη).2⟩
     · intro hz
       let η : InteriorDirection := ⟨z, (hKinterior z hz).1, (hKinterior z hz).2, hz.1⟩
       refine ⟨η, ?_, rfl⟩
-      exact (supportsAt_iff_through_origin_majorant_and_contact g η h.1 hhom).mpr
+      exact (supportsAt_iff_through_origin_majorant_and_contact g η h.val hhom).mpr
         ⟨hmajorant, hz.2⟩
   apply Topology.IsEmbedding.subtypeVal.isCompact_iff.mpr
   rw [himage]
@@ -120,27 +120,27 @@ theorem supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
     (g : Quadrant → ℝ) (hgcont : Continuous g)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (hMinus hPlus : SupportTilt g)
-    (hMinusGap₁ : g (1, 0) < -hMinus.1.1) (hMinusGap₂ : g (0, 1) < -hMinus.1.2)
-    (hPlusGap₁ : g (1, 0) < -hPlus.1.1) (hPlusGap₂ : g (0, 1) < -hPlus.1.2) :
+    (hMinusGap₁ : g (1, 0) < -hMinus.val.1) (hMinusGap₂ : g (0, 1) < -hMinus.val.2)
+    (hPlusGap₁ : g (1, 0) < -hPlus.val.1) (hPlusGap₂ : g (0, 1) < -hPlus.val.2) :
     IsCompact (supportFacesUnion g hMinus hPlus) ∧
       (supportFacesUnion g hMinus hPlus).Nonempty ∧
       (∃! ξ : InteriorDirection, ξ ∈ supportFacesUnion g hMinus hPlus ∧
-        ∀ η ∈ supportFacesUnion g hMinus hPlus, (ξ.1.1 : ℝ) ≤ (η.1.1 : ℝ)) ∧
+        ∀ η ∈ supportFacesUnion g hMinus hPlus, (ξ.val.1 : ℝ) ≤ (η.val.1 : ℝ)) ∧
       (∃! ξ : InteriorDirection, ξ ∈ supportFacesUnion g hMinus hPlus ∧
-        ∀ η ∈ supportFacesUnion g hMinus hPlus, (η.1.1 : ℝ) ≤ (ξ.1.1 : ℝ)) := by
+        ∀ η ∈ supportFacesUnion g hMinus hPlus, (η.val.1 : ℝ) ≤ (ξ.val.1 : ℝ)) := by
   let U : Set InteriorDirection := supportFacesUnion g hMinus hPlus
   change IsCompact U ∧ U.Nonempty ∧
-    (∃! ξ : InteriorDirection, ξ ∈ U ∧ ∀ η ∈ U, (ξ.1.1 : ℝ) ≤ (η.1.1 : ℝ)) ∧
-    (∃! ξ : InteriorDirection, ξ ∈ U ∧ ∀ η ∈ U, (η.1.1 : ℝ) ≤ (ξ.1.1 : ℝ))
+    (∃! ξ : InteriorDirection, ξ ∈ U ∧ ∀ η ∈ U, (ξ.val.1 : ℝ) ≤ (η.val.1 : ℝ)) ∧
+    (∃! ξ : InteriorDirection, ξ ∈ U ∧ ∀ η ∈ U, (η.val.1 : ℝ) ≤ (ξ.val.1 : ℝ))
   have hcompact : IsCompact U :=
     (isCompact_supportFace_of_strict_axis_gaps g hgcont hhom hMinus
       hMinusGap₁ hMinusGap₂).union
       (isCompact_supportFace_of_strict_axis_gaps g hgcont hhom hPlus hPlusGap₁ hPlusGap₂)
   have hnonempty : U.Nonempty := by
-    obtain ⟨ξ, hξ⟩ := hMinus.2
+    obtain ⟨ξ, hξ⟩ := hMinus.property
     exact ⟨ξ, Or.inl hξ⟩
-  have hcoord : Continuous (fun ξ : InteriorDirection => (ξ.1.1 : ℝ)) :=
-    NNReal.continuous_coe.comp (continuous_fst.comp continuous_subtype_val)
+  have hcoord : Continuous (fun ξ : InteriorDirection => (ξ.val.1 : ℝ)) :=
+    NNReal.continuous_coe.comp (continuous_fst.comp continuous_subtypeVal)
   refine ⟨hcompact, hnonempty, ?_, ?_⟩
   -- Compactness gives attained extrema; unit sum makes the first coordinate injective.
   · obtain ⟨ξ, hξ, hmin⟩ := hcompact.exists_isMinOn hnonempty hcoord.continuousOn

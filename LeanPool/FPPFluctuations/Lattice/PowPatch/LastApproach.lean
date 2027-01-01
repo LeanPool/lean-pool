@@ -46,21 +46,24 @@ theorem powPatch_first_radius {E : Type*} [SeminormedAddCommGroup E] (x : ℕ �
   exact ⟨i, hiN, hi, by linarith only [hs, ht, hprev (i - 1) (by omega)], hprev⟩
 
 private theorem powPatch_cost_near_ray (μ : PtNorm 1) {L α E : ℝ} {w e : Pt 1}
-    (hL : 0 ≤ L) (hb : ∀ x, μ.1 x ≤ L * ‖x‖) (he : ‖e‖ = 1) (hα : 0 ≤ α)
+    (hL : 0 ≤ L) (hb : ∀ x, μ.val x ≤ L * ‖x‖) (he : ‖e‖ = 1) (hα : 0 ≤ α)
     (hw : ‖w - α • e‖ ≤ E) :
-    |μ.1 w - μ.1 e * ‖w‖| ≤ 2 * L * E := by
-  have h₁ := (μ.1.norm_sub_map_le_sub w (α • e)).trans (hb _)
-  have h₂ := (μ.1.norm_sub_map_le_sub (α • e) w).trans (hb _)
+    |μ.val w - μ.val e * ‖w‖| ≤ 2 * L * E := by
+  have h₁ := (μ.val.norm_sub_map_le_sub w (α • e)).trans (hb _)
+  have h₂ := (μ.val.norm_sub_map_le_sub (α • e) w).trans (hb _)
   have h₃ := abs_norm_sub_norm_le w (α • e)
-  have hαμ : μ.1 (α • e) = α * μ.1 e := by rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg hα]
+  have hαμ : μ.val (α • e) = α * μ.val e := by rw [map_smul_eq_mul, Real.norm_eq_abs,
+                                                 abs_of_nonneg hα]
   rw [hαμ] at h₁ h₂
   rw [norm_sub_rev (α • e) w] at h₂
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hα, he, mul_one] at h₃
-  have hμ₀ : 0 ≤ μ.1 e := apply_nonneg μ.1 _
-  have hμ₁ : μ.1 e ≤ L := by simpa only [he, mul_one] using hb e
+  have hμ₀ : 0 ≤ μ.val e := apply_nonneg μ.val _
+  have hμ₁ : μ.val e ≤ L := by simpa only [he, mul_one] using hb e
   have hLE := mul_le_mul_of_nonneg_left hw hL
-  have h₁' := (le_abs_self (μ.1 w - α * μ.1 e)).trans (by simpa only [Real.norm_eq_abs] using h₁)
-  have h₂' := (le_abs_self (α * μ.1 e - μ.1 w)).trans (by simpa only [Real.norm_eq_abs] using h₂)
+  have h₁' := (le_abs_self (μ.val w - α * μ.val e)).trans (by simpa only [Real.norm_eq_abs] using
+                                                                h₁)
+  have h₂' := (le_abs_self (α * μ.val e - μ.val w)).trans (by simpa only [Real.norm_eq_abs] using
+                                                                h₂)
   have hE : 0 ≤ E := (norm_nonneg _).trans hw
   have h₄ := mul_le_mul_of_nonneg_left ((abs_le.mp (h₃.trans hw)).1) hμ₀
   have h₅ := mul_le_mul_of_nonneg_left ((abs_le.mp (h₃.trans hw)).2) hμ₀
@@ -114,7 +117,7 @@ theorem powPatch_last_approach (μ : PtNorm 1) (A a : ℝ) (hA : 0 < A) (ha : 0 
   · intro j hjs
     by_contra! hj
     have hn (m : ℕ) (hm : m ≤ r) (hnear : ‖point (q.getVert m) - point z‖ ≤ 5 * S) :
-        |μ.1 (point z - point (q.getVert m)) - μ.1 e * ‖point z - point (q.getVert m)‖| ≤
+        |μ.val (point z - point (q.getVert m)) - μ.val e * ‖point z - point (q.getVert m)‖| ≤
           2 * L * (ε ^ 2 * S) := by
       obtain ⟨α, hα, hclose⟩ := hray.1 m hm hnear
       have heq : point z - point (q.getVert m) - α • e = -(point (q.getVert m) - (point z - α • e))
@@ -143,19 +146,19 @@ theorem powPatch_last_approach (μ : PtNorm 1) (A a : ℝ) (hA : 0 < A) (ha : 0 
     have hcost_s := (abs_le.mp (hn s hsr hs₅)).1
     have hcost_j := (abs_le.mp (hn j (hjs.le.trans hsr) hj₅)).2
     rw [norm_sub_rev (point z)] at hcost_s hcost_j
-    have hμe : b ≤ μ.1 e := by simpa only [he, mul_one] using (hμ e).1
+    have hμe : b ≤ μ.val e := by simpa only [he, mul_one] using (hμ e).1
     have hδscale : 4 * L * (ε ^ 2 * S) ≤ b * S / 4 := by
       have hε1 := hε₀.trans (min_le_left _ _)
       have hεb := (le_div_iff₀ (by positivity : 0 < 16 * L)).mp (hε₀.trans (min_le_right _ _))
       have hsq : ε ^ 2 ≤ ε := by nlinarith only [hε1, hε]
       have hsq' := mul_le_mul_of_nonneg_right hsq (show 0 ≤ L * S by positivity)
       linarith only [hsq', mul_le_mul_of_nonneg_right hεb hSp.le]
-    have hμ₀ : 0 ≤ μ.1 e := apply_nonneg μ.1 _
+    have hμ₀ : 0 ≤ μ.val e := apply_nonneg μ.val _
     have hmul₁ := mul_le_mul_of_nonneg_left hk₁ hμ₀
     have hmul₂ := mul_le_mul_of_nonneg_left hj hμ₀
     have hmul₃ := mul_le_mul_of_nonneg_right hμe hSp.le
     have hbp := mul_pos hb hSp
-    have hnon := apply_nonneg μ.1 (point (q.getVert s) - point (q.getVert j))
+    have hnon := apply_nonneg μ.val (point (q.getVert s) - point (q.getVert j))
     nlinarith only [ht, hcost_s, hcost_j, hnon, hmul₁, hmul₂, hmul₃, her, hδscale, hbp]
 
 end FPPLattice

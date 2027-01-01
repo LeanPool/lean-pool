@@ -94,7 +94,7 @@ theorem burke_full_free_energy_of_deps
             gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹ := by
       calc
         _ = (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹).restrict (Ioi 0) :=
-          map_comap_subtype_coe measurableSet_Ioi _
+          map_comap_subtypeVal measurableSet_Ioi _
         _ = _ := Measure.restrict_eq_self_of_ae_mem hPositive
     have hLogLaw : HasLaw (fun g : ℝ => β.val⁻¹ * Real.log g)
         (scaledLogGammaLaw β) (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹) := by
@@ -107,7 +107,7 @@ theorem burke_full_free_energy_of_deps
               (fun g : ℝ => β.val⁻¹ * Real.log g) :=
           congrArg (fun μ : Measure ℝ => μ.map
             (fun g : ℝ => β.val⁻¹ * Real.log g)) hSubtypeMap.symm
-        _ = _ := Measure.map_map hLogMeasurable measurable_subtype_coe
+        _ = _ := Measure.map_map hLogMeasurable measurable_subtypeVal
     exact (hLogLaw.fun_comp (hGamma i)).congr
       (Filter.Eventually.of_forall (fun M => (hVertical M i).2))
   -- The deterministic ratio identities hold on the same continuity event.

@@ -464,7 +464,7 @@ theorem sum_aOp_conjTranspose_mul_self_le_one {ι : Type*} [Fintype ι] (A : POV
   have hterm : ∀ i : ι, ((aOp ((A.mats i).val) : Matrix (dA × dB) _ ℂ))ᴴ
       * aOp ((A.mats i).val) = aOp ((A.mats i).val * (A.mats i).val) := by
     intro i
-    rw [aOp_conjTranspose, ← aOp_mul, ← Matrix.star_eq_conjTranspose, (A.mats i).2]
+    rw [aOp_conjTranspose, ← aOp_mul, ← Matrix.star_eq_conjTranspose, (A.mats i).property]
   rw [Finset.sum_congr rfl fun i _ => hterm i, ← aOp_sum,
     ← aOp_one (HA := dA) (HB := dB)]
   refine aOp_mono ?_
@@ -478,7 +478,7 @@ theorem sum_bOp_conjTranspose_mul_self_le_one {ι : Type*} [Fintype ι] (B : POV
   have hterm : ∀ i : ι, ((bOp ((B.mats i).val) : Matrix (dA × dB) _ ℂ))ᴴ
       * bOp ((B.mats i).val) = bOp ((B.mats i).val * (B.mats i).val) := by
     intro i
-    rw [bOp_conjTranspose, ← bOp_mul, ← Matrix.star_eq_conjTranspose, (B.mats i).2]
+    rw [bOp_conjTranspose, ← bOp_mul, ← Matrix.star_eq_conjTranspose, (B.mats i).property]
   rw [Finset.sum_congr rfl fun i _ => hterm i, ← bOp_sum,
     ← bOp_one (HA := dA) (HB := dB)]
   refine bOp_mono ?_

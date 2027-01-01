@@ -55,7 +55,7 @@ theorem ginibreDrivenMaximalValue_continuousAt_alive {n : ℕ} (hn : 0 < n)
   obtain ⟨δ, hδ, hp⟩ := ginibreDrivenMaximalValue_uniform_noise_continuity hn α N.val z T hN ε hε
   have hc : Continuous (fun M : GinibreContinuousNoise n =>
       ‖N.val.restrict (Icc 0 (T : ℝ))-M.val.restrict (Icc 0 (T : ℝ))‖) :=
-    (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp continuous_subtype_val)).norm
+    (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp continuous_subtypeVal)).norm
   have hev : ∀ᶠ M in 𝓝 N,
       ‖N.val.restrict (Icc 0 (T : ℝ))-M.val.restrict (Icc 0 (T : ℝ))‖ < δ := by
     exact (hc.continuousAt (x := N)).eventually (Iio_mem_nhds (by

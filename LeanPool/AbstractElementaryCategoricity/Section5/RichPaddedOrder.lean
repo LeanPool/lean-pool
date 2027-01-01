@@ -45,12 +45,12 @@ structure Stage (η : Cardinal.{u}) where
 open Classical in
 /-- Recover the ordinal from its wrapped stage index. -/
 def Stage.ord {η : Cardinal.{u}} (a : Stage η) : Ordinal.{u} :=
-  (Ordinal.ToType.toOrd a.val).1
+  (Ordinal.ToType.toOrd a.val).val
 
 open Classical in
 theorem Stage.ord_lt_succ {η : Cardinal.{u}} (a : Stage η) :
     a.ord < (Order.succ η).ord :=
-  (Ordinal.ToType.toOrd a.val).2
+  (Ordinal.ToType.toOrd a.val).property
 
 open Classical in
 theorem Stage.ord_injective (η : Cardinal.{u}) :
@@ -107,9 +107,9 @@ theorem Stage.mk_eq (η : Cardinal.{u}) : #(Stage η) = Order.succ η := by
 open Classical in
 theorem Stage.mk_Iio_le (η : Cardinal.{u}) (β : Stage η) : #(Set.Iio β) ≤ η := by
   let g : Set.Iio β → β.ord.ToType := fun i =>
-    Ordinal.ToType.mk ⟨Stage.ord i.1, i.2⟩
+    Ordinal.ToType.mk ⟨Stage.ord i.val, i.property⟩
   have ginJ : Function.Injective g := fun a b h => by
-    have := congrArg (fun t => (Ordinal.ToType.toOrd t).1) h
+    have := congrArg (fun t => (Ordinal.ToType.toOrd t).val) h
     simp only [g, Ordinal.ToType.toOrd, Ordinal.ToType.mk, OrderIso.symm_apply_apply] at this
     exact Subtype.ext (Stage.ord_injective η this)
   have hle : #(Set.Iio β) ≤ Ordinal.card β.ord :=
@@ -155,20 +155,20 @@ def Pt (η : Cardinal.{u}) : Type u :=
 
 open Classical in
 instance (η : Cardinal.{u}) : LinearOrder (Pt η) :=
-  LinearOrder.lift' (fun f : Pt η => toLex f.1)
+  LinearOrder.lift' (fun f : Pt η => toLex f.val)
     (fun _ _ h => Subtype.ext <| funext fun i => by
       simpa using congrArg (fun x : Lex (Stage η → Sign) => ofLex x i) h)
 
 open Classical in
 theorem Pt.lt_iff {η : Cardinal.{u}} {f g : Pt η} :
-    f < g ↔ ∃ i, (∀ j < i, f.1 j = g.1 j) ∧ f.1 i < g.1 i := Iff.rfl
+    f < g ↔ ∃ i, (∀ j < i, f.val j = g.val j) ∧ f.val i < g.val i := Iff.rfl
 
 open Classical in
 theorem exists_support (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (S : Set (Pt η)) (hS : #S ≤ η) :
-    ∃ α : Stage η, ∀ f ∈ S, ∀ i ≥ α, f.1 i = sZero := by
+    ∃ α : Stage η, ∀ f ∈ S, ∀ i ≥ α, f.val i = sZero := by
   rcases isEmpty_or_nonempty S with hempty | _
   · exact ⟨Classical.choice (Stage.nonempty η hη), fun f hf => (hempty.false ⟨f, hf⟩).elim⟩
-  · let b : S → Stage η := fun f => Classical.choose f.1.property
+  · let b : S → Stage η := fun f => Classical.choose f.val.property
     obtain ⟨α, hα⟩ := Stage.exists_bound η hη b hS
     exact ⟨α, fun f hf i hi => Classical.choose_spec f.property i (hα ⟨f, hf⟩ |>.trans hi)⟩
 
@@ -182,26 +182,26 @@ theorem exists_below (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (R : Set (Pt η))
     (hR : #R ≤ η) (_hRne : R.Nonempty) :
     ∃ x : Pt η, ∀ f ∈ R, x < f := by
   obtain ⟨α, hα⟩ := exists_support η hη R hR
-  have hαne : ∀ f : R, ({ξ | f.1.1 ξ ≠ sNeg} : Set (Stage η)).Nonempty := by
+  have hαne : ∀ f : R, ({ξ | f.val.val ξ ≠ sNeg} : Set (Stage η)).Nonempty := by
     intro f; refine ⟨α, ?_⟩
-    have h := hα f.1 f.2 α le_rfl
+    have h := hα f.val f.property α le_rfl
     intro hh; exact absurd (h.symm.trans hh) (by decide : ¬sZero = sNeg)
-  let νf : R → Stage η := fun f => WellFoundedLT.min {ξ | f.1.1 ξ ≠ sNeg} (hαne f)
+  let νf : R → Stage η := fun f => WellFoundedLT.min {ξ | f.val.val ξ ≠ sNeg} (hαne f)
   obtain ⟨ν0, hν0⟩ := Stage.exists_bound η hη νf hR
   obtain ⟨ν, hν⟩ := Stage.exists_gt η hη ν0
   let x : Pt η :=
     ⟨fun β => if β < ν then sNeg else sZero, ⟨ν, fun β hβ => ite_eq_right (not_lt.2 hβ)⟩⟩
   refine ⟨x, fun f hf => ?_⟩
   have hi := lt_of_le_of_lt (hν0 ⟨f, hf⟩) hν
-  have hpre : ∀ j < νf ⟨f, hf⟩, f.1 j = sNeg := by
+  have hpre : ∀ j < νf ⟨f, hf⟩, f.val j = sNeg := by
     intro j hj
     have := WellFounded.notMem_of_lt_min (hs := hαne ⟨f, hf⟩) hj
     simpa using this
   refine ⟨νf ⟨f, hf⟩, fun j hj => by simp [x, hj.trans hi, hpre j hj], ?_⟩
-  change x.1 (νf ⟨f, hf⟩) < f.1 (νf ⟨f, hf⟩)
-  have hx : x.1 (νf ⟨f, hf⟩) = sNeg := by simp [x, hi]
-  have hmem : f.1 (νf ⟨f, hf⟩) ≠ (0 : Fin 3) := by
-    have := wellFounded_lt.min_mem {ξ | f.1 ξ ≠ sNeg} (hαne ⟨f, hf⟩)
+  change x.val (νf ⟨f, hf⟩) < f.val (νf ⟨f, hf⟩)
+  have hx : x.val (νf ⟨f, hf⟩) = sNeg := by simp [x, hi]
+  have hmem : f.val (νf ⟨f, hf⟩) ≠ (0 : Fin 3) := by
+    have := wellFounded_lt.min_mem {ξ | f.val ξ ≠ sNeg} (hαne ⟨f, hf⟩)
     simpa [sNeg, νf] using this
   rw [hx]; exact Fin.pos_of_ne_zero hmem
 
@@ -212,26 +212,26 @@ theorem RichPaddedOrder.exists_above (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (
     (hL : #L ≤ η) (_hLne : L.Nonempty) :
     ∃ x : Pt η, ∀ f ∈ L, f < x := by
   obtain ⟨α, hα⟩ := exists_support η hη L hL
-  have hαne : ∀ f : L, ({ξ | f.1.1 ξ ≠ sPos} : Set (Stage η)).Nonempty := by
+  have hαne : ∀ f : L, ({ξ | f.val.val ξ ≠ sPos} : Set (Stage η)).Nonempty := by
     intro f; refine ⟨α, ?_⟩
-    have h := hα f.1 f.2 α le_rfl
+    have h := hα f.val f.property α le_rfl
     intro hh; exact absurd (h.symm.trans hh) (by decide : ¬sZero = sPos)
-  let νf : L → Stage η := fun f => WellFoundedLT.min {ξ | f.1.1 ξ ≠ sPos} (hαne f)
+  let νf : L → Stage η := fun f => WellFoundedLT.min {ξ | f.val.val ξ ≠ sPos} (hαne f)
   obtain ⟨ν0, hν0⟩ := Stage.exists_bound η hη νf hL
   obtain ⟨ν, hν⟩ := Stage.exists_gt η hη ν0
   let x : Pt η :=
     ⟨fun β => if β < ν then sPos else sZero, ⟨ν, fun β hβ => ite_eq_right (not_lt.2 hβ)⟩⟩
   refine ⟨x, fun f hf => ?_⟩
   have hi := lt_of_le_of_lt (hν0 ⟨f, hf⟩) hν
-  have hpre : ∀ j < νf ⟨f, hf⟩, f.1 j = sPos := by
+  have hpre : ∀ j < νf ⟨f, hf⟩, f.val j = sPos := by
     intro j hj
     have := WellFounded.notMem_of_lt_min (hs := hαne ⟨f, hf⟩) hj
     simpa using this
   refine ⟨νf ⟨f, hf⟩, fun j hj => by simp [x, hj.trans hi, hpre j hj], ?_⟩
-  change f.1 (νf ⟨f, hf⟩) < x.1 (νf ⟨f, hf⟩)
-  have hx : x.1 (νf ⟨f, hf⟩) = sPos := by simp [x, hi]
-  have hmem : f.1 (νf ⟨f, hf⟩) ≠ (2 : Fin 3) := by
-    have := wellFounded_lt.min_mem {ξ | f.1 ξ ≠ sPos} (hαne ⟨f, hf⟩)
+  change f.val (νf ⟨f, hf⟩) < x.val (νf ⟨f, hf⟩)
+  have hx : x.val (νf ⟨f, hf⟩) = sPos := by simp [x, hi]
+  have hmem : f.val (νf ⟨f, hf⟩) ≠ (2 : Fin 3) := by
+    have := wellFounded_lt.min_mem {ξ | f.val ξ ≠ sPos} (hαne ⟨f, hf⟩)
     simpa [sPos, νf] using this
   rw [hx]; exact (Fin.lt_last_iff_ne_last (n := 2)).2 hmem
 
@@ -251,15 +251,15 @@ theorem pt_dense (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) {a b : Pt η} (hab : 
   have hiν : i < ν := (le_max_left i α).trans_lt hν
   obtain ⟨ν', hν'⟩ := Stage.exists_gt η hη ν
   let c : Pt η :=
-    ⟨fun β => if β < ν then a.1 β else if β = ν then sPos else sZero,
+    ⟨fun β => if β < ν then a.val β else if β = ν then sPos else sZero,
       ⟨ν', fun β hβ => by
         have h1 : ¬β < ν := fun h => (h.trans hν').not_ge hβ
         have h2 : β ≠ ν := fun he => by subst he; exact hν'.not_ge hβ
         simp [h1, h2]⟩⟩
   refine ⟨c, ?_, ?_⟩
-  · have haν : a.1 ν = sZero := hα a (by simp) ν hαν.le
+  · have haν : a.val ν = sZero := hα a (by simp) ν hαν.le
     refine ⟨ν, fun j hj => by simp [c, hj], ?_⟩
-    change c.1 ν > a.1 ν
+    change c.val ν > a.val ν
     simp only [lt_self_iff_false, ↓reduceIte, haν, gt_iff_lt, c]; decide
   · refine ⟨i, fun j hj => by simp [c, hj.trans hiν, hpre j hj], ?_⟩
     simpa [c, hiν] using hi
@@ -270,13 +270,13 @@ open Classical in
 /-- The lower constraints whose sign sequences still agree with the current prefix. -/
 def activeL (η : Cardinal.{u}) (L : Set (Pt η)) (ξ : Stage η) (f : Stage η → Sign) :
     Set (Pt η) :=
-  {a ∈ L | ∀ ζ < ξ, a.1 ζ = f ζ}
+  {a ∈ L | ∀ ζ < ξ, a.val ζ = f ζ}
 
 open Classical in
 /-- The upper constraints whose sign sequences still agree with the current prefix. -/
 def activeR (η : Cardinal.{u}) (R : Set (Pt η)) (ξ : Stage η) (f : Stage η → Sign) :
     Set (Pt η) :=
-  {b ∈ R | ∀ ζ < ξ, b.1 ζ = f ζ}
+  {b ∈ R | ∀ ζ < ξ, b.val ζ = f ζ}
 
 open Classical in
 /-- Midpoint sign between nonempty active left/right value sets at a stage. -/
@@ -298,14 +298,14 @@ noncomputable def fillSignAt (η : Cardinal.{u}) (L R : Set (Pt η)) (ξ : Stage
   if hA : A.Nonempty then
     if hB : B.Nonempty then
       fillBetween
-        (Finset.univ.filter fun s => ∃ a ∈ A, a.1 ξ = s)
-        (Finset.univ.filter fun s => ∃ b ∈ B, b.1 ξ = s)
+        (Finset.univ.filter fun s => ∃ a ∈ A, a.val ξ = s)
+        (Finset.univ.filter fun s => ∃ b ∈ B, b.val ξ = s)
         (by
           obtain ⟨a, ha⟩ := hA
-          exact ⟨a.1 ξ, Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨a, ha, rfl⟩⟩⟩)
+          exact ⟨a.val ξ, Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨a, ha, rfl⟩⟩⟩)
         (by
           obtain ⟨b, hb⟩ := hB
-          exact ⟨b.1 ξ, Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨b, hb, rfl⟩⟩⟩)
+          exact ⟨b.val ξ, Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨b, hb, rfl⟩⟩⟩)
     else sPos
   else if B.Nonempty then sNeg
   else sZero
@@ -373,20 +373,20 @@ private theorem max_u_le_min_v_of_cut (η : Cardinal.{u}) (L R : Set (Pt η))
     (hcut : ∀ a ∈ L, ∀ b ∈ R, a < b) (ξ : Stage η) (f : Stage η → Sign)
     {A B : Set (Pt η)}
     (hAeq : A = activeL η L ξ f) (hBeq : B = activeR η R ξ f)
-    (huF : (Finset.univ.filter fun s => ∃ a ∈ A, a.1 ξ = s).Nonempty)
-    (hvF : (Finset.univ.filter fun s => ∃ b ∈ B, b.1 ξ = s).Nonempty) :
-    (Finset.univ.filter fun s => ∃ a ∈ A, a.1 ξ = s).max' huF ≤
-      (Finset.univ.filter fun s => ∃ b ∈ B, b.1 ξ = s).min' hvF := by
-  set uF := Finset.univ.filter fun s => ∃ a ∈ A, a.1 ξ = s
-  set vF := Finset.univ.filter fun s => ∃ b ∈ B, b.1 ξ = s
+    (huF : (Finset.univ.filter fun s => ∃ a ∈ A, a.val ξ = s).Nonempty)
+    (hvF : (Finset.univ.filter fun s => ∃ b ∈ B, b.val ξ = s).Nonempty) :
+    (Finset.univ.filter fun s => ∃ a ∈ A, a.val ξ = s).max' huF ≤
+      (Finset.univ.filter fun s => ∃ b ∈ B, b.val ξ = s).min' hvF := by
+  set uF := Finset.univ.filter fun s => ∃ a ∈ A, a.val ξ = s
+  set vF := Finset.univ.filter fun s => ∃ b ∈ B, b.val ξ = s
   obtain ⟨a, ha, hau⟩ := (Finset.mem_filter.1 (uF.max'_mem huF)).2
   obtain ⟨b', hb', hbv⟩ := (Finset.mem_filter.1 (vF.min'_mem hvF)).2
   have haAct : a ∈ activeL η L ξ f := by simpa [hAeq] using ha
   have hbAct : b' ∈ activeR η R ξ f := by simpa [hBeq] using hb'
-  have hpref : ∀ j < ξ, a.1 j = b'.1 j := fun j hj =>
+  have hpref : ∀ j < ξ, a.val j = b'.val j := fun j hj =>
     (haAct.2 j hj).trans (hbAct.2 j hj).symm
   refine le_of_not_gt fun hvu => ?_
-  have hsign : b'.1 ξ < a.1 ξ := by rwa [hbv, hau]
+  have hsign : b'.val ξ < a.val ξ := by rwa [hbv, hau]
   exact lt_asymm (hcut a haAct.1 b' hbAct.1)
     (Pt.lt_iff.2 ⟨ξ, fun j hj => (hpref j hj).symm, hsign⟩)
 
@@ -411,7 +411,7 @@ private theorem fillSignAt_right_only {η : Cardinal.{u}} {L R : Set (Pt η)}
 open Classical in
 theorem fill_ge_of_active_left (η : Cardinal.{u}) (L R : Set (Pt η)) (ξ : Stage η)
     (a : Pt η) (hA : a ∈ activeL η L ξ (fillSigns η L R)) :
-    a.1 ξ ≤ fillSigns η L R ξ := by
+    a.val ξ ≤ fillSigns η L R ξ := by
   rw [fillSigns_eq]
   set f := fillSigns η L R
   let fRec : Stage η → Sign := fun ζ => if h : ζ < ξ then f ζ else sZero
@@ -437,15 +437,15 @@ theorem fill_ge_of_active_left (η : Cardinal.{u}) (L R : Set (Pt η)) (ξ : Sta
 open Classical in
 theorem fill_gt_of_active_left (η : Cardinal.{u}) (L R : Set (Pt η)) (ξ : Stage η)
     (a : Pt η) (hA : a ∈ activeL η L ξ (fillSigns η L R))
-    (hne : a.1 ξ ≠ fillSigns η L R ξ) :
-    a.1 ξ < fillSigns η L R ξ :=
+    (hne : a.val ξ ≠ fillSigns η L R ξ) :
+    a.val ξ < fillSigns η L R ξ :=
   lt_of_le_of_ne (fill_ge_of_active_left η L R ξ a hA) hne
 
 open Classical in
 theorem fill_le_of_active_right (η : Cardinal.{u}) (L R : Set (Pt η))
     (hcut : ∀ a ∈ L, ∀ b ∈ R, a < b) (ξ : Stage η) (b : Pt η)
     (hB : b ∈ activeR η R ξ (fillSigns η L R)) :
-    fillSigns η L R ξ ≤ b.1 ξ := by
+    fillSigns η L R ξ ≤ b.val ξ := by
   rw [fillSigns_eq]
   set f := fillSigns η L R
   let fRec : Stage η → Sign := fun ζ => if h : ζ < ξ then f ζ else sZero
@@ -471,8 +471,8 @@ open Classical in
 theorem fill_lt_of_active_right (η : Cardinal.{u}) (L R : Set (Pt η))
     (hcut : ∀ a ∈ L, ∀ b ∈ R, a < b) (ξ : Stage η) (b : Pt η)
     (hB : b ∈ activeR η R ξ (fillSigns η L R))
-    (hne : fillSigns η L R ξ ≠ b.1 ξ) :
-    fillSigns η L R ξ < b.1 ξ :=
+    (hne : fillSigns η L R ξ ≠ b.val ξ) :
+    fillSigns η L R ξ < b.val ξ :=
   lt_of_le_of_ne (fill_le_of_active_right η L R hcut ξ b hB) hne
 
 open Classical in
@@ -493,11 +493,11 @@ theorem pt_fills_cuts (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (L R : Set (Pt �
       set f := fillSigns η L R
       set x := mkFill η L R ν
       refine ⟨x, fun a ha => ?_, fun b hb => ?_⟩
-      · let D : Set (Stage η) := {ξ | ξ < ν ∧ a.1 ξ ≠ f ξ}
+      · let D : Set (Stage η) := {ξ | ξ < ν ∧ a.val ξ ≠ f ξ}
         have hD : D.Nonempty := by
           by_contra h
-          have hempty : ∀ ξ, ¬(ξ < ν ∧ a.1 ξ ≠ f ξ) := fun ξ hξ => h ⟨ξ, hξ⟩
-          have hEq : ∀ ξ < ν, a.1 ξ = f ξ := fun ξ hξ =>
+          have hempty : ∀ ξ, ¬(ξ < ν ∧ a.val ξ ≠ f ξ) := fun ξ hξ => h ⟨ξ, hξ⟩
+          have hEq : ∀ ξ < ν, a.val ξ = f ξ := fun ξ hξ =>
             Classical.not_not.1 fun hne => hempty ξ ⟨hξ, hne⟩
           have hAα : a ∈ activeL η L α f :=
             ⟨ha, fun ζ hζ => hEq ζ (hζ.trans hν)⟩
@@ -507,13 +507,13 @@ theorem pt_fills_cuts (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (L R : Set (Pt �
             have hξα : ξ ≤ α := le_of_not_gt fun hgt => by
               simp [hα a (Or.inl ha) ξ hgt.le, hα b (Or.inr hb) ξ hgt.le] at hlt
             rcases eq_or_lt_of_le hξα with he | hlt'
-            · have ha0 : a.1 ξ = sZero := by
+            · have ha0 : a.val ξ = sZero := by
                 rw [he]; exact hα a (Or.inl ha) α le_rfl
-              have hb0 : b.1 ξ = sZero := by
+              have hb0 : b.val ξ = sZero := by
                 rw [he]; exact hα b (Or.inr hb) α le_rfl
               simp [ha0, hb0] at hlt
-            · have haξ : a.1 ξ = f ξ := hEq ξ (hlt'.trans hν)
-              have hbξ : b.1 ξ = f ξ := hbA.2 ξ hlt'
+            · have haξ : a.val ξ = f ξ := hEq ξ (hlt'.trans hν)
+              have hbξ : b.val ξ = f ξ := hbA.2 ξ hlt'
               exact hlt.ne (haξ.trans hbξ.symm)
           have hfα : f α = sPos := by
             change fillSigns η L R α = sPos
@@ -522,39 +522,39 @@ theorem pt_fills_cuts (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (L R : Set (Pt �
               ⟨a, (active_eq_rec f).symm ▸ hAα⟩
               (fun ⟨b', hb'⟩ =>
                 hBempty b' ((activeR_eq_rec f ▸ hb').1) (activeR_eq_rec f ▸ hb'))
-          have haα : a.1 α = sZero := hα a (Or.inl ha) α le_rfl
-          have : a.1 α = f α := hEq α hν
+          have haα : a.val α = sZero := hα a (Or.inl ha) α le_rfl
+          have : a.val α = f α := hEq α hν
           rw [haα, hfα] at this
           exact absurd this (by decide : ¬sZero = sPos)
         let ξ0 := WellFoundedLT.min D hD
         have m := wellFounded_lt.min_mem D hD
         have hAct : a ∈ activeL η L ξ0 f := by
           refine ⟨ha, fun ζ hζ => ?_⟩
-          have : ¬(ζ < ν ∧ a.1 ζ ≠ f ζ) :=
+          have : ¬(ζ < ν ∧ a.val ζ ≠ f ζ) :=
             WellFounded.notMem_of_lt_min (hs := hD) hζ
           have hζν : ζ < ν := hζ.trans m.1
           exact Classical.not_not.1 fun hne => this ⟨hζν, hne⟩
         refine ⟨ξ0, fun j hj => ?_, ?_⟩
         · have hjν : j < ν := hj.trans m.1
-          have : ¬(j < ν ∧ a.1 j ≠ f j) :=
+          have : ¬(j < ν ∧ a.val j ≠ f j) :=
             WellFounded.notMem_of_lt_min (hs := hD) hj
-          have heq : a.1 j = f j := Classical.not_not.1 fun hne => this ⟨hjν, hne⟩
-          change a.1 j = x.1 j
-          have : x.1 j = f j := by
+          have heq : a.val j = f j := Classical.not_not.1 fun hne => this ⟨hjν, hne⟩
+          change a.val j = x.val j
+          have : x.val j = f j := by
             change (if j < ν then fillSigns η L R j else sZero) = f j
             rw [ite_eq_left hjν, show f = fillSigns η L R from rfl]
           exact heq.trans this.symm
-        · have hltSign : a.1 ξ0 < f ξ0 := fill_gt_of_active_left η L R ξ0 a hAct m.2
-          change a.1 ξ0 < x.1 ξ0
-          have : x.1 ξ0 = f ξ0 := by
+        · have hltSign : a.val ξ0 < f ξ0 := fill_gt_of_active_left η L R ξ0 a hAct m.2
+          change a.val ξ0 < x.val ξ0
+          have : x.val ξ0 = f ξ0 := by
             change (if ξ0 < ν then fillSigns η L R ξ0 else sZero) = f ξ0
             rw [ite_eq_left m.1, show f = fillSigns η L R from rfl]
           rwa [this]
-      · let D : Set (Stage η) := {ξ | ξ < ν ∧ b.1 ξ ≠ f ξ}
+      · let D : Set (Stage η) := {ξ | ξ < ν ∧ b.val ξ ≠ f ξ}
         have hD : D.Nonempty := by
           by_contra h
-          have hempty : ∀ ξ, ¬(ξ < ν ∧ b.1 ξ ≠ f ξ) := fun ξ hξ => h ⟨ξ, hξ⟩
-          have hEq : ∀ ξ < ν, b.1 ξ = f ξ := fun ξ hξ =>
+          have hempty : ∀ ξ, ¬(ξ < ν ∧ b.val ξ ≠ f ξ) := fun ξ hξ => h ⟨ξ, hξ⟩
+          have hEq : ∀ ξ < ν, b.val ξ = f ξ := fun ξ hξ =>
             Classical.not_not.1 fun hne => hempty ξ ⟨hξ, hne⟩
           have hBα : b ∈ activeR η R α f :=
             ⟨hb, fun ζ hζ => hEq ζ (hζ.trans hν)⟩
@@ -564,13 +564,13 @@ theorem pt_fills_cuts (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (L R : Set (Pt �
             have hξα : ξ ≤ α := le_of_not_gt fun hgt => by
               simp [hα a (Or.inl ha) ξ hgt.le, hα b (Or.inr hb) ξ hgt.le] at hlt
             rcases eq_or_lt_of_le hξα with he | hlt'
-            · have ha0 : a.1 ξ = sZero := by
+            · have ha0 : a.val ξ = sZero := by
                 rw [he]; exact hα a (Or.inl ha) α le_rfl
-              have hb0 : b.1 ξ = sZero := by
+              have hb0 : b.val ξ = sZero := by
                 rw [he]; exact hα b (Or.inr hb) α le_rfl
               simp [ha0, hb0] at hlt
-            · have hbξ : b.1 ξ = f ξ := hEq ξ (hlt'.trans hν)
-              have haξ : a.1 ξ = f ξ := haA.2 ξ hlt'
+            · have hbξ : b.val ξ = f ξ := hEq ξ (hlt'.trans hν)
+              have haξ : a.val ξ = f ξ := haA.2 ξ hlt'
               exact hlt.ne (haξ.trans hbξ.symm)
           have hfα : f α = sNeg := by
             change fillSigns η L R α = sNeg
@@ -579,32 +579,32 @@ theorem pt_fills_cuts (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (L R : Set (Pt �
               (fun ⟨a', ha'⟩ =>
                 hAempty a' ((active_eq_rec f ▸ ha').1) (active_eq_rec f ▸ ha'))
               ⟨b, (activeR_eq_rec f).symm ▸ hBα⟩
-          have hbα : b.1 α = sZero := hα b (Or.inr hb) α le_rfl
-          have : b.1 α = f α := hEq α hν
+          have hbα : b.val α = sZero := hα b (Or.inr hb) α le_rfl
+          have : b.val α = f α := hEq α hν
           rw [hbα, hfα] at this
           exact absurd this (by decide : ¬sZero = sNeg)
         let ξ0 := WellFoundedLT.min D hD
         have m := wellFounded_lt.min_mem D hD
         have hAct : b ∈ activeR η R ξ0 f := by
           refine ⟨hb, fun ζ hζ => ?_⟩
-          have : ¬(ζ < ν ∧ b.1 ζ ≠ f ζ) :=
+          have : ¬(ζ < ν ∧ b.val ζ ≠ f ζ) :=
             WellFounded.notMem_of_lt_min (hs := hD) hζ
           have hζν : ζ < ν := hζ.trans m.1
           exact Classical.not_not.1 fun hne => this ⟨hζν, hne⟩
         refine ⟨ξ0, fun j hj => ?_, ?_⟩
         · have hjν : j < ν := hj.trans m.1
-          have : ¬(j < ν ∧ b.1 j ≠ f j) :=
+          have : ¬(j < ν ∧ b.val j ≠ f j) :=
             WellFounded.notMem_of_lt_min (hs := hD) hj
-          have heq : b.1 j = f j := Classical.not_not.1 fun hne => this ⟨hjν, hne⟩
-          change x.1 j = b.1 j
-          have : x.1 j = f j := by
+          have heq : b.val j = f j := Classical.not_not.1 fun hne => this ⟨hjν, hne⟩
+          change x.val j = b.val j
+          have : x.val j = f j := by
             change (if j < ν then fillSigns η L R j else sZero) = f j
             rw [ite_eq_left hjν, show f = fillSigns η L R from rfl]
           exact this.trans heq.symm
-        · have hltSign : f ξ0 < b.1 ξ0 :=
+        · have hltSign : f ξ0 < b.val ξ0 :=
             fill_lt_of_active_right η L R hcut ξ0 b hAct m.2.symm
-          change x.1 ξ0 < b.1 ξ0
-          have : x.1 ξ0 = f ξ0 := by
+          change x.val ξ0 < b.val ξ0
+          have : x.val ξ0 = f ξ0 := by
             change (if ξ0 < ν then fillSigns η L R ξ0 else sZero) = f ξ0
             rw [ite_eq_left m.1, show f = fillSigns η L R from rfl]
           rwa [this]
@@ -634,18 +634,18 @@ theorem mk_pt_le (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) : #(Pt η) ≤ (2 : C
   let eval : S → Stage η → Sign := fun p x =>
     if hx : x ≤ p.1 then p.2 ⟨x, hx⟩ else sZero
   have inj : Function.Injective fun f : Pt η =>
-      (⟨Classical.choose f.property, fun i => f.1 i.1⟩ : S) := by
+      (⟨Classical.choose f.property, fun i => f.val i.val⟩ : S) := by
     intro f g h
-    have heval : eval ⟨Classical.choose f.property, fun i => f.1 i.1⟩ =
-        eval ⟨Classical.choose g.property, fun i => g.1 i.1⟩ := congrArg eval h
+    have heval : eval ⟨Classical.choose f.property, fun i => f.val i.val⟩ =
+        eval ⟨Classical.choose g.property, fun i => g.val i.val⟩ := congrArg eval h
     have hβ : Classical.choose f.property = Classical.choose g.property :=
       congrArg Sigma.fst h
     refine Subtype.ext (funext fun x => ?_)
     by_cases hx : x ≤ Classical.choose f.property
     · have hxg : x ≤ Classical.choose g.property := by rwa [← hβ]
-      have hf : eval ⟨Classical.choose f.property, fun i => f.1 i.1⟩ x = f.1 x := by
+      have hf : eval ⟨Classical.choose f.property, fun i => f.val i.val⟩ x = f.val x := by
         simp [eval, hx]
-      have hg : eval ⟨Classical.choose g.property, fun i => g.1 i.1⟩ x = g.1 x := by
+      have hg : eval ⟨Classical.choose g.property, fun i => g.val i.val⟩ x = g.val x := by
         simp [eval, hxg]
       exact hf.symm.trans (congrFun heval x |>.trans hg)
     · have hf := Classical.choose_spec f.property x (le_of_not_ge hx)
@@ -703,7 +703,7 @@ structure PadIndex (μ η : Cardinal.{u}) where
 open Classical in
 /-- Recover the ordinal represented by a padded-sum index. -/
 def PadIndex.ord {μ η : Cardinal.{u}} (a : PadIndex μ η) : Ordinal.{u} :=
-  (Ordinal.ToType.toOrd a.val).1
+  (Ordinal.ToType.toOrd a.val).val
 
 open Classical in
 theorem PadIndex.ord_injective (μ η : Cardinal.{u}) :
@@ -724,7 +724,7 @@ instance (μ η : Cardinal.{u}) : WellFoundedLT (PadIndex μ η) :=
 open Classical in
 theorem PadIndex.ord_lt_mul {μ η : Cardinal.{u}} (a : PadIndex μ η) :
     a.ord < μ.ord * (Order.succ η).ord :=
-  (Ordinal.ToType.toOrd a.val).2
+  (Ordinal.ToType.toOrd a.val).property
 
 open Classical in
 theorem PadIndex.exists_gt (μ η : Cardinal.{u}) (hμ : ℵ₀ ≤ μ) (hη : ℵ₀ ≤ η)
@@ -822,22 +822,22 @@ theorem padSum_fills (μ η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (hμ : ℵ₀ 
     let Lf : Set (Pt η) := {x | ∃ a ∈ L, idx a = β ∧ (ofLex a).2 = x}
     let Rf : Set (Pt η) := {x | ∃ b ∈ R, idx b = β ∧ (ofLex b).2 = x}
     have hLf : #Lf ≤ η := by
-      let φ : Lf → L := fun x => ⟨Classical.choose x.2, (Classical.choose_spec x.2).1⟩
+      let φ : Lf → L := fun x => ⟨Classical.choose x.property, (Classical.choose_spec x.property).1⟩
       have : Function.Injective φ := by
         intro x y h
-        have hx := Classical.choose_spec x.2
-        have hy := Classical.choose_spec y.2
-        have heq : Classical.choose x.2 = Classical.choose y.2 :=
+        have hx := Classical.choose_spec x.property
+        have hy := Classical.choose_spec y.property
+        have heq : Classical.choose x.property = Classical.choose y.property :=
           Subtype.ext_iff.mp h
         exact Subtype.ext (hx.2.2.symm.trans ((congrArg (fun p => (ofLex p).2) heq).trans hy.2.2))
       exact (mk_le_of_injective this).trans (by simpa using hL)
     have hRf : #Rf ≤ η := by
-      let φ : Rf → R := fun x => ⟨Classical.choose x.2, (Classical.choose_spec x.2).1⟩
+      let φ : Rf → R := fun x => ⟨Classical.choose x.property, (Classical.choose_spec x.property).1⟩
       have : Function.Injective φ := by
         intro x y h
-        have hx := Classical.choose_spec x.2
-        have hy := Classical.choose_spec y.2
-        have heq : Classical.choose x.2 = Classical.choose y.2 :=
+        have hx := Classical.choose_spec x.property
+        have hy := Classical.choose_spec y.property
+        have heq : Classical.choose x.property = Classical.choose y.property :=
           Subtype.ext_iff.mp h
         exact Subtype.ext (hx.2.2.symm.trans ((congrArg (fun p => (ofLex p).2) heq).trans hy.2.2))
       exact (mk_le_of_injective this).trans (by simpa using hR)
@@ -880,16 +880,16 @@ theorem padSum_padded (μ η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (hμ0 : ℵ�
   let s : Set (PadSum μ η) := Set.range fun α : PadIndex μ η => toLex (α, q0)
   refine ⟨s, ?_, ?_⟩
   · have e : PadIndex μ η ≃ s :=
-      ⟨fun α => ⟨toLex (α, q0), α, rfl⟩, fun p => (ofLex p.1).1, fun _ => rfl,
-        fun p => by obtain ⟨α, hα⟩ := p.2; exact Subtype.ext (by simp [← hα])⟩
+      ⟨fun α => ⟨toLex (α, q0), α, rfl⟩, fun p => (ofLex p.val).1, fun _ => rfl,
+        fun p => by obtain ⟨α, hα⟩ := p.property; exact Subtype.ext (by simp [← hα])⟩
     calc
       #s = #(PadIndex μ η) := (mk_congr e).symm
       _ = μ := PadIndex.mk_eq μ η hμ0 hημ
       _ = #(PadSum μ η) := (mk_padSum μ η hη hμ0 hημ h2).symm
-  · let φ : s → PadIndex μ η := fun p => (ofLex p.1).1
+  · let φ : s → PadIndex μ η := fun p => (ofLex p.val).1
     refine (InvImage.wf φ (wellFounded_lt (α := PadIndex μ η))).mono fun p q hpq => ?_
-    obtain ⟨α, hα⟩ := p.2
-    obtain ⟨β, hβ⟩ := q.2
+    obtain ⟨α, hα⟩ := p.property
+    obtain ⟨β, hβ⟩ := q.property
     have hpq' : toLex (α, q0) < toLex (β, q0) := by
       change (p : PadSum μ η) < q at hpq
       rwa [← hα, ← hβ] at hpq

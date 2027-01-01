@@ -76,7 +76,7 @@ private theorem empiricalPMF_counts_prod_eq_exp
         ENNReal.toReal_pos
           ((PMF.mem_support_iff q a).1 hs)
           (q.apply_ne_top a)
-      rw [Real.exp_nat_mul, Real.exp_log hp]
+      rw [Real.exp_natCast_mul, Real.exp_log hp]
   calc
     (∏ a, (q a).toReal ^ t.val a) =
         ∏ a, Real.exp ((t.val a : ℝ) * Real.log (q a).toReal) :=

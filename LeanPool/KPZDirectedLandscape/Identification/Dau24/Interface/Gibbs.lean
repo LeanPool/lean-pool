@@ -74,7 +74,7 @@ theorem isOpen_wallAvoid (a b : ℝ) (g : C(ℝ, ℝ)) : IsOpen (wallAvoid a b g
   ext z
   simp only [wallAvoid, mem_preimage, MapsTo, mem_univ, mem_Ioi, true_implies, mem_ofPred_eq]
   exact forall_congr' fun u => by
-    rw [ContinuousMap.sub_apply, ContinuousMap.restrict_apply, sub_pos]
+    rw [sub_apply, ContinuousMap.restrict_apply, sub_pos]
 
 theorem measurableSet_wallAvoid (a b : ℝ) (g : C(ℝ, ℝ)) : MeasurableSet (wallAvoid a b g) :=
   (isOpen_wallAvoid a b g).measurableSet

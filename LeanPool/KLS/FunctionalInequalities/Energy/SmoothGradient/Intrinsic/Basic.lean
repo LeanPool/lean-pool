@@ -69,19 +69,19 @@ theorem toAmbientL2_toIntrinsicL2 (μ : ProbabilityMeasure E)
     (Probability.measurePreserving_intrinsicMap μ)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving
+    f.val.compMeasurePreserving
         (Probability.reconstruct μ ∘ Probability.intrinsicMap μ)
         ((Probability.measurePreserving_reconstruct μ).comp
-          (Probability.measurePreserving_intrinsicMap μ)) = f.1
+          (Probability.measurePreserving_intrinsicMap μ)) = f.val
   have hae :
       Probability.reconstruct μ ∘ Probability.intrinsicMap μ =ᵐ[(μ : Measure E)] id := by
     filter_upwards [Probability.reconstruct_intrinsicMap_ae μ] with x hx
     exact hx
-  rw [AEEqFun.compMeasurePreserving_congr f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val
     ((Probability.measurePreserving_reconstruct μ).comp
       (Probability.measurePreserving_intrinsicMap μ))
     measurable_id hae]
-  · exact AEEqFun.compMeasurePreserving_id f.1
+  · exact AEEqFun.compMeasurePreserving_id f.val
 
 omit [CompleteSpace E] in
 /-- Passing back to intrinsic coordinates after ambient reconstruction is the identity. -/
@@ -99,19 +99,19 @@ theorem toIntrinsicL2_toAmbientL2 (μ : ProbabilityMeasure E)
     (Probability.measurePreserving_reconstruct μ)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving
+    f.val.compMeasurePreserving
         (Probability.intrinsicMap μ ∘ Probability.reconstruct μ)
         ((Probability.measurePreserving_intrinsicMap μ).comp
-          (Probability.measurePreserving_reconstruct μ)) = f.1
+          (Probability.measurePreserving_reconstruct μ)) = f.val
   have hae :
       Probability.intrinsicMap μ ∘ Probability.reconstruct μ =ᵐ[
         (Probability.intrinsicMeasure μ : Measure _)] id :=
     Filter.Eventually.of_forall fun v ↦ Probability.intrinsicMap_reconstruct μ v
-  rw [AEEqFun.compMeasurePreserving_congr f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val
     ((Probability.measurePreserving_intrinsicMap μ).comp
       (Probability.measurePreserving_reconstruct μ))
     measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 /-- The original and intrinsic-coordinate real `L²` spaces are linearly isometrically
 equivalent. -/

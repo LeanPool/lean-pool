@@ -111,7 +111,7 @@ lemma normSq_sqrt_nonneg (x : ℝ) (hx : 0 ≤ x) :
 
 lemma total_raise (i : Option V) (n : Occupation V) :
     total (n + Finsupp.single i 1) = total n + 1 := by
-  simp [total, Finsupp.add_apply, Finset.sum_add_distrib]
+  simp [total, add_apply, Finset.sum_add_distrib]
 
 lemma coord_le_total (i : Option V) (n : Occupation V) : n i ≤ total n := by
   exact Finset.single_le_sum (fun j _ => Nat.zero_le (n j)) (Finset.mem_univ i)

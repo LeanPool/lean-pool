@@ -77,13 +77,15 @@ theorem accounting
           letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
           ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
             ∀ (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-              (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a)
-                ((copyWalk π (gridRoad g n 0 ℓ') x).1.1 a')),
+              (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a)
+                ((copyWalk π (gridRoad g n 0 ℓ') x).val.1 a')),
               (∀ v ∈ γ.support, ∀ i : Fin 2,
                 |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) →
-              |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).1.2 a| ≤
+              |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).val.2
+                  a| ≤
               3 →
-              |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).1.2
+              |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 y₀ - (copyWalk π
+                  (gridRoad g n 0 ℓ') x).val.2
               a'| ≤ 3 →
               max (-((correctedCost π (gridRoad g n 0 ℓ) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ +
                   gaugeAt π (gridRoad g n 0 ℓ) x (a : ℝ) - gaugeAt π (gridRoad g n 0 ℓ') x (a' : ℝ)

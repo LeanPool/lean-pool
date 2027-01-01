@@ -109,9 +109,9 @@ theorem theta_zero_atBot (hm : 0 < m) : Tendsto (fun k : ℤ => theta m z W k 0)
 theorem exists_walk (hm : 1 ≤ m) (hz : z ≠ 0) :
     ∃ p : ParametrizedWalk, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((W k).length : ℤ)) ∧
-      (∀ (k : ℤ) (j : ℕ), j ≤ (W k).length → p.1.1 (S k + j) = k • z + (W k).getVert j) ∧
+      (∀ (k : ℤ) (j : ℕ), j ≤ (W k).length → p.val.1 (S k + j) = k • z + (W k).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        p.1.2 u = ((k : ℝ) + (u - S k) / ((W k).length : ℝ)) / m) := by
+        p.val.2 u = ((k : ℝ) + (u - S k) / ((W k).length : ℝ)) / m) := by
   classical
   have hm0 : 0 < m := hm
   have hmpos : (0 : ℝ) < m := by exact_mod_cast hm0
@@ -173,7 +173,7 @@ theorem exists_walk (hm : 1 ≤ m) (hz : z ≠ 0) :
     apply div_neg_of_neg_of_pos _ hmpos
     push_cast
     linarith
-  obtain ⟨-, -, -, -, -, hn1, hn0⟩ := p.2
+  obtain ⟨-, -, -, -, -, hn1, hn0⟩ := p.property
   have h1 : F (-1 - (k0 : ℝ)) < 0 := by
     have := ht (-1 - (k0 : ℝ))
     rw [sub_add_cancel] at this

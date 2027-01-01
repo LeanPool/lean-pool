@@ -144,7 +144,7 @@ theorem exists_tsum_ite_le_enorm_sub_sq [DecidableEq ι] {n : ℕ} {a : H}
       (∑' i, if i ∈ Λ then 0 else ‖b.repr f i‖ₑ ^ 2) ≤ ‖f - a‖ₑ ^ 2 := by
   classical
   obtain ⟨S, hSD, hS, haS⟩ := ha
-  choose p hp using fun x : S => hSD (mem_coe.2 x.2)
+  choose p hp using fun x : S => hSD (mem_coe.2 x.property)
   refine ⟨S.attach.image fun x => (p x).1, card_image_le.trans (card_attach.le.trans hS), ?_⟩
   set Λ := S.attach.image fun x => (p x).1
   have hzero : ∀ i ∉ Λ, ⟪b i, a⟫_ℂ = 0 := by
@@ -217,7 +217,7 @@ theorem approxError_nTerm_two_pow_sq_le (m : ℕ) (f : H) :
       ENNReal.ofReal (TauCeti.decreasingRearrangement (fun i => ‖b.repr f i‖) (2 ^ (m + l))) ^ 2 :=
   (b.approxError_nTerm_sq_le_tsum_min (2 ^ m) f).trans
     (ENNReal.tsum_min_le_dyadic (fun _ _ h => by
-      dsimp only; gcongr; exact TauCeti.antitone_decreasingRearrangement h) m)
+      gcongr; exact TauCeti.antitone_decreasingRearrangement h) m)
 
 /-- **Dyadic lower bound**: `2^m (γ*_{2^(m+1)})² ≤ E_{2^m}(f)²`, from the lower tail bound, since
 the `2^m` terms `γ*_{k+2^m}`, `k < 2^m`, are at least `γ*_{2^(m+1)}`. -/

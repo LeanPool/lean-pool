@@ -170,7 +170,7 @@ lemma press_addRows [Finite L] (ht : 0 < t) :
       intro _ _ h
       exact congrArg (fun n : ℕ => if n = 0 then (1 : R) else 0) (h.2.1 (.inr y) rfl)
     · simp only [Finset.prod_boole, Finset.mem_univ, true_implies,
-        Finsupp.ext_iff, Finsupp.zero_apply]
+        Finsupp.ext_iff, zero_apply]
   · intro l e
     obtain ⟨⟨d, n⟩, rfl⟩ := splitRows.symm.surjective e
     rw [entry_addRows, AddEquiv.apply_symm_apply]

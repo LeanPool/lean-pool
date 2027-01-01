@@ -51,7 +51,7 @@ private theorem gate_arcCost_eq_subcurve (Fr : Frame m M) (γ : RectifiableCurve
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     arcCost Fr γ t = curveCost Fr (γ.subcurve 0 t le_rfl ht.1 ht.2) := by
   let costThrough (u : Icc (0 : ℝ) 1) : ℝ :=
-    curveCost Fr (γ.subcurve 0 u le_rfl u.2.1 u.2.2)
+    curveCost Fr (γ.subcurve 0 u le_rfl u.property.1 u.property.2)
   change costThrough (projIcc 0 1 zero_le_one t) = costThrough ⟨t, ht⟩
   exact congrArg costThrough (projIcc_of_mem zero_le_one ht)
 
@@ -83,9 +83,9 @@ theorem arcCost_mono (Fr : Frame m M) (γ : RectifiableCurve (Pt 1)) :
   let a := projIcc (0 : ℝ) 1 zero_le_one s
   let b := projIcc (0 : ℝ) 1 zero_le_one t
   have hab : (a : ℝ) ≤ b := monotone_projIcc zero_le_one hst
-  change curveCost Fr (γ.subcurve 0 a le_rfl a.2.1 a.2.2) ≤
-    curveCost Fr (γ.subcurve 0 b le_rfl b.2.1 b.2.2)
-  rw [← gate_curveCost_subcurve_add Fr γ le_rfl a.2.1 hab b.2.2]
+  change curveCost Fr (γ.subcurve 0 a le_rfl a.property.1 a.property.2) ≤
+    curveCost Fr (γ.subcurve 0 b le_rfl b.property.1 b.property.2)
+  rw [← gate_curveCost_subcurve_add Fr γ le_rfl a.property.1 hab b.property.2]
   exact le_add_of_nonneg_right ENNReal.toReal_nonneg
 
 theorem d_le_curveCost (Fr : Frame m M) (γ : RectifiableCurve (Pt 1))

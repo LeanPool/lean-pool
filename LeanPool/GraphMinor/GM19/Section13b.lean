@@ -283,11 +283,11 @@ theorem edges_eq_of_weight_eq (D : TangleDatum cap χ) {a b c d : Shat} {Q₁ : 
   have hY : B.E \ A.E = ∅ := by
     by_contra hne
     exact D.tb.weight_ne (sdiff_subset.trans hsubA) (sdiff_subset.trans hsubB) hdis
-      (nonempty_iff_ne_empty.mpr hne) heq
+      (ne_empty_iff_nonempty.mp hne) heq
   have hX : A.E \ B.E = ∅ := by
     by_contra hne
     exact D.tb.weight_ne (sdiff_subset.trans hsubB) (sdiff_subset.trans hsubA) hdis.symm
-      (nonempty_iff_ne_empty.mpr hne) heq.symm
+      (ne_empty_iff_nonempty.mp hne) heq.symm
   intro e
   rw [← hAE, ← hBE]
   constructor

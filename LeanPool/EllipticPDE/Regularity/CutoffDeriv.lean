@@ -87,7 +87,7 @@ theorem norm_diffQuotD_le_grad (hΩm : MeasurableSet Ω) (k : Fin d) (u : H01 Ω
   rw [← restrictL2_diffQuot_extendL2]
   refine le_trans (norm_restrictL2_le _) ?_
   rw [← norm_extendL2 hΩm ((u : H1amb Ω) k.succ)]
-  exact norm_diffQuot_le_of_hasWeakDeriv k _ _ (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.2) h
+  exact norm_diffQuot_le_of_hasWeakDeriv k _ _ (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.property) h
 
 /-! ### Self-adjointness of the cutoff multipliers -/
 
@@ -303,7 +303,7 @@ theorem exists_mem_H01_mulTest_gradient (Op : FullEllipticOp d)
     with hWndef
   have hWn_mem : ∀ m, Wn m ∈ H01 Ω := by
     intro m
-    refine cutoffMul_diffQuotG_mem_H01 T.hξ ℓ hΩm ?_ u.2
+    refine cutoffMul_diffQuotG_mem_H01 T.hξ ℓ hΩm ?_ u.property
     intro x hx
     exact T.hmargin ℓ (hs m) (lt_of_lt_of_le (hs_small m) (min_le_right _ _)) x (htξθ hx)
   have hWn_bd : ∀ m, ‖Wn m‖ ≤ M := fun m =>
@@ -346,7 +346,7 @@ theorem exists_mem_H01_mulTest_gradient (Op : FullEllipticOp d)
     have hA2 : Filter.Tendsto (fun m => ⟪z, (Wn (σ m)) 0⟫) Filter.atTop
         (nhds ⟪extendL2 hΩm ((u : H1amb Ω) ℓ.succ), extendL2 hΩm (mulTest T.hξ z)⟫) := by
       have hbase := tendsto_inner_diffQuot_of_hasWeakDeriv ℓ
-        (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.2) hη0 hηlim
+        (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.property) hη0 hηlim
         (extendL2 hΩm (mulTest T.hξ z))
       exact hbase.congr (fun m => (hstep (σ m)).symm)
     have hval : ⟪extendL2 hΩm ((u : H1amb Ω) ℓ.succ), extendL2 hΩm (mulTest T.hξ z)⟫

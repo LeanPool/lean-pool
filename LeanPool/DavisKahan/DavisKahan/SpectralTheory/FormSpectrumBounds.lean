@@ -100,7 +100,7 @@ theorem spectrumIn_Iic_of_re_inner_le_generic
   refine ⟨hU, ?_⟩
   rw [restrictedSpectrum_eq_restrictionSpectrum T U hU]
   exact realSpectrum_subset_Iic_of_re_inner_le_generic
-    (fun z => hform (z : E) z.2)
+    (fun z => hform (z : E) z.property)
 
 /-- A lower form bound on an invariant orthogonally complemented subspace
 places its restricted real spectrum above the same threshold. -/
@@ -114,7 +114,7 @@ theorem spectrumIn_Ici_of_le_re_inner_generic
   refine ⟨hU, ?_⟩
   rw [restrictedSpectrum_eq_restrictionSpectrum T U hU]
   exact realSpectrum_subset_Ici_of_le_re_inner_generic
-    (fun z => hform (z : E) z.2)
+    (fun z => hform (z : E) z.property)
 
 end Foundation
 end DavisKahan

@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
@@ -83,7 +84,7 @@ lemma hasPrimitives.hasLogs (hp : hasPrimitives U) (hU : IsOpen U) (hU' : IsPrec
   by_cases h : U = ∅
   case pos => exact fun f => by simp [h, DifferentiableOn]
   case neg =>
-    obtain ⟨z₀, hz₀⟩ := nonempty_iff_ne_empty.2 h
+    obtain ⟨z₀, hz₀⟩ := Set.ne_empty_iff_nonempty.mp h
     rintro f hf hfz
     obtain ⟨lf, hlf1, hlf2⟩ := hp (deriv f / f) ((hf.deriv hU).div hf hfz)
     let g : ℂ → ℂ := fun z => lf z + (log (f z₀) - lf z₀)

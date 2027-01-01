@@ -91,7 +91,7 @@ theorem coeff_targetANF_mul_targetANF (c d : TargetCoeff) (s : Finset (Fin 8)) :
           (if targetPair i j ∪ targetPair u v = s then (1 : F₂) else 0) := by
   rw [targetANF_eq_double_sum, targetANF_eq_double_sum]
   simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_smul, MonoidAlgebra.coeff_sum,
-    MonoidAlgebra.coeff_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul,
+    MonoidAlgebra.coeff_smul, sum_apply, smul_apply, smul_eq_mul,
     monomial_mul, coeff_monomial]
 
 /-- The cubic coordinate array of a squarefree monomial. -/

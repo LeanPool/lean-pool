@@ -35,20 +35,21 @@ local notation "𝕀" => unitInterval
 /-- A power map of the unit interval onto itself moves any inner point to any other. -/
 theorem exists_interval_map {t t' : 𝕀} (h0 : t ≠ 0) (h1 : t ≠ 1) (h0' : t' ≠ 0) (h1' : t' ≠ 1) :
     ∃ ρ : 𝕀 → 𝕀, Continuous ρ ∧ Function.Injective ρ ∧ ρ 0 = 0 ∧ ρ 1 = 1 ∧ ρ t = t' := by
-  have hp : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm)
-  have hl : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)
-  have hp' : (0 : ℝ) < t' := lt_of_le_of_ne t'.2.1 fun h => h0' (Subtype.ext h.symm)
-  have hl' : (t' : ℝ) < 1 := lt_of_le_of_ne t'.2.2 fun h => h1' (Subtype.ext h)
+  have hp : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm)
+  have hl : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)
+  have hp' : (0 : ℝ) < t' := lt_of_le_of_ne t'.property.1 fun h => h0' (Subtype.ext h.symm)
+  have hl' : (t' : ℝ) < 1 := lt_of_le_of_ne t'.property.2 fun h => h1' (Subtype.ext h)
   have hlog : Real.log t < 0 := Real.log_neg hp hl
   have hlog' : Real.log t' < 0 := Real.log_neg hp' hl'
   set α : ℝ := Real.log t' / Real.log t with hα
   have hαp : 0 < α := div_pos_of_neg_of_neg hlog' hlog
-  refine ⟨fun s => ⟨(s : ℝ) ^ α, Real.rpow_nonneg s.2.1 _, Real.rpow_le_one s.2.1 s.2.2 hαp.le⟩,
+  refine ⟨fun s => ⟨(s : ℝ) ^ α, Real.rpow_nonneg s.property.1 _,
+      Real.rpow_le_one s.property.1 s.property.2 hαp.le⟩,
     ?_, ?_, ?_, ?_, ?_⟩
-  · exact Continuous.subtype_mk (continuous_subtype_val.rpow_const fun _ => .inr hαp.le) _
+  · exact Continuous.subtype_mk (continuous_subtypeVal.rpow_const fun _ => .inr hαp.le) _
   · intro a b hab
     have h3 : (a : ℝ) ^ α = (b : ℝ) ^ α := congrArg Subtype.val hab
-    exact Subtype.ext (Real.rpow_left_injOn hαp.ne' a.2.1 b.2.1 h3)
+    exact Subtype.ext (Real.rpow_left_injOn hαp.ne' a.property.1 b.property.1 h3)
   · exact Subtype.ext (by simp [Real.zero_rpow hαp.ne'])
   · exact Subtype.ext (by simp)
   · refine Subtype.ext ?_
@@ -72,24 +73,24 @@ theorem exists_disc_map {Q Q' K G E : Set X} {a b z z' : X} (hQ : IsClosedDisc Q
   obtain ⟨fK, hK0, hK1⟩ := hK
   obtain ⟨fG, hG0, hG1⟩ := hG
   obtain ⟨fE, hE0, hE1⟩ := hE
-  let ζ : 𝕀 → X := fun s => (fK s).1
-  let γ : 𝕀 → X := fun s => (fG s).1
-  let ε : 𝕀 → X := fun s => (fE s).1
-  have hζ : Continuous ζ := continuous_subtype_val.comp fK.continuous
-  have hγ : Continuous γ := continuous_subtype_val.comp fG.continuous
-  have hε : Continuous ε := continuous_subtype_val.comp fE.continuous
+  let ζ : 𝕀 → X := fun s => (fK s).val
+  let γ : 𝕀 → X := fun s => (fG s).val
+  let ε : 𝕀 → X := fun s => (fE s).val
+  have hζ : Continuous ζ := continuous_subtypeVal.comp fK.continuous
+  have hγ : Continuous γ := continuous_subtypeVal.comp fG.continuous
+  have hε : Continuous ε := continuous_subtypeVal.comp fE.continuous
   have iζ : Function.Injective ζ := fun u v h => fK.injective (Subtype.ext h)
   have iγ : Function.Injective γ := fun u v h => fG.injective (Subtype.ext h)
   have iε : Function.Injective ε := fun u v h => fE.injective (Subtype.ext h)
   have rζ : range ζ = K := by
     ext x
-    exact ⟨by rintro ⟨u, rfl⟩; exact (fK u).2, fun hx => ⟨fK.symm ⟨x, hx⟩, by simp [ζ]⟩⟩
+    exact ⟨by rintro ⟨u, rfl⟩; exact (fK u).property, fun hx => ⟨fK.symm ⟨x, hx⟩, by simp [ζ]⟩⟩
   have rγ : range γ = G := by
     ext x
-    exact ⟨by rintro ⟨u, rfl⟩; exact (fG u).2, fun hx => ⟨fG.symm ⟨x, hx⟩, by simp [γ]⟩⟩
+    exact ⟨by rintro ⟨u, rfl⟩; exact (fG u).property, fun hx => ⟨fG.symm ⟨x, hx⟩, by simp [γ]⟩⟩
   have rε : range ε = E := by
     ext x
-    exact ⟨by rintro ⟨u, rfl⟩; exact (fE u).2, fun hx => ⟨fE.symm ⟨x, hx⟩, by simp [ε]⟩⟩
+    exact ⟨by rintro ⟨u, rfl⟩; exact (fE u).property, fun hx => ⟨fE.symm ⟨x, hx⟩, by simp [ε]⟩⟩
   obtain ⟨t, rfl⟩ : z ∈ range γ := rγ ▸ hz.1
   obtain ⟨t', rfl⟩ : z' ∈ range ε := rε ▸ hz'.1
   have ht0 : t ≠ 0 := fun h3 => hz.2 (.inl (by rw [h3]; exact hG0))
@@ -103,9 +104,9 @@ theorem exists_disc_map {Q Q' K G E : Set X} {a b z z' : X} (hQ : IsClosedDisc Q
     refine eq_univ_of_forall fun y => hsub ?_
     rw [ρ0, ρ1]
     exact ⟨unitInterval.nonneg y, unitInterval.le_one y⟩
-  have rK : ∀ s, ζ s ∈ K := fun s => (fK s).2
-  have rG : ∀ s, γ s ∈ G := fun s => (fG s).2
-  have rE : ∀ s, ε s ∈ E := fun s => (fE s).2
+  have rK : ∀ s, ζ s ∈ K := fun s => (fK s).property
+  have rG : ∀ s, γ s ∈ G := fun s => (fG s).property
+  have rE : ∀ s, ε s ∈ E := fun s => (fE s).property
   have bK : ∀ s, ζ s ∈ discBd Q := fun s => hbQ ▸ .inl (rK s)
   have bG : ∀ s, γ s ∈ discBd Q := fun s => hbQ ▸ .inr (rG s)
   have bK' : ∀ s, ζ s ∈ discBd Q' := fun s => hbQ' ▸ .inl (rK s)

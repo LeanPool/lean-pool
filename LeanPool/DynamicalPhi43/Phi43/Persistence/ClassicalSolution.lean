@@ -29,9 +29,9 @@ namespace RegularityStructures.Phi43.Persistence
 /-- **Clause (i) of `phi43ClassicalSolution_stoppedContinuity`**: persistence of classical
 solutions for a time depending only on the level and the size. -/
 theorem phi43_persistence (κ : RegularityStructures.Phi43.Kappa)
-    (hκE : κ.1 ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (hN : 5 ≤ N)
+    (hκE : κ.val ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (hN : 5 ≤ N)
     (η : RegularityStructures.NegExponent)
-    (hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ))) (hκη : κ.1 < -(1 / 2 : ℝ) - η) :
+    (hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ))) (hκη : κ.val < -(1 / 2 : ℝ) - η) :
     (∀ L B : ℝ, 1 ≤ L → 1 ≤ B → ∃ t₀ R : ℝ, 0 < t₀ ∧ t₀ ≤ 1 ∧
       ∀ (f : RegularityStructures.SpaceTime → ℝ)
         (C : RegularityStructures.Phi43.RenormalisationConstants)

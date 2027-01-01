@@ -282,7 +282,7 @@ theorem isTwoTermBigOWith_annularKick (M : ABKModel d) (s : {s : ℝ // 0 < s}) 
     Probability.IsTwoTermBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
       (gammaSigma 2) (gammaSigma (1 / 2)) (annularKick M s j)
       (kickAmpTwo d (s : ℝ) A1) (kickAmpHalf d (s : ℝ) A2) := by
-  have hs2 : (0 : ℝ) < (s : ℝ) / 2 := by have := s.2; linarith only [this]
+  have hs2 : (0 : ℝ) < (s : ℝ) / 2 := by have := s.property; linarith only [this]
   have hpen1pos : ∀ p : ℕ, (0 : ℝ) < annulusPenalty d 2 (p + 1) * A1 := fun p =>
     mul_pos (lt_of_lt_of_le zero_lt_one (one_le_annulusPenalty d (by norm_num) _)) hA1
   have hpen2pos : ∀ p : ℕ, (0 : ℝ) < annulusPenalty d (1 / 2) (p + 1) * A2 := fun p =>
@@ -307,7 +307,7 @@ theorem isTwoTermBigOWith_annularKick (M : ABKModel d) (s : {s : ℝ // 0 < s}) 
     (fun p omega => kickAnnMax_nonneg M s j _ omega)
     (fun p => measurable_kickAnnMax M s j _)
     (fun p => weightThird_pos _) hpen1pos hpen2pos
-    (summable_kickAmpTwo d s.2 hA1.le) (summable_kickAmpHalf d s.2 hA2.le) hterm
+    (summable_kickAmpTwo d s.property hA1.le) (summable_kickAmpHalf d s.property hA2.le) hterm
   rw [annularKick_eq_wsum, kickAmpTwo, kickAmpHalf]
   exact hmain
 
@@ -478,7 +478,7 @@ theorem exists_kickFamily_tails (d : ℕ) :
   -- the standing quantities
   have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs2]
   have hpen21 : (0 : ℝ) < annulusPenalty d 2 1 :=
     lt_of_lt_of_le zero_lt_one (one_le_annulusPenalty d (by norm_num) 1)

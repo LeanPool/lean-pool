@@ -86,10 +86,7 @@ private abbrev residueInterface_comparisonBounds3_statement : Prop :=
             c3) {n m : ℤ}
             {x z : Vec d} {i : Fin d} {σ : ℝ} (u h : H1Function (openCubeSet (originCube d m))),
             let c' : Vec d := flushSubCentre z m n i σ;
-            ∀
-              (_ :
-                (0 : ℝ) <
-                  ((volume : (a : Set (Vec d)) → ℝ≥0∞)
+            ∀ (_ : (0 : ℝ) < ((volume : (a : Set (Vec d)) → ℝ≥0∞)
                       ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                         openCubeSet (originCube d m))).toReal)
               (_ :
@@ -100,9 +97,7 @@ private abbrev residueInterface_comparisonBounds3_statement : Prop :=
               (_ :
                 (volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => c' + y) '' openCubeSet
                   (originCube d n)) ≠ ∞)
-              (_ :
-                IsFiniteMeasure
-                  (volume.restrict
+              (_ : IsFiniteMeasure (volume.restrict
                     ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                       openCubeSet (originCube d m))))
               (_ :
@@ -119,19 +114,13 @@ private abbrev residueInterface_comparisonBounds3_statement : Prop :=
               (_ :
                 MemLp h.toFun (2 : ℝ≥0∞) (volume.restrict ((fun (y : Vec d) => c' + y) ''
                   openCubeSet (originCube d n))))
-              (_ :
-                MemLp u.toFun (2 : ℝ≥0∞)
-                  (volume.restrict
+              (_ : MemLp u.toFun (2 : ℝ≥0∞) (volume.restrict
                     ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) ''
                       openCubeSet (originCube d (n + (2 : ℤ))))))
-              (_ :
-                MemLp h.toFun (2 : ℝ≥0∞)
-                  (volume.restrict
+              (_ : MemLp h.toFun (2 : ℝ≥0∞) (volume.restrict
                     ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) ''
                       openCubeSet (originCube d (n + (2 : ℤ))))))
-              (_ :
-                MemLp u.toFun (2 : ℝ≥0∞)
-                  (volume.restrict
+              (_ : MemLp u.toFun (2 : ℝ≥0∞) (volume.restrict
                     ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                       openCubeSet (originCube d m)))),
               let XX : ℝ :=
@@ -1059,57 +1048,31 @@ harmonic-approximation error at the flush sub-cube.**
 `S = |⨍_{V₁}(u−h)|` is priced, coefficient-free, by the frozen shape, the
 frozen shape, and any real `R` dominating `‖u − w‖_{L²(K')}` for every
 `Δ`-harmonic comparator `w = u + ρ`, `ρ ∈ H¹₀(K')`. -/
-theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {n m : ℤ} {x z : Vec d} {i : Fin d} {σ : ℝ},
-        n + 2 ≤ m →
-        x ∈ openCubeSet (originCube d m) →
-        z ∈ openCubeSet (originCube d m) →
-        ((fun y => x + y) '' openCubeSet (originCube d n) ⊆
-          ((fun y => z + y) '' openCubeSet (originCube d (n + 1))) ∩
-            openCubeSet (originCube d m)) →
-        (σ = 1 ∨ σ = -1) →
-        wellPlacedHalfGap m (n + 2) < σ * z i →
-        ∀ u h : H1Function (openCubeSet (originCube d m)),
-          Support.HasZeroTraceDifferenceOn (openCubeSet (originCube d m)) u h →
-          ∃ (w : H1Function (translateSet (flushSubCentre z m n i σ)
-                (openCubeSet (originCube d n))))
-            (rho : H10Function (translateSet (flushSubCentre z m n i σ)
-                (openCubeSet (originCube d n)))),
-            IsWeaklyHarmonicOn (translateSet (flushSubCentre z m n i σ)
-                (openCubeSet (originCube d n))) w ∧
-            (∀ y, w.toFun y = u.toFun y + rho.toH1Function.toFun y) ∧
-            (∀ y, w.grad y = u.grad y + rho.toH1Function.grad y) ∧
-          |volumeAverage ((fun y => wellPlacedCentre x m (n + 2) + y) ''
-              openCubeSet (originCube d (n + 2)))
-              (fun y => u.toFun y - h.toFun y)| ≤
-            C * ((eLpNorm (fun y => u.toFun y -
-                  volumeAverage ((((fun y' => z + y') ''
-                      openCubeSet (originCube d (n + 3))) ∩
-                    openCubeSet (originCube d m))) u.toFun) 2
-                (Support.normalizedVolumeMeasureOn
-                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                    openCubeSet (originCube d m))))).toReal +
-              (3 : ℝ) ^ n *
-                ∑ i' : Fin d,
-                  (eLpNorm (fun y => h.grad y i') 2
-                    (Support.normalizedVolumeMeasureOn
-                      ((((fun y' => z + y') ''
-                          openCubeSet (originCube d (n + 3))) ∩
-                        openCubeSet (originCube d m))))).toReal +
-              normalizedL2On ((fun y => flushSubCentre z m n i σ + y) ''
-                  openCubeSet (originCube d n))
-                (fun y => u.toFun y - w.toFun y)) ∧
-            normalizedL2On ((fun y => flushSubCentre z m n i σ + y) ''
-                openCubeSet (originCube d n))
-              (fun y => u.toFun y - w.toFun y) ≤
-              comparatorPoincareConst d * (3 : ℝ) ^ n *
-                ∑ i' : Fin d,
-                  normalizedL2On ((fun y => flushSubCentre z m n i σ + y) ''
-                    openCubeSet (originCube d n)) (fun y => u.grad y i') := by
+theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] : ∃ C : ℝ, 0 ≤ C ∧ ∀ {n
+    m : ℤ} {x z : Vec d} {i : Fin d} {σ : ℝ}, n + 2 ≤ m → x ∈ openCubeSet (originCube d m) → z ∈
+    openCubeSet (originCube d m) → ((fun y => x + y) '' openCubeSet (originCube d n) ⊆ ((fun y =>
+    z + y) '' openCubeSet (originCube d (n + 1))) ∩ openCubeSet (originCube d m)) → (σ = 1 ∨ σ =
+    -1) → wellPlacedHalfGap m (n + 2) < σ * z i → ∀ u h : H1Function (openCubeSet (originCube d
+    m)), Support.HasZeroTraceDifferenceOn (openCubeSet (originCube d m)) u h → ∃ (w : H1Function
+    (translateSet (flushSubCentre z m n i σ) (openCubeSet (originCube d n)))) (rho : H10Function
+    (translateSet (flushSubCentre z m n i σ) (openCubeSet (originCube d n)))), IsWeaklyHarmonicOn
+    (translateSet (flushSubCentre z m n i σ) (openCubeSet (originCube d n))) w ∧ (∀ y, w.toFun y =
+    u.toFun y + rho.toH1Function.toFun y) ∧ (∀ y, w.grad y = u.grad y + rho.toH1Function.grad y) ∧
+          |volumeAverage ((fun y => wellPlacedCentre x m (n + 2) + y) '' openCubeSet (originCube d
+            (n + 2))) (fun y => u.toFun y - h.toFun y)| ≤ C * ((eLpNorm (fun y => u.toFun y -
+            volumeAverage ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
+            openCubeSet (originCube d m))) u.toFun) 2 (Support.normalizedVolumeMeasureOn ((((fun
+            y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d
+            m))))).toReal + (3 : ℝ) ^ n * ∑ i' : Fin d, (eLpNorm (fun y => h.grad y i') 2
+            (Support.normalizedVolumeMeasureOn ((((fun y' => z + y') '' openCubeSet (originCube d
+            (n + 3))) ∩ openCubeSet (originCube d m))))).toReal + normalizedL2On ((fun y =>
+            flushSubCentre z m n i σ + y) '' openCubeSet (originCube d n)) (fun y => u.toFun y -
+            w.toFun y)) ∧ normalizedL2On ((fun y => flushSubCentre z m n i σ + y) '' openCubeSet
+            (originCube d n)) (fun y => u.toFun y - w.toFun y) ≤ comparatorPoincareConst d * (3 :
+            ℝ) ^ n * ∑ i' : Fin d, normalizedL2On ((fun y => flushSubCentre z m n i σ + y) ''
+            openCubeSet (originCube d n)) (fun y => u.grad y i') := by
   classical
-  obtain ⟨CA, hCA0, hCA⟩ :=
-    exists_abs_volumeAverage_le_normalizedL2On_flushComparator d
+  obtain ⟨CA, hCA0, hCA⟩ := exists_abs_volumeAverage_le_normalizedL2On_flushComparator d
   have hCP0 : 0 ≤ comparatorPoincareConst d := comparatorPoincareConst_nonneg d
   have hdsc0 : 0 ≤ datumStepConst d := datumStepConst_nonneg d
   have humz0 : 0 ≤ unitMeanZeroPoincareConst d := unitMeanZeroPoincareConst_nonneg d
@@ -1118,8 +1081,7 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
   -- the three coefficient groups
   set c1 : ℝ := Real.sqrt ((3 : ℝ) ^ d) + Real.sqrt ((27 : ℝ) ^ d) +
     CA * (2 * Real.sqrt ((27 : ℝ) ^ d)) with hc1
-  set c2 : ℝ := datumStepConst d +
-    comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) +
+  set c2 : ℝ := datumStepConst d + comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) +
     CA * (2 * (comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d)) +
       unitMeanZeroPoincareConst d * Real.sqrt ((27 : ℝ) ^ d)) with hc2
   set c3 : ℝ := 1 + CA * 2 with hc3
@@ -1129,10 +1091,8 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
     linarith only [hs3, hs27, this]
   have hc20 : 0 ≤ c2 := by
     rw [hc2]
-    have h1 : 0 ≤ comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) :=
-      mul_nonneg hCP0 hs27
-    have h2 : 0 ≤ unitMeanZeroPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) :=
-      mul_nonneg humz0 hs27
+    have h1 : 0 ≤ comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) := mul_nonneg hCP0 hs27
+    have h2 : 0 ≤ unitMeanZeroPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) := mul_nonneg humz0 hs27
     have h3 : 0 ≤ CA * (2 * (comparatorPoincareConst d * Real.sqrt ((27 : ℝ) ^ d)) +
         unitMeanZeroPoincareConst d * Real.sqrt ((27 : ℝ) ^ d)) :=
       mul_nonneg hCA0 (by linarith only [h1, h2])
@@ -1150,16 +1110,14 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
         openCubeSet (originCube d m)) := by
     rw [hc']
     exact flushSubCube_subset_anchorWindow hnm hz i hσ
-  have hV1W' : (fun y => wellPlacedCentre x m (n + 2) + y) ''
-      openCubeSet (originCube d (n + 2)) ⊆
+  have hV1W' : (fun y => wellPlacedCentre x m (n + 2) + y) '' openCubeSet (originCube d (n + 2)) ⊆
       (((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
         openCubeSet (originCube d m)) :=
     image_add_wellPlacedCentre_subset_anchorWindow hnm hx hgeom
   have hW'm : (((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
       openCubeSet (originCube d m)) ⊆ openCubeSet (originCube d m) :=
     Set.inter_subset_right
-  have hW'meas : MeasurableSet
-      ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
+  have hW'meas : MeasurableSet ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
         openCubeSet (originCube d m))) :=
     ((isOpen_image_add_openCubeSet_originCube z (n + 3)).inter
       (isOpen_openCubeSet (originCube d m))).measurableSet
@@ -1176,10 +1134,8 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
     exact lt_top_iff_ne_top.2 (volume_anchorWindow_ne_top (n + 3) m z)
   have hV1meas := measurableSet_image_add_openCubeSet_originCube
     (wellPlacedCentre x m (n + 2)) (n + 2)
-  have hV1pos := volume_toReal_image_add_openCubeSet_pos
-    (wellPlacedCentre x m (n + 2)) (n + 2)
-  have hV1top := volume_image_add_openCubeSet_ne_top
-    (wellPlacedCentre x m (n + 2)) (n + 2)
+  have hV1pos := volume_toReal_image_add_openCubeSet_pos (wellPlacedCentre x m (n + 2)) (n + 2)
+  have hV1top := volume_image_add_openCubeSet_ne_top (wellPlacedCentre x m (n + 2)) (n + 2)
   have hK'm : (fun y => c' + y) '' openCubeSet (originCube d n) ⊆
       openCubeSet (originCube d m) := hKW'.trans hW'm
   have hV1m : (fun y => wellPlacedCentre x m (n + 2) + y) ''
@@ -1202,9 +1158,7 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
         normalizedL2On (translateSet c' (openCubeSet (originCube d n))) f :=
     fun f => congrArg (fun S => normalizedL2On S f) hKT
   have hpoin : normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
-      (fun y => u.toFun y - wu.toFun y) ≤
-      comparatorPoincareConst d * (3 : ℝ) ^ n *
-        ∑ i' : Fin d,
+      (fun y => u.toFun y - wu.toFun y) ≤ comparatorPoincareConst d * (3 : ℝ) ^ n * ∑ i' : Fin d,
           normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
             (fun y => u.grad y i') := by
     rw [hNormSet]
@@ -1224,27 +1178,19 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
   rw [congrArg (Measure.restrict volume) hKT.symm] at inventory
   obtain ⟨hmemU_K, hmemH_K, hmemU_V1, hmemH_V1, hmemU_W, hWU_K, hWH_K, hUWU, hHWH⟩ := inventory
   -- ---------------------------------------------------------------- the legs
-  set XX : ℝ := normalizedL2On
-    ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-      openCubeSet (originCube d m)))
-    (fun y => u.toFun y -
-      volumeAverage ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-        openCubeSet (originCube d m))) u.toFun) with hXXdef
-  set HH : ℝ := ∑ i' : Fin d,
-    (eLpNorm (fun y => h.grad y i') 2
-      (Support.normalizedVolumeMeasureOn
+  set XX : ℝ := normalizedL2On ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
+    openCubeSet (originCube d m))) (fun y => u.toFun y - volumeAverage ((((fun y' => z + y') ''
+    openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))) u.toFun) with hXXdef
+  set HH : ℝ := ∑ i' : Fin d, (eLpNorm (fun y => h.grad y i') 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m))))).toReal with hHHdef
   have hXX0 : 0 ≤ XX := normalizedL2On_nonneg _ _
-  have hHH0 : 0 ≤ HH :=
-    Finset.sum_nonneg fun i' _ => ENNReal.toReal_nonneg
+  have hHH0 : 0 ≤ HH := Finset.sum_nonneg fun i' _ => ENNReal.toReal_nonneg
   have h3n0 : (0 : ℝ) ≤ (3 : ℝ) ^ n := le_of_lt (zpow_pos (by norm_num) n)
   -- L B: the u-mean transfer through the window
-  have hB1 := abs_avg_cube_sub_window_le (m := m) hV1meas hV1W' hW'm hW'pos
-    hV1pos hV1top hW'top
+  have hB1 := abs_avg_cube_sub_window_le (m := m) hV1meas hV1W' hW'm hW'pos hV1pos hV1top hW'top
     (ratio_anchorWindow_coveringCube_le n m x z) u
-  have hB2 := abs_avg_cube_sub_window_le (m := m) hK'meas hKW' hW'm hW'pos
-    hK'pos hK'top hW'top
+  have hB2 := abs_avg_cube_sub_window_le (m := m) hK'meas hKW' hW'm hW'pos hK'pos hK'top hW'top
     (ratio_anchorWindow_scaleN_le n m z c') u
   have hlegB : |volumeAverage ((fun y => wellPlacedCentre x m (n + 2) + y) ''
       openCubeSet (originCube d (n + 2))) u.toFun -
@@ -1259,10 +1205,8 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
           (hKT) (hNormSet) (by infer_instance)  (h3n0)
   let hlegC := stage_hlegC
   have hgradHtrans : ∀ i' : Fin d,
-      normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
-        (fun y => h.grad y i') ≤
-      Real.sqrt ((27 : ℝ) ^ d) *
-        (eLpNorm (fun y => h.grad y i') 2
+      normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n)) (fun y => h.grad y i') ≤
+      Real.sqrt ((27 : ℝ) ^ d) * (eLpNorm (fun y => h.grad y i') 2
           (Support.normalizedVolumeMeasureOn
             ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
               openCubeSet (originCube d m))))).toReal := stage_hgradHtrans
@@ -1277,15 +1221,12 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
             (fun y' => wu.toFun y' - wh.toFun y')) := stage_hlegA
   -- L D5: the oscillation of the comparator difference
   have hoscU : normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
-      (fun y => u.toFun y -
-        volumeAverage ((fun y => c' + y) '' openCubeSet (originCube d n))
+      (fun y => u.toFun y - volumeAverage ((fun y => c' + y) '' openCubeSet (originCube d n))
           u.toFun) ≤ 2 * Real.sqrt ((27 : ℝ) ^ d) * XX :=
-      normalizedL2On_sub_average_le_twice_sqrt_ratio
-      hK'meas hKW' hW'm hW'pos hK'pos hK'top hW'top
+      normalizedL2On_sub_average_le_twice_sqrt_ratio hK'meas hKW' hW'm hW'pos hK'pos hK'top hW'top
       (ratio_anchorWindow_scaleN_le n m z c') u
   have hoscH : normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
-      (fun y => h.toFun y -
-        volumeAverage ((fun y => c' + y) '' openCubeSet (originCube d n))
+      (fun y => h.toFun y - volumeAverage ((fun y => c' + y) '' openCubeSet (originCube d n))
           h.toFun) ≤
       unitMeanZeroPoincareConst d * Real.sqrt ((27 : ℝ) ^ d) * (3 : ℝ) ^ n *
         HH  := normalizedL2On_sub_average_le_of_gradient_transport h hK'm hgradHtrans
@@ -1305,8 +1246,7 @@ theorem exists_scalarControl_boundaryBranch_comparator (d : ℕ) [NeZero d] :
     @residueInterface_comparisonBounds3 (d) (CA) (hCA0)    (hc10) (hc20) (hc30) (n)
       (m) (x) (z) (i) (σ) (u) (h) (hW'pos) (hW'top) (hK'top) (by infer_instance) (hV1top) (wu)
         (wh) (by infer_instance) (hmemU_K) (hmemH_K) (hmemU_V1) (hmemH_V1) (hmemU_W)
-          (hXX0) (hHH0) (h3n0) (hlegD3) (hlegA) (hsplit)   (hoscU) (hlegB)
-            (hoscH) (hlegC) (hosc)
+          (hXX0) (hHH0) (h3n0) (hlegD3) (hlegA) (hsplit)   (hoscU) (hlegB) (hoscH) (hlegC) (hosc)
   set NU : ℝ := normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))
     (fun y => u.toFun y - wu.toFun y) with hNU
   set NH : ℝ := normalizedL2On ((fun y => c' + y) '' openCubeSet (originCube d n))

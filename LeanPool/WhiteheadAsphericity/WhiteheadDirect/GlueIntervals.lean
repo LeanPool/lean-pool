@@ -102,7 +102,7 @@ theorem glueIntervals (l : List α) (ne : l ≠ []) (f : α → C(I × I, X))
         h (t, s) = f p (t, r) := by
   obtain ⟨h, hh⟩ := glueStrips l ne f join
   refine ⟨h.comp ⟨fun z => (z.1, (z.2 : ℝ) * (l.length : ℝ)),
-    continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).mul continuous_const)⟩, ?_⟩
+    continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).mul continuous_const)⟩, ?_⟩
   intro u p v word t s r time
   change h (t, (s : ℝ) * (l.length : ℝ)) = _
   rw [time]

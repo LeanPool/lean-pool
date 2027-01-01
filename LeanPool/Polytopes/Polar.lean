@@ -20,24 +20,24 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSp
 /-- The unit dual functional in the direction of a nonzero vector `p`. -/
 noncomputable def pointDualLin (p : {p : E // p ≠ 0}) :
   {f : (StrongDual ℝ E) // norm f = 1} :=
-  ⟨ (InnerProductSpace.toDual ℝ _ ((norm p.1)⁻¹ • p.1)), (by
+  ⟨ (InnerProductSpace.toDual ℝ _ ((norm p.val)⁻¹ • p.val)), (by
   simp only [ne_eq, map_smulₛₗ, map_inv₀, RCLike.conj_to_real]
-  have : norm ((InnerProductSpace.toDual ℝ E) ↑p) = norm p.1 := by simp
+  have : norm ((InnerProductSpace.toDual ℝ E) ↑p) = norm p.val := by simp
   rw [← this]
   refine norm_smul_inv_norm ?_
-  simpa only [ne_eq, AddEquivClass.map_eq_zero_iff] using p.2
+  simpa only [ne_eq, AddEquivClass.map_eq_zero_iff] using p.property
   ) ⟩
 
 /-- Given a nonzero vector `p`, the halfspace `{x | inner p x ≤ 1}`. -/
 noncomputable def pointDual (p : {p : E // p ≠ 0}) : Halfspace E :=
-  Halfspace.mk (pointDualLin p) (norm p.1)⁻¹
+  Halfspace.mk (pointDualLin p) (norm p.val)⁻¹
 
 lemma pointDual.α (p : {p : E // p ≠ 0}) :
-  (pointDual p).α = (norm p.1)⁻¹ := by rfl
+  (pointDual p).α = (norm p.val)⁻¹ := by rfl
 
 lemma pointDual.h (p : {p : E // p ≠ 0}) :
   (pointDual p) =
-    (InnerProductSpace.toDual ℝ _ ((norm p.1)⁻¹ • p.1)) ⁻¹' {x | x ≤ (norm p.1)⁻¹} := by rfl
+    (InnerProductSpace.toDual ℝ _ ((norm p.val)⁻¹ • p.val)) ⁻¹' {x | x ≤ (norm p.val)⁻¹} := by rfl
 
 lemma pointDual_origin (p : {p : E // p ≠ 0}) :
   (0 : E) ∈ (SetLike.coe <| pointDual p) := by
@@ -46,14 +46,14 @@ lemma pointDual_origin (p : {p : E // p ≠ 0}) :
   simp_all
 
 lemma mem_pointDual (p : {p : E // p ≠ 0}) (x : E) :
-  x ∈ (SetLike.coe <| pointDual p) ↔ inner ℝ p.1 x ≤ (1:ℝ) := by
+  x ∈ (SetLike.coe <| pointDual p) ↔ inner ℝ p.val x ≤ (1:ℝ) := by
   rw [pointDual.h, Set.mem_preimage, InnerProductSpace.toDual_apply_apply, Set.mem_ofPred,
     inner_smul_left, RCLike.conj_to_real,
-    ← mul_le_mul_iff_of_pos_left (by rw [norm_pos_iff]; exact p.2 : 0 < norm p.1),
-    ← mul_assoc, mul_inv_cancel₀ (norm_ne_zero_iff.mpr p.2), one_mul]
+    ← mul_le_mul_iff_of_pos_left (by rw [norm_pos_iff]; exact p.property : 0 < norm p.val),
+    ← mul_assoc, mul_inv_cancel₀ (norm_ne_zero_iff.mpr p.property), one_mul]
 
 lemma pointDual_comm (p q : {p : E // p ≠ 0}) :
-  p.1 ∈ (SetLike.coe <| pointDual q) ↔ q.1 ∈ (SetLike.coe <| pointDual p) := by
+  p.val ∈ (SetLike.coe <| pointDual q) ↔ q.val ∈ (SetLike.coe <| pointDual p) := by
   rw [mem_pointDual, mem_pointDual, real_inner_comm]
 
 
@@ -104,7 +104,7 @@ lemma mem_polarDual {X : Set E} {v : E} :
     rcases hHi_s with ⟨ Hi_, hHi_, rfl ⟩
     rw [Set.mem_image] at hHi_
     rcases hHi_ with ⟨ p, hp, rfl ⟩
-    specialize h p.1 hp
+    specialize h p.val hp
     rwa [mem_pointDual]
 
 lemma mem_polarDual' {X : Set E} {v : E} :

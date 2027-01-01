@@ -119,7 +119,7 @@ theorem IsComposition.exists_isUnit_norm_orthogonal (hLG : IsLGRing k)
   have := QuadraticForm.projective_polarOrthogonal hreg
   obtain ⟨w, hw⟩ := QuadraticForm.exists_isUnit_apply_of_hasFullSupport hLG
     (QuadraticForm.IsGPRNonsingular.comp_polarOrthogonal_subtype hreg h.isGPRNonsingular) hsupp
-  exact ⟨(w : A), hw, fun b hb ↦ w.2 b hb⟩
+  exact ⟨(w : A), hw, fun b hb ↦ w.property b hb⟩
 
 /-- **`GPR 19.16(a)`.** Over an LG ring, a unital subalgebra `B` of a composition algebra `C` whose
 restricted norm is regular and whose orthogonal complement has full support is doubled inside `C`:

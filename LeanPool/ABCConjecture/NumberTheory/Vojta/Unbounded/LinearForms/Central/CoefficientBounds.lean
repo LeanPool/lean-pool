@@ -31,7 +31,7 @@ private theorem shifted {t : Fin r → ℤ}
     (deg : f.totalDegree ≤ D) (size : ‖f‖ ≤ exp b) :
     ‖translate t f‖ ≤ exp (b + D * m) := by
   have one : 1 ≤ exp (m : ℝ) := one_le_exp (by positivity)
-  rw [exp_add, exp_nat_mul]
+  rw [exp_add, exp_natCast_mul]
   refine (norm_bind₁_le_pow one ?_ f).trans ?_
   · intro i
     refine (norm_add_le ..).trans (le_trans ?_ (add_one_le_exp _))
@@ -45,7 +45,7 @@ private theorem paint_norm {b : ℝ} {f : MvPolynomial (Fin r) ℤ}
     (c : Color r m M) :
     ‖paint f c‖ ≤ exp (r * m + (M + (b + D * m))) := by
   have card : (Fintype.card (Node r m) : ℝ) ≤ exp (r * (m : ℝ)) := by
-    simp only [Node, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, exp_nat_mul]
+    simp only [Node, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (add_one_le_exp (m : ℝ) |>.trans' (by linarith)) r
   rw [exp_add]
   apply le_trans _ (mul_le_mul_of_nonneg_right card (exp_pos _).le)

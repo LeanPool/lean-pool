@@ -39,7 +39,7 @@ theorem horizontalProfiles_eq_rectangleBrownianInput {n : ℕ+}
   by_cases hi : i = 0
   · subst i
     simp only [horizontalProfiles, Fin.val_zero, ite_true, ContinuousMap.coe_mk,
-      rectangleBrownianInput, Fin.rev_zero, ContinuousMap.neg_apply,
+      rectangleBrownianInput, Fin.rev_zero, neg_apply,
       reversedIncrementHalfPath_apply, zero_sub]
     ring
   · -- Positive forward rows have literal KH index n-i.
@@ -139,7 +139,7 @@ theorem rectangle_input_law (n : ℕ+)
     by_cases hz : i = 0
     · convert hi.neg using 1
       funext t M
-      simp only [rectangleBrownianInput, hz, ite_true, ContinuousMap.neg_apply,
+      simp only [rectangleBrownianInput, hz, ite_true, neg_apply,
         Pi.neg_apply]
     · simpa only [rectangleBrownianInput, hz, ite_false] using hi
   -- Path-valued measurability follows from the actual two-sided path laws.

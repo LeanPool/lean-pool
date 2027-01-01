@@ -284,7 +284,7 @@ def finiteExtensionBranchLocus : Set (FiniteExtensionPlace K M) :=
       ∃ Q : FiniteExtensionInfinityPlace K L,
         infinityPlaceUnder K M L Q = P ∧
           ¬ Algebra.IsUnramifiedAt
-            (RatFuncInfinityIntegralClosure K M) Q.1}
+            (RatFuncInfinityIntegralClosure K M) Q.val}
 
 /-- The exhaustive branch locus of a finite separable function-field
 extension is finite. -/
@@ -325,7 +325,7 @@ omit [FiniteDimensional (RatFunc K) M]
 theorem finiteExtensionClosedPlaceWeight_inr
     (P : FiniteExtensionInfinityPlace K M) :
     finiteExtensionClosedPlaceWeight K M (.inr P) =
-      P.1.inertiaDeg (RatFuncInfinityIntegers K) := by
+      P.val.inertiaDeg (RatFuncInfinityIntegers K) := by
   rfl
 
 /-- The finite support on which the branch-locus degree sum is taken. -/

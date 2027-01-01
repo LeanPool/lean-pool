@@ -182,18 +182,34 @@ open OrderMaintenance.Model OrderMaintenance.Proof OrderMaintenance.Proof.Top
 open OrderMaintenance.Machine (Reg State)
 variable {K KH W : Nat}
 
+/-- The chunk drive agrees with Level F and preserves the stored-value bound. -/
+private theorem driveChunk_agree_wb {t : Core} {A : Abs} {L : List Nat} {gh : GGh}
+    {s₀ δu e : Nat → Nat} {pops c : Nat} {κ : Caps} (hI : INV t A) (hel : A.elist = L)
+    (hG : GInv t L gh (fun _ => 0)) (hC : CInv t L (δ1 c) δu s₀) (hLX : LX s₀ (δ1 c) δu t)
+    (hN : CountInv t e pops) (hGP : GParams t.P) (hCP : CParams t.P) (hcL : LiveC t c)
+    (hcnd : cSt t c ≠ .dead) (hcsz : 1 ≤ cSz t c) (hW : WB K t) (hL : LabRoom K t.P)
+    (hlen : 4 * L.length + 1 ≤ 2 ^ K) (hCaps : GCaps κ t) :
+    ∃ t4, CPost L s₀ t t4 ∧ WB K t4 ∧
+      (∃ L' n, evalF κ dcP.body t (State.setLocs (fun _ => 0) ["x"] [c]) = .ok t4 L' n) ∧
+      t4.Gs.size = t.Gs.size := by
+  obtain ⟨t4, hdc, hPost⟩ := driveChunk_ok hI hel hG hC hLX hN hGP hCP hcL hcnd hcsz
+  obtain ⟨t4', hdc', hW4⟩ := driveChunk_wb hI hel hG hC hLX hGP hCP hcL hcnd hcsz hW hL hlen
+  rw [hdc] at hdc'
+  obtain ⟨-, rfl⟩ := EStateM.Result.ok.inj hdc'
+  obtain ⟨⟨L4, n4, e4, -⟩, hGs4, -⟩ :=
+    driveChunkAgree hI hel hG hC hLX hN hGP hCP hcL hcnd hcsz hCaps hdc
+  exact ⟨t4, hPost, hW4, ⟨L4, n4, e4⟩, hGs4⟩
+
 /-- **The background work of an insertion** (the context of `bgAgree` and `background_wb`): its
 peak, from the parts' peaks along Level F's trace. -/
-theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : Nat} {cap : Params → Nat}
-    {L : List Nat} {s0 s1 s2 : Core} {y g c : Nat} (hTC : TopContract TI μ J cap) (hT : TopWB K
-      TI μ)
-    (hTI : ∀ t, TI t → OrderMaintenance.Proof.Top.TopInv t)
-    (hPost : InsPost TI k J n R μ L s0 g c s2) (hy : y ∈ L) (heg1 : eG s1 y = g)
-    (hgc1 : gC s1 g = c) (hchunk : (chunkSize c true).run s1 = .ok () s2)
-    (hE12 : s2.E = s1.E) (hP1 : s1.P = s0.P) (hkP : s0.P.reservationBudget = k) (hn : 1 ≤ n)
-    (hsize : 2 + 2 * (s2.count / (s0.P.theta + 1 - cmax s0.P)) ≤ n + 1)
-    (hcap : 2 + 2 * (s2.count / (s0.P.theta + 1 - cmax s0.P)) ≤ cap s0.P)
-    (hI5 : (s0.P.theta : ℝ) + R * (OrderMaintenance.Zeroing.Hn (n - 1) + 1) ≤ s0.P.T)
+theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : Nat} {cap : Params →
+    Nat} {L : List Nat} {s0 s1 s2 : Core} {y g c : Nat} (hTC : TopContract TI μ J cap) (hT : TopWB
+    K TI μ) (hTI : ∀ t, TI t → OrderMaintenance.Proof.Top.TopInv t) (hPost : InsPost TI k J n R μ
+    L s0 g c s2) (hy : y ∈ L) (heg1 : eG s1 y = g) (hgc1 : gC s1 g = c) (hchunk : (chunkSize c
+    true).run s1 = .ok () s2) (hE12 : s2.E = s1.E) (hP1 : s1.P = s0.P) (hkP :
+    s0.P.reservationBudget = k) (hn : 1 ≤ n) (hsize : 2 + 2 * (s2.count / (s0.P.theta + 1 - cmax
+    s0.P)) ≤ n + 1) (hcap : 2 + 2 * (s2.count / (s0.P.theta + 1 - cmax s0.P)) ≤ cap s0.P) (hI5 :
+    (s0.P.theta : ℝ) + R * (OrderMaintenance.Zeroing.Hn (n - 1) + 1) ≤ s0.P.T)
     {κ : Caps} (Ly : Loc) (hLy : Ly "y" = y) (hpow : s0.P.a = 2 ^ Nat.log2 s0.P.a)
     (hq1 : PQCaps κ s1) (hcC : c < Ccap κ) (hcB : (s1.C.getX c).size + 1 < Bcap κ)
     (K1 : GCaps κ s1) (hG2 : s1.Gs.size + 2 ≤ κ.tbl .G) (hF0 : 0 < κ.lrec .freeG)
@@ -202,20 +218,17 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
     (hMc : ∀ t, Mc t → TopCaps κ t ∧ PQCaps κ t ∧ t.prep = none ∧
       ∀ c, t.C.size ≤ c → ∀ j, (t.path.getX c).getX j = 0)
     (hMpop : ∀ t c t1, Mc t → pqPopMax.run t = .ok c t1 → Mc t1)
-    (hMjob : ∀ s j t job r t1, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t →
-      t.resJob = some job →
-      (jobStep job).run t = .ok r t1 → ResInv TI s.P.reservationBudget J n R μ L s (j + 1) {
-        t1 with
+    (hMjob : ∀ s j t job r t1, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t → t.resJob =
+      some job → (jobStep job).run t = .ok r t1 → ResInv TI s.P.reservationBudget J n R μ L s (j +
+      1) { t1 with
         resJob := r
       } →
-      Mc {
-        t1 with
+      Mc { t1 with
         resJob := r
       })
-    (hMsplit : ∀ s j t c t1 t2, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t →
-      t.resJob = none → pqPopMax.run t = .ok c t1 →
-      (splitChunkStart c).run t1 = .ok () t2 → ResInv TI s.P.reservationBudget J n R μ L s (j +
-        1) t2 → Mc t2)
+    (hMsplit : ∀ s j t c t1 t2, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t → t.resJob
+      = none → pqPopMax.run t = .ok c t1 → (splitChunkStart c).run t1 = .ok () t2 → ResInv TI
+      s.P.reservationBudget J n R μ L s (j + 1) t2 → Mc t2)
     (hW2 : WB K s2) (hL : LabRoom K s0.P) (hlen : 4 * L.length + 4 ≤ 2 ^ K)
     (hG2' : s2.Gs.size + 2 ≤ 2 ^ K) (hcnt : 2 * s2.count + 2 ≤ 2 ^ K)
     (hNB : s2.nodes.size + μ s2 ≤ NB0 + J * s2.C.size) (hNK : NB0 + J * (2 + 2 * s2.count) + 2 ≤
@@ -243,10 +256,9 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
     (xgroup_track (L := A.elist) (c' := c) y c hy)).and
     (xgroup_wb (K := K) (P := s0.P) (G0 := s2.Gs.size) (L := A.elist) (c := c) hL hG2' (by omega))
   have hroom := hPost.split_room
-  have hX0 : ((((CInv s2 A.elist (δ1 c) (fun _ => 0) s₀ ∧ LX s₀ (δ1 c) (fun _ => 0) s2) ∧
-      CFrame s2 s2) ∧ gC s2 (eG s2 y) = c) ∧ XG K s0.P s2.Gs.size s2) :=
-    ⟨⟨⟨⟨hCI, ⟨lg, hLi⟩, hLP, hGP⟩, CFrame.refl s2⟩, by rw [heg2, hgc]⟩,
-      hW2, hP2, by omega, Or.inl le_rfl⟩
+  have hX0 : ((((CInv s2 A.elist (δ1 c) (fun _ => 0) s₀ ∧ LX s₀ (δ1 c) (fun _ => 0) s2) ∧ CFrame
+    s2 s2) ∧ gC s2 (eG s2 y) = c) ∧ XG K s0.P s2.Gs.size s2) := ⟨⟨⟨⟨hCI, ⟨lg, hLi⟩, hLP, hGP⟩,
+    CFrame.refl s2⟩, by rw [heg2, hgc]⟩, hW2, hP2, by omega, Or.inl le_rfl⟩
   obtain ⟨s3, hgp, hDD⟩ := groupPhase_ok hI (by
     rw [hgc]
     exact hXg) hX0 hG hGP hgL hpos hroom
@@ -286,27 +298,9 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
     · exact ⟨_, h1, h2, h3, h4, h5.1⟩
   have hQS := hCF.qsame
   have hcL3 : LiveC s3 c := by simp only [LiveC, hCF.Csize]; exact hPost.cL
-  have hcnd3 : cSt s3 c ≠ .dead := by
-    rw [(hCF.C c).2.1, ← hgc]; exact (hCI.gchk g hgL).2
+  have hcnd3 : cSt s3 c ≠ .dead := by rw [(hCF.C c).2.1, ← hgc]; exact (hCI.gchk g hgL).2
   have hcsz3 : 1 ≤ cSz s3 c := by rw [(hCF.C c).1]; exact hPost.csz
   -- the chunk phase
-  obtain ⟨t4, hdc, hCP4⟩ := driveChunk_ok hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by
-      rw [hP3]
-      exact hGP) (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3
-    hcsz3
-  obtain ⟨t4', hdc', hW4⟩ := driveChunk_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (by
-    rw [hP3]
-    exact hGP)
-    (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by
-      rw [hP3, hP2]
-      exact hL) (by omega)
-  rw [hdc] at hdc'
-  obtain ⟨-, rfl⟩ := EStateM.Result.ok.inj hdc'
   have K3 : GCaps κ s3 := by
     refine ⟨?_, ?_, ?_, K1.fl, K1.f0⟩
     · have := hS12.1.Gsize
@@ -316,13 +310,10 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
       exact K1.E
     · rw [hCs3, hS12.1.Csize]
       exact K1.C
-  obtain ⟨⟨L4, n4, e4, -⟩, hGs4, -⟩ := driveChunkAgree hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by
-      rw [hP3]
-      exact hGP) (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3
-    hcsz3 K3 hdc
+  obtain ⟨t4, hCP4, hW4, ⟨L4, n4, e4⟩, hGs4⟩ :=
+    driveChunk_agree_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (hN.frame hQS hCF.count)
+      (by rw [hP3]; exact hGP) (by rw [hP3]; exact hPost.cp) hcL3 hcnd3 hcsz3 hW3
+      (by rw [hP3, hP2]; exact hL) (by omega) K3
   have hD : DFrame s2 t4 := hCF.dframe.trans hCP4.fr
   -- the reservation
   have hP4 : t4.P = s0.P := hD.P.trans hP2
@@ -382,8 +373,7 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
           exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by
           rw [hP3, hP2]
           exact hL) (by omega) K3
-        (by
-          simp [Machine.State.setLocs, Machine.State.upd]) hG0)
+        (by simp [Machine.State.setLocs, Machine.State.upd]) hG0)
     (fun hG0 => reservation_peak (s := t4) hTC hT hTI hn (by
       rw [hD.count, hP4]
       exact hsize)

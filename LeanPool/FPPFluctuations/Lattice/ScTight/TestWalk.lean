@@ -44,7 +44,7 @@ private theorem sc_tight_round_slope (t : ℝ) (N : ℕ) (hN : 1 ≤ N) (ht : |t
 private theorem sc_tight_reduced_test_le (b : ScStripFrame) (μ : PtNorm 1)
     (N : ℕ) (hN : 1 ≤ N) {r R V : ℝ} (hV : |b.secant μ| ≤ V)
     (hr : |r - N * slopeCost μ ((⌊b.t * N⌋ : ℝ) / N)| ≤ R * b.Q)
-    (hμv : μ.1 (pt2 0 1) ≤ V) (hVp : 0 ≤ V) :
+    (hμv : μ.val (pt2 0 1) ≤ V) (hVp : 0 ≤ V) :
     b.reduced μ 0 (vtx N ⌊b.t * N⌋) r ≤ R + 2 * V / b.Q := by
   let k := (⌊b.t * N⌋ : ℝ)
   have hn : (0 : ℝ) < N := by exact_mod_cast (zero_lt_one.trans_le hN)
@@ -58,7 +58,7 @@ private theorem sc_tight_reduced_test_le (b : ScStripFrame) (μ : PtNorm 1)
     calc
       _ ≤ (N : ℝ) * |slopeCost μ (k / N) - slopeCost μ b.t| :=
         mul_le_mul_of_nonneg_left (le_abs_self _) hn.le
-      _ ≤ μ.1 (pt2 0 1) * |k - b.t * N| := hshape
+      _ ≤ μ.val (pt2 0 1) * |k - b.t * N| := hshape
       _ ≤ V * 1 := mul_le_mul hμv (sc_tight_round_dist _) (abs_nonneg _) hVp
       _ = V := mul_one _
   have hs : -(b.secant μ * (k - b.t * N)) ≤ V := by
@@ -116,7 +116,7 @@ theorem sc_tight_exists_test_walk
     measure_exists_isPath_walkCost_le_mul_length_le F hW.2
   obtain ⟨v, hv⟩ := ((Real.tendsto_exp_atBot.comp tendsto_neg_atTop_atBot).eventually_lt_const
     (half_pos hε)).and (eventually_ge_atTop (1 : ℝ)) |>.exists
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let H := h + 1
   have hH : 1 ≤ H := by dsimp [H]; linarith

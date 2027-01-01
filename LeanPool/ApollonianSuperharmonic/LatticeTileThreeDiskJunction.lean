@@ -577,18 +577,10 @@ theorem LatticeTileThreeDiskJunction
   have hBCne : BC.cells.Nonempty := hBCgrid.1.1
   have hCAne : CA.cells.Nonempty := hCAgrid.1.1
   have hABCne : ABC.cells.Nonempty := hABCgrid.1.1
-  have vertex_union (U V W : ProtoTile)
-      (hUne : U.cells.Nonempty) (hVne : V.cells.Nonempty)
-      (hWne : W.cells.Nonempty)
-      (hunion : forall z : LatticeCell,
-        z ∈ W.cells ↔ z ∈ U.cells ∨ z ∈ V.cells) := ThreeDiskJunctionGeometry.vertex_union U V W
-            hUne hVne hWne hunion
-  have edge_union (U V W : ProtoTile)
-      (hunion : forall z : LatticeCell,
-        z ∈ W.cells ↔ z ∈ U.cells ∨ z ∈ V.cells) := ThreeDiskJunctionGeometry.edge_union U V W
-            hunion
-  have vertex_finite (T : ProtoTile) := FootprintVertices.finite T
-  have edge_finite (T : ProtoTile) := FootprintEdges.finite T
+  have vertex_union := ThreeDiskJunctionGeometry.vertex_union
+  have edge_union := ThreeDiskJunctionGeometry.edge_union
+  have vertex_finite := FootprintVertices.finite
+  have edge_finite := FootprintEdges.finite
   have hVAB := vertex_union A B AB hAne hBne hABne hunionAB
   have hVBC := vertex_union B C BC hBne hCne hBCne hunionBC
   have hVCA := vertex_union C A CA hCne hAne hCAne hunionCA
@@ -636,15 +628,10 @@ theorem LatticeTileThreeDiskJunction
   rw [← hEBC] at hIEeBC
   rw [← hECA] at hIEeCA
   let I : GaussianInt := ⟨0, 1⟩
-  have horiz_unique (x y : GaussianInt)
-      (h : ({x, x + 1} : Finset GaussianInt) = {y, y + 1}) :=
-          ThreeDiskJunctionGeometry.horiz_unique x y h
-  have vert_unique (x y : GaussianInt)
-      (h : ({x, x + I} : Finset GaussianInt) = {y, y + I}) :=
-          ThreeDiskJunctionGeometry.vert_unique x y h
-  have horiz_ne_vert (x y : GaussianInt) := ThreeDiskJunctionGeometry.horiz_ne_vert x y
-  have footprint_normalize (T : ProtoTile) (e : Finset GaussianInt)
-      (he : e ∈ FootprintEdges T) := ThreeDiskJunctionGeometry.footprint_normalize T e he
+  have horiz_unique := ThreeDiskJunctionGeometry.horiz_unique
+  have vert_unique := ThreeDiskJunctionGeometry.vert_unique
+  have horiz_ne_vert := ThreeDiskJunctionGeometry.horiz_ne_vert
+  have footprint_normalize := ThreeDiskJunctionGeometry.footprint_normalize
   have htripleEdges :
       FootprintEdges A ∩ FootprintEdges B ∩ FootprintEdges C = ∅ :=
           ThreeDiskJunctionGeometry.htripleEdges A B C hdisjointAB hdisjointBC hdisjointCA
@@ -697,26 +684,11 @@ theorem LatticeTileThreeDiskJunction
   have htripleVfinite := ThreeDiskJunctionGeometry.htripleVfinite A B C vertex_finite
   have htripleVnonempty := ThreeDiskJunctionGeometry.htripleVnonempty A B C htripleVcard
   obtain ⟨rho, hrho⟩ := htripleVnonempty
-  have huniqueRho (z : GaussianInt) := ThreeDiskJunctionGeometry.huniqueRho A B C htripleVcard
-      htripleVfinite rho hrho z
+  have huniqueRho := ThreeDiskJunctionGeometry.huniqueRho A B C htripleVcard htripleVfinite rho hrho
   have footprint_incident (T : ProtoTile) (hne : T.cells.Nonempty)
       (z : GaussianInt) (hz : z ∈ FootprintVertices T) :=
           LatticeFootprintIncidence.incidentCell T z hne hz
-  have endpoint_of_third (X Y Z : ProtoTile)
-      (hX : LatticeTile X) (hY : LatticeTile Y)
-      (hZne : Z.cells.Nonempty)
-      (hdXY : Disjoint X.cells Y.cells)
-      (hdXZ : Disjoint X.cells Z.cells)
-      (hdYZ : Disjoint Y.cells Z.cells)
-      (hraw : FootprintVertices X ∩ FootprintVertices Y =
-        CommonFootprintEdgeVertices X Y)
-      (hrhoXY : rho ∈ FootprintVertices X ∩ FootprintVertices Y)
-      (hrhoZ : rho ∈ FootprintVertices Z)
-      (a b : GaussianInt)
-      (hpath : SimpleGridPathBetween
-        (FootprintVertices X ∩ FootprintVertices Y)
-        (FootprintEdges X ∩ FootprintEdges Y) a b) := ThreeDiskJunctionGeometry.endpoint_of_third
-            rho footprint_incident X Y Z hX hY hZne hdXY hdXZ hdYZ hraw hrhoXY hrhoZ a b hpath
+  have endpoint_of_third := ThreeDiskJunctionGeometry.endpoint_of_third rho footprint_incident
   have hendAB := ThreeDiskJunctionGeometry.hendAB A B C hA hB hdisjointAB hdisjointBC hdisjointCA
       hCne hVrawAB xAB yAB hpathAB rho hrho endpoint_of_third
   have hendBC := ThreeDiskJunctionGeometry.hendBC A B C hB hC hdisjointAB hdisjointBC hdisjointCA

@@ -126,7 +126,7 @@ lemma two_eq_zero_of_card [Fintype K] {n : ℕ} (hcard : Fintype.card K = 2 ^ n)
     have h1 := Fintype.one_lt_card (α := K)
     rw [hcard] at h1
     norm_num at h1
-  have h := FiniteField.cast_card_eq_zero K
+  have h := Nat.cast_card_eq_zero K
   rw [hcard] at h
   push_cast at h
   exact (pow_eq_zero_iff hn).mp h

@@ -811,19 +811,14 @@ theorem false_aux {G₀ : Graph S (Set S)} {P : Set S → Graph S (Set S)} (hS :
       have hme : ∀ {a b : S} {W : GraphWalk J.toGraph a b} {p : Set S},
           p ∈ W.reverse.edges → p ∈ W.edges := fun {a b W p} hp => by
         rwa [GraphWalk.edges_reverse, List.mem_reverse] at hp
-      obtain ⟨hc', hss⟩ := hc.symm.shrink (T₁ := T₂.reverse) (T₂ := T₁.reverse)
-        (Q₁ := Q₂.reverse) (Q₂ := Q₁.reverse) (R := R)
-        (by rw [wU_reverse, wU_reverse, wU_reverse, hTu, union_comm])
-        (by rw [wU_reverse, wU_reverse, wU_reverse, hQu, union_comm])
-        hsT₂.reverse hsQ₂.reverse hsR
-        (fun p hp => (hrevT p).mpr ((hTm p).mpr (Or.inr (hms hp))))
-        (fun a ha => (hrevTe a).mpr ((hTe a).mpr (Or.inr (hme ha))))
-        (fun p hp => (hrevT p).mpr ((hTm p).mpr (Or.inl (hms hp))))
-        (fun p hp => (hrevQ p).mpr ((hQm p).mpr (Or.inr (hms hp))))
-        (fun a ha => (hrevQe a).mpr ((hQe a).mpr (Or.inr (hme ha))))
-        (fun p hp => (hrevQ p).mpr ((hQm p).mpr (Or.inl (hms hp))))
-        (fun p h₁ h₂ => hTcap p (hms h₂) (hms h₁))
-        (fun p hp => by
+      obtain ⟨hc', hss⟩ := hc.symm.shrink (T₁ := T₂.reverse) (T₂ := T₁.reverse) (Q₁ := Q₂.reverse)
+        (Q₂ := Q₁.reverse) (R := R) (by rw [wU_reverse, wU_reverse, wU_reverse, hTu, union_comm])
+        (by rw [wU_reverse, wU_reverse, wU_reverse, hQu, union_comm]) hsT₂.reverse hsQ₂.reverse
+        hsR (fun p hp => (hrevT p).mpr ((hTm p).mpr (Or.inr (hms hp)))) (fun a ha => (hrevTe
+        a).mpr ((hTe a).mpr (Or.inr (hme ha)))) (fun p hp => (hrevT p).mpr ((hTm p).mpr (Or.inl
+        (hms hp)))) (fun p hp => (hrevQ p).mpr ((hQm p).mpr (Or.inr (hms hp)))) (fun a ha =>
+        (hrevQe a).mpr ((hQe a).mpr (Or.inr (hme ha)))) (fun p hp => (hrevQ p).mpr ((hQm p).mpr
+        (Or.inl (hms hp)))) (fun p h₁ h₂ => hTcap p (hms h₂) (hms h₁)) (fun p hp => by
           rcases hRin p hp with h₁ | h₁
           · exact Or.inl ⟨fun h₂ => h₁.1 ((hrevT p).mp h₂), fun h₂ => h₁.2 ((hrevQ p).mp h₂)⟩
           · exact Or.inr h₁)

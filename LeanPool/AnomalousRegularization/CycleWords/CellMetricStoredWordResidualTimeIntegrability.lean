@@ -111,7 +111,7 @@ variable {ι σ : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem letterFullOrderFlux_truncate (L : CycleLetter ι h D)
     (κ κ' : σ → ℕ) (hκ : ∀ p, κ' p ≤ κ p) (b : ι → σ) (v : ι)
-    (hr : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → o.1 - 1 ≤ κ' (b u) + 1)
+    (hr : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → o.val - 1 ≤ κ' (b u) + 1)
     (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (W : ∀ u, PlaneHk Set.univ (κ (b u) + 1) (h u)) (t : ℝ) (z : Vec 2) :
     letterFullOrderFlux L κ' b v lo X₀ δ
@@ -134,8 +134,8 @@ theorem letterFullOrderFlux_truncate (L : CycleLetter ι h D)
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem letterAdmissibleFlux_truncate (L : CycleLetter ι h D)
     (κ κ' : σ → ℕ) (hκ : ∀ p, κ' p ≤ κ p) (a : σ) (b : ι → σ) (v : ι)
-    (hc : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ a + o.1 ≤ κ (b u) + 2)
-    (hc' : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ' a + o.1 ≤ κ' (b u) + 2)
+    (hc : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ a + o.val ≤ κ (b u) + 2)
+    (hc' : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ' a + o.val ≤ κ' (b u) + 2)
     (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (W : ∀ u, PlaneHk Set.univ (κ (b u) + 1) (h u)) (t : ℝ) (z : Vec 2) :
     Weighted.letterAdmissibleFlux L κ' a b v lo X₀ δ
@@ -146,7 +146,7 @@ theorem letterAdmissibleFlux_truncate (L : CycleLetter ι h D)
   apply letterFullOrderFlux_truncate L κ κ' hκ b v
   intro u o hn
   have hh := hc' u o hn
-  have ho := (Finset.mem_Icc.mp o.2).1
+  have ho := (Finset.mem_Icc.mp o.property).1
   omega
 
 end AVRegularity.CycleWords

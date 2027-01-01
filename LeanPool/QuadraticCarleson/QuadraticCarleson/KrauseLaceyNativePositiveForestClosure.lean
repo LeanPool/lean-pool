@@ -106,14 +106,14 @@ private theorem localizedTailMaximal_le_sum_rootSubfamilies
         rw [Finset.sum_biUnion hdisj]
   apply iSup_le
   intro ell
-  rw [haction ell.1]
+  rw [haction ell.val]
   apply (eNorm_sum_le _ _).trans
   apply Finset.sum_le_sum
   intro q₀ hq₀
   exact le_iSup
     (fun k : {k : ℤ // ell₀ ≤ k} ↦
       ‖localizedTailAction scale
-        (rootSubfamily topScale shift maxDepth S q₀) f k.1 x‖ₑ)
+        (rootSubfamily topScale shift maxDepth S q₀) f k.val x‖ₑ)
     ell
 
 /-- Assemble a sparse forest witness from tree witnesses, independently of stopping rules. -/
@@ -183,9 +183,9 @@ theorem exists_sparse_bound_forest_of_tree_witnesses
   have hRallSparse : IsSparse (1 / 4) (↑Rall : Set RealInterval) := by
     by_cases hQ : Q.Nonempty
     · let ι := {q₀ : ℤ // q₀ ∈ Q}
-      let RF : ι → Set RealInterval := fun q₀ ↦ ↑(R' q₀.1)
+      let RF : ι → Set RealInterval := fun q₀ ↦ ↑(R' q₀.val)
       let U : ι → Set ℝ := fun q₀ ↦
-        (finiteShiftGridInterval topScale shift 0 q₀.1).carrier
+        (finiteShiftGridInterval topScale shift 0 q₀.val).carrier
       let _ : Nonempty ι := Set.nonempty_coe_sort.mpr (by exact hQ)
       have hU : (Set.univ : Set ι).PairwiseDisjoint U := by
         intro q₀ hq₀ q₁ hq₁ hne
@@ -193,10 +193,10 @@ theorem exists_sparse_bound_forest_of_tree_witnesses
           (fun h ↦ hne (Subtype.ext h))
       have hRFsub : ∀ q₀ : ι, ∀ I ∈ RF q₀, I.carrier ⊆ U q₀ := by
         intro q₀ I hI
-        exact hRsub' q₀.1 q₀.2 I hI
+        exact hRsub' q₀.val q₀.property I hI
       have hRFsparse : ∀ q₀ : ι, IsSparse (1 / 4) (RF q₀) := by
         intro q₀
-        exact hRsparse' q₀.1 q₀.2
+        exact hRsparse' q₀.val q₀.property
       have hu := IsSparse.iUnion_of_disjoint_carriers RF U hU hRFsub hRFsparse
       convert hu using 1
       ext I
@@ -206,7 +206,7 @@ theorem exists_sparse_bound_forest_of_tree_witnesses
         exact Set.mem_iUnion_of_mem ⟨q₀, hq₀⟩ hIR
       · intro hI
         obtain ⟨q₀, hIR⟩ := Set.mem_iUnion.mp hI
-        exact Finset.mem_biUnion.mpr ⟨q₀.1, q₀.2, hIR⟩
+        exact Finset.mem_biUnion.mpr ⟨q₀.val, q₀.property, hIR⟩
     · have hQempty : Q = ∅ := Finset.not_nonempty_iff_eq_empty.mp hQ
       simpa [Rall, hQempty] using HardyLittlewoodSparseReduction.isSparse_empty
   have hforms : sparseForm p f g (↑Rall : Set RealInterval) =

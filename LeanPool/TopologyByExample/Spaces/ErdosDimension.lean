@@ -31,7 +31,7 @@ def sphereCoordinates (c : CompleteErdos) (r : ℝ) : sphere c r → (ℕ → co
 /-- The sphere coordinate map is continuous. -/
 theorem continuous_sphereCoordinates (c : CompleteErdos) (r : ℝ) :
     Continuous (sphereCoordinates c r) :=
-  continuous_pi fun i ↦ ((continuous_coordinate i).comp continuous_subtype_val).subtype_mk _
+  continuous_pi fun i ↦ ((continuous_coordinate i).comp continuous_subtypeVal).subtype_mk _
 
 /-- On a norm sphere the coordinate topology agrees with the norm topology. -/
 theorem isInducing_sphereCoordinates (c : CompleteErdos) (r : ℝ) :
@@ -44,7 +44,7 @@ theorem isInducing_sphereCoordinates (c : CompleteErdos) (r : ℝ) :
   have hcoord : ∀ i, Tendsto (fun y : sphere c r ↦ y.val.val i - c.val i)
       l (𝓝 (z.val.val i - c.val i)) := by
     intro i
-    exact (((continuous_subtype_val.comp (continuous_apply i)).tendsto _).comp hf).sub_const _
+    exact (((continuous_subtypeVal.comp (continuous_apply i)).tendsto _).comp hf).sub_const _
   have hnorm : ∀ y : sphere c r, ‖y.val.val - c.val‖ = r := by
     intro y
     simpa only [mem_sphere, Subtype.dist_eq, dist_eq_norm] using y.property

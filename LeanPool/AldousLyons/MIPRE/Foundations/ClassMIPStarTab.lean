@@ -66,7 +66,7 @@ noncomputable def aEquiv (T : ℕ) : Fin (N T) ≃ Answers T :=
   (finCongr (length_answerList_eq T).symm).trans (answerEquiv T)
 
 theorem aEquiv_apply (T : ℕ) (k : Fin (N T)) :
-    (Data.bitStrsLE T).idxOf (aEquiv T k).1 = (k : ℕ) := by
+    (Data.bitStrsLE T).idxOf (aEquiv T k).val = (k : ℕ) := by
   rw [← answerEquiv_symm_val, aEquiv, Equiv.trans_apply, Equiv.symm_apply_apply]
   rfl
 
@@ -74,7 +74,7 @@ theorem finTwoEquiv_ite (a : Fin 2) : (if finTwoEquiv a then 1 else 0) = (a : �
   fin_cases a <;> rfl
 
 theorem qEquiv_apply (T : ℕ) (i : Fin (2 * N T)) :
-    qIdx T (qEquiv T i).1 (qEquiv T i).2.1 = (i : ℕ) := by
+    qIdx T (qEquiv T i).1 (qEquiv T i).2.val = (i : ℕ) := by
   obtain ⟨⟨a, b⟩, h⟩ : ∃ p : Fin 2 × Fin (N T), finProdFinEquiv.symm i = p :=
     ⟨_, rfl⟩
   have hi : i = finProdFinEquiv (a, b) := by rw [← h, Equiv.apply_symm_apply]
@@ -364,21 +364,21 @@ noncomputable def eA (z : BitStr) : Fin ((V.tab z).nA + 1) ≃ Answers (V.B z) :
   (finCongr (V.tab_nA z)).trans (aEquiv (V.B z))
 
 theorem eX_apply (z : BitStr) (i : Fin ((V.tab z).nX + 1)) :
-    qIdx (V.B z) (V.eX z i).1 (V.eX z i).2.1 = (i : ℕ) := by
+    qIdx (V.B z) (V.eX z i).1 (V.eX z i).2.val = (i : ℕ) := by
   rw [eX, Equiv.trans_apply, qEquiv_apply]
   rfl
 
 theorem eA_apply (z : BitStr) (k : Fin ((V.tab z).nA + 1)) :
-    (Data.bitStrsLE (V.B z)).idxOf (V.eA z k).1 = (k : ℕ) := by
+    (Data.bitStrsLE (V.B z)).idxOf (V.eA z k).val = (k : ℕ) := by
   rw [eA, Equiv.trans_apply, aEquiv_apply]
   rfl
 
 theorem qIdx_eq_iff' (z : BitStr) (tg : Bool) {x : BitStr} (hx : x ∈ Data.bitStrsLE (V.B z))
     (i : Fin ((V.tab z).nX + 1)) :
-    qIdx (V.B z) tg x = (i : ℕ) ↔ tg = (V.eX z i).1 ∧ x = (V.eX z i).2.1 := by
+    qIdx (V.B z) tg x = (i : ℕ) ↔ tg = (V.eX z i).1 ∧ x = (V.eX z i).2.val := by
   constructor
   · intro h
-    exact qIdx_inj _ hx ((Data.mem_bitStrsLE _ _).2 (V.eX z i).2.2)
+    exact qIdx_inj _ hx ((Data.mem_bitStrsLE _ _).2 (V.eX z i).2.property)
       (h.trans (V.eX_apply z i).symm)
   · rintro ⟨rfl, rfl⟩
     exact V.eX_apply z i
@@ -387,7 +387,7 @@ theorem qIdx_eq_iff' (z : BitStr) (tg : Bool) {x : BitStr} (hx : x ∈ Data.bitS
 length. -/
 theorem sampleC_eq {z : BitStr} (h : V.SamplerRuns z) {r : BitStr} (hr : r.length = V.B z) :
     sampleC (encode V.sampler) (V.bound.eval (z.length + V.B z)) z r =
-      ((V.questions z r).1.1, (V.questions z r).2.1) := by
+      ((V.questions z r).1.val, (V.questions z r).2.val) := by
   obtain ⟨x, y, t, ht, hrun, hx, hy⟩ := V.questions_eq_of_samplerRuns h hr
   rw [hr] at ht
   have hrf : Machine.runForD (encode V.sampler) (encode (z, r))
@@ -412,14 +412,14 @@ theorem sampleC_fst_mem {z : BitStr} (h : V.SamplerRuns z) {r : BitStr}
     (sampleC (encode V.sampler) (V.bound.eval (z.length + V.B z)) z r).1 ∈
       Data.bitStrsLE (V.B z) := by
   rw [V.sampleC_eq h ((Data.mem_bitStrsOfLen _ _).1 hr)]
-  exact (Data.mem_bitStrsLE _ _).2 (V.questions z r).1.2
+  exact (Data.mem_bitStrsLE _ _).2 (V.questions z r).1.property
 
 theorem sampleC_snd_mem {z : BitStr} (h : V.SamplerRuns z) {r : BitStr}
     (hr : r ∈ Data.bitStrsOfLen (V.B z)) :
     (sampleC (encode V.sampler) (V.bound.eval (z.length + V.B z)) z r).2 ∈
       Data.bitStrsLE (V.B z) := by
   rw [V.sampleC_eq h ((Data.mem_bitStrsOfLen _ _).1 hr)]
-  exact (Data.mem_bitStrsLE _ _).2 (V.questions z r).2.2
+  exact (Data.mem_bitStrsLE _ _).2 (V.questions z r).2.property
 
 /-- **The `μ` clause, doubled**: the tabulated distribution is `μ_z` on the block
 `(false, ·) × (true, ·)` and zero elsewhere. -/
@@ -459,8 +459,8 @@ theorem mu_clause {z : BitStr} (h : V.SamplerRuns z) (i j : Fin ((V.tab z).nX + 
     have hr' : r.length = T := (Data.mem_bitStrsOfLen _ _).1 hr
     rw [V.sampleC_eq h hr']
     simp only [decide_eq_decide]
-    rw [V.qIdx_eq_iff' z false ((Data.mem_bitStrsLE _ _).2 (V.questions z r).1.2) i,
-      V.qIdx_eq_iff' z true ((Data.mem_bitStrsLE _ _).2 (V.questions z r).2.2) j,
+    rw [V.qIdx_eq_iff' z false ((Data.mem_bitStrsLE _ _).2 (V.questions z r).1.property) i,
+      V.qIdx_eq_iff' z true ((Data.mem_bitStrsLE _ _).2 (V.questions z r).2.property) j,
       ← htag.1, ← htag.2]
     simp only [true_and]
     rw [Prod.ext_iff]
@@ -484,19 +484,19 @@ theorem acc_mem_iff {z : BitStr} (h : V.Efficient z) (i j : Fin ((V.tab z).nX + 
     (k l : Fin ((V.tab z).nA + 1)) :
     ((i : ℕ), (j : ℕ), (k : ℕ), (l : ℕ)) ∈ (V.tab z).acc
       ↔ ((V.eX z i).1 = false ∧ (V.eX z j).1 = true ∧
-          V.Accepts z (V.eX z i).2.1 (V.eX z j).2.1 (V.eA z k).1 (V.eA z l).1) := by
-  have hqmem : ∀ m : Fin ((V.tab z).nX + 1), (V.eX z m).2.1 ∈ Data.bitStrsLE (V.B z) :=
-    fun m => (Data.mem_bitStrsLE _ _).2 (V.eX z m).2.2
-  have hamem : ∀ m : Fin ((V.tab z).nA + 1), (V.eA z m).1 ∈ Data.bitStrsLE (V.B z) :=
-    fun m => (Data.mem_bitStrsLE _ _).2 (V.eA z m).2
+          V.Accepts z (V.eX z i).2.val (V.eX z j).2.val (V.eA z k).val (V.eA z l).val) := by
+  have hqmem : ∀ m : Fin ((V.tab z).nX + 1), (V.eX z m).2.val ∈ Data.bitStrsLE (V.B z) :=
+    fun m => (Data.mem_bitStrsLE _ _).2 (V.eX z m).2.property
+  have hamem : ∀ m : Fin ((V.tab z).nA + 1), (V.eA z m).val ∈ Data.bitStrsLE (V.B z) :=
+    fun m => (Data.mem_bitStrsLE _ _).2 (V.eA z m).property
   rw [show (V.tab z).acc = accListLE (V.B z) (qIdx (V.B z) false) (qIdx (V.B z) true)
       (accC (encode V.decider) V.bound z) from rfl, mem_accListLE_iff]
   constructor
   · rintro ⟨x, hx, y, hy, a, ha, b, hb, hacc, hi, hj, hk, hl⟩
     obtain ⟨hti, hxi⟩ := (V.qIdx_eq_iff' z false hx i).1 hi.symm
     obtain ⟨htj, hyj⟩ := (V.qIdx_eq_iff' z true hy j).1 hj.symm
-    have ha' : a = (V.eA z k).1 := (List.idxOf_inj ha).1 (by rw [← hk, V.eA_apply])
-    have hb' : b = (V.eA z l).1 := (List.idxOf_inj hb).1 (by rw [← hl, V.eA_apply])
+    have ha' : a = (V.eA z k).val := (List.idxOf_inj ha).1 (by rw [← hk, V.eA_apply])
+    have hb' : b = (V.eA z l).val := (List.idxOf_inj hb).1 (by rw [← hl, V.eA_apply])
     refine ⟨hti.symm, htj.symm, ?_⟩
     rw [← hxi, ← hyj, ← ha', ← hb']
     exact (V.accC_eq h x y a b).1 hacc

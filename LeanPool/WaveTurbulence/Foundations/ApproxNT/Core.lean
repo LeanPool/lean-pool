@@ -100,7 +100,7 @@ theorem continuous_resVec_apply (i : ι) :
 omit [DecidableEq ι] in
 theorem measurable_prod_phase (Ω : ι → ℝ) :
     Continuous (fun s : ι → ℝ => ∏ i, (Real.fourierChar (s i * Ω i) : ℂ)) :=
-  continuous_finsetProd _ fun i _ => (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+  continuous_finsetProd _ fun i _ => (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
     ((continuous_apply i).mul continuous_const)
 
 omit [DecidableEq ι] in
@@ -191,7 +191,7 @@ theorem multiInt_eq (μ : ℝ) {Φ Φh : (ι → ℝ) → ℂ} (hrep : IsFourier
       refine Continuous.aestronglyMeasurable ?_
       refine ((continuous_multiAmp p q ξ ζ).comp continuous_fst).mul
         (continuous_finsetProd _ fun i _ => ?_)
-      refine (continuous_subtype_val.comp Real.continuous_fourierChar).comp ?_
+      refine (continuous_subtypeVal.comp Real.continuous_fourierChar).comp ?_
       exact ((continuous_apply i).comp continuous_snd).mul
         (continuous_const.mul ((continuous_resVec_apply i).comp continuous_fst))
     · obtain ⟨w, s⟩ := z

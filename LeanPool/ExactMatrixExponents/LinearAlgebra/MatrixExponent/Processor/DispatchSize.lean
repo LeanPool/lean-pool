@@ -100,7 +100,7 @@ local notation "D" => right src dst w
 open Classical in
 theorem private_empty (u : Fin R) : IsEmpty (Links.Private S D u) := by
   have : IsEmpty (Links.Between S D u u) := by
-    refine ⟨fun ⟨b, h⟩ => b.1.2 ?_⟩
+    refine ⟨fun ⟨b, h⟩ => b.1.property ?_⟩
     rcases h with h | h <;> exact h.1.trans h.2.symm
   rw [Links.Private, Links.count, Fintype.card_eq_zero]
   infer_instance

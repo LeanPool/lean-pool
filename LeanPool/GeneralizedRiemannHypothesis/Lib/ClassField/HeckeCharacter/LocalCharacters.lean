@@ -22,7 +22,7 @@ open Matrix Fintype WeilData Gf Finset
 variable {E} [Field E] [CMType E] {n} [Fintype n] {s} {P : Finset _} {μ}
   (𝔠 : SplitTameChar E μ) {k : Gf E n}
 
-@[simp] lemma upsilonU1_det_of_mem_Kf [WeilData E] : k ∈ Kf .. → upsilonU1.1 (detFin s k) = 1 :=
+@[simp] lemma upsilonU1_det_of_mem_Kf [WeilData E] : k ∈ Kf .. → upsilonU1.val (detFin s k) = 1 :=
   upsilonU1_hasWeight.apply_det_eq_one
 
 lemma spaceChar_rankTwist [WeilData E]
@@ -35,18 +35,19 @@ lemma atPlaces_of_mem_trivialOn : k ∈ Gf.trivialOn n P → atPlaces P k = 1 :=
 /-- For finite adelic unitary g, `localChar` P ξ k at the determinant of the P-components
 of g equals ξ(d)|d|^{k/2}, d the idele that is det g at P and 1 elsewhere. -/
 @[simp] lemma localChar_det ξ k (g : Gf E n) :
-    localChar P ξ k (atPlaces P g).1.det = ξ.1 (detOn P g.1) * √(ideleAbs (detOn P g.1)) ^ k := by
+    localChar P ξ k (atPlaces P g).val.det = ξ.val (detOn P g.val) *
+        √(ideleAbs (detOn P g.val)) ^ k := by
   erw [detOn_eq_prod, ← prod_attach, MulChar.ofUnitHom_coe _ (atPlaces P g).det,
     ← Circle.coeHom_apply]
-  simp [g.1.map_det, atPlaces, atPlace, Real.sqrt_prod, ideleAbs_locFullIdele, prod_zpow]
+  simp [g.val.map_det, atPlaces, atPlace, Real.sqrt_prod, ideleAbs_locFullIdele, prod_zpow]
   tauto
 
 lemma SplitTameChar.exists_atPlaces_eq g : ∃ k ∈ supportedOn n 𝔠.S, atPlaces 𝔠.S k = g :=
   ⟨_, atSplits_mem_supportedOn 𝔠.star_notMem
   (g.map <| Pi.evalRingHom _ ·), by ext : 3; apply congr($(atPlace_atSplits ..) _ _)⟩
 
-lemma SplitTameChar.nu_det_of_mem_Kf (h : k ∈ Kf ..) : 𝔠.ν.1 (detFin s k) =
-  𝔠.χ (atPlaces _ k).1.det := by
+lemma SplitTameChar.nu_det_of_mem_Kf (h : k ∈ Kf ..) : 𝔠.ν.val (detFin s k) =
+  𝔠.χ (atPlaces _ k).val.det := by
   simp [nu_apply_of_integral, IsIntMatrix.det_mem (mem_Kf.1 h), RingHom.map_det, atPlaces]
 
 end GRH

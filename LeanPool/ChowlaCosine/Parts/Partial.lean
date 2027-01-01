@@ -65,7 +65,7 @@ lemma sum_exp_rowS_le {v : ℕ} (a : Fin v → ℝ) (ha : ∀ j, |a j| ≤ 1) (t
         Finset.prod_le_prod₀ (fun j _ => Finset.sum_nonneg (fun _ _ => (Real.exp_pos _).le))
           (fun j _ => h2 j)
     _ = 2 ^ v * Real.exp (t ^ 2 * v / 2) := by
-        rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow, ← Real.exp_nat_mul]
+        rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow, ← Real.exp_natCast_mul]
         congr 2
         ring
 
@@ -165,7 +165,7 @@ lemma sum_exp_neg_abs_le {β : ℝ} (hβ : 0 < β) (T : Finset ℤ) :
     linarith
   have hf : ∀ k : ℤ, Real.exp (-(β * |(k : ℝ)|)) = r ^ k.natAbs := by
     intro k
-    rw [hr, ← Real.exp_nat_mul, Nat.cast_natAbs, Int.cast_abs]
+    rw [hr, ← Real.exp_natCast_mul, Nat.cast_natAbs, Int.cast_abs]
     congr 1
     ring
   have hS : HasSum (fun k : ℤ => r ^ k.natAbs) ((1 - r)⁻¹ + r * (1 - r)⁻¹) := by
@@ -364,14 +364,14 @@ lemma q_pow_le {v : ℝ} (hv : 0 < v) {M : ℕ} (hM : 0 < M) :
   calc (v / (20 * M) + 1) ^ M ≤ Real.exp (v / (20 * M)) ^ M :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp _) M
     _ = Real.exp (v / 20) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         field_simp
 
 lemma final_ineq {v : ℕ} (hv : 1 ≤ v) :
     ((1 + (4 / 5 : ℝ) ^ 10) / (4 / 5)) ^ v < 2 ^ v * Real.exp (-(v / 10 : ℝ)) := by
   have he : Real.exp (-(v / 10 : ℝ)) = Real.exp (-(1 / 10)) ^ v := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [he, ← mul_pow]

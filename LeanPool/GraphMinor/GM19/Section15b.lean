@@ -216,26 +216,26 @@ theorem not_orientedlyBad_of_disjoint
   have : Finite χ.Φ.longSides := χ.Φ.finite_longSides.to_subtype
   have hne : ∀ s ∈ χ.Φ.longSides, (ω s) ≠ [] := fun s hs ↦ (hω s hs).1
   choose 𝒞₄ w₄ p₄ using fun s : χ.Φ.longSides ↦ GraphMinor.GM19.theorem_11_1_proof.{w} S Shat β cap
-    χ hd 𝒮 hcl hS4 s.1 s.2 (ω s)
-    (hne s s.2) (hω s s.2).2.1 (n / 2) (by omega)
+    χ hd 𝒮 hcl hS4 s.val s.property (ω s)
+    (hne s s.property) (hω s s.property).2.1 (n / 2) (by omega)
   have : Finite (Q 0).Γ.E := (Q 0).Γ.finite_edges.to_subtype
-  have hsize : ∀ f : (Q 0).Γ.E, Painting.IsInternal f.1 →
-      ((tilde f.1).ncard = 2 ∧ (Q 0).φ f.1 ∈ χ.Ω2.E) ∨
-        ((tilde f.1).ncard = 3 ∧ (Q 0).φ f.1 ∈ χ.Ω3.E) := by
+  have hsize : ∀ f : (Q 0).Γ.E, Painting.IsInternal f.val →
+      ((tilde f.val).ncard = 2 ∧ (Q 0).φ f.val ∈ χ.Ω2.E) ∨
+        ((tilde f.val).ncard = 3 ∧ (Q 0).φ f.val ∈ χ.Ω3.E) := by
     intro f hi
-    rcases (Q 0).Γ.edge_shape f.1 f.2 with h | h
-    · exact Or.inl ⟨h.1, (Q 0).internal_2_mem f.1 f.2 hi h.1⟩
-    · exact Or.inr ⟨h.1, (Q 0).internal_3_mem f.1 f.2 hi h.1⟩
+    rcases (Q 0).Γ.edge_shape f.val f.property with h | h
+    · exact Or.inl ⟨h.1, (Q 0).internal_2_mem f.val f.property hi h.1⟩
+    · exact Or.inr ⟨h.1, (Q 0).internal_3_mem f.val f.property hi h.1⟩
   have hm : ∀ f : (Q 0).Γ.E, 1 ≤ (Q 0).Γ.E.ncard := fun f ↦
-    (Set.ncard_pos (Q 0).Γ.finite_edges).2 ⟨f.1, f.2⟩
+    (Set.ncard_pos (Q 0).Γ.finite_edges).2 ⟨f.val, f.property⟩
   have hfam : ∀ f : (Q 0).Γ.E, ∃ 𝒞 : Set (Place χ), IsWellBehavedPlaces 𝒞 ∧
-      (Painting.IsInternal f.1 → ∀ D : TangleDatum cap χ, D.P ∈ 𝒮 →
-        D.IsFlawedInternally (Q 0).Γ.E.ncard n (tilde f.1).ncard ((Q 0).φ f.1) →
+      (Painting.IsInternal f.val → ∀ D : TangleDatum cap χ, D.P ∈ 𝒮 →
+        D.IsFlawedInternally (Q 0).Γ.E.ncard n (tilde f.val).ncard ((Q 0).φ f.val) →
         ∃ L : RootedLocation D.P.Γ,
           L.Isolates D.tb (4 * n * 5 ^ (2 * (Q 0).Γ.E.ncard) + 3) D.ord D.𝒯 ∧
           (⟨hd, D.P, L⟩ : Place χ) ∈ 𝒞) := by
     intro f
-    by_cases hi : Painting.IsInternal f.1
+    by_cases hi : Painting.IsInternal f.val
     · obtain ⟨𝒞, hw, hp⟩ := GraphMinor.GM19.theorem_14_1_proof.{w} S Shat β cap χ hd 𝒮 hcl hS2 _ _
         (hsize f hi) (Q 0).Γ.E.ncard n
         (hm f) (by omega)
@@ -248,8 +248,8 @@ theorem not_orientedlyBad_of_disjoint
   let A₃ : Set (Place χ) := ⋃ a : Fin (B + 1), 𝒞₃ a
   let A₄ : Set (Place χ) := ⋃ s, 𝒞₄ s
   let A₅ : Set (Place χ) := ⋃ f, 𝒞₅ f
-  have wA₂ : IsWellBehavedPlaces A₂ := IsWellBehavedPlaces.iUnion fun a : Fin (B + 1) ↦ @w₂ a.1
-  have wA₃ : IsWellBehavedPlaces A₃ := IsWellBehavedPlaces.iUnion fun a : Fin (B + 1) ↦ @w₃ a.1
+  have wA₂ : IsWellBehavedPlaces A₂ := IsWellBehavedPlaces.iUnion fun a : Fin (B + 1) ↦ @w₂ a.val
+  have wA₃ : IsWellBehavedPlaces A₃ := IsWellBehavedPlaces.iUnion fun a : Fin (B + 1) ↦ @w₃ a.val
   have wA₄ : IsWellBehavedPlaces A₄ := IsWellBehavedPlaces.iUnion fun s ↦ @w₄ s
   have wA₅ : IsWellBehavedPlaces A₅ := IsWellBehavedPlaces.iUnion fun f ↦ @w₅ f
   have hwell : IsWellBehavedPlaces (A₁ ∪ A₂ ∪ A₃ ∪ A₄ ∪ A₅) :=

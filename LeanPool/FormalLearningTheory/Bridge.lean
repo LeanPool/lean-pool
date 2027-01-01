@@ -679,7 +679,7 @@ theorem compression_bounds_vcdim (X : Type u)
       obtain ⟨i, hi⟩ := hp_range
       simp only [mkSample] at hi
       rw [Finset.mem_product]
-      exact ⟨by rw [show p.1 = pts i from (congr_arg Prod.fst hi).symm]; exact (eqv i).2,
+      exact ⟨by rw [show p.1 = pts i from (congr_arg Prod.fst hi).symm]; exact (eqv i).property,
              Finset.mem_univ _⟩
     · have := cs.compress_small (mkSample f); omega
   -- Source cardinality: 2^n

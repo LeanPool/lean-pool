@@ -124,7 +124,7 @@ theorem ideal_fg_of_orderInLastVariable_eq_nat [FiniteDimensional ℂ E]
       apply Ideal.mul_mem_left
       apply Ideal.subset_span
       exact Finset.mem_coe.mpr (Finset.mem_insert_of_mem
-        (Finset.mem_image.mpr ⟨(a : Fin d → AnalyticGerm ℂ (0 : E)), a.2, rfl⟩))
+        (Finset.mem_image.mpr ⟨(a : Fin d → AnalyticGerm ℂ (0 : E)), a.property, rfl⟩))
 
 /-- Analytic induction step for Noetherianity. A nonzero element becomes regular in the
 distinguished coordinate after a linear coordinate change; finite generation transports back
@@ -163,7 +163,6 @@ theorem ideal_fg_prod [FiniteDimensional ℂ E]
           (Φ.toRingEquiv.symm : AnalyticGerm ℂ (0 : E × ℂ) →+* AnalyticGerm ℂ (0 : E × ℂ)) := by
       conv_lhs => rw [← hcomap]
       rw [Ideal.map_comap_of_equiv Φ.toRingEquiv.symm, RingEquiv.symm_symm]
-      rfl
     rw [hI]
     exact Ideal.FG.map hFG _
 

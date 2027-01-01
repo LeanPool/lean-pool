@@ -53,7 +53,7 @@ public theorem decouple
     exact va.pull (hφ p)
   have hon : ContinuousOn (fun j => g (f j) j) U :=
     continuousOn_iff_continuous_domRestrict.mpr
-      (hc.comp ((hf.comp continuous_subtype_val).prodMk continuous_id))
+      (hc.comp ((hf.comp continuous_subtypeVal).prodMk continuous_id))
   exact hon.continuousAt (hU.mem_nhds (hi rfl))
 
 end Yamabe.Localization.Energy.OrbitDistance

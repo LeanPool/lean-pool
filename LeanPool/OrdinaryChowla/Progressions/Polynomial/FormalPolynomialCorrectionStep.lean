@@ -49,7 +49,7 @@ theorem basisGradeProjection_other {R L ι : Type*} [Field R] [AddCommGroup L] [
   apply b.repr.injective
   apply Finsupp.ext
   intro k
-  simp only [basisGradeProjection_repr, map_zero, Finsupp.zero_apply]
+  simp only [basisGradeProjection_repr, map_zero, zero_apply]
   by_cases hi : w k = i
   · rw [ite_eq_left hi, ite_eq_right (fun hj => hij (hi.symm.trans hj))]
   · rw [ite_eq_right hi]
@@ -272,7 +272,7 @@ theorem polynomial_derivative_removal_preserves_coefficients
   have hAinv : ∀ α, coefficients A⁻¹.coord α ∈ U := by
     intro α
     change coefficients (-A.coord) α ∈ U
-    rw [map_neg, Finsupp.neg_apply]
+    rw [map_neg, neg_apply]
     exact U.neg_mem (hAU α)
   constructor
   · exact dualAdjoint_mem_coefficientSubmodule U V hUV A⁻¹ _ hAinv
@@ -299,13 +299,13 @@ noncomputable def gradedPolynomialSubmodule (b : Basis ι ℝ L) (w : ι → ℕ
   carrier := {P | ∀ α,
     (basisGradeProjection b w (Finsupp.weight v α)).restrictScalars ℚ (coefficients P α) =
       coefficients P α}
-  zero_mem' := by intro α; simp only [map_zero, Finsupp.zero_apply]
+  zero_mem' := by intro α; simp only [map_zero, zero_apply]
   add_mem' := by
     intro P Q hP hQ α
-    simp only [map_add, Finsupp.add_apply, hP α, hQ α]
+    simp only [map_add, add_apply, hP α, hQ α]
   smul_mem' := by
     intro a P hP α
-    simp only [map_smul, Finsupp.smul_apply, hP α]
+    simp only [map_smul, smul_apply, hP α]
 
 theorem monomial_mem_gradedPolynomialSubmodule (b : Basis ι ℝ L) (w : ι → ℕ) (v : σ → ℕ)
     (α : σ →₀ ℕ) (x : L) (hx : basisGradeProjection b w (Finsupp.weight v α) x = x) :
@@ -434,8 +434,8 @@ theorem coefficients_lie_constant (P : VectorPolynomial σ ℚ L) (x : L) (α : 
       MvPolynomial.monomial_zero', MvPolynomial.C_1, mul_one,
       coefficients_tmul, coefficients_tmul, smul_lie]
   | add P Q hP hQ =>
-    rw [LieRing.add_lie P Q, map_add, Finsupp.add_apply, hP, hQ,
-      map_add, Finsupp.add_apply, LieRing.add_lie]
+    rw [LieRing.add_lie P Q, map_add, add_apply, hP, hQ,
+      map_add, add_apply, LieRing.add_lie]
 
 theorem polynomialLayer_eq_coefficientSubmodule {s : ℕ} (F : NilpotentLieFiltration L s) (j : ℕ) :
     (F.polynomialFiltration (σ := σ)).layer j = coefficientSubmodule (F.layer j) := by
@@ -545,13 +545,13 @@ noncomputable def shiftedGradedPolynomialSubmodule (b : Basis ι ℝ L) (w : ι 
   carrier := {P | ∀ α,
     (basisGradeProjection b w (Finsupp.weight v α + r)).restrictScalars ℚ
       (coefficients P α) = coefficients P α}
-  zero_mem' := by intro α; simp only [map_zero, Finsupp.zero_apply]
+  zero_mem' := by intro α; simp only [map_zero, zero_apply]
   add_mem' := by
     intro P Q hP hQ α
-    simp only [map_add, Finsupp.add_apply, hP α, hQ α]
+    simp only [map_add, add_apply, hP α, hQ α]
   smul_mem' := by
     intro a P hP α
-    simp only [map_smul, Finsupp.smul_apply, hP α]
+    simp only [map_smul, smul_apply, hP α]
 
 theorem monomial_mem_shiftedGradedPolynomialSubmodule (b : Basis ι ℝ L) (w : ι → ℕ)
     (v : σ → ℕ) (r : ℕ) (α : σ →₀ ℕ) (x : L)

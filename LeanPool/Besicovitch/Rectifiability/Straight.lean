@@ -227,7 +227,7 @@ private theorem thinningFraction_compensates (n : ℕ) :
     rw [← NNReal.coe_le_coe]
     simp only [NNReal.coe_mul, NNReal.coe_sub htwo, NNReal.coe_one, NNReal.coe_add,
       NNReal.coe_pow]
-    have hq_nonneg : 0 ≤ (q : ℝ) := q.2
+    have hq_nonneg : 0 ≤ (q : ℝ) := q.val_nonneg
     rw [show (1 - ((2 : ℝ≥0) : ℝ) * (q : ℝ)) * (1 + q) ^ 2 =
       1 - q ^ 2 * (3 + 2 * q) by norm_num; ring]
     exact sub_le_self 1 (mul_nonneg (sq_nonneg (q : ℝ)) (by positivity))
@@ -407,7 +407,7 @@ private theorem exists_large_almostStraightSubset
     exact (hU hDU).1 b hbD
   have hC_mem : C ∈ Good := hC.prop
   have hC_pos (b : C) : 0 < μ b := by
-    have : 0 < c * μ b := (bot_le : 0 ≤ p b).trans_lt (hC_mem.1 b b.2).2.2
+    have : 0 < c * μ b := (bot_le : 0 ≤ p b).trans_lt (hC_mem.1 b b.property).2.2
     exact (ENNReal.mul_pos_iff.mp this).2
   let : IsFiniteMeasure μ :=
     ⟨by simpa only [μ, Measure.restrict_apply_univ] using he_fin⟩
@@ -415,7 +415,7 @@ private theorem exists_large_almostStraightSubset
     apply Set.countable_univ_iff.mp
     have hcount := Measure.countable_meas_pos_of_disjoint_iUnion
       (μ := μ) (As := fun b : C ↦ (b : Set (EuclideanSpace ℝ (Fin 2))))
-      (fun b ↦ (hC_mem.1 b b.2).1)
+      (fun b ↦ (hC_mem.1 b b.property).1)
       (hC_mem.2.subtype _ _)
     simpa only [hC_pos, ofPred_true] using hcount
   have C_count : C.Countable := Set.countable_coe_iff.mp inferInstance
@@ -471,7 +471,7 @@ private theorem exists_large_almostStraightSubset
     have hpμ : ∑' b : C, p b ≤ c * ∑' b : C, μ b := by
       calc
         (∑' b : C, p b) ≤ ∑' b : C, c * μ b :=
-          tsum_le_tsum fun b ↦ (hC_mem.1 b b.2).2.2.le
+          tsum_le_tsum fun b ↦ (hC_mem.1 b b.property).2.2.le
         _ = c * ∑' b : C, μ b := ENNReal.tsum_mul_left
     have hμ_parts : μ e = μ (⋃₀ C) + μ a := by
       rw [hE_union, MeasureTheory.measure_union disjoint_sdiff_right ha_meas]
@@ -606,7 +606,7 @@ private theorem exists_small_positive_subset
   let : IsFiniteMeasure μA :=
     ⟨by simpa only [μA, Measure.restrict_apply_univ] using hA_fin⟩
   obtain ⟨E, hE_meas, hE_sub, hE_mass⟩ := exists_subset_measure_eq_mul
-    (μ := μA) hA_meas (q := (c' : ℝ)) c'.2 (by exact_mod_cast hc'_one)
+    (μ := μA) hA_meas (q := (c' : ℝ)) c'.val_nonneg (by exact_mod_cast hc'_one)
   have hμA_A : μA A = μH[1] A := Measure.restrict_apply_self μH[1] A
   have hμA_E : μA E = μH[1] E := by
     change (μH[1].restrict A) E = μH[1] E
@@ -721,7 +721,7 @@ theorem exists_straight_measure_restrict_subset
           μ (E ∩ metricCell (mesh n) k) := by
     simpa only [ENNReal.ofReal_coe_nnreal] using exists_subset_measure_eq_mul
       (μ := μ) (hE_meas.inter (measurableSet_metricCell _ _))
-      (q := (thinningFraction n : ℝ)) (thinningFraction n).2
+      (q := (thinningFraction n : ℝ)) (thinningFraction n).val_nonneg
       (by exact_mod_cast thinningFraction_le_one n)
   choose S hS_meas hS_sub hS_mass using hselect
   have hmeasure_selected (n : ℕ) (K : Set ℕ) :=
@@ -734,14 +734,9 @@ theorem exists_straight_measure_restrict_subset
     iUnion_subset fun k ↦ (hS_sub n k).trans inter_subset_left
   have hcells_univ (n : ℕ) :
       (⋃ k : (univ : Set ℕ), E ∩ metricCell (mesh n) k) = E := by
-    apply Subset.antisymm
-    · exact iUnion_subset fun _ ↦ inter_subset_left
-    · intro x hxE
-      have hxcell : x ∈ ⋃ k : ℕ, metricCell (mesh n) k := by
-        rw [iUnion_metricCell (mesh n) (hmesh_pos n)]
-        exact mem_univ x
-      obtain ⟨k, hxk⟩ := mem_iUnion.1 hxcell
-      exact mem_iUnion.2 ⟨⟨k, mem_univ k⟩, hxE, hxk⟩
+    rw [← biUnion_eq_iUnion univ (fun k _ ↦ E ∩ metricCell (mesh n) k),
+      biUnion_univ, ← inter_iUnion,
+      iUnion_metricCell (mesh n) (hmesh_pos n), inter_univ]
   have hT_mass (n : ℕ) :
       μ (T n) = (thinningFraction n : ℝ≥0∞) * μ E := by
     change μ (⋃ k : (univ : Set ℕ), S n k) =

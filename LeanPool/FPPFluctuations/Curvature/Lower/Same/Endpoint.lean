@@ -153,7 +153,7 @@ theorem common_endpoint_of_useful_of_inputs
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -190,7 +190,7 @@ theorem common_endpoint_of_useful_of_inputs
     ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
@@ -263,7 +263,7 @@ theorem pow_common_endpoint_of_useful_of_inputs
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -301,7 +301,7 @@ theorem pow_common_endpoint_of_useful_of_inputs
       ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ T ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

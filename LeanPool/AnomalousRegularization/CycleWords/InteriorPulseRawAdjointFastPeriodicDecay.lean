@@ -39,13 +39,10 @@ private theorem coverMassBudget_constants {A L Cforce : ℝ}
   · simpa only [one_mul] using mul_le_mul (one_le_pow₀ hB) hCf zero_le_one
       (zero_le_one.trans (one_le_pow₀ hB))
 
-theorem geometryError_cover_mass_budget_from_weights
-    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2)
-    (q : ℝ) (hq : IsAdmissibleQ α s q) (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ)
-    (Λ : ℕ) (hΛ : 128 ≤ Λ) (D H K J n Kmax qJ : ℕ) (hD : 2 ≤ D)
-    (hK : 1 ≤ K) (hqJ : K + 1 + Kmax ≤ qJ)
-    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 : ℝ) (hg0 : g0 ≤ 1 / 4) :
-    ∃ C : ℝ, 1 ≤ C ∧
+/-- The geometry-cover error mass estimate for a fixed mass constant. -/
+abbrev GeometryErrorCoverMassBudget
+    (α q : ℝ) (ζ : ℝ → ℝ) (Λ D H K J n Kmax qJ : ℕ)
+    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 C : ℝ) : Prop :=
       ∀ {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
         [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
         [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
@@ -128,7 +125,20 @@ theorem geometryError_cover_mass_budget_from_weights
         ENNReal.ofReal C * (ENNReal.ofReal ((ζr ^ (K + 1)) ^ 2) +
           (ENNReal.ofReal ((g * ζr) ^ 2)) ^ (J + 1)) *
         ∑ x, ENNReal.ofReal ((π x)⁻¹) *
-          weightedFactorialNormSq (n + (J + H + 2) * (K + 1)) ϖ 0 rstar (Kslot x) (F x) := by
+          weightedFactorialNormSq (n + (J + H + 2) * (K + 1)) ϖ 0 rstar (Kslot x) (F x)
+
+private theorem finOne_family_eq {β : Type*} (f : Fin 1 → β) : (fun _ => f 0) = f := by
+  funext j
+  rw [Fin.eq_zero j]
+
+theorem geometryError_cover_mass_budget_from_weights
+    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2)
+    (q : ℝ) (hq : IsAdmissibleQ α s q) (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ)
+    (Λ : ℕ) (hΛ : 128 ≤ Λ) (D H K J n Kmax qJ : ℕ) (hD : 2 ≤ D)
+    (hK : 1 ≤ K) (hqJ : K + 1 + Kmax ≤ qJ)
+    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 : ℝ) (hg0 : g0 ≤ 1 / 4) :
+    ∃ C : ℝ, 1 ≤ C ∧
+      GeometryErrorCoverMassBudget α q ζ Λ D H K J n Kmax qJ Cenv CG Cw Cb CT g0 C := by
   classical
   obtain ⟨Cforce, hCf, hf⟩ := geometryError_cover_remainder_from_weights
     α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ Λ hΛ D H K J n Kmax qJ hD hK hqJ
@@ -166,12 +176,11 @@ theorem geometryError_cover_mass_budget_from_weights
   have hϖpos : 0 < ϖ := by rw [hϖ]; exact div_pos he hRT
   have hr : 0 < rstar := by rw [hrstar]; exact div_pos cov.pos.2.2.2 he
   have hr1 : rstar ≤ 1 := by rw [hrstar]; exact (div_le_one he).mpr cov.rho_e
-  have hell : 0 < ocEll q Λ m ν ^ 2 := by
-    unfold ocEll
-    exact sq_pos_of_pos (div_pos he (Real.sqrt_pos.mpr cov.pos.1))
+  have hell : 0 < ocEll q Λ m ν ^ 2 :=
+    sq_pos_of_pos (div_pos he (Real.sqrt_pos.mpr cov.pos.1))
   have hcount : P ≤ N := by
-    have hh := AVRegularity.Construction.Stream.ocTauPP_pos (α := α) (q := q) (m := m) hΛ1
-    have hbP := renewal_piece_count_bound (ocTauPP α q Λ m) ta T CT l₀ P hh
+    have hbP := renewal_piece_count_bound (ocTauPP α q Λ m) ta T CT l₀ P
+      (AVRegularity.Construction.Stream.ocTauPP_pos hΛ1)
       cov.window.2.1 cov.window.2.2.1 cov.comparable.1
     exact_mod_cast hbP.le.trans (Nat.le_ceil (CT + 2))
   have hpiece (i : Fin P) :
@@ -208,12 +217,8 @@ theorem geometryError_cover_mass_budget_from_weights
         (fun _ x => Kslot x) (left i) (right i)
         (ocCellDrift α q Λ ζ m ν (yc i)) (fun _ x => fU i x) (fun _ _ _ => 0)
         (fun _ x => U i 0 x) (fun _ x => Uw i 0 x) := by
-      have hUU : (fun (_ : Fin 1) x => U i 0 x) = U i := by
-        funext j x
-        rw [Fin.eq_zero j]
-      have hUW : (fun (_ : Fin 1) x => Uw i 0 x) = Uw i := by
-        funext j x
-        rw [Fin.eq_zero j]
+      have hUU := finOne_family_eq (U i)
+      have hUW := finOne_family_eq (Uw i)
       simpa only [G, yc, left, right, ocCellFiber, hUU, hUW] using hU i
     have huc : IsPlaneChainFrom (geometryActualData Gc
         (Fam.cellFiber (ocEll q Λ m ν ^ 2) ((ocEpsilon q Λ m)⁻¹ • yc i) (pc i) (ctx i))
@@ -238,8 +243,7 @@ theorem geometryError_cover_mass_budget_from_weights
       simp only [planeChainCoefficient, geometryResponseData, hc t ht, hTaylor 1 t ht z]
       rfl
     have hRc : ∀ x, ∀ᵐ t ∂volume.restrict (Set.Icc (left i) (right i)),
-        planeValue (R i x t) =ᵐ[volume]
-          geometryErrorRemainderFlux Fam J K Kslot (pc i) (ctx i) Gc
+        planeValue (R i x t) =ᵐ[volume] geometryErrorRemainderFlux Fam J K Kslot (pc i) (ctx i) Gc
             (ocEll q Λ m ν ^ 2) (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1))
             ((ocEpsilon q Λ (m - 1))⁻¹ • yc i) ((ocEpsilon q Λ m)⁻¹ • yc i)
             (fun j u => Zw i j u t) x t := by

@@ -1,0 +1,49 @@
+slug: planar-halving-lines
+title: Almost-linear bounds for halving lines and planar k-sets
+summary: The extremal number of halving lines of an even set in general position has exponent one. The
+  rank-dependent bound for planar k-sets follows from a packing estimate for rotating sweeps at a fixed
+  rank.
+branch: discrete and computational geometry
+entry_module: LeanPool.PlanarHalvingLines
+authors:
+- Qiyuan (Alex) Gu
+source:
+  title: Almost-linear upper bounds for halving lines and planar k-sets
+  url: https://github.com/FireflySentinel/halving-lines/tree/bbc78775fbae5b7fd84a0d43a3240e62ec404d15/lean
+  paper_url: https://hexagonmath.org/2612.02442v2
+  github_repo: FireflySentinel/halving-lines
+  commit: bbc78775fbae5b7fd84a0d43a3240e62ec404d15
+  announcement_url: https://hexagonmath.org/2612.02442v1
+  announcement_date: '2026-12-15T19:45:51Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The author discloses LLM generation in Hexagon 2612.02442 and the accompanying
+  Palomar package identifies the Lean development as LLM-assisted.
+main_declarations:
+- Halving.h_exponent
+- Halving.kSets_upper
+- Halving.packing_theorem
+main_results:
+- declaration: Halving.h_exponent
+  informal: The logarithm of the maximum number of halving lines divided by the logarithm of the set
+    size tends to one through even sizes.
+  source_ref: Theorem 1.2
+- declaration: Halving.kSets_upper
+  informal: For every positive ε, an n-point planar set with no three collinear has at most C n k^ε
+    k-sets for every positive k at most n/2, with C depending only on ε.
+  source_ref: Theorem 1.3
+- declaration: Halving.packing_theorem
+  informal: For every positive ε, among m intervals of slopes with pairwise disjoint interiors, some
+    interval changes the mark of at most a C m^(-1+ε) proportion of points in a generic sweep at fixed
+    rank.
+  source_ref: Theorem 1.4
+tags:
+- discrete-geometry
+- halving-lines
+- k-sets
+- entropy
+msc:
+- 52C10
+- 52C35
+- 94A17

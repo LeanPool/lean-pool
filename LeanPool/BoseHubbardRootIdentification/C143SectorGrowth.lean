@@ -85,7 +85,7 @@ theorem capCore_ann {Q : ℕ} (i : Option V) (x : CapHilbert V Q) :
       have hkk : occ kk = occ nn + Finsupp.single i 1 := occ_occupationToOcc _ _ _
       rw [Finset.sum_eq_single kk]
       · rw [annMatrix, ite_eq_left hkk, ← hkk, capCore_same]
-        simp only [hkk, Finsupp.add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
+        simp only [hkk, add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
       · intro k hk hne
         have hnot : occ k ≠ occ nn + Finsupp.single i 1 := by
           intro he

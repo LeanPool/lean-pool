@@ -100,7 +100,8 @@ private theorem map_shiftIncr_brownianLaw (d : ℝ≥0) (m a : ℝ) :
 /-- Reparametrisation of a path on `[0, b - a]` by `[a, b]`. -/
 private def windowShift {a b : ℝ} (ℓ : ℝ≥0) (hℓ : (ℓ : ℝ) = b - a)
     (X : C(Icc (0 : ℝ) (ℓ : ℝ), ℝ)) : C(Icc a b, ℝ) :=
-  X.comp ⟨fun t => ⟨t.1 - a, sub_nonneg.2 t.2.1, by rw [hℓ]; exact sub_le_sub_right t.2.2 a⟩,
+  X.comp ⟨fun t => ⟨t.val - a, sub_nonneg.2 t.property.1,
+      by rw [hℓ]; exact sub_le_sub_right t.property.2 a⟩,
     by fun_prop⟩
 
 private theorem measurable_windowShift {a b : ℝ} (ℓ : ℝ≥0) (hℓ : (ℓ : ℝ) = b - a) :
@@ -125,12 +126,12 @@ private theorem map_incrementWindow_brownianLaw {a b : ℝ} (ℓ : ℝ≥0) (h�
   refine congrArg (fun g : C(ℝ, ℝ) → C(Icc a b, ℝ) => (brownianLaw 2 σ : Measure C(ℝ, ℝ)).map g)
     (funext fun f => ?_)
   ext t
-  have h0 : (0 : ℝ) ≤ t.1 - a := sub_nonneg.2 t.2.1
-  have h := eq_posHalf h2 σ (shiftIncr a f) ⟨t.1 - a, h0⟩
-  change f t.1 - f a = (0 + Real.sqrt ((2 : ℝ≥0) : ℝ) *
-    posHalf 2 σ (shiftIncr a f) ⟨t.1 - a, h0⟩) + σ * (t.1 - a)
-  have h' : f (a + (t.1 - a)) - f a = σ * (t.1 - a) + Real.sqrt ((2 : ℝ≥0) : ℝ) *
-    posHalf 2 σ (shiftIncr a f) ⟨t.1 - a, h0⟩ := h
+  have h0 : (0 : ℝ) ≤ t.val - a := sub_nonneg.2 t.property.1
+  have h := eq_posHalf h2 σ (shiftIncr a f) ⟨t.val - a, h0⟩
+  change f t.val - f a = (0 + Real.sqrt ((2 : ℝ≥0) : ℝ) *
+    posHalf 2 σ (shiftIncr a f) ⟨t.val - a, h0⟩) + σ * (t.val - a)
+  have h' : f (a + (t.val - a)) - f a = σ * (t.val - a) + Real.sqrt ((2 : ℝ≥0) : ℝ) *
+    posHalf 2 σ (shiftIncr a f) ⟨t.val - a, h0⟩ := h
   rw [add_sub_cancel] at h'
   rw [h']; ring
 
@@ -179,7 +180,7 @@ theorem airyBrownianMixtureDensity_of_isDirectedLandscapeLaw
         incrementWindow a b ∘ fun F : LineEnsemble => F 0 := by
       funext F
       ext t
-      change F 0 (a + (t.1 - a)) - F 0 a = F 0 t.1 - F 0 a
+      change F 0 (a + (t.val - a)) - F 0 a = F 0 t.val - F 0 a
       rw [add_sub_cancel]
     rw [e1, e2, ← Measure.map_map hinc hrow, hlaw,
       Measure.map_map hinc (measurable_pi_apply 0)]

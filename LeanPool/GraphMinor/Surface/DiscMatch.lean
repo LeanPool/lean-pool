@@ -48,31 +48,31 @@ private theorem exists_inverse_on {K : Set ℂ} (hK : IsCompact K) {c : ℂ → 
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let f : K → S := K.domRestrict c
   have hf : Continuous f := continuousOn_iff_continuous_domRestrict.mp hc
-  have hfi : Function.Injective f := fun a b he => Subtype.ext (hi a.2 b.2 he)
+  have hfi : Function.Injective f := fun a b he => Subtype.ext (hi a.property b.property he)
   have hem := hf.isClosedEmbedding hfi
   let e : K ≃ₜ range f := hem.isEmbedding.toHomeomorph
   have hrange : range f = c '' K := by
     ext x
     constructor
     · rintro ⟨z, rfl⟩
-      exact ⟨z.1, z.2, rfl⟩
+      exact ⟨z.val, z.property, rfl⟩
     · rintro ⟨z, hz, rfl⟩
       exact ⟨⟨z, hz⟩, rfl⟩
-  let c' : S → ℂ := fun x => if hx : x ∈ range f then (e.symm ⟨x, hx⟩).1 else 0
+  let c' : S → ℂ := fun x => if hx : x ∈ range f then (e.symm ⟨x, hx⟩).val else 0
   have hval : ∀ z (hz : z ∈ K), c' (c z) = z := fun z hz => by
     have hx : c z ∈ range f := ⟨⟨z, hz⟩, rfl⟩
-    change (if hx : c z ∈ range f then (e.symm ⟨c z, hx⟩).1 else 0) = z
+    change (if hx : c z ∈ range f then (e.symm ⟨c z, hx⟩).val else 0) = z
     rw [dite_eq_left hx]
     have : (⟨c z, hx⟩ : range f) = e ⟨z, hz⟩ := rfl
     rw [this, e.symm_apply_apply]
   refine ⟨c', ?_, ?_, fun z hz => hval z hz, ?_⟩
   · rw [← hrange, continuousOn_iff_continuous_domRestrict]
-    have : (range f).domRestrict c' = fun x : range f => (e.symm x).1 := by
+    have : (range f).domRestrict c' = fun x : range f => (e.symm x).val := by
       funext x
-      change (if hx : x.1 ∈ range f then (e.symm ⟨x.1, hx⟩).1 else 0) = _
-      rw [dite_eq_left x.2]
+      change (if hx : x.val ∈ range f then (e.symm ⟨x.val, hx⟩).val else 0) = _
+      rw [dite_eq_left x.property]
     rw [this]
-    exact continuous_subtype_val.comp e.symm.continuous
+    exact continuous_subtypeVal.comp e.symm.continuous
   · rintro _ ⟨z, hz, rfl⟩
     rw [hval z hz]
     exact hz
@@ -108,14 +108,14 @@ theorem exists_disc_onto_nested (hman : ∀ x : S, IsManifoldPoint x) {A B E : S
       (congrArg Subtype.val he)
     exact Circle.ext (mul_left_cancel₀ (by norm_num) h1)
   have hus : Function.Surjective u := fun x => by
-    obtain ⟨z, hz, he⟩ : x.1 ∈ c₁ '' sphere 0 2 := by rw [hs₁]; exact x.2
+    obtain ⟨z, hz, he⟩ : x.val ∈ c₁ '' sphere 0 2 := by rw [hs₁]; exact x.property
     have hzn : ‖z‖ = 2 := mem_sphere_zero_iff_norm.mp hz
     have hz0 : z ≠ 0 := fun h => by simp [h] at hzn
     refine ⟨unitOf z hz0, Subtype.ext ?_⟩
-    change c₁ (((2 : ℝ) : ℂ) * unitOf z hz0) = x.1
+    change c₁ (((2 : ℝ) : ℂ) * unitOf z hz0) = x.val
     rw [← hzn, norm_mul_unitOf, he]
   let pB : Circle ≃ₜ discBd B := huc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective u ⟨hui, hus⟩)
-  have hpB : ∀ w : Circle, (pB w).1 = c₁ (((2 : ℝ) : ℂ) * w) := fun _ => rfl
+  have hpB : ∀ w : Circle, (pB w).val = c₁ (((2 : ℝ) : ℂ) * w) := fun _ => rfl
   obtain ⟨c₂, c₂', hcc₂, -, hm₂, hm₂', hl₂, hr₂, hin₂, hs₂, hp₂⟩ := exists_disc_collar hB hE hBE pB
   have hi₂ : InjOn c₂ (closedBall 0 2) := hl₂.injOn
   have hE₂ : c₂ '' closedBall 0 2 = E :=
@@ -178,7 +178,7 @@ acts by a chosen homeomorphism of the circle that keeps the orientation. -/
 theorem exists_boundary_twist (hman : ∀ x : S, IsManifoldPoint x) {B E : Set S}
   (hB : IsClosedDisc B) (hE : IsClosedDisc E) (hBE : B ⊆ E \ discBd E) (p : Circle ≃ₜ discBd B)
     {h : Circle ≃ₜ Circle} (hh : PreservesCircleOrientation h) :
-    ∃ e : S ≃ₜ S, e '' B = B ∧ (∀ w, e (p w).1 = (p (h w)).1) ∧ ∀ x, x ∉ E → e x = x := by
+    ∃ e : S ≃ₜ S, e '' B = B ∧ (∀ w, e (p w).val = (p (h w)).val) ∧ ∀ x, x ∉ E → e x = x := by
   obtain ⟨c, c', hcc, hcc', hm, hm', hl, hr, hin, hs, hp⟩ := exists_disc_collar hB hE hBE p
   obtain ⟨Θ, hΘfix, hΘn, hΘc⟩ := exists_twist hh
   obtain ⟨e, hec, hefix⟩ := exists_homeomorph_of_collar hman hE hcc hcc' hm hm' hl hr hs Θ hΘfix
@@ -249,10 +249,10 @@ theorem exists_disc_family_match [ConnectedSpace S] {κ : Type*} [Finite κ] (hS
   have hdisc : ∀ (f : S ≃ₜ S) {D : Set S}, IsClosedDisc D → IsClosedDisc (f '' D) := fun f D hD =>
     (hD.image f.continuous.continuousOn f.symm.continuous.continuousOn fun _ _
       => f.symm_apply_apply _).1
-  suffices H : ∀ n ≤ t, ∃ e : S ≃ₜ S, (∀ i : Fin t, i.1 < n → e '' A i = A' i)
+  suffices H : ∀ n ≤ t, ∃ e : S ≃ₜ S, (∀ i : Fin t, i.val < n → e '' A i = A' i)
     ∧ ∀ k, ∀ z ∈ Q k, e z = z by
     obtain ⟨e, h1, h2⟩ := H t le_rfl
-    exact ⟨e, fun i => h1 i i.2, h2⟩
+    exact ⟨e, fun i => h1 i i.isLt, h2⟩
   intro n
   induction n with
   | zero => exact fun _ => ⟨Homeomorph.refl S, fun i h => absurd h (Nat.not_lt_zero _), fun _ _ _
@@ -261,19 +261,19 @@ theorem exists_disc_family_match [ConnectedSpace S] {κ : Type*} [Finite κ] (hS
     intro hn
     obtain ⟨e, h1, h2⟩ := ih (by omega)
     let m : Fin t := ⟨n, by omega⟩
-    let ι := κ ⊕ {i : Fin t // i.1 < n}
+    let ι := κ ⊕ {i : Fin t // i.val < n}
     let P : ι → Set S := fun x => match x with
       | .inl k => Q k
-      | .inr i => A' i.1
+      | .inr i => A' i.val
     have hP : ∀ i, IsClosedDisc (P i) := by
       rintro (k | i)
       · exact hQ k
-      · exact hA' i.1
+      · exact hA' i.val
     have hPP : Pairwise fun i j => Disjoint (P i) (P j) := by
       rintro (k | i) (l | j) hne
       · exact hQQ fun h => hne (by rw [h])
-      · exact (hAQ' j.1 k).symm
-      · exact hAQ' i.1 l
+      · exact (hAQ' j.val k).symm
+      · exact hAQ' i.val l
       · exact hAA' fun h => hne (by rw [Subtype.ext h])
     have hmA : Disjoint (e '' A m) (⋃ i, P i) := by
       refine Set.disjoint_iUnion_right.mpr ?_
@@ -284,11 +284,11 @@ theorem exists_disc_family_match [ConnectedSpace S] {κ : Type*} [Finite κ] (hS
           have : x = e x := (e.injective (h2 k (e x) hy)).symm
           exact this ▸ hy
         exact Set.disjoint_left.mp (hAQ m k) hx hx'
-      · change Disjoint (e '' A m) (A' i.1)
-        rw [← h1 i.1 i.2]
+      · change Disjoint (e '' A m) (A' i.val)
+        rw [← h1 i.val i.property]
         refine (Set.disjoint_image_iff e.injective).mpr (hAA fun h => ?_)
         have := congrArg Fin.val h
-        have hi := i.2
+        have hi := i.property
         simp only [m] at this
         omega
     have hmA' : Disjoint (A' m) (⋃ i, P i) := by
@@ -297,12 +297,12 @@ theorem exists_disc_family_match [ConnectedSpace S] {κ : Type*} [Finite κ] (hS
       · exact hAQ' m k
       · refine hAA' fun h => ?_
         have := congrArg Fin.val h
-        have hi := i.2
+        have hi := i.property
         simp only [m] at this
         omega
     obtain ⟨e', he', hfix⟩ := exists_disc_match hS P hP hPP (hdisc e (hA m)) (hA' m) hmA hmA'
     refine ⟨e.trans e', fun i hi => ?_, fun k z hz => ?_⟩
-    · by_cases him : i.1 < n
+    · by_cases him : i.val < n
       · change (fun x => e' (e x)) '' A i = _
         rw [← image_image (g := e') (f := e), h1 i him]
         ext x

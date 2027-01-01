@@ -172,7 +172,7 @@ lemma exists_dvr_pole (f : K) (hf : ¬ IsInteger R f) :
     by_contra! h
     have hne : M ≠ ⊥ := (Submodule.ne_bot_iff _).mpr
       ⟨j u, ⟨u, hum, rfl⟩, (map_ne_zero_iff j (IsFractionRing.injective R K)).mpr
-        (nonZeroDivisors.ne_zero u.2)⟩
+        (nonZeroDivisors.ne_zero u.property)⟩
     have hi := isIntegral_of_smul_mem_submodule M hne
       ((IsNoetherian.noetherian P).map _) t h
     apply hp.one_notMem
@@ -199,7 +199,7 @@ lemma exists_dvr_pole (f : K) (hf : ¬ IsInteger R f) :
     intro e
     rw [e, Ideal.mem_bot] at hm
     exact (map_ne_zero_iff i (IsLocalization.injective S P.primeCompl_le_nonZeroDivisors)).mpr
-      (nonZeroDivisors.ne_zero u.2) hm
+      (nonZeroDivisors.ne_zero u.property) hm
   suffices maximalIdeal S = Ideal.span {i a} from
     ((IsDiscreteValuationRing.TFAE S hnf).out 5 1).mp
       (show (maximalIdeal S).IsPrincipal from ⟨⟨_, this⟩⟩)
@@ -240,7 +240,7 @@ lemma generic_of_dvr (f : X.Os (genericPoint X)) (x : X)
   obtain ⟨t, ht : j y t = f⟩ := hf y h (hdvr (X.Os y))
   obtain ⟨⟨a, u⟩, e : t * X.generizationOs h _ = X.generizationOs h _⟩ :=
     IsLocalization.surj P.primeCompl t
-  refine u.2 (hann _ ⟨a, ?_⟩)
+  refine u.property (hann _ ⟨a, ?_⟩)
   rw [Algebra.smul_def, ← ht]
   change j x a = j x u * _
   have hj (b) : j x b = j y (X.generizationOs h b) := X.generizationOs_trans h _ b

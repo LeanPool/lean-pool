@@ -74,7 +74,7 @@ instance {v : ℝ≥0} {n : ℕ} (lam : Fin n → ℝ) : IsProbabilityMeasure (m
 theorem slopesUpTo_extSeq {n : ℕ} {Z : Fin n → C(ℝ, ℝ)} {lam : Fin n → ℝ} (hlam : StrictMono lam)
     (hZ : ∀ i, HasSlope (Z i) (lam i)) (i : Fin n) : SlopesUpTo (extSeq Z) (extLam lam) i := by
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
-  · have hjn : j < n := lt_of_le_of_lt hj i.2
+  · have hjn : j < n := lt_of_le_of_lt hj i.isLt
     simp only [extSeq_of_lt Z hjn, extLam, hjn, dite_true]
     exact hZ _
   · have hjn : j + 1 < n := by omega
@@ -93,14 +93,14 @@ theorem rowStep_multiclassMap {n : ℕ} {B : C(ℝ, ℝ)} {Z : Fin n → C(ℝ, 
     (hZ : ∀ i, HasSlope (Z i) (lam i)) :
     rowStep n (B, multiclassMap n Z) = multiclassMap n (multilineMap n (B, Z)) := by
   funext i
-  have hn : 0 < n := lt_of_le_of_lt (Nat.zero_le _) i.2
+  have hn : 0 < n := lt_of_le_of_lt (Nat.zero_le _) i.isLt
   have ha0 : a < extLam lam 0 := by
     simp only [extLam, hn, dite_true]
     exact ha _
   simp only [rowStep, multiclassMap]
   rw [queueD_iterD hB ha0 (slopesUpTo_extSeq hlam hZ i)]
   refine iterD_congr fun j hj => ?_
-  have hjn : j < n := lt_of_le_of_lt hj i.2
+  have hjn : j < n := lt_of_le_of_lt hj i.isLt
   rw [extSeq_of_lt _ hjn]
   rfl
 

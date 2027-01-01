@@ -41,9 +41,9 @@ open Classical in
 noncomputable def labFun {n : ℕ} (a : (labLang E).Functions n) (x : Fin n → (E.obj I).carrier) :
     (E.obj I).carrier :=
   if h : ∃ p : Fin n → I, StrictMono p ∧ ∀ k, E.skeleton (p k) = x k then
-    E.realize ⟨a.1, fun k => h.choose (Fin.cast a.2 k),
-      fun _ _ hkl => h.choose_spec.1 (show Fin.cast a.2 _ < Fin.cast a.2 _ from hkl)⟩
-  else x ⟨0, a.2 ▸ E.arity_pos a.1⟩
+    E.realize ⟨a.val, fun k => h.choose (Fin.cast a.property k),
+      fun _ _ hkl => h.choose_spec.1 (show Fin.cast a.property _ < Fin.cast a.property _ from hkl)⟩
+  else x ⟨0, a.property ▸ E.arity_pos a.val⟩
 
 
 /-- **Labels realize support terms on the skeleton.** -/

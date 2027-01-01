@@ -29,10 +29,17 @@ theorem origin_acceptance :
     IntervalProgram.strictSign (TemplateProgram.witnessH (0, 0) true) = some (-1 : ℤ) := by
   check_origin_sign
 
+private def witnessSignOK (point : ScaledInterval) (derivative : Bool) : Bool :=
+  decide (IntervalProgram.strictSign (witnessH point derivative) = some (-1))
+
+private theorem witnessSignOK_of_sign (point : ScaledInterval) (derivative : Bool)
+    (accepted : IntervalProgram.strictSign (witnessH point derivative) = some (-1)) :
+    witnessSignOK point derivative = true :=
+  decide_eq_true accepted
+
 /-- The Boolean origin test accepts the checked derivative sign. -/
-theorem origin_boolean_acceptance : TemplateProgram.originOK = true := by
-  unfold TemplateProgram.originOK
-  rw [origin_acceptance]
-  rfl
+theorem origin_boolean_acceptance : TemplateProgram.originOK = true :=
+  -- Convert the sign proof before specializing the evaluator to the closed input.
+  witnessSignOK_of_sign (0, 0) true origin_acceptance
 
 end Hilbert16.Certificate

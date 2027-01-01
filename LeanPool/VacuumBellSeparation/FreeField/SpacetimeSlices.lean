@@ -22,12 +22,12 @@ propagation to time zero.
 namespace VacuumBellSeparation
 
 theorem tsupport_spatialSlice_subset (F : RealTestFunction) (t : ℝ) :
-    tsupport (fun x => F.1 (t, x)) ⊆ (fun x => (t, x)) ⁻¹' tsupport F.1 :=
-  tsupport_comp_subset_preimage F.1 (by fun_prop)
+    tsupport (fun x => F.val (t, x)) ⊆ (fun x => (t, x)) ⁻¹' tsupport F.val :=
+  tsupport_comp_subset_preimage F.val (by fun_prop)
 
 theorem hasCompactSupport_spatialSlice (F : RealTestFunction) (t : ℝ) :
-    HasCompactSupport (fun x => F.1 (t, x)) := by
-  apply (F.2.2.image continuous_snd).of_isClosed_subset (isClosed_tsupport _)
+    HasCompactSupport (fun x => F.val (t, x)) := by
+  apply (F.property.2.image continuous_snd).of_isClosed_subset (isClosed_tsupport _)
   intro x hx
   exact ⟨(t, x), tsupport_spatialSlice_subset F t hx, rfl⟩
 
@@ -35,21 +35,21 @@ theorem hasCompactSupport_spatialSlice (F : RealTestFunction) (t : ℝ) :
 function. -/
 noncomputable def spacetimeSpatialSlice (F : RealTestFunction) (t : ℝ) :
     SpatialTestFunction :=
-  ⟨fun x => F.1 (t, x), F.2.1.comp (contDiff_const.prodMk contDiff_id),
+  ⟨fun x => F.val (t, x), F.property.1.comp (contDiff_const.prodMk contDiff_id),
     hasCompactSupport_spatialSlice F t⟩
 
 @[simp] theorem spacetimeSpatialSlice_apply (F : RealTestFunction) (t : ℝ)
-    (x : EuclideanSpace ℝ (Fin 3)) : (spacetimeSpatialSlice F t).1 x = F.1 (t, x) := rfl
+    (x : EuclideanSpace ℝ (Fin 3)) : (spacetimeSpatialSlice F t).val x = F.val (t, x) := rfl
 
 /-- The same smaller cone controls every actual slice. Adding the center
 to the compact set also handles the identically zero source. -/
 theorem exists_doubleCone_support_margin {R : ℝ} (hR : 0 < R)
     (x₀ : EuclideanSpace ℝ (Fin 3)) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ doubleCone (0, x₀) R) :
+    (hF : tsupport F.val ⊆ doubleCone (0, x₀) R) :
     ∃ r : ℝ, 0 ≤ r ∧ r < R ∧
-      ∀ y ∈ tsupport F.1, |y.1| + ‖y.2 - x₀‖ ≤ r := by
-  let K : Set Spacetime := tsupport F.1 ∪ {(0, x₀)}
-  have hK : IsCompact K := F.2.2.union isCompact_singleton
+      ∀ y ∈ tsupport F.val, |y.1| + ‖y.2 - x₀‖ ≤ r := by
+  let K : Set Spacetime := tsupport F.val ∪ {(0, x₀)}
+  have hK : IsCompact K := F.property.2.union isCompact_singleton
   have hne : K.Nonempty := ⟨(0, x₀), Set.mem_union_right _ rfl⟩
   have hc : Continuous (fun y : Spacetime => |y.1| + ‖y.2 - x₀‖) := by fun_prop
   obtain ⟨y, hy, hmax⟩ := hK.exists_isMaxOn hne hc.continuousOn
@@ -63,8 +63,8 @@ theorem exists_doubleCone_support_margin {R : ℝ} (hR : 0 < R)
 
 theorem tsupport_spacetimeSpatialSlice_subset {r : ℝ}
     (x₀ : EuclideanSpace ℝ (Fin 3)) (F : RealTestFunction)
-    (hF : ∀ y ∈ tsupport F.1, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
-    tsupport (spacetimeSpatialSlice F t).1 ⊆ Metric.closedBall x₀ (r - |t|) := by
+    (hF : ∀ y ∈ tsupport F.val, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
+    tsupport (spacetimeSpatialSlice F t).val ⊆ Metric.closedBall x₀ (r - |t|) := by
   intro x hx
   have h := hF (t, x) (tsupport_spatialSlice_subset F t hx)
   change dist x x₀ ≤ r - |t|
@@ -73,7 +73,7 @@ theorem tsupport_spacetimeSpatialSlice_subset {r : ℝ}
 
 theorem spacetimeSpatialSlice_eq_zero_outside {r : ℝ}
     (x₀ : EuclideanSpace ℝ (Fin 3)) (F : RealTestFunction)
-    (hF : ∀ y ∈ tsupport F.1, |y.1| + ‖y.2 - x₀‖ ≤ r)
+    (hF : ∀ y ∈ tsupport F.val, |y.1| + ‖y.2 - x₀‖ ≤ r)
     {t : ℝ} (ht : r < |t|) : spacetimeSpatialSlice F t = 0 := by
   apply Subtype.ext
   funext x

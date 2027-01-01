@@ -380,7 +380,7 @@ theorem periodizedHomogeneous_compact_weakIdentity (K : ι → ℕ) (D : ℕ)
     (hv : ∀ s ∈ Set.Icc a b, Continuous (v s)) (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ s ∈ Set.Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
@@ -622,9 +622,9 @@ def pointwiseOriginalRemainderPrice (F : ChartedFamily ι h D P Ctx) (K : ι →
     (Ks Kmax : ℕ) (dom : F.Domain) (ν e E ρ CR ζ : ℝ) (v u : ι)
     (α : OriginalSourceIndex F v u) : ℝ :=
   (Real.sqrt (multiplicationDensityBudget (K v)) * CR * (Kmax.factorial : ℝ) ^ 2 * ζ ^ (Ks + 1)) *
-    (E ^ (Ks + 1) * molecularRealPrice ν ρ (K v) (α.2.1.1 - 2)
+    (E ^ (Ks + 1) * molecularRealPrice ν ρ (K v) (α.2.1.val - 2)
       (pointwiseMolecularJet ρ e (K v) (Ks + 1) (fun x : F.Index => dom x.1 x.2)
-        (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.1 α.2.2.1))) *
+        (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.val α.2.2.1))) *
     ‖(F.identity v u α.1).map‖
 
 theorem pointwiseOriginalRemainderPrice_nonneg (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
@@ -633,9 +633,9 @@ theorem pointwiseOriginalRemainderPrice_nonneg (F : ChartedFamily ι h D P Ctx) 
     (v u : ι) (α : OriginalSourceIndex F v u) :
     0 ≤ pointwiseOriginalRemainderPrice F K Ks Kmax dom ν e E ρ CR ζ v u α := by
   unfold pointwiseOriginalRemainderPrice
-  have hM := molecularRealPrice_nonneg ν ρ hν hρ (K v) (α.2.1.1 - 2)
+  have hM := molecularRealPrice_nonneg ν ρ hν hρ (K v) (α.2.1.val - 2)
     (pointwiseMolecularJet ρ e (K v) (Ks + 1) (fun x : F.Index => dom x.1 x.2)
-      (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.1 α.2.2.1))
+      (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.val α.2.2.1))
   positivity
 
 theorem pointwiseOriginalRemainderPrice_sum_envelope_le (F : ChartedFamily ι h D P Ctx)
@@ -662,7 +662,7 @@ theorem pointwiseOriginalRemainderPrice_sum_envelope_le (F : ChartedFamily ι h 
     (pointwiseMolecularRealEnvelope_scaled_sum_le F π K dom ν e E ρ hν hE hρ C J b henv
       v u hb (Ks + 1) hKs) hA
   change Real.sqrt (π u / π v) *
-    (∑ α : OriginalSourceIndex F v u, A * q α.1 α.2.1.1 α.2.2.1 * ‖(F.identity v u α.1).map‖) ≤ _
+    (∑ α : OriginalSourceIndex F v u, A * q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖) ≤ _
   rw [hs]
   convert hh using 1 <;> dsimp only [A, q] <;> ring
 end
@@ -711,7 +711,8 @@ theorem pointwiseOriginalIdentityRemainderPrice_sum_eq (F : ChartedFamily ι h D
         (fun x => F.dimFlux ν e E x.1 x.2 v u γ d I))
   let A := Real.sqrt (multiplicationDensityBudget (K v)) * CR * (Kmax.factorial : ℝ) ^ 2 * ζ ^ (Ks
     + 1)
-  change _ = ∑ α : OriginalSourceIndex F v u, A * q α.1 α.2.1.1 α.2.2.1 * ‖(F.identity v u α.1).map‖
+  change _ = ∑ α : OriginalSourceIndex F v u,
+    A * q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖
   rw [originalConstituent_price_sum_eq F v u q A, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro γ _

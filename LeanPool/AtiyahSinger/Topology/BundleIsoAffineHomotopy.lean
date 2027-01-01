@@ -70,10 +70,10 @@ theorem Iso.exists_affineHomotopy (a b : Iso E F)
     exact continuous_id.prodMk B.continuous_total
   let c₀ : C(TotalSpace Unit E', ℂ) :=
     ⟨fun z ↦ 1 - (z.proj.1 : ℂ), continuous_const.sub
-      (Complex.continuous_ofReal.comp (continuous_subtype_val.comp p.continuous.fst))⟩
+      (Complex.continuous_ofReal.comp (continuous_subtypeVal.comp p.continuous.fst))⟩
   let c₁ : C(TotalSpace Unit E', ℂ) :=
     ⟨fun z ↦ (z.proj.1 : ℂ),
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp p.continuous.fst)⟩
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp p.continuous.fst)⟩
   have hsA := continuous_smul_section ((p : TotalSpace Unit E' → I × X) *ᵖ F')
     c₀ (fun z ↦ A.linearEquiv z.proj z.snd) hA
   have hsB := continuous_smul_section ((p : TotalSpace Unit E' → I × X) *ᵖ F')

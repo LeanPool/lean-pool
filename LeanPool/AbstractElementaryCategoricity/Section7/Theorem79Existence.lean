@@ -93,7 +93,7 @@ theorem infra_79_descent (P : SingleModelData K) {ν l : Cardinal.{u}}
   let d : uIdx ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 U') := seqJoint b' c
   have hd : #(uIdx ⊕ cIdx) < ν := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt hν0 ((Cardinal.lt_aleph0_of_finite uIdx).trans_le hν0) hc
+    exact Cardinal.add_lt_of_lt hν0 ((Cardinal.mk_lt_aleph0 uIdx).trans_le hν0) hc
   let σ : Cardinal.{u} := max ℵ₀ #(uIdx ⊕ cIdx)
   have hσ : ℵ₀ ≤ σ := le_max_left _ _
   have hσν : σ < ν := max_lt (P.aleph0_lt hνC.1) hd
@@ -177,7 +177,7 @@ theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
   obtain ⟨B, ⟨ι⟩⟩ := infra_78_presentation_arrow hν.1 hl.1 hνl.le X
   have hrec : ν ∈ recursionClosedLevels P ℵ₀ := (hν.2.1 ℵ₀ le_rfl hlt).1
   have hrecl : l ∈ recursionClosedLevels P ℵ₀ := (hl.2.1 ℵ₀ le_rfl (hlt.trans hνl)).1
-  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   obtain ⟨qB, eB, hqν, hD, hT⟩ := infra_78_tied_free_lift_mixed P ℵ₀ le_rfl hν.1 hrec
     (Order.succ_le_of_lt hlt) hl.1 hrecl hνl.le ι trivial p hpν hidx
   let q0 : TupleOver K oneVertexShape P.scheme hl.1 B :=
@@ -198,7 +198,7 @@ theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
   obtain ⟨U, f, hf, b, hgal, hiso⟩ :=
     infra_78_marginal_general_level P l hl B q0 ν inferInstance hν0 hνl
   let q : TupleOver K oneVertexShape P.scheme hl.1 B := asTuple f trivial b
-  have hidxν : #p.idx < ν := (Cardinal.lt_aleph0_of_finite p.idx).trans hlt
+  have hidxν : #p.idx < ν := (Cardinal.mk_lt_aleph0 p.idx).trans hlt
   have hq0ν : ν ≤ q0.ν := by
     change ν ≤ qB.ν
     rw [hqν]; exact hνl.le
@@ -271,7 +271,7 @@ theorem infra_79_identify (P : SingleModelData K) {ν l : Cardinal.{u}}
   classical
   have hlt : ℵ₀ < ν := P.aleph0_lt hν.1
   have hrec : ν ∈ recursionClosedLevels P ℵ₀ := (hν.2.1 ℵ₀ le_rfl hlt).1
-  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   obtain ⟨seq, -, -, -, -, htest, hlong, hτν, -⟩ := infra_78_tied_at_mixed P ℵ₀ le_rfl hν.1 hrec
     (Order.succ_le_of_lt hlt) hl hνl ι trivial p hpν hidx ℵ₀ hlt
   let q : TupleOver K oneVertexShape P.scheme hl B := asTuple f trivial bU
@@ -359,7 +359,7 @@ theorem infra_79_existence_at (P : SingleModelData K)
   classical
   obtain ⟨htail, hrp⟩ := h
   have hlt : ℵ₀ < μ := P.aleph0_lt hμ.1.1
-  have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   obtain ⟨host, incl, hincl, val, h12⟩ :=
     infra_612_exists_level_copy p (hidx0.trans hlt.le)
   let p' : TupleOver K oneVertexShape P.scheme hμ.1.1 X := ⟨μ, hμ.1.1, host, incl, hincl,

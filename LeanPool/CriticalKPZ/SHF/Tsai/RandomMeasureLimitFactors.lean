@@ -65,7 +65,7 @@ theorem exists_measure_factor_of_pairing_limits {Ω S : Type*}
     exact (hconv _).congr (fun _ => Filter.EventuallyEq.rfl) hread
   obtain ⟨ψ, hψ, hψAE⟩ := exists_measurable_factor_of_coordinate_limits P X F e he
     (fun i => v (RandomMeasure.countableVagueTest K i)) (fun i n => hv _ n) hconvRead
-  refine ⟨fun x => (ψ x : Measure (Plane × Plane)), measurable_subtype_coe.comp hψ,
+  refine ⟨fun x => (ψ x : Measure (Plane × Plane)), measurable_subtypeVal.comp hψ,
     (fun x => (ψ x).property), ?_⟩
   exact hF.symm.trans (hψAE.fun_comp Subtype.val)
 

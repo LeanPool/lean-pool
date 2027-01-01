@@ -111,7 +111,7 @@ theorem lip_mopt {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connecte
   -- the hopped tuple is a permutation of `τs z`
   have hinj : Function.Injective (Function.update (τs y) k b) := by
     by_contra hni; exact hamp (by rw [amp, slater_of_not_injective _ hni])
-  have hmem : ∀ l, Function.update (τs y) k b l ∈ z.1 := by
+  have hmem : ∀ l, Function.update (τs y) k b l ∈ z.val := by
     intro l; by_contra hnm; exact hamp (amp_of_not_mem z hnm)
   obtain ⟨ρ, hρ⟩ := exists_perm_of_injective z hinj hmem
   have hz : Mopt G c (Function.update (τs y) k b) = mopt G c z := by
@@ -136,10 +136,10 @@ abbrev isOpt (G : SimpleGraph (Fin M)) (c y : Conf M N) (σ : Equiv.Perm (Fin N)
 
 /-- Number of common targets served by themselves. -/
 noncomputable def nfix (c y : Conf M N) (σ : Equiv.Perm (Fin N)) : ℕ :=
-  (Finset.univ.filter (fun l => τs y l ∈ c.1 ∧ τs c (σ.symm l) = τs y l)).card
+  (Finset.univ.filter (fun l => τs y l ∈ c.val ∧ τs c (σ.symm l) = τs y l)).card
 
 theorem exists_opt_fixing {G : SimpleGraph (Fin M)} (hG : G.Connected) (c y : Conf M N) :
-    ∃ σ0, isOpt G c y σ0 ∧ ∀ l, τs y l ∈ c.1 → τs c (σ0.symm l) = τs y l := by
+    ∃ σ0, isOpt G c y σ0 ∧ ∀ l, τs y l ∈ c.val → τs c (σ0.symm l) = τs y l := by
   classical
   set S := Finset.univ.filter (fun σ : Equiv.Perm (Fin N) => isOpt G c y σ)
   have hS : S.Nonempty := by
@@ -194,7 +194,7 @@ theorem exists_opt_fixing {G : SimpleGraph (Fin M)} (hG : G.Connected) (c y : Co
         rw [← hkfix, hl2, hj]
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hkc, by rw [hσ'o k hkl hkl2]; exact hkfix⟩
     · intro hsub
-      have : l ∈ Finset.univ.filter (fun k => τs y k ∈ c.1 ∧ τs c (σ'.symm k) = τs y k) :=
+      have : l ∈ Finset.univ.filter (fun k => τs y k ∈ c.val ∧ τs c (σ'.symm k) = τs y k) :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlc, by rw [hσ'l, hj]⟩
       exact hlne (Finset.mem_filter.mp (hsub this)).2.2
   have := hmax σ' (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hσ'opt⟩)
@@ -202,15 +202,15 @@ theorem exists_opt_fixing {G : SimpleGraph (Fin M)} (hG : G.Connected) (c y : Co
 
 theorem opt_unique_of_through {G : SimpleGraph (Fin M)} (hG : G.Connected) (c y : Conf M N)
     {σ0 σ : Equiv.Perm (Fin N)} (h0 : isOpt G c y σ0)
-    (hfix : ∀ l, τs y l ∈ c.1 → τs c (σ0.symm l) = τs y l) (hσ : isOpt G c y σ)
-    (hthr : ∀ l, τs y l ∉ c.1 →
+    (hfix : ∀ l, τs y l ∈ c.val → τs c (σ0.symm l) = τs y l) (hσ : isOpt G c y σ)
+    (hthr : ∀ l, τs y l ∉ c.val →
       G.dist (τs c (σ.symm l)) (τs c (σ0.symm l)) + G.dist (τs c (σ0.symm l)) (τs y l) =
         G.dist (τs c (σ.symm l)) (τs y l)) : σ = σ0 := by
   -- termwise: cost of σ ≥ cost of σ0, with equality forcing equal starts
   have hterm : ∀ l, G.dist (τs c (σ0.symm l)) (τs y l) + G.dist (τs c (σ.symm l)) (τs c (σ0.symm l))
       ≤ G.dist (τs c (σ.symm l)) (τs y l) := by
     intro l
-    by_cases hl : τs y l ∈ c.1
+    by_cases hl : τs y l ∈ c.val
     · rw [hfix l hl, SimpleGraph.dist_self, zero_add]
     · rw [← hthr l hl]; omega
   have hsum : ∑ l, G.dist (τs c (σ0.symm l)) (τs y l) +

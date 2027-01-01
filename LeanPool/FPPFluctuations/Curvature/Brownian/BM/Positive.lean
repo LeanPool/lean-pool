@@ -69,7 +69,7 @@ theorem bm_positive_comparison (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     exact_mod_cast hn₂
   have ht' : |t| ≤ 5 / 4 := ht.trans (by norm_num)
   have hshape := hgap t ht
-  have hp : |p| < μ.1 (pt2 0 1) := hshape.trans_lt (sub_lt_self _ hε)
+  have hp : |p| < μ.val (pt2 0 1) := hshape.trans_lt (sub_lt_self _ hε)
   obtain ⟨s, hs, _, hdual, _⟩ := dualSlopeCost_hasDerivAt_of_useful F hU P hP μ hμ p hp
   rw [← (hs t).mp rfl] at hdual
   obtain ⟨_, hfInt, hfLo, _⟩ := hflat t ht' n hn 0 n 0 (by rw [sub_zero, abs_of_nonneg hn₀])

@@ -233,12 +233,7 @@ private theorem helper_continuation_310.{u_1, u_2} :
   let Package : PartialEdgeColoring E k → PartialEdgeColoring E k → TreeSequence G e0 →
       TreeSequence G e0 → Finset (Fin k) → Finset (Fin k) → Finset E → Option
       TashkinovExtensionKind → Option V → Option V → Option (Fin k) → Option (Fin k) → Prop :=
-    fun
-      (previousColor
-          currentColor :
-        PartialEdgeColoring E k)
-      (previousTree
-          outputTree :
+    fun (previousColor currentColor : PartialEdgeColoring E k) (previousTree outputTree :
           TreeSequence G e0)
       (storedColors
           currentStoredValue :
@@ -285,11 +280,7 @@ private theorem helper_continuation_310.{u_1, u_2} :
               currentKindValue =
                   some
                       TashkinovExtensionKind.SE ∧
-                currentVertexValue =
-                    some
-                        selectedChoice.vertex ∧
-                  currentOutsideValue =
-                      some
+                currentVertexValue = some selectedChoice.vertex ∧ currentOutsideValue = some
                         selectedChoice.otherEndpoint ∧
                     currentDeltaValue =
                         some selectedChoice.color ∧
@@ -655,8 +646,7 @@ private theorem helper_continuation_615.{u_1, u_2} :
   intro V E _ _ _ G k rounds e0 input data newTree newColoring newStored newConnectingEdges
       newKind newChosenVertex newOutsideVertex newDelta newGamma
   set appended : TashkinovSeriesData G k (rounds + (1 : ℕ)) e0 := TashkinovSeriesDataAppend data
-      newTree newColoring newStored newConnectingEdges newKind
-            newChosenVertex
+      newTree newColoring newStored newConnectingEdges newKind newChosenVertex
           newOutsideVertex newDelta newGamma
   intro i previousProper previousOneUncolored previousClosed previousNotStronglyClosed
       noRevisiting choice seriesAlternativeFails gamma gammaRule secondStable secondStableProper
@@ -668,8 +658,7 @@ private theorem helper_continuation_615.{u_1, u_2} :
       currentDeltaEq currentGammaEq
   set oldRule : PartialEdgeColoring E k → V → Fin k → Prop :=
     ParallelExtensionColor data i.castSucc
-  set newRule : PartialEdgeColoring E k → V → Fin k → Prop :=
-    ParallelExtensionColor
+  set newRule : PartialEdgeColoring E k → V → Fin k → Prop := ParallelExtensionColor
       (TashkinovSeriesDataAppend data newTree newColoring newStored newConnectingEdges newKind
         newChosenVertex newOutsideVertex newDelta newGamma :
         TashkinovSeriesData G k (rounds + 1) e0) i.castSucc.castSucc
@@ -678,123 +667,48 @@ private theorem helper_continuation_615.{u_1, u_2} :
       PartialEdgeColoring E k → TreeSequence G e0 → TreeSequence G e0 → Finset (Fin k) → Finset
       (Fin k) → Finset E → Option TashkinovExtensionKind → Option V → Option V → Option (Fin k) →
       Option (Fin k) → Prop :=
-    fun
-      (rule :
-        PartialEdgeColoring E k →
-          V → Fin k → Prop)
-      (previousColor currentColor :
+    fun (rule : PartialEdgeColoring E k → V → Fin k → Prop) (previousColor currentColor :
         PartialEdgeColoring E k)
-      (previousTree outputTree :
-        TreeSequence G e0)
-      (storedColors
-          currentStoredValue :
-        Finset (Fin k))
+      (previousTree outputTree : TreeSequence G e0)
+      (storedColors currentStoredValue : Finset (Fin k))
       (currentEdgesValue : Finset E)
-      (currentKindValue :
-        Option
-          TashkinovExtensionKind)
-      (currentVertexValue
-          currentOutsideValue :
-        Option V)
-      (currentDeltaValue
-          currentGammaValue :
-        Option (Fin k)) =>
-    ∃
-        (selectedChoice :
-      MaximumDefectiveChoice G e0
-        previousTree storedColors
-        previousColor),
-      (∃
+      (currentKindValue : Option TashkinovExtensionKind)
+      (currentVertexValue currentOutsideValue : Option V)
+      (currentDeltaValue currentGammaValue : Option (Fin k)) =>
+    ∃ (selectedChoice : MaximumDefectiveChoice G e0 previousTree storedColors previousColor), (∃
           (rho :
           PartialEdgeColoring E k),
-          IsProperEdgeColoring G
-              rho ∧
-            IsOneEdgeUncolored rho
-                e0 ∧
-              StableColoring
-                  previousTree
-                  (insert
-                    selectedChoice.color
-                    storedColors)
-                  selectedChoice.selected
-                  rho ∧
-                ¬Disjoint
-                    (MissingColors G
-                      rho
-                      selectedChoice.otherEndpoint)
-                    (TreeMissingColors
+          IsProperEdgeColoring G rho ∧ IsOneEdgeUncolored rho e0 ∧ StableColoring previousTree
+                  (insert selectedChoice.color storedColors) selectedChoice.selected rho ∧
+                ¬Disjoint (MissingColors G rho selectedChoice.otherEndpoint) (TreeMissingColors
                       rho
                       previousTree)) ∧
-        ∃
-            (selectedGamma : Fin k),
-          rule
-              selectedChoice.selected
-              selectedChoice.vertex
+        ∃ (selectedGamma : Fin k), rule selectedChoice.selected selectedChoice.vertex
               selectedGamma ∧
-            ∃ (stableColoring :
-              PartialEdgeColoring E
-                k),
-              IsProperEdgeColoring G
-                  stableColoring ∧
-                IsOneEdgeUncolored
-                    stableColoring
-                    e0 ∧
-                  StableColoring
-                      previousTree
-                      (insert
+            ∃ (stableColoring : PartialEdgeColoring E k), IsProperEdgeColoring G stableColoring ∧
+                IsOneEdgeUncolored stableColoring e0 ∧ StableColoring previousTree (insert
                         selectedChoice.color
                         storedColors)
                       selectedChoice.selected
                       stableColoring ∧
-                    TreeExit
-                        previousTree
-                        stableColoring
-                        selectedGamma
-                        selectedChoice.color
+                    TreeExit previousTree stableColoring selectedGamma selectedChoice.color
                         selectedChoice.vertex ∧
-                      currentColor =
-                          TwoColorComponentSwap
-                            G
-                            stableColoring
-                            selectedGamma
+                      currentColor = TwoColorComponentSwap G stableColoring selectedGamma
                             selectedChoice.color
-                            (Sum.inl
-                              selectedChoice.vertex) ∧
-                        IsProperEdgeColoring
-                            G
-                            currentColor ∧
-                          IsOneEdgeUncolored
-                              currentColor
-                              e0 ∧
-                            currentStoredValue =
-                                {selectedChoice.color,
-                                  selectedGamma} ∧
-                              currentEdgesValue =
-                                  {selectedChoice.edge} ∧
-                                currentKindValue =
-                                    some
+                            (Sum.inl selectedChoice.vertex) ∧
+                        IsProperEdgeColoring G currentColor ∧ IsOneEdgeUncolored currentColor e0 ∧
+                            currentStoredValue = {selectedChoice.color, selectedGamma} ∧
+                              currentEdgesValue = {selectedChoice.edge} ∧ currentKindValue = some
                                       TashkinovExtensionKind.PE ∧
-                                  currentVertexValue =
-                                      some
-                                        selectedChoice.vertex ∧
-                                    currentOutsideValue =
-                                        some
-                                          selectedChoice.otherEndpoint ∧
-                                      currentDeltaValue =
-                                          some
-                                            selectedChoice.color ∧
-                                        currentGammaValue =
-                                            some
-                                              selectedGamma ∧
-                                          TashkinovClosure
+                                  currentVertexValue = some selectedChoice.vertex ∧
+                                    currentOutsideValue = some selectedChoice.otherEndpoint ∧
+                                      currentDeltaValue = some selectedChoice.color ∧
+                                        currentGammaValue = some selectedGamma ∧ TashkinovClosure
                                               currentColor
                                               previousTree
                                               outputTree ∧
-                                            TreeSequenceInitialSegment
-                                                previousTree
-                                                outputTree ∧
-                                              previousTree.length <
-                                                outputTree.length
+                                            TreeSequenceInitialSegment previousTree outputTree ∧
+                                              previousTree.length < outputTree.length
   have oldPackage : Package oldRule (data.coloring i.castSucc)
       (data.coloring i.succ) (data.tree i.succ.castSucc)
       (data.tree i.succ.succ) (TashkinovStoredColors data i.castSucc)

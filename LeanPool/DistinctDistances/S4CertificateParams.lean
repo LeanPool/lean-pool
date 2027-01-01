@@ -23,9 +23,8 @@ points of `caseY`.
 
 namespace Esgk.S4
 
-/-- The grid points. -/
-noncomputable def gridT : LTree ℚ :=
-  s4_qtree% "513167 64000000
+private def gridTData01 : String :=
+  "513167 64000000
 103079 12800000
 207053 25600000
 12997 1600000
@@ -216,8 +215,10 @@ noncomputable def gridT : LTree ℚ :=
 576843 32000000
 579347 32000000
 46549 2560000
-1168777 64000000
-293463 16000000
+1168777 64000000"
+
+private def gridTData02 : String :=
+  "293463 16000000
 294737 16000000
 592033 32000000
 1189207 64000000
@@ -408,8 +409,10 @@ noncomputable def gridT : LTree ℚ :=
 329877 8000000
 1325237 32000000
 133099 3200000
-1336769 32000000
-1342573 32000000
+1336769 32000000"
+
+private def gridTData03 : String :=
+  "1342573 32000000
 1348401 32000000
 84641 2000000
 272027 6400000
@@ -600,8 +603,10 @@ noncomputable def gridT : LTree ℚ :=
 377291 4000000
 1515717 16000000
 1522297 16000000
-764453 8000000
-191943 2000000
+764453 8000000"
+
+private def gridTData04 : String :=
+  "191943 2000000
 1542211 16000000
 774453 8000000
 1555631 16000000
@@ -792,8 +797,10 @@ noncomputable def gridT : LTree ℚ :=
 1726081 8000000
 1732051 8000000
 69343 320000
-1741101 8000000
-87433 400000
+1741101 8000000"
+
+private def gridTData05 : String :=
+  "87433 400000
 439063 2000000
 1763877 8000000
 354307 1600000
@@ -984,8 +991,10 @@ noncomputable def gridT : LTree ℚ :=
 1965641 4000000
 78967 160000
 991373 2000000
-995677 2000000
-1 2
+995677 2000000"
+
+private def gridTData06 : String :=
+  "1 2
 502171 1000000
 504351 1000000
 1013081 2000000
@@ -1176,8 +1185,10 @@ noncomputable def gridT : LTree ℚ :=
 281021 250000
 282241 250000
 566933 500000
-1138789 1000000
-1143733 1000000
+1138789 1000000"
+
+private def gridTData07 : String :=
+  "1143733 1000000
 574349 500000
 576843 500000
 579347 500000
@@ -1309,9 +1320,13 @@ noncomputable def gridT : LTree ℚ :=
 995677 500000
 2 1"
 
-/-- The bands: (threshold, lower edge, upper edge) as grid indices. -/
-noncomputable def bandT : LTree (Nat × Nat × Nat) :=
-  s4_ntree3% "1121 960 969
+/-- The grid points. -/
+noncomputable def gridT : LTree ℚ :=
+  s4_qtree% [gridTData01, gridTData02, gridTData03, gridTData04,
+    gridTData05, gridTData06, gridTData07]
+
+private def bandTData01 : String :=
+  "1121 960 969
 1121 969 977
 1121 977 986
 1121 986 994
@@ -1502,8 +1517,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1131 1178 1181
 1131 1181 1185
 1131 1185 1188
-1131 1188 1192
-1131 1192 1195
+1131 1188 1192"
+
+private def bandTData02 : String :=
+  "1131 1192 1195
 1131 1195 1199
 1131 1199 1202
 1131 1202 1205
@@ -1694,8 +1711,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1146 1049 1055
 1146 1055 1061
 1146 1061 1067
-1146 1067 1073
-1146 1073 1078
+1146 1067 1073"
+
+private def bandTData03 : String :=
+  "1146 1073 1078
 1146 1078 1084
 1146 1084 1090
 1146 1090 1095
@@ -1886,8 +1905,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1156 1243 1246
 1156 1246 1250
 1156 1250 1252
-1156 1252 1255
-1156 1255 1257
+1156 1252 1255"
+
+private def bandTData04 : String :=
+  "1156 1255 1257
 1156 1257 1260
 1156 1260 1262
 1156 1262 1265
@@ -2078,8 +2099,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1168 1187 1190
 1168 1190 1194
 1168 1194 1197
-1168 1197 1200
-1168 1200 1204
+1168 1197 1200"
+
+private def bandTData05 : String :=
+  "1168 1200 1204
 1168 1204 1207
 1168 1207 1210
 1168 1210 1213
@@ -2270,8 +2293,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1180 1131 1135
 1180 1135 1139
 1180 1139 1144
-1180 1144 1148
-1180 1148 1152
+1180 1144 1148"
+
+private def bandTData06 : String :=
+  "1180 1148 1152
 1180 1152 1156
 1180 1156 1160
 1180 1160 1164
@@ -2462,8 +2487,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1192 1085 1091
 1192 1091 1096
 1192 1096 1101
-1192 1101 1106
-1192 1106 1111
+1192 1101 1106"
+
+private def bandTData07 : String :=
+  "1192 1106 1111
 1192 1111 1116
 1192 1116 1121
 1192 1121 1125
@@ -2654,8 +2681,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1204 1067 1073
 1204 1073 1078
 1204 1078 1084
-1204 1084 1090
-1204 1090 1095
+1204 1084 1090"
+
+private def bandTData08 : String :=
+  "1204 1090 1095
 1204 1095 1100
 1204 1100 1105
 1204 1105 1110
@@ -2846,8 +2875,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1216 1078 1083
 1216 1083 1090
 1216 1090 1095
-1216 1095 1100
-1216 1100 1105
+1216 1095 1100"
+
+private def bandTData09 : String :=
+  "1216 1100 1105
 1216 1105 1110
 1216 1110 1115
 1216 1115 1119
@@ -3038,8 +3069,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1226 1113 1118
 1226 1118 1122
 1226 1122 1127
-1226 1127 1131
-1226 1131 1136
+1226 1127 1131"
+
+private def bandTData10 : String :=
+  "1226 1131 1136
 1226 1136 1140
 1226 1140 1144
 1226 1144 1148
@@ -3230,8 +3263,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1235 1162 1166
 1235 1166 1170
 1235 1170 1174
-1235 1174 1177
-1235 1177 1181
+1235 1174 1177"
+
+private def bandTData11 : String :=
+  "1235 1177 1181
 1235 1181 1184
 1235 1184 1188
 1235 1188 1191
@@ -3422,8 +3457,10 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1244 1219 1222
 1244 1222 1225
 1244 1225 1228
-1244 1228 1231
-1244 1231 1234
+1244 1228 1231"
+
+private def bandTData12 : String :=
+  "1244 1231 1234
 1244 1234 1236
 1244 1236 1239
 1244 1239 1242
@@ -3443,6 +3480,12 @@ noncomputable def bandT : LTree (Nat × Nat × Nat) :=
 1244 1276 1278
 1244 1278 1281
 1244 1281 1282"
+
+/-- The bands: (threshold, lower edge, upper edge) as grid indices. -/
+noncomputable def bandT : LTree (Nat × Nat × Nat) :=
+  s4_ntree3% [bandTData01, bandTData02, bandTData03, bandTData04,
+    bandTData05, bandTData06, bandTData07, bandTData08,
+    bandTData09, bandTData10, bandTData11, bandTData12]
 
 /-- The case boundaries `Y₀ = 0 < Y₁ < ⋯ < Y_60 = W`. -/
 noncomputable def caseY : LTree ℚ :=

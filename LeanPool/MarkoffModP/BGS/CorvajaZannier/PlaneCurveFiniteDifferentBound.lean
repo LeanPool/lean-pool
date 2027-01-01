@@ -332,8 +332,8 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply
     (p : HeightOneSpectrum K[X]) :
     finiteExtensionFiniteDifferentDivisorBelow K L hDifferent p =
       ∑ P : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        P.1.inertiaDeg K[X] *
-          multiplicity P.1
+        P.val.inertiaDeg K[X] *
+          multiplicity P.val
             (differentIdeal K[X] (RatFuncFiniteIntegralClosure K L)) := by
   classical
   let e := finitePlaceFiberEquivPrimesOver K L p
@@ -342,7 +342,7 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply
     Fintype.ofEquiv (p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) e.symm
   let P₀ : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) :=
     Classical.choice (Set.nonempty_coe_sort.mpr
-      (Set.nonempty_iff_ne_empty.mpr (by
+      (Set.ne_empty_iff_nonempty.mp (by
         intro hempty
         have hncard := IsDedekindDomain.primesOver_ncard_ne_zero p.asIdeal
           (RatFuncFiniteIntegralClosure K L)
@@ -350,7 +350,7 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply
   let q₀ : FiniteExtensionFinitePlace K L := primeOverHeightOne p P₀
   have hq₀ : HeightOneSpectrum.under K[X] q₀ = p := by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def P₀.1 p.asIdeal).symm
+    exact (Ideal.over_def P₀.val p.asIdeal).symm
   rw [finiteExtensionFiniteDifferentDivisorBelow, show p =
     HeightOneSpectrum.under K[X] q₀ from hq₀.symm,
     Finsupp.mapDomain_apply_eq_sum]
@@ -370,7 +370,7 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply
           HeightOneSpectrum.under K[X] q = p}, D q := by
         apply Finset.sum_subset (Finset.subset_univ _)
         intro q _ hq
-        have hnot : q.1 ∉ D.support := by
+        have hnot : q.val ∉ D.support := by
           intro hmem
           exact hq (Finset.mem_subtype.mpr hmem)
         exact Finsupp.notMem_support_iff.mp hnot
@@ -378,11 +378,11 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply
   apply Fintype.sum_equiv e
   intro q
   rw [finiteExtensionFiniteDifferentResidueWeightedDivisor_apply]
-  change multiplicity q.1.asIdeal
+  change multiplicity q.val.asIdeal
       (differentIdeal K[X] (RatFuncFiniteIntegralClosure K L)) *
-        q.1.asIdeal.inertiaDeg K[X] =
-    q.1.asIdeal.inertiaDeg K[X] *
-      multiplicity q.1.asIdeal
+        q.val.asIdeal.inertiaDeg K[X] =
+    q.val.asIdeal.inertiaDeg K[X] *
+      multiplicity q.val.asIdeal
         (differentIdeal K[X] (RatFuncFiniteIntegralClosure K L))
   ring
 
@@ -523,9 +523,9 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply_le_minpolyDiscr_of_loca
     rw [(ratFuncFiniteIntegralClosureFractionRingEquiv K L).apply_symm_apply]
     exact (ratFuncFiniteIntegralClosureFractionRingEquiv K L).commutes d |>.symm
   have hpoint : ∀ P : p.asIdeal.primesOver B,
-      ((P.1.inertiaDeg K[X] *
-        multiplicity P.1 (differentIdeal K[X] B) : ℕ) : ℤ) ≤
-        (P.1.inertiaDeg K[X] : ℤ) *
+      ((P.val.inertiaDeg K[X] *
+        multiplicity P.val (differentIdeal K[X] B) : ℕ) : ℤ) ≤
+        (P.val.inertiaDeg K[X] : ℤ) *
           finitePlaceOrder (primeOverHeightOne p P)
             ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm dL) := by
     intro P
@@ -535,16 +535,16 @@ theorem finiteExtensionFiniteDifferentDivisorBelow_apply_le_minpolyDiscr_of_loca
     have horder :
         finitePlaceOrder (primeOverHeightOne p P)
             ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm dL) =
-          (multiplicity P.1 (Ideal.span {d}) : ℤ) := by
+          (multiplicity P.val (Ideal.span {d}) : ℤ) := by
       rw [hrepr]
       simpa using finitePlaceOrder_algebraMap_eq_multiplicity
         (primeOverHeightOne p P) d hd
     rw [horder]
-    exact_mod_cast Nat.mul_le_mul_left (P.1.inertiaDeg K[X]) hmul
+    exact_mod_cast Nat.mul_le_mul_left (P.val.inertiaDeg K[X]) hmul
   have hsum :
       (finiteExtensionFiniteDifferentDivisorBelow K L hDifferent p : ℤ) ≤
         ∑ P : p.asIdeal.primesOver B,
-          (P.1.inertiaDeg K[X] : ℤ) *
+          (P.val.inertiaDeg K[X] : ℤ) *
             finitePlaceOrder (primeOverHeightOne p P)
               ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm dL) := by
     rw [finiteExtensionFiniteDifferentDivisorBelow_apply, Nat.cast_sum]

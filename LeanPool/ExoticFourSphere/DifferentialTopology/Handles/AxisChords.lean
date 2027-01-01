@@ -75,7 +75,7 @@ lemma FingerRequest.exists_embedded_path (m : FingerDomain U V R B P T)
           (u.path_mapsTo_domain m (v.apply_zero ▸ l.center_mem) (w.apply_zero ▸ r.center_mem))
  have s : Tendsto restrictToInterval (compactOpenNhds timeInterval q) (compactOpenNhds univ
    (restrictToInterval q)) := compactOpenNhds_pull _
-    (by exact continuous_subtype_val.continuousOn) (fun x _ => x.prop)
+    (by exact continuous_subtypeVal.continuousOn) (fun x _ => x.prop)
  obtain ⟨p, ⟨a, b, k, d'⟩, h, n⟩ := (g.and_eventually
     (t.and (s.eventually (FingerRequest.ForcesCommutation.eventually_forcesCommutation u.imposes
       u.chord m.openInner)))).exists

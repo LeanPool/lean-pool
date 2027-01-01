@@ -147,23 +147,36 @@ omit [Fintype V] in
 private theorem arity_partition [Finite V] (v : R.V) :
     R.diagram.arity v = (U.localAt S A v.val).links * u + Geometry.extLoad R.diagram v := by
   let : Fintype V := Fintype.ofFinite V
-  have he := (board₀).arity v
-  have hl := Geometry.extLoad_spans R.pres v
-  change R.diagram.arity v = ∑ i : B U.spanBits, (T).width rows (v.val, i) at he
-  change Geometry.extLoad R.diagram v = ∑ i : B U.spanBits, (T).borderLen rows (v.val, i) at hl
-  rw [U.partition_width S x y A, ←hl] at he
-  exact he
+  calc
+    _ = ∑ i, (T).width rows (v.val, i) := Geometry.Board.arity (board₀) v
+    _ = (U.localAt S A v.val).links * u + ∑ i, (T).borderLen rows (v.val, i) :=
+      U.partition_width S x y A v.val
+    _ = _ := congrArg ((U.localAt S A v.val).links * u + ·)
+      (Geometry.extLoad_spans R.pres v).symm
+
+open scoped Classical in
+private theorem toll_charge {d e k : ℕ} (outline : Geometry.Outline d e k)
+    (packet exterior : ℕ) (live : outline.live = true) :
+    ((outline.links * packet + exterior : ℕ) : ℝ) + packet =
+      (outline.toll : ℝ) * packet + exterior := by
+  rw [Geometry.Outline.toll, ite_eq_left live]
+  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, add_mul, one_mul]
+  ac_rfl
+
+open scoped Classical in
+private theorem board_term_charge {D : Assembly.Template F} {data : D.format.obj} {a b : Wire}
+    {u : ℕ} (board : Geometry.Board D data a b u) (v : board.realization.V) :
+    board.term.charge v = (board.realization.diagram.arity v : ℝ) + u := rfl
 
 open scoped Classical in
 theorem board_charge (v : R.V) :
     (board₀).term.charge v = ((U.localAt S A v.val).toll : ℝ) * u + Geometry.extLoad R.diagram v
       := by
-  have he := U.arity_partition S x y A hv H R ha v
-  change (R.diagram.arity v : ℝ) + (u : ℝ) = ((U.localAt S A v.val).toll : ℝ) * u
-    + Geometry.extLoad R.diagram v
-  rw [he, Geometry.Outline.toll, ite_eq_left ((ha _).mp v.property)]
-  push_cast
-  ring
+  calc
+    _ = (R.diagram.arity v : ℝ) + u := board_term_charge (board₀) v
+    _ = _ := (congrArg (fun arity : ℕ => (arity : ℝ) + (u : ℝ))
+      (U.arity_partition S x y A hv H R ha v)).trans
+      (toll_charge (U.localAt S A v.val) u (Geometry.extLoad R.diagram v) ((ha _).mp v.property))
 
 open scoped Classical in
 /-- The board support of type `Geometry.Support I (fun i => A (loc i).1 (loc i).2) (fun _ =>
@@ -267,14 +280,10 @@ theorem flagged (v : U.engine.scheme.Vtx) (s t : Coloring.B U.spanBits)
     have hh := congrArg (fun z : U.engine.scheme.Span =>
       (U.engine.scheme.pattern (rows).1 z.1).peer 0 z.2) hx
     exact congrArg Prod.fst (Option.some.inj (h.symm.trans (hh.trans ht)))
-  have hp : y.1 ∈ (tree).adj x.1 := by
-    have hl := ((H).pad u).edges l
-    have eq (i : V) : ((H).pad u).place i = (H).place i := by cases i <;> rfl
-    simp only [Layout.Fanout.linked, eq] at hl
-    unfold x y
-    cases b
-    · exact hl.2
-    · exact (tree).adj_symm hl.2
+  have samePlace (i : V) : ((H).pad u).place i = (H).place i := by cases i <;> rfl
+  have linked : x.2 = y.2 ∧ y.1 ∈ (tree).adj x.1 := by
+    simpa only [x, y, side, Layout.Fanout.linked, samePlace] using ((H).pad u).oriented_edges l b
+  have hp := linked.2
   have ht := (Children.used_column U.slot U.dyadic U.large U.chunks U.degree G B.parents B.steer _
     _ hp).2
   rw [← B.record_header p] at ht
@@ -558,18 +567,31 @@ abbrev admitted : Geometry.Board (U.revised S) (U.overlay S x y A) a b u :=
 local notation "L" => U.admitted S x y A hv H p hd
 
 open scoped Classical in
-theorem admitted_address (i : slots a ⊕ slots b) :
-    ((L).shows.pres.boundary i).val.1.1 = U.destination S A (p.boundary i).val.1.1 :=
-  U.materialize_address S x y A hv p hd i
+private theorem shows_pres_of_board {D : Assembly.Template F} {data : D.format.obj} {a b : Wire}
+    {u : ℕ} (board : Geometry.Board D data a b u) :
+    board.shows.pres = board.realization.pres := rfl
 
 open scoped Classical in
-theorem admitted_retains : Payload.Retains p (L).shows.pres U.split U.outer :=
-  U.materialize_retains S x y A hv p hd
+private theorem term_diagram_of_board {D : Assembly.Template F} {data : D.format.obj} {a b : Wire}
+    {u : ℕ} (board : Geometry.Board D data a b u) :
+    board.term.diagram = board.realization.diagram := rfl
+
+open scoped Classical in
+theorem admitted_address (i : slots a ⊕ slots b) :
+    ((L).shows.pres.boundary i).val.1.1 = U.destination S A (p.boundary i).val.1.1 := by
+  rw [shows_pres_of_board]
+  exact U.materialize_address S x y A hv p hd i
+
+open scoped Classical in
+theorem admitted_retains : Payload.Retains p (L).shows.pres U.split U.outer := by
+  rw [shows_pres_of_board]
+  exact U.materialize_retains S x y A hv p hd
 
 open scoped Classical in
 theorem admitted_fibers (i j : slots a ⊕ slots b) :
-    portEnd (L).term.diagram i = portEnd (L).term.diagram j ↔ portEnd G i = portEnd G j :=
-  U.materialize_fibers S x y A hv p hd i j
+    portEnd (L).term.diagram i = portEnd (L).term.diagram j ↔ portEnd G i = portEnd G j := by
+  rw [term_diagram_of_board]
+  exact U.materialize_fibers S x y A hv p hd i j
 
 end MatrixMultiplicationAllFields.MatrixExponent.Sphere.Print.Printer
 end

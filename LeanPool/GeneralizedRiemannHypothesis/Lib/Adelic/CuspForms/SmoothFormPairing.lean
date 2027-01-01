@@ -30,10 +30,11 @@ open NumberField Matrix Valued
 variable {E n n' : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [Fintype n'] {a : 𝓞 E}
 
 lemma sub_one_mem_span_iff_atPlace {g i j} (hg : g ∈ Kf E n) :
-  (g.1.1 - 1) i j ∈ Ô E ∙ algebraMap _ _ a ↔ ∀ u, a ∈ u.1 → v (((g.atPlace u).1 - 1) i j) ≤
+  (g.val.val - 1) i j ∈ Ô E ∙ algebraMap _ _ a ↔ ∀ u, a ∈ u.asIdeal →
+      v (((g.atPlace u).val - 1) i j) ≤
   u.intValuation a := mem_span_iff_valuation_le.trans (by aesop (add simp mem_Kf))
 
-lemma inf_supportedOn_le_principalLevel {S} (h : ∀ w ∈ S, a ∉ w.1 ∧ a ∉ (star w).1) :
+lemma inf_supportedOn_le_principalLevel {S} (h : ∀ w ∈ S, a ∉ w.asIdeal ∧ a ∉ (star w).asIdeal) :
   Kf .. ⊓ Gf.supportedOn n S ≤ principalLevel n a :=
   fun _ ⟨b, c⟩ ↦ ⟨b, by simp +contextual (disch := grind [star_star])
   [↓← mem_span_singleton_iff_exists_mul, ↓sub_one_mem_span_iff_atPlace b, Gf.mem_supportedOn.1 c]⟩
@@ -52,7 +53,7 @@ def Space.forms := SmoothForm V.embFin (V.weightRep κ.1 κ.2)
 /-- The representation of the finite adelic unitary group on forms of weight κ on V by right
 translation. -/
 @[simps! -fullyApplied apply_apply_coe] def Space.formTranslation :=
-  (rightRegular ..).subrepresentation (V.forms κ) fun a φ h ↦ (smoothFormRep _ _ a ⟨φ, h⟩).2
+  (rightRegular ..).subrepresentation (V.forms κ) fun a φ h ↦ (smoothFormRep _ _ a ⟨φ, h⟩).property
 
 variable {V κ} {σ : ℂ →+* ℂ}
   {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ}
@@ -60,15 +61,15 @@ variable {V κ} {σ : ℂ →+* ℂ}
 
 include hB in
 @[local simp] lemma pairing_mem_smoothInvariants (φ ψ : V.forms κ) :
-    (fun g ↦ B (φ.1 g) (ψ.1 g)) ∈ smoothInvariants V.Γf := by
+    (fun g ↦ B (φ.val g) (ψ.val g)) ∈ smoothInvariants V.Γf := by
   refine ⟨Set.forall_mem_range.2 ?_, ?_⟩
   · intro γ g
-    simp [φ.2.2 γ, ψ.2.2 γ, hB]
-  · have smoothφ : IsOpen ((rightStab φ.1 : Subgroup (Gf E n)) : Set (Gf E n)) := φ.2.1
-    have smoothψ : IsOpen ((rightStab ψ.1 : Subgroup (Gf E n)) : Set (Gf E n)) := ψ.2.1
-    exact (rightStab φ.1 ⊓ rightStab ψ.1).isOpen_mono
+    simp [φ.property.2 γ, ψ.property.2 γ, hB]
+  · have smoothφ : IsOpen ((rightStab φ.val : Subgroup (Gf E n)) : Set (Gf E n)) := φ.property.1
+    have smoothψ : IsOpen ((rightStab ψ.val : Subgroup (Gf E n)) : Set (Gf E n)) := ψ.property.1
+    exact (rightStab φ.val ⊓ rightStab ψ.val).isOpen_mono
       (fun k hk g ↦ by
-        change B (φ.1 (g * k)) (ψ.1 (g * k)) = _
+        change B (φ.val (g * k)) (ψ.val (g * k)) = _
         rw [hk.1 g, hk.2 g])
       (smoothφ.inter smoothψ)
 

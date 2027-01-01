@@ -2082,9 +2082,7 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
           z.im - z.re ≤ 2 * (k : Int) + 1} := by
 -- BODY
   classical
-  have staircaseBetween (z : GaussianInt) (h : Bool) (s : Int)
-      (hs : s = 1 ∨ s = -1) (N : Nat) (hN : 0 < N) := DiamondPathComparison.staircaseBetween z
-          h s hs N hN
+  have staircaseBetween := DiamondPathComparison.staircaseBetween
   have imagePath {V : Set GaussianInt} {E : Set (Finset GaussianInt)}
       {x y : GaussianInt} (f : GaussianInt → GaussianInt)
       (hf : Function.Injective f)
@@ -2102,7 +2100,7 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
     (Or.inl rfl) N hN
   have qinj := DiamondPathComparison.qinj
   have qImagePath := imagePath GaussianQuarterTurn qinj (DiamondPathComparison.qstep) qbase
-  have qenum (j : Nat) := DiamondPathComparison.qenum k j
+  have qenum := DiamondPathComparison.qenum k
   let dV : Set GaussianInt := {z | 1 ≤ z.re ∧ z.re ≤ k ∧
     2 * (k : Int) ≤ z.re + z.im ∧ z.re + z.im ≤ 2 * (k : Int) + 1}
   let dP : Nat → GaussianInt := fun j =>
@@ -2141,16 +2139,11 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
   let F : GaussianInt → GaussianInt := fun z => Q z + c
   let Fc : GaussianInt → GaussianInt := fun z => Q z - 1 + c
   have F_inj := DiamondPathComparison.F_inj qinj c
-  have translateCells (T : ProtoTile) (u v : GaussianInt) :
-      (TileTranslation T (u + v)).cells =
-        (TileTranslation (TileTranslation T u) v).cells := DiamondPathComparison.translateCells T
-            u v
-  have quarterCells (d : GaussianInt) := DiamondPathComparison.quarterCells k c hcCells hcEq
-      translateCells d
+  have translateCells := DiamondPathComparison.translateCells
+  have quarterCells := DiamondPathComparison.quarterCells k c hcCells hcEq translateCells
   have quarterCellMap (d : GaussianInt) :
-      (TileTranslation D (Q d)).cells =
-        ((TileTranslation D d).cells.image Fc) := DiamondPathComparison.quarterCellMap k c
-            quarterCells d
+      (TileTranslation D (Q d)).cells = (TileTranslation D d).cells.image Fc :=
+    DiamondPathComparison.quarterCellMap k c quarterCells d
   have edgeCellsEq {A B : ProtoTile} (hab : A.cells = B.cells) :=
       DiamondPathComparison.edgeCellsEq (A := A) (B := B) hab
   have vertexCellsEq {A B : ProtoTile} (hab : A.cells = B.cells)
@@ -2159,8 +2152,7 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
   have quarterVerticesAt (d : GaussianInt) := DiamondPathComparison.quarterVerticesAt k c
       quarterCells vertexCellsEq (DiamondPathComparison.quarterTranslatedDne k c quarterCells
           (DiamondPathComparison.translatedDne k hDne)) d
-  have quarterEdgesAt (d : GaussianInt) := DiamondPathComparison.quarterEdgesAt k c quarterCells
-      edgeCellsEq d
+  have quarterEdgesAt := DiamondPathComparison.quarterEdgesAt k c quarterCells edgeCellsEq
   have dShift := DiamondPathComparison.dShift k
   let Qinv : GaussianInt → GaussianInt := fun z => ⟨z.im, -z.re⟩
   let G : GaussianInt → GaussianInt := fun z =>
@@ -2180,12 +2172,8 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
   have G_inj := DiamondPathComparison.G_inj k c FG
   have inverseVerticesAt (d : GaussianInt) := DiamondPathComparison.inverseVerticesAt k c
       quarterVerticesAt qInvLeft GF d
-  have inverseEdgesAt (d : GaussianInt) := DiamondPathComparison.inverseEdgesAt k c
-      quarterEdgesAt qInvLeft GF d
-  have inverseCellAt (d : GaussianInt) :
-      (TileTranslation D (Qinv d)).cells =
-        ((TileTranslation D d).cells.image Gc) := DiamondPathComparison.inverseCellAt k c
-            quarterCellMap qInvLeft GcFc d
+  have inverseEdgesAt := DiamondPathComparison.inverseEdgesAt k c quarterEdgesAt qInvLeft GF
+  have inverseCellAt := DiamondPathComparison.inverseCellAt k c quarterCellMap qInvLeft GcFc
   have qInvZero : Qinv 0 = 0 := by
     apply Zsqrtd.ext <;> simp [Qinv]
   have inverseVerticesZero := DiamondPathComparison.inverseVerticesZero k dzeroD
@@ -2214,7 +2202,7 @@ theorem P5290T1EqualDiamondPaths (k : Nat) (hk : 0 < k)
   have iaTurn : Qinv ia = ⟨-(k : Int), -(k : Int) - 1⟩ := by
     apply Zsqrtd.ext <;> simp [Qinv, ia]; ring
   let shift : GaussianInt := ⟨-(k : Int) - 1, (k : Int)⟩
-  have translateInj (u : GaussianInt) := DiamondPathComparison.translateInj u
+  have translateInj := DiamondPathComparison.translateInj
   have shiftCellsOne := DiamondPathComparison.shiftCellsOne k
   have hsum : ia + shift = 0 := by
     apply Zsqrtd.ext <;> simp [ia, shift]

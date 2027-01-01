@@ -410,7 +410,7 @@ theorem tangentCohomologyFiberClass_locally_compatible
       n z hgen hprev).surjective 1
   let p : C(BundleTotalOver n T U, E) :=
     ⟨fun w ↦ (t w.val).2,
-      (t.continuousOn.comp_continuous continuous_subtype_val
+      (t.continuousOn.comp_continuous continuous_subtypeVal
         (fun w ↦ t.mem_source.mpr (hUe w.property))).snd⟩
   have hp : Set.MapsTo p (bundleNonzeroOver n T U) {v : E | v ≠ 0} := by
     intro w hw heq

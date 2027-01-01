@@ -31,7 +31,7 @@ namespace Kripke
 /-- Imported declaration from the Incompleteness formalization. -/
 abbrev canonicalFrame (𝓢 : S) [Entailment.Consistent 𝓢] [Entailment.K 𝓢] : Kripke.Frame where
   World := MaximalConsistentSet 𝓢
-  Rel X Y := □''⁻¹X.1 ⊆ Y.1
+  Rel X Y := □''⁻¹X.val ⊆ Y.val
 
 namespace canonicalFrame
 
@@ -39,7 +39,7 @@ variable {Ω₁ Ω₂ : (canonicalFrame 𝓢).World}
 
 @[simp] lemma rel_def_box : Ω₁ ≺ Ω₂ ↔ ∀ {φ}, □φ ∈ Ω₁ → φ ∈ Ω₂ := Iff.rfl
 
-lemma multirel_def_multibox : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, □^[n]φ ∈ Ω₁.1 → φ ∈ Ω₂.1 := by
+lemma multirel_def_multibox : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, □^[n]φ ∈ Ω₁.val → φ ∈ Ω₂.val := by
   induction n generalizing Ω₁ Ω₂ with
   | zero =>
     simp_all only [Rel.iterate.iff_zero, Function.iterate_zero, id_eq];
@@ -55,11 +55,11 @@ lemma multirel_def_multibox : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, □^[n]φ ∈ Ω
       apply ih.mp R₃₂ <| rel_def_box.mp R₁₃ (by
         simp only [Function.iterate_succ_apply'] at hp; exact hp);
     · intro h;
-      obtain ⟨Ω, hΩ⟩ := lindenbaum (𝓢 := 𝓢) (T := (□''⁻¹Ω₁.1 ∪ ◇''^[n]Ω₂.1)) <| by
+      obtain ⟨Ω, hΩ⟩ := lindenbaum (𝓢 := 𝓢) (T := (□''⁻¹Ω₁.val ∪ ◇''^[n]Ω₂.val)) <| by
         apply FormulaSet.intro_union_consistent;
         rintro Γ Δ ⟨hΓ, hΔ⟩ hC;
         replace hΓ : ∀ φ ∈ Γ, □φ ∈ Ω₁ := fun φ hpp => hΓ φ hpp;
-        have dΓconj : Ω₁.1 *⊢[𝓢]! □⋀Γ := membership_iff.mp <| iff_mem_box_conj.mpr hΓ;
+        have dΓconj : Ω₁.val *⊢[𝓢]! □⋀Γ := membership_iff.mp <| iff_mem_box_conj.mpr hΓ;
         have hΔ₂ : ∀ φ ∈ ◇'⁻¹^[n]Δ, φ ∈ Ω₂ := by
           intro φ hp;
           exact Set.iff_mem_multidia.mp <| hΔ (◇^[n]φ) (by simpa using hp);
@@ -91,13 +91,13 @@ lemma multirel_def_multibox : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, □^[n]φ ∈ Ω
         apply hΩ;
         simp_all;
 
-lemma multirel_def_multibox' : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, φ ∈ (□''⁻¹^[n]Ω₁.1) → φ ∈ Ω₂.1 :=
+lemma multirel_def_multibox' : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, φ ∈ (□''⁻¹^[n]Ω₁.val) → φ ∈ Ω₂.val :=
   multirel_def_multibox
 
-lemma multirel_def_multidia : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, (φ ∈ Ω₂.1 → ◇^[n]φ ∈ Ω₁.1) :=
+lemma multirel_def_multidia : Ω₁ ≺^[n] Ω₂ ↔ ∀ {φ}, (φ ∈ Ω₂.val → ◇^[n]φ ∈ Ω₁.val) :=
   Iff.trans multirel_def_multibox multibox_multidia
 
-lemma rel_def_dia : Ω₁ ≺ Ω₂ ↔ ∀ {φ}, φ ∈ Ω₂.1 → ◇φ ∈ Ω₁.1 := by
+lemma rel_def_dia : Ω₁ ≺ Ω₂ ↔ ∀ {φ}, φ ∈ Ω₂.val → ◇φ ∈ Ω₁.val := by
   rw [rel_def_box]
   have h := multibox_multidia (n := 1) (Ω₁ := Ω₁) (Ω₂ := Ω₂)
   simp only [Function.iterate_one] at h
@@ -109,7 +109,7 @@ end canonicalFrame
 /-- Imported declaration from the Incompleteness formalization. -/
 abbrev canonicalModel (𝓢 : S) [Entailment.Consistent 𝓢] [Entailment.K 𝓢] : Model where
   toFrame := canonicalFrame 𝓢
-  Val Ω a := (atom a) ∈ Ω.1
+  Val Ω a := (atom a) ∈ Ω.val
 
 @[reducible]
 instance : Semantics (Formula ℕ) (canonicalModel 𝓢).World :=
@@ -120,7 +120,7 @@ section «lp_section_1»
 
 variable {φ ψ : Formula ℕ}
 
-lemma truthlemma : ∀ {Ω : (canonicalModel 𝓢).World}, Ω ⊧ φ ↔ (φ ∈ Ω.1) := by
+lemma truthlemma : ∀ {Ω : (canonicalModel 𝓢).World}, Ω ⊧ φ ↔ (φ ∈ Ω.val) := by
   induction φ using Formula.rec' with
   | hatom => simp_all [Semantics.Realize, Kripke.Satisfies];
   | hfalsum =>
@@ -165,7 +165,7 @@ lemma iff_valid_on_canonicalModel_deducible : (canonicalModel 𝓢) ⊧ φ ↔ �
     use Ω;
     exact truthlemma.not.mpr <| iff_mem_neg.mp (by tauto_set);
   · intro h Ω;
-    suffices φ ∈ Ω.1 by exact truthlemma.mpr this;
+    suffices φ ∈ Ω.val by exact truthlemma.mpr this;
     by_contra hC;
     obtain ⟨Γ, hΓ₁, hΓ₂⟩ := FormulaSet.iff_insert_inconsistent.mp <| (Ω.maximal' hC);
     have : Γ ⊢[𝓢]! ⊥ := FiniteContext.provable_iff.mpr <| and_imply_iff_imply_imply'!.mp hΓ₂ ⨀ h;

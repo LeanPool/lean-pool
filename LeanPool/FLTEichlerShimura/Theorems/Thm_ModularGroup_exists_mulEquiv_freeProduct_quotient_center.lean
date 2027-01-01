@@ -74,7 +74,7 @@ namespace ModularCurve
 namespace ModularGroupPingPong
 
 theorem det_entries (γ : SL(2, ℤ)) : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-  have h := γ.2
+  have h := γ.property
   rw [Matrix.det_fin_two] at h
   exact h
 
@@ -197,9 +197,9 @@ theorem moebius_one (x : ℝ) : moebius 1 x = x := by
   rw [one_mul, add_zero, zero_mul, zero_add, div_one]
 
 noncomputable scoped instance : MulAction SL(2, ℤ) IrrationalPt where
-  smul γ x := ⟨moebius γ (x : ℝ), irrational_moebius γ x.2⟩
+  smul γ x := ⟨moebius γ (x : ℝ), irrational_moebius γ x.property⟩
   one_smul x := IrrationalPt.ext (moebius_one (x : ℝ))
-  mul_smul A B x := IrrationalPt.ext (moebius_mul A B x.2)
+  mul_smul A B x := IrrationalPt.ext (moebius_mul A B x.property)
 
 theorem smul_coe (γ : SL(2, ℤ)) (x : IrrationalPt) :
     ((γ • x : IrrationalPt) : ℝ) = moebius γ (x : ℝ) := rfl

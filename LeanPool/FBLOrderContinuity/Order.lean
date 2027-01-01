@@ -176,11 +176,11 @@ private theorem weakDual_neighborhood_finite (φ : WeakDual ℝ E)
       ∀ ψ : WeakDual ℝ E, (∀ x ∈ s, |ψ x - φ x| < δ) → ψ ∈ U := by
   classical
   have hEmb : Topology.IsEmbedding (fun θ : WeakDual ℝ E => (θ : E → ℝ)) :=
-    WeakBilin.isEmbedding (by
+    LinearMap.IsWeak.isEmbedding (B := WeakDual.pairing ℝ E) (by
       intro a b hab
       apply ContinuousLinearMap.ext
       intro x
-      simpa only [topDualPairing_apply] using congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
+      exact congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
   rw [hEmb.isInducing.nhds_eq_comap φ] at hU
   obtain ⟨V, hV, hVU⟩ := Filter.mem_comap.mp hU
   rw [nhds_pi] at hV
@@ -210,7 +210,7 @@ private theorem positive_free_certificate (p : Exponent) (f : Free p E) (hf : 0 
     dsimp [a]
     rw [one_div_mul_eq_div, div_le_iff₀ (by positivity)]
     linarith
-  have hφ : 0 < f φ := by rw [show f φ = a * f θ from f.1.2.1 a ha.le θ]; positivity
+  have hφ : 0 < f φ := by rw [show f φ = a * f θ from f.val.property.1 a ha.le θ]; positivity
   have hev : {ψ : WeakDual ℝ E | 0 < f ψ.toStrongDual} ∈
       𝓝[{ψ | ‖ψ.toStrongDual‖ ≤ 1}] (StrongDual.toWeakDual φ) :=
     (weakStar_continuous_bounded p f 1 _ (by change ‖φ‖ ≤ 1; linarith)).preimage_mem_nhdsWithin
@@ -291,7 +291,7 @@ theorem disjoint_positive_countable (p : Exponent) (A : Set (Free p E))
   have hfinite (n m k : ℕ) : (B n m k).Finite := by
     by_contra hfin
     let a := Set.Infinite.natEmbedding (B n m k) hfin
-    choose φ x hφ hx hcert using (fun i => (a i).2.2)
+    choose φ x hφ hx hcert using (fun i => (a i).property.2)
     obtain ⟨i, j, l, hij, hjl, hrow, hcol⟩ := bounded_matrix_triple
       (fun i j t => φ j (x i t)) (Nat.cast_nonneg m)
       (fun i j t => ((φ j).le_opNorm (x i t)).trans (by
@@ -305,23 +305,23 @@ theorem disjoint_positive_countable (p : Exponent) (A : Set (Free p E))
         (add_le_add (norm_sub_le (φ i) (φ j)) le_rfl)
       dsimp [ψ]
       linarith [hφ i, hφ j, hφ l]
-    have hi : 0 < (a i).1 ψ := hcert i ψ hψ (fun t => by
+    have hi : 0 < (a i).val ψ := hcert i ψ hψ (fun t => by
       have heq : ψ (x i t) - φ i (x i t) = -(φ j (x i t) - φ l (x i t)) := by
         simp only [ψ, sub_apply, add_apply]
         ring
       rw [heq, abs_neg]
       exact hrow t)
-    have hl : 0 < (a l).1 ψ := hcert l ψ hψ (fun t => by
+    have hl : 0 < (a l).val ψ := hcert l ψ hψ (fun t => by
       have heq : ψ (x l t) - φ l (x l t) = φ i (x l t) - φ j (x l t) := by
         simp only [ψ, sub_apply, add_apply]
         ring
       rw [heq]
       exact hcol t)
-    have hne : (a i).1 ≠ (a l).1 := fun he => (ne_of_lt (hij.trans hjl))
+    have hne : (a i).val ≠ (a l).val := fun he => (ne_of_lt (hij.trans hjl))
       (a.injective (Subtype.ext he))
     have hzero := congrArg (fun f : Free p E => f ψ)
-      (hdisj (a i).2.1 (a l).2.1 hne)
-    change min ((a i).1 ψ) ((a l).1 ψ) = 0 at hzero
+      (hdisj (a i).property.1 (a l).property.1 hne)
+    change min ((a i).val ψ) ((a l).val ψ) = 0 at hzero
     exact (lt_min hi hl).ne' hzero
   apply (Set.countable_iUnion fun n => Set.countable_iUnion fun m =>
     Set.countable_iUnion fun k => (hfinite n m k).countable).mono
@@ -348,7 +348,7 @@ private theorem countable_disjoint_detection (p : Exponent)
       · exact (hchain hs).2 hfs (hts hgt) hne)
   have hDc := disjoint_positive_countable p D (fun f hf => (hD.1 hf).1) hD.2
   let := hDc.to_subtype
-  choose v hv hle using (fun y : D => (hD.1 y.2).2)
+  choose v hv hle using (fun y : D => (hD.1 y.property).2)
   refine ⟨Set.range v, ?_, Set.countable_range v, ?_⟩
   · rintro _ ⟨y, rfl⟩
     exact hv y
@@ -380,14 +380,15 @@ private theorem countable_lower_approximation (p : Exponent)
   obtain ⟨D, hDC, hDc, hdet⟩ := countable_disjoint_detection p C
     (by rintro _ ⟨u, _, rfl⟩; exact posPart_nonneg _)
   let := hDc.to_subtype
-  choose v hv hveq using (fun d : D => hDC d.2)
+  choose v hv hveq using (fun d : D => hDC d.property)
   refine ⟨Set.range v, ?_, Set.countable_range v, ?_⟩
   · rintro _ ⟨d, rfl⟩
     exact hv d
   · intro b hb hbB
     let g := (r • a - b)⁺ ⊓ ((1 - r) • a)
-    have hg : 0 ≤ g := le_inf (posPart_nonneg _) (smul_nonneg (by linarith) ha)
-    have hgd (d : D) : g ⊓ d.1 = 0 := by
+    have h1r : 0 < 1 - r := sub_pos.mpr hr1
+    have hg : 0 ≤ g := le_inf (posPart_nonneg _) (smul_nonneg h1r.le ha)
+    have hgd (d : D) : g ⊓ d.val = 0 := by
       rw [← hveq d]
       apply le_antisymm _ (le_inf hg (posPart_nonneg _))
       have hbound := inf_le_inf (show g ≤ (r • a - b)⁺ from inf_le_left)
@@ -399,11 +400,11 @@ private theorem countable_lower_approximation (p : Exponent)
       hdet g hg (fun d hd => hgd ⟨d, hd⟩) _ ⟨u, hu, rfl⟩
     have hupper : a - g ∈ upperBounds A := by
       intro u hu
-      apply (free_le_iff p _ _).mpr
+      apply (free_le_iff p (E := E) _ _).mpr
       intro φ
-      have hua := (free_le_iff p _ _).mp (hA.1 hu) φ
-      have hgφ := (free_le_iff p _ _).mp hg φ
-      have hgbound := (free_le_iff p _ _).mp (show g ≤ (1 - r) • a from inf_le_right) φ
+      have hua := (free_le_iff p (E := E) _ _).mp (hA.1 hu) φ
+      have hgφ := (free_le_iff p (E := E) _ _).mp hg φ
+      have hgbound := (free_le_iff p (E := E) _ _).mp (show g ≤ (1 - r) • a from inf_le_right) φ
       have hz := congrArg (fun f : Free p E => f φ) (hgu u hu)
       change min (g φ) (max (u φ - r * a φ) 0) = 0 at hz
       change g φ ≤ (1 - r) * a φ at hgbound
@@ -413,23 +414,22 @@ private theorem countable_lower_approximation (p : Exponent)
       have hgp : 0 < g φ := lt_of_le_of_ne hgφ (Ne.symm hzero)
       have hur : u φ ≤ r * a φ := by
         by_contra! hlt
-        exact (lt_min hgp (lt_max_of_lt_left (by linarith))).ne' hz
-      nlinarith
-    have hgzero : g ≤ 0 := by
-      have h := hA.2 hupper
-      exact sub_nonpos.mp (by simpa using sub_le_sub_left h a)
-    apply (free_le_iff p _ _).mpr
+        exact (lt_min hgp (lt_max_of_lt_left (sub_pos.mpr hlt))).ne' hz
+      calc
+        u φ ≤ r * a φ := hur
+        _ = a φ - (1 - r) * a φ := by rw [sub_mul, one_mul, sub_sub_cancel]
+        _ ≤ a φ - g φ := sub_le_sub_left hgbound _
+    have hgzero : g ≤ 0 := (le_sub_self_iff _).mp (hA.2 hupper)
+    apply (free_le_iff p (E := E) _ _).mpr
     intro φ
-    have hgz := (free_le_iff p _ _).mp hgzero φ
-    have haφ := (free_le_iff p _ _).mp ha φ
-    have hbφ := (free_le_iff p _ _).mp hb φ
-    change 0 ≤ a φ at haφ
+    have hgz := (free_le_iff p (E := E) _ _).mp hgzero φ
+    have hbφ := (free_le_iff p (E := E) _ _).mp hb φ
     change 0 ≤ b φ at hbφ
     change r * a φ ≤ b φ
     change min (max (r * a φ - b φ) 0) ((1 - r) * a φ) ≤ 0 at hgz
     by_contra! hlt
-    have hap : 0 < a φ := by nlinarith
-    exact (lt_min (lt_max_of_lt_left (by linarith)) (mul_pos (by linarith) hap)).not_ge hgz
+    have hap : 0 < a φ := pos_of_mul_pos_right (hbφ.trans_lt hlt) hr
+    exact (lt_min (lt_max_of_lt_left (sub_pos.mpr hlt)) (mul_pos h1r hap)).not_ge hgz
 
 private theorem countable_lub_positive (p : Exponent)
     (A : Set (Free p E)) (a : Free p E) (hA : IsLUB A a) (hne : A.Nonempty)
@@ -489,7 +489,7 @@ theorem csp (p : Exponent) : CountableSupProperty (Free p E) := by
     obtain ⟨D, hDP, hDc, hDlub⟩ := countable_lub_positive p P (a - a₀) hPlub
       ⟨a₀ ⊔ a₀ - a₀, a₀, ha₀, rfl⟩ hPpos
     let := hDc.to_subtype
-    choose v hv hveq using (fun d : D => hDP d.2)
+    choose v hv hveq using (fun d : D => hDP d.property)
     refine ⟨insert a₀ (Set.range v), ?_, (Set.countable_range v).insert a₀, ⟨?_, ?_⟩⟩
     · rintro u (rfl | ⟨d, rfl⟩)
       · exact ha₀
@@ -501,8 +501,10 @@ theorem csp (p : Exponent) : CountableSupProperty (Free p E) := by
       have hbase : a₀ ≤ b := hb (Set.mem_insert _ _)
       have hDupper : b - a₀ ∈ upperBounds D := by
         intro d hd
-        exact (hveq ⟨d, hd⟩).symm.trans_le (sub_le_sub_right
-          (sup_le (hb (Set.mem_insert_of_mem _ (Set.mem_range_self ⟨d, hd⟩))) hbase) a₀)
+        let index : D := ⟨d, hd⟩
+        have hvb : v index ≤ b := hb (Set.mem_insert_of_mem _ (Set.mem_range_self index))
+        have hvab : v index ⊔ a₀ ≤ b := sup_le hvb hbase
+        exact (hveq index).symm.trans_le (sub_le_sub_right hvab a₀)
       exact (sub_le_sub_iff_right a₀).mp (hDlub.2 hDupper)
   · exact ⟨A, Set.Subset.rfl, (Set.not_nonempty_iff_eq_empty.mp hne) ▸ Set.countable_empty, hA⟩
 
@@ -516,11 +518,15 @@ theorem sigma_order_continuity (p : Exponent)
 
 private theorem positive_fvl_approximation (p : Exponent) (f : Free p F) (hf : 0 ≤ f)
     {ε : ℝ} (hε : 0 < ε) : ∃ g : FVL F, 0 ≤ g ∧ ‖ofFVL p (E := F) g - f‖ < ε := by
-  obtain ⟨g, hg⟩ := (denseRange_ofFVL p).exists_dist_lt f hε
+  obtain ⟨g, hg⟩ := denseRange_exists_norm_sub_lt (denseRange_ofFVL p (E := F)) f hε
   refine ⟨g ⊔ 0, le_sup_right, ?_⟩
-  rw [SupHomClass.map_sup, map_zero, ← sup_eq_left.mpr hf]
-  exact (norm_sup_sub_sup_le_norm _ _ _).trans_lt
-    (by simpa only [dist_eq_norm, norm_sub_rev] using hg)
+  let e := ofFVL p (E := F)
+  have he : e (g ⊔ 0) = e g ⊔ 0 := (e.map_sup' g 0).trans (congrArg (e g ⊔ ·) (map_zero e))
+  calc
+    ‖e (g ⊔ 0) - f‖ = ‖(e g ⊔ 0) - (f ⊔ 0)‖ :=
+      congrArg₂ (fun x y : Free p F => ‖x - y‖) he (sup_eq_left.mpr hf).symm
+    _ ≤ ‖e g - f‖ := norm_sup_sub_sup_le_norm _ _ _
+    _ < ε := hg
 
 private theorem fvl_minima_decreases (p : Exponent) (h : ℕ → Free p F)
     (hh : DecreasesToZero h) (g : ℕ → FVL F) (hgpos : ∀ n, 0 ≤ g n)
@@ -569,8 +575,9 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     let C := ‖S.toContinuousLinearMap‖
     have hC : 0 ≤ C := norm_nonneg _
     let c (n : ℕ) : ℝ := ‖v‖ / (4 * (1 + C)) * (1 / 2 : ℝ) ^ n
+    have hC1 : 0 < 1 + C := add_pos_of_pos_of_nonneg zero_lt_one hC
     have hc (n : ℕ) : 0 < c n :=
-      mul_pos (div_pos hvnorm (mul_pos (by norm_num) (by linarith))) (pow_pos (by norm_num) n)
+      mul_pos (div_pos hvnorm (mul_pos (by norm_num) hC1)) (pow_pos one_half_pos n)
     choose g hgpos hgerr using (fun n => positive_fvl_approximation p (h n)
       (hh.2.1 ⟨n, rfl⟩) (hc n))
     have hcsum : Summable c := summable_geometric_two.mul_left _
@@ -597,8 +604,11 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
         ring
       exact (heq ▸ summable_geometric_two.hasSum.mul_left (‖v‖ / (4 * (1 + C)))).mul_left C
     have henorm : ‖e‖ < ‖v‖ := (tsum_of_norm_bounded hsum hzc).trans_lt (by
-      rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
-      nlinarith)
+      rw [← mul_div_assoc, div_lt_iff₀ (mul_pos zero_lt_two hC1)]
+      rw [mul_comm ‖v‖]
+      exact mul_lt_mul_of_pos_right
+        ((lt_add_of_pos_left C zero_lt_one).trans_le (le_mul_of_one_le_left hC1.le one_le_two))
+        hvnorm)
     have hvg (n : ℕ) : v - e ≤ S (embed (g n)) := by
       have hz : S (h n) - S (embed (g n)) ≤ z n := by
         simpa only [z, map_sub, neg_sub] using neg_le_abs (S (embed (g n) - h n))
@@ -700,7 +710,7 @@ def restrictOperator (T : F →L[ℝ] E) (M : Submodule ℝ F) (N : Submodule �
   toFun x := ⟨T x, h x⟩
   map_add' x y := Subtype.ext (map_add T (x : F) (y : F))
   map_smul' r x := Subtype.ext (map_smul T r (x : F))
-  cont := (T.continuous.comp continuous_subtype_val).subtype_mk h
+  cont := (T.continuous.comp continuous_subtypeVal).subtype_mk h
 
 /-- A countable set can be closed under a countable family of finitary operations. -/
 private theorem countable_finitary_hull {X : Type*} {I : ℕ → Type*}
@@ -790,7 +800,7 @@ def idealBidualEval (M : Submodule ℝ E) : M →ₗ[ℝ] WeakDual ℝ (Dual M) 
 
 private theorem idealBidualEval_norm (M : Submodule ℝ E) (x : M) :
     ‖(idealBidualEval M x).toStrongDual‖ = ‖x‖ :=
-  (NormedSpace.inclusionInDoubleDualLi ℝ).norm_map x
+  (NormedSpace.inclusionInDoubleDualLi ℝ (E := M)).norm_map x
 
 private theorem HasNormWitnesses.finite_model {B : Set E} (hB : HasNormWitnesses B)
     (M : Submodule ℝ E) (hBM : B ⊆ M)
@@ -798,19 +808,21 @@ private theorem HasNormWitnesses.finite_model {B : Set E} (hB : HasNormWitnesses
     ∃ R : E → WeakDual ℝ (Dual M),
       (∀ x, ‖(R x).toStrongDual‖ ≤ ‖x‖ + 1) ∧
       ∀ j ∈ s,
-        ‖(j.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨j.2, hBM j.2.2⟩).toStrongDual‖ <
-          ‖j.1.sum (fun x q => (q : ℝ) • x) - j.2.1‖ + ε := by
+        ‖(j.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨j.2,
+            hBM j.2.property⟩).toStrongDual‖ <
+          ‖j.1.sum (fun x q => (q : ℝ) • x) - j.2.val‖ + ε := by
   classical
   let t : Finset E := s.biUnion (fun j => j.1.support)
-  have ht (j : s) : j.1.1.support ⊆ t := fun x hx => Finset.mem_biUnion.mpr ⟨j.1, j.2, hx⟩
-  let a : s → E := fun j => j.1.2.1
+  have ht (j : s) : j.val.1.support ⊆ t := fun x hx => Finset.mem_biUnion.mpr ⟨j.val, j.property,
+      hx⟩
+  let a : s → E := fun j => j.val.2.val
   let r : s ⊕ t → s → ℚ := fun i j => match i with
     | .inl k => if j = k then -1 else 0
     | .inr _ => 0
   let q : s ⊕ t → t → ℚ := fun i j => match i with
-    | .inl k => k.1.1 j
+    | .inl k => k.val.1 j
     | .inr k => if j = k then 1 else 0
-  obtain ⟨z, hz, hnorm⟩ := hB.finite a (fun j => j.1.2.2) Subtype.val r q hε
+  obtain ⟨z, hz, hnorm⟩ := hB.finite a (fun j => j.val.2.property) Subtype.val r q hε
   have hznorm (x : t) : ‖z x‖ < ‖(x : E)‖ + ε := by
     simpa [r, q, apply_ite, ite_smul] using hnorm (Sum.inr x)
   let zM (x : t) : M := ⟨z x, hBM (hz x)⟩
@@ -837,21 +849,21 @@ private theorem HasNormWitnesses.finite_model {B : Set E} (hB : HasNormWitnesses
       rw [Finsupp.sum_of_support_subset j.1 (ht ⟨j, hj⟩) _ (by simp)]
       exact (Finset.sum_attach t _).symm
     rw [hsum R, hsum (fun x : E => x)]
-    have heq : (∑ x : t, (j.1 x : ℝ) • R x) - idealBidualEval M ⟨j.2, hBM j.2.2⟩ =
-        idealBidualEval M ((∑ x : t, (j.1 x : ℝ) • zM x) - ⟨j.2, hBM j.2.2⟩) := by
+    have heq : (∑ x : t, (j.1 x : ℝ) • R x) - idealBidualEval M ⟨j.2, hBM j.2.property⟩ =
+        idealBidualEval M ((∑ x : t, (j.1 x : ℝ) • zM x) - ⟨j.2, hBM j.2.property⟩) := by
       simp only [map_sub, map_sum, map_smul, hR]
     rw [heq, idealBidualEval_norm]
-    change ‖((∑ x : t, (j.1 x : ℝ) • zM x) - ⟨j.2, hBM j.2.2⟩ : M).val‖ < _
+    change ‖((∑ x : t, (j.1 x : ℝ) • zM x) - ⟨j.2, hBM j.2.property⟩ : M).val‖ < _
     simp only [Submodule.coe_sub, Submodule.coe_sum, Submodule.coe_smul]
-    change ‖(∑ x : t, (j.1 x : ℝ) • z x) - j.2.1‖ < _
+    change ‖(∑ x : t, (j.1 x : ℝ) • z x) - j.2.val‖ < _
     simpa only [a, sub_eq_add_neg, add_comm] using htest
 
 /-- Weak-star compactness realizes all finite rational norm constraints simultaneously. -/
 private theorem HasNormWitnesses.bidual_model {B : Set E} (hB : HasNormWitnesses B)
     (M : Submodule ℝ E) (hBM : B ⊆ M) :
     ∃ R : E → WeakDual ℝ (Dual M), ∀ (c : E →₀ ℚ) (b : B),
-      ‖(c.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨b, hBM b.2⟩).toStrongDual‖ ≤
-        ‖c.sum (fun x q => (q : ℝ) • x) - b.1‖ := by
+      ‖(c.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨b, hBM b.property⟩).toStrongDual‖ ≤
+        ‖c.sum (fun x q => (q : ℝ) • x) - b.val‖ := by
   classical
   let Ω : Set (E → WeakDual ℝ (Dual M)) := {R | ∀ x, ‖(R x).toStrongDual‖ ≤ ‖x‖ + 1}
   have hΩ : IsCompact Ω := by
@@ -863,21 +875,24 @@ private theorem HasNormWitnesses.bidual_model {B : Set E} (hB : HasNormWitnesses
     simp only [mem_ofPred_eq, mem_preimage, Metric.mem_closedBall, dist_zero_right]
   let I := ((E →₀ ℚ) × B) × {ε : ℝ // 0 < ε}
   let C (i : I) : Set (E → WeakDual ℝ (Dual M)) := {R |
-    ‖(i.1.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨i.1.2, hBM i.1.2.2⟩).toStrongDual‖ ≤
-      ‖i.1.1.sum (fun x q => (q : ℝ) • x) - i.1.2.1‖ + i.2.1}
+    ‖(i.1.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨i.1.2,
+        hBM i.1.2.property⟩).toStrongDual‖ ≤
+      ‖i.1.1.sum (fun x q => (q : ℝ) • x) - i.1.2.val‖ + i.2.val}
   have hC (i : I) : IsClosed (C i) := by
     have hc : Continuous (fun R : E → WeakDual ℝ (Dual M) =>
-        i.1.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨i.1.2, hBM i.1.2.2⟩) := by
+        i.1.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨i.1.2, hBM i.1.2.property⟩) := by
+      have hcx (x : E) : Continuous (fun R : E → WeakDual ℝ (Dual M) => R x) :=
+        @continuous_apply E (fun _ => WeakDual ℝ (Dual M)) (fun _ => inferInstance) x
       exact (continuous_finsetSum i.1.1.support
-        (fun x _ => (show Continuous (fun R : E → WeakDual ℝ (Dual M) => R x)
-          from continuous_apply x).const_smul (i.1.1 x : ℝ))).sub continuous_const
+        (fun x _ => (hcx x).const_smul (i.1.1 x : ℝ))).sub continuous_const
     convert (WeakDual.isClosed_closedBall (0 : Dual (Dual M))
-      (‖i.1.1.sum (fun x q => (q : ℝ) • x) - i.1.2.1‖ + i.2.1)).preimage hc using 1
+      (‖i.1.1.sum (fun x q => (q : ℝ) • x) - i.1.2.val‖ + i.2.val)).preimage hc using 1
     ext R
     simp only [C, mem_ofPred_eq, mem_preimage, Metric.mem_closedBall, dist_zero_right]
   obtain ⟨R, _, hR⟩ := hΩ.inter_iInter_nonempty C hC (by
     intro s
-    obtain ⟨δ, hδ, hδle⟩ := finite_positive_lower_bound s (fun i => i.2.1) (fun i _ => i.2.2)
+    obtain ⟨δ, hδ, hδle⟩ :=
+        finite_positive_lower_bound s (fun i => i.2.val) (fun i _ => i.2.property)
     obtain ⟨R, hRn, hRc⟩ := hB.finite_model M hBM (s.image Prod.fst)
       (lt_min hδ zero_lt_one) (min_le_right δ 1)
     refine ⟨R, hRn, ?_⟩
@@ -894,7 +909,7 @@ private theorem HasNormWitnesses.linear_bidual_model {B : Set E}
     (hB : HasNormWitnesses B) (h0 : (0 : E) ∈ B)
     (M : Submodule ℝ E) (hBM : B ⊆ M) :
     ∃ R : E →L[ℝ] Dual (Dual M), (∀ x, ‖R x‖ ≤ ‖x‖) ∧
-      ∀ b : B, R b = NormedSpace.inclusionInDoubleDual ℝ M ⟨b, hBM b.2⟩ := by
+      ∀ b : B, R b = NormedSpace.inclusionInDoubleDual ℝ M ⟨b, hBM b.property⟩ := by
   classical
   obtain ⟨R, hR⟩ := hB.bidual_model M hBM
   have hsum_add {V : Type u} [AddCommGroup V] [Module ℝ V]
@@ -932,11 +947,11 @@ private theorem HasNormWitnesses.linear_bidual_model {B : Set E}
       simpa only [one_mul] using hnorm x)).continuous
   refine ⟨AddMonoidHom.toRealLinearMap (E := E) (F := Dual (Dual M)) L hcont,
     hnorm, fun b => ?_⟩
-  have h := hR (Finsupp.single b.1 1) b
+  have h := hR (Finsupp.single b.val 1) b
   simp only [hsingle R, hsingle (fun x : E => x), Rat.cast_one, one_smul,
     sub_self, norm_zero] at h
   exact sub_eq_zero.mp ((norm_le_zero_iff (a :=
-    (R b.1 - idealBidualEval M ⟨b, hBM b.2⟩).toStrongDual)).mp h)
+    (R b.val - idealBidualEval M ⟨b, hBM b.property⟩).toStrongDual)).mp h)
 
 /-- Transposing the bidual contraction gives linear isometric Hahn–Banach extensions. -/
 private theorem HasNormWitnesses.isIdeal {B : Set E} (hB : HasNormWitnesses B)
@@ -960,7 +975,7 @@ private theorem HasNormWitnesses.isIdeal {B : Set E} (hB : HasNormWitnesses B)
         rw [hΦ, hRb ⟨b, hb⟩]
         exact sub_eq_zero.mpr (hφ ⟨b, hBM hb⟩).symm
       · exact (Φ ψ - φ).isClosed_ker
-    have hx := hker x.2
+    have hx := hker x.property
     change Φ ψ x - φ x = 0 at hx
     exact (sub_eq_zero.mp hx).trans (hφ x)
   have hnorm (ψ : Dual M) : ‖Φ ψ‖ = ‖ψ‖ := by
@@ -989,12 +1004,12 @@ theorem normAdmissible_linearIsometry (p : Exponent)
     (Φ : Dual F →ₗᵢ[ℝ] Dual E) {n : ℕ} (ψ : Fin n → Dual F)
     (hψ : NormAdmissible p ψ) : NormAdmissible p (fun i => Φ (ψ i)) := by
   intro x hx
-  let y : PiLp p.1 (fun _ : Fin n => ℝ) := WithLp.toLp p.1 (fun i => Φ (ψ i) x)
+  let y : PiLp p.val (fun _ : Fin n => ℝ) := WithLp.toLp p.val (fun i => Φ (ψ i) x)
   obtain ⟨l, hl, hly⟩ := exists_dual_vector'' ℝ y
   change l y = ‖y‖ at hly
-  let a : Fin n → ℝ := fun i => l (PiLp.single p.1 i 1)
-  have hlin (z : Fin n → ℝ) : ∑ i, a i * z i = l (WithLp.toLp p.1 z) := by
-    have hz := (PiLp.basisFun p.1 ℝ (Fin n)).sum_repr (WithLp.toLp p.1 z)
+  let a : Fin n → ℝ := fun i => l (PiLp.single p.val i 1)
+  have hlin (z : Fin n → ℝ) : ∑ i, a i * z i = l (WithLp.toLp p.val z) := by
+    have hz := (PiLp.basisFun p.val ℝ (Fin n)).sum_repr (WithLp.toLp p.val z)
     simpa [a, map_sum, map_smul, smul_eq_mul, mul_comm] using congrArg l hz
   let θ : Dual F := ∑ i, a i • ψ i
   have hθ : ‖θ‖ ≤ 1 := by
@@ -1027,7 +1042,7 @@ theorem induced_isometry_of_dual_extension (p : Exponent) (T : F →L[ℝ] E)
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hT (norm_nonneg f))
   · apply (ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)).mp
     rw [← freeNormExt_eq_norm p f, ← freeNormExt_eq_norm p (induced p T f)]
-    by_cases htop : p.1 = ⊤
+    by_cases htop : p.val = ⊤
     · simp only [freeNormExt, ite_eq_left htop]
       refine iSup_le fun ψ => iSup_le fun hψ => ?_
       exact le_iSup_of_le (Φ ψ) (le_iSup_of_le (by simpa only [Φ.norm_map] using hψ)
@@ -1065,7 +1080,7 @@ theorem fvl_finite_generators (p : Exponent) (f : FVL E) :
 private theorem free_countable_generators (p : Exponent) (f : Free p E) :
     ∃ A : Set E, A.Countable ∧ ∀ M : Submodule ℝ E, IsBanachSpaceIdeal M → A ⊆ M →
       f ∈ Set.range (induced p M.subtypeL) := by
-  obtain ⟨w, hw, hlim⟩ := mem_closure_iff_seq_limit.mp (denseRange_ofFVL p f)
+  obtain ⟨w, hw, hlim⟩ := mem_closure_iff_seq_limit.mp (denseRange_ofFVL p (E := E) f)
   choose v hv using hw
   have hvlim : Tendsto (fun n => ofFVL p (E := E) (v n)) atTop (𝓝 f) := by
     simpa only [hv] using hlim
@@ -1136,7 +1151,7 @@ theorem separable_reduction [CompleteSpace E] [CompleteSpace F]
   let : CompleteSpace N := hN.1.isComplete.completeSpace_coe
   have hTN (x : M) : T x ∈ N := by
     have hc : IsClosed {x : M | T x ∈ N} :=
-      hN.1.preimage (T.continuous.comp continuous_subtype_val)
+      hN.1.preimage (T.continuous.comp continuous_subtypeVal)
     exact hc.closure_subset_iff.mpr (fun y hy => hBN (Or.inr ⟨y, hy, rfl⟩)) (hDd x)
   obtain ⟨gN, hgN⟩ := hBg N hN (fun x hx => hBN (Or.inl hx))
   refine ⟨M, N, hTN, hM, hN, hMs, hNs, hMtop, ?_⟩
@@ -1344,7 +1359,7 @@ theorem finite_dimensional_escape [CompleteSpace E] (u : ℕ → E)
     let := hM
     let K : Set E := Subtype.val '' Metric.closedBall (0 : M) (C + ε / 2)
     have hK : IsCompact K := (isCompact_closedBall (0 : M) (C + ε / 2)).image
-      continuous_subtype_val
+      continuous_subtypeVal
     obtain ⟨s, hs, hcover⟩ := Metric.totallyBounded_iff.mp hK.totallyBounded
       (ε / 2) (by positivity)
     refine ⟨s, hs, ?_⟩
@@ -1377,12 +1392,11 @@ private theorem weakDual_mem_closure_of_finite_agreement (A : Set (WeakDual ℝ 
   rw [mem_closure_iff_nhds]
   intro U hU
   have hEmb : Topology.IsEmbedding (fun θ : WeakDual ℝ E => (θ : E → ℝ)) :=
-    WeakBilin.isEmbedding (by
+    LinearMap.IsWeak.isEmbedding (B := WeakDual.pairing ℝ E) (by
       intro a b hab
       apply ContinuousLinearMap.ext
       intro x
-      simpa only [topDualPairing_apply] using
-        congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
+      exact congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
   rw [hEmb.isInducing.nhds_eq_comap φ] at hU
   obtain ⟨V, hV, hVU⟩ := Filter.mem_comap.mp hU
   rw [nhds_pi] at hV
@@ -1608,13 +1622,13 @@ theorem compactSupport_continuous {K : Set E} (hK : IsCompact K) :
   apply Continuous.abs
   apply continuous_prod_of_continuous_lipschitzWith' _ 1
   · intro φ
-    exact φ.1.toStrongDual.lipschitzWith.weaken (by
-      have h : ‖φ.1.toStrongDual‖ ≤ 1 := by
+    exact φ.val.toStrongDual.lipschitzWith.weaken (by
+      have h : ‖φ.val.toStrongDual‖ ≤ 1 := by
         simpa only [FVLv.dualUnitBall, Set.mem_preimage, Metric.mem_closedBall,
-          dist_zero_right] using φ.2
+          dist_zero_right] using φ.property
       exact_mod_cast h)
   · intro x
-    exact (WeakDual.eval_continuous x).comp continuous_subtype_val
+    exact (WeakDual.continuous_eval continuous_id x).comp continuous_subtypeVal
 
 private theorem compactSupport_le {K : Set E} (hK : IsCompact K)
     (φ : Dual E) {x : E} (hx : x ∈ K) : |φ x| ≤ compactSupport K φ :=
@@ -1666,7 +1680,7 @@ private theorem weakDual_closed_of_pullback [CompleteSpace E] [CompleteSpace F]
   let R : WeakDual ℝ E → WeakDual ℝ F :=
     fun φ => StrongDual.toWeakDual (φ.toStrongDual.comp T)
   have hR : Continuous R := WeakDual.continuous_of_continuous_eval
-    (fun x => WeakDual.eval_continuous (T x))
+    (fun x => WeakDual.continuous_eval continuous_id (T x))
   intro r
   have heq : D ∩ weakDualNormBall r =
       R '' ((R ⁻¹' D) ∩ weakDualNormBall (C * max r 0)) ∩ weakDualNormBall r := by
@@ -1701,14 +1715,14 @@ private theorem dual_patch_compact [CompleteSpace E] [CompleteSpace F]
     let : Nonempty Z := ⟨⟨0, by simp⟩⟩
     have hset : {φ : WeakDual ℝ E | StrongDual.toWeakDual (φ.toStrongDual.comp T) ∈ D} ∩
         weakDualNormBall r =
-        ⋂ z : Z, {φ : WeakDual ℝ E | g (φ.toStrongDual + φ₀ + z.1) ≤ ε} ∩
+        ⋂ z : Z, {φ : WeakDual ℝ E | g (φ.toStrongDual + φ₀ + z.val) ≤ ε} ∩
           weakDualNormBall r := by
       ext φ
       simp only [mem_inter_iff, mem_ofPred_eq, mem_iInter]
       constructor
       · rintro ⟨hφ, hn⟩ z
-        refine ⟨hφ (φ.toStrongDual + φ₀ + z.1) ?_, hn⟩
-        simp only [ContinuousLinearMap.add_comp, z.2, add_zero]
+        refine ⟨hφ (φ.toStrongDual + φ₀ + z.val) ?_, hn⟩
+        simp only [ContinuousLinearMap.add_comp, z.property, add_zero]
         rfl
       · intro hφ
         refine ⟨?_, (hφ (Classical.choice inferInstance)).2⟩
@@ -1723,12 +1737,12 @@ private theorem dual_patch_compact [CompleteSpace E] [CompleteSpace F]
     rw [hset]
     apply isClosed_iInter
     intro z
-    have hc : ContinuousOn (fun φ : WeakDual ℝ E => g (φ.toStrongDual + (φ₀ + z.1)))
+    have hc : ContinuousOn (fun φ : WeakDual ℝ E => g (φ.toStrongDual + (φ₀ + z.val)))
         (weakDualNormBall r) := by
       have ht : ContinuousOn (fun φ : WeakDual ℝ E =>
-          φ + StrongDual.toWeakDual (φ₀ + z.1)) (weakDualNormBall r) :=
+          φ + StrongDual.toWeakDual (φ₀ + z.val)) (weakDualNormBall r) :=
         (continuous_id.add continuous_const).continuousOn
-      have hh := (weakStar_continuous_bounded p g (r + ‖φ₀ + z.1‖)).comp ht (by
+      have hh := (weakStar_continuous_bounded p g (r + ‖φ₀ + z.val‖)).comp ht (by
         intro φ hφ
         exact (norm_add_le _ _).trans (add_le_add hφ le_rfl))
       exact hh
@@ -1789,7 +1803,7 @@ private theorem compact_patch_minorant {K : Set F} (hK : IsCompact K)
         rw [heq, abs_mul, abs_of_pos (inv_pos.mpr ht)]
         exact (mul_le_mul_of_nonneg_left hb (inv_nonneg.mpr ht.le)).trans
           ((inv_mul_le_one₀ ht).mpr (by linarith))
-      have hhom := f.1.2.1 ((ψ e)⁻¹) (inv_nonneg.mpr ht.le) ψ
+      have hhom := f.val.property.1 ((ψ e)⁻¹) (inv_nonneg.mpr ht.le) ψ
       have hbound : ε * ψ e ≤ f ψ := by
         rw [hhom] at hpatch'
         have hh := mul_le_mul_of_nonneg_left hpatch' ht.le
@@ -1823,7 +1837,7 @@ private theorem induced_infinity_orderContinuous_of_boundedBelow
       change g φ₀ ≤ f i ψ₀ at hh
       rw [hzero] at hh
       have hfzero : f i (0 : Dual F) = 0 := by
-        simpa using (f i).1.2.1 0 le_rfl (0 : Dual F)
+        simpa using (f i).val.property.1 0 le_rfl (0 : Dual F)
       exact hgpos.not_ge (hh.trans_eq hfzero)
     obtain ⟨x, hx⟩ : ∃ x : F, ψ₀ x ≠ 0 := by
       by_contra h
@@ -1880,20 +1894,20 @@ is used; `algebraic_normed_identification` connects this model to BanLat when V 
 abbrev AlgebraicFVL : Type u := algebraicFreeSublattice V
 
 theorem algebraic_precomp_mem (T : V →ₗ[ℝ] W) (f : AlgebraicFVL V) :
-    (fun φ : W →ₗ[ℝ] ℝ => f.1 (φ.comp T)) ∈ algebraicFreeSublattice W := by
+    (fun φ : W →ₗ[ℝ] ℝ => f.val (φ.comp T)) ∈ algebraicFreeSublattice W := by
   let C : VectorSublattice ((V →ₗ[ℝ] ℝ) → ℝ) :=
     { carrier := {g | (fun φ : W →ₗ[ℝ] ℝ => g (φ.comp T)) ∈ algebraicFreeSublattice W}
       zero_mem' := (algebraicFreeSublattice W).zero_mem
       add_mem' := fun hg hh => (algebraicFreeSublattice W).add_mem hg hh
       smul_mem' := fun r _ hg => (algebraicFreeSublattice W).smul_mem r hg
       sup_mem' := fun hg hh => (algebraicFreeSublattice W).sup_mem hg hh }
-  apply VectorSublattice.generated_le (Y := C) _ f.2
+  apply VectorSublattice.generated_le (Y := C) _ f.property
   rintro _ ⟨x, rfl⟩
   exact VectorSublattice.subset_generated _ ⟨T x, rfl⟩
 
 /-- Equation (2.6) (`eq:fvl-composition`): composition with the algebraic adjoint. -/
 def algebraicInduced (T : V →ₗ[ℝ] W) : VecLatHom (AlgebraicFVL V) (AlgebraicFVL W) where
-  toFun f := ⟨fun φ => f.1 (φ.comp T), algebraic_precomp_mem V W T f⟩
+  toFun f := ⟨fun φ => f.val (φ.comp T), algebraic_precomp_mem V W T f⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   map_sup' _ _ := rfl
@@ -1912,26 +1926,26 @@ theorem algebraicInduced_delta (V : Type u) (W : Type v)
     (T : V →ₗ[ℝ] W) (x : V) :
     algebraicInduced V W T (algebraicDelta V x) = algebraicDelta W (T x) := rfl
 
-private theorem algebraic_apply_zero (f : AlgebraicFVL V) : f.1 0 = 0 := by
+private theorem algebraic_apply_zero (f : AlgebraicFVL V) : f.val 0 = 0 := by
   let C : VectorSublattice ((V →ₗ[ℝ] ℝ) → ℝ) :=
     { carrier := {g | g 0 = 0}
       zero_mem' := rfl
       add_mem' := fun {g h} hg hh => by change g 0 + h 0 = 0; rw [hg, hh, add_zero]
       smul_mem' := fun r g hg => by change r * g 0 = 0; rw [hg, mul_zero]
       sup_mem' := fun {g h} hg hh => by change g 0 ⊔ h 0 = 0; rw [hg, hh, sup_idem] }
-  apply VectorSublattice.generated_le (Y := C) _ f.2
+  apply VectorSublattice.generated_le (Y := C) _ f.property
   rintro _ ⟨x, rfl⟩
   rfl
 
 private theorem algebraic_continuous_line (f : AlgebraicFVL V) (φ ψ : V →ₗ[ℝ] ℝ) :
-    Continuous (fun t : ℝ => f.1 (φ + t • ψ)) := by
+    Continuous (fun t : ℝ => f.val (φ + t • ψ)) := by
   let C : VectorSublattice ((V →ₗ[ℝ] ℝ) → ℝ) :=
     { carrier := {g | Continuous (fun t : ℝ => g (φ + t • ψ))}
       zero_mem' := continuous_const
       add_mem' := fun hg hh => hg.add hh
       smul_mem' := fun r _ hg => continuous_const.smul hg
       sup_mem' := fun hg hh => hg.sup hh }
-  apply VectorSublattice.generated_le (Y := C) _ f.2
+  apply VectorSublattice.generated_le (Y := C) _ f.property
   rintro _ ⟨x, rfl⟩
   exact continuous_const.add (continuous_id.mul_const (ψ x))
 
@@ -1956,7 +1970,7 @@ private theorem algebraic_collision_decreasesToZero (x y : V) (hne : x ≠ y) :
       intro h
       exact one_ne_zero (hφ.symm.trans (DFunLike.congr_fun h φ))
     intro φ
-    apply nonpos_of_nonpos_off_kernel b hb g.1 (algebraic_continuous_line V g) _ φ
+    apply nonpos_of_nonpos_off_kernel b hb g.val (algebraic_continuous_line V g) _ φ
     intro ψ hψ
     apply collision_scalar_nonpos (a := ψ x + ψ y) (b := ψ x - ψ y)
       (by simpa only [b, LinearMap.coe_mk, AddHom.coe_mk, map_sub] using hψ)
@@ -1986,12 +2000,12 @@ theorem algebraicInduced_orderContinuous_of_injective (T : V →ₗ[ℝ] W)
   · rintro _ ⟨i, rfl⟩
     exact S.map_nonneg (hx.2.1 ⟨i, rfl⟩)
   · intro g hg
-    change ∀ φ : W →ₗ[ℝ] ℝ, g.1 φ ≤ 0
+    change ∀ φ : W →ₗ[ℝ] ℝ, g.val φ ≤ 0
     intro φ
     by_cases hφ : φ.comp T = 0
     · obtain ⟨i⟩ := ‹Nonempty ι›
       have hi := hg (Set.mem_range_self i)
-      have hiφ : g.1 φ ≤ (x i).1 (φ.comp T) := hi φ
+      have hiφ : g.val φ ≤ (x i).val (φ.comp T) := hi φ
       simpa only [hφ, algebraic_apply_zero] using hiφ
     · obtain ⟨v, hv⟩ : ∃ v, φ (T v) ≠ 0 := by
         by_contra! h
@@ -2001,12 +2015,12 @@ theorem algebraicInduced_orderContinuous_of_injective (T : V →ₗ[ℝ] W)
       have hlower : algebraicInduced W V Q g ≤ 0 := hx.2.2 (by
         rintro _ ⟨i, rfl⟩
         intro ψ
-        change g.1 (ψ.comp Q) ≤ (x i).1 ψ
+        change g.val (ψ.comp Q) ≤ (x i).val ψ
         have hi := hg (Set.mem_range_self i) (ψ.comp Q)
-        change g.1 (ψ.comp Q) ≤ (x i).1 ((ψ.comp Q).comp T) at hi
+        change g.val (ψ.comp Q) ≤ (x i).val ((ψ.comp Q).comp T) at hi
         simpa only [LinearMap.comp_assoc, hQT, LinearMap.comp_id] using hi)
       have hf := hlower (φ.comp T)
-      change g.1 ((φ.comp T).comp Q) ≤ 0 at hf
+      change g.val ((φ.comp T).comp Q) ≤ 0 at hf
       simpa only [hφQ] using hf
 
 /-- Lemma 2.6 (`lem:regular-inclusion`): the inclusion of a vector subspace induces an
@@ -2056,7 +2070,7 @@ theorem algebraic_zero_orderContinuous :
     IsOrderContinuousOp (algebraicInduced V W 0).toLinearMap := by
   have hz (f : AlgebraicFVL V) : algebraicInduced V W 0 f = 0 :=
     Subtype.ext (funext fun φ => by
-      change f.1 (φ.comp 0) = 0
+      change f.val (φ.comp 0) = 0
       simpa only [LinearMap.comp_zero] using algebraic_apply_zero V f)
   intro ι _ _ _ x a _
   change OrderConvergesTo (fun i => algebraicInduced V W 0 (x i)) (algebraicInduced V W 0 a)
@@ -2068,18 +2082,18 @@ end Algebraic
 theorem algebraic_normed_identification :
     ∃ U : VecLatEquiv (AlgebraicFVL E) (FVL E),
       ∀ (v : AlgebraicFVL E) (φ : FVLv.dualUnitBall E),
-        U v φ = v.1 (WeakDual.toStrongDual φ.1).toLinearMap := by
+        U v φ = v.val (WeakDual.toStrongDual φ.val).toLinearMap := by
   let L := FVLv.lift (E := E) (Y := AlgebraicFVL E) (algebraicDelta E)
   have heval (v : FVL E) (φ : FVLv.dualUnitBall E) :
-      (L v).1 (WeakDual.toStrongDual φ.1).toLinearMap = v φ := by
+      (L v).val (WeakDual.toStrongDual φ.val).toLinearMap = v φ := by
     let evA : VecLatHom (AlgebraicFVL E) ℝ :=
-      { toFun := fun f => f.1 (WeakDual.toStrongDual φ.1).toLinearMap
+      { toFun := fun f => f.val (WeakDual.toStrongDual φ.val).toLinearMap
         map_add' := fun _ _ => rfl
         map_smul' := fun _ _ => rfl
         map_sup' := fun _ _ => rfl
         map_inf' := fun _ _ => rfl }
     have heq : evA.comp L = FVLv.evalHom (E := E) φ := FVLv.hom_ext fun x => by
-      change evA (FVLv.lift (E := E) (Y := AlgebraicFVL E) (algebraicDelta E) (FVLv.of x)) = φ.1 x
+      change evA (FVLv.lift (E := E) (Y := AlgebraicFVL E) (algebraicDelta E) (FVLv.of x)) = φ.val x
       rw [FVLv.lift_of]
       rfl
     exact DFunLike.congr_fun heq v
@@ -2088,18 +2102,12 @@ theorem algebraic_normed_identification :
     change L f = L g at h
     exact Subtype.ext (ContinuousMap.ext fun φ => by rw [← heval f φ, ← heval g φ, h])
   let H := (algebraicFreeSublattice E).subtype.comp L
-  let C : VectorSublattice ((E →ₗ[ℝ] ℝ) → ℝ) :=
-    { toSubmodule := H.toLinearMap.range
-      sup_mem' := by
-        rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
-        exact ⟨f ⊔ g, map_sup H f g⟩ }
   have hsurj : Function.Surjective L := by
-    intro v
-    have hv : v.1 ∈ C := by
-      apply VectorSublattice.generated_le (Y := C) _ v.2
+    have hgen : Set.range (fun x : E => fun φ : E →ₗ[ℝ] ℝ => φ x) ⊆ Set.range H := by
       rintro _ ⟨x, rfl⟩
       exact ⟨FVLv.of x, congrArg Subtype.val (FVLv.lift_of (algebraicDelta E) x)⟩
-    obtain ⟨f, hf⟩ := hv
+    intro v
+    obtain ⟨f, hf⟩ := VectorSublattice.generated_subset_range H hgen v.property
     exact ⟨f, Subtype.ext hf⟩
   let U : VecLatEquiv (FVL E) (AlgebraicFVL E) :=
     { LinearEquiv.ofBijective L.toLinearMap ⟨hinj, hsurj⟩ with
@@ -2107,7 +2115,7 @@ theorem algebraic_normed_identification :
       map_inf' := L.map_inf' }
   refine ⟨U.symm, fun v φ => ?_⟩
   exact (heval (U.symm v) φ).symm.trans
-    (congrArg (fun f : AlgebraicFVL E => f.1 (WeakDual.toStrongDual φ.1).toLinearMap)
+    (congrArg (fun f : AlgebraicFVL E => f.val (WeakDual.toStrongDual φ.val).toLinearMap)
       (U.toLinearEquiv.apply_symm_apply v))
 
 

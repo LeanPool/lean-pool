@@ -72,13 +72,13 @@ theorem finrank_poweredCoordinateImageField_le_supportDet_isAlgClosed
     finite_torusCharacterKernel_of_det_ne_zero a b c d hdet'
   let supportToKernel : planeCurveSupportCharacterStabilizer F f →
       torusCharacterKernel F a b c d := fun z =>
-    ⟨z.1, z.2 r hr s hs, z.2 r hr t ht⟩
+    ⟨z.val, z.property r hr s hs, z.property r hr t ht⟩
   have supportToKernel_injective :
       Function.Injective supportToKernel := by
     intro z w hzw
     apply Subtype.ext
     exact congrArg
-      (fun u : torusCharacterKernel F a b c d => u.1) hzw
+      (fun u : torusCharacterKernel F a b c d => u.val) hzw
   let : Finite (planeCurveSupportCharacterStabilizer F f) :=
     Finite.of_injective supportToKernel supportToKernel_injective
   have hscale (σ : L ≃ₐ[B] L) :=

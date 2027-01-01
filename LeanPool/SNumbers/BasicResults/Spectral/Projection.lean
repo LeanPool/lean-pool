@@ -146,7 +146,7 @@ lemma cfc_comm_of_comm {P : H₁ →L[ℂ] H₁} (hP : IsSelfAdjoint P) (J : H�
   exact cfcHom_comm_of_comm hP J hJP _ x
 
 /-- **Spectral projection of `S*S` (over `ℂ`).** -/
-theorem exists_spectral_projection_complex [Nontrivial H₁]
+theorem exists_spectral_projection_complex
     (S : H₁ →L[ℂ] H₂) {c : ℝ} (hc0 : 0 ≤ c) :
     ∃ E : H₁ →L[ℂ] H₁,
       (∀ x : H₁, c * ‖E x‖ ≤ ‖S (E x)‖) ∧ ‖S.comp (1 - E)‖ ≤ c ∧

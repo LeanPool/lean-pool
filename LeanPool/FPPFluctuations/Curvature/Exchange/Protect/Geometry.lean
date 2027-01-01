@@ -85,7 +85,7 @@ private theorem protect_midpoint_shift (a : Vertex 1) (e : Edge 1) :
     (edgeMidpoint (edgeShift a e)).1 = (edgeMidpoint e).1 + (a.1 : ℝ) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change ((↑(x.1 + a.1 + (y.1 + a.1) : ℤ) : ℝ) / 2) = (↑(x.1 + y.1 : ℤ) : ℝ) / 2 + a.1
     push_cast
     ring
@@ -96,7 +96,7 @@ private theorem protect_midpoint_bounds {L : ℕ} (hL : 1 ≤ L) (i : ℤ)
   have hs := (inLayer_iff_mem_stripEdgeSet hL i e).mp he
   obtain ⟨e, hEdge⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := hs.1 u (Sym2.mem_mk_left _ _)
     have hv := hs.1 v (Sym2.mem_mk_right _ _)
     change _ ≤ (↑(u.1 + v.1 : ℤ) : ℝ) / 2 ∧ (↑(u.1 + v.1 : ℤ) : ℝ) / 2 ≤ _

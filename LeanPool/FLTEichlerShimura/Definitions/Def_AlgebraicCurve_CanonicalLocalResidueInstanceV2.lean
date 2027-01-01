@@ -135,7 +135,7 @@ def restrictSubringHom : (w.restrict F).toValuationSubring →+* w.toValuationSu
   RingHom.codRestrict
     ((algebraMap F F').comp (w.restrict F).toValuationSubring.subtype)
     w.toValuationSubring.toSubring
-    fun x => x.2
+    fun x => x.property
 
 instance instIsLocalHom_restrictSubringHom : IsLocalHom (w.restrictSubringHom (F := F)) := by
   constructor
@@ -152,7 +152,7 @@ instance instIsLocalHom_restrictSubringHom : IsLocalHom (w.restrictSubringHom (F
     exact eq_inv_of_mul_eq_one_right (by linear_combination hb')
   have hmem : (a : F)⁻¹ ∈ (w.restrict F).toValuationSubring := by
     change algebraMap F F' (a : F)⁻¹ ∈ w.toValuationSubring
-    exact hbeq ▸ b.2
+    exact hbeq ▸ b.property
   exact isUnit_iff_exists_inv.mpr
     ⟨⟨(a : F)⁻¹, hmem⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩
 
@@ -216,7 +216,7 @@ theorem uniformizerSubring_mem_maximalIdeal :
   (IsLocalRing.mem_maximalIdeal _).mpr v.irreducible_uniformizerSubring.not_isUnit
 
 theorem uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
+  v.uniformizerSubring.property
 
 /-- The subspace of functions made integral by multiplying once by the chosen uniformizer. -/
 def simplePoleSubmodule : Submodule K F where
@@ -240,11 +240,11 @@ theorem mem_simplePoleSubmodule_of_mem {f : F} (hf : f ∈ v.toValuationSubring)
 /-- Multiply a function with at most a simple pole by the uniformizer to obtain an integral
 element. -/
 def simplePoleMulUniformizer : v.simplePoleSubmodule →ₗ[K] v.toValuationSubring where
-  toFun f := ⟨v.uniformizer * f.1, f.2⟩
+  toFun f := ⟨v.uniformizer * f.val, f.property⟩
   map_add' f g := Subtype.ext (mul_add _ _ _)
   map_smul' c f := Subtype.ext <| by
     change v.uniformizer * ((c • f : v.simplePoleSubmodule) : F)
-        = ((c • ⟨v.uniformizer * f.1, f.2⟩ : v.toValuationSubring) : F)
+        = ((c • ⟨v.uniformizer * f.val, f.property⟩ : v.toValuationSubring) : F)
     simp only [Algebra.smul_def, MulMemClass.coe_mul, v.coe_algebraMap, Submodule.coe_smul,
       mul_left_comm]
 
@@ -255,7 +255,7 @@ def simplePoleResidueAux : v.simplePoleSubmodule →ₗ[K] v.ResidueField :=
     ∘ₗ v.simplePoleMulUniformizer
 
 theorem simplePoleResidueAux_apply (f : v.simplePoleSubmodule) :
-    v.simplePoleResidueAux f = IsLocalRing.residue _ ⟨v.uniformizer * f.1, f.2⟩ := rfl
+    v.simplePoleResidueAux f = IsLocalRing.residue _ ⟨v.uniformizer * f.val, f.property⟩ := rfl
 
 theorem simplePoleResidueAux_eq_zero_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
     v.simplePoleResidueAux ⟨f, v.mem_simplePoleSubmodule_of_mem hf⟩ = 0 := by
@@ -378,11 +378,11 @@ theorem iSup_poleSubmodule_eq_top : ⨆ n, v.poleSubmodule n = ⊤ := by
 
 /-- Clear a pole of order at most `n` by multiplying by the `n`th power of the uniformizer. -/
 def poleMulUniformizerPow (n : ℕ) : v.poleSubmodule n →ₗ[K] v.toValuationSubring where
-  toFun f := ⟨v.uniformizer ^ n * f.1, f.2⟩
+  toFun f := ⟨v.uniformizer ^ n * f.val, f.property⟩
   map_add' f g := Subtype.ext (mul_add _ _ _)
   map_smul' c f := Subtype.ext <| by
     change v.uniformizer ^ n * ((c • f : v.poleSubmodule n) : F)
-        = ((c • ⟨v.uniformizer ^ n * f.1, f.2⟩ : v.toValuationSubring) : F)
+        = ((c • ⟨v.uniformizer ^ n * f.val, f.property⟩ : v.toValuationSubring) : F)
     simp only [Algebra.smul_def, MulMemClass.coe_mul, v.coe_algebraMap, Submodule.coe_smul,
       mul_left_comm]
 
@@ -392,12 +392,12 @@ def laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
     ∘ₗ v.poleMulUniformizerPow n
 
 theorem laurentTailCoeff_apply {n : ℕ} (f : v.poleSubmodule n) :
-    v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.1, f.2⟩ := rfl
+    v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.val, f.property⟩ := rfl
 
 theorem coe_mul_uniformizer_pow_inv_mem_poleSubmodule {n : ℕ} (c : v.toValuationSubring) :
     (c : F) * (v.uniformizer ^ n)⁻¹ ∈ v.poleSubmodule n := by
   rw [mem_poleSubmodule, mul_left_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero n), mul_one]
-  exact c.2
+  exact c.property
 
 theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
     (hf : f ∈ v.poleSubmodule (n + 1)) {c : v.toValuationSubring}
@@ -422,7 +422,7 @@ theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
           rw [mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1)), mul_one]
       _ = v.uniformizer * (d : F) := hcoe
   rw [hkey]
-  exact d.2
+  exact d.property
 
 theorem localResidueData_agree_on_simplePole (R₁ R₂ : v.LocalResidueData) {f : F}
     (hf : f ∈ v.simplePoleSubmodule) : R₁.res f = R₂.res f := by

@@ -208,7 +208,8 @@ lemma exp_split (x₁ x₂ y₁ y₂ : ℂ) (a b j k : ℕ) :
         Complex.exp (![x₁, x₂] 1 * ![y₁, y₂] 1) ^ (k * b) := by
   change _ = Complex.exp (x₁ * y₁) ^ (j * a) * Complex.exp (x₁ * y₂) ^ (j * b) *
     Complex.exp (x₂ * y₁) ^ (k * a) * Complex.exp (x₂ * y₂) ^ (k * b)
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul,
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul,
+      ← Complex.exp_natCast_mul,
     ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
   congr 1
   push_cast

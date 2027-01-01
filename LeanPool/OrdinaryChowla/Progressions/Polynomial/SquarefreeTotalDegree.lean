@@ -33,7 +33,7 @@ theorem exponent_total_eq_zero_iff (a : ι →₀ ℕ) :
     rw [h] at hi
     exact Nat.eq_zero_of_le_zero hi
   · rintro rfl
-    simp only [Finsupp.zero_apply, Finset.sum_const_zero]
+    simp only [zero_apply, Finset.sum_const_zero]
 
 theorem squarefreeExponent_total_le (a : SquarefreeIndex ι) :
     (∑ i, a.val i) ≤ Fintype.card ι := by
@@ -45,7 +45,7 @@ theorem squarefreeDisjointAdd_total (a b : SquarefreeIndex ι)
     (hab : Disjoint a.val.support b.val.support) :
     (∑ i, (a.disjointAdd b hab).val i) = (∑ i, a.val i) + ∑ i, b.val i := by
   change (∑ i, (a.val + b.val) i) = _
-  simp only [Finsupp.add_apply, Finset.sum_add_distrib]
+  simp only [add_apply, Finset.sum_add_distrib]
 
 end Erdos3
 

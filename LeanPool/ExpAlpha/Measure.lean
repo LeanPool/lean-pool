@@ -329,7 +329,7 @@ theorem measure_theorem {n : ℕ} (hn : 2 ≤ n) (bI : 𝔅 → 𝓞 K) (D : ℕ
   have hDK : (D : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have hRA : ∀ A : (sumB b N), house ((A : K)) ≤ R := by
     intro A
-    obtain ⟨z, hz1, hz2⟩ := sumB_integral bI D b hbI N (A : K) A.2
+    obtain ⟨z, hz1, hz2⟩ := sumB_integral bI D b hbI N (A : K) A.property
     have e : (A : K) = φ z / (D : K) := by
       rw [hz1]
       rw [mul_div_cancel_left₀ _ hDK]

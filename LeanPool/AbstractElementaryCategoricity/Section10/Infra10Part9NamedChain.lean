@@ -130,7 +130,7 @@ theorem infra_10_9_named_chain (K : AbstractElementaryClass.{u}) [CategoricalUnb
   classical
   obtain ⟨L, cover⟩ := NamedChain.exists_levels D hD hD0
   let seed := fun d : {d : NamedChain.Descriptor D L.κ // NamedChain.Anchored L d} =>
-    Classical.choice (NamedChain.exists_seed L d.1 d.2 hD0)
+    Classical.choice (NamedChain.exists_seed L d.val d.property hD0)
   obtain ⟨μ, hμ, common⟩ := NamedChain.uniform L seed
   refine ⟨μ, L.above.trans_le (L.tail μ hμ), (L.closed μ hμ).closedLevel.ls_lt.le, ?_⟩
   intro A B f hf hc hA hB hP hproper

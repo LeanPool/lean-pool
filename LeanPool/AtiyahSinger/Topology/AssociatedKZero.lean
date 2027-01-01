@@ -279,7 +279,7 @@ theorem existsUnique_associatedRepresentationKZero (hP : IsPrincipalBundle G pro
   have hext (f g : RepresentationGrothendieckGroup G →+ ComplexKZero B)
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = g (finiteRepresentationClass ρ)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Extend tensor compatibility through the original additive presentation in both arguments.
   have hρ (ρ : FiniteContinuousRepresentation G) :
@@ -347,7 +347,7 @@ theorem rankAt_associatedRepresentationKZero (hP : IsPrincipalBundle G projectio
   have h : (complexKZeroRankAt b).comp (associatedRepresentationKZero hP).toAddMonoidHom =
       representationDimension G := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     let := isFiniteRank_associatedVector hP ρ.representation ρ.continuous_action
     change complexKZeroRankAt b

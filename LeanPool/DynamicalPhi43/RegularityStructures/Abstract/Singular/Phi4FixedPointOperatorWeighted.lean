@@ -91,11 +91,11 @@ theorem kGammaRemG_mem {V VA : Submodule ℝ (ι → ℝ)} (I : (ι → ℝ) →
       exact sum_ite_single_mem_G (𝒯.deg i + 2)
         (fun k hk => hpolyV k (by linarith)) _
   have hN : M.nVecS h P γ f x ∈ V :=
-    sum_ite_single_mem_G (γ + 2) hpolyV (fun k => M.nCoeffS h f x k.1 /
-      multiFactorial k.1)
+    sum_ite_single_mem_G (γ + 2) hpolyV (fun k => M.nCoeffS h f x k.val /
+      multiFactorial k.val)
   have hR : M.remVecG r P γ f x ∈ V :=
     sum_ite_single_mem_G (γ + 2) hpolyV (fun k => M.remPairing f
-      (fun y => lineIter (multiDirs k.1) r (x - y)) / multiFactorial k.1)
+      (fun y => lineIter (multiDirs k.val) r (x - y)) / multiFactorial k.val)
   unfold kGammaRemG kGammaS
   exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _ (hIV _ hfA) hJ) hN) hR
 

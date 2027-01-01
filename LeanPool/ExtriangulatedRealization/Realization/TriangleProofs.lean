@@ -8,6 +8,7 @@ module
 public import LeanPool.ExtriangulatedRealization.Realization.ExtensionMaps
 public import LeanPool.ExtriangulatedRealization.Triangulated.Reflect
 public import LeanPool.ExtriangulatedRealization.Triangulated.Biproduct
+import LeanPool.ExtriangulatedRealization.Realization.Extensions
 
 /-!
 # Realizations go to distinguished triangles (Proposition 2.3, Step 3)
@@ -205,14 +206,17 @@ lemma shadow_realTriangle_distinguished {A B C : (labelsIn D J).FullSubcategory}
     (hS : (ShortComplex.mk ((rho D).map x.hom) ((rho D).map y.hom)
       (by rw [← Functor.map_comp, w, Functor.map_zero])).ShortExact) (hcls : hS.extClass = δ) :
     R.shadow.mapTriangle.obj (R.realTriangle hR x y δ) ∈ distTriang _ := by
-  refine mapped_triangle_distinguished_of_comparison (R.realP hR) R.shadow
-    (R.shadowRealPIso hR) (f := x) (g := y) hS.singleTriangle_distinguished ?_
-  change (R.shadow.map (R.eta hR C A δ) ≫ (R.shadow.commShiftIso (1 : ℤ)).hom.app _) ≫
-      (((R.shadowRealPIso hR).app A).hom)⟦(1 : ℤ)⟧' =
-    ((R.shadowRealPIso hR).app C).hom ≫ hS.singleδ
-  rw [R.shadow_map_eta, etaTarget_apply, ← hS.extClass_hom, hcls]
-  exact cancel_mapped_iso (shiftFunctor _ (1 : ℤ)) ((R.shadowRealPIso hR).app A)
-    ((R.shadow.commShiftIso (1 : ℤ)).app _) _ _
+  have connecting :
+      (R.shadow.map (R.eta hR C A δ) ≫ (R.shadow.commShiftIso (1 : ℤ)).hom.app _) ≫
+          (((R.shadowRealPIso hR).app A).hom)⟦(1 : ℤ)⟧' =
+        ((R.shadowRealPIso hR).app C).hom ≫ hS.singleδ := by
+    as_aux_lemma =>
+      have hδ := (congrArg Abelian.Ext.hom hcls).symm.trans hS.extClass_hom
+      rw [R.shadow_map_eta_apply, hδ]
+      exact cancel_mapped_iso (shiftFunctor _ (1 : ℤ)) ((R.shadowRealPIso hR).app A)
+        ((R.shadow.commShiftIso (1 : ℤ)).app _) _ _
+  exact mapped_triangle_distinguished_of_comparison (R.realP hR) R.shadow
+    (R.shadowRealPIso hR) (f := x) (g := y) hS.singleTriangle_distinguished connecting
 
 /-- A triangle between `X`-free objects of `C_J` whose image under `Γ` is distinguished is
 distinguished. -/

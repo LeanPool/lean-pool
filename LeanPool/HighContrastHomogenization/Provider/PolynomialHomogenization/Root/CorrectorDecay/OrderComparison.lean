@@ -46,14 +46,14 @@ theorem negOneNorm_le_of_hsNormSq_le_h1NormSq
   unfold negOneNorm
   apply iSup_le
   intro test
-  apply dualPairing_le_negSobolevNorm_of_hsNormSq_le F test.1 hK test.2.1
+  apply dualPairing_le_negSobolevNorm_of_hsNormSq_le F test.val hK test.property.1
   calc
-    hsNormSq V s test.1 ≤
-        ENNReal.ofReal K * h1NormSq V test.1 := hTest test.1 test.2.1
+    hsNormSq V s test.val ≤
+        ENNReal.ofReal K * h1NormSq V test.val := hTest test.val test.property.1
     _ ≤ ENNReal.ofReal K * 1 :=
       by
         simpa only [mul_comm] using
-          (mul_le_mul_left test.2.2 (ENNReal.ofReal K))
+          (mul_le_mul_left test.property.2 (ENNReal.ofReal K))
     _ = ENNReal.ofReal K := mul_one _
 
 /-- The dual conversion applies jointly to the gradient and flux rows with one

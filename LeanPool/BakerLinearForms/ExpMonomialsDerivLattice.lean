@@ -143,7 +143,7 @@ lemma exp_factor_eq {K : Type*} [Field K] (φK : K →+* ℂ) {ι : Type*} [Fint
   rw [e1, Complex.exp_sum, map_prod]
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Complex.exp_sum, map_prod]
-  exact Finset.prod_congr rfl fun j _ => by rw [Complex.exp_nat_mul, map_pow, ha]
+  exact Finset.prod_congr rfl fun j _ => by rw [Complex.exp_natCast_mul, map_pow, ha]
 
 lemma house_exp_factor_le {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] {d₁ : ℕ}
     (a : Fin d₁ → ι → K) {H : ℝ} (hH : 1 ≤ H) (haH : ∀ i j, house (a i j) ≤ H) {T S₁ : ℕ}
@@ -201,7 +201,7 @@ theorem exp_monomials_deriv_lattice {K : Type*} [Field K] [NumberField K] (φK :
   classical
   set n := Fintype.card ι with hn_def
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨k₀⟩
-  have hS₁ : (1 : ℝ) ≤ S₁ := by exact_mod_cast lt_of_le_of_lt (Nat.zero_le _) (s k₀).2
+  have hS₁ : (1 : ℝ) ≤ S₁ := by exact_mod_cast lt_of_le_of_lt (Nat.zero_le _) (s k₀).isLt
   have hT₁' : (1 : ℝ) ≤ T₁ := by exact_mod_cast hT₁
   /- The `k₀`-th coordinate of the lattice point is `φK v`, `v = Σ s_j η_j`. -/
   set v : K := ∑ j, ((s j : ℕ) : K) * η j with hv
@@ -215,7 +215,7 @@ theorem exp_monomials_deriv_lattice {K : Type*} [Field K] [NumberField K] (φK :
       _ ≤ ∑ j, ((s j : ℕ) : ℝ) * house (η j) :=
           Finset.sum_le_sum fun j _ => house_natCast_mul_le _ _
       _ ≤ ∑ _j : ι, (S₁ : ℝ) * H := Finset.sum_le_sum fun j _ =>
-          mul_le_mul (by exact_mod_cast (s j).2.le) (hηH j) (house_nonneg _) (by positivity)
+          mul_le_mul (by exact_mod_cast (s j).isLt.le) (hηH j) (house_nonneg _) (by positivity)
       _ = (n : ℝ) * S₁ * H := by simp [hn_def]; ring
   have hvφ : 0 < T₀ → φK v = ∑ j, ((s j : ℕ) : ℂ) * y j k₀ := by
     intro hT₀
@@ -234,8 +234,8 @@ theorem exp_monomials_deriv_lattice {K : Type*} [Field K] [NumberField K] (φK :
       IsIntegral ℤ ((δ : K) ^ (k + T₀ + d₁ * n * T₁ * S₁) * γ) := by
     intro l
     set t : Fin d₁ → ℕ := fun i => (l.2 i : ℕ) with ht_def
-    have ht : ∀ i, t i ≤ T₁ := fun i => Nat.lt_succ_iff.mp (l.2 i).2
-    have hτ : (l.1 : ℕ) ≤ T₀ := Nat.lt_succ_iff.mp l.1.2
+    have ht : ∀ i, t i ≤ T₁ := fun i => Nat.lt_succ_iff.mp (l.2 i).isLt
+    have hτ : (l.1 : ℕ) ≤ T₀ := Nat.lt_succ_iff.mp l.1.isLt
     set w : ι → K := fun ν => ∑ i, (t i : K) * ξ i ν with hw
     have hwφ : ∀ ν, φK (w ν) = ∑ i, (t i : ℂ) * x i ν := by
       intro ν; simp [hw, map_sum, map_mul, map_natCast, hξ]
@@ -266,11 +266,11 @@ theorem exp_monomials_deriv_lattice {K : Type*} [Field K] [NumberField K] (φK :
           ≤ house γ₀ * house (∏ i, ∏ j, a i j ^ (t i * (s j : ℕ))) := house_mul_le _ _
         _ ≤ ((((d₁ : ℝ) + 1) * T₁ * H) ^ k * ((n : ℝ) * S₁ * H + k) ^ (l.1 : ℕ)) *
             H ^ (d₁ * n * T₁ * S₁) :=
-            mul_le_mul hγ₀h (house_exp_factor_le a hH haH t ht _ fun j => (s j).2)
+            mul_le_mul hγ₀h (house_exp_factor_le a hH haH t ht _ fun j => (s j).isLt)
               (house_nonneg _) (by positivity)
         _ ≤ _ := by gcongr
     · have hsum : ∑ i, ∑ j, t i * (s j : ℕ) ≤ d₁ * n * T₁ * S₁ :=
-        sum_ts_le t ht (fun j => (s j : ℕ)) fun j => (s j).2
+        sum_ts_le t ht (fun j => (s j : ℕ)) fun j => (s j).isLt
       apply exp_monomials_deriv_lattice_isIntegral_pow_mul_of_le
         (a := k + (l.1 : ℕ) + ∑ i, ∑ j, t i * (s j : ℕ)) (by omega)
       have e : (δ : K) ^ (k + (l.1 : ℕ) + ∑ i, ∑ j, t i * (s j : ℕ)) *

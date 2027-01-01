@@ -1,0 +1,62 @@
+slug: kalai-dimension-five
+title: Kalai's face-count conjecture in dimension five
+summary: >-
+  Proves that every centrally symmetric five-dimensional polytope has at least 243
+  nonempty faces and characterizes equality by Hanner polytopes. The development
+  also exhibits a polytope attaining the bound and builds a library of polytope
+  faces, polarity, face and flag counts, and rigidity.
+branch: discrete geometry
+entry_module: LeanPool.KalaiD5
+authors:
+  - Jesús A. De Loera
+  - Ethan Fang
+  - Shengtao Guo
+  - Junwei Lu
+  - S. Morales
+  - Yuan Yao
+  - Hailun Zheng
+source:
+  title: "Kalai's 3^d conjecture in dimension five: long proof"
+  url: https://github.com/smoralesduarte/kalai-d5-long/tree/7b4f7cc9fb100822fd756844fc40ceb785919e76
+  github_repo: smoralesduarte/kalai-d5-long
+  commit: 7b4f7cc9fb100822fd756844fc40ceb785919e76
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000167&version=1
+  announcement_date: '2026-12-19'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  The authors wrote the comparator statements and supervised the project.
+  Claude Opus 5.5 agents wrote the Lean proofs, with planning assistance from
+  GPT-6 Astra, as described in the upstream README.
+main_declarations:
+  - KalaiD5.kalai_d5_bound
+  - KalaiD5.kalai_d5_equality
+  - KalaiD5.kalai_d5_equality_std
+  - KalaiD5.exists_polytope_faceCount_eq_two_hundred_forty_three
+main_results:
+  - declaration: KalaiD5.kalai_d5_bound
+    informal: >-
+      A full-dimensional centrally symmetric convex polytope in Euclidean
+      five-space has at least 243 nonempty faces, including the polytope itself.
+  - declaration: KalaiD5.kalai_d5_equality
+    informal: >-
+      For such a polytope, equality holds exactly when translating it to its
+      center gives a Hanner polytope, defined by products and free sums in
+      complementary subspaces.
+  - declaration: KalaiD5.kalai_d5_equality_std
+    informal: >-
+      Equivalently, the centered polytope attaining equality is an invertible
+      linear image of a standard Hanner polytope in dimension five.
+  - declaration: KalaiD5.exists_polytope_faceCount_eq_two_hundred_forty_three
+    informal: >-
+      A full-dimensional centrally symmetric five-dimensional polytope with
+      exactly 243 nonempty faces exists.
+tags:
+  - convex-polytopes
+  - face-lattices
+  - discrete-geometry
+msc:
+  - 52B05
+  - 52B11
+  - 52B12

@@ -310,10 +310,10 @@ theorem cos_cos_cos_of_kernel (L : ℝ) (u v : ℕ → ℝ)
         (∑' i : ℕ, u i * Real.cos ((i : ℝ) * Real.pi * x / L)) *
           (∑' j : ℕ, v j * Real.cos ((j : ℝ) * Real.pi * x / L)) *
           Real.cos ((k : ℝ) * Real.pi * x / L) =
-      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.1.1 * v p.1.2) +
+      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -(k : ℤ)},
-            u p.1.1 * v p.1.2) +
-          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.1.1 * v p.1.2)) +
+            u p.val.1 * v p.val.2) +
+          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.val.1 * v p.val.2)) +
         L / 4 * (if k = 0 then u 0 * v 0 else 0) := by
   have h := hasSum_integral_tsum_mul_tsum 0 L u v
     (fun i x => Real.cos ((i : ℝ) * Real.pi * x / L))
@@ -362,19 +362,19 @@ theorem two_cosines_two_sines_of_kernel (L : ℝ) (u v : ℕ → ℝ)
           Real.sin ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) + k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2)) := by
+            u p.val.1 * v p.val.2)) := by
   have h := hasSum_integral_tsum_mul_tsum 0 L u v
     (fun i x => Real.cos ((i : ℝ) * Real.pi * x / L))
     (fun j x => Real.cos ((j : ℝ) * Real.pi * x / L))
@@ -462,19 +462,19 @@ theorem cos_cos_cos_cos_of_kernel (L : ℝ) (u v w : ℕ → ℝ)
           Real.cos ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2)) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2)) +
         L / 8 * (if k = 0 then u 0 * v 0 * w 0 else 0) := by
   have h := hasSum_integral_tsum_mul_tsum 0 L u (fun q : ℕ × ℕ => v q.1 * w q.2)
     (fun i x => Real.cos ((i : ℝ) * Real.pi * x / L))

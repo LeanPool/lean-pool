@@ -57,13 +57,13 @@ theorem exists_homeomorph_of_two_closed_pieces
     change Continuous (fun x : A => F x.val)
     have heq : (fun x : A => F x.val) = fun x => (f x).val := funext hFA
     rw [heq]
-    exact continuous_subtype_val.comp f.continuous
+    exact continuous_subtypeVal.comp f.continuous
   have hFcB : ContinuousOn F B := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     change Continuous (fun x : B => F x.val)
     have heq : (fun x : B => F x.val) = fun x => (g x).val := funext hFB
     rw [heq]
-    exact continuous_subtype_val.comp g.continuous
+    exact continuous_subtypeVal.comp g.continuous
   have hFc : Continuous F := by
     have hc := hFcA.union_of_isClosed hFcB hA hB
     rw [hcover] at hc

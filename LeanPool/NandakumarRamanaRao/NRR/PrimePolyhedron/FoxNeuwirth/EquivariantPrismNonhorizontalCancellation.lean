@@ -90,14 +90,10 @@ noncomputable def deltaCast {m n : Nat} (h : m = n) : Delta m → Delta n :=
 @[simp] theorem cofacePoint_apply_succAbove
     (n : Nat) (k : Fin (n + 2)) (x : Delta n) (i : Fin (n + 1)) :
     cofacePoint n k x (k.succAbove i) = x i := by
-  unfold cofacePoint
-  simp +decide only [FiniteSimplex.map_coe]
-  simp +decide only [FunOnFinite.linearMap, LinearMap.coe_comp, LinearEquiv.coe_coe,
-    Function.comp_apply, Finsupp.lmapDomain_apply, Finsupp.linearEquivFunOnFinite_apply]
-  simp +decide only [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.single_apply,
-    Fin.succAbove_inj, Finsupp.sum_ite_eq', Finsupp.mem_support_iff,
-    Finsupp.linearEquivFunOnFinite_symm_apply, ne_eq, ite_not, ite_eq_right_iff]
-  exact fun h => h.symm
+  change (SphereOddDegree.FiniteSimplex.map (S := Real) k.succAbove x : Fin (n + 2) → Real)
+    (k.succAbove i) = x i
+  rw [SphereOddDegree.FiniteSimplex.map_coe, FunOnFinite.linearMap_apply_apply]
+  simp [Finset.sum_filter]
 
 @[simp] theorem cofacePoint_apply_deleted
     (n : Nat) (k : Fin (n + 2)) (x : Delta n) :
@@ -117,7 +113,7 @@ noncomputable def deltaCast {m n : Nat} (h : m = n) : Delta m → Delta n :=
 
 /-- The value of `Fin.succAbove`, exposed without proof-term-sensitive casts. -/
 theorem fin_succAbove_val {n : Nat} (k : Fin (n + 1)) (i : Fin n) :
-    (k.succAbove i).1 = if i.1 < k.1 then i.1 else i.1 + 1 := by
+    (k.succAbove i).val = if i.val < k.val then i.val else i.val + 1 := by
   rcases lt_or_ge i.castSucc k with hlt | hge
   · rw [Fin.succAbove_of_castSucc_lt k i hlt, ite_eq_left]
     · rfl
@@ -501,20 +497,20 @@ theorem iterated_weighted_boundary
 /-- Generic staircase time coordinate for a spatial `n`-simplex. -/
 def genericStaircaseTime
     (k : Fin (n + 1)) (j : Fin (n + 2)) : Fin 2 :=
-  if j.1 <= k.1 then 0 else 1
+  if j.val <= k.val then 0 else 1
 
 /-- Generic staircase spatial vertex. -/
 def genericStaircaseSpatial
     (k : Fin (n + 1)) (j : Fin (n + 2)) : Fin (n + 1) :=
-  if h : j.1 <= k.1 then
-    ⟨j.1, lt_of_le_of_lt h k.2⟩
+  if h : j.val <= k.val then
+    ⟨j.val, lt_of_le_of_lt h k.isLt⟩
   else
-    ⟨j.1 - 1, by have := j.2; have := Nat.lt_of_not_ge h; omega⟩
+    ⟨j.val - 1, by have := j.isLt; have := Nat.lt_of_not_ge h; omega⟩
 
 @[simp] theorem genericStaircaseSpatial_val
     (k : Fin (n + 1)) (j : Fin (n + 2)) :
-    (genericStaircaseSpatial k j).1 =
-      if j.1 ≤ k.1 then j.1 else j.1 - 1 := by
+    (genericStaircaseSpatial k j).val =
+      if j.val ≤ k.val then j.val else j.val - 1 := by
   unfold genericStaircaseSpatial
   split_ifs <;> rfl
 
@@ -541,7 +537,7 @@ noncomputable def genericStaircaseSpatialPoint
         · intro i hi hne
           rw [ite_eq_right (Ne.symm hne)]
         · simp
-      _ = 1 := w.2.2
+      _ = 1 := w.property.2
 
 /-- Interval barycentric point in the generic staircase simplex. -/
 noncomputable def genericStaircaseIntervalPoint
@@ -561,7 +557,7 @@ noncomputable def genericStaircaseIntervalPoint
             by_cases h : genericStaircaseTime k j = 1
             · simp [h]
             · simp [h]
-      _ = 1 := w.2.2
+      _ = 1 := w.property.2
 
 /-- Generic staircase prism simplex over a spatial simplex map. -/
 noncomputable def staircasePrismMap
@@ -603,7 +599,7 @@ theorem genericStaircaseSpatial_adjacent_of_ne
     (hj : j ≠ (Fin.succ h).castSucc) :
     genericStaircaseSpatial h.castSucc j =
       genericStaircaseSpatial (Fin.succ h) j := by
-  have hjval : j.1 ≠ h.1 + 1 := by
+  have hjval : j.val ≠ h.val + 1 := by
     intro heq
     apply hj
     apply Fin.ext
@@ -619,7 +615,7 @@ theorem genericStaircaseTime_adjacent_of_ne
     (hj : j ≠ (Fin.succ h).castSucc) :
     genericStaircaseTime h.castSucc j =
       genericStaircaseTime (Fin.succ h) j := by
-  have hjval : j.1 ≠ h.1 + 1 := by
+  have hjval : j.val ≠ h.val + 1 := by
     intro heq
     apply hj
     apply Fin.ext
@@ -695,22 +691,22 @@ abbrev StaircaseFacetClass (n : Nat) :=
 /-- Classify a facet occurrence of a staircase simplex. -/
 noncomputable def staircaseFacetClassify
     (n : Nat) (z : Fin (n + 1) × Fin (n + 2)) : StaircaseFacetClass n :=
-  if hlt : z.2.1 < z.1.1 then
+  if hlt : z.2.val < z.1.val then
     Sum.inr (Sum.inr (Sum.inr
-      (⟨z.2.1, by omega⟩, ⟨z.1.1 - 1, by omega⟩)))
-  else if heq : z.2.1 = z.1.1 then
-    if hz : z.1.1 = 0 then
+      (⟨z.2.val, by omega⟩, ⟨z.1.val - 1, by omega⟩)))
+  else if heq : z.2.val = z.1.val then
+    if hz : z.1.val = 0 then
       Sum.inl ()
     else
-      Sum.inr (Sum.inr (Sum.inl (Sum.inl ⟨z.1.1 - 1, by omega⟩)))
-  else if hnext : z.2.1 = z.1.1 + 1 then
-    if hlast : z.1.1 = n then
+      Sum.inr (Sum.inr (Sum.inl (Sum.inl ⟨z.1.val - 1, by omega⟩)))
+  else if hnext : z.2.val = z.1.val + 1 then
+    if hlast : z.1.val = n then
       Sum.inr (Sum.inl ())
     else
-      Sum.inr (Sum.inr (Sum.inl (Sum.inr ⟨z.1.1, by omega⟩)))
+      Sum.inr (Sum.inr (Sum.inl (Sum.inr ⟨z.1.val, by omega⟩)))
   else
     Sum.inr (Sum.inr (Sum.inr
-      (⟨z.2.1 - 1, by omega⟩, ⟨z.1.1, by omega⟩)))
+      (⟨z.2.val - 1, by omega⟩, ⟨z.1.val, by omega⟩)))
 
 /-- Recover the unique staircase-simplex facet occurrence from its combinatorial class. -/
 def staircaseFacetUnclassify
@@ -722,7 +718,7 @@ def staircaseFacetUnclassify
   | Sum.inr (Sum.inr (Sum.inl (Sum.inr h))) =>
       (h.castSucc, (Fin.succ h).castSucc)
   | Sum.inr (Sum.inr (Sum.inr (r, h))) =>
-      if r.1 ≤ h.1 then (Fin.succ h, r.castSucc)
+      if r.val ≤ h.val then (Fin.succ h, r.castSucc)
       else (h.castSucc, Fin.succ r)
 
 /-- The complete finite partition of staircase facet occurrences. -/
@@ -733,30 +729,30 @@ noncomputable def staircaseFacetEquiv
   left_inv := by
     intro z
     rcases z with ⟨k, j⟩
-    by_cases hlt : j.1 < k.1
-    · have hside : j.1 ≤ k.1 - 1 := by omega
+    by_cases hlt : j.val < k.val
+    · have hside : j.val ≤ k.val - 1 := by omega
       apply Prod.ext
       · apply Fin.ext
         simp [staircaseFacetClassify, staircaseFacetUnclassify, hlt, hside]
         omega
       · apply Fin.ext
         simp [staircaseFacetClassify, staircaseFacetUnclassify, hlt, hside]
-    · by_cases heq : j.1 = k.1
-      · by_cases hz : k.1 = 0
+    · by_cases heq : j.val = k.val
+      · by_cases hz : k.val = 0
         · apply Prod.ext <;> apply Fin.ext <;>
             simp [staircaseFacetClassify, staircaseFacetUnclassify,  heq, hz]
         · apply Prod.ext <;> apply Fin.ext <;>
             simp [staircaseFacetClassify, staircaseFacetUnclassify,  heq, hz] <;> omega
-      · by_cases hnext : j.1 = k.1 + 1
-        · by_cases hlast : k.1 = n
+      · by_cases hnext : j.val = k.val + 1
+        · by_cases hlast : k.val = n
           · apply Prod.ext <;> apply Fin.ext <;>
               simp [staircaseFacetClassify, staircaseFacetUnclassify,
                 hnext, hlast]
           · apply Prod.ext <;> apply Fin.ext <;>
               simp [staircaseFacetClassify, staircaseFacetUnclassify,
                 hnext, hlast]
-        · have hfar : k.1 + 1 < j.1 := by omega
-          have hside : ¬ j.1 - 1 ≤ k.1 := by omega
+        · have hfar : k.val + 1 < j.val := by omega
+          have hside : ¬ j.val - 1 ≤ k.val := by omega
           apply Prod.ext
           · apply Fin.ext
             simp [staircaseFacetClassify, staircaseFacetUnclassify, hlt, heq,
@@ -774,17 +770,17 @@ noncomputable def staircaseFacetEquiv
       · rcases c with c | c
         · rcases c with h | h
           · simp [staircaseFacetClassify, staircaseFacetUnclassify]
-          · have hh : h.1 ≠ n := by exact Nat.ne_of_lt h.isLt
+          · have hh : h.val ≠ n := by exact Nat.ne_of_lt h.isLt
             simp [staircaseFacetClassify, staircaseFacetUnclassify, hh]
         · rcases c with ⟨r, h⟩
-          by_cases hrh : r.1 ≤ h.1
+          by_cases hrh : r.val ≤ h.val
           · simp [staircaseFacetClassify, staircaseFacetUnclassify, hrh]
-          · have hhr : h.1 < r.1 := Nat.lt_of_not_ge hrh
-            have hrle : r.1 ≤ n := Nat.le_of_lt_succ r.isLt
-            have hnot : ¬ r.1 ≤ h.1 := hrh
-            have hlt' : ¬ r.1 + 1 < h.1 := by omega
-            have heq' : r.1 + 1 ≠ h.1 := by omega
-            have hnext' : r.1 ≠ h.1 := by omega
+          · have hhr : h.val < r.val := Nat.lt_of_not_ge hrh
+            have hrle : r.val ≤ n := Nat.le_of_lt_succ r.isLt
+            have hnot : ¬ r.val ≤ h.val := hrh
+            have hlt' : ¬ r.val + 1 < h.val := by omega
+            have heq' : r.val + 1 ≠ h.val := by omega
+            have hnext' : r.val ≠ h.val := by omega
             simp [staircaseFacetClassify, staircaseFacetUnclassify,
               hlt', heq', hnext', hnot]
 
@@ -804,7 +800,7 @@ theorem genericStaircaseSpatialPoint_eq_map
 along `genericStaircaseTime`. -/
 theorem genericStaircaseIntervalPoint_eq_map_apply_one
     (n : Nat) (k : Fin (n + 1)) (w : Delta (n + 1)) :
-    (genericStaircaseIntervalPoint n k w).1 =
+    (genericStaircaseIntervalPoint n k w).val =
       SphereOddDegree.FiniteSimplex.map (S := Real) (genericStaircaseTime k) w (1 : Fin 2) := by
   rw [SphereOddDegree.FiniteSimplex.map_coe, FunOnFinite.linearMap_apply_apply]
   simp only [genericStaircaseIntervalPoint]
@@ -813,7 +809,7 @@ theorem genericStaircaseIntervalPoint_eq_map_apply_one
 /-- Deleting a spatial vertex weakly before the staircase break commutes with the spatial
 staircase projection. -/
 theorem genericStaircaseSpatial_succ_comp_sideCoface_of_le
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.1 ≤ h.1) :
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.val ≤ h.val) :
     genericStaircaseSpatial (Fin.succ h) ∘ r.castSucc.succAbove =
       r.succAbove ∘ genericStaircaseSpatial h := by
   funext i
@@ -825,7 +821,7 @@ theorem genericStaircaseSpatial_succ_comp_sideCoface_of_le
 /-- Deleting a spatial vertex weakly before the staircase break commutes with the interval
 staircase projection. -/
 theorem genericStaircaseTime_succ_comp_sideCoface_of_le
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.1 ≤ h.1) :
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.val ≤ h.val) :
     genericStaircaseTime (Fin.succ h) ∘ r.castSucc.succAbove =
       genericStaircaseTime h := by
   funext i
@@ -837,7 +833,7 @@ theorem genericStaircaseTime_succ_comp_sideCoface_of_le
 /-- Deleting a spatial vertex after the staircase break commutes with the spatial staircase
 projection. -/
 theorem genericStaircaseSpatial_castSucc_comp_sideCoface_of_gt
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.1 < r.1) :
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.val < r.val) :
     genericStaircaseSpatial h.castSucc ∘ (Fin.succ r).succAbove =
       r.succAbove ∘ genericStaircaseSpatial h := by
   funext i
@@ -849,7 +845,7 @@ theorem genericStaircaseSpatial_castSucc_comp_sideCoface_of_gt
 /-- Deleting a spatial vertex after the staircase break commutes with the interval staircase
 projection. -/
 theorem genericStaircaseTime_castSucc_comp_sideCoface_of_gt
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.1 < r.1) :
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.val < r.val) :
     genericStaircaseTime h.castSucc ∘ (Fin.succ r).succAbove =
       genericStaircaseTime h := by
   funext i
@@ -860,7 +856,7 @@ theorem genericStaircaseTime_castSucc_comp_sideCoface_of_gt
 
 /-- Spatial-point naturality for a side face weakly before the staircase break. -/
 theorem genericStaircaseSpatialPoint_side_of_le
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.1 ≤ h.1)
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.val ≤ h.val)
     (x : Delta (n + 1)) :
     genericStaircaseSpatialPoint (n + 1) (Fin.succ h)
         (cofacePoint (n + 1) r.castSucc x) =
@@ -881,7 +877,7 @@ theorem genericStaircaseSpatialPoint_side_of_le
 
 /-- Interval-point naturality for a side face weakly before the staircase break. -/
 theorem genericStaircaseIntervalPoint_side_of_le
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.1 ≤ h.1)
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : r.val ≤ h.val)
     (x : Delta (n + 1)) :
     genericStaircaseIntervalPoint (n + 1) (Fin.succ h)
         (cofacePoint (n + 1) r.castSucc x) =
@@ -889,7 +885,7 @@ theorem genericStaircaseIntervalPoint_side_of_le
   apply Subtype.ext
   calc
     (genericStaircaseIntervalPoint (n + 1) (Fin.succ h)
-        (cofacePoint (n + 1) r.castSucc x)).1 =
+        (cofacePoint (n + 1) r.castSucc x)).val =
       SphereOddDegree.FiniteSimplex.map (S := Real)
         (genericStaircaseTime (Fin.succ h) ∘ r.castSucc.succAbove) x
           (1 : Fin 2) := by
@@ -897,12 +893,12 @@ theorem genericStaircaseIntervalPoint_side_of_le
               SphereOddDegree.FiniteSimplex.map_comp_apply]
     _ = SphereOddDegree.FiniteSimplex.map (S := Real) (genericStaircaseTime h) x (1 : Fin 2) := by
           rw [genericStaircaseTime_succ_comp_sideCoface_of_le n r h hrh]
-    _ = (genericStaircaseIntervalPoint n h x).1 := by
+    _ = (genericStaircaseIntervalPoint n h x).val := by
           rw [genericStaircaseIntervalPoint_eq_map_apply_one]
 
 /-- Spatial-point naturality for a side face after the staircase break. -/
 theorem genericStaircaseSpatialPoint_side_of_gt
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.1 < r.1)
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.val < r.val)
     (x : Delta (n + 1)) :
     genericStaircaseSpatialPoint (n + 1) h.castSucc
         (cofacePoint (n + 1) (Fin.succ r) x) =
@@ -923,7 +919,7 @@ theorem genericStaircaseSpatialPoint_side_of_gt
 
 /-- Interval-point naturality for a side face after the staircase break. -/
 theorem genericStaircaseIntervalPoint_side_of_gt
-    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.1 < r.1)
+    (n : Nat) (r : Fin (n + 2)) (h : Fin (n + 1)) (hrh : h.val < r.val)
     (x : Delta (n + 1)) :
     genericStaircaseIntervalPoint (n + 1) h.castSucc
         (cofacePoint (n + 1) (Fin.succ r) x) =
@@ -931,7 +927,7 @@ theorem genericStaircaseIntervalPoint_side_of_gt
   apply Subtype.ext
   calc
     (genericStaircaseIntervalPoint (n + 1) h.castSucc
-        (cofacePoint (n + 1) (Fin.succ r) x)).1 =
+        (cofacePoint (n + 1) (Fin.succ r) x)).val =
       SphereOddDegree.FiniteSimplex.map (S := Real)
         (genericStaircaseTime h.castSucc ∘ (Fin.succ r).succAbove) x
           (1 : Fin 2) := by
@@ -939,7 +935,7 @@ theorem genericStaircaseIntervalPoint_side_of_gt
               SphereOddDegree.FiniteSimplex.map_comp_apply]
     _ = SphereOddDegree.FiniteSimplex.map (S := Real) (genericStaircaseTime h) x (1 : Fin 2) := by
           rw [genericStaircaseTime_castSucc_comp_sideCoface_of_gt n r h hrh]
-    _ = (genericStaircaseIntervalPoint n h x).1 := by
+    _ = (genericStaircaseIntervalPoint n h x).val := by
           rw [genericStaircaseIntervalPoint_eq_map_apply_one]
 /-- The first facet of the first staircase simplex is the upper endpoint. -/
 theorem staircase_upper_face_eq
@@ -979,7 +975,7 @@ theorem staircase_upper_face_eq
     simp_rw [ite_eq_right (hpos _)]
     simp only [↓reduceIte, zero_add]
     rw [hs]
-    exact x.2.2
+    exact x.property.2
 /-- The last facet of the last staircase simplex is the lower endpoint. -/
 theorem staircase_lower_face_eq
     {X : Type} (n : Nat) (sigma : Delta n → X) :
@@ -997,7 +993,7 @@ theorem staircase_lower_face_eq
       simp only [Function.comp_apply]
       rw [Fin.succAbove_last]
       simp only [genericStaircaseSpatial]
-      have hi : i.1 ≤ n := by omega
+      have hi : i.val ≤ n := by omega
       simp [hi]
     rw [hf]
     apply SphereOddDegree.FiniteSimplex.ext
@@ -1009,7 +1005,7 @@ theorem staircase_lower_face_eq
       genericStaircaseIntervalPoint, genericStaircaseTime]
     apply Finset.sum_eq_zero
     intro i hi
-    by_cases hni : n < i.1
+    by_cases hni : n < i.val
     · have hilast : i = Fin.last (n + 1) := by apply Fin.ext; simp; omega
       subst i
       simp [cofacePoint_apply_deleted]
@@ -1017,7 +1013,7 @@ theorem staircase_lower_face_eq
 /-- Side facet formula when the deleted spatial vertex occurs weakly before the staircase break. -/
 theorem staircase_side_face_of_le
     {X : Type} (n : Nat) (sigma : Delta n → X)
-    (r : Fin (n + 1)) (h : Fin n) (hrh : r.1 ≤ h.1) :
+    (r : Fin (n + 1)) (h : Fin n) (hrh : r.val ≤ h.val) :
     (fun x => staircasePrismMap n sigma (Fin.succ h)
       (cofacePoint n r.castSucc x)) = sidePrismMap n sigma r h := by
   cases n with
@@ -1032,7 +1028,7 @@ theorem staircase_side_face_of_le
 /-- Side facet formula when the deleted spatial vertex occurs after the staircase break. -/
 theorem staircase_side_face_of_gt
     {X : Type} (n : Nat) (sigma : Delta n → X)
-    (r : Fin (n + 1)) (h : Fin n) (hrh : h.1 < r.1) :
+    (r : Fin (n + 1)) (h : Fin n) (hrh : h.val < r.val) :
     (fun x => staircasePrismMap n sigma h.castSucc
       (cofacePoint n (Fin.succ r) x)) = sidePrismMap n sigma r h := by
   cases n with
@@ -1055,7 +1051,7 @@ theorem staircaseFacet_sum_decomposition
           ((∑ h : Fin n, F (Fin.succ h) (Fin.succ h).castSucc) +
             (∑ h : Fin n, F h.castSucc (Fin.succ h).castSucc)) +
           ∑ r : Fin (n + 1), ∑ h : Fin n,
-            if r.1 ≤ h.1 then F (Fin.succ h) r.castSucc
+            if r.val ≤ h.val then F (Fin.succ h) r.castSucc
             else F h.castSucc (Fin.succ r)) := by
   rw [← Fintype.sum_prod_type (fun z : Fin (n + 1) × Fin (n + 2) => F z.1 z.2)]
   calc
@@ -1074,18 +1070,18 @@ theorem staircaseFacet_sum_decomposition
         Finset.sum_const, Finset.card_singleton, one_smul, Fin.castSucc_succ]
       have hs :
           (∑ r : Fin (n + 1), ∑ h : Fin n,
-            F (if r.1 ≤ h.1 then (Fin.succ h, r.castSucc)
+            F (if r.val ≤ h.val then (Fin.succ h, r.castSucc)
               else (h.castSucc, Fin.succ r)).1
-              (if r.1 ≤ h.1 then (Fin.succ h, r.castSucc)
+              (if r.val ≤ h.val then (Fin.succ h, r.castSucc)
               else (h.castSucc, Fin.succ r)).2) =
           ∑ r : Fin (n + 1), ∑ h : Fin n,
-            if r.1 ≤ h.1 then F (Fin.succ h) r.castSucc
+            if r.val ≤ h.val then F (Fin.succ h) r.castSucc
             else F h.castSucc (Fin.succ r) := by
         apply Finset.sum_congr rfl
         intro r hr
         apply Finset.sum_congr rfl
         intro h hh
-        by_cases hrh : r.1 ≤ h.1 <;> simp [hrh]
+        by_cases hrh : r.val ≤ h.val <;> simp [hrh]
       rw [hs]
       ac_rfl
 
@@ -1102,18 +1098,18 @@ theorem staircase_weighted_boundary
     (n : Nat) (sigma : Delta n -> X)
     (W : (Delta n -> X × Set.Icc (0 : Real) 1) -> R) :
     (∑ k : Fin (n + 1),
-      ((-1 : R) ^ k.1) *
+      ((-1 : R) ^ k.val) *
         ∑ j : Fin (n + 2),
           SimplicialChain.faceSign j *
             W (fun x => staircasePrismMap n sigma k (cofacePoint n j x))) =
       W (upperEndpointMap sigma) - W (lowerEndpointMap sigma) -
         ∑ r : Fin (n + 1),
-          ((-1 : R) ^ r.1) *
+          ((-1 : R) ^ r.val) *
             ∑ h : Fin n,
-              ((-1 : R) ^ h.1) * W (sidePrismMap n sigma r h) := by
+              ((-1 : R) ^ h.val) * W (sidePrismMap n sigma r h) := by
   classical
   let F : Fin (n + 1) -> Fin (n + 2) -> R := fun k j =>
-    ((-1 : R) ^ k.1) *
+    ((-1 : R) ^ k.val) *
       (SimplicialChain.faceSign j *
         W (fun x => staircasePrismMap n sigma k (cofacePoint n j x)))
   have hupper : F 0 0 = W (upperEndpointMap sigma) := by
@@ -1149,23 +1145,23 @@ theorem staircase_weighted_boundary
     ring
   have hside :
       (∑ r : Fin (n + 1), ∑ h : Fin n,
-        if r.1 <= h.1 then F (Fin.succ h) r.castSucc
+        if r.val <= h.val then F (Fin.succ h) r.castSucc
         else F h.castSucc (Fin.succ r)) =
       -∑ r : Fin (n + 1),
-        ((-1 : R) ^ r.1) *
-          ∑ h : Fin n, ((-1 : R) ^ h.1) * W (sidePrismMap n sigma r h) := by
+        ((-1 : R) ^ r.val) *
+          ∑ h : Fin n, ((-1 : R) ^ h.val) * W (sidePrismMap n sigma r h) := by
     calc
       (∑ r : Fin (n + 1), ∑ h : Fin n,
-        if r.1 <= h.1 then F (Fin.succ h) r.castSucc
+        if r.val <= h.val then F (Fin.succ h) r.castSucc
         else F h.castSucc (Fin.succ r)) =
           ∑ r : Fin (n + 1), ∑ h : Fin n,
-            -((( -1 : R) ^ r.1) *
-              (((-1 : R) ^ h.1) * W (sidePrismMap n sigma r h))) := by
+            -((( -1 : R) ^ r.val) *
+              (((-1 : R) ^ h.val) * W (sidePrismMap n sigma r h))) := by
             apply Finset.sum_congr rfl
             intro r hr
             apply Finset.sum_congr rfl
             intro h hh
-            by_cases hrh : r.1 <= h.1
+            by_cases hrh : r.val <= h.val
             · rw [ite_eq_left hrh]
               dsimp [F]
               rw [staircase_side_face_of_le n sigma r h hrh]
@@ -1174,15 +1170,15 @@ theorem staircase_weighted_boundary
               rw [pow_succ]
               ring
             · rw [ite_eq_right hrh]
-              have hhr : h.1 < r.1 := Nat.lt_of_not_ge hrh
+              have hhr : h.val < r.val := Nat.lt_of_not_ge hrh
               dsimp [F]
               rw [staircase_side_face_of_gt n sigma r h hhr]
               simp only [SimplicialChain.faceSign, Fin.val_succ]
               rw [pow_succ]
               ring
       _ = -∑ r : Fin (n + 1),
-          ((-1 : R) ^ r.1) *
-            ∑ h : Fin n, ((-1 : R) ^ h.1) * W (sidePrismMap n sigma r h) := by
+          ((-1 : R) ^ r.val) *
+            ∑ h : Fin n, ((-1 : R) ^ h.val) * W (sidePrismMap n sigma r h) := by
         simp_rw [Finset.mul_sum]
         rw [← Finset.sum_neg_distrib]
         apply Finset.sum_congr rfl
@@ -1394,13 +1390,13 @@ theorem realizedFacetWeight_translateFacetMap
 def MapIsLowerHorizontal
     (tau : Delta (p - 1) -> Realization p × Set.Icc (0 : Real) 1) : Prop :=
   ∀ i : Fin p,
-    (tau (SphereOddDegree.FiniteSimplex.vertex (S := Real) (facetCoordinateIndex i))).2.1 = 0
+    (tau (SphereOddDegree.FiniteSimplex.vertex (S := Real) (facetCoordinateIndex i))).2.val = 0
 
 /-- A facet map is upper horizontal when every one of its vertices has time one. -/
 def MapIsUpperHorizontal
     (tau : Delta (p - 1) -> Realization p × Set.Icc (0 : Real) 1) : Prop :=
   ∀ i : Fin p,
-    (tau (SphereOddDegree.FiniteSimplex.vertex (S := Real) (facetCoordinateIndex i))).2.1 = 1
+    (tau (SphereOddDegree.FiniteSimplex.vertex (S := Real) (facetCoordinateIndex i))).2.val = 1
 
 /-- Weight used for the nonhorizontal part of the boundary. -/
 noncomputable def nonhorizontalMapWeight
@@ -1481,10 +1477,10 @@ theorem nonhorizontalContribution_eq_occurrence_sum
         constructor <;> intro h i
         · have hi := h i
           rw [occurrenceFacetMap_vertex] at hi
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 0
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 0
           exact hi
         · have hi := h i
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 0 at hi
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 0 at hi
           rw [occurrenceFacetMap_vertex]
           exact hi
       have hu : MapIsUpperHorizontal (occurrenceFacetMap hp N L o) ↔
@@ -1492,10 +1488,10 @@ theorem nonhorizontalContribution_eq_occurrence_sum
         constructor <;> intro h i
         · have hi := h i
           rw [occurrenceFacetMap_vertex] at hi
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 1
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 1
           exact hi
         · have hi := h i
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 1 at hi
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 1 at hi
           rw [occurrenceFacetMap_vertex]
           exact hi
       unfold nonhorizontalMapWeight
@@ -1671,7 +1667,7 @@ noncomputable def orbitFaceWitnessEquiv
     Fin p ≃ OrbitFaceWitness hp c where
   toFun k := ⟨((orbitFaceClass hp c k, orbitTopCellOfFace hp c k), k),
     orbitTopCellOfFace_restrict hp c k⟩
-  invFun z := z.1.2
+  invFun z := z.val.2
   left_inv := by intro k; rfl
   right_inv := by
     rintro ⟨⟨⟨qf, s⟩, k⟩, hface⟩
@@ -1747,8 +1743,8 @@ theorem orbitFaceWitness_sum
         else 0) =
       ∑ z : OrbitFaceWitness hp c,
         SimplicialChain.faceSign (R := ZMod p) (d := p - 2)
-            (orbitFacetIndex hp z.1.2) *
-          W (PrimeOrbitCycle.facetRepresentative hp z.1.1.1) := by
+            (orbitFacetIndex hp z.val.2) *
+          W (PrimeOrbitCycle.facetRepresentative hp z.val.1.1) := by
   classical
   rw [← Fintype.sum_prod_type (fun z :
     PrimeOrbitCycle.FacetOrbit hp × c.orbit =>
@@ -1885,7 +1881,7 @@ theorem occurrenceFacetMap_eq_iteratedFacetMap_succ
       (StandardSimplex.ofDelta
         (affineCompMap (n + 1) L rho
           (deltaCast rfl
-            (cofacePoint n (facetFaceIndex hp j) x))))).1 = _
+            (cofacePoint n (facetFaceIndex hp j) x))))).val = _
     simp only [deltaCast_rfl, StandardSimplex.ofDelta,
       SubdivisionPrismCharts.intervalPoint,
       SubdivisionPrismCharts.intervalWeight, genericStaircaseIntervalPoint,
@@ -2072,14 +2068,14 @@ theorem spatialSide_scaled_boundary
           iteratedSign (ZMod (n + 1 + 1)) N spatial) *
         (iteratedSign (ZMod (n + 1 + 1)) L eta *
           (SimplicialChain.faceSign r *
-            ((((-1 : ZMod (n + 1 + 1)) ^ h.1)) *
+            ((((-1 : ZMod (n + 1 + 1)) ^ h.val)) *
               spatialSideWeight hp N L a eta h
                 (iteratedFacetMap n N
                   (ReferenceAffineOrbitCount.topRepr hp orbit).realizationContinuousMap
                   spatial r))))) =
       ((PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
         iteratedSign (ZMod (n + 1 + 1)) L eta *
-        ((-1 : ZMod (n + 1 + 1)) ^ h.1)) *
+        ((-1 : ZMod (n + 1 + 1)) ^ h.val)) *
       (∑ j : Fin (n + 1 + 1), SimplicialChain.faceSign j *
         ∑ theta : Fin N → Equiv.Perm (Fin (n + 1)),
           iteratedSign (ZMod (n + 1 + 1)) N theta *
@@ -2153,7 +2149,7 @@ theorem fixed_refined_orbit_pairing_cancels
     (∑ orbit : PrimeOrbitCycle.TopOrbit hp,
       ∑ j : Fin (n + 1 + 1),
         (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
-          iteratedSign (ZMod (n + 1 + 1)) L eta * (-1) ^ h.1 *
+          iteratedSign (ZMod (n + 1 + 1)) L eta * (-1) ^ h.val *
           (SimplicialChain.faceSign j *
             (iteratedSign (ZMod (n + 1 + 1)) N theta *
               W ((PrimeOrbitCycle.topRepresentative hp orbit).restrict
@@ -2161,7 +2157,7 @@ theorem fixed_refined_orbit_pairing_cancels
   have hz := orbit_boundary_pairing_eq_zero hp W hW
   calc
     _ = (iteratedSign (ZMod (n + 1 + 1)) L eta *
-          ((-1 : ZMod (n + 1 + 1)) ^ h.1) *
+          ((-1 : ZMod (n + 1 + 1)) ^ h.val) *
           iteratedSign (ZMod (n + 1 + 1)) N theta) *
         (∑ orbit,
           (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
@@ -2177,7 +2173,7 @@ theorem fixed_refined_orbit_pairing_cancels
               (∑ j : Fin (n + 1 + 1),
                 (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
                   iteratedSign (ZMod (n + 1 + 1)) L eta *
-                  ((-1 : ZMod (n + 1 + 1)) ^ h.1 *
+                  ((-1 : ZMod (n + 1 + 1)) ^ h.val *
                   (SimplicialChain.faceSign j *
                     (iteratedSign (ZMod (n + 1 + 1)) N theta *
                       W ((PrimeOrbitCycle.topRepresentative hp orbit).restrict
@@ -2185,7 +2181,7 @@ theorem fixed_refined_orbit_pairing_cancels
                 ∑ k : Fin (n + 1 + 1),
                   (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
                     iteratedSign (ZMod (n + 1 + 1)) L eta *
-                    ((-1 : ZMod (n + 1 + 1)) ^ h.1 *
+                    ((-1 : ZMod (n + 1 + 1)) ^ h.val *
                     (SimplicialChain.faceSign (orbitFacetIndex hp k) *
                       (iteratedSign (ZMod (n + 1 + 1)) N theta *
                         W ((PrimeOrbitCycle.topRepresentative hp orbit).restrict
@@ -2193,7 +2189,7 @@ theorem fixed_refined_orbit_pairing_cancels
             exact (Equiv.sum_comp (orbitFacetEquiv hp) (fun j =>
               (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
                 iteratedSign (ZMod (n + 1 + 1)) L eta *
-                ((-1 : ZMod (n + 1 + 1)) ^ h.1 *
+                ((-1 : ZMod (n + 1 + 1)) ^ h.val *
                 (SimplicialChain.faceSign j *
                   (iteratedSign (ZMod (n + 1 + 1)) N theta *
                     W ((PrimeOrbitCycle.topRepresentative hp orbit).restrict
@@ -2202,7 +2198,7 @@ theorem fixed_refined_orbit_pairing_cancels
             _ = ∑ j : Fin (n + 1 + 1),
                 (PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
                   iteratedSign (ZMod (n + 1 + 1)) L eta *
-                  ((-1 : ZMod (n + 1 + 1)) ^ h.1 *
+                  ((-1 : ZMod (n + 1 + 1)) ^ h.val *
                   (SimplicialChain.faceSign j *
                     (iteratedSign (ZMod (n + 1 + 1)) N theta *
                       W ((PrimeOrbitCycle.topRepresentative hp orbit).restrict
@@ -2227,7 +2223,7 @@ private theorem fixed_refined_side_cancels (N L n : ℕ) (hp : Nat.Prime (n + 1 
   ∑ x,
       ∑ x_1,
         (PrimeOrbitCycle.orbitCycle hp).coefficient x * iteratedSign (ZMod (n + 1 + 1)) L eta *
-          (-1) ^ h.1 *
+          (-1) ^ h.val *
           (SimplicialChain.faceSign x_1 *
             (iteratedSign (ZMod (n + 1 + 1)) N theta *
               spatialSideWeight hp N L a eta h
@@ -2330,7 +2326,7 @@ theorem nonhorizontalContribution_eq_zero_core
   conv_lhs =>
     enter [2, orbit, 2]
     rw [show
-      (∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.1) *
+      (∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.val) *
         ∑ j : Fin (n + 2), SimplicialChain.faceSign j *
           ∑ eta : Fin L → Equiv.Perm (Fin (n + 1)),
             iteratedSign (ZMod (n + 1)) L eta *
@@ -2339,7 +2335,7 @@ theorem nonhorizontalContribution_eq_zero_core
                   (staircasePrismMap n (RefinedAffineMap.chart hp N orbit) spatial) j eta)) =
       ∑ eta : Fin L → Equiv.Perm (Fin (n + 1)),
         iteratedSign (ZMod (n + 1)) L eta *
-          ∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.1) *
+          ∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.val) *
             ∑ j : Fin (n + 2), SimplicialChain.faceSign j *
               nonhorizontalMapWeight hp N L a
                 (fun x => staircasePrismMap n
@@ -2415,7 +2411,7 @@ theorem nonhorizontalContribution_eq_zero_core
         iteratedSign (ZMod (n + 1 + 1)) N spatial) *
       (iteratedSign (ZMod (n + 1 + 1)) L eta *
         (SimplicialChain.faceSign r *
-          (((-1 : ZMod (n + 1 + 1)) ^ h.1) *
+          (((-1 : ZMod (n + 1 + 1)) ^ h.val) *
             spatialSideWeight hp N L a eta h
               (iteratedFacetMap n N
                 (ReferenceAffineOrbitCount.topRepr hp orbit).realizationContinuousMap

@@ -121,19 +121,20 @@ theorem pulseVelocity_component_joint_contDiff {α q : ℝ} {Λ m : ℕ} {ζ : �
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite
     (α := α) (q := q) (m := m) hΛ p.1
   let f := fun r : ℝ × Vec 2 =>
-    ∑ k ∈ S, ocPulse α q Λ ζ m k.1 r.1 * ocShearVel α q Λ m k.1 r.2 j
+    ∑ k ∈ S, ocPulse α q Λ ζ m k.val r.1 * ocShearVel α q Λ m k.val r.2 j
   have hf : ContDiff ℝ (⊤ : ℕ∞) f := by
     apply ContDiff.sum
     intro k _
-    exact ((CycleReference.ocPulse_contDiff hζ k.1).comp contDiff_fst).mul
-      ((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.2 j).comp contDiff_snd)
+    exact ((CycleReference.ocPulse_contDiff hζ k.val).comp contDiff_fst).mul
+      ((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.property j).comp
+        contDiff_snd)
   have he : (fun r : ℝ × Vec 2 => streamVel (ocPulseStream α q Λ ζ m) r.1 r.2 j)
       =ᶠ[𝓝 p] f := by
     filter_upwards [continuous_fst.continuousAt.eventually hS] with r hr
     rw [pulseVelocity_eq_shear_sum hΛ hζ]
     apply tsum_eq_sum
     intro k hk
-    have hz : ocPulse α q Λ ζ m k.1 r.1 = 0 := by
+    have hz : ocPulse α q Λ ζ m k.val r.1 = 0 := by
       by_contra hn
       have h1 := CycleReference.ocCutoff_eq_one_of_pulse_ne_zero hΛ hζ hn
       rw [hr k hk] at h1
@@ -422,15 +423,15 @@ namespace AVRegularity.CycleWords
 def adjointCoordinate (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ)
     (ν t : ℝ) (y : Vec 2) (j : Fin 2) : ℝ :=
   y j + ∑' k : {k : ℤ // Odd k},
-    ocCutoff α q Λ m k.1 t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-      ocShearVel α q Λ m k.1 y j
+    ocCutoff α q Λ m k.val t * adjointPulseMemory α q Λ ζ m ν k.val t *
+      ocShearVel α q Λ m k.val y j
 
 theorem adjointCoordinate_locally_finite {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (ν t : ℝ) :
     ∃ S : Finset {k : ℤ // Odd k}, ∀ᶠ s in 𝓝 t, ∀ y j,
       adjointCoordinate α q Λ ζ m ν s y j = y j +
-        ∑ k ∈ S, ocCutoff α q Λ m k.1 s * adjointPulseMemory α q Λ ζ m ν k.1 s *
-          ocShearVel α q Λ m k.1 y j := by
+        ∑ k ∈ S, ocCutoff α q Λ m k.val s * adjointPulseMemory α q Λ ζ m ν k.val s *
+          ocShearVel α q Λ m k.val y j := by
   classical
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite hΛ t
   refine ⟨S, hS.mono ?_⟩
@@ -449,15 +450,15 @@ theorem adjointCoordinate_joint_contDiff {α q : ℝ} {Λ m : ℕ} {ζ : ℝ →
   intro p
   obtain ⟨S, hS⟩ := adjointCoordinate_locally_finite (α := α) (q := q) (m := m) (ζ := ζ) hΛ ν p.1
   let f := fun p : ℝ × Vec 2 => p.2 j +
-    ∑ k ∈ S, ocCutoff α q Λ m k.1 p.1 * adjointPulseMemory α q Λ ζ m ν k.1 p.1 *
-      ocShearVel α q Λ m k.1 p.2 j
+    ∑ k ∈ S, ocCutoff α q Λ m k.val p.1 * adjointPulseMemory α q Λ ζ m ν k.val p.1 *
+      ocShearVel α q Λ m k.val p.2 j
   have hf : ContDiff ℝ n f := by
     apply ContDiff.add (by fun_prop)
     apply ContDiff.sum
     intro k _
-    exact (((CycleReference.ocCutoff_contDiff hΛ k.1).of_le (by simp)).comp contDiff_fst).mul
-      ((adjointPulseMemory_contDiff hΛ hζ ν k.1 n).comp contDiff_fst) |>.mul
-        (((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.2 j).of_le
+    exact (((CycleReference.ocCutoff_contDiff hΛ k.val).of_le (by simp)).comp contDiff_fst).mul
+      ((adjointPulseMemory_contDiff hΛ hζ ν k.val n).comp contDiff_fst) |>.mul
+        (((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.property j).of_le
           (by simp)).comp contDiff_snd)
   have he : (fun p : ℝ × Vec 2 => adjointCoordinate α q Λ ζ m ν p.1 p.2 j)
       =ᶠ[𝓝 p] f := by

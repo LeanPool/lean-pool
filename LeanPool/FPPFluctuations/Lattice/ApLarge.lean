@@ -63,13 +63,13 @@ private theorem apLarge_lower_choose_cap (C : ℝ) (hC : 0 < C) :
   exact ⟨M, by omega, by linarith only [hpow', hMr]⟩
 
 private theorem apLarge_slopeCost_pos (μ : PtNorm 1) (t : ℝ) : 0 < slopeCost μ t := by
-  apply lt_of_le_of_ne (apply_nonneg μ.1 _)
+  apply lt_of_le_of_ne (apply_nonneg μ.val _)
   intro h
-  have hz := congrArg (fun p : Pt 1 => (WithLp.ofLp p).1) (μ.2 _ h.symm)
+  have hz := congrArg (fun p : Pt 1 => (WithLp.ofLp p).1) (μ.property _ h.symm)
   exact one_ne_zero hz
 
 private theorem apLarge_secant_abs_le (c : ApertureChart) (μ : PtNorm 1) :
-    |c.secant μ| ≤ μ.1 (pt2 0 1) := by
+    |c.secant μ| ≤ μ.val (pt2 0 1) := by
   have hw : 0 < c.widthSlope μ := by
     have h := c.width_pos μ
     unfold ApertureChart.width at h
@@ -88,7 +88,7 @@ private theorem apLarge_drift_eventually {μ : PtNorm 1} {c : ℕ → ApertureCh
     ∀ᶠ j in atTop, ∀ b, |b - (c j).secant μ| * (c j).width μ ≤ (c j).Q →
       2000 * T * (|b * (c j).width μ / (c j).Q| + 1) ≤
         (c j).length * slopeCost μ (c j).slope / (c j).Q := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hcont : Continuous (slopeCost μ) := by
     apply (LipschitzWith.of_dist_le' (K := L) _).continuous
     intro x y

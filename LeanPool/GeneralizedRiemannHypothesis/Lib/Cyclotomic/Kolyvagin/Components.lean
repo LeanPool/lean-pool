@@ -34,8 +34,8 @@ noncomputable def cycPowDirichlet :=
 /-- The O-module of locally constant maps x : Gal(Ω/ℚ) → B with x(gh) = x(g) + χ(g)x(h) (cocycles
 for the character χ) that vanish on the set s. -/
 noncomputable def vanishingCocycles (χ : Gal(Ω/ℚ) →* Oˣ) B [AddCommGroup B] [Module O B] (s :
-  Set _) := locConst (O := O) B ⊓ ⟨⟨⟨{x | (∀ g h, x (g * h) = x g + (χ g).1 • x h) ∧ ∀ g ∈ s,
-  x g = 0}, by simp_all; grind⟩, by simp⟩, by simp_all [smul_comm (χ _).1]⟩
+  Set _) := locConst (O := O) B ⊓ ⟨⟨⟨{x | (∀ g h, x (g * h) = x g + (χ g).val • x h) ∧ ∀ g ∈ s,
+  x g = 0}, by simp_all; grind⟩, by simp⟩, by simp_all [smul_comm (χ _).val]⟩
 
 /-- The elements of Gal(Ω/ℚ(μ_N)) lying in the inertia group of some place above neither l nor
 any prime of T. -/

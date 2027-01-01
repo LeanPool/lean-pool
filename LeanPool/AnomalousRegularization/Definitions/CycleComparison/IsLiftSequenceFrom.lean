@@ -248,9 +248,9 @@ structure IsCoarseSetting {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι →
     (t₀ t₁ ρ B a B₀ lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H p J k L N : ℕ)
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (π : ι → ℝ) (Aedge : Matrix ι ι ℝ) (Cstar Θ : ℝ) : Prop where
   window : t₀ ≤ t₁
@@ -294,7 +294,7 @@ structure IsCoarseSetting {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι →
   edge_mean : ∀ r ∈ Finset.Icc 1 H, ∀ v u,
     ENNReal.ofReal (Real.sqrt (π u / π v)) *
       ∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (CE r v u d) *
-        (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹
+        (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹
       ≤ ENNReal.ofReal (Cstar ^ r * (Aedge ^ r) v u)
 
 end AVRegularity

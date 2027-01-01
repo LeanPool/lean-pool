@@ -44,7 +44,7 @@ def proposition31PrimePowerIndexOfPrime (p : ℕ) (hp : p.Prime) :
 
 @[simp]
 theorem proposition31PrimePowerIndexOfPrime_val (p : ℕ) (hp : p.Prime) :
-    (proposition31PrimePowerIndexOfPrime p hp).1 = p :=
+    (proposition31PrimePowerIndexOfPrime p hp).val = p :=
   rfl
 
 instance proposition31PrimePowerIndex_nonempty : Nonempty PrimePowerIndex :=
@@ -54,14 +54,14 @@ instance proposition31PrimePowerIndex_nonempty : Nonempty PrimePowerIndex :=
 an ambient degree. -/
 theorem proposition31_cap_le_succ_pow_two_mul
     (q : PrimePowerIndex) (k : ℕ) :
-    proposition31DegreeCap q.1 k ≤ (q.1 + 1) ^ (2 * k) := by
-  have hsub : (q.1 + 1) ^ k - 1 ≤ (q.1 + 1) ^ k := Nat.sub_le _ _
+    proposition31DegreeCap q.val k ≤ (q.val + 1) ^ (2 * k) := by
+  have hsub : (q.val + 1) ^ k - 1 ≤ (q.val + 1) ^ k := Nat.sub_le _ _
   calc
-    proposition31DegreeCap q.1 k =
-        (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) := rfl
-    _ ≤ (q.1 + 1) ^ k * (q.1 + 1) ^ k :=
+    proposition31DegreeCap q.val k =
+        (q.val + 1) ^ k * ((q.val + 1) ^ k - 1) := rfl
+    _ ≤ (q.val + 1) ^ k * (q.val + 1) ^ k :=
       Nat.mul_le_mul_left _ hsub
-    _ = (q.1 + 1) ^ (2 * k) := by
+    _ = (q.val + 1) ^ (2 * k) := by
       rw [← pow_add]
       congr 1
       omega
@@ -70,26 +70,26 @@ theorem proposition31_cap_le_succ_pow_two_mul
 comparison needed after choosing a prime close to the relevant root. -/
 theorem proposition31_pow_two_mul_le_cap
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    q.1 ^ (2 * k) ≤ proposition31DegreeCap q.1 k := by
-  have hpowlt : q.1 ^ k < (q.1 + 1) ^ k :=
-    Nat.pow_lt_pow_left (Nat.lt_succ_self q.1) hk.ne'
-  have hleft : q.1 ^ k ≤ (q.1 + 1) ^ k := hpowlt.le
-  have hright : q.1 ^ k ≤ (q.1 + 1) ^ k - 1 := by omega
+    q.val ^ (2 * k) ≤ proposition31DegreeCap q.val k := by
+  have hpowlt : q.val ^ k < (q.val + 1) ^ k :=
+    Nat.pow_lt_pow_left (Nat.lt_succ_self q.val) hk.ne'
+  have hleft : q.val ^ k ≤ (q.val + 1) ^ k := hpowlt.le
+  have hright : q.val ^ k ≤ (q.val + 1) ^ k - 1 := by omega
   calc
-    q.1 ^ (2 * k) = q.1 ^ k * q.1 ^ k := by
+    q.val ^ (2 * k) = q.val ^ k * q.val ^ k := by
       rw [← pow_add]
       congr 1
       omega
-    _ ≤ (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) :=
+    _ ≤ (q.val + 1) ^ k * ((q.val + 1) ^ k - 1) :=
       Nat.mul_le_mul hleft hright
-    _ = proposition31DegreeCap q.1 k := rfl
+    _ = proposition31DegreeCap q.val k := rfl
 
 /-- The concrete graph in Proposition 3.1 is admissible whenever its
 displayed cap is at most the ambient maximum degree.  In particular, this
 lemma uses the actual common degree and the exact diameter of that graph. -/
 theorem proposition31_orderAdmissible
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) {d : ℕ}
-    (hcap : proposition31DegreeCap q.1 k ≤ d) :
+    (hcap : proposition31DegreeCap q.val k ≤ d) :
     OrderAdmissible k d (proposition31PrimePowerOrder k q) := by
   let V := Proposition31Vertex (PrimePowerField q) k
   let G := Proposition31Graph (PrimePowerField q) k
@@ -104,7 +104,7 @@ theorem proposition31_orderAdmissible
     calc
       (G.neighborSet P).ncard =
           proposition31Degree (PrimePowerField q) k := hregular
-      _ ≤ proposition31DegreeCap q.1 k := by
+      _ ≤ proposition31DegreeCap q.val k := by
         exact hp.degree_le_cap
       _ ≤ d := hcap
   · exact hp.ediam_eq.le
@@ -165,28 +165,28 @@ with the PNT scale comparison. -/
 theorem proposition31_mul_rootComparison_lt_order_ratio
     (q : PrimePowerIndex) {k r d : ℕ} (hk : 0 < k)
     {η s : ℝ} (hη : 0 < η) (hs : 0 < s)
-    (hqLower : (r : ℝ) / (1 + η) < q.1)
+    (hqLower : (r : ℝ) / (1 + η) < q.val)
     (hrPos : 0 < r) (hdUpper : d ≤ (r + 1) ^ (2 * k))
     (hdPos : 0 < d)
     (horder : s <
       (proposition31PrimePowerOrder k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) ^ k) :
+        (proposition31DegreeCap q.val k : ℝ) ^ k) :
     s * ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ ((2 * k) * k) <
       (proposition31PrimePowerOrder k q : ℝ) / (d : ℝ) ^ k := by
   let m := 2 * k
   have hm : 0 < m := Nat.mul_pos (by norm_num) hk
   have hM : m * k ≠ 0 := Nat.mul_ne_zero hm.ne' hk.ne'
   have hnum : ((r : ℝ) / (1 + η)) ^ (m * k) <
-      (q.1 : ℝ) ^ (m * k) := by
+      (q.val : ℝ) ^ (m * k) := by
     exact pow_lt_pow_left₀ hqLower (by positivity) hM
-  have hcapNat : q.1 ^ m ≤ proposition31DegreeCap q.1 k := by
+  have hcapNat : q.val ^ m ≤ proposition31DegreeCap q.val k := by
     simpa only [m] using proposition31_pow_two_mul_le_cap q k hk
-  have hcapPowNat : q.1 ^ (m * k) ≤
-      proposition31DegreeCap q.1 k ^ k := by
+  have hcapPowNat : q.val ^ (m * k) ≤
+      proposition31DegreeCap q.val k ^ k := by
     rw [pow_mul]
     exact Nat.pow_le_pow_left hcapNat k
-  have hcapPow : (q.1 : ℝ) ^ (m * k) ≤
-      (proposition31DegreeCap q.1 k : ℝ) ^ k := by
+  have hcapPow : (q.val : ℝ) ^ (m * k) ≤
+      (proposition31DegreeCap q.val k : ℝ) ^ k := by
     exact_mod_cast hcapPowNat
   have hden : (0 : ℝ) < (d : ℝ) ^ k := by positivity
   have hupperden : (d : ℝ) ^ k ≤
@@ -204,30 +204,30 @@ theorem proposition31_mul_rootComparison_lt_order_ratio
     ring
   have hrootCap :
       ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ (m * k) <
-        (proposition31DegreeCap q.1 k : ℝ) ^ k / (d : ℝ) ^ k := by
+        (proposition31DegreeCap q.val k : ℝ) ^ k / (d : ℝ) ^ k := by
     rw [hid]
     calc
       ((r : ℝ) / (1 + η)) ^ (m * k) /
             (((r : ℝ) + 1) ^ m) ^ k <
-          (q.1 : ℝ) ^ (m * k) /
+          (q.val : ℝ) ^ (m * k) /
             (((r : ℝ) + 1) ^ m) ^ k :=
         (div_lt_div_iff_of_pos_right (by positivity)).2 hnum
-      _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ k /
+      _ ≤ (proposition31DegreeCap q.val k : ℝ) ^ k /
             (((r : ℝ) + 1) ^ m) ^ k :=
         div_le_div_of_nonneg_right hcapPow (by positivity)
-      _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ k / (d : ℝ) ^ k :=
+      _ ≤ (proposition31DegreeCap q.val k : ℝ) ^ k / (d : ℝ) ^ k :=
         div_le_div_of_nonneg_left (by positivity) hden hupperden
   have hrootPos : 0 <
       ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ (m * k) := by
     positivity
   have horderPos : 0 <
       (proposition31PrimePowerOrder k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+        (proposition31DegreeCap q.val k : ℝ) ^ k :=
     hs.trans horder
-  have hqPosNat : 0 < q.1 := Nat.zero_lt_of_lt q.2.two_le
-  have hcapPosNat : 0 < proposition31DegreeCap q.1 k :=
+  have hqPosNat : 0 < q.val := Nat.zero_lt_of_lt q.property.two_le
+  have hcapPosNat : 0 < proposition31DegreeCap q.val k :=
     (Nat.pow_pos hqPosNat).trans_le hcapNat
-  have hcapNe : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+  have hcapNe : (proposition31DegreeCap q.val k : ℝ) ≠ 0 := by
     exact_mod_cast hcapPosNat.ne'
   have hdNe : (d : ℝ) ≠ 0 := by exact_mod_cast hdPos.ne'
   change s *
@@ -235,12 +235,12 @@ theorem proposition31_mul_rootComparison_lt_order_ratio
   calc
     s * ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ (m * k) <
         ((proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ) ^ k) *
+          (proposition31DegreeCap q.val k : ℝ) ^ k) *
         ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ (m * k) :=
       mul_lt_mul_of_pos_right horder hrootPos
     _ < ((proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ) ^ k) *
-        ((proposition31DegreeCap q.1 k : ℝ) ^ k / (d : ℝ) ^ k) :=
+          (proposition31DegreeCap q.val k : ℝ) ^ k) *
+        ((proposition31DegreeCap q.val k : ℝ) ^ k / (d : ℝ) ^ k) :=
       mul_lt_mul_of_pos_left hrootCap horderPos
     _ = (proposition31PrimePowerOrder k q : ℝ) / (d : ℝ) ^ k := by
       field_simp [hcapNe, hdNe]
@@ -291,26 +291,26 @@ theorem theorem_1_1_from_proposition_3_1
           Tendsto (fun d ↦ (Nat.nthRoot m d : ℝ) / (1 + η))
             atTop atTop :=
         hrootReal.atTop_div_const (by linarith)
-      have hlarge := hx.eventually_gt_atTop (q₀.1 : ℝ)
+      have hlarge := hx.eventually_gt_atTop (q₀.val : ℝ)
       filter_upwards [hcomparison, hprime, hlarge] with d hdcomp hdprime hdlarge
       obtain ⟨p, hp, hpLower, hpUpper⟩ := hdprime
       let q : PrimePowerIndex := proposition31PrimePowerIndexOfPrime p hp
       have hq₀q : q₀ ≤ q := by
-        change q₀.1 ≤ p
-        have hlt : (q₀.1 : ℝ) < p := hdlarge.trans hpLower
-        have hltNat : q₀.1 < p := by exact_mod_cast hlt
+        change q₀.val ≤ p
+        have hlt : (q₀.val : ℝ) < p := hdlarge.trans hpLower
+        have hltNat : q₀.val < p := by exact_mod_cast hlt
         exact hltNat.le
       have horderq :
           s < (proposition31PrimePowerOrder k q : ℝ) /
-            (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+            (proposition31DegreeCap q.val k : ℝ) ^ k :=
         hq₀ q hq₀q
       let r := Nat.nthRoot m d
       have hsucPow : (p + 1) ^ m ≤ d :=
         (Nat.pow_le_pow_left hpUpper m).trans
           (Nat.pow_nthRoot_le (Or.inl hm.ne'))
-      have hcap : proposition31DegreeCap q.1 k ≤ d := by
+      have hcap : proposition31DegreeCap q.val k ≤ d := by
         calc
-          proposition31DegreeCap q.1 k ≤ (q.1 + 1) ^ (2 * k) :=
+          proposition31DegreeCap q.val k ≤ (q.val + 1) ^ (2 * k) :=
             proposition31_cap_le_succ_pow_two_mul q k
           _ = (p + 1) ^ m := by rfl
           _ ≤ d := hsucPow

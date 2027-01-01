@@ -270,8 +270,9 @@ theorem conjugateL2_toLp (f : 𝓢(V, ℂ)) :
     conjugateL2 volume (f.toLp 2) =
       (SchwartzMap.postcompCLM Complex.conjCLE.toContinuousLinearMap f).toLp 2 := by
   apply Lp.ext
-  filter_upwards [conjugateL2_ae volume (f.toLp 2), f.coeFn_toLp 2,
-    (SchwartzMap.postcompCLM Complex.conjCLE.toContinuousLinearMap f).coeFn_toLp 2]
+  have htwo : (2 : ENNReal) ≠ 0 := by norm_num
+  filter_upwards [conjugateL2_ae volume (f.toLp 2), f.coeFn_toLp htwo,
+    (SchwartzMap.postcompCLM Complex.conjCLE.toContinuousLinearMap f).coeFn_toLp htwo]
     with x hx hy hz
   rw [hx, hy, hz]
   rfl

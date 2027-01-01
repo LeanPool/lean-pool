@@ -75,7 +75,7 @@ theorem infra_12_2_fw_datum (J₀ : Type u) {n : ℕ} {L : Set (Finset (Fin n))}
   have hfin : Cardinal.lift.{u} #(SlotLabel σ) < aleph0 := by
     rw [Cardinal.lift_lt_aleph0]
     have : Finite (SlotLabel σ) := Subtype.finite
-    exact Cardinal.lt_aleph0_of_finite _
+    exact Cardinal.mk_lt_aleph0 _
   have hpos : Cardinal.lift.{u} #(SlotLabel σ) ≠ 0 := by
     rw [Ne, Cardinal.lift_eq_zero]; exact Cardinal.mk_ne_zero_iff.2 hne
   rw [mul_comm, Cardinal.mul_eq_left hμ (hfin.le.trans hμ) hpos]

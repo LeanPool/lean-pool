@@ -24,6 +24,53 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily HostSectionGaps
 open Hilbert16Target (Plane)
 
+private theorem inverse_derivatives {H : OpenPartialHomeomorph (ℝ × ℝ) Hilbert16Target.Plane}
+    {L : (ℝ × ℝ) →L[ℝ] Hilbert16Target.Plane} {M : Hilbert16Target.Plane →L[ℝ] (ℝ × ℝ)}
+    (hz : (0 : ℝ × ℝ) ∈ H.source) (hdH : HasFDerivAt H L 0)
+    (hdHi : HasFDerivAt H.symm M (H 0)) :
+    (∀ z, M (L z) = z) ∧ ∀ z, L (M z) = z := by
+  have hleft : M.comp L = ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
+    have he : (fun z ↦ H.symm (H z)) =ᶠ[nhds 0] id := H.eventually_left_inverse hz
+    exact ((hdHi.comp 0 hdH).congr_of_eventuallyEq he.symm).unique (hasFDerivAt_id 0)
+  have hright : L.comp M = ContinuousLinearMap.id ℝ Hilbert16Target.Plane := by
+    have hdH' : HasFDerivAt H L (H.symm (H 0)) := by
+      simpa only [H.left_inv hz] using hdH
+    have he : (fun z ↦ H (H.symm z)) =ᶠ[nhds (H 0)] id :=
+      H.eventually_right_inverse (H.map_source hz)
+    exact ((hdH'.comp (H 0) hdHi).congr_of_eventuallyEq he.symm).unique
+      (hasFDerivAt_id (H 0))
+  exact ⟨fun z ↦ congrArg (fun C : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) ↦ C z) hleft,
+    fun z ↦ congrArg (fun C : Hilbert16Target.Plane →L[ℝ] Hilbert16Target.Plane ↦ C z) hright⟩
+
+private theorem conjugated_field_derivative {X : Plane → Plane} {J : ℝ × ℝ → Plane}
+    {A B : ℝ × ℝ → ℝ} {box : Set (ℝ × ℝ)} (hopen : IsOpen box) (hz : (0 : ℝ × ℝ) ∈ box)
+    (hJ : ContDiffAt ℝ ∞ J 0) (hA : ContDiffAt ℝ ∞ A 0) (hB : ContDiffAt ℝ ∞ B 0)
+    (hX : DifferentiableAt ℝ X (J 0))
+    (hfield : ∀ z ∈ box, fderiv ℝ J z (-z.1 * A z, z.2 * B z) = X (J z)) (z : ℝ × ℝ) :
+    fderiv ℝ X (J 0) (fderiv ℝ J 0 z) = fderiv ℝ J 0 (-A 0 * z.1, B 0 * z.2) := by
+  have ht : HasDerivAt (fun t : ℝ ↦ t • z) z 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).smul_const z
+  have hdA := (hA.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
+  have hdB := (hB.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
+  have ht1 : HasDerivAt (fun t : ℝ ↦ (t • z).1) z.1 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).mul_const z.1
+  have ht2 : HasDerivAt (fun t : ℝ ↦ (t • z).2) z.2 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).mul_const z.2
+  have hvec := (ht1.neg.mul hdA).prodMk (ht2.mul hdB)
+  have hDL := (hJ.fderiv_right (m := 1) (by simp)).differentiableAt
+    (by simp) |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
+  have hdleft := hDL.clm_apply hvec
+  have hdright := hX.hasFDerivAt.comp_hasDerivAt_of_eq 0
+    ((hJ.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)) (by simp)
+  have heq : (fun t : ℝ ↦ fderiv ℝ J (t • z)
+      (-(t • z).1 * A (t • z), (t • z).2 * B (t • z)))
+      =ᶠ[nhds 0] (fun t ↦ X (J (t • z))) := by
+    filter_upwards [ht.continuousAt.eventually (hopen.mem_nhds (by simpa using hz))] with t ht'
+    exact hfield (t • z) ht'
+  have he := (hdleft.congr_of_eventuallyEq heq.symm).unique hdright
+  simpa [Function.comp_def, mul_comm,
+    show ((0 : ℝ), (0 : ℝ)) = (0 : ℝ × ℝ) from rfl] using he.symm
+
 /-- The supplied positive outgoing axis tangent has the prescribed ray near zero parameters.
 Source: manuscript §§2.3–2.4, lines 232–280; corrected forward draft Lemma 2.3 (published as
 Lemma 7.1).
@@ -93,58 +140,23 @@ theorem outgoingFaceAxisRay {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
           (fun _ hw ↦ ⟨hp, hw⟩)
       exact ((hi.contDiffAt ((J.isOpen_image_of_subset_source hopen hsrc).mem_nhds
         ⟨0, hz, rfl⟩)).differentiableAt (by simp)).hasFDerivAt
-    have hleft : M.comp L = ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
-      have he : (fun z ↦ J.symm (J z)) =ᶠ[nhds 0] id :=
-        J.eventually_left_inverse (hsrc hz)
-      exact ((hdHi.comp 0 hdH).congr_of_eventuallyEq he.symm).unique (hasFDerivAt_id 0)
-    have hright : L.comp M = ContinuousLinearMap.id ℝ Hilbert16Target.Plane := by
-      have hdH' : HasFDerivAt J L (J.symm (J 0)) := by
-        simpa only [J.left_inv (hsrc hz)] using hdH
-      have he : (fun z ↦ J (J.symm z)) =ᶠ[nhds (J 0)] id :=
-        J.eventually_right_inverse (J.map_source (hsrc hz))
-      exact ((hdH'.comp (J 0) hdHi).congr_of_eventuallyEq he.symm).unique
-        (hasFDerivAt_id (J 0))
-    have hML (z : ℝ × ℝ) : M (L z) = z :=
-      congrArg (fun C : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) ↦ C z) hleft
-    have hLM (z : Hilbert16Target.Plane) : L (M z) = z :=
-      congrArg (fun C : Hilbert16Target.Plane →L[ℝ] Hilbert16Target.Plane ↦ C z) hright
+    obtain ⟨hML, hLM⟩ : (∀ z, M (L z) = z) ∧ ∀ z, L (M z) = z :=
+      inverse_derivatives (hsrc hz) hdH hdHi
     have hLin : Function.Injective L := fun x y h ↦ by
       simpa only [hML] using congrArg M h
+    have hAc : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (A p) 0 := (hA.contDiffAt
+      ((hopenP.prod hopen).mem_nhds ⟨hp, hz⟩)).comp 0
+        (contDiffAt_const.prodMk contDiffAt_id)
+    have hBc : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (B p) 0 := (hB.contDiffAt
+      ((hopenP.prod hopen).mem_nhds ⟨hp, hz⟩)).comp 0
+        (contDiffAt_const.prodMk contDiffAt_id)
+    have hdX : DifferentiableAt ℝ (parameterField d T p) (J 0) :=
+      ((parameterField_contDiff d T).comp (contDiff_const.prodMk contDiff_id)).differentiable
+        (by simp) _
     have hdiag (z : ℝ × ℝ) :
-        fderiv ℝ (parameterField d T p) (J 0) (L z) =
-          L (-A p 0 * z.1, B p 0 * z.2) := by
-      have ht : HasDerivAt (fun t : ℝ ↦ t • z) z 0 := by
-        simpa using (hasDerivAt_id (0 : ℝ)).smul_const z
-      have hAc : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (A p) 0 := (hA.contDiffAt
-        ((hopenP.prod hopen).mem_nhds ⟨hp, hz⟩)).comp 0
-          (contDiffAt_const.prodMk contDiffAt_id)
-      have hBc : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (B p) 0 := (hB.contDiffAt
-        ((hopenP.prod hopen).mem_nhds ⟨hp, hz⟩)).comp 0
-          (contDiffAt_const.prodMk contDiffAt_id)
-      have hdA := (hAc.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
-      have hdB := (hBc.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
-      have ht1 : HasDerivAt (fun t : ℝ ↦ (t • z).1) z.1 0 := by
-        simpa using (hasDerivAt_id (0 : ℝ)).mul_const z.1
-      have ht2 : HasDerivAt (fun t : ℝ ↦ (t • z).2) z.2 0 := by
-        simpa using (hasDerivAt_id (0 : ℝ)).mul_const z.2
-      have hvec := (ht1.neg.mul hdA).prodMk (ht2.mul hdB)
-      have hDL := ((hHs p hp).fderiv_right (m := 1) (by simp)).differentiableAt
-        (by simp) |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 ht (by simp)
-      have hdleft := hDL.clm_apply hvec
-      have hdX : HasFDerivAt (parameterField d T p)
-          (fderiv ℝ (parameterField d T p) (J 0)) (J 0) :=
-        (((parameterField_contDiff d T).comp (contDiff_const.prodMk contDiff_id)).differentiable
-          (by simp) _).hasFDerivAt
-      have hdright := hdX.comp_hasDerivAt_of_eq 0
-        (hdH.comp_hasDerivAt_of_eq 0 ht (by simp)) (by simp [J])
-      have heq : (fun t : ℝ ↦ fderiv ℝ J (t • z)
-          (-(t • z).1 * A p (t • z), (t • z).2 * B p (t • z)))
-          =ᶠ[nhds 0] (fun t ↦ parameterField d T p (J (t • z))) := by
-        filter_upwards [ht.continuousAt.eventually (hopen.mem_nhds (by simpa using hz))] with t ht'
-        exact (hfield p hp (t • z) ht').2.2
-      have he := (hdleft.congr_of_eventuallyEq heq.symm).unique hdright
-      simpa [Function.comp_def, L, J, mul_comm,
-        show ((0 : ℝ), (0 : ℝ)) = (0 : ℝ × ℝ) from rfl] using he.symm
+        fderiv ℝ (parameterField d T p) (J 0) (L z) = L (-A p 0 * z.1, B p 0 * z.2) :=
+      conjugated_field_derivative hopen hz (hHs p hp) hAc hBc hdX
+        (fun w hw ↦ (hfield p hp w hw).2.2) z
     let R := (D.localData k).outgoing
     have hrate := (D.localData k).outgoing_rate_pos p hp
     have hEigen : fderiv ℝ (parameterField d T p) (J 0) (ray p) =
@@ -223,7 +235,7 @@ theorem outgoingFaceAxisRay {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
       filter_upwards [hevent] with x hx
       exact hr x hx
     have hrlim : Tendsto (fun x ↦ (r x : ℝ)) (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds 0) :=
-      continuous_subtype_val.continuousAt.tendsto.comp hrsub
+      continuous_subtypeVal.continuousAt.tendsto.comp hrsub
     obtain ⟨a, ha, haray⟩ := D.outgoing_direction e 0 hzeroP
     have hcpos : 0 < π (deriv c 0) := by
       have he := congrArg π haray

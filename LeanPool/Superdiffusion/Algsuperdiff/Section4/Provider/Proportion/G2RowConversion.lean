@@ -184,7 +184,7 @@ theorem lintegral_XcalE_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) {A1 A2 : �
     ∫⁻ omega, XcalE M s j omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       ≤ ENNReal.ofReal (xcalMoment d (s : ℝ) A1 A2) := by
   classical
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hgmc1 : (0 : ℝ) < gammaMomentConst 1 := gammaMomentConst_pos (by norm_num)
   have hgmc4 : (0 : ℝ) < gammaMomentConst (1 / 4) := gammaMomentConst_pos (by norm_num)
   have hpen1 : ∀ i : ℕ, (0 : ℝ) ≤ annulusPenalty d 1 (i + 1) * (2 * A1 ^ 2) := by
@@ -312,7 +312,7 @@ theorem lintegral_XrowTwoE_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) {A1 A2 :
     ∫⁻ omega, XrowTwoE M s m omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       ≤ ENNReal.ofReal (12 / (s : ℝ) * xcalMoment d (s : ℝ) A1 A2) := by
   classical
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hmom0 : (0 : ℝ) ≤ xcalMoment d (s : ℝ) A1 A2 := xcalMoment_nonneg d (s : ℝ) A1 A2
   have hstep : ∫⁻ omega, XrowTwoE M s m omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       = ∑' j : ℤ, ∫⁻ omega, ENNReal.ofReal (wt ((s : ℝ) / 4) m j *
@@ -415,22 +415,22 @@ theorem XrowE_le_XrowTwoE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (m : ℤ)
     XrowE M s m omega ≤ XrowTwoE M s m omega := by
   have hcongr : XrowE M s m omega
       = ∑' j : {j : ℤ // j ≤ m},
-          ENNReal.ofReal (wt ((s : ℝ) / 4) m j.1 * (XcalE M s j.1 omega).toReal) := by
+          ENNReal.ofReal (wt ((s : ℝ) / 4) m j.val * (XcalE M s j.val omega).toReal) := by
     rw [XrowE]
     refine tsum_congr fun j => ?_
-    have hle : (0 : ℤ) ≤ m - j.1 := by have := j.2; omega
-    have hX : XcalE M s j.1 omega = ENNReal.ofReal ((XcalE M s j.1 omega).toReal) :=
-      (ENNReal.ofReal_toReal (hfin j.1)).symm
-    calc annularWeight (s : ℝ) (m - j.1) * XcalE M s j.1 omega
-        = ENNReal.ofReal (weightThird ((s : ℝ) / 4) (m - j.1).toNat) *
-            XcalE M s j.1 omega := by rw [annularWeight_eq_weightThird hle]
-      _ = ENNReal.ofReal (wt ((s : ℝ) / 4) m j.1) *
-            ENNReal.ofReal ((XcalE M s j.1 omega).toReal) := by
-          rw [weightThird_toNat_eq_wt j.2, ← hX]
-      _ = ENNReal.ofReal (wt ((s : ℝ) / 4) m j.1 * (XcalE M s j.1 omega).toReal) :=
-          (ENNReal.ofReal_mul (wt_nonneg _ m j.1)).symm
+    have hle : (0 : ℤ) ≤ m - j.val := by have := j.property; omega
+    have hX : XcalE M s j.val omega = ENNReal.ofReal ((XcalE M s j.val omega).toReal) :=
+      (ENNReal.ofReal_toReal (hfin j.val)).symm
+    calc annularWeight (s : ℝ) (m - j.val) * XcalE M s j.val omega
+        = ENNReal.ofReal (weightThird ((s : ℝ) / 4) (m - j.val).toNat) *
+            XcalE M s j.val omega := by rw [annularWeight_eq_weightThird hle]
+      _ = ENNReal.ofReal (wt ((s : ℝ) / 4) m j.val) *
+            ENNReal.ofReal ((XcalE M s j.val omega).toReal) := by
+          rw [weightThird_toNat_eq_wt j.property, ← hX]
+      _ = ENNReal.ofReal (wt ((s : ℝ) / 4) m j.val * (XcalE M s j.val omega).toReal) :=
+          (ENNReal.ofReal_mul (wt_nonneg _ m j.val)).symm
   rw [hcongr]
-  exact tsum_comp_le_tsum_of_injective (f := fun j : {j : ℤ // j ≤ m} => j.1)
+  exact tsum_comp_le_tsum_of_injective (f := fun j : {j : ℤ // j ≤ m} => j.val)
     Subtype.val_injective
     (fun j : ℤ => ENNReal.ofReal (wt ((s : ℝ) / 4) m j * (XcalE M s j omega).toReal))
 
@@ -444,7 +444,7 @@ theorem lt_Yk_of_notMem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) {ep D 
     (hgood : omega ∈ goodRowSetG2 M s)
     (hnot : omega ∉ Support.eventG2 M m s ep) :
     D⁻¹ * (ep ^ 2 / (s : ℝ)) < Yk (xcalArray M s D) ((s : ℝ) / 4) m omega := by
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hfin : XrowTwoE M s m omega ≠ ⊤ := hgood.2 m
   have hbase : ENNReal.ofReal (ep ^ 2)
       < ENNReal.ofReal (s : ℝ) * XrowE M s m omega :=

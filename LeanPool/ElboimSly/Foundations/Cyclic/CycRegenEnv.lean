@@ -42,7 +42,7 @@ omit [Fact (0 < β)] in
 theorem envFn_regionData (ν : Measure (ℕ × RingSpace d β)) (k : ℕ) (s : ℝ≥0) :
     envFn ν (regionData d k) s = ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ) := by
   unfold envFn ElboimSly.cycWalk
-  have h0 : (0 : ℝ) ≤ s := s.2
+  have h0 : (0 : ℝ) ≤ s := s.val_nonneg
   simp only [h0, ↓reduceIte]
   rw [envMeasure_regionData, Real.toNNReal_coe]
   simp [regionData, CycData.start, CycData.sgn, CycData.phase, CycData.fwd]
@@ -56,14 +56,14 @@ theorem pathTreg_cycWalk (μ : Measure (RingSpace d β)) :
   unfold pathTreg ElboimSly.cycTreg
   apply le_antisymm
   · refine le_iInf fun k => ?_
-    have hk : ElboimSly.cycWalk μ 0 0 (((k.1 : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ) = 0 := by
-      rw [hc]; exact k.2.2
-    refine iInf_le_of_le ⟨k.1, k.2.1, hk⟩ (le_of_eq ?_)
+    have hk : ElboimSly.cycWalk μ 0 0 (((k.val : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ) = 0 := by
+      rw [hc]; exact k.property.2
+    refine iInf_le_of_le ⟨k.val, k.property.1, hk⟩ (le_of_eq ?_)
     rw [← ENNReal.ofReal_coe_nnreal, hc]
   · refine le_iInf fun k => ?_
-    have h1 : ElboimSly.cycWalk μ 0 0 (((k.1 : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ) = 0 := k.2.2
+    have h1 : ElboimSly.cycWalk μ 0 0 (((k.val : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ) = 0 := k.property.2
     rw [hc] at h1
-    refine iInf_le_of_le ⟨k.1, k.2.1, h1⟩ (le_of_eq ?_)
+    refine iInf_le_of_le ⟨k.val, k.property.1, h1⟩ (le_of_eq ?_)
     rw [← ENNReal.ofReal_coe_nnreal, hc]
 
 /-- Walk `k` of the environment final record of `𝒫_reg` is the cyclic walk of the slice `ν^k`
@@ -76,9 +76,9 @@ theorem regPlan_E_env {ν : Measure (ℕ × RingSpace d β)} (hν : CycGood ν) 
           ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ) := by
   set P := regPlan d β with hP
   set path : PathRule ℕ d := fun k ρ => envPath ν (P.start k ρ) with hpath
-  have hfn : (path k (P.ideal path k)).1.fn = fun s : ℝ≥0 =>
+  have hfn : (path k (P.ideal path k)).val.fn = fun s : ℝ≥0 =>
       ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ) := by
-    change (envPath ν (regionData d k)).1.fn = _
+    change (envPath ν (regionData d k)).val.fn = _
     rw [(envPath_len (δ := regionData d k) (hν k)).2]
     funext s
     exact envFn_regionData ν k s
@@ -93,17 +93,17 @@ theorem regPlan_E_env {ν : Measure (ℕ × RingSpace d β)} (hν : CycGood ν) 
     rw [hstop]; rfl
   refine ⟨?_, fun s hs => ?_⟩
   · rw [hE]
-    change ((path k (P.ideal path k)).1.cut _).len = _
+    change ((path k (P.ideal path k)).val.cut _).len = _
     rw [CPath.cut_len]
   · rw [hE]
-    change ((path k (P.ideal path k)).1.cut _).fn s = _
+    change ((path k (P.ideal path k)).val.cut _).fn s = _
     rw [CPath.cut_fn, min_eq_left hs, ENNReal.toNNReal_coe, hfn]
 
 theorem regPlan_tau_ge (μ : Measure (RingSpace d β)) :
     (β.toNNReal : ℝ≥0∞) ≤ ElboimSly.cycTreg μ := by
   have hβ : 0 < β := Fact.out
   refine le_iInf fun k => ?_
-  have hk : (1 : ℝ) ≤ k.1 := by exact_mod_cast k.2.1
+  have hk : (1 : ℝ) ≤ k.val := by exact_mod_cast k.property.1
   change ENNReal.ofReal β ≤ _
   exact ENNReal.ofReal_le_ofReal (by nlinarith)
 

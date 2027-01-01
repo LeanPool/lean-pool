@@ -500,7 +500,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_restart_subwindow (K : ι → ℕ) (D : ℕ)
     (ν a b c d : ℝ) (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -650,7 +650,7 @@ theorem transportedCoeff_joint_measurable
     Measurable (fun z : Set.Icc tS tZ × Vec 2 =>
       transportedCoeff (K z.1) Dγ (fun d I => B d I z) r A z.2 a) := by
   have hm : Measurable (fun z : Set.Icc tS tZ × Vec 2 => ((z.1 : ℝ), z.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   unfold transportedCoeff
   apply Finset.measurable_sum
   intro d hd
@@ -1016,7 +1016,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_forcing_time_ae_congr {ν a b : ℝ}
     {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A : ∀ i j, (o : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (o.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+      PiLp 2 (fun _ : DerivativeWord2 (o.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F F' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
     {g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i)}

@@ -42,7 +42,7 @@ seminorms at exponent two, squared before summation. -/
 noncomputable def coordinateGagliardoEnergy {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) : ℝ≥0∞ :=
   ∑ i : Fin d,
-    (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1 (2 : ℝ≥0∞)
+    (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val (2 : ℝ≥0∞)
       (fun x => F x i)) ^ (2 : ℝ)
 
 /-- The exact Euclidean product measure is the scalar Gagliardo product
@@ -77,10 +77,10 @@ theorem coordinateGagliardoEnergy_zero_dim (s : FractionalOrder)
 
 private theorem sq_scalar_cubeGagliardoESeminorm_eq_lintegral {d : ℕ}
     (s : FractionalOrder) (f : Vec d → ℝ)
-    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) f)
+    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) f)
       (Gagliardo.gagliardoCubeMeasure (originCube d 0))) :
-    (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1 (2 : ℝ≥0∞) f) ^ (2 : ℝ) =
-      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) f z‖ₑ ^ (2 : ℝ)
+    (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val (2 : ℝ≥0∞) f) ^ (2 : ℝ) =
+      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) f z‖ₑ ^ (2 : ℝ)
         ∂Gagliardo.gagliardoCubeMeasure (originCube d 0) := by
   rw [Gagliardo.Internal.cubeGagliardoESeminorm_eq_lintegral (by norm_num) (by norm_num) hf]
   rw [← ENNReal.rpow_mul]
@@ -89,10 +89,10 @@ private theorem sq_scalar_cubeGagliardoESeminorm_eq_lintegral {d : ℕ}
 private theorem measurable_scalar_gagliardoKernel {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (hF : Measurable F)
     (i : Fin d) :
-    Measurable (Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i)) := by
+    Measurable (Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i)) := by
   unfold Gagliardo.gagliardoKernel
   have hf : Measurable fun z : Vec d × Vec d =>
-      dist z.1 z.2 ^ (-Gagliardo.kernelExponent d s.1 (2 : ℝ≥0∞)) :=
+      dist z.1 z.2 ^ (-Gagliardo.kernelExponent d s.val (2 : ℝ≥0∞)) :=
     measurable_dist.pow measurable_const
   have hg : Measurable fun z : Vec d × Vec d =>
       (fun x => F x i) z.1 - (fun x => F x i) z.2 :=
@@ -104,7 +104,7 @@ private theorem measurable_scalar_gagliardoKernel_enorm_sq {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (hF : Measurable F)
     (i : Fin d) :
     Measurable (fun z =>
-      ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) :=
+      ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) :=
   (measurable_scalar_gagliardoKernel s F hF i).eNorm.pow measurable_const
 
 /-- The coordinate energy is one product-measure lintegral of the finite
@@ -114,7 +114,7 @@ theorem coordinateGagliardoEnergy_eq_lintegral_sum {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (hF : Measurable F) :
     coordinateGagliardoEnergy s F =
       ∫⁻ z, ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
           ∂Gagliardo.gagliardoCubeMeasure (originCube d 0) := by
   unfold coordinateGagliardoEnergy
   rw [Finset.sum_congr rfl fun i _ =>
@@ -139,24 +139,24 @@ private theorem sum_enorm_sq_coordinate_diff_eq_ofReal_numerator {d : ℕ}
 private theorem sum_scalar_gagliardoKernel_eq_distance_mul_numerator {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (z : Vec d × Vec d) :
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
-      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
+      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ENNReal.ofReal (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2) := by
   calc
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
       ∑ i : Fin d,
-        ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+        ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
           ‖F z.1 i - F z.2 i‖ₑ ^ (2 : ℝ) := by
       refine Finset.sum_congr rfl ?_
       intro i _hi
       simpa only [ENNReal.toReal_ofNat] using
-        Gagliardo.enorm_gagliardoKernel_rpow s.1
+        Gagliardo.enorm_gagliardoKernel_rpow s.val
           (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) (fun x => F x i) z
-    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ∑ i : Fin d, ‖F z.1 i - F z.2 i‖ₑ ^ (2 : ℝ) := by
       rw [Finset.mul_sum]
-    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ENNReal.ofReal (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2) := by
       rw [sum_enorm_sq_coordinate_diff_eq_ofReal_numerator]
 
@@ -165,19 +165,19 @@ private theorem euclideanHsIntegrand_le_sum_scalar_gagliardoKernel {d : ℕ}
     (z : Vec d × Vec d) :
     euclideanHsIntegrand s F z ≤
       ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ) := by
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ) := by
   rw [sum_scalar_gagliardoKernel_eq_distance_mul_numerator]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * 2 + (d : ℝ)
+  let a : ℝ := s.val * 2 + (d : ℝ)
   let A : ℝ := ‖HilbertVec.ofVec (F x - F y)‖ ^ 2
   have ha : 0 < a := by
     have hd_nonneg : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     dsimp [a]
-    nlinarith [s.2.1, hd_nonneg]
+    nlinarith [s.property.1, hd_nonneg]
   change ENNReal.ofReal
-      (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.1)) ≤
+      (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.val)) ≤
     ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A
-  rw [show (d : ℝ) + 2 * s.1 = a by simp [a, add_comm, mul_comm]]
+  rw [show (d : ℝ) + 2 * s.val = a by simp [a, add_comm, mul_comm]]
   by_cases hxy : x = y
   · subst y
     simp [A]
@@ -216,23 +216,23 @@ private theorem sum_scalar_gagliardoKernel_le_mul_euclideanHsIntegrand {d : ℕ}
     [NeZero d] (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
     (z : Vec d × Vec d) :
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) ≤
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) * euclideanHsIntegrand s F z := by
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) ≤
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) * euclideanHsIntegrand s F z := by
   rw [sum_scalar_gagliardoKernel_eq_distance_mul_numerator]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * 2 + (d : ℝ)
+  let a : ℝ := s.val * 2 + (d : ℝ)
   let A : ℝ := ‖HilbertVec.ofVec (F x - F y)‖ ^ 2
   have ha : 0 < a := by
     have hd_nonneg : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     dsimp [a]
-    nlinarith [s.2.1, hd_nonneg]
+    nlinarith [s.property.1, hd_nonneg]
   have hd : 0 < (d : ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
   change ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A ≤
-    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
       ENNReal.ofReal
-        (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.1))
-  rw [show (d : ℝ) + 2 * s.1 = a by simp [a, add_comm, mul_comm]]
+        (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.val))
+  rw [show (d : ℝ) + 2 * s.val = a by simp [a, add_comm, mul_comm]]
   by_cases hxy : x = y
   · subst y
     simp [A]
@@ -295,7 +295,7 @@ private theorem sum_scalar_gagliardoKernel_le_mul_euclideanHsIntegrand {d : ℕ}
 /-- The explicit metric-comparison constant is finite in every dimension and fractional order. -/
 theorem coordinateGagliardoEnergy_euclideanHsConstant_lt_top (d : ℕ)
     (s : FractionalOrder) :
-    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) < ∞ :=
+    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) < ∞ :=
   ENNReal.ofReal_lt_top
 
 /-- Proof-internal positive-dimensional producer: the exact Euclidean energy is bounded by the
@@ -315,26 +315,26 @@ the exact Euclidean energy with an explicit metric-comparison factor. -/
 theorem coordinateGagliardoEnergy_le_mul_euclideanHsEnergy {d : ℕ} [NeZero d]
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (hF : Measurable F) :
     coordinateGagliardoEnergy s F ≤
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) * euclideanHsEnergy s F := by
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) * euclideanHsEnergy s F := by
   rw [coordinateGagliardoEnergy_eq_lintegral_sum s F hF,
     euclideanHsEnergy_eq_lintegral,
     euclideanHsProductMeasure_eq_gagliardoCubeMeasure_originCube_zero]
   calc
     (∫⁻ z, ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
         ∂Gagliardo.gagliardoCubeMeasure (originCube d 0)) ≤
-      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         ENNReal.ofReal
           (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂Gagliardo.gagliardoCubeMeasure (originCube d 0) := by
       refine lintegral_mono fun z => ?_
       simpa only [euclideanHsIntegrand] using
         sum_scalar_gagliardoKernel_le_mul_euclideanHsIntegrand s F z
-    _ = ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+    _ = ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         ∫⁻ z, ENNReal.ofReal
           (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
           ∂Gagliardo.gagliardoCubeMeasure (originCube d 0) := by
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 

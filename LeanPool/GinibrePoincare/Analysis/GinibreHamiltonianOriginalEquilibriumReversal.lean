@@ -81,7 +81,7 @@ theorem ginibreOriginalEquilibriumPathLaw_reverse {Ω : Type*} [MeasurableSpace 
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) (hT : 0 < T) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       ginibreOriginalEquilibriumPathLaw n α T P B := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let ν := γ.prod P
@@ -108,15 +108,15 @@ theorem ginibreOriginalEquilibriumPathLaw_reverse {Ω : Type*} [MeasurableSpace 
       ginibreCanonicalJointHorizonPath_collisionFree α T _ t)
   have hKilled (k : ℕ) :
       (μ.restrict (ginibreHamiltonianCompactSurvival n (T : ℝ) (k : ℝ))).map
-        (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+        (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       μ.restrict (ginibreHamiltonianCompactSurvival n (T : ℝ) (k : ℝ)) := by
     have hId := ginibreHamiltonian_original_killed_gaussian_initial_identity hn α P B hB hiB T hT (k
         : ℝ)
     change μ.restrict (ginibreHamiltonianCompactSurvival n (T : ℝ) (k : ℝ)) =
       (ν.map O).withDensity (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T
-          : ℝ) (k : ℝ) T.property x)) at hId
+          : ℝ) (k : ℝ) T.val_nonneg x)) at hId
     rw [hId]
-    have hRef := ginibreHamiltonian_completed_product_killed_action_reverse hn α α.property P B hB
+    have hRef := ginibreHamiltonian_completed_product_killed_action_reverse hn α α.val_nonneg P B hB
         hiB T (k : ℝ)
     have hA : (fun x : NullMeasurableSpace (((Fin n × Fin 2) → ℝ) × Ω) ν =>
         ginibreHamiltonianOUJointHorizonPath n α T
@@ -128,11 +128,11 @@ theorem ginibreOriginalEquilibriumPathLaw_reverse {Ω : Type*} [MeasurableSpace 
     dsimp only at hRef
     rw [hA, ginibre_map_completion ν O hO] at hRef
     exact hRef
-  have hFull := ginibreHamiltonian_full_reverse_of_actual_killed_reversals n (T : ℝ) T.property μ
+  have hFull := ginibreHamiltonian_full_reverse_of_actual_killed_reversals n (T : ℝ) T.val_nonneg μ
       hCF hKilled
   unfold ginibreOriginalEquilibriumPathLaw
   rw [Measure.map_smul _ (ContinuousMap.continuous_precomp
-    (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)).measurable.aemeasurable]
+    (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)).measurable.aemeasurable]
   exact congrArg (fun η => (ginibreNormalizingMass n)⁻¹ • η) hFull
 
 end

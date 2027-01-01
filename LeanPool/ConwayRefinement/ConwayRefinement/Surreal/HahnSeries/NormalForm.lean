@@ -163,14 +163,14 @@ private theorem length_le_of_truncAux {x y : SurrealHahnSeries} {R : ℝ → ℝ
   obtain ⟨⟨i, hi⟩, rfl⟩ := h
   apply (length_add_single_le ..).trans
   · rw [add_one_le_iff]
-    exact length_trunc_lt i.2
+    exact length_trunc_lt i.property
   · simp
 
 private theorem length_lt_of_truncAux {x y : SurrealHahnSeries} (hy : IsSuccPrelimit y.length)
     {R : ℝ → ℝ → Prop} (h : x ∈ truncAux y R) : x.length < y.length := by
   obtain ⟨⟨i, hi⟩, rfl⟩ := h
   apply (length_add_single_le ..).trans_lt
-  · exact hy.add_one_lt <| length_trunc_lt i.2
+  · exact hy.add_one_lt <| length_trunc_lt i.property
   · simp
 
 theorem length_le_of_truncLT {x y : SurrealHahnSeries} (h : x ≺ y) : x.length ≤ y.length :=
@@ -276,8 +276,8 @@ theorem truncGT_truncIdx_mono {x : SurrealHahnSeries} :
 @[coe]
 def toIGame (x : SurrealHahnSeries.{u}) : IGame.{u} :=
   lengthRecOn x (fun _ i r _ _ IH ↦ IH + r * ω^ i.out) fun y hy IH ↦
-    !{range fun i : truncLT y ↦ IH i <| length_lt_of_truncLT hy i.2 |
-      range fun i : truncGT y ↦ IH i <| length_lt_of_truncGT hy i.2}
+    !{range fun i : truncLT y ↦ IH i <| length_lt_of_truncLT hy i.property |
+      range fun i : truncGT y ↦ IH i <| length_lt_of_truncGT hy i.property}
 
 instance instCoeIGame : Coe SurrealHahnSeries IGame where
   coe := toIGame
@@ -868,7 +868,7 @@ instance : LinearOrder (PartialSum x) where
   toDecidableLE := Classical.decRel _
 
 theorem exp_lt_exp {y z : PartialSum x} {i : Iio y.carrier.length} {j : Iio z.carrier.length}
-    (h : i.1 < j.1) : (z.carrier.exp j).1 < (y.carrier.exp i).1 := by
+    (h : i.val < j.val) : (z.carrier.exp j).val < (y.carrier.exp i).val := by
   obtain hyz | hyz := le_total y z
   all_goals
     rw [exp_congr (carrier_inj.2 (truncIdx_length_of_le hyz).symm),
@@ -881,7 +881,7 @@ theorem term_congr {y z : PartialSum x} {i : Ordinal} (hy : i < y.length) (hz : 
     rwa [← truncIdx_length_of_le hyz, carrier_truncIdx, term_truncIdx_of_lt]
 
 theorem exp_congr {y z : PartialSum x} {i : Ordinal} (hy : i < y.length) (hz : i < z.length) :
-    (exp y.carrier ⟨i, by rwa [← length_eq_carrier_length]⟩).1 =
+    (exp y.carrier ⟨i, by rwa [← length_eq_carrier_length]⟩).val =
       exp z.carrier ⟨i, by rwa [← length_eq_carrier_length]⟩ := by
   simp_rw [← wlog_term, term_congr hy hz]
 
@@ -916,15 +916,15 @@ instance : Small.{u} (PartialSum x) := by
 /-- The term sequence obtained as the supremum of a set of partial Hahn-series expansions. -/
 @[expose]
 def sSupAux (s : Set (PartialSum x)) : TermSeq where
-  length := ⨆ x : s, x.1.length
+  length := ⨆ x : s, x.val.length
   exp i :=
-    haveI H := (lt_ciSup_iff' Ordinal.bddAbove_of_small).1 i.2
-    exp (Classical.choose H).1.1 ⟨_, by
+    haveI H := (lt_ciSup_iff' Ordinal.bddAbove_of_small).1 i.property
+    exp (Classical.choose H).val.carrier ⟨_, by
       rw [← length_eq_carrier_length]
       exact Classical.choose_spec H⟩
   coeff i :=
-    haveI H := (lt_ciSup_iff' Ordinal.bddAbove_of_small).1 i.2
-    coeffIdx (Classical.choose H).1.1 i
+    haveI H := (lt_ciSup_iff' Ordinal.bddAbove_of_small).1 i.property
+    coeffIdx (Classical.choose H).val.carrier i
   exp_strictAnti _ _ h := exp_lt_exp h
   coeff_ne_zero i := by
     generalize_proofs H
@@ -933,13 +933,13 @@ def sSupAux (s : Set (PartialSum x)) : TermSeq where
 
 @[simp]
 theorem length_sSupAux (s : Set (PartialSum x)) :
-    (sSupAux s).length = ⨆ x : s, x.1.length :=
+    (sSupAux s).length = ⨆ x : s, x.val.length :=
   (rfl)
 
 private theorem term_sSupAux {s : Set (PartialSum x)} {y : PartialSum x}
     {i : Ordinal} (hs : i < (sSupAux s).length) (hi : i < y.length) :
     term (sSupAux s) i = term y.carrier i := by
-  have hs' : i < ⨆ x : s, x.1.length := by
+  have hs' : i < ⨆ x : s, x.val.length := by
     rw [← length_sSupAux]
     exact hs
   unfold sSupAux
@@ -965,7 +965,7 @@ instance : SupSet (PartialSum x) where
     rw [truncIdx_sSupAux hi' hy', term_sSupAux hi' hy', term_eq_leadingTerm_sub _ hy']
   ⟩
 
-theorem length_sSup (s : Set (PartialSum x)) : (sSup s).length = ⨆ x : s, x.1.length :=
+theorem length_sSup (s : Set (PartialSum x)) : (sSup s).length = ⨆ x : s, x.val.length :=
   TermSeq.length_coe (sSupAux s)
 
 instance : CompleteSemilatticeSup (PartialSum x) where
@@ -978,8 +978,8 @@ instance : CompleteSemilatticeSup (PartialSum x) where
     fun y hy ↦ by
       rw [← length_le_length, length_sSup, ciSup_le_iff' Ordinal.bddAbove_of_small]
       intro a
-      have ha := hy a.2
-      change a.1.length ≤ y.length at ha
+      have ha := hy a.property
+      change a.val.length ≤ y.length at ha
       exact ha⟩
 
 instance : CompleteLattice (PartialSum x) :=
@@ -1022,11 +1022,12 @@ theorem mk_sub_strictMono :
     obtain hy | hy := hy.eq_or_lt
     · obtain rfl := hy ▸ truncIdx_length_of_le h.le
       exact H
-    · apply (IH _ (truncIdx ⟨z, hz⟩ i).2 (hy.trans_eq _) _).trans H <;> simp [length, hz']
+    · apply (IH _ (truncIdx ⟨z, hz⟩ i).term_eq_leadingTerm_sub (hy.trans_eq _) _).trans H <;>
+        simp [length, hz']
   | isSuccPrelimit i hi IH =>
     subst hz'
     have hi' := hi.add_one_lt h
-    apply (IH _ hi' _ (truncIdx ⟨z, hz⟩ (y.length + 1)).2 _ _).trans_le
+    apply (IH _ hi' _ (truncIdx ⟨z, hz⟩ (y.length + 1)).term_eq_leadingTerm_sub _ _).trans_le
     · apply mk_le_mk_of_sub
       simp_rw [sub_sub_sub_cancel_left, ← mk_leadingTerm (_ - _)]
       rw [carrier_truncIdx]

@@ -161,11 +161,11 @@ theorem hasLaw_neg {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
   have hT : Measurable (fun f : C(ℝ, ℝ) => -f) :=
     ContinuousMap.measurable_iff_eval.2 fun t => (ContinuousMap.measurable_eval t).neg
   have he (f : C(ℝ, ℝ)) (s t : ℝ) : (-f) t - (-f) s = -(f t - f s) := by
-    simp only [ContinuousMap.neg_apply, neg_sub_neg, neg_sub]
+    simp only [neg_apply, neg_sub_neg, neg_sub]
   have hp : isTwoSidedBrownian d (-m) (W.map (fun f => -f)) := by
     refine brownian_of_transformed_increments hT ?_ ?_ ?_
     · filter_upwards [hW.1] with f hf
-      simp only [ContinuousMap.neg_apply, hf, neg_zero]
+      simp only [neg_apply, hf, neg_zero]
     · intro s t hst
       have h := gaussianReal_neg (hasLaw_increment hW s t)
       rw [abs_of_pos (sub_pos.mpr hst), ← neg_mul] at h

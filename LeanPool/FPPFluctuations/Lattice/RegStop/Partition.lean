@@ -186,7 +186,7 @@ private noncomputable def regStop_partition_cons
 
 /-- Cutting a self-avoiding walk repeatedly gives an ordered finite partition. -/
 theorem regStop_partition (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤ 1)
-    (hb : |b| ≤ μ.1 (pt2 0 1)) (ω : Config 1) {m : ℕ} (hm : 0 < m)
+    (hb : |b| ≤ μ.val (pt2 0 1)) (ω : Config 1) {m : ℕ} (hm : 0 < m)
     {D W A : ℝ} (hD : 0 < D) (hW : 2 ≤ W) (hA : 0 < A)
     (hEdge : regStopEdgeBound μ ≤ A) {x y : Vertex 1}
     (p : (latticeGraph 1).Walk x y) (hp : p.IsPath) :

@@ -74,7 +74,7 @@ private theorem seedSingletons [FunctionallyHausdorffSpace B] (x y : Tree B) (hx
     · obtain ⟨c, rfl⟩ := hy
       obtain ⟨s, hs₀, hs₁⟩ :=
         FunctionallyHausdorffSpace.exists_continuousMap b c (fun h ↦ hxy (congrArg base h))
-      refine ⟨⟨fun t ↦ (s t : ℝ), continuous_subtype_val.comp s.continuous⟩, ?_, ?_⟩
+      refine ⟨⟨fun t ↦ (s t : ℝ), continuous_subtypeVal.comp s.continuous⟩, ?_, ?_⟩
       · intro z hz
         rw [show z = b from base_injective hz]
         exact congrArg Subtype.val hs₀
@@ -104,7 +104,7 @@ theorem completelyRegularSpace [T1Space B] [CompletelyRegularSpace B] :
     · obtain ⟨b, rfl⟩ := hb
       obtain ⟨u, hu, hub, huK⟩ := CompletelyRegularSpace.completely_regular b _
         (hK.preimage continuous_base) hx
-      refine ⟨⟨fun z ↦ (u z : ℝ), continuous_subtype_val.comp hu⟩, ?_, ?_⟩
+      refine ⟨⟨fun z ↦ (u z : ℝ), continuous_subtypeVal.comp hu⟩, ?_, ?_⟩
       · intro z hz
         rw [show z = b from base_injective hz]
         exact congrArg Subtype.val hub
@@ -127,7 +127,7 @@ theorem completelyNormalSpace [CompletelyNormalSpace B] :
   obtain ⟨L', hL', rfl⟩ := isClosed_induced_iff.mp hL
   let V := base ⁻¹' D
   let j : V → Tree B := base ∘ Subtype.val
-  have hj : Continuous j := continuous_base.comp continuous_subtype_val
+  have hj : Continuous j := continuous_base.comp continuous_subtypeVal
   have hdisj (x) (hx : x ∈ D) : x ∈ K' → x ∉ L' :=
     fun h₁ h₂ ↦ Set.disjoint_left.mp hd (show (⟨x, hx⟩ : D) ∈ Subtype.val ⁻¹' K' from h₁) h₂
   obtain ⟨v, hv₀, hv₁, _⟩ := exists_continuous_zero_one_of_isClosed (hK'.preimage hj)

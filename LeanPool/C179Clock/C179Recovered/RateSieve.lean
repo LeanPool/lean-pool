@@ -101,7 +101,7 @@ theorem prime_sieve_no_guest [CharZero B] [Fintype I]
       simp [map_pow,act,v,ne]
   apply rotated_no_cosh_factorization hcard _ a ι rot (by positivity) _ hd h A C₁
   intro t k
-  simp only [map_pow, hval, ← Complex.ofReal_pow, Complex.ofReal_inj, ← Real.exp_nat_mul]
+  simp only [map_pow, hval, ← Complex.ofReal_pow, Complex.ofReal_inj, ← Real.exp_natCast_mul]
   congr 1
   ring
 

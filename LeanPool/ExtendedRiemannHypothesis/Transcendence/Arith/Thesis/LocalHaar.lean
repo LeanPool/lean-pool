@@ -169,9 +169,9 @@ lemma map_mul_unitsDx (a : v.Completionˣ) :
   have h := v.measurableEmbedding_val
   apply h.map_injective
   rw [Measure.map_smul, map_unitsDx, ← map_mul_dx]
-  conv_rhs =>
-    rw [← map_unitsDx, Measure.map_map (by fun_prop) h.measurable]
-  · rw [Measure.map_map h.measurable (by fun_prop)]
+  · conv_rhs =>
+      rw [← map_unitsDx, Measure.map_map (by fun_prop) h.measurable]
+    rw [Measure.map_map h.measurable (by fun_prop)]
     rfl
   · exact h.measurable.aemeasurable
 
@@ -385,7 +385,8 @@ private lemma eLp_le_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
     simp [hi, abs_of_nonneg (hp _)]
   simp only [hi, false_and, iff_false]
   intro h
-  have hf : MemLp f 1 μ := h.trans_lt ENNReal.ofReal_lt_top
+  have hf : MemLp f 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).mpr (h.trans_lt ENNReal.ofReal_lt_top)
   exact hi (memLp_one_iff_integrable.mp hf)
 
 open scoped Classical in

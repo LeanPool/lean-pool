@@ -88,7 +88,7 @@ lemma exterior_openEmbedding : IsOpenEmbedding a.exteriorMap := by
          exact ⟨x.val, rfl⟩
        · rintro ⟨y, h⟩
          exact ⟨⟨y, a.mem_exterior_iff.mp (h ▸ x.prop)⟩, Subtype.ext h⟩]
- exact a.openEmbedding.isOpen_range.preimage continuous_subtype_val
+ exact a.openEmbedding.isOpen_range.preimage continuous_subtypeVal
 
 /-- The collar produced by the open embedding of the exterior chart. -/
 def collar : Collar a.exterior E4 :=

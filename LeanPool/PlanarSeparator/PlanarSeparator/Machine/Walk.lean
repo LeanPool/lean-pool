@@ -147,7 +147,7 @@ theorem ivOther_exec (hA : WA k A T pdf J tot) (hW : 11 * k + 3 * tot + 4 ≤ W)
   have hc0 : A (c.nreg 41) / 3 ≠ 0 := by tauto
   have hJm := hS.J_m (A (c.nreg 41) / 3) (by omega) hc0
   unfold ivOther
-  exec_block
+  exec_known_block
   · config_simp; rw [hAm, h3, h10]; omega
   refine ⟨by omega, ?_, fun r hr h20 => ?_, ?_, rfl⟩
   · exact hS.keep ‹_› (fun r hr => by
@@ -167,7 +167,7 @@ theorem ival_exec (hA : WA k A T pdf J tot) (hW : 11 * k + 3 * tot + 4 ≤ W) (c
     rw [h8, h3]; exact hS.pd_m _ (by omega)
   unfold ival
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   · config_simp; rw [h8, h3]; omega
   config_simp
   -- the state after the first block
@@ -201,7 +201,7 @@ theorem ival_exec (hA : WA k A T pdf J tot) (hW : 11 * k + 3 * tot + 4 ≤ W) (c
     obtain ⟨i0, i1, i2, i3, i4, i5, i6, i7, i8, i9, i10⟩ := hS₁.regs
     have hJm := hS.J_m (c.nreg 41 / 3) (by omega) hcond.1
     unfold ivSelf
-    exec_block
+    exec_known_block
     · rw [i10, g43]; omega
     have hm₁ : c₁.nmem = c.nmem := by subst hc₁; rfl
     refine ⟨by omega, hS₁.keep ‹_› (fun r hr => by
@@ -236,7 +236,7 @@ theorem cv_exec (hA : WA k A T pdf J tot) (hW : 11 * k + 3 * tot + 4 ≤ W) (c :
   have hTle := hA.tri.T_le _ hy
   unfold cv
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   · rw [h5]; omega
   config_simp
   generalize hc₁ : (⟨c.pc, _, c.rreg, c.nmem, c.rmem, c.output⟩ : Config) = c₁
@@ -369,7 +369,7 @@ theorem wbody_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
       c₄.nreg 57 = c₃.nreg 42 ∧ (∀ r, r ≠ 56 → r ≠ 57 → c₄.nreg r = c₃.nreg r) ∧
       c₄.output = c₃.output ∧ k₄ = 2 := by
     have hc₃ := hS₃.wb
-    exec_block
+    exec_known_block
     refine ⟨hS₃.keep ‹_› (fun r hr => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
       by config_simp, by config_simp,
@@ -424,7 +424,7 @@ theorem wbody_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
       True ∧ (∀ r, r ≠ 53 → r ≠ 54 → c₈.nreg r = c₇.nreg r) ∧ c₈.output = c₇.output ∧ k₈ ≤ 4 := by
     by_cases hlt : c₇.nreg 57 < c₇.nreg 42
     · refine spec_ifLtN_true hlt ?_
-      exec_block
+      exec_known_block
       refine ⟨hS₇.keep ‹_› (fun r hr => by
         config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
         Or.inl ⟨by config_simp; exact v41, by config_simp; exact g42',
@@ -432,7 +432,7 @@ theorem wbody_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
         trivial, fun r a b => by config_simp; simp only [upd_apply, a, b, ↓reduceIte],
       rfl, by omega⟩
     · refine spec_ifLtN_false hlt ?_
-      exec_block
+      exec_known_block
       refine ⟨hS₇.keep ‹_› (fun r hr => by
         config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
         Or.inr ⟨by config_simp; exact v56, by config_simp; exact v57, by rw [← v57, ← g42']; omega⟩,
@@ -479,7 +479,7 @@ theorem wbody_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
         c₁₀.nreg 52 = 0 ∧ c₁₀.nreg 61 = 1 ∧ c₁₀.nreg 27 = 2 * tot ∧ c₁₀.output = c₈.output ∧
         k₁₀ = 3 := by
       refine spec_ifLtN_true (by config_simp; rw [g27, g3]; omega) ?_
-      exec_block
+      exec_known_block
       exact ⟨hS₉.keep ‹_› (fun r hr => by
         config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
         by config_simp, by config_simp, by config_simp; exact g52, by config_simp; exact g61,
@@ -532,7 +532,7 @@ theorem wstart_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
       c c₁ k₁ ∧ WS k A T pdf J tot W c₁ ∧ c₁.nreg 27 = 2 * tot ∧ c₁.nreg 40 = pdf q ∧
       c₁.nreg 41 = pdf q ∧ c₁.nreg 1 = 1 ∧ c₁.nreg 3 = 3 ∧ c₁.nreg 26 = tot ∧
       c₁.output = c.output ∧ k₁ = 6 := by
-    exec_block
+    exec_known_block
     · rw [hS.r26]; omega
     · config_simp; rw [h9, h1]; omega
     · config_simp; rw [h9, h1, h8, hgq]; omega
@@ -586,7 +586,7 @@ theorem wstart_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
       WI k A T Fw pdf J tot W o c₄ ∧ k₄ ≤ 12 := by
     by_cases hh : 2 * tot < 3 * Inum A pdf J tot (pdf q)
     · refine spec_ifLtN_true (by config_simp; rw [q27, g42, q3]; omega) ?_
-      exec_block
+      exec_known_block
       refine ⟨⟨keepw _ ‹_› (fun r hr => by
         config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
         ?_, hout, Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩, by omega⟩
@@ -600,11 +600,11 @@ theorem wstart_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
       · rw [g42]; exact hh
     · refine spec_ifLtN_false (by config_simp; rw [q27, g42, q3]; omega) ?_
       refine spec_seq ?_
-      exec_block
+      exec_known_block
       · config_simp; rw [q26, g42, q3]; omega
       by_cases hh2 : 2 * tot < 3 * (tot - Inum A pdf J tot (pdf q))
       · refine spec_ifLtN_true (by config_simp; rw [q27, q26, g42, q3]; omega) ?_
-        exec_block
+        exec_known_block
         refine ⟨⟨keepw _ ‹_› (fun r hr => by
           config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
           ?_, hout, Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩, by omega⟩
@@ -617,7 +617,7 @@ theorem wstart_exec {o : List ℕ} {sz : ℕ → ℕ} (hA : WA k A T pdf J tot)
         · rw [q40, hδ₀m, q26, g42]; omega
         · rw [q26, g42]; exact hh2
       · refine spec_ifLtN_false (by config_simp; rw [q27, q26, g42, q3]; omega) ?_
-        exec_block
+        exec_known_block
         refine ⟨⟨keepw _ ‹_› (fun r hr => by
           config_simp; simp only [upd_apply]; split_ifs <;> omega) rfl,
           ?_, hout, Or.inr ⟨?_, Or.inl ⟨?_, ?_, ?_, ?_, ?_⟩⟩⟩, by omega⟩

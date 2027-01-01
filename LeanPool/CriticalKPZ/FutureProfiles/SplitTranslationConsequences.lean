@@ -131,13 +131,10 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
   have hN := hOrigin δ hδ hδle
   filter_upwards [hN] with N hN
   intro ϑ hϑ
-  obtain ⟨G₀, hG₀meas, hG₀prob, hG₀abs, hG₀endpointSq, hG₀smoothSq,
-    hG₀weighted⟩ := hN ϑ hϑ
-  refine ⟨fun x => (fun (ω : Disorder) (p : ℕ × Site) => ω (p.1, p.2 + x)) ⁻¹' G₀,
-    ?_⟩
+  obtain ⟨G₀, hG₀meas, hG₀prob, hG₀abs, hG₀endpointSq, hG₀smoothSq, hG₀weighted⟩ := hN ϑ hϑ
+  refine ⟨fun x => (fun (ω : Disorder) (p : ℕ × Site) => ω (p.1, p.2 + x)) ⁻¹' G₀, ?_⟩
   intro x
-  let τ : Disorder → Disorder :=
-    fun ω p => ω (p.1, p.2 + x)
+  let τ : Disorder → Disorder := fun ω p => ω (p.1, p.2 + x)
   have hτeq : τ = disorderShiftEquiv x := by
     dsimp [τ]
     exact disorderShift_eq_equiv x
@@ -149,8 +146,7 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
   let Gx : Set Disorder := τ ⁻¹' G₀
   have hGxmeas : MeasurableSet[disorderPast (evenCeil (Real.sqrt δ * N))] Gx := by
     dsimp [Gx, τ]
-    exact hG₀meas.preimage (measurable_disorderShift_past
-      (evenCeil (Real.sqrt δ * N)) x)
+    exact hG₀meas.preimage (measurable_disorderShift_past (evenCeil (Real.sqrt δ * N)) x)
   have hGxprob : (disorderLaw Gxᶜ).toReal ≤ C / |Real.log δ| := by
     have hpre : Gxᶜ = τ ⁻¹' G₀ᶜ := by
       ext ω
@@ -160,19 +156,15 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
   let n : ℕ := evenCeil (Real.sqrt δ * N)
   let m : ℕ := evenCeil (δ * N)
   have hendpointEq (ω : Disorder) :
-      profileP2Fun (criticalBeta ϑ N) n N (endpointDist (criticalBeta ϑ N) n x ω)
-          (fun _ => 1) ω =
+      profileP2Fun (criticalBeta ϑ N) n N (endpointDist (criticalBeta ϑ N) n x ω) (fun _ => 1) ω =
         profileP2Fun (criticalBeta ϑ N) n N
           (endpointDist (criticalBeta ϑ N) n 0 (τ ω)) (fun _ => 1) (τ ω) := by
-    simpa [n, τ] using
-      profileP2Fun_endpointDist_translate (criticalBeta ϑ N) n N x (fun _ => 1) ω
-  have hsmoothedEq (ω : Disorder) :
-      profileP2Fun (criticalBeta ϑ N) n N
+    simpa [n, τ] using profileP2Fun_endpointDist_translate (criticalBeta ϑ N) n N x (fun _ => 1) ω
+  have hsmoothedEq (ω : Disorder) : profileP2Fun (criticalBeta ϑ N) n N
           (smoothedEndpointDist (criticalBeta ϑ N) m n x ω) (fun _ => 1) ω =
         profileP2Fun (criticalBeta ϑ N) n N
           (smoothedEndpointDist (criticalBeta ϑ N) m n 0 (τ ω)) (fun _ => 1) (τ ω) := by
-    simpa [n, m, τ] using
-      profileP2Fun_smoothedEndpointDist_translate (criticalBeta ϑ N) m n N x
+    simpa [n, m, τ] using profileP2Fun_smoothedEndpointDist_translate (criticalBeta ϑ N) m n N x
         (fun _ => 1) ω
   have hAbsIntegrand (ω : Disorder) :
       |profileP2Fun (criticalBeta ϑ N) n N
@@ -185,16 +177,14 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
               (smoothedEndpointDist (criticalBeta ϑ N) m n 0 ξ) (fun _ => 1) ξ|)
           (τ ω) := by
     rw [hendpointEq, hsmoothedEq]
-  have hAbs :
-      ∫ ω in Gx,
+  have hAbs : ∫ ω in Gx,
           |profileP2Fun (criticalBeta ϑ N) n N
                 (endpointDist (criticalBeta ϑ N) n x ω) (fun _ => 1) ω -
               profileP2Fun (criticalBeta ϑ N) n N
                 (smoothedEndpointDist (criticalBeta ϑ N) m n x ω) (fun _ => 1) ω|
           ∂disorderLaw ≤ C / |Real.log δ| := by
     calc
-      _ = ∫ ω in Gx,
-            (fun ξ => |profileP2Fun (criticalBeta ϑ N) n N
+      _ = ∫ ω in Gx, (fun ξ => |profileP2Fun (criticalBeta ϑ N) n N
                   (endpointDist (criticalBeta ϑ N) n 0 ξ) (fun _ => 1) ξ -
                 profileP2Fun (criticalBeta ϑ N) n N
                   (smoothedEndpointDist (criticalBeta ϑ N) m n 0 ξ) (fun _ => 1) ξ|)
@@ -207,8 +197,7 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
                 profileP2Fun (criticalBeta ϑ N) n N
                   (smoothedEndpointDist (criticalBeta ϑ N) m n 0 ω) (fun _ => 1) ω|
               ∂disorderLaw := by
-            simpa only [Gx] using
-              (hMP.setIntegral_preimage_emb hτemb
+            simpa only [Gx] using (hMP.setIntegral_preimage_emb hτemb
                 (fun ξ => |profileP2Fun (criticalBeta ϑ N) n N
                     (endpointDist (criticalBeta ϑ N) n 0 ξ) (fun _ => 1) ξ -
                   profileP2Fun (criticalBeta ϑ N) n N
@@ -216,15 +205,13 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
                 G₀)
       _ ≤ C / |Real.log δ| := hG₀abs
   refine ⟨hGxmeas, hGxprob, hAbs, ?_, ?_, ?_⟩
-  · have hEq (ω : Disorder) :
-        profileP2Fun (criticalBeta ϑ N) n N
+  · have hEq (ω : Disorder) : profileP2Fun (criticalBeta ϑ N) n N
             (endpointDist (criticalBeta ϑ N) n x ω) (fun _ => 1) ω ^ 2 =
           (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
               (endpointDist (criticalBeta ϑ N) n 0 ξ) (fun _ => 1) ξ ^ 2) (τ ω) := by
       rw [hendpointEq]
     calc
-      _ = ∫ ω in Gx,
-            (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
+      _ = ∫ ω in Gx, (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
                 (endpointDist (criticalBeta ϑ N) n 0 ξ) (fun _ => 1) ξ ^ 2)
               (τ ω) ∂disorderLaw := by
             apply integral_congr_ae
@@ -232,21 +219,18 @@ private theorem translated_profile_comparison (hO : PropPFOriginBound) (A : ℝ)
       _ = ∫ ω in G₀, profileP2Fun (criticalBeta ϑ N) n N
             (endpointDist (criticalBeta ϑ N) n 0 ω) (fun _ => 1) ω ^ 2 ∂disorderLaw :=
             by
-              simpa only [Gx] using
-                (hMP.setIntegral_preimage_emb hτemb
+              simpa only [Gx] using (hMP.setIntegral_preimage_emb hτemb
                   (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
                     (endpointDist (criticalBeta ϑ N) n 0 ξ) (fun _ => 1) ξ ^ 2) G₀)
       _ ≤ C * |Real.log δ| := hG₀endpointSq
-  · have hEq (ω : Disorder) :
-        profileP2Fun (criticalBeta ϑ N) n N
+  · have hEq (ω : Disorder) : profileP2Fun (criticalBeta ϑ N) n N
             (smoothedEndpointDist (criticalBeta ϑ N) m n x ω) (fun _ => 1) ω ^ 2 =
           (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
               (smoothedEndpointDist (criticalBeta ϑ N) m n 0 ξ) (fun _ => 1) ξ ^ 2)
             (τ ω) := by
       rw [hsmoothedEq]
     calc
-      _ = ∫ ω in Gx,
-            (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
+      _ = ∫ ω in Gx, (fun ξ => profileP2Fun (criticalBeta ϑ N) n N
                 (smoothedEndpointDist (criticalBeta ϑ N) m n 0 ξ) (fun _ => 1) ξ ^ 2)
               (τ ω) ∂disorderLaw := by
             apply integral_congr_ae

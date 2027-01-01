@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classical gapless phase modes of an occupied cubic lattice
+  description: Prepared-orbit phase tangents, two gapless branches, a scoped unit-multiplier spectrum and selection/scale boundaries.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+  - 39A30
+  - 35Q55
+sources:
+- title: LeanGoldstoneDerivation
+  id: https://github.com/gpartin/LeanGoldstoneDerivation/tree/e57581e88807c57e4f5d9735671dd72531716955
+  relationship: other
+  note: Original MIT-licensed formalization at owner commit f09d589af3185a4defd0c603f5ddede08e913eb8.
+- title: J. Goldstone, Field Theories with Superconductor Solutions (1961)
+  id: https://doi.org/10.1007/BF02812722
+  relationship: other
+  note: Historical symmetry and gapless-mode comparison; this proof is a classical prepared-orbit result.
+related_formalizations:
+- name: LeanPool C19Core
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
+  relationship: other
+  note: Accepted native action and centered update.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Goldstone.two_classical_phase_branches
+  - declaration: C19Goldstone.all_real_temporal_roots_unit
+  - declaration: C19Goldstone.periodic_cycle_cells_diverge
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the target.
+review:
+  status: Owner Lean build and axiom audit passed
+  notes: LeanPool port review is pending.

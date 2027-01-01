@@ -73,13 +73,7 @@ def sumEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries σ (MvPowerSe
     apply MvPowerSeries.ext; intro j
     conv => rhs; rw [coeff_mul, map_sum]; simp only [coeff_mul]
     exact (coeff_mul (sumIndex (i, j)) f g).trans (antidiag ..)
-  commutes' r := by
-    classical
-    rw [algebraMap_apply, algebraMap_apply, algebraMap_apply]
-    ext i j
-    change coeff (sumIndex (i, j)) (C r) = coeff j (coeff i (C (C r)))
-    simp only [coeff_C, sumIndex_zero]
-    split_ifs <;> simp_all [coeff_C]
+  map_smul' _ _ := rfl
 
 lemma ext_blocks {f g : MvPowerSeries σ (MvPowerSeries τ R)}
     (h : ∀ i j, coeff j (coeff i f) = coeff j (coeff i g)) : f = g :=

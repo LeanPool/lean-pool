@@ -249,7 +249,7 @@ theorem two_mul_log_le_sub_inv {z : ℝ} (hz : 1 ≤ z) :
 used below.  The two indices are the Bernstein degrees in `u` and `v`. -/
 private noncomputable def anariRezaeiDirectionCoeff
     (k : Fin 7) (l : Fin 5) : ℝ :=
-  match k.1, l.1 with
+  match k.val, l.val with
   | 0, 0 => 1 | 0, 1 => 78/25 | 0, 2 => 84/25 | 0, 3 => 34/25 | 0, 4 => 3/25
   | 1, 0 => 6 | 1, 1 => 468/25 | 1, 2 => 12358/625 | 1, 3 => 118062/15625 | 1, 4 => 7862/15625
   | 2, 0 => 15 | 2, 1 => 234/5 | 2, 2 => 30048/625 | 2, 3 => 267446/15625 | 2, 4 => 313384/390625
@@ -263,8 +263,8 @@ private noncomputable def anariRezaeiDirectionCertificate
     (u v : ℝ) : ℝ :=
   ∑ k : Fin 7, ∑ l : Fin 5,
     anariRezaeiDirectionCoeff k l *
-      u ^ k.1 * (1 - u) ^ (6 - k.1) *
-      v ^ l.1 * (1 - v) ^ (4 - l.1)
+      u ^ k.val * (1 - u) ^ (6 - k.val) *
+      v ^ l.val * (1 - v) ^ (4 - l.val)
 
 private theorem anariRezaeiDirectionCoeff_nonneg
     (k : Fin 7) (l : Fin 5) :
@@ -490,7 +490,7 @@ theorem anariRezaeiPhiThree_comm (q s : ℝ) :
 only polynomial inequality needed for that assertion. -/
 
 private noncomputable def anariRezaeiEdgeCoeff (k : Fin 5) : ℝ :=
-  match k.1 with
+  match k.val with
   | 0 => 3260944 / 244140625
   | 1 => 24245392 / 244140625
   | 2 => 53151396 / 244140625
@@ -500,7 +500,7 @@ private noncomputable def anariRezaeiEdgeCoeff (k : Fin 5) : ℝ :=
 
 private noncomputable def anariRezaeiEdgeCertificate (v : ℝ) : ℝ :=
   ∑ k : Fin 5, anariRezaeiEdgeCoeff k *
-    v ^ k.1 * (1 - v) ^ (4 - k.1)
+    v ^ k.val * (1 - v) ^ (4 - k.val)
 
 private theorem anariRezaeiEdgeCoeff_nonneg (k : Fin 5) :
     0 ≤ anariRezaeiEdgeCoeff k := by

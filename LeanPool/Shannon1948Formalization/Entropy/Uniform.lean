@@ -37,8 +37,8 @@ lemma relabel_compose_uniform_eq_uniform_mul (n m : ℕ+) :
     = uniformPNat (n * m) := by
   ext x
   simp [relabelProb, composeProb, uniformPNat, sigmaConstFinEquivFinMul]
-  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt n.2
-  have hm : (m : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt m.2
+  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt n.property
+  have hm : (m : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt m.property
   field_simp [hn, hm]
 
 lemma Apos_mul
@@ -92,7 +92,7 @@ lemma Apos_nonneg
     (hH : ShannonEntropyAxioms H)
     (n : ℕ+) :
     0 ≤ Apos H n := by
-  have h1n : (1 : ℕ+) ≤ n := Nat.succ_le_of_lt n.2
+  have h1n : (1 : ℕ+) ≤ n := Nat.succ_le_of_lt n.property
   have hmono : Apos H 1 ≤ Apos H n := hH.uniformMonotone.monotone h1n
   linarith [hmono, Apos_one_zero H hH]
 
@@ -142,7 +142,7 @@ lemma Apos_ratio_logb_close
     (hs : 1 < s) :
     |Apos H t / Apos H s - Real.logb (s : ℝ) (t : ℝ)| ≤ 1 / (n : ℝ) := by
   let m : ℕ := Nat.log (s : ℕ) ((t : ℕ) ^ (n : ℕ))
-  have htn_ne_zero : ((t : ℕ) ^ (n : ℕ)) ≠ 0 := pow_ne_zero _ (Nat.ne_of_gt t.2)
+  have htn_ne_zero : ((t : ℕ) ^ (n : ℕ)) ≠ 0 := pow_ne_zero _ (Nat.ne_of_gt t.property)
   have hs_nat : 1 < (s : ℕ) := hs
   have hs_real : 1 < (s : ℝ) := by exact_mod_cast hs
   have hpow_le_nat : (s : ℕ) ^ m ≤ (t : ℕ) ^ (n : ℕ) := by
@@ -156,7 +156,7 @@ lemma Apos_ratio_logb_close
   have hA_lt : Apos H (t ^ (n : ℕ)) < Apos H (s ^ (m + 1)) :=
     hH.uniformMonotone hpow_lt
   have hAs_pos : 0 < Apos H s := Apos_pos_of_one_lt H hH hs
-  have hn_pos : 0 < ((n : ℕ) : ℝ) := by exact_mod_cast n.2
+  have hn_pos : 0 < ((n : ℕ) : ℝ) := by exact_mod_cast n.property
   have hn_ne : ((n : ℕ) : ℝ) ≠ 0 := ne_of_gt hn_pos
   let ratioA : ℝ := Apos H t / Apos H s
   let ratioL : ℝ := Real.logb (s : ℝ) (t : ℝ)
@@ -309,7 +309,7 @@ lemma continuous_entropyNat
     (f := fun a => fun p : ProbDist α => p a * Real.log (p a)) ?_).neg
   intro a _
   have hcont_eval : Continuous (fun p : ProbDist α => (p : α → ℝ) a) :=
-    (continuous_apply a).comp continuous_subtype_val
+    (continuous_apply a).comp continuous_subtypeVal
   simpa using Real.Continuous.mul_log hcont_eval
 
 lemma nonempty_of_probDist

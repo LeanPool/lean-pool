@@ -48,7 +48,7 @@ theorem exists_cut_simpler (hT : IsClosedSurface T) {F : Set T} (hF : IsOArc F)
   have : CompactSpace T := hT.1
   have hFne : F.Nonempty := by
     obtain ⟨φ⟩ := hF
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   have hmeet : ∀ x : S', (connectedComponent x ∩ ψ ⁻¹' F).Nonempty := by
     intro x
     by_contra hne

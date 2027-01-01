@@ -54,7 +54,7 @@ theorem mk_mat {A : HermitianMat n α} (h : A.mat.IsHermitian) : ⟨A.mat, h⟩ 
 /-- Alias for HermitianMat.property or HermitianMat.2, this gets the fact that the value
   is actually `IsHermitian`. -/
 theorem H (A : HermitianMat n α) : A.mat.IsHermitian :=
-  A.2
+  A.property
 
 @[ext] protected theorem ext {A B : HermitianMat n α} : A.mat = B.mat → A = B :=
   Subtype.ext
@@ -384,7 +384,7 @@ def conj {m} (B : Matrix m n α) : HermitianMat n α →+ HermitianMat m α wher
     rw [Matrix.mul_zero, Matrix.zero_mul]
 
 theorem conj_apply (B : Matrix m n α) (A : HermitianMat n α) :
-    conj B A = ⟨B * A.mat * B.conjTranspose, (conj B A).2⟩ := by
+    conj B A = ⟨B * A.mat * B.conjTranspose, (conj B A).property⟩ := by
   rfl
 
 @[simp]
@@ -583,7 +583,7 @@ A Hermitian matrix is equal to its diagonalization conjugated by its eigenvector
 lemma eq_conj_diagonal [Fintype n] (A : HermitianMat n 𝕜) :
     A = (diagonal 𝕜 A.H.eigenvalues).conj A.H.eigenvectorUnitary := by
   ext1
-  exact Matrix.IsHermitian.spectral_theorem A.2
+  exact Matrix.IsHermitian.spectral_theorem A.property
 
 end diagonal
 
@@ -679,7 +679,8 @@ theorem range_le_ker_imp_zero {A : HermitianMat d 𝕜}
   rw [HermitianMat.ext_iff, mat_zero]
   ext i j
   have hA_sq : (A.mat * A.mat) = 0 := by
-    simp_all only [IsConcreteLE.le_iff, LinearMap.mem_range, LinearMap.mem_ker, forall_exists_index,
+    simp_all only [IsMemLE.le_iff_mem_imp_mem, LinearMap.mem_range, LinearMap.mem_ker,
+        forall_exists_index,
       forall_apply_eq_imp_iff]
     simp_all only [← Matrix.ext_iff, Matrix.mul_apply, mat_apply, Matrix.zero_apply]
     intro i j
@@ -690,7 +691,7 @@ theorem range_le_ker_imp_zero {A : HermitianMat d 𝕜}
   simp_all only [Matrix.mul_apply, mat_apply, Matrix.zero_apply];
   -- Since $A$ is Hermitian, we have $A i x * A x i = |A i x|^2$.
   have h_abs : ∀ x, (A i x) * (A x i) = ‖A i x‖ ^ 2 := by
-    intro x; have := A.2
+    intro x; have := A.property
     simp_all only [val_eq_coe, sq];
     have := congr_fun ( congr_fun this i ) x
     simp_all only [Matrix.star_apply, mat_apply, RCLike.star_def];

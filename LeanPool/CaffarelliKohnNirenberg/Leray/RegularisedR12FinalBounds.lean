@@ -67,12 +67,8 @@ theorem regR12WeightedField_slice_lintegral_le (M : L2Vec3 → ℂ) (hM : AEStro
       _ = C * ‖(G : L2Vec3 → E) ξ‖ := by ring
   have hmeas : AEStronglyMeasurable h volume :=
     hM.smul (regR12Weight_continuous.aestronglyMeasurable.smul (Lp.aestronglyMeasurable G))
-  have hL2 : MemLp h 2 volume := by
-    refine lt_of_le_of_lt (eLpNorm_mono_ae (g := fun ξ => C * ‖(G : L2Vec3 → E) ξ‖) hmeas
-      (Filter.Eventually.of_forall fun ξ => ?_)) ?_
-    · rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-      exact hpt ξ
-    · exact (((Lp.memLp G).norm).const_mul C)
+  have hL2 : MemLp h 2 volume :=
+    ((Lp.memLp G).norm.const_mul C).mono' hmeas (Filter.Eventually.of_forall hpt)
   let H : Lp E 2 (volume : Measure L2Vec3) := (Lp.fourierTransformₗᵢ L2Vec3 E).symm (hL2.toLp h)
   have hH : ((Lp.fourierTransformₗᵢ L2Vec3 E H : Lp E 2 (volume : Measure L2Vec3)) :
       L2Vec3 → E) =ᵐ[volume] h := by
@@ -127,7 +123,7 @@ theorem regR12SpaceTimeField_memLp_slab (c : E →L[ℝ] ℝ) (M : L2Vec3 → �
   have hmeas : AEStronglyMeasurable (regR12SpaceTimeField c M G)
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T))) :=
     hgc.aestronglyMeasurable
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas,
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas,
     ENNReal.toReal_ofNat]
   let Φ : Vec3 × ℝ → ℝ≥0∞ := fun z => ‖g z‖ₑ ^ (2 : ℝ)
   have hΦ : Measurable Φ := (hgc.measurable.eNorm).pow_const _

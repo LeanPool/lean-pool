@@ -65,14 +65,14 @@ theorem longShift_int (π : RoadPair P g n) (L : ℕ) (hL : 17 ≤ L)
 /-- The two ends of a cut pair are at least `12 L` apart. -/
 theorem pairEnds_sub (L : ℕ) (m : ℤ) (c : Fin 4) :
     12 * (L : ℤ) ≤ (pairEnds L m c).2 - (pairEnds L m c).1 := by
-  have h₁ : (c.1 / 2 : ℕ) ≤ 1 := by have := c.2; omega
-  have h₃ : ((c.1 / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
-  have h₂ : (0 : ℤ) ≤ ((c.1 % 2 : ℕ) : ℤ) := by positivity
+  have h₁ : (c.val / 2 : ℕ) ≤ 1 := by have := c.isLt; omega
+  have h₃ : ((c.val / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
+  have h₂ : (0 : ℤ) ≤ ((c.val % 2 : ℕ) : ℤ) := by positivity
   have h₄ : (0 : ℤ) ≤ L := by positivity
   unfold pairEnds blockLength blockShift
   push_cast
-  have h₅ : (L : ℤ) * ((c.1 / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄
-  have h₆ : 0 ≤ (L : ℤ) * ((c.1 % 2 : ℕ) : ℤ) := mul_nonneg h₄ h₂
+  have h₅ : (L : ℤ) * ((c.val / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄
+  have h₆ : 0 ≤ (L : ℤ) * ((c.val % 2 : ℕ) : ℤ) := mul_nonneg h₄ h₂
   push_cast at h₅ h₆ ⊢
   nlinarith
 

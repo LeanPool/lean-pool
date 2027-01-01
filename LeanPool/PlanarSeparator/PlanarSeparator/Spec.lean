@@ -16,7 +16,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 # Specification: planar separators and nested dissection
 
-This file states the eight results from planar separators, nested dissection, and the
+This file states the results from planar separators, nested dissection, and the
 separator program using the rotation-system and word RAM models.
 
 ## Conventions
@@ -210,9 +210,9 @@ def sepInput {n m : ℕ} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
         [((di.symm i).fst : ℕ), (di (di.symm i).symm : ℕ), (di (R.rot (di.symm i)) : ℕ)]),
     fun _ => 0⟩
 
-/-- **The planar separator theorem on the machine in linear time.** One fixed program for the
-machine `WordRAM`, run on the input `sepInput R w di` of a plane rotation system `R` of a graph on
-`Fin n` with `m` darts, vertex weights `w` and a numbering `di` of the darts in which the darts
+/-- **The planar separator theorem on the machine in linear time.** The program
+`prog`, run on the input `sepInput R w di` of a plane rotation system `R` of a graph on
+`Fin n` with `m` darts, natural-number vertex weights `w` and a numbering `di` in which darts
 leaving lower vertices come first, with words of at least `16 m + 12 n + 3 Σ w + 22`, halts
 within `320 m + 191 n + 403` steps and prints a list of words; reading word `v` of the list for
 each vertex `v` (`0` if the list is shorter), the vertices read as `0` form a set `S` of at most
@@ -220,8 +220,8 @@ each vertex `v` (`0` if the list is shorter), the vertices read as `0` form a se
 parts weighs at most `2/3` of the total.
 
 As `IsPlane` requires, `G` is connected and has at least one edge. -/
-def SeparatorMachine : Prop :=
-  ∃ prog : WordRAM.Program, ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+def SeparatorProgramCorrect (prog : WordRAM.Program) : Prop :=
+  ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (R : Kasteleyn.RotationSystem G), R.IsPlane → ∀ (w : Fin n → ℕ) (di : G.Dart ≃ Fin m),
     (∀ d d' : G.Dart, d.fst < d'.fst → di d < di d') → ∀ W : ℕ,
     16 * m + 12 * n + 3 * ∑ v, w v + 22 ≤ W →
@@ -231,6 +231,14 @@ def SeparatorMachine : Prop :=
       (#{v : Fin n | out.getD v 0 = 0} : ℝ) ≤ 6 * √(n : ℝ) + 3 ∧
       3 * ∑ v ∈ univ.filter (fun v : Fin n => out.getD v 0 = 1), w v ≤ 2 * ∑ v, w v ∧
       3 * ∑ v ∈ univ.filter (fun v : Fin n => out.getD v 0 = 2), w v ≤ 2 * ∑ v, w v
+
+/-- A fixed program computes a weighted planar separator within a linear number of steps. -/
+def SeparatorMachine : Prop := ∃ prog : WordRAM.Program, SeparatorProgramCorrect prog
+
+/-- A fixed program using only natural word instructions computes a weighted planar separator
+within the same linear step and word bounds. -/
+def WordSeparatorMachine : Prop :=
+  ∃ prog : WordRAM.Program, prog.IsWord ∧ SeparatorProgramCorrect prog
 
 end PlanarSeparator
 

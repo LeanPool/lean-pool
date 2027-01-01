@@ -149,8 +149,8 @@ theorem μ_mem_border {c : Set X.S} (hc : c ∈ A.Γ.C) (hb : Painting.IsBorder 
   set r' := Q'.μ (A'.h.cell ((A'.C Θ hΘ).cell m'))
   have hbk := H.bounded _ hc hb
   have hq : i < K := hi.trans_le hbk
-  have hri : r[(⟨i, hq⟩ : Fin K).1]? = some r[i] := List.getElem?_eq_getElem hi
-  have hri' : r'[(⟨i, hq⟩ : Fin K).1]? = some r'[i] := List.getElem?_eq_getElem hi'
+  have hri : r[(⟨i, hq⟩ : Fin K).val]? = some r[i] := List.getElem?_eq_getElem hi
+  have hri' : r'[(⟨i, hq⟩ : Fin K).val]? = some r'[i] := List.getElem?_eq_getElem hi'
   have hd : A.h.cell ((A.C Θ hΘ).cell m) ∈ Q.dom := by
     rw [A.dom_eq]
     exact A.h.cell_bijOn.mapsTo hc

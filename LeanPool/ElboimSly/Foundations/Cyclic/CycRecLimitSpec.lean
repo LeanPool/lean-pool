@@ -73,7 +73,7 @@ theorem extends_recLim {ϑ : Θ} (hϑ : ϑ ∈ thetaZero ρ junk) (j : ℕ) :
       ((stageEntry ρ junk k 0 ϑ).data,
         ⟨hchain.limPath (LimGood.nnreal junk hgood),
           unitJumps_limPath hchain (LimGood.nnreal junk hgood)
-            (fun j => (stageEntry ρ junk k j ϑ).2.2)⟩) := by
+            (fun j => (stageEntry ρ junk k j ϑ).2.property)⟩) := by
     unfold limEntry
     exact dite_eq_left ⟨hk, hgood⟩
   rw [hlim]

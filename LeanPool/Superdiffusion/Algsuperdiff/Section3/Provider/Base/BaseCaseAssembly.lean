@@ -97,7 +97,7 @@ private theorem cutoffHomogenizationError_isTwoTermBigOWith_common
     Probability.IsTwoTermBigOWith
       (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2) (gammaSigma 4)
       (Observable.cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (baseCaseErrorConst d * M.nu⁻¹ * (Real.sqrt M.gamma)⁻¹ *
         (3 : ℝ) ^ (M.gamma * (m : ℝ)) * Real.sqrt (baseLoss d s))
       (baseCaseErrorConst d * (Real.sqrt M.nu)⁻¹ *
@@ -130,7 +130,7 @@ private theorem cutoffHomogenizationError_isOneSidedOrlicz_common
     Probability.IsOneSidedOrlicz
       (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
       (Observable.cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (baseCaseErrorConst d * (Real.sqrt (Disorder.cstarPlus M))⁻¹ *
         Real.sqrt M.gamma * Real.sqrt (baseLoss d s)) := by
   have h := cutoffHomogenizationError_isOneSidedOrlicz_le_mStarStar M m hm s
@@ -147,7 +147,7 @@ private theorem cutoffHomogenizationError_isDeterministicShiftOneSidedOrlicz_com
     Probability.IsDeterministicShiftOneSidedOrlicz
       (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
       (Observable.cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       2
       (baseCaseErrorConst d * (Real.sqrt (Disorder.cstarPlus M))⁻¹ *
         Real.sqrt (baseLoss d s)) := by

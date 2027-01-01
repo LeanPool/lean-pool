@@ -1399,14 +1399,11 @@ theorem poincareSobolevL1_vec3_slice_euclidean
   have htR : t < R := by dsimp [t]; linarith only [hrr]
   have ht_pos : 0 < t := lt_trans hr ht
   have hsqrt : 0 < Real.sqrt 3 := by positivity
-  have hε₀_pos : 0 < ε₀ := by
-    dsimp [ε₀]
-    positivity
+  have hε₀_pos : 0 < ε₀ := div_pos (sub_pos.mpr htR) (by positivity)
   have hε_pos := @poincareSobolevL1_vec3_slice_euclidean_hε_pos_1 R r hε₀_pos
   have hε_le := @poincareSobolevL1_vec3_slice_euclidean_hε_le_1 R r hε₀_pos
   have hε_tendsto := @poincareSobolevL1_vec3_slice_euclidean_hε_tendsto_2 R r
-  have hK_compact : IsCompact K := by
-    simpa [K] using isCompact_euclideanClosedBall x₀ ht_pos.le
+  have hK_compact : IsCompact K := isCompact_euclideanClosedBall x₀ ht_pos.le
   have hD_open : IsOpen D := by
     change IsOpen {x : Vec3 | euclideanSqDist x x₀ < r ^ 2}
     exact isOpen_lt (contDiff_euclideanSqDist_left x₀).continuous continuous_const
@@ -1426,12 +1423,10 @@ theorem poincareSobolevL1_vec3_slice_euclidean
   have huS (i : Fin 3) : MemLp (S.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume := by
     apply (memLp_indicator_iff_restrict hS_compact.measurableSet.nullMeasurableSet).2
     exact (hu i).mono_measure (Measure.restrict_mono_set volume hS_sub_U)
-  have huExt (i : Fin 3) : MemLp (U.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume := by
-    apply (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2
-    exact hu i
-  have hgExt (i j : Fin 3) : MemLp (U.indicator (fun x => g x i j)) (2 : ℝ≥0∞) volume := by
-    apply (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2
-    exact (MemLp.eval (hg i) j)
+  have huExt (i : Fin 3) : MemLp (U.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume :=
+    (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2 (hu i)
+  have hgExt (i j : Fin 3) : MemLp (U.indicator (fun x => g x i j)) (2 : ℝ≥0∞) volume :=
+    (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2 (MemLp.eval (hg i) j)
   have huExtLoc (i : Fin 3) : LocallyIntegrable (U.indicator (fun x => u x i)) volume :=
     (huExt i).locallyIntegrable (by norm_num)
   have hgExtLoc (i j : Fin 3) :=
@@ -1536,8 +1531,7 @@ theorem poincareSobolevL1_vec3_slice_euclidean
       (fun _ => Or.inr (by norm_num))
   have hFn_int (n : ℕ) : Integrable (Fn n) (volume.restrict D) := by
     exact (hFn_cont n).continuousOn.integrableOn_compact hclosed_compact |>.mono_set hD_closed
-  have huVecD : MemLp u (2 : ℝ≥0∞) (volume.restrict D) :=
-    MemLp.of_eval huD
+  have huVecD : MemLp u (2 : ℝ≥0∞) (volume.restrict D) := MemLp.of_eval huD
   have hvVecD (n : ℕ) : MemLp (v n) (2 : ℝ≥0∞) (volume.restrict D) :=
     MemLp.of_eval (hvD n)
   have hvec_e := @poincareSobolevL1_vec3_slice_euclidean_hvec_e_8 x₀ R r u hε_pos hval_eD huVecD
@@ -1553,8 +1547,7 @@ theorem poincareSobolevL1_vec3_slice_euclidean
     hq_limit
   have hseq (k : ℕ) := @poincareSobolevL1_vec3_slice_euclidean_hseq_10 x₀ R r u g hε_pos hsmooth
     ns k
-  have hRhs_seq :=
-    hRhs.comp hns_mono.tendsto_atTop
+  have hRhs_seq := hRhs.comp hns_mono.tendsto_atTop
   let B := poincareSobolevL1VectorConstant *
     (∫ x in D, q x ∂volume) ^ (1 / 2 : ℝ) *
     (∫ x in D, ∑ i : Fin 3, ∑ j : Fin 3, (g x i j) ^ 2 ∂volume) ^ (1 / 2 : ℝ)

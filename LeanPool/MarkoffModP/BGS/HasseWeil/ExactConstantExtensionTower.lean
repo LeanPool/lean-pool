@@ -420,7 +420,7 @@ noncomputable def exactConstantExtensionTowerRatFuncAlgHom :
       ((algebraMap (RatFunc C) N).comp
         (algebraMap C[X] (RatFunc C)))
   let φS : E_M →ₐ[S] E_N :=
-    { exactConstantExtensionTowerAlgHom C M N S with
+    { (exactConstantExtensionTowerAlgHom C M N S).toRingHom with
       commutes' := by
         intro s
         change exactConstantExtensionTowerAlgHom C M N S
@@ -461,7 +461,7 @@ noncomputable def exactConstantExtensionTowerRatFuncAlgHom :
         rw [hfs, hgs, hX']
   have hfg : f = g :=
     DFunLike.ext _ _ (fun r => DFunLike.congr_fun hRing r)
-  refine { φS with commutes' := ?_ }
+  refine { φS.toRingHom with commutes' := ?_ }
   intro r
   exact DFunLike.congr_fun hfg r
 

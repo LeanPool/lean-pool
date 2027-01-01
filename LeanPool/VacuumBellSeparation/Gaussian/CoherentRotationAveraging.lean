@@ -70,8 +70,8 @@ def torusCoordinateRotation {m : ℕ} (θ : UnitAddTorus (Fin m)) :
 theorem torusCoordinateRotation_apply {m : ℕ} (θ : UnitAddTorus (Fin m)) (z : Fin m → ℂ) :
     torusCoordinateRotation θ z = torusCoherentLabel z θ := by
   funext j
-  change rotation (AddCircle.toCircle (θ j)) (z j) = z j * fourier 1 (θ j)
-  rw [rotation_apply, fourier_one, mul_comm]
+  change rotation (AddCircle.toCircle (θ j)) (z j) = z j * AddCircle.fourier 1 (θ j)
+  rw [rotation_apply, AddCircle.fourier_one, mul_comm]
 
 theorem torusCoordinateRotation_measurePreserving {m : ℕ} (θ : UnitAddTorus (Fin m)) :
     MeasurePreserving (torusCoordinateRotation θ) :=

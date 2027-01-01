@@ -1073,6 +1073,48 @@ private theorem hfacexA (σ : ℝ) (A : ℂ) (x : ℂ) (B : ℂ) (hAx : A.im < x
 
 end TriangleSections
 
+private theorem frontier_of_triangle_coordinates (x A B : ℂ) (T : Set ℂ)
+    (basis : AffineBasis (Fin 3) ℝ ℂ) (hclosed : IsClosed T)
+    (hmem : ∀ z, z ∈ T ↔ ∀ i, 0 ≤ basis.coord i z)
+    (hint : ∀ z, z ∈ interior T ↔ ∀ i, 0 < basis.coord i z)
+    (hfaceAB : ∀ z, z ∈ segment ℝ A B ↔ z ∈ T ∧ basis.coord 0 z = 0)
+    (hfacexB : ∀ z, z ∈ segment ℝ x B ↔ z ∈ T ∧ basis.coord 1 z = 0)
+    (hfacexA : ∀ z, z ∈ segment ℝ x A ↔ z ∈ T ∧ basis.coord 2 z = 0) :
+    frontier T = segment ℝ x A ∪ segment ℝ x B ∪ segment ℝ A B := by
+  rw [hclosed.frontier_eq]
+  ext z
+  constructor
+  · rintro ⟨hzT, hzNoInt⟩
+    have hcoords := (hmem z).mp hzT
+    have hzero : ∃ i, basis.coord i z = 0 := by
+      by_contra hn
+      have hstrict : ∀ i, 0 < basis.coord i z := by
+        intro i
+        apply lt_of_le_of_ne (hcoords i)
+        intro hEq
+        exact hn ⟨i, hEq.symm⟩
+      exact hzNoInt ((hint z).mpr hstrict)
+    rcases hzero with ⟨i, hi⟩
+    fin_cases i
+    · exact Or.inr ((hfaceAB z).2 ⟨hzT, hi⟩)
+    · exact Or.inl (Or.inr ((hfacexB z).2 ⟨hzT, hi⟩))
+    · exact Or.inl (Or.inl ((hfacexA z).2 ⟨hzT, hi⟩))
+  · intro hz
+    rcases hz with hzRest | hzAB
+    · rcases hzRest with hzA | hzB
+      · have h := (hfacexA z).1 hzA
+        refine ⟨h.1, ?_⟩
+        intro hzInt
+        exact (ne_of_gt ((hint z).mp hzInt 2)) h.2
+      · have h := (hfacexB z).1 hzB
+        refine ⟨h.1, ?_⟩
+        intro hzInt
+        exact (ne_of_gt ((hint z).mp hzInt 1)) h.2
+    · have h := (hfaceAB z).1 hzAB
+      refine ⟨h.1, ?_⟩
+      intro hzInt
+      exact (ne_of_gt ((hint z).mp hzInt 0)) h.2
+
 theorem P4953T1TriangleSections (σ : ℝ) (A x B : ℂ)
     (hAx : A.im < x.im) (hxB : x.im < B.im)
     (hgap : 0 < σ * (A.re + (B.re - A.re) *
@@ -1249,45 +1291,10 @@ theorem P4953T1TriangleSections (σ : ℝ) (A x B : ℂ)
       · exact hc0
       · exact hc1
       · exact hc2
-  have hfaceAB (z : ℂ) :
-      z ∈ segment ℝ A B ↔ z ∈ T ∧ b.coord 0 z = 0 := TriangleSections.hfaceAB σ A x B hAx hxB hgap z
-  have hfacexB (z : ℂ) :
-      z ∈ segment ℝ x B ↔ z ∈ T ∧ b.coord 1 z = 0 := TriangleSections.hfacexB σ A x B hAx hxB hgap z
-  have hfacexA (z : ℂ) :
-      z ∈ segment ℝ x A ↔ z ∈ T ∧ b.coord 2 z = 0 := TriangleSections.hfacexA σ A x B hAx hxB hgap z
-  rw [hclosed.frontier_eq]
-  ext z
-  constructor
-  · rintro ⟨hzT, hzNoInt⟩
-    have hcoords := (hmem z).mp hzT
-    have hzero : ∃ i, b.coord i z = 0 := by
-      by_contra hn
-      have hstrict : ∀ i, 0 < b.coord i z := by
-        intro i
-        apply lt_of_le_of_ne (hcoords i)
-        intro hEq
-        exact hn ⟨i, hEq.symm⟩
-      exact hzNoInt ((hint z).mpr hstrict)
-    rcases hzero with ⟨i, hi⟩
-    fin_cases i
-    · exact Or.inr ((hfaceAB z).2 ⟨hzT, hi⟩)
-    · exact Or.inl (Or.inr ((hfacexB z).2 ⟨hzT, hi⟩))
-    · exact Or.inl (Or.inl ((hfacexA z).2 ⟨hzT, hi⟩))
-  · intro hz
-    rcases hz with hzRest | hzAB
-    · rcases hzRest with hzA | hzB
-      · have h := (hfacexA z).1 hzA
-        refine ⟨h.1, ?_⟩
-        intro hzInt
-        exact (ne_of_gt ((hint z).mp hzInt 2)) h.2
-      · have h := (hfacexB z).1 hzB
-        refine ⟨h.1, ?_⟩
-        intro hzInt
-        exact (ne_of_gt ((hint z).mp hzInt 1)) h.2
-    · have h := (hfaceAB z).1 hzAB
-      refine ⟨h.1, ?_⟩
-      intro hzInt
-      exact (ne_of_gt ((hint z).mp hzInt 0)) h.2
+  exact frontier_of_triangle_coordinates x A B T b hclosed hmem hint
+    (TriangleSections.hfaceAB σ A x B hAx hxB hgap)
+    (TriangleSections.hfacexB σ A x B hAx hxB hgap)
+    (TriangleSections.hfacexA σ A x B hAx hxB hgap)
 
 end ApollonianSuperharmonic
 

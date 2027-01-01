@@ -255,7 +255,7 @@ private theorem exp_pi_sqrt_163_lt_Ubig :
     rw [show (4010916999113251975535008362290414005397/100000000000000000000000000000000000000 : ℝ)
         = (128 : ℕ)
         * (4010916999113251975535008362290414005397/12800000000000000000000000000000000000000 : ℝ)
-        by push_cast; norm_num, Real.exp_nat_mul]
+        by push_cast; norm_num, Real.exp_natCast_mul]
   rw [e]
   exact pow_le_pow_left₀ (Real.exp_nonneg _) exp_b_le 128
 
@@ -277,7 +277,7 @@ private theorem Lbig_lt_exp_pi_sqrt_163 :
     rw [show (200545849955662598776750418114520700269/5000000000000000000000000000000000000 : ℝ)
         = (128 : ℕ)
         * (200545849955662598776750418114520700269/640000000000000000000000000000000000000 : ℝ)
-        by push_cast; norm_num, Real.exp_nat_mul]
+        by push_cast; norm_num, Real.exp_natCast_mul]
   rw [e]
   exact pow_le_pow_left₀ (by norm_num) le_exp_a 128
 

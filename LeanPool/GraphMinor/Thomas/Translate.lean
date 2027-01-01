@@ -112,13 +112,13 @@ noncomputable def treeDecompOfGM04 {ι : Type*} {G : Hypergraph α β} {T : Root
     TreeDecomp G.skeleton G.vertexSet T.verts where
   T := toSimpleGraph T
   isTree := toSimpleGraph_isTree T
-  bag t := (τ t.1).vertexSet
+  bag t := (τ t.val).vertexSet
   iUnion_bag := by
     have h := congrArg Hypergraph.vertexSet hD.biUnion_eq
     change (⋃ i ∈ T.verts, (τ i).vertexSet) = G.vertexSet at h
     ext v
     rw [← h, Set.mem_iUnion, Set.mem_iUnion₂]
-    exact ⟨fun ⟨t, hv⟩ ↦ ⟨t.1, t.2, hv⟩, fun ⟨i, hi, hv⟩ ↦ ⟨⟨i, hi⟩, hv⟩⟩
+    exact ⟨fun ⟨t, hv⟩ ↦ ⟨t.val, t.property, hv⟩, fun ⟨i, hi, hv⟩ ↦ ⟨⟨i, hi⟩, hv⟩⟩
   adj_mem_bag u v _ _ hadj := by
     obtain ⟨_, e, heu, hev⟩ := hadj
     have hinc : (Hypergraph.biUnion T.verts fun t ↦ (τ t).toHypergraph).Inc e u := by
@@ -133,15 +133,16 @@ noncomputable def treeDecompOfGM04 {ι : Type*} {G : Hypergraph α β} {T : Root
       exact hev
     exact ⟨⟨t, ht⟩, (τ t).vertex_mem_of_inc htu, (τ t).vertex_mem_of_inc htv⟩
   inter_subset_bag t₁ t₂ t₃ hp := by
-    have hon : T.OnPath t₁.1 t₃.1 t₂.1 := (onTreePath_toSimpleGraph_iff T t₁ t₃ t₂).1 hp
-    exact (hD.inter_le t₁.1 t₁.2 t₂.1 t₂.2 t₃.1 t₃.2 hon).vertexSet_subset
+    have hon : T.OnPath t₁.val t₃.val t₂.val := (onTreePath_toSimpleGraph_iff T t₁ t₃ t₂).1 hp
+    exact (hD.inter_le t₁.val t₁.property t₂.val t₂.property t₃.val t₃.property
+        hon).vertexSet_subset
 
 theorem widthLE_treeDecompOfGM04 {ι : Type*} {G : Hypergraph α β} {T : RootedTree ι}
     {τ : ι → RootedHypergraph α β} (hD : IsTreeDecomposition G.toRooted T τ)
     {w : ℕ} (hw : GM04.WidthLE T τ w) :
     (treeDecompOfGM04 hD).WidthLE w :=
   ((treeDecompOfGM04 hD).widthLE_iff_ncard_le G.vertexSet_finite).mpr
-    (fun t ↦ hw t.1 t.2)
+    (fun t ↦ hw t.val t.property)
 
 /-! ## Step 4B: From `TreeDecomp` on `Fin m` to Graph Minors IV `IsTreeDecomposition` -/
 
@@ -446,23 +447,23 @@ theorem thomas_5_1 : ThomasStatement.{u, v} := by
       apply onTreePathEdge_of_isTree_imp D.isTree
       rwa [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     obtain ⟨f, hf_edges, hf_on, h_orient⟩ := exists_onPathEdge_of_onTreePathEdge T he_T
-    refine ⟨f.1, hf_on, ?_⟩
+    refine ⟨f.val, hf_on, ?_⟩
     rw [edgeOrder_eq_ncard_inter T hD hf_edges]
-    have hf_lt : f.1 < m := Finset.mem_range.1 f.2
-    have hpar_lt : T.parent f.1 < m := Finset.mem_range.1 (T.parent_mem f.1 f.2)
+    have hf_lt : f.val < m := Finset.mem_range.1 f.property
+    have hpar_lt : T.parent f.val < m := Finset.mem_range.1 (T.parent_mem f.val f.property)
     rw [gm04Bags_vertexSet_of_lt D hG hf_lt, gm04Bags_vertexSet_of_lt D hG hpar_lt]
     rcases h_orient with ⟨hs_eq, hs'_eq⟩ | ⟨hs'_eq, hs_eq⟩
-    · have hi₁ : (⟨f.1, hf_lt⟩ : Fin m) = i₁ := by
+    · have hi₁ : (⟨f.val, hf_lt⟩ : Fin m) = i₁ := by
         have := congrArg (equivFinOfIsTree D.isTree) hs_eq.symm
         rwa [Equiv.apply_symm_apply] at this
-      have hi₂ : (⟨T.parent f.1, hpar_lt⟩ : Fin m) = i₂ := by
+      have hi₂ : (⟨T.parent f.val, hpar_lt⟩ : Fin m) = i₂ := by
         have := congrArg (equivFinOfIsTree D.isTree) hs'_eq.symm
         rwa [Equiv.apply_symm_apply] at this
       rwa [hi₁, hi₂]
-    · have hi₂ : (⟨f.1, hf_lt⟩ : Fin m) = i₂ := by
+    · have hi₂ : (⟨f.val, hf_lt⟩ : Fin m) = i₂ := by
         have := congrArg (equivFinOfIsTree D.isTree) hs'_eq.symm
         rwa [Equiv.apply_symm_apply] at this
-      have hi₁ : (⟨T.parent f.1, hpar_lt⟩ : Fin m) = i₁ := by
+      have hi₁ : (⟨T.parent f.val, hpar_lt⟩ : Fin m) = i₁ := by
         have := congrArg (equivFinOfIsTree D.isTree) hs_eq.symm
         rwa [Equiv.apply_symm_apply] at this
       rw [hi₂, hi₁, Set.inter_comm]

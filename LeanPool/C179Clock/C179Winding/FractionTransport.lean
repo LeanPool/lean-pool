@@ -40,7 +40,7 @@ private def pairMap (d : Derivation k A A) : A →+* TrivSqZeroExt K K where
 private theorem sends_units (d : Derivation k A A) (y : nonZeroDivisors A) :
     IsUnit (pairMap (K:=K) d y) := by
   apply TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr
-  exact isUnit_iff_ne_zero.mpr (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors y.2)
+  exact isUnit_iff_ne_zero.mpr (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors y.property)
 
 private def lifted (d : Derivation k A A) : K →+* TrivSqZeroExt K K :=
   IsLocalization.lift (sends_units (K:=K) d)

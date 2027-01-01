@@ -1017,19 +1017,19 @@ lemma tendsto_by_squeeze (ε : ℝ) (hε : ε > 0) :
       rw [← neg_div]
       rw [div_add_div]
       · skip
-      tactic =>
-        simp only [ne_eq, _root_.mul_eq_zero, log_eq_zero, not_or]
-        have x_pos := x.property
-        simp_rw [Set.Ioi, Set.mem_ofPred_eq] at x_pos
-        refine ⟨?_, by linarith, by linarith, by linarith⟩
-        have log_num_pos: 0 < log (1 + ε) := by
-          exact Real.log_pos (by linarith)
-        have log_denom_pos: 0 < log x := by
-          exact Real.log_pos x.property
-        positivity
-      tactic =>
-        have pos := Real.log_pos (x.property)
-        linarith
+      · tactic =>
+          simp only [ne_eq, _root_.mul_eq_zero, log_eq_zero, not_or]
+          have x_pos := x.property
+          simp_rw [Set.Ioi, Set.mem_ofPred_eq] at x_pos
+          refine ⟨?_, by linarith, by linarith, by linarith⟩
+          have log_num_pos: 0 < log (1 + ε) := by
+            exact Real.log_pos (by linarith)
+          have log_denom_pos: 0 < log x := by
+            exact Real.log_pos x.property
+          positivity
+      · tactic =>
+          have pos := Real.log_pos (x.property)
+          linarith
     conv =>
       arg 1
       intro x

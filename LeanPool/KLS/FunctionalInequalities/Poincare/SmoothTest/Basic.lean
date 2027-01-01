@@ -103,7 +103,7 @@ end Holds
 The infimum ranges over finite `NNReal` constants satisfying the local `Holds`; an empty
 set of valid constants gives `⊤`. This definition does not identify a spectral gap. -/
 def optimalConstant (μ : Measure E) : ENNReal :=
-  ⨅ C : {C : NNReal // Holds μ (C : ℝ)}, (C.1 : ENNReal)
+  ⨅ C : {C : NNReal // Holds μ (C : ℝ)}, (C.val : ENNReal)
 
 /-- Source: local order consequence of `optimalConstant` and Mathlib's `iInf_le_of_le`.
 Every finite valid constant bounds the optimal constant from above. -/
@@ -118,7 +118,7 @@ theorem le_constant {μ : Measure E} {L : ENNReal}
     (hL : ∀ C : NNReal, Holds μ (C : ℝ) → L ≤ (C : ENNReal)) :
     L ≤ optimalConstant μ := by
   refine le_iInf fun C ↦ ?_
-  exact hL C.1 C.2
+  exact hL C.val C.property
 
 /-- Source: local empty-infimum consequence of the definition `optimalConstant`. -/
 theorem constant_eq_top_of_no_finite {μ : Measure E}
@@ -126,7 +126,7 @@ theorem constant_eq_top_of_no_finite {μ : Measure E}
     optimalConstant μ = ⊤ := by
   apply top_unique
   refine le_iInf fun C ↦ ?_
-  exact (h C.1 C.2).elim
+  exact (h C.val C.property).elim
 
 /-- Source: local consequence of `constant_le` and Mathlib's `ENNReal.coe_ne_top`. -/
 theorem constant_ne_top_of_holds {μ : Measure E} {C : NNReal}

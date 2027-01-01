@@ -338,19 +338,19 @@ theorem existsUnique_subtype_law {E : Type*} [MeasurableSpace E]
   let ν : Measure s := P.comap Subtype.val
   have hm : ν.map Subtype.val = P := by
     ext t ht
-    rw [Measure.map_apply measurable_subtype_coe ht,
-      Measure.comap_preimage _ _ Subtype.coe_injective measurable_subtype_coe
-        (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtype_coe hsn) ht,
+    rw [Measure.map_apply measurable_subtypeVal ht,
+      Measure.comap_preimage _ _ Subtype.coe_injective measurable_subtypeVal
+        (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtypeVal hsn) ht,
       Subtype.range_coe]
     exact measure_congr (by filter_upwards [hs] with x hx; simp only [mem_inter_iff, hx, and_true])
   have hn : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff
-    measurable_subtype_coe.aemeasurable).mp (hm.symm ▸ inferInstance)
+    measurable_subtypeVal.aemeasurable).mp (hm.symm ▸ inferInstance)
   refine ⟨ν, ⟨hn, hm⟩, fun ν' hν' => ?_⟩
   -- The subtype sigma-field is induced by the inclusion, so its pushforward determines it.
   ext t ht
   obtain ⟨u, hu, rfl⟩ := ht
-  rw [← Measure.map_apply measurable_subtype_coe hu,
-    ← Measure.map_apply measurable_subtype_coe hu, hν'.2, hm]
+  rw [← Measure.map_apply measurable_subtypeVal hu,
+    ← Measure.map_apply measurable_subtypeVal hu, hν'.2, hm]
 
 /-- Inserting a deterministic coordinate preserves mutual independence;
 the zero increments in Z `cor:Burke`'s Brownian characterization. -/

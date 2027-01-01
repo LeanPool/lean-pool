@@ -191,7 +191,7 @@ def degreeTwoOz : Oz.OmnificInteger.{u} :=
     exact ⟨normalForm_support_nonnegative, ⟨1, by simpa using normalForm_coeff_zero.symm⟩⟩⟩
 
 @[simp]
-theorem degreeTwoOz_val : degreeTwoOz.{u}.1 = normalForm := by
+theorem degreeTwoOz_val : degreeTwoOz.{u}.val = normalForm := by
   rfl
 
 /-- The coefficient-doubled comparison element. It has the same support as `degreeTwoOz`, but its
@@ -200,12 +200,12 @@ def degreeTwoFoil : Oz.OmnificInteger.{u} :=
   2 * degreeTwoOz
 
 @[simp]
-theorem degreeTwoFoil_val : degreeTwoFoil.{u}.1 = 2 * normalForm := by
+theorem degreeTwoFoil_val : degreeTwoFoil.{u}.val = 2 * normalForm := by
   rfl
 
 /-- Doubling every nonzero coefficient does not change the Conway support. -/
 theorem degreeTwoFoil_support :
-    degreeTwoFoil.{u}.1.support = degreeTwoOz.1.support := by
+    degreeTwoFoil.{u}.val.support = degreeTwoOz.val.support := by
   rw [degreeTwoFoil_val, degreeTwoOz_val, two_mul]
   ext i
   simp only [SurrealHahnSeries.mem_support_iff,

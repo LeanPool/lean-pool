@@ -62,7 +62,7 @@ theorem isClosed_initialSupport (N : ℕ) :
     simp [initialSupport]
   rw [he]
   exact isClosed_iInter fun n ↦ isClosed_iInter fun _ ↦
-    isClosed_eq ((continuous_apply n).comp continuous_subtype_val) continuous_const
+    isClosed_eq ((continuous_apply n).comp continuous_subtypeVal) continuous_const
 
 /-- No fixed initial segment supports every eventually-zero sequence. -/
 theorem initialSupport_ne_top (N : ℕ) : initialSupport N ≠ ⊤ := by
@@ -77,7 +77,7 @@ theorem nowhereDense_initialSupport (N : ℕ) :
   apply (isClosed_initialSupport N).isNowhereDense_iff.mpr
   by_contra h
   exact initialSupport_ne_top N ((initialSupport N).eq_top_of_nonempty_interior'
-    (Set.nonempty_iff_ne_empty.mpr h))
+    (Set.ne_empty_iff_nonempty.mp h))
 
 /-- The whole sequence space is meagre in itself. -/
 theorem isMeagre_univ : IsMeagre (univ : Set FiniteSupportSequences) := by

@@ -362,7 +362,7 @@ theorem injective_dom_cod_of_maximal {B₁ B₂ : Submodule R M}
     have h := hê ⟨x, hxdom⟩
     have h' : ((ê ⟨x, hXE.le hxdom⟩ : EY) : M) = y := by
       have hcoe := congrArg (fun z : EY => (z : M)) h
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hcoe
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at hcoe
       rw [show (Submodule.inclusion hXE.le ⟨x, hxdom⟩) = ⟨x, hXE.le hxdom⟩ from rfl] at hcoe
       rw [hcoe]
       exact hmax.1.equiv_apply hxy

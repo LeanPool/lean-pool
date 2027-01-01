@@ -92,7 +92,7 @@ path, plus the errors of
 the pieces, plus the cost of the pieces starting in marked cells. -/
 theorem sum_incr_bound (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (n : ℕ+) (CK : ℕ) (ω :
 Config)
-    {Cμ : ℝ} (hCμ0 : 0 ≤ Cμ) (hCμ : ∀ x : Plane, μ.1 x ≤ Cμ * ‖abCoord g x‖) (ϱ : ℝ) (hϱ : 0 < ϱ)
+    {Cμ : ℝ} (hCμ0 : 0 ≤ Cμ) (hCμ : ∀ x : Plane, μ.val x ≤ Cμ * ‖abCoord g x‖) (ϱ : ℝ) (hϱ : 0 < ϱ)
     (hCK : ϱ + 1 ≤ (CK : ℝ)) (hstep1 : MarksOnPathAux.stepConst g / (n : ℝ) ≤ 1) {z : ℤ × ℤ} (γ :
     grid.Walk 0 z)
     (r : ℕ) (m : ℕ → ℕ) (hm : ∀ i, i ≤ r → exitMark g n ϱ γ i = some (m i))
@@ -101,7 +101,7 @@ Config)
       (toPlane (if i < r then γ.support.getD (m (i + 1)) 0 else z) - toPlane (γ.support.getD (m i)
       0))) :
     ∑ i ∈ Finset.range (r + 1), incr i = (1 / (n : ℝ)) • toPlane z ∧
-    (n : ℝ) * ∑ i ∈ Finset.range (r + 1), μ.1 (incr i) ≤ (walkCost ω γ : ℝ) +
+    (n : ℝ) * ∑ i ∈ Finset.range (r + 1), μ.val (incr i) ≤ (walkCost ω γ : ℝ) +
       ((r : ℝ) + 1) * (n : ℝ) ^ (9 / 10 : ℝ) + (n : ℝ) * (Cμ * (CK : ℝ)) *
         (((Finset.range (r + 1)).filter
           fun i => IsMarkedCell g n CK (cellOf g n (γ.support.getD (m i) 0)) ω).card : ℝ) := by
@@ -179,7 +179,7 @@ Config)
           exact (hmlast k hk3 (by omega)).le
     intro k h1 h2
     linarith [hbase k h1 h2]
-  have hpiece : ∀ i, i ≤ r → (n : ℝ) * μ.1 (incr i) ≤ segmentCost ω γ (p i) (p (i + 1)) +
+  have hpiece : ∀ i, i ≤ r → (n : ℝ) * μ.val (incr i) ≤ segmentCost ω γ (p i) (p (i + 1)) +
       (n : ℝ) ^ (9 / 10 : ℝ) +
         (if IsMarkedCell g n CK (cellOf g n (γ.support.getD (m i) 0)) ω then
           (n : ℝ) * (Cμ * (CK : ℝ)) else 0) := by
@@ -187,7 +187,7 @@ Config)
     rw [hincr' i hi, mu_smul_inv, ← hp_m i hi]
     exact piece_bound μ f g n CK ω hCμ0 hCμ γ (hp_mono i hi) (hp_succ_lt i hi) (hdiam i hi)
   rw [Finset.mul_sum]
-  calc ∑ i ∈ Finset.range (r + 1), (n : ℝ) * μ.1 (incr i)
+  calc ∑ i ∈ Finset.range (r + 1), (n : ℝ) * μ.val (incr i)
       ≤ ∑ i ∈ Finset.range (r + 1), (segmentCost ω γ (p i) (p (i + 1)) + (n : ℝ) ^ (9 / 10 : ℝ) +
         (if IsMarkedCell g n CK (cellOf g n (γ.support.getD (m i) 0)) ω then
           (n : ℝ) * (Cμ * (CK : ℝ)) else 0)) :=
@@ -203,13 +203,13 @@ Config)
 
 /-- A full increment has `μ`-length at least `ϱ / L`. -/
 theorem incr_lower (μ : PlaneNorm) (g : RoadGeometry f) (n : ℕ+) {L : ℝ} (hL0 : 0 < L)
-    (hL : ∀ x : Plane, ‖abCoord g x‖ ≤ L * μ.1 x) (ϱ : ℝ) {z : ℤ × ℤ} (γ : grid.Walk 0 z)
+    (hL : ∀ x : Plane, ‖abCoord g x‖ ≤ L * μ.val x) (ϱ : ℝ) {z : ℤ × ℤ} (γ : grid.Walk 0 z)
     (r : ℕ) (m : ℕ → ℕ) (hm : ∀ i, i ≤ r → exitMark g n ϱ γ i = some (m i))
     (hnone : exitMark g n ϱ γ (r + 1) = none) (incr : ℕ → Plane)
     (hincr : ∀ i, incr i = (1 / (n : ℝ)) •
       (toPlane (if i < r then γ.support.getD (m (i + 1)) 0 else z) - toPlane (γ.support.getD (m i)
       0))) :
-    ∀ i, i < r → 1 / L * ϱ ≤ μ.1 (incr i) := by
+    ∀ i, i < r → 1 / L * ϱ ≤ μ.val (incr i) := by
   intro i hi
   obtain ⟨-, -, -, hmfar, -, -⟩ := mark_facts g n ϱ γ hm hnone
   have h1 := hmfar i hi

@@ -60,12 +60,12 @@ noncomputable def lift (h : HasContinuousRepresentatives T) : (X →₂[μ] ℝ)
     rw [map_add]
     filter_upwards [Lp.coeFn_add (T u) (T v), h.ae_representative u, h.ae_representative v]
       with x hAdd hu hv
-    simpa only [Pi.add_apply, ContinuousMap.add_apply, hu, hv] using hAdd
+    simpa only [Pi.add_apply, add_apply, hu, hv] using hAdd
   map_smul' c u := by
     apply h.representative_eq
     rw [map_smul]
     filter_upwards [Lp.coeFn_smul c (T u), h.ae_representative u] with x hMul hu
-    simpa only [Pi.smul_apply, ContinuousMap.smul_apply, RingHom.id_apply, hu] using hMul
+    simpa only [Pi.smul_apply, smul_apply, RingHom.id_apply, hu] using hMul
 
 @[simp] theorem lift_apply (h : HasContinuousRepresentatives T) (u : X →₂[μ] ℝ) :
     h.lift u = h.representative u := rfl
@@ -74,7 +74,7 @@ variable [BorelSpace X]
 
 private noncomputable def restrictLift (h : HasContinuousRepresentatives T) (K : Set X) :
     (X →₂[μ] ℝ) →ₗ[ℝ] C(K, ℝ) where
-  toFun u := (h.lift u).comp ⟨Subtype.val, continuous_subtype_val⟩
+  toFun u := (h.lift u).comp ⟨Subtype.val, continuous_subtypeVal⟩
   map_add' u v := by
     rw [map_add]
     rfl

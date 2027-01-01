@@ -321,7 +321,7 @@ theorem adaptedSquareBasis_pairMap_height (b : Basis ι ℚ L) (w : ι → ℕ)
         basis_repr_height_one b j i
   | inr j =>
     cases flag
-    · simp only [squarePairMap_false, adaptedSquareBasis_inr, map_zero, Finsupp.zero_apply]
+    · simp only [squarePairMap_false, adaptedSquareBasis_inr, map_zero, zero_apply]
       exact rationalHeightLE_zero le_rfl
     · simpa only [squarePairMap_true, adaptedSquareBasis_inr] using basis_repr_height_one b j i
 
@@ -484,7 +484,7 @@ theorem reducedSquareSnd_basis_height
     exact basis_repr_height_one e i b.val
   | inr i =>
     change RationalHeightLE (e.repr ((F.adaptedSquareBasis e ω (hF 2) (Sum.inr i)).val.2) b.val) 1
-    rw [F.adaptedSquareBasis_inr, map_zero, Finsupp.zero_apply]
+    rw [F.adaptedSquareBasis_inr, map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
 
 end Erdos3.NilpotentLieFiltration

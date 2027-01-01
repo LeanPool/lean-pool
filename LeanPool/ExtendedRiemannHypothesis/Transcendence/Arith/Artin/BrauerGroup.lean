@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Data.Fintype.Pigeonhole
 
 /-!
 # Group lemmas for Brauer induction

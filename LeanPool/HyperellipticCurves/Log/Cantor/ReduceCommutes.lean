@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Cantor.CantorPipeline
 public import LeanPool.HyperellipticCurves.RedJ.Hom
@@ -13,7 +14,6 @@ public import LeanPool.HyperellipticCurves.RedJ.Stability
 
 import LeanPool.HyperellipticCurves.ForMathlib.LocalRing
 import LeanPool.HyperellipticCurves.ForMathlib.Polynomial
-import Mathlib.Algebra.Polynomial.Lifts
 
 /-!
 # Reduction commutes with reduced representatives (blueprint `lem:reduce-commutes`)
@@ -430,9 +430,7 @@ theorem redJ_mk0_mumfordIdeal_of_splits (hf : f.Monic) (hdeg : 0 < f.natDegree)
     ⟨_, mem_nonZeroDivisors_of_ne_zero hM0⟩,
     splitSupported_mumfordIdeal huL0 hdvdL hsplit, ?_, rfl⟩
   rw [HypJac.map_mk0]
-  congr 1
-  ext : 1
-  exact mumfordIdeal_map (f.map (algebraMap O K)) u v
+  exact congrArg ClassGroup.mk0 (Subtype.ext (mumfordIdeal_map (f.map (algebraMap O K)) u v))
 
 open nonZeroDivisors in
 /-- **Reduction commutes with reduced representatives, point stage**: the split Mumford
@@ -480,52 +478,53 @@ theorem red_reducedRep_points (hf : f.Monic) (hdeg : 0 < f.natDegree)
   set kf : IsDedekindDomain.HeightOneSpectrum (HypRing L fL) → ℕ :=
     fun w ↦ (Associates.mk w.asIdeal).count (Associates.mk M).factors with hkfdef
   have hpt : ∀ w : {z // z ∈ sF}, ∃ xw yw, ∃ _ : yw ^ 2 = fL.eval xw,
-      w.1.asIdeal = pointIdeal fL xw yw :=
-    fun w ↦ hss w.1.asIdeal w.1.isPrime w.1.ne_bot (hle w.1 w.2)
+      w.val.asIdeal = pointIdeal fL xw yw :=
+    fun w ↦ hss w.val.asIdeal w.val.isPrime w.val.ne_bot (hle w.val w.property)
   choose xL yL hcv hpv using hpt
-  have hfacM : M = ∏ w ∈ sF.attach, pointIdeal fL (xL w) (yL w) ^ kf w.1 := by
+  have hfacM : M = ∏ w ∈ sF.attach, pointIdeal fL (xL w) (yL w) ^ kf w.val := by
     conv_lhs => rw [← hIeq, ← Finset.prod_attach sF fun w ↦ w.maxPowDividing M]
     refine Finset.prod_congr rfl fun w _ ↦ ?_
-    rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing]
+    rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing,
+      ← Ideal.count_associates_factors_eq_multiplicity]
     simp only [hkfdef]
     rw [hpv w]
-  have hk0 : ∀ w : {z // z ∈ sF}, kf w.1 ≠ 0 := fun w h0 ↦
-    (Associates.count_ne_zero_iff_dvd hM0 w.1.irreducible).mpr
-      (Ideal.dvd_iff_le.mpr (hle w.1 w.2)) h0
+  have hk0 : ∀ w : {z // z ∈ sF}, kf w.val ≠ 0 := fun w h0 ↦
+    (Associates.count_ne_zero_iff_dvd hM0 w.val.irreducible).mpr
+      (Ideal.dvd_iff_le.mpr (hle w.val w.property)) h0
   clear_value kf
   -- the linear factors of `u` over `L` and the interpolation values
   obtain ⟨huprod, hvvals⟩ := eq_of_mumfordIdeal_eq_prod_pointIdeal
     (fun w _ ↦ hcv w) huLm hdvdL hfacM
-  have hsumL : ∑ w ∈ sF.attach, kf w.1 = u.natDegree := by
+  have hsumL : ∑ w ∈ sF.attach, kf w.val = u.natDegree := by
     have h1 := congrArg natDegree huprod
     rwa [natDegree_prod_X_sub_C_pow, huLdef, hu.natDegree_map] at h1
   -- reduce the factorization to the residue curve
   set sInt := sF.attach.filter (fun w ↦ IsIntegral O (xL w)) with hsIntdef
   have hbar : redIdealBar f L M
       = ∏ w ∈ sInt, pointIdeal (f.map (residue O)) (redres O L (xL w))
-          (redres O L (yL w)) ^ kf w.1 :=
+          (redres O L (yL w)) ^ kf w.val :=
     hfacM ▸ redIdealBar_prod_pointIdeal f L _ _ fun w _ ↦ hcv w
   -- match against the good-position datum over the residue field
   have hcurveR : ∀ w ∈ sInt, redres O L (yL w) ^ 2
       = (f.map (residue O)).eval (redres O L (xL w)) := fun w hw ↦
     redres_sq_curve f L (hcv w) (Finset.mem_filter.mp hw).2
-  have hsumInt : ∑ w ∈ sInt, kf w.1 ≤ u₀.natDegree :=
+  have hsumInt : ∑ w ∈ sInt, kf w.val ≤ u₀.natDegree :=
     le_trans (le_trans (Finset.sum_le_sum_of_subset (Finset.filter_subset _ _))
       hsumL.le) hfull
   have hD0' : (∏ w ∈ sInt, pointIdeal (f.map (residue O)) (redres O L (xL w))
-      (redres O L (yL w)) ^ kf w.1) ≠ 0 :=
+      (redres O L (yL w)) ^ kf w.val) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun w _ ↦ pow_ne_zero _
       (pointIdeal_ne_zero _ _ _)
   obtain ⟨hAred, hyred⟩ := prod_pointIdeal_eq_reduced hcurveR hu₀ hv₀ hg₀ hd₀ hsumInt hD0'
     (((congrArg ClassGroup.mk0 (Subtype.ext hbar)).symm).trans hred)
   -- all points are integral, with multiplicity one and distinct reductions
-  have hsumred : ∑ w ∈ sInt, kf w.1 = u₀.natDegree := by
+  have hsumred : ∑ w ∈ sInt, kf w.val = u₀.natDegree := by
     have h1 := congrArg natDegree hAred
     rwa [natDegree_prod_X_sub_C_pow] at h1
   have hallint : ∀ w ∈ sF.attach, IsIntegral O (xL w) := by
     intro w₀ hw₀
     by_contra hnint
-    have hlt2 : ∑ w ∈ sInt, kf w.1 < ∑ w ∈ sF.attach, kf w.1 := by
+    have hlt2 : ∑ w ∈ sInt, kf w.val < ∑ w ∈ sF.attach, kf w.val := by
       refine Finset.sum_lt_sum_of_subset (Finset.filter_subset _ _) hw₀
         (fun hmem ↦ hnint (Finset.mem_filter.mp hmem).2)
         (Nat.pos_of_ne_zero (hk0 w₀)) fun _ _ _ ↦ Nat.zero_le _
@@ -534,7 +533,7 @@ theorem red_reducedRep_points (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have hsIntall : sInt = sF.attach := by
     rw [hsIntdef]
     exact Finset.filter_true_of_mem hallint
-  rw [hsIntall] at hAred hyred hsumred
+  rw [hsIntall] at hAred hyred
   -- multiplicity one and distinct reductions, from squarefreeness
   obtain ⟨hk1, hxinj'⟩ := eq_one_and_inj_of_squarefree_prod_X_sub_C_pow
     (fun w _ ↦ hk0 w) (hAred ▸ hsq₀)
@@ -593,9 +592,9 @@ theorem red_reducedRep_eq (hf : f.Monic) (hdeg : 0 < f.natDegree)
   obtain ⟨L, hFD, t, hcv, hint, hinj, huprod, hvvals, hu₀prod, hv₀vals⟩ :=
     red_reducedRep_points hf hdeg hu hdvd hu₀ hv₀ hg₀ hd₀ hsq₀ hfull hred
   -- the points in the integral closure
-  set xC : {p // p ∈ t} → integralClosure O L := fun p ↦ ⟨p.1.1, hint p.1 p.2⟩
+  set xC : {p // p ∈ t} → integralClosure O L := fun p ↦ ⟨p.val.1, hint p.val p.property⟩
   set yC : {p // p ∈ t} → integralClosure O L := fun p ↦
-    ⟨p.1.2, isIntegral_of_curve f L (hcv p.1 p.2) (hint p.1 p.2)⟩
+    ⟨p.val.2, isIntegral_of_curve f L (hcv p.val p.property) (hint p.val p.property)⟩
   set UC : (integralClosure O L)[X] := ∏ p ∈ t.attach, (X - C (xC p)) with hUCdef
   have hUCm : UC.Monic := monic_prod_of_monic _ _ fun _ _ ↦ monic_X_sub_C _
   have hUCmap : UC.map (algebraMap (integralClosure O L) L) = u.map (algebraMap K L) := by
@@ -610,27 +609,27 @@ theorem red_reducedRep_eq (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have hresC : ∀ p q : {z // z ∈ t}, p ≠ q →
       residue (integralClosure O L) (xC p) ≠ residue (integralClosure O L) (xC q) := by
     intro p q hne heq
-    refine hne (Subtype.ext (hinj p.1 p.2 q.1 q.2 ?_))
-    have h1 : redres O L (p.1.1 : L) = (integralClosureResidueEquiv O L).symm
+    refine hne (Subtype.ext (hinj p.val p.property q.val q.property ?_))
+    have h1 : redres O L (p.val.1 : L) = (integralClosureResidueEquiv O L).symm
         (residue (integralClosure O L) (xC p)) := redres_coe (t := xC p)
-    have h2 : redres O L (q.1.1 : L) = (integralClosureResidueEquiv O L).symm
+    have h2 : redres O L (q.val.1 : L) = (integralClosureResidueEquiv O L).symm
         (residue (integralClosure O L) (xC q)) := redres_coe (t := xC q)
     rw [h1, h2, heq]
   obtain ⟨vC, hvCdeg, hvCeval⟩ := exists_degree_lt_eval_eq
     (fun p q hne ↦ isUnit_sub_of_residue_ne (hresC p q hne)) yC
   rw [← Finset.attach_eq_univ, ← hUCdef] at hvCdeg
   -- `v` agrees with the integral interpolant over `L`
-  have hxLinj : ∀ p q : {z // z ∈ t}, (p.1.1 : L) = q.1.1 → p = q := fun p q h ↦
-    Subtype.ext (hinj p.1 p.2 q.1 q.2 (by rw [h]))
+  have hxLinj : ∀ p q : {z // z ∈ t}, (p.val.1 : L) = q.val.1 → p = q := fun p q h ↦
+    Subtype.ext (hinj p.val p.property q.val q.property (by rw [h]))
   have htcard : t.card = u.natDegree := by
     rw [← hu.natDegree_map (algebraMap K L), huprod]
     simp
   have hvLeq : v.map (algebraMap K L) = vC.map (algebraMap (integralClosure O L) L) := by
-    refine eq_of_degree_sub_lt_card_of_eval_eq (x := fun p : {z // z ∈ t} ↦ (p.1.1 : L))
+    refine eq_of_degree_sub_lt_card_of_eval_eq (x := fun p : {z // z ∈ t} ↦ (p.val.1 : L))
       hxLinj (fun p ↦ ?_) ?_
     · have h3 := congrArg (algebraMap (integralClosure O L) L) (hvCeval p)
       rw [← eval_map_apply] at h3
-      rw [hvvals p.1 p.2]
+      rw [hvvals p.val p.property]
       exact h3.symm
     · rw [Fintype.card_coe, htcard]
       refine lt_of_le_of_lt (degree_sub_le _ _) (max_lt ?_ ?_)
@@ -657,12 +656,12 @@ theorem red_reducedRep_eq (hf : f.Monic) (hdeg : 0 < f.natDegree)
     simp
   have hvOres : vO.map (residue O) = v₀ := by
     refine eq_of_degree_sub_lt_card_of_eval_eq
-      (x := fun p : {z // z ∈ t} ↦ redres O L (p.1.1 : L))
-      (fun p q h ↦ Subtype.ext (hinj p.1 p.2 q.1 q.2 h)) (fun p ↦ ?_) ?_
-    · have h1 : (vO.map (residue O)).eval (redres O L (p.1.1 : L))
-          = redres O L ((vO.map (algebraMap O L)).eval (p.1.1 : L)) :=
+      (x := fun p : {z // z ∈ t} ↦ redres O L (p.val.1 : L))
+      (fun p q h ↦ Subtype.ext (hinj p.val p.property q.val q.property h)) (fun p ↦ ?_) ?_
+    · have h1 : (vO.map (residue O)).eval (redres O L (p.val.1 : L))
+          = redres O L ((vO.map (algebraMap O L)).eval (p.val.1 : L)) :=
         eval_map_residue_redres O L vO (xC p)
-      rw [h1, hvOL, hvvals p.1 p.2, hv₀vals p.1 p.2]
+      rw [h1, hvOL, hvvals p.val p.property, hv₀vals p.val p.property]
     · rw [Fintype.card_coe, hu₀card]
       refine lt_of_le_of_lt (degree_sub_le _ _) (max_lt ?_ ?_)
       · refine degree_map_le.trans_lt ?_
@@ -739,7 +738,7 @@ theorem redJ_mk0_mumford (hf : f.Monic) (hdeg : 0 < f.natDegree)
     exact Finset.prod_congr rfl fun x hx ↦
       redIdealBar_pointIdeal f L (hcv x hx) (hint x hx)
   -- transport the factorization of `u` to the residue field
-  set xC : {z // z ∈ t} → integralClosure O L := fun x ↦ ⟨x.1, hint x.1 x.2⟩
+  set xC : {z // z ∈ t} → integralClosure O L := fun x ↦ ⟨x.val, hint x.val x.property⟩
   set UC : (integralClosure O L)[X] := ∏ x ∈ t.attach, (X - C (xC x)) with hUCdef
   have hUCmap : UC.map (algebraMap (integralClosure O L) L) = uL := by
     rw [hUCdef, Polynomial.map_prod, huLprod,
@@ -752,7 +751,7 @@ theorem redJ_mk0_mumford (hf : f.Monic) (hdeg : 0 < f.natDegree)
       Subtype.coe_injective ?_
     rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq O (integralClosure O L) L,
       hUCmap, huLO]
-  have huOres : uO.map (residue O) = ∏ x ∈ t.attach, (X - C (redres O L (x.1 : L))) :=
+  have huOres : uO.map (residue O) = ∏ x ∈ t.attach, (X - C (redres O L (x.val : L))) :=
     map_residue_eq_prod_of_map_integralClosure O L (x := xC) (huOC.trans hUCdef)
   have huOresattach : uO.map (residue O) = ∏ x ∈ t, (X - C (redres O L x)) := by
     rw [huOres, ← Finset.prod_attach t fun x ↦ (X - C (redres O L x) :

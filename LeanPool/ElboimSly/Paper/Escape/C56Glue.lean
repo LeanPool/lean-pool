@@ -102,14 +102,14 @@ theorem isRegPath_regenWalk {ν : Measure (ℕ × RingSpace d β)} (hν : CycGoo
   have hbdd := bdd_partialSums hb (τ := fun k => ElboimSly.cycTreg (cycSlice k ν))
     (fun k => regPlan_tau_ge _)
   have hfn : ∀ k (u : ℝ≥0), ElboimSly.cycWalk (cycSlice k ν) 0 0 (u : ℝ) =
-      (envPath ν (regionData d k)).1.fn u := fun k u => by
+      (envPath ν (regionData d k)).val.fn u := fun k u => by
     rw [(envPath_len (δ := regionData d k) (ν := ν) (hν k)).2]
     exact (envFn_regionData' ν k u).symm
   have := gluedWalk_fin hm h0 (fun t => hbdd t)
     (w := fun k s => ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ)) (fun k T => by
       have e : (fun s : ℝ≥0 => ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ)) =
-          (envPath ν (regionData d k)).1.fn := funext (hfn k)
-      rw [e]; exact (envPath ν (regionData d k)).1.fin T) T
+          (envPath ν (regionData d k)).val.fn := funext (hfn k)
+      rw [e]; exact (envPath ν (regionData d k)).val.fin T) T
   have e2 : gluedWalk σ (fun k s => ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ)) =
       fun t : ℝ≥0 => ElboimSly.regenWalk (fun k => cycSlice k ν) (t : ℝ) :=
     funext fun t => gluedWalk_eq_regenWalk _ t

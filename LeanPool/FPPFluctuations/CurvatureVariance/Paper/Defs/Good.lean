@@ -43,7 +43,7 @@ Readings. A slab has `q − p ≥ 2` (the beginning of Section `sec:prelim`), an
 structure IsGood (M : Model m) (C c : ℝ) (N : ℕ) (S : ℝ) (ω : Config m) : Prop where
   /-- Lemma `lem:good` (1). -/
   passageTime_sub : ∀ x y : Vertex m, InBox (2 * (N : ℝ) ^ 2) x → InBox (2 * (N : ℝ) ^ 2) y →
-    |passageTimeReal ω x y - M.μ.1 (point y - point x)| ≤
+    |passageTimeReal ω x y - M.μ.val (point y - point x)| ≤
       C * (S * Real.sqrt ‖point y - point x‖ + S ^ 2)
   /-- Lemma `lem:good` (2). -/
   slabTime_le : ∀ x y : Vertex m, InBox (2 * (N : ℝ) ^ 2) x → InBox (2 * (N : ℝ) ^ 2) y →

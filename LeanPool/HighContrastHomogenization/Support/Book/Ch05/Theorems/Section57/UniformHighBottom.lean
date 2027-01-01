@@ -469,21 +469,13 @@ theorem measureReal_shiftedHighBottomPairEvent_quenchedProbeEnvelope_le_weighted
   let Cpref : ℝ := Real.exp 1 * max 1 (S.card : ℝ)
   let m : ℕ := q + r
   let n : ℕ := q - j.val
-  let D : Finset (TriadicCube d) :=
-    descendantsAtScale
-      (originCube d (((N0 + m : ℕ) : ℤ)))
+  let D : Finset (TriadicCube d) := descendantsAtScale (originCube d (((N0 + m : ℕ) : ℤ)))
       (((N0 + n : ℕ) : ℤ))
   let pref : ℝ := (S.card : ℝ) * (D.card : ℝ)
-  let highA : ℝ :=
-    (3 : ℝ) ^
-        (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
+  let highA : ℝ := (3 : ℝ) ^ (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
           (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
       Dhigh
-  let crudeA : ℝ :=
-    (3 : ℝ) ^
-        (t * ((q - n : ℕ) : ℝ) +
-          (t - αbad) * ((m - q : ℕ) : ℝ)) /
-      Dcrude
+  let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) / Dcrude
   have hd_pos : 0 < η := by
     dsimp [η]
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)

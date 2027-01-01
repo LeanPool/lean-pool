@@ -785,6 +785,15 @@ private theorem diagonal_plane_coercivity_bounds
     linarith
   exact ⟨hI1, hI2⟩
 
+private theorem tilted_plane_coercivity {d μ r₁ r₂ c s : ℝ} (hs : 0 ≤ s)
+    (h₁ : d ≤ μ * r₁ - c) (h₂ : d * s ≤ μ * r₂ + s * c) :
+    2 * d * s ≤ μ * (r₁ * s + r₂) := by
+  calc
+    2 * d * s = d * s + d * s := by ring
+    _ ≤ (μ * r₁ - c) * s + (μ * r₂ + s * c) :=
+      add_le_add (mul_le_mul_of_nonneg_right h₁ hs) h₂
+    _ = μ * (r₁ * s + r₂) := by ring
+
 omit [FiniteDimensional 𝕜 E] [CompleteSpace E] in
 /-- The eigenvector analysis behind the tan 2Θ theorem (plan step G2.2b).  At
 a unit eigenvector `x` of `(P − P̂)²` with eigenvalue `ν`, write `J, Jhat` for the
@@ -958,15 +967,7 @@ private theorem eigen_cos_two_theta_bound (hT : T.IsSymmetric) (hS : S.IsSymmetr
   have hG2 := tilted_plane_skew_form_bound
     hxn hxw₂ hzdef hw' hzw hQ₁def hQ₂def hGdef
     hF1 hF2 hF3 hF4 hw₂Rx hQ₁real hQ₂real hν'def hKF hRadd hRsmul hKb
-  -- the coercivity inequality on the tilted pair
-  have hG1 : 2 * ((b - a) / 2) * ‖w₂‖ ^ 2 ≤ (1 - 2 * ν) * (r₁ * ‖w₂‖ ^ 2 + r₂) := by
-    have h10 := mul_le_mul_of_nonneg_right hI1 (sq_nonneg ‖w₂‖)
-    calc
-      2 * ((b - a) / 2) * ‖w₂‖ ^ 2
-          = ((b - a) / 2) * ‖w₂‖ ^ 2 + ((b - a) / 2) * ‖w₂‖ ^ 2 := by ring
-      _ ≤ ((1 - 2 * ν) * r₁ - RCLike.re G) * ‖w₂‖ ^ 2
-          + ((1 - 2 * ν) * r₂ + ‖w₂‖ ^ 2 * RCLike.re G) := add_le_add h10 hI2
-      _ = (1 - 2 * ν) * (r₁ * ‖w₂‖ ^ 2 + r₂) := by ring
+  have hG1 := tilted_plane_coercivity (sq_nonneg ‖w₂‖) hI1 hI2
   -- split on the degenerate plane
   rcases eq_or_ne w₂ 0 with hw₂0 | hw₂0
   · -- `y = γ x`: one-dimensional case, `1 − μ₀² = ν'²`

@@ -31,9 +31,10 @@ lemma Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos {x b β P π} [Fintype X] [
   Y.IsAdaptedAt x b β) (q : IsSplitSquarefree P N π) (hg : Odd s → ∀ n ∈ Y.besselFin, ∀ (w : P),
   ¬∀ a ∈ maxCompactAt X w, (n * x)⁻¹ * (Y.inclXFin a * (n * x)) ∈ maxCompactAt ι w)
   i w : ideleLogVal (β i) w + ideleLogVal (β i.rev) (star w) ≤ 0 := by
-  have G {x b β} (h : Y.IsAdaptedAt x b β) i := by simpa [apply_ite, -ite_mul, Y.2, q.1, smul_def,
+  have G {x b β} (h : Y.IsAdaptedAt x b β) i := by
+      simpa [apply_ite, -ite_mul, Y.gram_eq, q.1, smul_def,
              ← log_le_log, ← ideleLogVal.eq_1] using mem_Ô.1 (h.gram_string_entry i _ le_rfl ▸
-    h.2.isIntMatrix_inv.isInt_conjTranspose.mul h.2.isIntMatrix_inv _ _ :)
+    h.integral.isIntMatrix_inv.isInt_conjTranspose.mul h.integral.isIntMatrix_inv _ _ :)
   have K w : ideleLogVal π w = ite (w ∈ P) (-1) 0 := by simp [ideleLogVal, q.2, apply_ite]
   wlog p : star w ≠ w ∧ Odd s ∧ i.rev = i ∧ w ∈ P generalizing w
   · grind [star_star, q.2 w]
@@ -48,9 +49,9 @@ lemma Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos {x b β P π} [Fintype X] [
   obtain := D.ideleLogVal_eq h' e, (h.ideleLogVal_eq
     h' <| by simpa using mem_supportedOn.1 o · · ·), h'.ideleLogVal_le D (w := star w) (by
     simp_rw [GeneralLinearGroup.val_map_apply, Units.val_mul, coe_units_inv, inv_eq_left_inv
-      (gram_mul_of_gram_eq gram_xFin (y * x).2), Matrix.map_mul,
+      (gram_mul_of_gram_eq gram_xFin (y * x).property), Matrix.map_mul,
       @id (_ᴴ.map _ = _) (evalAt_star_GL rfl _), ← e]
-    simp [d, reindex_equiv Y.indexEquiv, Y.2, apply_ite, -evalAt_apply, q.1, IsIntMatrix,
+    simp [d, reindex_equiv Y.indexEquiv, Y.gram_eq, apply_ite, -evalAt_apply, q.1, IsIntMatrix,
       v.mem_integer_iff]
     simp [← log_le_log, ← ideleLogVal.eq_1]; grind [star_star])
   refine (h.exists_mem_besselFin h' (by grind [star_star, q.2 w])).elim fun _ ⟨k, r⟩ ↦ ⟨p.2.1, _, r,
@@ -61,7 +62,7 @@ lemma Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos {x b β P π} [Fintype X] [
   simpa [e, mul_assoc] using mem_intGL_Ô.1 (mul_mem (inv_mem k) (mul_mem (a := MulAut.conj (d⁻¹ *
     V.xFin) _) ⟨reindexGL Y.indexEquiv (blockGL (B, 1)), by simp [Units.ext_iff, ← ext_iff, d,
     reindex_equiv Y.indexEquiv, diagGL, ← ratCoordMatrixFin.eq_1, -Matrix.mul_assoc, -coe_units_inv,
-    ratCoordMatrixFin_inclXFin, ← @id (_ = A.1) a, apply_ite]⟩ k)) w
+    ratCoordMatrixFin_inclXFin, ← @id (_ = A.val) a, apply_ite]⟩ k)) w
 
 private lemma Grading.gradeOf_le_of_flagOrder_le {a b : ι}
     (ordered : flagOrder Y.indexEquiv a ≤ flagOrder Y.indexEquiv b) :
@@ -79,17 +80,18 @@ f, `Grading.constTermAtT` of t ⊗ f is non-zero at (x, x'), and adapted bases a
 ord_{wBar} β_{s'−1−i} ≥ 0. Here c is the constant of the grading Y and α = `WeilData.α`. -/
 lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m m' Q k x x' t} (hx :
   Y.HasNearLines a Q m k x.2) (hm : m = m' + ite (Odd s) 0 1) (hs : s' + 1 = s) (ha : ∀ w, v ((Y.c :
-  𝔸f E) w) = v ((a * star a.1) w)) (n : Y.constTermAtT Y' μ (integrated _ t f) x x' ≠ 0) b (hb :
+  𝔸f E) w) = v ((a * star a.val) w)) (n : Y.constTermAtT Y' μ (integrated _ t f) x x' ≠ 0) b (hb :
   ∀ w, ideleLogVal (star (α / a)) w ≤ ideleLogVal b w + ite (w ∈ Q) 1 0) (hf : ∀ y ∈ stdLattice E _,
-  finHeisOp _ (b.1 • y) f = f) (hg : ∀ {b β}, Y'.IsAdaptedAt x'.2 b β → ∀ i w, ideleLogVal (β i) w +
+  finHeisOp _ (b.val • y) f = f) (hg : ∀ {b β}, Y'.IsAdaptedAt x'.2 b β → ∀ i w,
+  ideleLogVal (β i) w +
   ideleLogVal (β i.rev) (star w) ≤ 0) : Y'.HasNearLines a Q m' (k + 1) x'.2 := by
   let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   obtain ⟨⟨B, γ, p, _⟩, rfl, rfl⟩ := hx, hs, hm
   obtain ⟨B', γ', q⟩ := Y'.exists_isAdaptedAt x'.2
   refine ⟨B', γ', q, ?_⟩
-  have H i : ite (Odd s' ↔ i ≤ Fin.rev i) Y.c.1 1 • (star (b / γ i.rev.succ) / α /
-    γ' i).1 ∈ Ô E := ?_
+  have H i : ite (Odd s' ↔ i ≤ Fin.rev i) Y.c.val 1 • (star (b / γ i.rev.succ) / α /
+    γ' i).val ∈ Ô E := ?_
   · simp only [division_def, star_mul', star_inv, smul_def, ne_eq,
       IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
       IsDedekindDomain.HeightOneSpectrum.adicCompletion.valued_ofCompletion_apply,
@@ -102,30 +104,31 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
     grind [star_star]
   · choose _ _ _ D _ P L using Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
     let g := (G.onHom (x, x')).2
-    obtain ⟨l, hl, e⟩ := zeroTermFin_support D (b.1 • g) (star b⁻¹.1 • g) (n <| by
+    obtain ⟨l, hl, e⟩ := zeroTermFin_support D (b.val • g) (star b⁻¹.val • g) (n <| by
       simp only [L, pairWeil, pairChar_apply, MonoidHom.coe_mk, OneHom.coe_mk, _root_.smul_apply,
         omega_integrated, map_smul, θ_apply, smul_eq_mul, mul_eq_zero, Circle.coe_ne_zero,
         inv_eq_zero, or_self, false_or]; rw [((zeroTermFin_spec D).2 ..).choose_spec, ·]
       simp) (by simp [← U.inv_val_eq_conjTranspose]) (by simpa using congrArg (ω _ g) <| hf · ·)
-    rw [show _ᴴ = (D.kᴴ * (V.hom V').J).map (algebraMap _ (𝔸f E)) * (V.hom V').xFin.1 by
+    rw [show _ᴴ = (D.kᴴ * (V.hom V').J).map (algebraMap _ (𝔸f E)) * (V.hom V').xFin.val by
       simp only [Splitting.kAdelic, ← RingHom.coe_snd, Matrix.map_mul, map_map, conjTranspose_mul, ←
         gram_inv_of_gram_eq gram_xFin, mul_one, Matrix.mul_assoc, Units.inv_mul_cancel_right]
-      congr with; simp, ← mulVec_mulVec, (rfl : (xFin _).1 = V'.xFin ⊗ₖ V.xFin⁻¹.1ᵀ),
+      congr with; simp, ← mulVec_mulVec, (rfl : (xFin _).val = V'.xFin ⊗ₖ V.xFin⁻¹.valᵀ),
       finCoord_homAtPoint, G.onHom_snd, smul_mulVec, mulVec_sub, mulVec_smul] at e
     have h i j (h : Y'.gradeOf i < Y.gradeOf j) := by
       simpa [← Matrix.map_mul, ↓P, matToVec, ↓vecToMat_matToVec, coe_units_inv, ← mul_assoc,
         ← star_mul, mul_sub, h, ↓kronecker_mulVec_eq_matToVec] using congr(star b *
         (((V.hom V').J⁻¹ * D.k).map (↑) *ᵥ $e) (i, j))
-    generalize o : V'.xFin.1 * (_ : Matrix ι' ι (𝔸f E)) = W at h
+    generalize o : V'.xFin.val * (_ : Matrix ι' ι (𝔸f E)) = W at h
     convert (by simpa [← o, coe_units_inv, ← U.inv_val_eq_conjTranspose, inv_eq_left_inv gram_xFin,
-      ← Matrix.map_mul, ← (V.J.map _).mul_assoc] using (q.2.isIntMatrix.mul (N :=
-      vecToMat l) (hl ⟨·, ·⟩)).mul p.2.isIntMatrix.isInt_conjTranspose : IsIntMatrix _ (B'⁻¹.1 * W *
-      (V.J⁻¹.map (↑) * B⁻¹.1ᴴ))) (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.rev.succ))
+      ← Matrix.map_mul, ← (V.J.map _).mul_assoc] using (q.integral.isIntMatrix.mul (N :=
+      vecToMat l) (hl ⟨·, ·⟩)).mul p.integral.isIntMatrix.isInt_conjTranspose : IsIntMatrix _
+                  (B'⁻¹.val * W *
+      (V.J⁻¹.map (↑) * B⁻¹.valᴴ))) (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.rev.succ))
     clear * - h p q
     rw [Y.J_inv_eq_gradedGram]
-    change _ = (((B'⁻¹.1 : Matrix ι' ι' (𝔸f E)) * W) *
+    change _ = (((B'⁻¹.val : Matrix ι' ι' (𝔸f E)) * W) *
       ((gradedGram Y.indexEquiv N⁻¹).map (algebraMap E (𝔸f E)) *
-        (B⁻¹.1 : Matrix ι ι (𝔸f E))ᴴ)) (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.rev.succ))
+        (B⁻¹.val : Matrix ι ι (𝔸f E))ᴴ)) (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.rev.succ))
     rw [Matrix.mul_apply]
     simp_rw [Y.map_gradedGram_mul_apply, Matrix.mul_apply, Finset.sum_mul]
     have firstGrade : Y.gradeOf (Y.indexEquiv (.inr i.castSucc)) =
@@ -174,6 +177,6 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
       simp only [vanishes, Prod.snd_zero, mul_zero, zero_mul])]
     have entries := h (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.castSucc)) (by omega)
     simp [stringReversal, algebraMap_eq_smul_one, ← entries, stringMap]
-    grind [Y.N_spec, p.inv.3, q.inv.3, Pi.inv_apply]
+    grind [Y.N_spec, p.inv.diag_eq, q.inv.diag_eq, Pi.inv_apply]
 
 end GRH

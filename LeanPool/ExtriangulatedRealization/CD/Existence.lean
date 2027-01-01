@@ -39,13 +39,13 @@ theorem IsGood.exists_mono_injective {E : Finset I} {M : Rep k I} (hM : IsGood E
     ∃ (J : Rep k I) (_ : Injective J) (j : M ⟶ J), Mono j ∧ IsGood E J := by
   classical
   let T : Finset (WithBot I) := insert ⊥ (E.image (fun e : I => (e : WithBot I)))
-  let ι := Σ t : T, Fin (Module.finrank k (M.obj t.1))
+  let ι := Σ t : T, Fin (Module.finrank k (M.obj t.val))
   have := fun t => hM.finite t
-  let b : ∀ t : T, Module.Basis (Fin (Module.finrank k (M.obj t.1))) k (M.obj t.1) :=
-    fun t => Module.finBasis k (M.obj t.1)
-  let f : ι → Rep k I := fun p => lowerRep (k := k) p.1.1
+  let b : ∀ t : T, Module.Basis (Fin (Module.finrank k (M.obj t.val))) k (M.obj t.val) :=
+    fun t => Module.finBasis k (M.obj t.val)
+  let f : ι → Rep k I := fun p => lowerRep (k := k) p.1.val
   have : ∀ p, Injective (f p) := fun p => lowerRep_injective _
-  let j : M ⟶ ⨁ f := biproduct.lift (fun p => toLower M p.1.1 ((b p.1).coord p.2))
+  let j : M ⟶ ⨁ f := biproduct.lift (fun p => toLower M p.1.val ((b p.1).coord p.2))
   have hgood : ∀ p : ι, IsGood E (f p) := by
     rintro ⟨⟨t, ht⟩, _⟩
     rcases Finset.mem_insert.mp ht with rfl | ht'
@@ -57,17 +57,17 @@ theorem IsGood.exists_mono_injective {E : Finset I} {M : Rep k I} (hM : IsGood E
   intro s
   rw [ModuleCat.mono_iff_injective, injective_iff_map_eq_zero]
   intro m hm
-  have hcomp : ∀ p : ι, ((toLower M p.1.1 ((b p.1).coord p.2)).app s).hom m = 0 := by
+  have hcomp : ∀ p : ι, ((toLower M p.1.val ((b p.1).coord p.2)).app s).hom m = 0 := by
     intro p
     have h := congrArg (fun φ => ((biproduct.π f p).app s).hom φ) hm
     simp only [map_zero] at h
     rw [← h, ← ModuleCat.comp_apply, ← NatTrans.comp_app, biproduct.lift_π]
-  have hzero : ∀ (t : T) (hst : s ≤ t.1), smap M hst m = 0 := by
+  have hzero : ∀ (t : T) (hst : s ≤ t.val), smap M hst m = 0 := by
     intro t hst
     apply (b t).ext_elem
     intro c
     refine (congrFun (hcomp ⟨t, c⟩) ⟨(), hst⟩).trans ?_
-    rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    rw [map_zero, FunLike.coe_zero, Pi.zero_apply]
     rfl
   by_contra hm0
   induction s using WithBot.recBotCoe with

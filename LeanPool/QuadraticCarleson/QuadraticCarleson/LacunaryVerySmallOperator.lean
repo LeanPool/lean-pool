@@ -410,10 +410,10 @@ theorem tsum_canonicalScaleCells_verySmall_le
     (∑' I : {I : stoppingCell f //
         I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j},
       ∫⁻ x in
-        (centeredInterval (stoppingCenter I.1) (5 * stoppingLength I.1))ᶜ,
-        ‖∫ y in centeredInterval (stoppingCenter I.1) (stoppingLength I.1),
+        (centeredInterval (stoppingCenter I.val) (5 * stoppingLength I.val))ᶜ,
+        ‖∫ y in centeredInterval (stoppingCenter I.val) (stoppingLength I.val),
           paperLowCZKernel (dyadicModulation m) (dyadicModulation_pos m).ne' B x y *
-            levelAtom A f k (stoppingCenter I.1) (stoppingLength I.1) y‖ₑ) ≤
+            levelAtom A f k (stoppingCenter I.val) (stoppingLength I.val) y‖ₑ) ≤
       ENNReal.ofReal (6 * lowKernelDerivativeConstant * verySmallWeight B m j) *
         ∫⁻ x in PositiveLevelIntegration.magnitudeLevelSet A f k,
           ENNReal.ofReal ‖f x‖ := by
@@ -422,8 +422,8 @@ theorem tsum_canonicalScaleCells_verySmall_le
       I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j})
     (A := A) (f := f) (k := k) (c := c) (B := B) (m := m) (j := j)
     hf hAk hB hj
-    (fun I ↦ stoppingCenter I.1) (fun I ↦ stoppingLength I.1)
-    (fun I ↦ stoppingLength_pos I.1) (fun I ↦ I.2) ?_
+    (fun I ↦ stoppingCenter I.val) (fun I ↦ stoppingLength I.val)
+    (fun I ↦ stoppingLength_pos I.val) (fun I ↦ I.property) ?_
   intro I J hIJ
   apply centeredStoppingIntervals_pairwiseDisjoint
   intro hcoe
@@ -434,10 +434,10 @@ noncomputable def canonicalScaleVerySmallOutputMass
     (A : ℕ → ℝ) (f : ℝ → ℂ) (k B : ℕ) (m j : ℤ) : ENNReal :=
   ∑' I : {I : stoppingCell f //
       I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j},
-    ∫⁻ x in (centeredInterval (stoppingCenter I.1) (5 * stoppingLength I.1))ᶜ,
-      ‖∫ y in centeredInterval (stoppingCenter I.1) (stoppingLength I.1),
+    ∫⁻ x in (centeredInterval (stoppingCenter I.val) (5 * stoppingLength I.val))ᶜ,
+      ‖∫ y in centeredInterval (stoppingCenter I.val) (stoppingLength I.val),
         paperLowCZKernel (dyadicModulation m) (dyadicModulation_pos m).ne' B x y *
-          levelAtom A f k (stoppingCenter I.1) (stoppingLength I.1) y‖ₑ
+          levelAtom A f k (stoppingCenter I.val) (stoppingLength I.val) y‖ₑ
 
 /-- The canonical scale slice is literally the disjoint atom sum indexed by
 the stopping cells in that exact scale class. -/
@@ -447,10 +447,10 @@ theorem stoppingScaleLevelBadPart_eq_scaleDisjointLevelAtomSum
       disjointLevelAtomSum A f k
         (fun I : {I : stoppingCell f //
           I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j} ↦
-            stoppingCenter I.1)
+            stoppingCenter I.val)
         (fun I : {I : stoppingCell f //
           I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j} ↦
-            stoppingLength I.1) x := by
+            stoppingLength I.val) x := by
   unfold stoppingScaleLevelBadPart disjointLevelAtomSum
   rw [← tsum_subtype
     (dyadicAtomScaleClass (stoppingLength (f := f)) j)
@@ -466,17 +466,17 @@ theorem integral_paperLowCZKernel_stoppingScaleLevelBadPart_eq_tsum_cells
       stoppingScaleLevelBadPart A f j k y) =
       ∑' I : {I : stoppingCell f //
           I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j},
-        ∫ y in centeredInterval (stoppingCenter I.1) (stoppingLength I.1),
+        ∫ y in centeredInterval (stoppingCenter I.val) (stoppingLength I.val),
           paperLowCZKernel (dyadicModulation m) (dyadicModulation_pos m).ne' B x y *
-            levelAtom A f k (stoppingCenter I.1) (stoppingLength I.1) y := by
+            levelAtom A f k (stoppingCenter I.val) (stoppingLength I.val) y := by
   have hs : stoppingScaleLevelBadPart A f j k =
       disjointLevelAtomSum A f k
         (fun I : {I : stoppingCell f //
           I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j} ↦
-            stoppingCenter I.1)
+            stoppingCenter I.val)
         (fun I : {I : stoppingCell f //
           I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j} ↦
-            stoppingLength I.1) := by
+            stoppingLength I.val) := by
     funext y
     exact stoppingScaleLevelBadPart_eq_scaleDisjointLevelAtomSum A f k j y
   rw [hs]
@@ -539,21 +539,21 @@ theorem canonicalScaleLowActionMass_le_outputMass
   let E : Set ℝ := fivefoldExceptionalSet
     (stoppingCenter (f := f)) stoppingLength
   let F : {I : stoppingCell f // I ∈ S} → ℝ → ℂ := fun I x ↦
-    ∫ y in centeredInterval (stoppingCenter I.1) (stoppingLength I.1),
+    ∫ y in centeredInterval (stoppingCenter I.val) (stoppingLength I.val),
       paperLowCZKernel (dyadicModulation m) (dyadicModulation_pos m).ne' B x y *
-        levelAtom A f k (stoppingCenter I.1) (stoppingLength I.1) y
+        levelAtom A f k (stoppingCenter I.val) (stoppingLength I.val) y
   have hmeas (I : {I : stoppingCell f // I ∈ S}) :
       AEMeasurable (fun x ↦ ‖F I x‖ₑ) (volume.restrict Eᶜ) := by
     have h := aestronglyMeasurable_norm_setIntegral_paperLowCZKernel_levelAtom
       (A := A) (dyadicModulation_pos m).ne' B hf k
-      (stoppingCenter I.1) (stoppingLength I.1)
+      (stoppingCenter I.val) (stoppingLength I.val)
     simpa only [ofReal_norm] using h.aemeasurable.ennreal_ofReal.restrict
   have hsub (I : {I : stoppingCell f // I ∈ S}) :
       Eᶜ ⊆ (centeredInterval
-        (stoppingCenter I.1) (5 * stoppingLength I.1))ᶜ := by
+        (stoppingCenter I.val) (5 * stoppingLength I.val))ᶜ := by
     intro x hxE hxI
     apply hxE
-    exact mem_iUnion.mpr ⟨I.1, hxI⟩
+    exact mem_iUnion.mpr ⟨I.val, hxI⟩
   calc
     canonicalScaleLowActionMass A f k B m j =
         ∫⁻ x in Eᶜ, ‖∑' I : {I : stoppingCell f // I ∈ S}, F I x‖ₑ := by
@@ -576,7 +576,7 @@ theorem canonicalScaleLowActionMass_le_outputMass
       rw [lintegral_tsum hmeas]
     _ ≤ ∑' I : {I : stoppingCell f // I ∈ S},
         ∫⁻ x in (centeredInterval
-          (stoppingCenter I.1) (5 * stoppingLength I.1))ᶜ,
+          (stoppingCenter I.val) (5 * stoppingLength I.val))ᶜ,
           ‖F I x‖ₑ := by
       apply tsum_le_tsum
       intro I
@@ -605,8 +605,8 @@ theorem canonicalScaleVerySmallOutputMass_le
       I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j})
     (A := A) (f := f) (k := k) (c := c) (B := B) (m := m) (j := j)
     hf hAk hB hj
-    (fun I ↦ stoppingCenter I.1) (fun I ↦ stoppingLength I.1)
-    (fun I ↦ stoppingLength_pos I.1) (fun I ↦ I.2)
+    (fun I ↦ stoppingCenter I.val) (fun I ↦ stoppingLength I.val)
+    (fun I ↦ stoppingLength_pos I.val) (fun I ↦ I.property)
   change canonicalScaleVerySmallOutputMass A f k B m j ≤ _
   refine h.trans_eq ?_
   congr 1

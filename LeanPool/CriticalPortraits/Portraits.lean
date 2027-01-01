@@ -143,8 +143,8 @@ instance instFinitePortrait (d m : ℕ) :
   rcases Nat.eq_zero_or_pos (d * m) with h0 | hpos
   · exact Finite.of_injective (fun _ => (0 : Unit)) (by
       intro a b _
-      exact Subtype.ext ((portrait_eq_empty_of_degenerate d m h0 a.1 a.2).trans
-        (portrait_eq_empty_of_degenerate d m h0 b.1 b.2).symm))
+      exact Subtype.ext ((portrait_eq_empty_of_degenerate d m h0 a.val a.property).trans
+        (portrait_eq_empty_of_degenerate d m h0 b.val b.property).symm))
   · have : NeZero (d * m) := ⟨hpos.ne'⟩
     infer_instance
 

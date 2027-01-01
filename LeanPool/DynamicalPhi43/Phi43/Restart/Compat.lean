@@ -51,13 +51,13 @@ theorem EnlargedCompat.gammaMap_single_planted (hC : EnlargedCompat κ M₁ M') 
   rw [← phi43OldEmbF_single, hC.gammaMap_old]
   rfl
 
-private theorem not_lt_planted {γ' : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.1) (p : Phi43PlantSource) :
+private theorem not_lt_planted {γ' : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.val) (p : Phi43PlantSource) :
     ¬ phi43DegreeF κ (.planted p) < γ' := fun h =>
   absurd (lt_of_lt_of_le h hγ) (not_lt.2 (phi43DegreeF_planted_ge κ p))
 
 /-- Below the planted symbols the `Π`-bounds of `M'` are those of `M₁`. -/
 theorem EnlargedCompat.piBoundOn (hC : EnlargedCompat κ M₁ M') {γ' C : ℝ}
-    (hγ : γ' ≤ 3 / 2 - 5 * κ.1) {S : Set ParabolicSpace} (h : M₁.PiBoundOn γ' C S) :
+    (hγ : γ' ≤ 3 / 2 - 5 * κ.val) {S : Set ParabolicSpace} (h : M₁.PiBoundOn γ' C S) :
     M'.PiBoundOn γ' C S := by
   intro j hj t ht x hx
   cases j with
@@ -68,7 +68,7 @@ theorem EnlargedCompat.piBoundOn (hC : EnlargedCompat κ M₁ M') {γ' C : ℝ}
 
 /-- Below the planted symbols the near-pair `Γ`-bounds of `M'` are those of `M₁`. -/
 theorem EnlargedCompat.gammaBoundNearOn (hC : EnlargedCompat κ M₁ M') {γ' C R : ℝ}
-    (hγ : γ' ≤ 3 / 2 - 5 * κ.1) {S : Set ParabolicSpace} (h : M₁.GammaBoundNearOn γ' C R S) :
+    (hγ : γ' ≤ 3 / 2 - 5 * κ.val) {S : Set ParabolicSpace} (h : M₁.GammaBoundNearOn γ' C R S) :
     M'.GammaBoundNearOn γ' C R S := by
   intro i j hi hji x hx y hy hxy
   cases i with
@@ -82,10 +82,10 @@ theorem EnlargedCompat.gammaBoundNearOn (hC : EnlargedCompat κ M₁ M') {γ' C 
           exact h τ σ hi hji x hx y hy hxy
 
 /-- Non-resonance: `deg j + 2` is not an integer for the non-polynomial symbols of degree `< κ`. -/
-theorem homogeneity_add_two_ne_nat {τ : Symbol} (hτ : homogeneity κ τ < κ.1)
+theorem homogeneity_add_two_ne_nat {τ : Symbol} (hτ : homogeneity κ τ < κ.val)
     (hn : τ ≠ .one) (m : ℕ) : (m : ℝ) ≠ homogeneity κ τ + 2 := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   intro h
   have h0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   cases τ <;> simp only [homogeneity] at hτ h hn <;>

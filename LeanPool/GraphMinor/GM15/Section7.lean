@@ -384,10 +384,10 @@ private theorem pairsCrossOn_of_occurInCircuitOrder {S : Type w} [TopologicalSpa
   obtain ⟨φ, t₁, t₂, t₃, t₄, ht₀, h₁₂, h₂₃, h₃₄, h₄, ha, hb, hc, hd⟩ := hord
   simp only [List.nodup_cons, List.mem_cons, not_or, List.not_mem_nil, or_false] at hnodup
   rcases hnodup with ⟨⟨hab, hac, had⟩, ⟨hbc, hbd⟩, hcd, -⟩
-  have haU : a ∈ C.U := ha ▸ (φ (Circle.exp t₁)).2
-  have hbU : b ∈ C.U := hb ▸ (φ (Circle.exp t₂)).2
-  have hcU : c ∈ C.U := hc ▸ (φ (Circle.exp t₃)).2
-  have hdU : d_v ∈ C.U := hd ▸ (φ (Circle.exp t₄)).2
+  have haU : a ∈ C.U := ha ▸ (φ (Circle.exp t₁)).property
+  have hbU : b ∈ C.U := hb ▸ (φ (Circle.exp t₂)).property
+  have hcU : c ∈ C.U := hc ▸ (φ (Circle.exp t₃)).property
+  have hdU : d_v ∈ C.U := hd ▸ (φ (Circle.exp t₄)).property
   refine ⟨haU, hbU, hcU, hdU, hac, hbd, hab, had, Ne.symm hbc, hcd, fun he => ?_⟩
   have hpi : (0 : ℝ) < 2 * Real.pi := Real.two_pi_pos
   let s₁ := t₁ / (2 * Real.pi)
@@ -404,7 +404,7 @@ private theorem pairsCrossOn_of_occurInCircuitOrder {S : Type w} [TopologicalSpa
   have hpt : ∀ t : ℝ, circlePt (t / (2 * Real.pi)) = Circle.exp t := fun t => by
     unfold circlePt
     rw [mul_div_cancel₀ t hpi.ne']
-  let k : Circle → S := fun z => (φ z).1
+  let k : Circle → S := fun z => (φ z).val
   have hkemb : IsEmbedding k := IsEmbedding.subtypeVal.comp φ.isEmbedding
   set C₀ := C.U \ {a, c}
   have hb₀ : b ∈ C₀ := by
@@ -699,20 +699,20 @@ private theorem exists_cleared_vertex_outside_eye_zones
         hC_U]
     obtain ⟨φ₁, -⟩ := GM14.isLine_of_isPathBetween hQ₁_path hcross_CU.2.2.2.2.1
     obtain ⟨φ₂, -⟩ := GM14.isLine_of_isPathBetween hQ₂_path hcross_CU.2.2.2.2.2.1
-    have hQ₁_range : Q₁.U = range (fun z : unitInterval => (φ₁ z).1) := by
+    have hQ₁_range : Q₁.U = range (fun z : unitInterval => (φ₁ z).val) := by
       ext x
-      exact ⟨fun hx => ⟨φ₁.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ₁ z).2⟩
-    have hQ₂_range : Q₂.U = range (fun z : unitInterval => (φ₂ z).1) := by
+      exact ⟨fun hx => ⟨φ₁.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ₁ z).property⟩
+    have hQ₂_range : Q₂.U = range (fun z : unitInterval => (φ₂ z).val) := by
       ext x
-      exact ⟨fun hx => ⟨φ₂.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ₂ z).2⟩
+      exact ⟨fun hx => ⟨φ₂.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ₂ z).property⟩
     have hQ₁_comp : IsCompact Q₁.U := by
-      rw [hQ₁_range]; exact isCompact_range (continuous_subtype_val.comp φ₁.continuous)
+      rw [hQ₁_range]; exact isCompact_range (continuous_subtypeVal.comp φ₁.continuous)
     have hQ₂_comp : IsCompact Q₂.U := by
-      rw [hQ₂_range]; exact isCompact_range (continuous_subtype_val.comp φ₂.continuous)
+      rw [hQ₂_range]; exact isCompact_range (continuous_subtypeVal.comp φ₂.continuous)
     have hQ₁_conn : IsConnected Q₁.U := by
-      rw [hQ₁_range]; exact isConnected_range (continuous_subtype_val.comp φ₁.continuous)
+      rw [hQ₁_range]; exact isConnected_range (continuous_subtypeVal.comp φ₁.continuous)
     have hQ₂_conn : IsConnected Q₂.U := by
-      rw [hQ₂_range]; exact isConnected_range (continuous_subtype_val.comp φ₂.continuous)
+      rw [hQ₂_range]; exact isConnected_range (continuous_subtypeVal.comp φ₂.continuous)
     have haQ₁ : a ∈ Q₁.U := Q₁.V_subset_U ((walkDrawing_V H W₁).symm ▸ W₁.start_mem_support)
     have hcQ₁ : c ∈ Q₁.U := Q₁.V_subset_U ((walkDrawing_V H W₁).symm ▸ W₁.end_mem_support)
     have hbQ₂ : b ∈ Q₂.U := Q₂.V_subset_U ((walkDrawing_V H W₂).symm ▸ W₂.start_mem_support)
@@ -1694,8 +1694,8 @@ theorem theorem_7_6_proof : GM15Theorem76Statement.{u, v, w} := by
             intro hEq
             subst hEq
             obtain ⟨φ_A⟩ := (hArr₀.isClosedDisc A hA_mem).1
-            have hx₀ : (φ_A ⟨0, by simp [ClosedUnitDisc]⟩).1 ∈ α₀_disc A :=
-              (φ_A ⟨0, by simp [ClosedUnitDisc]⟩).2
+            have hx₀ : (φ_A ⟨0, by simp [ClosedUnitDisc]⟩).val ∈ α₀_disc A :=
+              (φ_A ⟨0, by simp [ClosedUnitDisc]⟩).property
             exact Set.disjoint_left.mp (hDisj_Δ hij) (hA_sub hx₀) (hA'_sub hx₀)
           have hv'_bar : v' ∈ A.Ω.bar :=
             (hThree.1.vertex_inter_subset A hA_mem A' hA'_mem hAA'_ne ⟨hv'A, hv'A'⟩).1
@@ -1945,11 +1945,7 @@ def GM15Theorem77Statement : Prop :=
     Section7S3 S G T_star (3 * π + 9) k
 
 /-- The retained societies and the local eye segregations together segregate the original graph. -/
-theorem assemble_eye_segregation
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {α : Type u}
+theorem assemble_eye_segregation {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u}
     {β : Type v}
     (G : Graph α β)
     (H : Drawing S)
@@ -1991,10 +1987,8 @@ theorem assemble_eye_segregation
     let S_final : Set (Society α β) := S' ∪ ⋃ i, S_seg' i
     (S_final.Finite) →
     (∀ B ∈ S_final, B.G ≤ G) →
-    (∀ (i : Fin k) {v : α}, v ∈ V((D i).localSociety.G) → ∃ B ∈ S_final, v ∈
-      V(B.G)) →
-    (∀ (i : Fin k) {e : β}, e ∈ E((D i).localSociety.G) → ∃ B ∈ S_final, e ∈
-      E(B.G)) →
+    (∀ (i : Fin k) {v : α}, v ∈ V((D i).localSociety.G) → ∃ B ∈ S_final, v ∈ V(B.G)) →
+    (∀ (i : Fin k) {e : β}, e ∈ E((D i).localSociety.G) → ∃ B ∈ S_final, e ∈ E(B.G)) →
     IsGraphSegregation G S_final := by
   intro G₀ hPair_le hJi_le hPi_le hstar_le S_seg hType_i hBar_i S' S_seg' S_final hFin_final
     hLe_final hCover_star_V hCover_star_E
@@ -2088,7 +2082,8 @@ theorem assemble_eye_segregation
   · have hV_inter_S'_seg : ∀ (i : Fin k) {A B : Society α β},
         A ∈ S' → B ∈ S_seg i → V(A.G) ∩ V(B.G) ⊆ A.Ω.bar ∩ B.Ω.bar := by
       intro i A B hA_S' hB_i v ⟨hvA, hvB⟩
-      have hv_star : v ∈ V((D i).localSociety.G) := ((hType_i i).1.le B hB_i).vertexSet_mono hvB
+      have hv_star : v ∈ V((D i).localSociety.G) :=
+          ((hType_i i).isSegregation.le B hB_i).vertexSet_mono hvB
       have hv_bar_star : v ∈ (D i).localSociety.Ω.bar :=
         (theorem_7_7_claim_1 hS (D i) hη₀_v hThree hArr₀ hCompat₀ hA_S'.1 (hA_S'.2 i)).2
           ⟨hv_star, hvA⟩
@@ -2103,7 +2098,8 @@ theorem assemble_eye_segregation
         obtain ⟨B', hB', hvB'⟩ := mem_iUnion₂.mp hv_seg_i
         by_cases hBB' : B = B'
         · subst hBB'; exact hvB'
-        · exact ((hType_i i).1.vertex_inter_subset B hB_i B' hB' hBB' ⟨hvB, B'.bar_subset hvB'⟩).1
+        · exact ((hType_i i).isSegregation.vertex_inter_subset B hB_i B' hB' hBB' ⟨hvB,
+              B'.bar_subset hvB'⟩).1
       exact ⟨hv_barA, hv_barB⟩
     rintro B₁ (hB₁_S' | hB₁_i) B₂ (hB₂_S' | hB₂_j) hne
     · exact hThree.1.vertex_inter_subset B₁ hB₁_S'.1 B₂ hB₂_S'.1 hne
@@ -2117,34 +2113,34 @@ theorem assemble_eye_segregation
       obtain ⟨j, hB₂_j⟩ := mem_iUnion.mp hB₂_j
       by_cases hij : i = j
       · subst hij
-        exact (hType_i i).1.vertex_inter_subset B₁ hB₁_i.1 B₂ hB₂_j.1 hne
+        exact (hType_i i).isSegregation.vertex_inter_subset B₁ hB₁_i.1 B₂ hB₂_j.1 hne
       · intro v ⟨hv1, hv2⟩
         exact False.elim (Set.disjoint_left.mp (hDisj_star hij)
-          (((hType_i i).1.le B₁ hB₁_i.1).vertexSet_mono hv1)
-          (((hType_i j).1.le B₂ hB₂_j.1).vertexSet_mono hv2))
+          (((hType_i i).isSegregation.le B₁ hB₁_i.1).vertexSet_mono hv1)
+          (((hType_i j).isSegregation.le B₂ hB₂_j.1).vertexSet_mono hv2))
   · rintro B₁ (hB₁_S' | hB₁_i) B₂ (hB₂_S' | hB₂_j) hne
     · exact hThree.1.edge_disjoint B₁ hB₁_S'.1 B₂ hB₂_S'.1 hne
     · obtain ⟨j, hB₂_j⟩ := mem_iUnion.mp hB₂_j
       have hdisj :=
         (theorem_7_7_claim_1 hS (D j) hη₀_v hThree hArr₀ hCompat₀ hB₁_S'.1 (hB₁_S'.2 j)).1
-      exact hdisj.symm.mono_right ((hType_i j).1.le B₂ hB₂_j.1).edgeSet_mono
+      exact hdisj.symm.mono_right ((hType_i j).isSegregation.le B₂ hB₂_j.1).edgeSet_mono
     · obtain ⟨i, hB₁_i⟩ := mem_iUnion.mp hB₁_i
       have hdisj :=
         (theorem_7_7_claim_1 hS (D i) hη₀_v hThree hArr₀ hCompat₀ hB₂_S'.1 (hB₂_S'.2 i)).1
-      exact hdisj.mono_left ((hType_i i).1.le B₁ hB₁_i.1).edgeSet_mono
+      exact hdisj.mono_left ((hType_i i).isSegregation.le B₁ hB₁_i.1).edgeSet_mono
     · obtain ⟨i, hB₁_i⟩ := mem_iUnion.mp hB₁_i
       obtain ⟨j, hB₂_j⟩ := mem_iUnion.mp hB₂_j
       by_cases hij : i = j
       · subst hij
-        exact (hType_i i).1.edge_disjoint B₁ hB₁_i.1 B₂ hB₂_j.1 hne
+        exact (hType_i i).isSegregation.edge_disjoint B₁ hB₁_i.1 B₂ hB₂_j.1 hne
       · refine Set.disjoint_left.mpr fun e he1 he2 => ?_
         obtain ⟨x, _, hxy₁⟩ := B₁.G.exists_isLink_of_mem_edgeSet he1
         have hxy₂ : B₂.G.IsLink e x _ :=
-          (((hType_i j).1.le B₂ hB₂_j.1).trans (hstar_le j)).isLink_iff he2 |>.mpr
-            (hxy₁.mono (((hType_i i).1.le B₁ hB₁_i.1).trans (hstar_le i)))
+          (((hType_i j).isSegregation.le B₂ hB₂_j.1).trans (hstar_le j)).isLink_iff he2 |>.mpr
+            (hxy₁.mono (((hType_i i).isSegregation.le B₁ hB₁_i.1).trans (hstar_le i)))
         exact Set.disjoint_left.mp (hDisj_star hij)
-          (((hType_i i).1.le B₁ hB₁_i.1).vertexSet_mono hxy₁.left_mem)
-          (((hType_i j).1.le B₂ hB₂_j.1).vertexSet_mono hxy₂.left_mem)
+          (((hType_i i).isSegregation.le B₁ hB₁_i.1).vertexSet_mono hxy₁.left_mem)
+          (((hType_i j).isSegregation.le B₂ hB₂_j.1).vertexSet_mono hxy₂.left_mem)
 
 /-- Centrality of the assembled segregation follows from the original and local tangle separations.
 -/
@@ -2243,7 +2239,7 @@ theorem assembled_eye_segregation_is_central
         exact he.imp_right fun h => hB_sub_AH_E h
     exact hFlat.isSpan.isControlling.isTangle_H.axiom2 hAB_star_T hAH_T hAH_T hcov
   · obtain ⟨i, hAi⟩ := mem_iUnion.mp hA_i
-    have hAi_le_star : A_soc.G ≤ (D i).localSociety.G := (hType_i i).1.le A_soc hAi.1
+    have hAi_le_star : A_soc.G ≤ (D i).localSociety.G := (hType_i i).isSegregation.le A_soc hAi.1
     have hB_sub_star_E : B_star.edgeSet ⊆ E((D i).localSociety.G) :=
       hB_sub_E.trans hAi_le_star.edgeSet_mono
     have hE_ne : H.E.Nonempty :=
@@ -2493,57 +2489,41 @@ private theorem large_boundaries_disjoint_of_eye_segregation
     intro hij
     subst j
     have hfin : {C ∈ S_seg i | 3 < C.Ω.bar.ncard}.Finite :=
-      (hType_i i).1.finite.subset fun _ h => h.1
+      (hType_i i).isSegregation.finite.subset fun _ h => h.1
     exact hne ((Set.ncard_le_one hfin).mp (hType_i i).vortex_count_le A
       ⟨hLocal i hAi, hlargeA⟩ B ⟨hLocal i hBj, hlargeB⟩)
   exact (hDisj_star hij).mono
-    (fun _ hv => ((hType_i i).1.le A (hLocal i hAi)).vertexSet_mono (A.bar_subset hv))
-    (fun _ hv => ((hType_i j).1.le B (hLocal j hBj)).vertexSet_mono (B.bar_subset hv))
+    (fun _ hv => ((hType_i i).isSegregation.le A (hLocal i hAi)).vertexSet_mono (A.bar_subset hv))
+    (fun _ hv => ((hType_i j).isSegregation.le B (hLocal j hBj)).vertexSet_mono (B.bar_subset hv))
 
 /-- The construction of XV (7.7), including disjoint boundaries of large societies. -/
-theorem assemble_eye_arrangement :
-  ∀ {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v}
-    (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G)
-    (θ_star θ θ' lam π beta μ k : ℕ)
-    (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ) (r : Fin k → Set S)
-    (η₀ : SpanEmbedding H (section7G0 G H η d θ' μ r))
-    (S₀ : Set (Society α β)) (α₀_disc : Society α β → Set S) (α₀_pt : α → S)
-    (D : ∀ i : Fin k, Section75EyeData G H η θ_star θ θ' π beta μ T_star T d r S₀ α₀_disc α₀_pt i),
-    IsFlatSpan G H η θ_star θ lam μ T_star T →
-    HasTangleMetric H θ T d →
-    1 ≤ μ → 2 ≤ π → π ≠ 3 → beta = 2 * π + 8 →
-    θ' + 13 * μ + 14 ≤ beta → 100 * beta ≤ θ →
-    Injective r →
-    (∀ i : Fin k, IsDrawingEye G H η θ T (r i)) →
-    (∀ i j : Fin k, i ≠ j → d (r i) (r j) = θ) →
-    (∀ v ∈ H.V, η₀.vMap v = η.vMap v) →
-    (∀ e ∈ H.E, η₀.eMap e = η.eMap e) →
-    IsThreeSegregation (section7G0 G H η d θ' μ r) S₀ →
-    IsTangleLocal (section7G0 G H η d θ' μ r) H η₀ T S₀ →
-    IsSurfaceArrangement S₀ α₀_disc α₀_pt →
-    IsCompatibleWith (section7G0 G H η d θ' μ r) H η₀ S₀ α₀_disc α₀_pt →
-    Pairwise (fun i j : Fin k => Disjoint (D i).Δ (D j).Δ) →
-    (∀ i : Fin k, ∀ P_set : Set (Graph α β),
-      (D i).localSociety.IsCrookedTransaction P_set → P_set.ncard ≠ π) →
-    ∃ (𝒮 : Set (Society α β)) (disc : Society α β → Set S) (pt : α → S),
-      IsCentralSegregation G T_star 𝒮 ∧ IsSegregationOfType G (3 * π + 9) k 𝒮 ∧
-      IsSurfaceArrangement 𝒮 disc pt ∧
-      (∀ A ∈ 𝒮, ∀ B ∈ 𝒮, A ≠ B → 3 < A.Ω.bar.ncard → 3 < B.Ω.bar.ncard →
-        Disjoint A.Ω.bar B.Ω.bar) := by
+theorem assemble_eye_arrangement : ∀ {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β
+  : Type v} (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G) (θ_star θ θ' lam π beta μ k :
+  ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β)) (T : Set (Hypergraph S (Set S) × Hypergraph
+  S (Set S))) (d : Set S → Set S → ℕ) (r : Fin k → Set S) (η₀ : SpanEmbedding H (section7G0 G H η
+  d θ' μ r)) (S₀ : Set (Society α β)) (α₀_disc : Society α β → Set S) (α₀_pt : α → S) (D : ∀ i :
+  Fin k, Section75EyeData G H η θ_star θ θ' π beta μ T_star T d r S₀ α₀_disc α₀_pt i), IsFlatSpan
+  G H η θ_star θ lam μ T_star T → HasTangleMetric H θ T d → 1 ≤ μ → 2 ≤ π → π ≠ 3 → beta = 2 * π +
+  8 → θ' + 13 * μ + 14 ≤ beta → 100 * beta ≤ θ → Injective r → (∀ i : Fin k, IsDrawingEye G H η θ
+  T (r i)) → (∀ i j : Fin k, i ≠ j → d (r i) (r j) = θ) → (∀ v ∈ H.V, η₀.vMap v = η.vMap v) → (∀ e
+  ∈ H.E, η₀.eMap e = η.eMap e) → IsThreeSegregation (section7G0 G H η d θ' μ r) S₀ → IsTangleLocal
+  (section7G0 G H η d θ' μ r) H η₀ T S₀ → IsSurfaceArrangement S₀ α₀_disc α₀_pt → IsCompatibleWith
+  (section7G0 G H η d θ' μ r) H η₀ S₀ α₀_disc α₀_pt → Pairwise (fun i j : Fin k => Disjoint (D
+  i).Δ (D j).Δ) → (∀ i : Fin k, ∀ P_set : Set (Graph α β), (D i).localSociety.IsCrookedTransaction
+  P_set → P_set.ncard ≠ π) → ∃ (𝒮 : Set (Society α β)) (disc : Society α β → Set S) (pt : α → S),
+  IsCentralSegregation G T_star 𝒮 ∧ IsSegregationOfType G (3 * π + 9) k 𝒮 ∧ IsSurfaceArrangement 𝒮
+  disc pt ∧ (∀ A ∈ 𝒮, ∀ B ∈ 𝒮, A ≠ B → 3 < A.Ω.bar.ncard → 3 < B.Ω.bar.ncard → Disjoint A.Ω.bar
+  B.Ω.bar) := by
   classical
   intro S _ _ α β G H η θ_star θ θ' lam π beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D
     hFlat hMetric hμ1 hπ2 hπ3 hbeta_eq hbeta_ge hθ_ge hr_inj hr_eye hr_dist hη₀_v hη₀_e
     hThree hLocal hArr₀ hCompat₀ hDisj_Δ hno_crooked
-  have hS : IsClosedSurface S :=
-    ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
+  have hS : IsClosedSurface S := ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
       by_contra fun hx => Set.eq_empty_iff_forall_notMem.mp hFlat.isSpan.bd_empty x hx⟩
   have hConn : ConnectedSpace S := hFlat.isSpan.isConnected
   have hθ_bound : 2 * (θ' + 12 * μ + 14) + μ ≤ θ := by omega
   have hDisj_star : Pairwise (fun i j : Fin k => Disjoint V((D i).localSociety.G) V((D
-    j).localSociety.G))
-    :=
+    j).localSociety.G)) :=
     theorem_7_6_proof G H η θ_star θ θ' lam π beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D
       hFlat hMetric hμ1 hθ_bound hr_inj hr_eye hr_dist hη₀_v hThree hArr₀ hCompat₀ hDisj_Δ
   let G₀ := section7G0 G H η d θ' μ r
@@ -2592,7 +2572,7 @@ theorem assemble_eye_arrangement :
   have hseg_i_sub_V : ∀ i : Fin k, segregationVertices (S_seg i) ⊆ V((D i).localSociety.G) := by
     intro i v hv
     rcases mem_iUnion₂.mp hv with ⟨B, hB, hvB⟩
-    exact ((hType_i i).1.le B hB).vertexSet_mono (B.bar_subset hvB)
+    exact ((hType_i i).isSegregation.le B hB).vertexSet_mono (B.bar_subset hvB)
   -- Define `S'`, `S_seg' i`, and `S_final`.
   let S' : Set (Society α β) := {A ∈ S₀ | ∀ i : Fin k, ¬ α₀_disc A ⊆ (D i).Δ}
   let S_seg' : Fin k → Set (Society α β) := fun i =>
@@ -2605,23 +2585,24 @@ theorem assemble_eye_arrangement :
     refine Set.disjoint_left.mpr fun B hBi hBj => ?_
     obtain ⟨v, hv⟩ := hBi.2.1
     exact Set.disjoint_left.mp (hDisj_star hij)
-      (((hType_i i).1.le B hBi.1).vertexSet_mono hv)
-      (((hType_i j).1.le B hBj.1).vertexSet_mono hv)
+      (((hType_i i).isSegregation.le B hBi.1).vertexSet_mono hv)
+      (((hType_i j).isSegregation.le B hBj.1).vertexSet_mono hv)
   -- Claim (2): `S_final` is a graph segregation of `G`.
   have hFin₀ : S'.Finite := hThree.1.finite.subset fun _ h => h.1
-  have hFin_eye (i : Fin k) : (S_seg' i).Finite := (hType_i i).1.finite.subset fun _ h => h.1
+  have hFin_eye (i : Fin k) : (S_seg' i).Finite :=
+      (hType_i i).isSegregation.finite.subset fun _ h => h.1
   have hFin_final : S_final.Finite := hFin₀.union (finite_iUnion hFin_eye)
   have hLe_final : ∀ B ∈ S_final, B.G ≤ G := by
     rintro B (hB_S' | hB_i)
     · exact (hThree.1.le B hB_S'.1).trans hG₀_le
     · obtain ⟨i, hBi⟩ := mem_iUnion.mp hB_i
-      exact ((hType_i i).1.le B hBi.1).trans (hstar_le i)
+      exact ((hType_i i).isSegregation.le B hBi.1).trans (hstar_le i)
   have hCover_star_V : ∀ (i : Fin k) {v : α}, v ∈ V((D i).localSociety.G) →
       ∃ B ∈ S_final, v ∈ V(B.G) := by
     intro i v hv
     have hv_u : v ∈ V(subgraphSUnion (D i).localSociety.G ((fun B : Society α β => B.G) '' S_seg i))
       := by
-      rw [(hType_i i).1.union_eq]; exact hv
+      rw [(hType_i i).isSegregation.union_eq]; exact hv
     rw [vertexSet_subgraphSUnion] at hv_u
     obtain ⟨_, ⟨B, hB, rfl⟩, hvB⟩ := mem_iUnion₂.mp hv_u
     by_cases hB_S' : B ∈ S'
@@ -2632,8 +2613,9 @@ theorem assemble_eye_arrangement :
     intro i e he
     have he_u : e ∈ E(subgraphSUnion (D i).localSociety.G ((fun B : Society α β => B.G) '' S_seg i))
       := by
-      rw [(hType_i i).1.union_eq]; exact he
-    rw [edgeSet_subgraphSUnion (by rintro _ ⟨B, hB, rfl⟩; exact (hType_i i).1.le B hB)] at he_u
+      rw [(hType_i i).isSegregation.union_eq]; exact he
+    rw [edgeSet_subgraphSUnion
+      (by rintro _ ⟨B, hB, rfl⟩; exact (hType_i i).isSegregation.le B hB)] at he_u
     obtain ⟨_, ⟨B, hB, rfl⟩, heB⟩ := mem_iUnion₂.mp he_u
     obtain ⟨x, _, hxy⟩ := B.G.exists_isLink_of_mem_edgeSet heB
     by_cases hB_S' : B ∈ S'
@@ -2642,8 +2624,7 @@ theorem assemble_eye_arrangement :
   have hSegregation : IsGraphSegregation G S_final := by
     exact assemble_eye_segregation (S := S) (α := α) (β := β) G H η θ_star θ θ' π beta μ k T_star
       T d r η₀ S₀ α₀_disc α₀_pt D hη₀_v hThree hArr₀ hCompat₀ hS hDisj_star hPair_le hJi_le
-      hPi_le hstar_le S_seg hType_i hBar_i hFin_final hLe_final hCover_star_V
-      hCover_star_E
+      hPi_le hstar_le S_seg hType_i hBar_i hFin_final hLe_final hCover_star_V hCover_star_E
   -- Claim (3): `S_final` is of type `(3 * π + 9, k)`.
   have hClaim3 : IsSegregationOfType G (3 * π + 9) k S_final := by
     refine ⟨hSegregation, ?_, ?_⟩
@@ -2654,7 +2635,7 @@ theorem assemble_eye_arrangement :
         · obtain ⟨i, hBi⟩ := mem_iUnion.mp hB_i
           exact mem_iUnion.mpr ⟨i, hBi.1, hgt⟩
       have hfin_u : (⋃ i : Fin k, F i).Finite :=
-        finite_iUnion fun i => (hType_i i).1.finite.subset fun _ h => h.1
+        finite_iUnion fun i => (hType_i i).isSegregation.finite.subset fun _ h => h.1
       exact (ncard_le_ncard hsub hfin_u).trans
         (ncard_iUnion_le_of_ncard_le_one k F (fun i => (hType_i i).vortex_count_le))
     · rintro B (hB_S' | hB_i) hgt
@@ -2665,8 +2646,7 @@ theorem assemble_eye_arrangement :
   have hCentral : IsCentralSegregation G T_star S_final := by
     exact assembled_eye_segregation_is_central (S := S) (α := α) (β := β) G H η θ_star θ θ' lam π
       beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D hFlat hMetric hμ1 hπ2 hbeta_eq hθ_ge hr_eye
-      hη₀_v hη₀_e hThree hLocal hCompat₀ hS hθ_bound hJi_le hPi_le S_seg hType_i
-       hClaim3
+      hη₀_v hη₀_e hThree hLocal hCompat₀ hS hθ_bound hJi_le hPi_le S_seg hType_i hClaim3
   -- Define `α_disc` and `α_pt` and prove Claims (5)–(9).
   let α_disc : Society α β → Set S := fun B =>
     if h : ∃ i : Fin k, B ∈ S_seg' i then α_disc_i (Classical.choose h) B else α₀_disc B
@@ -3098,12 +3078,12 @@ theorem theorem_7_10_proof : GM15Theorem710Statement.{u, v, w} := by
     rw [← hCardτ₁, ← hP_range, Set.ncard_range_of_injective hP_inj, Nat.card_fin]
   subst p
   let v_α : Fin (2 * τ₁) → α := fun m =>
-    if hm1 : m.1 < τ₁ then a_idx ⟨τ₁ - 1 - m.1, by omega⟩
-    else if hm2 : m.1 < 2 * τ₁ - 1 then b_idx ⟨m.1 - τ₁ + 1, by omega⟩
+    if hm1 : m.val < τ₁ then a_idx ⟨τ₁ - 1 - m.val, by omega⟩
+    else if hm2 : m.val < 2 * τ₁ - 1 then b_idx ⟨m.val - τ₁ + 1, by omega⟩
     else b_idx ⟨0, by omega⟩
   have hofFn_v_α : List.ofFn v_α =
       (List.ofFn a_idx).reverse ++
-        List.ofFn (fun j : Fin (τ₁ - 1) => b_idx ⟨j.1 + 1, by omega⟩) ++
+        List.ofFn (fun j : Fin (τ₁ - 1) => b_idx ⟨j.val + 1, by omega⟩) ++
         [b_idx ⟨0, by omega⟩] := by
     apply List.ext_getElem (by simp; omega)
     intro m hm1 hm2
@@ -3132,9 +3112,9 @@ theorem theorem_7_10_proof : GM15Theorem710Statement.{u, v, w} := by
     intro m
     dsimp only [v_α]
     split_ifs with h1 h2
-    · let idx : Fin τ₁ := ⟨τ₁ - 1 - m.1, by omega⟩
+    · let idx : Fin τ₁ := ⟨τ₁ - 1 - m.val, by omega⟩
       exact ⟨P_idx idx, hP_range ▸ mem_range_self idx, b_idx idx, (hEnds_idx idx).2.2⟩
-    · let idx : Fin τ₁ := ⟨m.1 - τ₁ + 1, by omega⟩
+    · let idx : Fin τ₁ := ⟨m.val - τ₁ + 1, by omega⟩
       have hP_idx := (hEnds_idx idx).2.2
       exact ⟨P_idx idx, hP_range ▸ mem_range_self idx, a_idx idx,
         ⟨hP_idx.1.symm, hP_idx.2.1.symm, hP_idx.2.2.2, hP_idx.2.2.1⟩⟩
@@ -3160,23 +3140,23 @@ theorem theorem_7_10_proof : GM15Theorem710Statement.{u, v, w} := by
     refine hFreeX.subset D_i.isCleared.hasMetric.1.2.1 ?_
     rintro _ ⟨m, rfl⟩
     exact (hinv_mem_X (v_α m) (hv_α_ends m)).1
-  let P_sub : Fin (τ₁ - 1) → Graph α β := fun j => P_idx ⟨τ₁ - 1 - j.1, by omega⟩
+  let P_sub : Fin (τ₁ - 1) → Graph α β := fun j => P_idx ⟨τ₁ - 1 - j.val, by omega⟩
   have hP_sub_paths : ∀ j : Fin (τ₁ - 1), ∃ i₁ i₂ : Fin (2 * τ₁),
-      i₁.1 = j.1 ∧ i₂.1 = 2 * τ₁ - 2 - j.1 ∧
+      i₁.val = j.val ∧ i₂.val = 2 * τ₁ - 2 - j.val ∧
       IsHPathWithEnds G D_i.clearedEmbedding.imageGraph (P_sub j)
         (D_i.clearedEmbedding.vMap (v_S i₁)) (D_i.clearedEmbedding.vMap (v_S i₂)) := by
     intro j
-    let i₁ : Fin (2 * τ₁) := ⟨j.1, by omega⟩
-    let i₂ : Fin (2 * τ₁) := ⟨2 * τ₁ - 2 - j.1, by omega⟩
+    let i₁ : Fin (2 * τ₁) := ⟨j.val, by omega⟩
+    let i₂ : Fin (2 * τ₁) := ⟨2 * τ₁ - 2 - j.val, by omega⟩
     refine ⟨i₁, i₂, rfl, rfl, ?_⟩
     rw [show D_i.clearedEmbedding.vMap (v_S i₁) = v_α i₁ from (hinv_mem_X (v_α i₁)
       (hv_α_ends i₁)).2,
       show D_i.clearedEmbedding.vMap (v_S i₂) = v_α i₂ from (hinv_mem_X (v_α i₂) (hv_α_ends i₂)).2]
-    have hi₁_eq : v_α i₁ = a_idx ⟨τ₁ - 1 - j.1, by omega⟩ := by
+    have hi₁_eq : v_α i₁ = a_idx ⟨τ₁ - 1 - j.val, by omega⟩ := by
       dsimp only [v_α, i₁]
       split_ifs with h1 h2 <;> try omega
       rfl
-    have hi₂_eq : v_α i₂ = b_idx ⟨τ₁ - 1 - j.1, by omega⟩ := by
+    have hi₂_eq : v_α i₂ = b_idx ⟨τ₁ - 1 - j.val, by omega⟩ := by
       dsimp only [v_α, i₂]
       split_ifs with h1 h2 <;> try omega
       congr 1; ext; dsimp; omega
@@ -3349,21 +3329,21 @@ theorem isListedInOrderOn_of_strictMono
   rcases hOrder with ⟨φ, t, ht_mono, ht_lt, ht_eq⟩
   have hpi : 0 < 2 * Real.pi := by positivity
   let t' : ℕ → ℝ := fun i =>
-    if hi : i < m then t (f ⟨i, hi⟩).1 else t 0 + 2 * Real.pi + i
-  have ht'0 : t' 0 = t (f ⟨0, hm⟩).1 := by dsimp only [t']; split_ifs; rfl
-  have ht0_le : t 0 ≤ t (f ⟨0, hm⟩).1 := ht_mono.monotone (Nat.zero_le _)
+    if hi : i < m then t (f ⟨i, hi⟩).val else t 0 + 2 * Real.pi + i
+  have ht'0 : t' 0 = t (f ⟨0, hm⟩).val := by dsimp only [t']; split_ifs; rfl
+  have ht0_le : t 0 ≤ t (f ⟨0, hm⟩).val := ht_mono.monotone (Nat.zero_le _)
   refine ⟨φ, t', ?_, ?_, ?_⟩
   · intro i j hij
     by_cases hj : j < m
     · have hi : i < m := hij.trans hj
-      have hi_eq : t' i = t (f ⟨i, hi⟩).1 := by dsimp only [t']; split_ifs; rfl
-      have hj_eq : t' j = t (f ⟨j, hj⟩).1 := by dsimp only [t']; split_ifs; rfl
+      have hi_eq : t' i = t (f ⟨i, hi⟩).val := by dsimp only [t']; split_ifs; rfl
+      have hj_eq : t' j = t (f ⟨j, hj⟩).val := by dsimp only [t']; split_ifs; rfl
       rw [hi_eq, hj_eq]
       exact ht_mono (hf hij)
     · by_cases hi : i < m
-      · have hi_eq : t' i = t (f ⟨i, hi⟩).1 := by dsimp only [t']; split_ifs; rfl
+      · have hi_eq : t' i = t (f ⟨i, hi⟩).val := by dsimp only [t']; split_ifs; rfl
         have hj_eq : t' j = t 0 + 2 * Real.pi + j := by dsimp only [t']; split_ifs; rfl
-        have hlt := ht_lt (f ⟨i, hi⟩).1 (by simp)
+        have hlt := ht_lt (f ⟨i, hi⟩).val (by simp)
         have hj_nn : (0 : ℝ) ≤ j := Nat.cast_nonneg j
         linarith
       · have hi_eq : t' i = t 0 + 2 * Real.pi + i := by dsimp only [t']; split_ifs; rfl
@@ -3372,14 +3352,14 @@ theorem isListedInOrderOn_of_strictMono
         linarith
   · intro i hi
     rw [List.length_ofFn] at hi
-    have hi_eq : t' i = t (f ⟨i, hi⟩).1 := by dsimp only [t']; split_ifs; rfl
-    have hlt := ht_lt (f ⟨i, hi⟩).1 (by simp)
+    have hi_eq : t' i = t (f ⟨i, hi⟩).val := by dsimp only [t']; split_ifs; rfl
+    have hlt := ht_lt (f ⟨i, hi⟩).val (by simp)
     linarith
   · intro i hi
     have hi' : i < m := by simpa using hi
-    have hi_eq : t' i = t (f ⟨i, hi'⟩).1 := by dsimp only [t']; split_ifs; rfl
+    have hi_eq : t' i = t (f ⟨i, hi'⟩).val := by dsimp only [t']; split_ifs; rfl
     rw [hi_eq]
-    have h := ht_eq (f ⟨i, hi'⟩).1 (by simp)
+    have h := ht_eq (f ⟨i, hi'⟩).val (by simp)
     simpa using h
 
 /-- Cyclic rotation of a list in order on `F` preserves `GM12.IsListedInOrderOn`. -/
@@ -3535,38 +3515,38 @@ theorem exists_doublecross_rotated_seq
     (hcw : Ω.IsClockwiseSeq
       ((List.ofFn a_idx).reverse ++
         [b_idx ⟨1, by omega⟩, b_idx ⟨0, by omega⟩] ++
-        List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.1 + 2, by omega⟩) ++
+        List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.val + 2, by omega⟩) ++
         [b_idx ⟨τ₂ - 1, by omega⟩, b_idx ⟨τ₂ - 2, by omega⟩])) :
     ∃ w_α : Fin (2 * τ₂) → α,
       (List.ofFn (inv_v ∘ w_α)).Nodup ∧
       GM12.IsListedInOrderOn (subBd Λ) (List.ofFn (inv_v ∘ w_α)) ∧
       (∀ m : Fin (2 * τ₂), (∃ idx, w_α m = a_idx idx) ∨ (∃ idx, w_α m = b_idx idx)) ∧
-      (∀ (m : Fin (2 * τ₂)) (_ : m.1 < τ₂ - 2), w_α m = a_idx ⟨τ₂ - 3 - m.1, by omega⟩) ∧
+      (∀ (m : Fin (2 * τ₂)) (_ : m.val < τ₂ - 2), w_α m = a_idx ⟨τ₂ - 3 - m.val, by omega⟩) ∧
       w_α ⟨τ₂ - 2, by omega⟩ = b_idx ⟨1, by omega⟩ ∧
       w_α ⟨τ₂ - 1, by omega⟩ = b_idx ⟨0, by omega⟩ ∧
-      (∀ (m : Fin (2 * τ₂)) (_ : τ₂ ≤ m.1) (_ : m.1 < 2 * τ₂ - 4),
-        w_α m = b_idx ⟨m.1 - τ₂ + 2, by omega⟩) ∧
+      (∀ (m : Fin (2 * τ₂)) (_ : τ₂ ≤ m.val) (_ : m.val < 2 * τ₂ - 4),
+        w_α m = b_idx ⟨m.val - τ₂ + 2, by omega⟩) ∧
       w_α ⟨2 * τ₂ - 4, by omega⟩ = b_idx ⟨τ₂ - 1, by omega⟩ ∧
       w_α ⟨2 * τ₂ - 3, by omega⟩ = b_idx ⟨τ₂ - 2, by omega⟩ ∧
       w_α ⟨2 * τ₂ - 2, by omega⟩ = a_idx ⟨τ₂ - 1, by omega⟩ ∧
       w_α ⟨2 * τ₂ - 1, by omega⟩ = a_idx ⟨τ₂ - 2, by omega⟩ := by
   let w_α : Fin (2 * τ₂) → α := fun m =>
-    if hm1 : m.1 < τ₂ - 2 then a_idx ⟨τ₂ - 3 - m.1, by omega⟩
-    else if hm2 : m.1 = τ₂ - 2 then b_idx ⟨1, by omega⟩
-    else if hm3 : m.1 = τ₂ - 1 then b_idx ⟨0, by omega⟩
-    else if hm4 : m.1 < 2 * τ₂ - 4 then b_idx ⟨m.1 - τ₂ + 2, by omega⟩
-    else if hm5 : m.1 = 2 * τ₂ - 4 then b_idx ⟨τ₂ - 1, by omega⟩
-    else if hm6 : m.1 = 2 * τ₂ - 3 then b_idx ⟨τ₂ - 2, by omega⟩
-    else if hm7 : m.1 = 2 * τ₂ - 2 then a_idx ⟨τ₂ - 1, by omega⟩
+    if hm1 : m.val < τ₂ - 2 then a_idx ⟨τ₂ - 3 - m.val, by omega⟩
+    else if hm2 : m.val = τ₂ - 2 then b_idx ⟨1, by omega⟩
+    else if hm3 : m.val = τ₂ - 1 then b_idx ⟨0, by omega⟩
+    else if hm4 : m.val < 2 * τ₂ - 4 then b_idx ⟨m.val - τ₂ + 2, by omega⟩
+    else if hm5 : m.val = 2 * τ₂ - 4 then b_idx ⟨τ₂ - 1, by omega⟩
+    else if hm6 : m.val = 2 * τ₂ - 3 then b_idx ⟨τ₂ - 2, by omega⟩
+    else if hm7 : m.val = 2 * τ₂ - 2 then a_idx ⟨τ₂ - 1, by omega⟩
     else a_idx ⟨τ₂ - 2, by omega⟩
   let L₁ : List α := [a_idx ⟨τ₂ - 1, by omega⟩, a_idx ⟨τ₂ - 2, by omega⟩]
   let L₂ : List α :=
-    List.ofFn (fun j : Fin (τ₂ - 2) => a_idx ⟨τ₂ - 3 - j.1, by omega⟩) ++
+    List.ofFn (fun j : Fin (τ₂ - 2) => a_idx ⟨τ₂ - 3 - j.val, by omega⟩) ++
       [b_idx ⟨1, by omega⟩, b_idx ⟨0, by omega⟩] ++
-      List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.1 + 2, by omega⟩) ++
+      List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.val + 2, by omega⟩) ++
       [b_idx ⟨τ₂ - 1, by omega⟩, b_idx ⟨τ₂ - 2, by omega⟩]
   have hrev_split : (List.ofFn a_idx).reverse =
-      L₁ ++ List.ofFn (fun j : Fin (τ₂ - 2) => a_idx ⟨τ₂ - 3 - j.1, by omega⟩) := by
+      L₁ ++ List.ofFn (fun j : Fin (τ₂ - 2) => a_idx ⟨τ₂ - 3 - j.val, by omega⟩) := by
     apply List.ext_getElem (by simp [L₁]; omega)
     intro m hm1 hm2
     simp only [List.length_reverse, List.length_ofFn] at hm1
@@ -3583,7 +3563,7 @@ theorem exists_doublecross_rotated_seq
   have hcw_L₁₂ : Ω.IsClockwiseSeq (L₁ ++ L₂) := by
     have hEq : (List.ofFn a_idx).reverse ++
         [b_idx ⟨1, by omega⟩, b_idx ⟨0, by omega⟩] ++
-        List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.1 + 2, by omega⟩) ++
+        List.ofFn (fun j : Fin (τ₂ - 4) => b_idx ⟨j.val + 2, by omega⟩) ++
         [b_idx ⟨τ₂ - 1, by omega⟩, b_idx ⟨τ₂ - 2, by omega⟩] = L₁ ++ L₂ := by
       rw [hrev_split]
       simp only [L₂, List.append_assoc]
@@ -3661,25 +3641,25 @@ theorem exists_doublecross_rotated_seq
     exact isListedInOrderOn_rotate (by simp [L₁]) (by simp [L₂]) hOrder_L₁₂
   · intro m
     dsimp only [w_α]
-    by_cases h1 : m.1 < τ₂ - 2
+    by_cases h1 : m.val < τ₂ - 2
     · rw [dite_eq_left h1]; exact Or.inl ⟨_, rfl⟩
     · rw [dite_eq_right h1]
-      by_cases h2 : m.1 = τ₂ - 2
+      by_cases h2 : m.val = τ₂ - 2
       · rw [dite_eq_left h2]; exact Or.inr ⟨_, rfl⟩
       · rw [dite_eq_right h2]
-        by_cases h3 : m.1 = τ₂ - 1
+        by_cases h3 : m.val = τ₂ - 1
         · rw [dite_eq_left h3]; exact Or.inr ⟨_, rfl⟩
         · rw [dite_eq_right h3]
-          by_cases h4 : m.1 < 2 * τ₂ - 4
+          by_cases h4 : m.val < 2 * τ₂ - 4
           · rw [dite_eq_left h4]; exact Or.inr ⟨_, rfl⟩
           · rw [dite_eq_right h4]
-            by_cases h5 : m.1 = 2 * τ₂ - 4
+            by_cases h5 : m.val = 2 * τ₂ - 4
             · rw [dite_eq_left h5]; exact Or.inr ⟨_, rfl⟩
             · rw [dite_eq_right h5]
-              by_cases h6 : m.1 = 2 * τ₂ - 3
+              by_cases h6 : m.val = 2 * τ₂ - 3
               · rw [dite_eq_left h6]; exact Or.inr ⟨_, rfl⟩
               · rw [dite_eq_right h6]
-                by_cases h7 : m.1 = 2 * τ₂ - 2
+                by_cases h7 : m.val = 2 * τ₂ - 2
                 · rw [dite_eq_left h7]; exact Or.inl ⟨_, rfl⟩
                 · rw [dite_eq_right h7]; exact Or.inl ⟨_, rfl⟩
   · intro m hm
@@ -3718,23 +3698,23 @@ private theorem interSet_U_subset_of_isClosed {S : Type w} [TopologicalSpace S] 
 
 private def doublecross_boundary_index (τ : ℕ) (hτ : 12 ≤ τ)
     (j : Fin (2 * (τ - 3))) : Fin (2 * τ) :=
-  if hj₁ : j.1 < τ - 3 then ⟨j.1, by omega⟩
-  else if hj₂ : j.1 < 2 * (τ - 3) - 1 then ⟨j.1 + 3, by omega⟩
+  if hj₁ : j.val < τ - 3 then ⟨j.val, by omega⟩
+  else if hj₂ : j.val < 2 * (τ - 3) - 1 then ⟨j.val + 3, by omega⟩
   else ⟨2 * τ - 4, by omega⟩
 
 private def doublecross_middle_paths {α : Type u} {β : Type v} {τ : ℕ}
     (P : Fin τ → Graph α β) (hτ : 12 ≤ τ) (j : Fin (τ - 3 - 1)) : Graph α β :=
-  P ⟨τ - 3 - j.1, by omega⟩
+  P ⟨τ - 3 - j.val, by omega⟩
 
 private def initial_split_vertices {S : Type w} {k : ℕ} (v : Fin (2 * k) → S) : List S :=
-  List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩)
+  List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩)
 
 private def final_split_vertices {S : Type w} {k : ℕ} (v : Fin (2 * k) → S) : List S :=
-  List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)
+  List.ofFn (fun j : Fin k => v ⟨k + j.val, by omega⟩)
 
 private def split_vertices_without_last {S : Type w} {k : ℕ}
     (v : Fin (2 * k) → S) : List S :=
-  List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩)
+  List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩)
 
 private abbrev SplitRegionOrder {S : Type w} [TopologicalSpace S] [T2Space S]
     (H H' : Drawing S)
@@ -3761,7 +3741,7 @@ private theorem isHPathWithEnds_of_outside_middle {α : Type u} {β : Type v}
     {P : Set (Graph α β)} {τ : ℕ} {paths : Fin τ → Graph α β}
     (hTrans : society.IsTransaction P) (hRange : range paths = P) (hInj : Injective paths)
     (hτ : 12 ≤ τ) (hSub : ∀ Q ∈ range (doublecross_middle_paths paths hτ), Q ≤ G)
-    {index : Fin τ} (hout : index.1 < 2 ∨ τ - 2 ≤ index.1) {a b : α}
+    {index : Fin τ} (hout : index.val < 2 ∨ τ - 2 ≤ index.val) {a b : α}
     (hPath : IsHPathWithEnds G H (paths index) a b) :
     IsHPathWithEnds G (subgraphUnion G H (subgraphSUnion G
       (range (doublecross_middle_paths paths hτ)))) (paths index) a b := by
@@ -3823,8 +3803,8 @@ private theorem first_split_region_is_eye
     (w_α : Fin (2 * τ₂) → α)
     (hNodup_w : (List.ofFn (inv_v ∘ w_α)).Nodup)
     (hOrder_w : GM12.IsListedInOrderOn (subBd D_i.Λ) (List.ofFn (inv_v ∘ w_α)))
-    (hw_α_lt : ∀ (m : Fin (2 * τ₂)) (_ : m.1 < τ₂ - 2),
-      w_α m = a_idx ⟨τ₂ - 3 - m.1, by omega⟩)
+    (hw_α_lt : ∀ (m : Fin (2 * τ₂)) (_ : m.val < τ₂ - 2),
+      w_α m = a_idx ⟨τ₂ - 3 - m.val, by omega⟩)
     (hw_α_m2 : w_α ⟨τ₂ - 2, by omega⟩ = b_idx ⟨1, by omega⟩)
     (hw_α_m1 : w_α ⟨τ₂ - 1, by omega⟩ = b_idx ⟨0, by omega⟩) :
     let w : Fin (2 * τ₂) → S := inv_v ∘ w_α
@@ -3863,12 +3843,12 @@ private theorem first_split_region_is_eye
   let w₂ := w ⟨τ₂ - 3, by omega⟩
   let w₃ := w ⟨τ₂ - 2, by omega⟩
   let w₄ := w ⟨τ₂ - 1, by omega⟩
-  let f_r₁ : Fin (2 * τ₂ - 3) → Fin (2 * τ₂) := fun j => ⟨j.1, by omega⟩
+  let f_r₁ : Fin (2 * τ₂ - 3) → Fin (2 * τ₂) := fun j => ⟨j.val, by omega⟩
   have hf_r₁_mono : StrictMono f_r₁ := fun _ _ h => h
   have hList_r₁_eq :
-      (List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+      (List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
         [w₁, w₂, w₃, w₄] ++
-        (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.1, by omega⟩) =
+        (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.val, by omega⟩) =
       List.ofFn (w ∘ f_r₁) := by
     apply List.ext_getElem (by simp [k_34]; omega)
     intro m hm1 hm2
@@ -3898,15 +3878,15 @@ private theorem first_split_region_is_eye
         split_ifs <;> try omega
         · congr 1; ext; dsimp; omega
         · congr 1; ext; dsimp; omega
-  have hNodup_r₁ : ((List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+  have hNodup_r₁ : ((List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
       [w₁, w₂, w₃, w₄] ++
-      (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.1, by omega⟩)).Nodup := by
+      (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.val, by omega⟩)).Nodup := by
     rw [hList_r₁_eq, List.nodup_ofFn]
     exact (List.nodup_ofFn.mp hNodup_w).comp hf_r₁_mono.injective
   have hOrder_r₁ : GM12.IsListedInOrderOn (subBd D_i.Λ)
-      ((List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+      ((List.ofFn fun j : Fin (k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
         [w₁, w₂, w₃, w₄] ++
-        (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.1, by omega⟩)) := by
+        (List.ofFn fun j : Fin k_34 => v_34 ⟨k_34 + j.val, by omega⟩)) := by
     rw [hList_r₁_eq]
     exact isListedInOrderOn_of_strictMono (by omega) hf_r₁_mono hOrder_w
   obtain ⟨hw₁_V, hw₂_V, hw₃_V, hw₄_V, hOcc_r₁⟩ :=
@@ -4042,15 +4022,15 @@ private theorem last_split_region_is_eye
   let u₃ := w ⟨2 * τ₂ - 2, by omega⟩
   let u₄ := w ⟨2 * τ₂ - 1, by omega⟩
   let f_r₂ : Fin (2 * k_34 + 3) → Fin (2 * τ₂) := fun j =>
-    if hj1 : j.1 < k_34 then ⟨j.1, by omega⟩
-    else ⟨j.1 + 3, by omega⟩
+    if hj1 : j.val < k_34 then ⟨j.val, by omega⟩
+    else ⟨j.val + 3, by omega⟩
   have hf_r₂_mono : StrictMono f_r₂ := by
     intro j₁ j₂ hj
-    change (f_r₂ j₁).1 < (f_r₂ j₂).1
+    change (f_r₂ j₁).val < (f_r₂ j₂).val
     dsimp only [f_r₂]
     split_ifs <;> dsimp <;> omega
   have hList_r₂_eq :
-      (List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+      (List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
         [u₁, u₂, u₃, u₄] =
       List.ofFn (w ∘ f_r₂) := by
     apply List.ext_getElem (by simp [k_34]; omega)
@@ -4078,12 +4058,12 @@ private theorem last_split_region_is_eye
       · simp only [h3, List.getElem_cons_succ, List.getElem_cons_zero, u₄]
         rw [dite_eq_right (by omega)]
         exact congrArg w (Fin.ext (by dsimp; omega))
-  have hNodup_r₂ : ((List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+  have hNodup_r₂ : ((List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
       [u₁, u₂, u₃, u₄]).Nodup := by
     rw [hList_r₂_eq, List.nodup_ofFn]
     exact (List.nodup_ofFn.mp hNodup_w).comp hf_r₂_mono.injective
   have hOrder_r₂ : GM12.IsListedInOrderOn (subBd D_i.Λ)
-      ((List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.1, by omega⟩) ++
+      ((List.ofFn fun j : Fin (2 * k_34 - 1) => v_34 ⟨j.val, by omega⟩) ++
         [u₁, u₂, u₃, u₄]) := by
     rw [hList_r₂_eq]
     exact isListedInOrderOn_of_strictMono (by omega) hf_r₂_mono hOrder_w
@@ -4126,24 +4106,14 @@ private theorem last_split_region_is_eye
     hu₁_V, hu₂_V, hu₃_V, hu₄_V, hNodup4_r₂, hOcc_r₂, hFree4_r₂,
     hDisj_P₁₂_r₂, hP₁_r₂_H', hP₂_r₂_H'⟩
 
-private theorem other_eye_survives_split
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
+private theorem other_eye_survives_split {S : Type w} [TopologicalSpace S] [T2Space S]
     {α : Type u}
     {β : Type v}
     (G : Graph α β)
     (H : Drawing S)
     (η : SpanEmbedding H G)
     (θ_star : ℕ)
-    (θ : ℕ)
-    (θ' : ℕ)
-    (lam' : ℕ)
-    (π : ℕ)
-    (beta : ℕ)
-    (μ : ℕ)
-    (τ₂ : ℕ)
-    (k : ℕ)
+    (θ : ℕ) (θ' : ℕ) (lam' : ℕ) (π : ℕ) (beta : ℕ) (μ : ℕ) (τ₂ : ℕ) (k : ℕ)
     (T_star : Set (Hypergraph α β × Hypergraph α β))
     (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
     (d : Set S → Set S → ℕ)
@@ -4177,7 +4147,8 @@ private theorem other_eye_survives_split
     ∀ (v_34 : Fin (2 * k_34) → S),
     (∀ (j : Fin (2 * k_34)), v_34 j ∈ (clearedSubdrawing H D_i.Λ).V ∩ subBd D_i.Λ) →
     ∀ (P_sub : Fin (k_34 - 1) → Graph α β),
-    (∀ (j : Fin (k_34 - 1)), ∃ i₁ i₂ : Fin (2 * k_34), i₁.1 = j.1 ∧ i₂.1 = 2 * k_34 - 2 - j.1 ∧
+    (∀ (j : Fin (k_34 - 1)), ∃ i₁ i₂ : Fin (2 * k_34), i₁.val = j.val ∧ i₂.val = 2 *
+        k_34 - 2 - j.val ∧
       IsHPathWithEnds G D_i.clearedEmbedding.imageGraph (P_sub j) (D_i.clearedEmbedding.vMap
         (v_34 i₁)) (D_i.clearedEmbedding.vMap (v_34
       i₂))) →
@@ -4265,8 +4236,7 @@ private theorem other_eye_survives_split
       (by rw [singleton_subset_iff]; exact (hv34_mem idx).2.1)
     rw [huv] at hd1
     omega
-  have hPath_to_H' : ∀ {P₀ : Graph α β} {u₀ w₀ : S},
-      u₀ ∈ C.V → w₀ ∈ C.V →
+  have hPath_to_H' : ∀ {P₀ : Graph α β} {u₀ w₀ : S}, u₀ ∈ C.V → w₀ ∈ C.V →
       IsHPathWithEnds G η.imageGraph P₀ (η.vMap u₀) (η.vMap w₀) →
       IsHPathWithEnds G η'.imageGraph P₀ (η'.vMap u₀) (η'.vMap w₀) := by
     intro P₀ u₀ w₀ hu₀C hw₀C hP₀
@@ -4299,8 +4269,7 @@ private theorem other_eye_survives_split
       Set.not_disjoint_iff_nonempty_inter.mp hnot_disj
     obtain ⟨i₁, i₂, _, _, hPm_path⟩ := hP_sub_paths m
     have hdisj_ends : Disjoint ({D_i.clearedEmbedding.vMap u₀, D_i.clearedEmbedding.vMap w₀} : Set
-      α)
-        {D_i.clearedEmbedding.vMap (v_34 i₁), D_i.clearedEmbedding.vMap (v_34 i₂)} := by
+      α) {D_i.clearedEmbedding.vMap (v_34 i₁), D_i.clearedEmbedding.vMap (v_34 i₂)} := by
       refine Set.disjoint_left.mpr ?_
       intro x hx₁ hx₂
       simp only [mem_insert_iff, mem_singleton_iff] at hx₁ hx₂
@@ -4315,16 +4284,14 @@ private theorem other_eye_survives_split
     have hv₂_A : ({v_34 i₂} : Set S) ∈ H.A :=
       Or.inl (Or.inl ⟨v_34 i₂, hSub_cleared.1 (hv34_mem i₂).1, rfl⟩)
     have hd_ri_u₀ : θ - 1 ≤ d (r i) {u₀} := hC_vert_dist u₀ hu₀C
-    have hd_ri_v₂ : d (r i) {v_34 i₂} ≤ 3 * beta + 3 :=
-      D_i.isZone.dist_le {v_34 i₂} hv₂_A
+    have hd_ri_v₂ : d (r i) {v_34 i₂} ≤ 3 * beta + 3 := D_i.isZone.dist_le {v_34 i₂} hv₂_A
         (by rw [singleton_subset_iff]; exact (hv34_mem i₂).2.1)
     have htri_u₀_v₂ := hd_tri (r i) hri_A {v_34 i₂} hv₂_A {u₀} hu₀_A
     have hsymm_u₀_v₂ := hd_symm {v_34 i₂} hv₂_A {u₀} hu₀_A
     have hcomp_val : d {u₀} {v_34 i₂} ≤ D_i.d₁ {u₀} {v_34 i₂} + (4 * (3 * beta + 3) + 2) := by
       have hcomp := D_i.isRearranged.isCompression.dist_le u₀ (v_34 i₂)
       rwa [pointDist_eq_of_mem_atom (d := d) hu₀_A hv₂_A (mem_singleton _) (mem_singleton _),
-        pointDist_eq_of_mem_atom (d := D_i.d₁)
-          (Or.inl (Or.inl ⟨u₀, (hCV_H₁ u₀ hu₀C).1, rfl⟩))
+        pointDist_eq_of_mem_atom (d := D_i.d₁) (Or.inl (Or.inl ⟨u₀, (hCV_H₁ u₀ hu₀C).1, rfl⟩))
           (Or.inl (Or.inl ⟨v_34 i₂, (hv34_mem i₂).1, rfl⟩))
           (mem_singleton _) (mem_singleton _)] at hcomp
     have hStep_Λ : IsMuSteppedSpan G (clearedSubdrawing H D_i.Λ) D_i.clearedEmbedding D_i.d₁ μ :=
@@ -4441,48 +4408,48 @@ private theorem section7S1_of_split_eyes
       T_star T T' d d' (r i) hFlat (by omega) (by omega) hlam'4 hlam_ge hRearr'
   -- Assemble the `k + 1` eyes `r'` of `H', η', T'` at distance `≥ θ'` and apply (7.1).
   let r' : Fin (k + 1) → Set S := fun m =>
-    if hm : m.1 < k then
-      if m.1 = i.1 then r₁ else r ⟨m.1, hm⟩
+    if hm : m.val < k then
+      if m.val = i.val then r₁ else r ⟨m.val, hm⟩
     else r₂
   have hr'_eye : ∀ m : Fin (k + 1), IsDrawingEye G H' η' θ₁ T' (r' m) := by
     intro m
     dsimp only [r']
     split_ifs with hm hmi
     · exact hr₁_eye
-    · exact hr_other_eye ⟨m.1, hm⟩ (fun h => hmi (congrArg Fin.val h))
+    · exact hr_other_eye ⟨m.val, hm⟩ (fun h => hmi (congrArg Fin.val h))
     · exact hr₂_eye
   have hr'_dist : ∀ m₁ m₂ : Fin (k + 1), m₁ ≠ m₂ → θ' ≤ d' (r' m₁) (r' m₂) := by
     intro m₁ m₂ hm_ne
-    have hm_val_ne : m₁.1 ≠ m₂.1 := fun h => hm_ne (Fin.ext h)
-    by_cases hm₁ : m₁.1 < k
-    · by_cases hmi₁ : m₁.1 = i.1
-      · by_cases hm₂ : m₂.1 < k
-        · have hmi₂ : m₂.1 ≠ i.1 := by omega
+    have hm_val_ne : m₁.val ≠ m₂.val := fun h => hm_ne (Fin.ext h)
+    by_cases hm₁ : m₁.val < k
+    · by_cases hmi₁ : m₁.val = i.val
+      · by_cases hm₂ : m₂.val < k
+        · have hmi₂ : m₂.val ≠ i.val := by omega
           simp only [r', hmi₁, hm₂, hmi₂, i.isLt, ↓reduceDIte, ↓reduceIte]
-          exact hdist_new_other hr₁_R hr₁_sub ⟨m₂.1, hm₂⟩ (fun h => hmi₂ (congrArg Fin.val h))
+          exact hdist_new_other hr₁_R hr₁_sub ⟨m₂.val, hm₂⟩ (fun h => hmi₂ (congrArg Fin.val h))
         · simp only [r', hmi₁, hm₂, i.isLt, ↓reduceDIte, ↓reduceIte]
           exact hdist_r₁r₂_θ'
-      · by_cases hm₂ : m₂.1 < k
-        · by_cases hmi₂ : m₂.1 = i.1
+      · by_cases hm₂ : m₂.val < k
+        · by_cases hmi₂ : m₂.val = i.val
           · simp only [r', hm₁, hmi₁, hmi₂, i.isLt, ↓reduceDIte, ↓reduceIte]
-            rw [hd'_symm (r ⟨m₁.1, hm₁⟩) (Or.inr (hr_other_eye ⟨m₁.1, hm₁⟩
+            rw [hd'_symm (r ⟨m₁.val, hm₁⟩) (Or.inr (hr_other_eye ⟨m₁.val, hm₁⟩
               (fun h => hmi₁ (congrArg Fin.val h))).1) r₁ (Or.inr hr₁_R)]
-            exact hdist_new_other hr₁_R hr₁_sub ⟨m₁.1, hm₁⟩ (fun h => hmi₁ (congrArg Fin.val h))
+            exact hdist_new_other hr₁_R hr₁_sub ⟨m₁.val, hm₁⟩ (fun h => hmi₁ (congrArg Fin.val h))
           · simp only [r', hm₁, hmi₁, hm₂, hmi₂, ↓reduceDIte, ↓reduceIte]
-            exact hdist_other_other ⟨m₁.1, hm₁⟩ ⟨m₂.1, hm₂⟩
+            exact hdist_other_other ⟨m₁.val, hm₁⟩ ⟨m₂.val, hm₂⟩
               (fun h => hmi₁ (congrArg Fin.val h)) (fun h => hmi₂ (congrArg Fin.val h))
               (fun h => hm_val_ne (Fin.mk.inj h))
         · simp only [r', hm₁, hmi₁, hm₂, ↓reduceDIte, ↓reduceIte]
-          rw [hd'_symm (r ⟨m₁.1, hm₁⟩) (Or.inr (hr_other_eye ⟨m₁.1, hm₁⟩
+          rw [hd'_symm (r ⟨m₁.val, hm₁⟩) (Or.inr (hr_other_eye ⟨m₁.val, hm₁⟩
             (fun h => hmi₁ (congrArg Fin.val h))).1) r₂ (Or.inr hr₂_R)]
-          exact hdist_new_other hr₂_R hr₂_sub ⟨m₁.1, hm₁⟩ (fun h => hmi₁ (congrArg Fin.val h))
-    · have hm₂ : m₂.1 < k := by omega
-      by_cases hmi₂ : m₂.1 = i.1
+          exact hdist_new_other hr₂_R hr₂_sub ⟨m₁.val, hm₁⟩ (fun h => hmi₁ (congrArg Fin.val h))
+    · have hm₂ : m₂.val < k := by omega
+      by_cases hmi₂ : m₂.val = i.val
       · simp only [r', hm₁, hmi₂, i.isLt, ↓reduceDIte, ↓reduceIte]
         rw [hd'_symm r₂ (Or.inr hr₂_R) r₁ (Or.inr hr₁_R)]
         exact hdist_r₁r₂_θ'
       · simp only [r', hm₁, hm₂, hmi₂, ↓reduceDIte, ↓reduceIte]
-        exact hdist_new_other hr₂_R hr₂_sub ⟨m₂.1, hm₂⟩ (fun h => hmi₂ (congrArg Fin.val h))
+        exact hdist_new_other hr₂_R hr₂_sub ⟨m₂.val, hm₂⟩ (fun h => hmi₂ (congrArg Fin.val h))
   have hr'_inj : Injective r' := by
     intro m₁ m₂ hEq
     by_contra hm_ne
@@ -4542,12 +4509,12 @@ theorem theorem_7_11_proof : GM15Theorem711Statement.{u, v, w} := by
   let k_34 : ℕ := τ₂ - 3
   have hk_34_ge : 3 ≤ k_34 := by omega
   let f_34 : Fin (2 * k_34) → Fin (2 * τ₂) := fun j =>
-    if hj1 : j.1 < k_34 then ⟨j.1, by omega⟩
-    else if hj2 : j.1 < 2 * k_34 - 1 then ⟨j.1 + 3, by omega⟩
+    if hj1 : j.val < k_34 then ⟨j.val, by omega⟩
+    else if hj2 : j.val < 2 * k_34 - 1 then ⟨j.val + 3, by omega⟩
     else ⟨2 * τ₂ - 4, by omega⟩
   have hf_34_mono : StrictMono f_34 := by
     intro j₁ j₂ hj
-    change (f_34 j₁).1 < (f_34 j₂).1
+    change (f_34 j₁).val < (f_34 j₂).val
     dsimp only [f_34]
     split_ifs <;> dsimp <;> omega
   let v_34 : Fin (2 * k_34) → S := w ∘ f_34
@@ -4563,26 +4530,26 @@ theorem theorem_7_11_proof : GM15Theorem711Statement.{u, v, w} := by
     refine hFreeX.subset D_i.isCleared.hasMetric.1.2.1 ?_
     rintro _ ⟨j, rfl⟩
     exact (hinv_mem_X (w_α (f_34 j)) (hw_α_ends (f_34 j))).1
-  let P_sub : Fin (k_34 - 1) → Graph α β := fun j => P_idx ⟨τ₂ - 3 - j.1, by omega⟩
+  let P_sub : Fin (k_34 - 1) → Graph α β := fun j => P_idx ⟨τ₂ - 3 - j.val, by omega⟩
   have hP_sub_paths : ∀ j : Fin (k_34 - 1), ∃ i₁ i₂ : Fin (2 * k_34),
-      i₁.1 = j.1 ∧ i₂.1 = 2 * k_34 - 2 - j.1 ∧
+      i₁.val = j.val ∧ i₂.val = 2 * k_34 - 2 - j.val ∧
       IsHPathWithEnds G D_i.clearedEmbedding.imageGraph (P_sub j)
         (D_i.clearedEmbedding.vMap (v_34 i₁)) (D_i.clearedEmbedding.vMap (v_34 i₂)) := by
     intro j
-    let i₁ : Fin (2 * k_34) := ⟨j.1, by omega⟩
-    let i₂ : Fin (2 * k_34) := ⟨2 * k_34 - 2 - j.1, by omega⟩
+    let i₁ : Fin (2 * k_34) := ⟨j.val, by omega⟩
+    let i₂ : Fin (2 * k_34) := ⟨2 * k_34 - 2 - j.val, by omega⟩
     refine ⟨i₁, i₂, rfl, rfl, ?_⟩
     change IsHPathWithEnds G D_i.clearedEmbedding.imageGraph (P_sub j)
       (D_i.clearedEmbedding.vMap (w (f_34 i₁))) (D_i.clearedEmbedding.vMap (w (f_34 i₂)))
     rw [hw_vMap (f_34 i₁), hw_vMap (f_34 i₂)]
-    have hf_i₁ : f_34 i₁ = ⟨j.1, by omega⟩ := by
+    have hf_i₁ : f_34 i₁ = ⟨j.val, by omega⟩ := by
       dsimp only [f_34, i₁]; rw [dite_eq_left (by omega)]
-    have hf_i₂ : f_34 i₂ = ⟨2 * k_34 - 2 - j.1 + 3, by omega⟩ := by
+    have hf_i₂ : f_34 i₂ = ⟨2 * k_34 - 2 - j.val + 3, by omega⟩ := by
       dsimp only [f_34, i₂]; rw [dite_eq_right (by omega), dite_eq_left (by omega)]
-    have hi₁_eq : w_α (f_34 i₁) = a_idx ⟨τ₂ - 3 - j.1, by omega⟩ := by
-      rw [hf_i₁, hw_α_lt ⟨j.1, by omega⟩ (by dsimp; omega)]
-    have hi₂_eq : w_α (f_34 i₂) = b_idx ⟨τ₂ - 3 - j.1, by omega⟩ := by
-      rw [hf_i₂, hw_α_mid ⟨2 * k_34 - 2 - j.1 + 3, by omega⟩ (by dsimp; omega) (by dsimp; omega)]
+    have hi₁_eq : w_α (f_34 i₁) = a_idx ⟨τ₂ - 3 - j.val, by omega⟩ := by
+      rw [hf_i₁, hw_α_lt ⟨j.val, by omega⟩ (by dsimp; omega)]
+    have hi₂_eq : w_α (f_34 i₂) = b_idx ⟨τ₂ - 3 - j.val, by omega⟩ := by
+      rw [hf_i₂, hw_α_mid ⟨2 * k_34 - 2 - j.val + 3, by omega⟩ (by dsimp; omega) (by dsimp; omega)]
       congr 1; ext; dsimp; omega
     rw [hi₁_eq, hi₂_eq]
     exact hPathsP (P_sub j) (hP_range ▸ mem_range_self _) _ _ (hEnds_idx _).2.2

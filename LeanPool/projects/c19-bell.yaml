@@ -1,0 +1,68 @@
+slug: c19-bell
+title: Bell bounds and singlet correlations from cubical spin readouts
+summary: A single freely evolving C19 history with two unequal launch energies yields a nonzero alternating
+  two-layer record. The normalized joint spin readout has balanced marginals and correlation equal to
+  the negative dot product. Its sharp CHSH magnitude is twice the square root of two. Bounded readings
+  from separated local histories under one common preparation average have CHSH magnitude at most two.
+  This comparison does not derive separated detector outcomes from joint weights.
+branch: mathematical physics
+entry_module: LeanPool.C19Bell
+authors:
+- G. D. Partin
+source:
+  title: LeanBellDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+  github_repo: gpartin/LeanBellDerivation
+  commit: cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Bell.Trial.separated
+- C19Bell.memory_bound
+- C19Bell.CommonTurn.invariant_iff
+- C19Bell.CommonTurn.unique_project
+- C19Bell.Origin.verdict
+- C19Bell.FixedPair.law
+- C19Bell.FixedPair.ceiling
+- C19Bell.FixedPair.bell
+- C19Bell.FixedPair.example_family
+main_results:
+- declaration: C19Bell.Trial.separated
+  informal: When remote choices leave both starting layers unchanged throughout the local past, the
+    entire local record is independent of the remote setting.
+- declaration: C19Bell.memory_bound
+  informal: For arbitrary bounded local meters with memory, one common positive normalized average on
+    the preparations gives absolute CHSH score at most two.
+- declaration: C19Bell.CommonTurn.invariant_iff
+  informal: Every nonzero table whose line is preserved by all simultaneous cubical spin turns is a
+    singlet, and conversely.
+- declaration: C19Bell.CommonTurn.unique_project
+  informal: Exactly one equivariant linear projection selects the invariant tables and fixes them pointwise.
+- declaration: C19Bell.Origin.verdict
+  informal: For unequal launch energies and a positive step, the alternating readout has the same singlet
+    ray before and after the update. The nonlinear cross term changes the matter sample but leaves its
+    alternating readout unchanged.
+- declaration: C19Bell.FixedPair.law
+  informal: For every pair of nonzero analyzer spinors the four normalized weights are nonnegative,
+    sum to one and have balanced marginals. Their signed correlation is the negative dot product of
+    the axes.
+- declaration: C19Bell.FixedPair.ceiling
+  informal: The absolute CHSH score for all such settings is at most twice the square root of two.
+- declaration: C19Bell.FixedPair.bell
+  informal: Fixed settings attain the negative extremal score for every positive step and every pair
+    of distinct shell energies. Every separated comparison misses at least one entry by at least half
+    the difference between the square root of two and one.
+- declaration: C19Bell.FixedPair.example_family
+  informal: An explicit family of launch momenta realizes the comparison at every positive step.
+tags:
+- mathematical-physics
+- spin
+- bell-inequalities
+msc:
+- 81P45
+- 81Q05

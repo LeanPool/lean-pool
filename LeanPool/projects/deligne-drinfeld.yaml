@@ -1,0 +1,49 @@
+slug: deligne-drinfeld
+title: The Deligne–Drinfeld conjecture
+summary: >-
+  The rational solutions of antisymmetry, the three-term equation and the four-strand pentagon
+  in the free Lie algebra on two generators form, under the Ihara bracket, a free Lie algebra
+  with one generator in each odd weight 3, 5, 7, and so on. The isomorphism is graded by
+  weight and extends continuously to the completions by weight.
+branch: algebra
+entry_module: LeanPool.DeligneDrinfeld
+authors:
+  - OpenAI
+source:
+  title: The Deligne–Drinfeld conjecture
+  url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/008.md
+  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Deligne-Drinfeld-conjecture-September-23-2026/paper.pdf
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+  project_path: lean/OAI/Algebra/Drinfeld
+  notes: >-
+    The port adapts the 21 upstream files from Lean 4.34.1 to Lean 4.36.0 with explicit Mathlib
+    imports and the module system. It drops the OAI namespace prefix and shares scalar-independent
+    proofs between the rational and real developments, including braid and category proofs in
+    BraidCore and SolutionCategories. It removes the unused braid models and the unused real
+    completion.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The openai/math README says that its manuscripts and proof artifacts were produced by an
+  unnamed internal OpenAI model.
+main_declarations:
+  - DeligneDrinfeld.main
+main_results:
+  - declaration: DeligneDrinfeld.main
+    informal: >-
+      There is a linear isomorphism from the free Lie algebra over the rationals with one
+      generator in each odd weight 3, 5, 7, ... onto the rational solutions of antisymmetry, the
+      three-term equation and the four-strand pentagon. It preserves weight, sends the bracket to
+      the Ihara bracket, and extends to a continuous isomorphism of the completions by weight.
+    source_ref: lean/ComparatorChallenges/DeligneDrinfeld.lean, main
+tags:
+  - grothendieck-teichmuller
+  - free-lie-algebras
+  - drinfeld-associator
+  - multiple-zeta-values
+msc:
+  - 17B01
+  - 17B70
+  - 11M32

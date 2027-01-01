@@ -396,53 +396,35 @@ private theorem zeroInd_measure_joint_zero_le {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The small-sublevel BK argument gives independence of the two zero-hit events
 under the published meeting, optimizer-localization, and joint-convergence estimates. -/
-theorem int_zero_hits_indep_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_int_nomeet_of_atom_lt_half : ∀
-          (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-          (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-          (_hatom : Adm F)
-          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-          ∃ C ξ : ℝ, 0 < C ∧ 0 < ξ ∧ ξ ≤ 1 / 6 ∧
-            (∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 →
-              scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ)) ∧
-            ∀ (h M a b d e u v : ℝ), 0 < h → 10 ≤ M →
-              ∀ (hab : a ≤ b) (hde : d ≤ e) (huv : u ≤ v), b < d →
-              ∀ ε : ℝ, 0 < ε → ∃ δ₀ : ℝ, 0 < δ₀ ∧
-                ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
-                ∀ (t γ : ℕ+ → ℝ), (∀ n, |t n| ≤ 1) → (∀ n, |γ n| ≤ 1) →
-                Filter.limsup
-                  (fun n => P (intNomeetMeet μ n (t n) (γ n) h ξ M δ a b d e u v hab hde huv))
-                  atTop ≤ ENNReal.ofReal ε)
-    (h_int_zero_soft_optimizer_error : ∀
-          (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-          (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : Adm F)
-          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-          (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
-          (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-          (K : ℝ) (_hK : 1 ≤ K)
-          (_hcmp : ∀ᶠ j in atTop,
-            envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-          (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
-          (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-            P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
-          (_hlim : Tendsto Ldisc atTop (𝓝 L))
-          (γ : ℝ) (_hγ : |γ| ≤ 1)
-          (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-            ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-          (M ξ : ℝ) (_hM : 10 ≤ M) (_hξ : 0 < ξ) (_hξ' : ξ ≤ 1 / 6)
-          (hnpos : ∀ j, 0 < n j)
-          (_hcutoff : Tendsto (fun j =>
+theorem int_zero_hits_indep_of_inputs {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_nomeet_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F) (_hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (_hμ : IsTimeConstant P μ), ∃ C ξ : ℝ, 0 < C ∧ 0 < ξ ∧ ξ ≤ 1 / 6 ∧
+    (∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 → scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ)) ∧ ∀
+    (h M a b d e u v : ℝ), 0 < h → 10 ≤ M → ∀ (hab : a ≤ b) (hde : d ≤ e) (huv : u ≤ v), b < d → ∀
+    ε : ℝ, 0 < ε → ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ (t γ : ℕ+ → ℝ), (∀ n, |t n| ≤ 1)
+    → (∀ n, |γ n| ≤ 1) → Filter.limsup
+    (fun n => P (intNomeetMeet μ n (t n) (γ n) h ξ M δ a b d e u v hab hde huv)) atTop ≤
+    ENNReal.ofReal ε) (h_int_zero_soft_optimizer_error : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (_hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop)
+    (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K)
+    (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+    (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace) (_hmap : ∀
+    j, (Ldisc j : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
+    (_hlim : Tendsto Ldisc atTop (𝓝 L)) (γ : ℝ) (_hγ : |γ| ≤ 1) (_hsupport : ∀ᵐ E
+    ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (M ξ : ℝ)
+    (_hM : 10 ≤ M) (_hξ : 0 < ξ) (_hξ' : ξ ≤ 1 / 6) (hnpos : ∀ j, 0 < n j)
+    (_hcutoff : Tendsto (fun j =>
             (intNomeetCutoff (⟨n j, hnpos j⟩ : ℕ+) ξ : ℝ) / scaleR μ (n j) (t j) ^ 2)
             atTop atTop)
           (I Y : Set ℝ) (_hI : IsCompact I) (_hY : IsCompact Y)
           (hneI : I.Nonempty) (hneY : Y.Nonempty) (positive : Bool)
           (g : ℝ) (_hg : 0 < g) (ε : ℝ) (_hε : 0 < ε),
-          ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
-            Filter.limsup (fun j =>
+          ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → Filter.limsup (fun j =>
               let m : ℕ+ := ⟨n j, hnpos j⟩
               let q := scaleR μ (n j) (t j)
               let w := q ^ 2
@@ -459,34 +441,24 @@ theorem int_zero_hits_indep_of_inputs
                     p.IsPath ∧ IsStripWalk 0 N p ∧
                     (intSoftPathCost μ (t j) b q w M e (hq j) hw N I Y hneI hneY ω p : EReal) = f)})
               atTop ≤ ENNReal.ofReal ε)
-    (h_int_zero_soft_samples_converge : ∀
-          (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-          (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : Adm F)
-          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-          (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
-          (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-          (K : ℝ) (_hK : 1 ≤ K)
-          (_hcmp : ∀ᶠ j in atTop,
-            envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-          (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
-          (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-            P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
-          (_hlim : Tendsto Ldisc atTop (𝓝 L))
-          (γ : ℝ) (_hγ : |γ| ≤ 1)
-          (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-            ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-          (M ξ : ℝ) (_hM : 10 ≤ M) (_hξ : 0 < ξ) (_hξ' : ξ ≤ 1 / 6)
-          (hnpos : ∀ j, 0 < n j)
-          (_hcutoff : Tendsto (fun j =>
+    (h_int_zero_soft_samples_converge : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
+        (_hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop)
+        (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K)
+        (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+        (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace) (_hmap :
+        ∀ j, (Ldisc j : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
+        (_hlim : Tendsto Ldisc atTop (𝓝 L)) (γ : ℝ) (_hγ : |γ| ≤ 1) (_hsupport : ∀ᵐ E
+        ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (M ξ : ℝ)
+        (_hM : 10 ≤ M) (_hξ : 0 < ξ) (_hξ' : ξ ≤ 1 / 6) (hnpos : ∀ j, 0 < n j)
+        (_hcutoff : Tendsto (fun j =>
             (intNomeetCutoff (⟨n j, hnpos j⟩ : ℕ+) ξ : ℝ) / scaleR μ (n j) (t j) ^ 2)
             atTop atTop)
           (I J Y : Set ℝ) (_hI : IsCompact I) (_hJ : IsCompact J) (_hY : IsCompact Y)
           (hneI : I.Nonempty) (hneJ : J.Nonempty) (hneY : Y.Nonempty),
           ∃ (V : ProbabilityMeasure (EReal × EReal)) (Vdisc : ℕ → ProbabilityMeasure (EReal ×
-          EReal)),
-            (V : Measure (EReal × EReal)) = (L : Measure intEpiSpace).map
+          EReal)), (V : Measure (EReal × EReal)) = (L : Measure intEpiSpace).map
               (fun E => (intZeroSoftValue E I Y hneI hneY γ M, intZeroSoftValue E J Y hneJ hneY γ
               M)) ∧
             (∀ j, (Vdisc j : Measure (EReal × EReal)) = P.map (fun ω =>
@@ -500,8 +472,7 @@ theorem int_zero_hits_indep_of_inputs
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
     (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-    (hcmp : ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+    (hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
     (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
       P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
@@ -573,16 +544,13 @@ theorem int_zero_hits_indep_of_inputs
   have hr₆ : 0 < r / 6 := by positivity
   have hgap : 0 < c - b := sub_pos.mpr hbc
   obtain ⟨δm, hδm, hm⟩ := hmeet 1 M a b c d e f zero_lt_one hM hab hcd hef hbc (r / 6) hr₆
-  obtain ⟨δx, hδx, hox⟩ :=
-    h_int_zero_soft_optimizer_error F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp
-      L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff I Y hI hY hi hy
-      true (c - b) hgap (r / 6) hr₆
-  obtain ⟨δy, hδy, hoy⟩ :=
-    h_int_zero_soft_optimizer_error F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp
-      L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff J Y hJ hY hj hy
-      false (c - b) hgap (r / 6) hr₆
-  obtain ⟨δ, hδ, hδlt, hV₁, hV₂⟩ :=
-    zeroInd_pos_continuity_level V
+  obtain ⟨δx, hδx, hox⟩ := h_int_zero_soft_optimizer_error F hexp hatom P hP μ hμ n t hn ht hq K
+    hK hcmp L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff I Y hI hY hi hy true
+    (c - b) hgap (r / 6) hr₆
+  obtain ⟨δy, hδy, hoy⟩ := h_int_zero_soft_optimizer_error F hexp hatom P hP μ hμ n t hn ht hq K
+    hK hcmp L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff J Y hJ hY hj hy false
+    (c - b) hgap (r / 6) hr₆
+  obtain ⟨δ, hδ, hδlt, hV₁, hV₂⟩ := zeroInd_pos_continuity_level V
       (lt_min hr (lt_min hδm (lt_min hδx hδy)) : 0 < min r (min δm (min δx δy)))
   have hδr := hδlt.le.trans (min_le_left _ _)
   have hδm' := (hδlt.le.trans (min_le_right _ _)).trans (min_le_left _ _)

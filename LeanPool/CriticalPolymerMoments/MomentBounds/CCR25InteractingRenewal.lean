@@ -82,22 +82,22 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
     (∑ y ∈ (Fintype.piFinset T).filter (fun y => y a = y b),
         ∏ i : Fin h, g i (y i)) =
       ∏ i : {j : Fin h // j ≠ b},
-        ∑ v ∈ T i.1, (if i = ⟨a, hab⟩ then g a v * g b v else g i.1 v) := by
+        ∑ v ∈ T i.val, (if i = ⟨a, hab⟩ then g a v * g b v else g i.val v) := by
   classical
   let E := {i : Fin h // i ≠ b}
   let ea : E := ⟨a, hab⟩
-  let D : Finset (E → Site) := Fintype.piFinset fun i => T i.1
+  let D : Finset (E → Site) := Fintype.piFinset fun i => T i.val
   let S : Finset (Fin h → Site) :=
     (Fintype.piFinset T).filter (fun y => y a = y b)
-  let drop : (Fin h → Site) → E → Site := fun y i => y i.1
+  let drop : (Fin h → Site) → E → Site := fun y i => y i.val
   let fill : (E → Site) → Fin h → Site := fun u j =>
     if hj : j = b then u ea else u ⟨j, hj⟩
   let f : E → Site → ℝ := fun i v =>
-    if i = ea then g a v * g b v else g i.1 v
+    if i = ea then g a v * g b v else g i.val v
   have hdrop_mem (y : Fin h → Site) (hy : y ∈ S) : drop y ∈ D := by
     apply Fintype.mem_piFinset.mpr
     intro i
-    exact Fintype.mem_piFinset.mp (Finset.mem_filter.mp hy).1 i.1
+    exact Fintype.mem_piFinset.mp (Finset.mem_filter.mp hy).1 i.val
   have hfill_mem (u : E → Site) (hu : u ∈ D) : fill u ∈ S := by
     apply Finset.mem_filter.mpr
     refine ⟨Fintype.mem_piFinset.mpr ?_, ?_⟩
@@ -117,7 +117,7 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
     · simp [fill, drop, hj]
   have hdrop_fill (u : E → Site) : drop (fill u) = u := by
     funext i
-    simp [drop, fill, i.2]
+    simp [drop, fill, i.property]
   have hprod_fill (u : E → Site) :
       (∏ i : Fin h, g i (fill u i)) =
         ∏ i : E, f i (u i) := by
@@ -134,7 +134,7 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
         (fun i => g i (fill u i)) hamem
     have hindex :
         (∏ i ∈ (Finset.univ.erase b).erase a, g i (fill u i)) =
-          ∏ i ∈ Finset.univ.erase ea, g i.1 (u i) := by
+          ∏ i ∈ Finset.univ.erase ea, g i.val (u i) := by
       apply Finset.prod_bij (fun i hi => ⟨i, by
         have hi' : i ≠ a ∧ i ≠ b := by simpa using hi
         exact hi'.2⟩)
@@ -150,12 +150,12 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
         exact congrArg Subtype.val hij
       · intro j hj
         have hje : j ≠ ea := (Finset.mem_erase.mp hj).1
-        have hjb : j.1 ≠ b := j.2
-        have hja : j.1 ≠ a := by
+        have hjb : j.val ≠ b := j.property
+        have hja : j.val ≠ a := by
           intro heq
           apply hje
           exact Subtype.ext heq
-        refine ⟨j.1, ?_, ?_⟩
+        refine ⟨j.val, ?_, ?_⟩
         · simp only [Finset.mem_erase, Finset.mem_univ]
           exact ⟨hja, hjb, trivial⟩
         · apply Subtype.ext
@@ -171,7 +171,7 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
       exact Finset.prod_erase_mul Finset.univ (fun i => f i (u i))
         (Finset.mem_univ ea)
     have hrest : (∏ i ∈ Finset.univ.erase ea, f i (u i)) =
-        ∏ i ∈ Finset.univ.erase ea, g i.1 (u i) := by
+        ∏ i ∈ Finset.univ.erase ea, g i.val (u i) := by
       apply Finset.prod_congr rfl
       intro i hi
       have hie : i ≠ ea := (Finset.mem_erase.mp hi).1
@@ -204,20 +204,20 @@ private theorem sum_pairFilter_prod {h : ℕ} (a b : Fin h) (hab : a ≠ b)
       ∏ i : Fin h, g i (y i)) = ∑ y ∈ S, ∏ i : Fin h, g i (y i) by rfl,
     hsum_image]
   simpa [D, f] using
-    (Finset.prod_univ_sum (fun i : E => T i.1)
-      (fun i v => if i = ea then g a v * g b v else g i.1 v)).symm
+    (Finset.prod_univ_sum (fun i : E => T i.val)
+      (fun i v => if i = ea then g a v * g b v else g i.val v)).symm
 
 private theorem otherBlocksFreeKernel_eq_reducedProduct {h : ℕ}
     (I : ReplicaPartition h) (a b : Fin h) (hrel : I.r a b)
     (m : ℕ) (z y : LatticeConfiguration h) :
     otherBlocksFreeKernel I a m z y =
       ∏ i : {j : Fin h // j ≠ b},
-        if i.1 ∈ (replicaBlockRepresentatives I).filter (fun c => ¬ I.r c a)
-        then Critical2DKPZ.srwKernel m (y i.1 - z i.1) else 1 := by
+        if i.val ∈ (replicaBlockRepresentatives I).filter (fun c => ¬ I.r c a)
+        then Critical2DKPZ.srwKernel m (y i.val - z i.val) else 1 := by
   classical
   let E := {j : Fin h // j ≠ b}
   let R := (replicaBlockRepresentatives I).filter (fun c => ¬ I.r c a)
-  let P : Finset E := Finset.univ.filter (fun i => i.1 ∈ R)
+  let P : Finset E := Finset.univ.filter (fun i => i.val ∈ R)
   have hbrel : I.r b a := I.symm' hrel
   have hRnotb : ∀ c ∈ R, c ≠ b := by
     intro c hc hcb
@@ -225,28 +225,28 @@ private theorem otherBlocksFreeKernel_eq_reducedProduct {h : ℕ}
     exact (Finset.mem_filter.mp hc).2 hbrel
   have hbij :
       (∏ c ∈ R, Critical2DKPZ.srwKernel m (y c - z c)) =
-        ∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.1 - z i.1) := by
+        ∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.val - z i.val) := by
     apply Finset.prod_bij (fun c hc => ⟨c, hRnotb c hc⟩)
     · intro c hc
       simpa [P] using hc
     · intro c hc d hd hcd
       exact congrArg Subtype.val hcd
     · intro i hi
-      have hir : i.1 ∈ R := (Finset.mem_filter.mp hi).2
-      refine ⟨i.1, hir, ?_⟩
+      have hir : i.val ∈ R := (Finset.mem_filter.mp hi).2
+      refine ⟨i.val, hir, ?_⟩
       apply Subtype.ext
       rfl
     · intro c hc
       rfl
   have hfilter :
-      (∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.1 - z i.1)) =
-        ∏ i : E, if i.1 ∈ R then Critical2DKPZ.srwKernel m (y i.1 - z i.1) else 1 := by
+      (∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.val - z i.val)) =
+        ∏ i : E, if i.val ∈ R then Critical2DKPZ.srwKernel m (y i.val - z i.val) else 1 := by
     simp [P, Finset.prod_filter]
   calc
     otherBlocksFreeKernel I a m z y =
         ∏ c ∈ R, Critical2DKPZ.srwKernel m (y c - z c) := rfl
-    _ = ∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.1 - z i.1) := hbij
-    _ = ∏ i : E, if i.1 ∈ R then Critical2DKPZ.srwKernel m (y i.1 - z i.1) else 1 := hfilter
+    _ = ∏ i ∈ P, Critical2DKPZ.srwKernel m (y i.val - z i.val) := hbij
+    _ = ∏ i : E, if i.val ∈ R then Critical2DKPZ.srwKernel m (y i.val - z i.val) else 1 := hfilter
     _ = _ := by simp [E, R]
 
 
@@ -335,38 +335,38 @@ private theorem spatialRenewal_kernelStep_le_coord
   by_cases hie : i = ea
   · subst i
     simpa [ea, haR] using hsum_special
-  · have hia : i.1 ≠ a := by
+  · have hia : i.val ≠ a := by
       intro hia
       apply hie
       exact Subtype.ext hia
-    by_cases hiR : i.1 ∈ R
-    · have hG (v : Site) : G i.1 v =
-          Critical2DKPZ.srwKernel r (x i.1 - v) *
-            Critical2DKPZ.srwKernel k (v - z i.1) := by
+    by_cases hiR : i.val ∈ R
+    · have hG (v : Site) : G i.val v =
+          Critical2DKPZ.srwKernel r (x i.val - v) *
+            Critical2DKPZ.srwKernel k (v - z i.val) := by
         simp [G, hia, hiR]
-      have hconv : (∑ v ∈ T i.1, G i.1 v) =
-          Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) := by
+      have hconv : (∑ v ∈ T i.val, G i.val v) =
+          Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) := by
         calc
-          _ = ∑ v ∈ T i.1,
-              Critical2DKPZ.srwKernel k (v - z i.1) *
-                Critical2DKPZ.srwKernel r (x i.1 - v) := by
+          _ = ∑ v ∈ T i.val,
+              Critical2DKPZ.srwKernel k (v - z i.val) *
+                Critical2DKPZ.srwKernel r (x i.val - v) := by
                   apply Finset.sum_congr rfl
                   intro v hv
                   rw [hG]
                   ring
           _ = _ := sum_srwKernel_mul_endpoints_eq_convolution k r
-            (z i.1) (x i.1)
+            (z i.val) (x i.val)
       simpa [hie, hiR] using hconv
-    · have hG (v : Site) : G i.1 v =
-          Critical2DKPZ.srwKernel r (x i.1 - v) := by
+    · have hG (v : Site) : G i.val v =
+          Critical2DKPZ.srwKernel r (x i.val - v) := by
         simp [G, hia, hiR]
-      have hmass : (∑ v ∈ T i.1, G i.1 v) = 1 := by
+      have hmass : (∑ v ∈ T i.val, G i.val v) = 1 := by
         calc
-          _ = ∑ v ∈ T i.1, Critical2DKPZ.srwKernel r (x i.1 - v) := by
+          _ = ∑ v ∈ T i.val, Critical2DKPZ.srwKernel r (x i.val - v) := by
                 apply Finset.sum_congr rfl
                 intro v hv
                 rw [hG]
-          _ = 1 := srwKernel_sum_endpoints_reverse r (x i.1)
+          _ = 1 := srwKernel_sum_endpoints_reverse r (x i.val)
       simpa [hie, hiR] using hmass
 
 private theorem spatialRenewal_kernelStep_le_coord_prod
@@ -401,7 +401,7 @@ private theorem spatialRenewal_kernelStep_le_coord_prod
   intro T R G E ea M haR hcoord
   classical
   have hRproduct : (∏ i : E,
-      if i.1 ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1) =
+      if i.val ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1) =
       otherBlocksFreeKernel I a (k + r) z x := by
     exact (otherBlocksFreeKernel_eq_reducedProduct I a b hrel (k + r) z x).symm
   have hMproduct : (∏ i : E, if i = ea then M else 1) = M := by
@@ -418,29 +418,29 @@ private theorem spatialRenewal_kernelStep_le_coord_prod
               (fun i : E => if i = ea then M else 1) (Finset.mem_univ ea)
       _ = M := by rw [hrest]; simp
   have hpoint (i : E) :
-      (if i = ea then M else if i.1 ∈ R then
-          Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1) =
+      (if i = ea then M else if i.val ∈ R then
+          Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1) =
         (if i = ea then M else 1) *
-          (if i.1 ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1) := by
+          (if i.val ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1) := by
     by_cases hie : i = ea
     · subst i
       simp [ea, haR]
     · simp [hie]
   calc
     _ = ∏ i : E, if i = ea then M else
-        if i.1 ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1 := by
+        if i.val ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1 := by
           apply Finset.prod_congr rfl
           intro i hi
           exact hcoord i
     _ = ∏ i : E,
         ((if i = ea then M else 1) *
-          (if i.1 ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1)) := by
+          (if i.val ∈ R then Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1)) := by
             apply Finset.prod_congr rfl
             intro i hi
             exact hpoint i
     _ = (∏ i : E, if i = ea then M else 1) *
-        (∏ i : E, if i.1 ∈ R then
-          Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1) :=
+        (∏ i : E, if i.val ∈ R then
+          Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1) :=
             Finset.prod_mul_distrib
     _ = M * otherBlocksFreeKernel I a (k + r) z x := by rw [hMproduct, hRproduct]
 
@@ -555,8 +555,8 @@ private theorem spatialRenewal_kernelStep_le {h : ℕ} (I : ReplicaPartition h)
     · simp [G, hia]
   have hGsum :
       (∑ y ∈ S.filter (fun y => y a = y b), B y * Q y) =
-        ∏ i : E, ∑ v ∈ T i.1,
-          if i = ea then G a v * G b v else G i.1 v := by
+        ∏ i : E, ∑ v ∈ T i.val,
+          if i = ea then G a v * G b v else G i.val v := by
     calc
       _ = ∑ y ∈ S.filter (fun y => y a = y b), ∏ i : Fin h, G i (y i) := by
         apply Finset.sum_congr rfl
@@ -606,21 +606,21 @@ private theorem spatialRenewal_kernelStep_le {h : ℕ} (I : ReplicaPartition h)
               exact hterm v
       _ = M := hfinite
   have hcoord (i : E) :
-      (∑ v ∈ T i.1, if i = ea then G a v * G b v else G i.1 v) =
-        if i = ea then M else if i.1 ∈ R then
-          Critical2DKPZ.srwKernel (k + r) (x i.1 - z i.1) else 1 :=
+      (∑ v ∈ T i.val, if i = ea then G a v * G b v else G i.val v) =
+        if i = ea then M else if i.val ∈ R then
+          Critical2DKPZ.srwKernel (k + r) (x i.val - z i.val) else 1 :=
      spatialRenewal_kernelStep_le_coord h I a b hab σ2 k r z x haR hsum_special i
   have hcoord_prod :
-      (∏ i : E, ∑ v ∈ T i.1,
-        if i = ea then G a v * G b v else G i.1 v) =
+      (∏ i : E, ∑ v ∈ T i.val,
+        if i = ea then G a v * G b v else G i.val v) =
         M * otherBlocksFreeKernel I a (k + r) z x :=
      spatialRenewal_kernelStep_le_coord_prod h I a b hab hrel σ2 k r z x haR hcoord
   calc
     _ = ∑' y : LatticeConfiguration h, F y := rfl
     _ ≤ ∑ y ∈ S, H y := hsum_le.trans_eq (tsum_eq_sum hHzero)
     _ = ∑ y ∈ S.filter (fun y => y a = y b), B y * Q y := hsum_filter
-    _ = ∏ i : E, ∑ v ∈ T i.1,
-          if i = ea then G a v * G b v else G i.1 v := hGsum
+    _ = ∏ i : E, ∑ v ∈ T i.val,
+          if i = ea then G a v * G b v else G i.val v := hGsum
     _ = M * otherBlocksFreeKernel I a (k + r) z x := hcoord_prod
 
 

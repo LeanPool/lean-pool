@@ -57,7 +57,7 @@ theorem invsG0_invol : ∀ τ ∈ invsG0, IsInvol2 τ := by decide +kernel
 def onePIG0 : List (Contraction 0 2 kindsGggg) :=
   []
 
-theorem onePIG0_tau : ∀ D ∈ onePIG0, D.1.2 ∈ invsG0 := by decide +kernel
+theorem onePIG0_tau : ∀ D ∈ onePIG0, D.val.2 ∈ invsG0 := by decide +kernel
 
 theorem classifyG0 : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGggg),
     ∀ C ∈ withSigma2 invsG0 invsG0_invol σ, IsOnePI C ↔ ∃ D ∈ onePIG0, D = C := by
@@ -175,7 +175,7 @@ def onePIG1 : List (Contraction 0 2 kindsGggg) :=
          (.inl 1, .inr (psK kindsGggg 3 0)),
          (.inr (psK kindsGggg 1 0), .inr (psK kindsGggg 2 0))]), by decide +kernel⟩]
 
-theorem onePIG1_tau : ∀ D ∈ onePIG1, D.1.2 ∈ invsG1 := by decide +kernel
+theorem onePIG1_tau : ∀ D ∈ onePIG1, D.val.2 ∈ invsG1 := by decide +kernel
 
 theorem classifyG1 : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGggg),
     ∀ C ∈ withSigma2 invsG1 invsG1_invol σ, IsOnePI C ↔ ∃ D ∈ onePIG1, D = C := by
@@ -293,7 +293,7 @@ def onePIG2 : List (Contraction 0 2 kindsGggg) :=
          (.inl 1, .inr (psK kindsGggg 3 0)),
          (.inr (psK kindsGggg 0 0), .inr (psK kindsGggg 2 0))]), by decide +kernel⟩]
 
-theorem onePIG2_tau : ∀ D ∈ onePIG2, D.1.2 ∈ invsG2 := by decide +kernel
+theorem onePIG2_tau : ∀ D ∈ onePIG2, D.val.2 ∈ invsG2 := by decide +kernel
 
 theorem classifyG2 : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGggg),
     ∀ C ∈ withSigma2 invsG2 invsG2_invol σ, IsOnePI C ↔ ∃ D ∈ onePIG2, D = C := by
@@ -411,7 +411,7 @@ def onePIG3 : List (Contraction 0 2 kindsGggg) :=
          (.inl 1, .inr (psK kindsGggg 3 0)),
          (.inr (psK kindsGggg 0 0), .inr (psK kindsGggg 1 0))]), by decide +kernel⟩]
 
-theorem onePIG3_tau : ∀ D ∈ onePIG3, D.1.2 ∈ invsG3 := by decide +kernel
+theorem onePIG3_tau : ∀ D ∈ onePIG3, D.val.2 ∈ invsG3 := by decide +kernel
 
 theorem classifyG3 : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGggg),
     ∀ C ∈ withSigma2 invsG3 invsG3_invol σ, IsOnePI C ↔ ∃ D ∈ onePIG3, D = C := by
@@ -529,7 +529,7 @@ def onePIG4 : List (Contraction 0 2 kindsGggg) :=
          (.inl 1, .inr (psK kindsGggg 2 0)),
          (.inr (psK kindsGggg 0 0), .inr (psK kindsGggg 1 0))]), by decide +kernel⟩]
 
-theorem onePIG4_tau : ∀ D ∈ onePIG4, D.1.2 ∈ invsG4 := by decide +kernel
+theorem onePIG4_tau : ∀ D ∈ onePIG4, D.val.2 ∈ invsG4 := by decide +kernel
 
 theorem classifyG4 : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGggg),
     ∀ C ∈ withSigma2 invsG4 invsG4_invol σ, IsOnePI C ↔ ∃ D ∈ onePIG4, D = C := by
@@ -553,15 +553,15 @@ theorem invsG_complete (τ : Equiv.Perm (Fin 2 ⊕ Wick.PhotonSlot kindsGggg)) (
 
 theorem mem_withSigma2_of_mem {N : ℕ} {κ : Fin N → Wick.VertexKind}
     {invs : List (Equiv.Perm (Fin 2 ⊕ Wick.PhotonSlot κ))} (hinv : ∀ τ ∈ invs, IsInvol2 τ)
-    (C : Contraction 0 2 κ) (h : C.1.2 ∈ invs) : C ∈ withSigma2 invs hinv C.1.1 :=
-  List.mem_map.mpr ⟨⟨C.1.2, h⟩, List.mem_attach _ _, rfl⟩
+    (C : Contraction 0 2 κ) (h : C.val.2 ∈ invs) : C ∈ withSigma2 invs hinv C.val.1 :=
+  List.mem_map.mpr ⟨⟨C.val.2, h⟩, List.mem_attach _ _, rfl⟩
 
 /-- A two-photon contraction of `gggg` is 1PI iff it is one of the 72 listed. -/
 theorem isOnePI2_iff_gggg (C : Contraction 0 2 kindsGggg) : IsOnePI C ↔ C ∈ onePITwoGggg := by
   simp only [onePITwoGggg, List.mem_append]
   constructor
   · intro hC
-    rcases invsG_complete C.1.2 C.2 with h | h | h | h | h
+    rcases invsG_complete C.val.2 C.property with h | h | h | h | h
     · obtain ⟨D, hD, rfl⟩ := (classifyG0 _ C (mem_withSigma2_of_mem _ C h)).mp hC
       tauto
     · obtain ⟨D, hD, rfl⟩ := (classifyG1 _ C (mem_withSigma2_of_mem _ C h)).mp hC

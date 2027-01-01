@@ -40,10 +40,10 @@ variable {κ : Type*} [Field κ] {g : κ[X]}
 /-- The ideal `∏ₚ m_p^{n(p)}` of the coordinate ring attached to a multiplicity function
 `n` on the affine points: the ideal of the effective divisor with multiplicities `n`. -/
 noncomputable def pointIdealProd (n : AffinePair g → ℕ) : Ideal (HypRing κ g) :=
-  ∏ᶠ p : AffinePair g, pointIdeal g p.1.1 p.1.2 ^ n p
+  ∏ᶠ p : AffinePair g, pointIdeal g p.val.1 p.val.2 ^ n p
 
 theorem mulSupport_pointIdeal_pow_subset (n : AffinePair g → ℕ) :
-    (Function.mulSupport fun p : AffinePair g ↦ pointIdeal g p.1.1 p.1.2 ^ n p)
+    (Function.mulSupport fun p : AffinePair g ↦ pointIdeal g p.val.1 p.val.2 ^ n p)
       ⊆ Function.support n := fun p hp ↦
   Function.mem_support.mpr fun h0 ↦
     Function.mem_mulSupport.mp hp (by rw [h0, pow_zero])
@@ -59,7 +59,7 @@ theorem pointIdealProd_add {n m : AffinePair g → ℕ} (hn : (Function.support 
 /-- A multiplicity function concentrated at one point gives a power of its point ideal. -/
 theorem pointIdealProd_eq_pow (p₀ : AffinePair g) {n : AffinePair g → ℕ}
     (hn : ∀ p ≠ p₀, n p = 0) :
-    pointIdealProd n = pointIdeal g p₀.1.1 p₀.1.2 ^ n p₀ :=
+    pointIdealProd n = pointIdeal g p₀.val.1 p₀.val.2 ^ n p₀ :=
   finprod_eq_single _ p₀ fun p hp ↦ by rw [hn p hp, pow_zero]
 
 /-- The zero multiplicity function gives the unit ideal. -/
@@ -72,10 +72,10 @@ theorem pointIdealProd_ne_zero [Fact (Odd g.natDegree)] (n : AffinePair g → �
     pointIdealProd n ≠ 0 := by
   rw [pointIdealProd]
   by_cases hfin : (Function.mulSupport
-      fun p : AffinePair g ↦ pointIdeal g p.1.1 p.1.2 ^ n p).Finite
+      fun p : AffinePair g ↦ pointIdeal g p.val.1 p.val.2 ^ n p).Finite
   · rw [finprod_eq_prod _ hfin]
     exact Finset.prod_ne_zero_iff.mpr fun p _ ↦ pow_ne_zero _
-      (pointIdeal_ne_zero g p.1.1 p.1.2)
+      (pointIdeal_ne_zero g p.val.1 p.val.2)
   · rw [finprod_of_infinite_mulSupport hfin]
     exact one_ne_zero
 
@@ -84,11 +84,11 @@ variable [IsAlgClosed κ] [NeZero (2 : κ)] [Fact (Odd g.natDegree)] [Fact (Squa
 /-- Over an algebraically closed field, the affine points biject with the height-one primes
 of the coordinate ring (Nullstellensatz + the point ideal determines the point). -/
 theorem bijective_pointSpectrum :
-    Function.Bijective fun p : AffinePair g ↦ pointSpectrum (f := g) p.2 := by
+    Function.Bijective fun p : AffinePair g ↦ pointSpectrum (f := g) p.property := by
   constructor
   · intro p q hpq
     have h := congrArg IsDedekindDomain.HeightOneSpectrum.asIdeal hpq
-    obtain ⟨h1, h2⟩ := (pointIdeal_eq_pointIdeal_iff p.2).mp h
+    obtain ⟨h1, h2⟩ := (pointIdeal_eq_pointIdeal_iff p.property).mp h
     exact Subtype.ext (Prod.ext h1 h2)
   · intro v
     obtain ⟨x₀, y₀, h, hv⟩ := exists_pointIdeal_eq_of_isPrime v.isPrime v.ne_bot
@@ -98,11 +98,12 @@ theorem bijective_pointSpectrum :
 an algebraically closed field, `(z) = ∏ₚ m_p^{emult(m_p, (z))}`. -/
 theorem pointIdealProd_span {z : HypRing κ g} (hz : z ≠ 0) :
     pointIdealProd (fun p : AffinePair g ↦
-        (emultiplicity (pointIdeal g p.1.1 p.1.2) (Ideal.span {z})).toNat)
+        (emultiplicity (pointIdeal g p.val.1 p.val.2) (Ideal.span {z})).toNat)
       = Ideal.span {z} := by
   rw [pointIdealProd]
   conv_rhs => rw [span_singleton_eq_finprod_heightOneSpectrum hz,
-    ← finprod_comp (fun p : AffinePair g ↦ pointSpectrum (f := g) p.2) bijective_pointSpectrum]
+    ← finprod_comp (fun p : AffinePair g ↦ pointSpectrum (f :=
+        g) p.property) bijective_pointSpectrum]
   exact finprod_congr fun p ↦ rfl
 
 end ChabautyColeman

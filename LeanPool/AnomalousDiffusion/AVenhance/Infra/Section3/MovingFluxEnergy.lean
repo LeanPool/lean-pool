@@ -40,13 +40,13 @@ theorem MovingFluxEnergy.xi_mem_Icc {β : ℝ} (I : Ingredients β) (t : ℝ) :
 unity. -/
 theorem xiMK_odd_partition {β : ℝ} (I : Ingredients β) {m : ℕ}
     (_hm : 1 ≤ m) (t : ℝ) :
-    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t = 1 := by
+    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t = 1 := by
   have hτ : 0 < tau β I.Λ m := I.tau_pos' m
   have hsum := I.xi_partition (t / tau β I.Λ m)
-  have hfun : (fun k : {k : ℤ // Odd k} => I.xiMK m k.1 t) =
-      fun k => I.xi (t / tau β I.Λ m - (k.1 : ℝ)) := by
+  have hfun : (fun k : {k : ℤ // Odd k} => I.xiMK m k.val t) =
+      fun k => I.xi (t / tau β I.Λ m - (k.val : ℝ)) := by
     funext k
-    change I.xi ((t - (k.1 : ℝ) * tau β I.Λ m) / tau β I.Λ m) = _
+    change I.xi ((t - (k.val : ℝ) * tau β I.Λ m) / tau β I.Λ m) = _
     congr 1
     field_simp [ne_of_gt hτ]
   rw [hfun]
@@ -61,8 +61,8 @@ theorem xiMK_mem_Icc {β : ℝ} (I : Ingredients β) {m : ℕ}
 
 theorem xiMK_odd_support_finite {β : ℝ} (I : Ingredients β) {m : ℕ}
     (hm : 1 ≤ m) (t : ℝ) :
-    {k : {k : ℤ // Odd k} | I.xiMK m k.1 t ≠ 0}.Finite := by
-  apply Set.Finite.preimage (f := fun k : {k : ℤ // Odd k} => k.1)
+    {k : {k : ℤ // Odd k} | I.xiMK m k.val t ≠ 0}.Finite := by
+  apply Set.Finite.preimage (f := fun k : {k : ℤ // Odd k} => k.val)
     (s := {j : ℤ | I.xiMK m j t ≠ 0})
   · intro k _ l _ h
     exact Subtype.ext h
@@ -71,8 +71,8 @@ theorem xiMK_odd_support_finite {β : ℝ} (I : Ingredients β) {m : ℕ}
 /-- The squared transition weights have total mass at most one. -/
 theorem xiMK_odd_sq_tsum_le_one {β : ℝ} (I : Ingredients β) {m : ℕ}
     (hm : 1 ≤ m) (t : ℝ) :
-    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t ^ 2 ≤ 1 := by
-  let ξ : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.1 t
+    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t ^ 2 ≤ 1 := by
+  let ξ : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.val t
   have hfinite : {k : {k : ℤ // Odd k} | ξ k ≠ 0}.Finite := by
     simpa [ξ] using xiMK_odd_support_finite I hm t
   have hsummable : Summable ξ := summable_of_hasFiniteSupport hfinite
@@ -84,7 +84,7 @@ theorem xiMK_odd_sq_tsum_le_one {β : ℝ} (I : Ingredients β) {m : ℕ}
     have hξ0 : ξ k = 0 := not_ne_iff.mp hξ
     simp [hξ0] at hk
   have hpoint (k : {k : ℤ // Odd k}) : ξ k ^ 2 ≤ ξ k := by
-    have hξ := xiMK_mem_Icc I hm k.1 t
+    have hξ := xiMK_mem_Icc I hm k.val t
     dsimp [ξ]
     nlinarith [mul_le_mul_of_nonneg_left hξ.2 hξ.1]
   have hsum := Summable.tsum_le_tsum hpoint hsquare hsummable
@@ -96,7 +96,7 @@ theorem xiMK_odd_sq_tsum_le_one {β : ℝ} (I : Ingredients β) {m : ℕ}
 def movingCutoffMemoryEnergy {β : ℝ} (I : Ingredients β)
     (κ : ℝ) (m : ℕ) (t : ℝ) : ℝ :=
   ∑' k : {k : ℤ // Odd k},
-    I.xiMK m k.1 t ^ 2 * I.corrTime κ m k.1 t ^ 2
+    I.xiMK m k.val t ^ 2 * I.corrTime κ m k.val t ^ 2
 
 /-- Trace of the nonnegative diagonal corrector-energy correction obtained by
 the source's active-shear gradient-square formula. -/
@@ -108,12 +108,12 @@ def movingCutoffEnergyTrace {β : ℝ} (I : Ingredients β)
 theorem MovingFluxEnergy.movingCutoffMemoryEnergy_summable {β : ℝ}
     (I : Ingredients β) {m : ℕ} (hm : 1 ≤ m) (κ : ℝ) (t : ℝ) :
     Summable (fun k : {k : ℤ // Odd k} =>
-      I.xiMK m k.1 t ^ 2 * I.corrTime κ m k.1 t ^ 2) := by
+      I.xiMK m k.val t ^ 2 * I.corrTime κ m k.val t ^ 2) := by
   apply summable_of_hasFiniteSupport
   apply (xiMK_odd_support_finite I hm t).subset
   intro k hk
   by_contra hxi
-  have hxi0 : I.xiMK m k.1 t = 0 := not_ne_iff.mp hxi
+  have hxi0 : I.xiMK m k.val t = 0 := not_ne_iff.mp hxi
   simp [hxi0] at hk
 
 /-- If no small forcing window is active, every memory mode is in its
@@ -122,7 +122,7 @@ of the one-mode relaxation error; the partition of unity sums these tails
 without an index-count loss. -/
 theorem movingCutoffMemoryEnergy_tail_bound {β : ℝ}
     (I : Ingredients β) {m : ℕ} (hm : 1 ≤ m) (κ : ℝ) (hκ : 0 < κ)
-    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.1 t = 0) :
+    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.val t = 0) :
     movingCutoffMemoryEnergy I κ m t ≤
       ((((I.Czeta + I.Chat) / tau β I.Λ m) /
         (4 * Real.pi ^ 2 * κ / epsilon β I.Λ m ^ 2) ^ 2) ^ 2) := by
@@ -137,58 +137,58 @@ theorem movingCutoffMemoryEnergy_tail_bound {β : ℝ}
     exact div_nonneg (add_nonneg (by linarith [I.one_le_Czeta])
       (by linarith [I.one_le_Chat])) hτ.le
   have hmemory (k : {k : ℤ // Odd k}) :
-      |I.corrTime κ m k.1 t| ≤ D / ρ ^ 2 := by
-    have herr := corrTime_forcingError_le I hm κ hκ k.1 t
+      |I.corrTime κ m k.val t| ≤ D / ρ ^ 2 := by
+    have herr := corrTime_forcingError_le I hm κ hκ k.val t
     have hscale :
         ((I.Czeta + I.Chat) / (4 * Real.pi ^ 2)) *
             (epsilon β I.Λ m ^ 2 / (κ * tau β I.Λ m)) = D / ρ := by
       dsimp [D, ρ]
       field_simp [ne_of_gt hκ, ne_of_gt hε, ne_of_gt hτ]
     rw [hforce k] at herr
-    have herr' : |ρ * I.corrTime κ m k.1 t| ≤ D / ρ := by
+    have herr' : |ρ * I.corrTime κ m k.val t| ≤ D / ρ := by
       rw [hscale] at herr
       simpa [ρ, abs_neg] using herr
     apply (le_div_iff₀ (sq_pos_of_pos hρ)).2
-    have hmul : ρ * |I.corrTime κ m k.1 t| ≤ D / ρ := by
+    have hmul : ρ * |I.corrTime κ m k.val t| ≤ D / ρ := by
       simpa [abs_mul, abs_of_pos hρ] using herr'
     calc
-      |I.corrTime κ m k.1 t| * ρ ^ 2 =
-          ρ * (ρ * |I.corrTime κ m k.1 t|) := by ring
+      |I.corrTime κ m k.val t| * ρ ^ 2 =
+          ρ * (ρ * |I.corrTime κ m k.val t|) := by ring
       _ ≤ ρ * (D / ρ) := mul_le_mul_of_nonneg_left hmul hρ.le
       _ = D := by field_simp
   have hweights := xiMK_odd_sq_tsum_le_one I hm t
   have hterms := MovingFluxEnergy.movingCutoffMemoryEnergy_summable I hm κ t
   have hmajorSummable : Summable (fun k : {k : ℤ // Odd k} =>
-      I.xiMK m k.1 t ^ 2 * (D / ρ ^ 2) ^ 2) := by
+      I.xiMK m k.val t ^ 2 * (D / ρ ^ 2) ^ 2) := by
     apply summable_of_hasFiniteSupport
     apply (xiMK_odd_support_finite I hm t).subset
     intro k hk
     by_contra hxi
-    have hxi0 : I.xiMK m k.1 t = 0 := not_ne_iff.mp hxi
+    have hxi0 : I.xiMK m k.val t = 0 := not_ne_iff.mp hxi
     simp [hxi0] at hk
   have hpoint (k : {k : ℤ // Odd k}) :
-      I.xiMK m k.1 t ^ 2 * I.corrTime κ m k.1 t ^ 2 ≤
-        I.xiMK m k.1 t ^ 2 * (D / ρ ^ 2) ^ 2 := by
-    have hξ : 0 ≤ I.xiMK m k.1 t ^ 2 := sq_nonneg _
-    have hmSq := (sq_le_sq₀ (abs_nonneg (I.corrTime κ m k.1 t))
+      I.xiMK m k.val t ^ 2 * I.corrTime κ m k.val t ^ 2 ≤
+        I.xiMK m k.val t ^ 2 * (D / ρ ^ 2) ^ 2 := by
+    have hξ : 0 ≤ I.xiMK m k.val t ^ 2 := sq_nonneg _
+    have hmSq := (sq_le_sq₀ (abs_nonneg (I.corrTime κ m k.val t))
       (div_nonneg hD (sq_nonneg ρ))).2 (hmemory k)
     calc
-      I.xiMK m k.1 t ^ 2 * I.corrTime κ m k.1 t ^ 2 =
-          I.xiMK m k.1 t ^ 2 * |I.corrTime κ m k.1 t| ^ 2 := by rw [sq_abs]
-      _ ≤ I.xiMK m k.1 t ^ 2 * (D / ρ ^ 2) ^ 2 :=
+      I.xiMK m k.val t ^ 2 * I.corrTime κ m k.val t ^ 2 =
+          I.xiMK m k.val t ^ 2 * |I.corrTime κ m k.val t| ^ 2 := by rw [sq_abs]
+      _ ≤ I.xiMK m k.val t ^ 2 * (D / ρ ^ 2) ^ 2 :=
         mul_le_mul_of_nonneg_left hmSq hξ
   have hsum := Summable.tsum_le_tsum hpoint hterms hmajorSummable
   rw [show (fun k : {k : ℤ // Odd k} =>
-      I.xiMK m k.1 t ^ 2 * (D / ρ ^ 2) ^ 2) =
-      fun k => (D / ρ ^ 2) ^ 2 * I.xiMK m k.1 t ^ 2 by
+      I.xiMK m k.val t ^ 2 * (D / ρ ^ 2) ^ 2) =
+      fun k => (D / ρ ^ 2) ^ 2 * I.xiMK m k.val t ^ 2 by
         funext k
         ring] at hsum
   rw [tsum_mul_left] at hsum
   dsimp [movingCutoffMemoryEnergy, D, ρ]
   calc
     (∑' k : {k : ℤ // Odd k},
-      I.xiMK m k.1 t ^ 2 * I.corrTime κ m k.1 t ^ 2) ≤
-        (D / ρ ^ 2) ^ 2 * ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t ^ 2 := hsum
+      I.xiMK m k.val t ^ 2 * I.corrTime κ m k.val t ^ 2) ≤
+        (D / ρ ^ 2) ^ 2 * ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t ^ 2 := hsum
     _ ≤ (D / ρ ^ 2) ^ 2 * 1 :=
       mul_le_mul_of_nonneg_left hweights (sq_nonneg _)
     _ = (D / ρ ^ 2) ^ 2 := by ring
@@ -199,7 +199,7 @@ corrector-energy trace is quadratically small.  Under the source condition
 `l.flux.to.energy`. -/
 theorem movingCutoffEnergyTrace_tail_bound {β : ℝ}
     (I : Ingredients β) {m : ℕ} (hm : 1 ≤ m) (κ : ℝ) (hκ : 0 < κ)
-    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.1 t = 0)
+    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.val t = 0)
     (hcondition : epsilon β I.Λ m ^ 2 ≤ κ * tau β I.Λ m / 2) :
     movingCutoffEnergyTrace I κ m t ≤
       ((I.Czeta + I.Chat) ^ 2 / (64 * Real.pi ^ 4)) *
@@ -261,7 +261,7 @@ are bounded by `C₀`. -/
 theorem movingCutoffEnergyTrace_tail_bound_uniform {β C₀ : ℝ}
     (I : Ingredients β) (hCz : I.Czeta ≤ C₀) (hCh : I.Chat ≤ C₀)
     {m : ℕ} (hm : 1 ≤ m) (κ : ℝ) (hκ : 0 < κ)
-    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.1 t = 0)
+    (t : ℝ) (hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.val t = 0)
     (hcondition : epsilon β I.Λ m ^ 2 ≤ κ * tau β I.Λ m / 2) :
     movingCutoffEnergyTrace I κ m t ≤
       (C₀ ^ 2 / (16 * Real.pi ^ 4)) *
@@ -307,13 +307,13 @@ theorem movingCutoffEnergyTrace_eq_active_mode {β : ℝ}
       8 * Real.pi ^ 4 * a β I.Λ m ^ 2 * κ *
         I.corrTime κ m k t ^ 2 := by
   have htail (l : {l : ℤ // Odd l}) (hne : l ≠ ⟨k, hk⟩) :
-      I.xiMK m l.1 t ^ 2 * I.corrTime κ m l.1 t ^ 2 = 0 := by
-    have hkl : l.1 ≠ k := by
+      I.xiMK m l.val t ^ 2 * I.corrTime κ m l.val t ^ 2 = 0 := by
+    have hkl : l.val ≠ k := by
       intro heq
       apply hne
       exact Subtype.ext heq
     have hzero := xiMK_eq_zero_of_zetaMK_ne_zero_of_odd_ne
-      I hm hk l.2 hkl t hzk
+      I hm hk l.property hkl t hzk
     simp [hzero]
   have hxi := xiMK_eq_one_of_zetaMK_ne_zero I hm k t hzk
   unfold movingCutoffEnergyTrace movingCutoffMemoryEnergy

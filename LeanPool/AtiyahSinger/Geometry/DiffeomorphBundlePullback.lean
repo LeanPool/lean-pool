@@ -55,9 +55,9 @@ def diffeomorphTop
   left_inv x := Subtype.ext (e.symm_apply_apply x.val)
   right_inv y := Subtype.ext (e.apply_symm_apply y.val)
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.contMDiff.comp contMDiff_subtype_val)
+    (e.contMDiff.comp contMDiff_subtypeVal)
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.symm.contMDiff.comp contMDiff_subtype_val)
+    (e.symm.contMDiff.comp contMDiff_subtypeVal)
 
 omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞
     N] in
@@ -85,7 +85,7 @@ theorem isSmoothBundleMap_diffeomorphPullback_top
       𝓘(ℝ, EuclideanSpace ℂ (Fin E.rank)) ∞
       (fun x : (⊤ : Opens M) ↦ (a.coordChangeL ℂ b x.val) (EuclideanSpace.single j 1))
       {x | x.val ∈ a.baseSet ∧ e.symm (e x.val) ∈ b.baseSet} := by
-    exact hcolumn.comp (contMDiff_subtype_val (U := (⊤ : Opens M))).contMDiffOn
+    exact hcolumn.comp (contMDiff_subtypeVal (U := (⊤ : Opens M))).contMDiffOn
       (fun x hx ↦ by
         change x.val ∈ a.baseSet ∧ e.symm (e x.val) ∈ b.baseSet at hx
         change x.val ∈ a.baseSet ∧ x.val ∈ b.baseSet

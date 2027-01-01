@@ -439,7 +439,7 @@ theorem airy_seam_unit_cell_tail
   let Z (w : C(ℝ, ℝ) × C(ℝ, ℝ)) : C(Set.Icc (0 : ℝ) 1, ℝ) :=
     ⟨fun u => C w ((j : ℝ) + u) / a, by
       have h₁ : Continuous fun u : Set.Icc (0 : ℝ) 1 => (j : ℝ) + (u : ℝ) :=
-        continuous_const.add continuous_subtype_val
+        continuous_const.add continuous_subtypeVal
       have h₂ : Continuous fun u : Set.Icc (0 : ℝ) 1 =>
           a ^ 2 * ((j : ℝ) + (u : ℝ)) / b ^ 2 :=
         (continuous_const.mul h₁).div_const _
@@ -491,7 +491,7 @@ theorem airy_seam_unit_cell_tail
       exact h
     · rintro ⟨u, h⟩
       rw [hGabs, lt_div_iff₀ ha] at h
-      exact ⟨(j : ℝ) + u, ⟨by linarith [u.2.1], by linarith [u.2.2]⟩, h⟩
+      exact ⟨(j : ℝ) + u, ⟨by linarith [u.property.1], by linarith [u.property.2]⟩, h⟩
   refine ⟨hevent ▸ measurableSet_lt measurable_const hG.norm, ?_⟩
   -- On the full-measure modulus event, the logarithmic factor is uniformly bounded.
   have hsup : ∀ᵐ w ∂(μ.prod μ), ‖G w‖ ≤ 2 * M w := by

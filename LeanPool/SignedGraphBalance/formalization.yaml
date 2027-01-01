@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Structural balance of signed graphs
+  description: Generalizes Harary's balance theorem to signed undirected graphs on
+    arbitrary vertex types, including graphs with self-loops. All closed walks
+    have positive sign product exactly when every edge is positive within a part
+    of a two-label partition and negative across parts. There is also a criterion
+    using simple cycles and positive self-loops. Balanced labelings differ by an
+    independent flip on each connected component.
+  authors:
+  - Takuya Nemoto
+  license: MIT
+classification:
+  msc2020:
+  - 05C22
+sources:
+- title: On the notion of balance of a signed graph
+  relationship: background
+  id: https://doi.org/10.1307/mmj/1028989917
+  authors:
+  - Frank Harary
+related_formalizations:
+- name: cpsbvbng26-dotcom/lean-all-papers
+  id: https://github.com/cpsbvbng26-dotcom/lean-all-papers/tree/078b8df12a93d07c38c15a04c83d1de4e530a8d8
+  relationship: adapts
+  note: 'Source revision recorded on import: 078b8df12a93d07c38c15a04c83d1de4e530a8d8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SignedGraphBalance.balancedIffPartition
+  - declaration: SignedGraphBalance.simpleCycleBalanced_and_selfLoopPos_iff_partition
+  - declaration: SignedGraphBalance.isBalancedPartition_iff_exists_componentwise_flip
+automation:
+  methods:
+  - method: other
+  notes: The upstream disclosure credits Muse (Meta) for the Lean formalization and Takuya Nemoto for design and review.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -470,8 +470,12 @@ theorem controller (hk : 2 ^ (k Δ) ≤ K) (hq : d + 1 ≤ K) :
     (h₁.restrict Prod.fst) (h₂.restrict Prod.fst)
   have hs : Snapshot.sweepTable Y ∈ L := Or.inr (Finset.mem_insert_of_mem (Finset.mem_insert_self
     ..))
-  refine run.comp (Snapshot.sweep (fun _ h => h) (three h) ?_ hs)
-  exact (Nat.le_add_left ..).trans fit
+  have sweepWidth : 2 * (Y).scheme.ℓ ≤ scale h Δ := (Nat.le_add_left ..).trans fit
+  have sweep := Snapshot.sweep (S := S) (T := Y) (u := z)
+    (P := fun i => Ready (Δ ^ degreePower) B₁ i.sweep)
+    (Q := Ready (Δ ^ degreePower) B₁)
+    (fun _ h => h) (three h) sweepWidth hs
+  exact run.comp sweep
 
 end MatrixMultiplicationAllFields.MatrixExponent.BatchDescent.Beat
 end

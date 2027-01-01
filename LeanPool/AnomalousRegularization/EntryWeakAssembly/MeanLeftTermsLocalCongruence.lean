@@ -692,11 +692,11 @@ def weakSourceTransferredFlux (G : GenStage D ScalarH Dm b j₀) (η : ℝ)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
     (p : OddSlot) (c : StageCtx D b j₀ (G.level - 1) p) (s : WeakSource G)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) : Vec 2 :=
-  if IsAdmissibleChain D b j₀ (G.level - 1) p.1
-      (c.1.recenter D (D.eps (G.level - 1 - 1) • X)) then
-    transferAt D G.level p.1 (s.lam G.level η) s.degree
+  if IsAdmissibleChain D b j₀ (G.level - 1) p.val
+      (c.val.recenter D (D.eps (G.level - 1 - 1) • X)) then
+    transferAt D G.level p.val (s.lam G.level η) s.degree
       (s.fluxOp (D.eps (G.level - 1)) (Cc s) Cc0) t
-      (c.1.recenter D (D.eps (G.level - 1 - 1) • X)) z d I
+      (c.val.recenter D (D.eps (G.level - 1 - 1) • X)) z d I
   else 0
 
 end AVRegularity.WeakEntryProofs

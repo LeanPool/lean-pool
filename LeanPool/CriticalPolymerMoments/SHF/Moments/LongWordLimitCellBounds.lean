@@ -137,14 +137,15 @@ theorem eventually_wordCellInitialAction_integrable_bound (ϑ : ℝ) {h : ℕ}
           (fun i => latticePoint N (x i)) (fun _ => 1) :=
         abs_wordCellInitialAction_le_mass ϑ hN n φ (α :: w) x M hM hφ
       _ ≤ M ^ h * (C * Real.sqrt (N : ℝ) *
-          wordGapPotential n (latticePoint N (x α.1.2) - latticePoint N (x α.1.1))) :=
+          wordGapPotential n (latticePoint N (x α.val.2) - latticePoint N (x α.val.1))) :=
         mul_le_mul_of_nonneg_left (hmassN n hn _) (pow_nonneg hM _)
-      _ ≤ (M ^ h * C) * (A / ‖x α.1.2 - x α.1.1‖) := by
+      _ ≤ (M ^ h * C) * (A / ‖x α.val.2 - x α.val.1‖) := by
         calc
           _ = (M ^ h * C) * (Real.sqrt (N : ℝ) *
-              wordGapPotential n (latticePoint N (x α.1.2) - latticePoint N (x α.1.1))) := by ring
+              wordGapPotential n (latticePoint N (x α.val.2) - latticePoint N (x α.val.1))) := by
+            ring
           _ ≤ _ := mul_le_mul_of_nonneg_left (hpotential N n hN _ _ hx) (by positivity)
-      _ = (M ^ h * C * A) * ‖x α.1.2 - x α.1.1‖⁻¹ := by ring
+      _ = (M ^ h * C * A) * ‖x α.val.2 - x α.val.1‖⁻¹ := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hBb x hbox) (by positivity)
   · rw [wordCellInitialAction_eq_zero_of_outside ϑ hN n φ (α :: w) R hφR x hbox, abs_zero]
     exact mul_nonneg (by positivity) (hB0 x)

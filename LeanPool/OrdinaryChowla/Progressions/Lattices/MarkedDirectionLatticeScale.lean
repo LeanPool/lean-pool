@@ -30,7 +30,7 @@ theorem direction_lattice_scale_bound (d t B H : ℕ) {p : ℝ} (hp : 0 ≤ p)
   calc
     _ ≤ Real.exp p * (Real.exp p) ^ (d * t) :=
       mul_le_mul hB (pow_le_pow_left₀ (Nat.cast_nonneg _) hH _) (by positivity) (Real.exp_nonneg _)
-    _ = Real.exp (p + (d * t : ℕ) * p) := by rw [← Real.exp_nat_mul, ← Real.exp_add]
+    _ = Real.exp (p + (d * t : ℕ) * p) := by rw [← Real.exp_natCast_mul, ← Real.exp_add]
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       have hdt : (d : ℝ) * t ≤ p * p :=

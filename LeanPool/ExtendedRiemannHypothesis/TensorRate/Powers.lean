@@ -74,7 +74,7 @@ lemma ticket {B : Set (Obj F S)}
   let := Fintype.ofFinite r.X
   obtain ⟨W,n,m,h⟩ := t _ r.lay (fun i => σ (r.val i)) rfl
   have lift (w : W) : ∃ u : r.X → K, y.Res (Raw.of r.lay u).obj ∧ ∀ i, σ (u i) = w.val i := by
-    obtain ⟨z,hz,e⟩ := g (m _ w.2)
+    obtain ⟨z,hz,e⟩ := g (m _ w.property)
     obtain ⟨u,rfl,k⟩ := Raw.unbase σ _ _ z e.symm
     exact ⟨_,hz,k⟩
   choose u hu e using lift

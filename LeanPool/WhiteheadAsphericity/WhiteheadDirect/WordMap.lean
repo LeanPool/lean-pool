@@ -105,20 +105,26 @@ def diagram [Fintype R] : Diagram D B V E J R where
 
 variable [Fintype R]
 
+theorem mem_diagram_occ (a : B) (p : R) :
+    p ∈ M.diagram.occ a ↔ M.diagram.letter (M.start p) = a := by
+  classical
+  exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
+
+theorem diagram_turn (p : R) :
+    M.diagram.other (M.diagram.opp (M.start p)) p = M.start (M.cycle.next p) := by
+  classical
+  change (if M.opp (M.start p) = M.start p then _ else _) = _
+  rw [ite_eq_right (M.diff _)]
+
 /-- The cyclic word data in the resulting diagram. -/
 def words : M.diagram.CyclicWords where
   start := M.start
   next := M.cycle.next
-  occurs a p := by
-    classical
-    exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
+  occurs := M.mem_diagram_occ
   nonempty := M.cycle.nonempty
   same := M.cycle.same
   cyclic := M.cycle.cyclic
-  turn p := by
-    classical
-    change (if M.opp (M.start p) = M.start p then _ else _) = _
-    rw [ite_eq_right (M.diff _)]
+  turn := M.diagram_turn
 
 theorem back (p : R) : M.diagram.other (M.words.start (M.words.next p)) (M.words.next p) =
     M.diagram.opp (M.words.start p) := by

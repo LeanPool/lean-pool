@@ -499,17 +499,13 @@ private theorem replicaOverlap_uniform_sub_le (C : ℝ)
 moments, up to the terminal inverse-distance correction. The left integral is integrable by
 `integrable_smoothedP2Plane_sq`, and the block-factor integrals are integrable by
 `integrable_blockMass_inv_and_sq`. -/
-theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1 < ρ₀) :
-    ∃ (C : ℝ) (J₀ : ℕ), 1 ≤ J₀ ∧ ∀ ρ ∈ Set.Icc ρ₀ ρ₁, ∀ᶠ N : ℕ in atTop,
-      ∀ ϑ ∈ Set.Icc (-A) A, ∀ u b : ℕ,
-        u ≤ b → b + J₀ ≤ Critical2DKPZ.blockCount N ρ →
-          ∫ ω, smoothedP2Plane (Critical2DKPZ.criticalBeta ϑ N)
-              (Critical2DKPZ.blockTime N ρ u) (Critical2DKPZ.blockTime N ρ b) 0 ω ^ 2
-              ∂disorderLaw ≤
-            (1 + C / ((Critical2DKPZ.blockCount N ρ : ℝ) - b)) *
-              ∏ i ∈ Finset.Icc (u + 1) b,
-                ∫ ω, blockMass (Critical2DKPZ.criticalBeta ϑ N)
-                  (Critical2DKPZ.blockTime N ρ) i ω ^ 2 ∂disorderLaw := by
+theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1 < ρ₀) : ∃ (C : ℝ) (J₀ : ℕ),
+    1 ≤ J₀ ∧ ∀ ρ ∈ Set.Icc ρ₀ ρ₁, ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ u b : ℕ, u ≤ b → b +
+    J₀ ≤ Critical2DKPZ.blockCount N ρ → ∫ ω, smoothedP2Plane (Critical2DKPZ.criticalBeta ϑ N)
+    (Critical2DKPZ.blockTime N ρ u) (Critical2DKPZ.blockTime N ρ b) 0 ω ^ 2 ∂disorderLaw ≤
+    (1 + C / ((Critical2DKPZ.blockCount N ρ : ℝ) - b)) * ∏ i ∈ Finset.Icc (u + 1) b, ∫ ω,
+    blockMass (Critical2DKPZ.criticalBeta ϑ N) (Critical2DKPZ.blockTime N ρ) i ω ^ 2 ∂disorderLaw
+    := by
   obtain ⟨Cgap, hgap⟩ := renewalGap_criticalBeta_sub_log_bounded A
   obtain ⟨Cvn, hVN⟩ := smoothedP2Plane_secondMoment_renewalGap
   obtain ⟨Cperiod, hperiod⟩ := replicaOverlap_sub_log_bounded
@@ -582,15 +578,12 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
     have hρN : ρ ≤ (N : ℝ) := hρρ.2.trans hρ₁N
     have hclock : Monotone t := by
       dsimp [t]
-      exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon
-        hρ₀ hρρ.1 hNclock
+      exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ₀ hρρ.1 hNclock
     have hKfinal : t K = N := by
-      have hJnat : 1 ≤ J₀ := by
-        exact_mod_cast (show (1 : ℝ) ≤ (J₀ : ℝ) by linarith)
+      have hJnat : 1 ≤ J₀ := by exact_mod_cast (show (1 : ℝ) ≤ (J₀ : ℝ) by linarith)
       have hKle : b + J₀ ≤ K := by simpa [K] using hKmargin
       have hKpos : 0 < K := lt_of_lt_of_le (by omega) hKle
-      have hcount : Critical2DKPZ.blockCount N ρ ≠ 0 := by
-        simpa [K] using Nat.ne_of_gt hKpos
+      have hcount : Critical2DKPZ.blockCount N ρ ≠ 0 := by simpa [K] using Nat.ne_of_gt hKpos
       dsimp [t, K]
       simp [Critical2DKPZ.blockTime, hcount]
     have htimeLe (i : ℕ) (hi : i ≤ K) : t i ≤ N := by
@@ -607,8 +600,7 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
       omega
     have hbK : b < K := by omega
     have hbN : b ≤ K := Nat.le_of_lt hbK
-    have hGapLower (i : ℕ) (hi : 1 ≤ i) (hib : i ≤ b) :
-        c * ((K - i : ℕ) : ℝ) ≤ g i := by
+    have hGapLower (i : ℕ) (hi : 1 ≤ i) (hib : i ≤ b) : c * ((K - i : ℕ) : ℝ) ≤ g i := by
       have hiK : i < K := by omega
       have hJ : J₀ ≤ K - i := by omega
       exact block_renewalGap_lower hρ₀ hρρ.1 hi hiK hc hJgap hJ
@@ -638,8 +630,7 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
       · have hi : 1 ≤ i := by omega
         have h := hGapLower i hi hib
         have hcpos := hc
-        have hdpos : 0 < ((K - i : ℕ) : ℝ) := by
-          exact_mod_cast (show 0 < K - i by omega)
+        have hdpos : 0 < ((K - i : ℕ) : ℝ) := by exact_mod_cast (show 0 < K - i by omega)
         exact lt_of_lt_of_le (mul_pos hcpos hdpos) h
     by_cases hubEq : u = b
     · subst u
@@ -661,8 +652,7 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
       let m := fun i : ℕ => ∫ ω, blockMass β t i ω ^ 2 ∂disorderLaw
       let q := fun i : ℕ => g (i - 1) / g i
       let η := fun i : ℕ => a / ((K - i : ℕ) : ℝ) ^ 2
-      have hblock (i : ℕ) (hi : i ∈ Finset.Icc (u + 1) b) :
-          q i * (1 - η i) ≤ m i := by
+      have hblock (i : ℕ) (hi : i ∈ Finset.Icc (u + 1) b) : q i * (1 - η i) ≤ m i := by
         have hi' := Finset.mem_Icc.mp hi
         have hi1 : 1 ≤ i := by omega
         have hiB : i ≤ b := hi'.2
@@ -672,14 +662,12 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
           dsimp [d]
           exact_mod_cast (show 0 < K - i by omega)
         have hgapPos := hGapLower i hi1 hiB
-        have hgapRealPos : 0 < g i := by
-          exact lt_of_lt_of_le (mul_pos hc hdpos) hgapPos
+        have hgapRealPos : 0 < g i := by exact lt_of_lt_of_le (mul_pos hc hdpos) hgapPos
         have hprevle : i - 1 ≤ i := by omega
         have hclockBlock : t (i - 1) ≤ t i := hclock hprevle
         have hRdiff : 0 ≤ replicaOverlap (t i) - replicaOverlap (t (i - 1)) := by
           exact sub_nonneg.mpr (replicaOverlap_monotone hclockBlock)
-        have hratioBound :
-            (((max (t i) 1 : ℕ) : ℝ) / ((max (t (i - 1)) 1 : ℕ) : ℝ)) ≤ ρ + 2 := by
+        have hratioBound : (((max (t i) 1 : ℕ) : ℝ) / ((max (t (i - 1)) 1 : ℕ) : ℝ)) ≤ ρ + 2 := by
           by_cases hiEq : i = 1
           · subst i
             simpa [t] using Critical2DKPZ.MomentBounds.blockTime_first_endpoint_ratio_le hρ hρN
@@ -697,8 +685,7 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
               1 + replicaOverlap (t i) - replicaOverlap (t (i - 1)) by ring]
             exact hgapKerr.2.1)
       have hwhole := hVN β hβpos (t u) (t b) (hclock hub) (hGpos b le_rfl)
-      have hwholeUpper :
-          ∫ ω, smoothedP2Plane β (t u) (t b) 0 ω ^ 2 ∂disorderLaw ≤ g u / g b := by
+      have hwholeUpper : ∫ ω, smoothedP2Plane β (t u) (t b) 0 ω ^ 2 ∂disorderLaw ≤ g u / g b := by
         linarith [hwhole.1]
       have hJtwo : 2 ≤ J₀ := by
         exact_mod_cast (show (2 : ℝ) ≤ (J₀ : ℝ) by linarith only [hJthree])
@@ -706,8 +693,7 @@ theorem secondMoment_le_prod_blockSecondMoment (A ρ₀ ρ₁ : ℝ) (hρ₀ : 1
         prod_block_secondMoment_lower hublt hKmargin hJtwo ha hC hJsqrt hJa rfl hGpos hblock
       calc
         _ ≤ g u / g b := hwholeUpper
-        _ ≤ (1 + C / ((K : ℝ) - b)) *
-              ∏ i ∈ Finset.Icc (u + 1) b, m i := hratioBound
+        _ ≤ (1 + C / ((K : ℝ) - b)) * ∏ i ∈ Finset.Icc (u + 1) b, m i := hratioBound
         _ = _ := by simp [m, β, t, K]
 
 end Critical2DKPZ.OnePoint

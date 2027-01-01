@@ -30,8 +30,8 @@ theorem basisCoordinateMap_apply_eq_sum (e : Basis ι ℝ L) (f : Basis κ ℝ M
     basisCoordinateMap e f φ v k = ∑ i, f.repr (φ (e i)) k * v i := by
   rw [basisCoordinateMap_apply, Basis.equivFun_symm_apply]
   change f.repr (φ (∑ i, v i • e i)) k = _
-  simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
+    smul_apply, smul_eq_mul, mul_comm]
 
 theorem basisCoordinateMap_L2_bound (e : Basis ι ℝ L) (f : Basis κ ℝ M)
     (φ : L →ₗ[ℝ] M) (B : ℝ) (hB : 0 ≤ B)

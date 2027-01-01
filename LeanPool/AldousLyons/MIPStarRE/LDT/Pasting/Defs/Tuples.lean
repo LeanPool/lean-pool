@@ -8,6 +8,7 @@ Authors: Sirui Lu, Ruixuan Deng, Zhengfeng Ji, MIPStarRE contributors
 
 module
 
+public import Mathlib.Data.Fintype.CardEmbedding
 public import LeanPool.AldousLyons.MIPStarRE.LDT.Basic.ParametersFiniteAnswers
 public import LeanPool.AldousLyons.MIPStarRE.LDT.Basic.OpFamily
 
@@ -57,7 +58,7 @@ theorem distinctTupleSupport_nonempty_of_le
     (params : Parameters) (k : ℕ) (hk : k ≤ params.q) :
     (distinctTupleSupport params k).Nonempty := by
   classical
-  refine ⟨fun i => ⟨i.1, Nat.lt_of_lt_of_le i.2 hk⟩, ?_⟩
+  refine ⟨fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt hk⟩, ?_⟩
   refine Finset.mem_filter.mpr ?_
   constructor
   · simp

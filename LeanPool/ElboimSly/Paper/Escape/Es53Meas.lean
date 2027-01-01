@@ -47,7 +47,7 @@ theorem measurableSet_exists_qSet' {T : α → ℝ≥0} (hT : Measurable T) {P :
     · rintro ⟨q, hq, hPq⟩
       rcases hq with ⟨-, hqT, r, hr⟩ | rfl
       · left
-        have hr0 : (0 : ℝ) ≤ r := by rw [← hr]; exact q.2
+        have hr0 : (0 : ℝ) ≤ r := by rw [← hr]; exact q.val_nonneg
         have hqr : q = Real.toNNReal r := by
           rw [← NNReal.coe_inj, Real.coe_toNNReal _ hr0, hr]
         exact ⟨r, hr0, hqr ▸ hqT, hqr ▸ hPq⟩

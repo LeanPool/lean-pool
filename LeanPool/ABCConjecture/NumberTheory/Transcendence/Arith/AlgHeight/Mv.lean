@@ -53,7 +53,8 @@ variable {K L : Type*} [Field K] [CharZero K] [Field L] [CharZero L]
 
 /-- Simultaneous bounds on the degree, joint degree of the coefficients, and height of a
 multivariate polynomial. -/
-@[mk_iff mvSize_iff] structure MvSize (d e h : ℝ) (f : MvPolynomial ι K) : Prop where
+@[mk_iff mvSize_iff] structure MvSize (d e h : ℝ)
+    (f : MvPolynomial ι K) : Prop where
   deg : f.totalDegree ≤ d
   extDeg : jointDegree f.coeff ≤ e
   height : affineHeight f.coeff ≤ h
@@ -143,12 +144,12 @@ lemma MvSize.sub {d e e' h h' : ℝ} {f g : MvPolynomial ι K}
     rw [Nat.cast_max]
     exact max_le hf.deg hg.deg
   · change (jointDegree (fun i => AddMonoidAlgebra.coeff (f - g) i) : ℝ) ≤ _
-    simp_rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    simp_rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     refine (Nat.cast_le.mpr (jointDegree_sub_le p q)).trans ?_
     rw [Nat.cast_mul]
     exact mul_le_mul hf.extDeg hg.extDeg (Nat.cast_nonneg _) he
   · change affineHeight (fun i => AddMonoidAlgebra.coeff (f - g) i) ≤ _
-    simp_rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    simp_rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     exact (affineHeight_sub_le p q).trans (add_le_add le_rfl (add_le_add hf.height hg.height))
 
 omit [Algebra.IsAlgebraic ℚ K] in
@@ -164,7 +165,7 @@ lemma card_support_exp [Finite ι] {R : Type*} [CommSemiring R] {d : ℝ} {f : M
     (hd : f.totalDegree ≤ d) :
     f.support.card ≤ exp (Nat.card ι * d) := by
   cases nonempty_fintype ι
-  rw [exp_nat_mul, Nat.card_eq_fintype_card]
+  rw [exp_natCast_mul, Nat.card_eq_fintype_card]
   refine (Nat.cast_le.mpr f.card_support_le).trans ?_
   push_cast
   exact pow_le_pow_left₀ (by positivity)
@@ -259,7 +260,7 @@ lemma Emb.abv_mvCoeff_det_le (v : Emb K) {A : Matrix κ κ (MvPolynomial ι K)} 
     v.abv (coeff m A.det) ≤ exp
       (v.arch ((Fintype.card κ : ℝ) ^ 2) + Fintype.card κ * (v.arch c + a)) := by
   have hb : Fintype.card (Equiv.Perm κ) ≤ exp ((Fintype.card κ : ℝ)^2) := by
-    rw [Fintype.card_perm, sq, exp_nat_mul]
+    rw [Fintype.card_perm, sq, exp_natCast_mul]
     refine (Nat.cast_le.mpr (Nat.factorial_le_pow _)).trans ?_
     rw [Nat.cast_pow]
     exact pow_le_pow_left₀ (Nat.cast_nonneg _)
@@ -268,7 +269,8 @@ lemma Emb.abv_mvCoeff_det_le (v : Emb K) {A : Matrix κ κ (MvPolynomial ι K)} 
   refine v.abv_sum_le_of_card (by simpa using hb) fun σ _ ↦ ?_
   have hp := v.abv_mvCoeff_prod_le (s := Finset.univ)
     (fun j _ ↦ hc (σ j) j) (fun j _ ↦ ha (σ j) j) m
-  rcases Int.units_eq_one_or σ.sign with h | h <;> simpa [h, v.abv.map_neg, mul_add] using hp
+  rcases Int.units_eq_one_or σ.sign with h | h <;>
+    simpa [h, coeff_neg_apply, v.abv.map_neg, mul_add] using hp
 
 lemma mvSize_det [Finite ι] {A : Matrix κ κ (MvPolynomial ι K)} {x : τ → K}
     (hx : (Set.range x).Finite) {d : ℝ} (hd : 0 ≤ d)
@@ -354,7 +356,7 @@ lemma norm_aeval_le {R S : Type*} [SeminormedCommRing R] [SeminormedCommRing S] 
     refine (Finset.sum_le_card_nsmul _ _ _ (fun i _ ↦ hf i)).trans ?_
     rw [nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (card_support_exp hd) (exp_pos _).le
-  · rw [← exp_nat_mul, mul_comm c, exp_le_exp]
+  · rw [← exp_natCast_mul, mul_comm c, exp_le_exp]
     exact mul_le_mul_of_nonneg_right hd hc
 
 lemma norm_aeval_int_le {S : Type*} [NormedField S] (x : ι → S) :

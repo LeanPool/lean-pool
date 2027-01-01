@@ -130,9 +130,9 @@ theorem ch_translate_leastConcaveMajorant_certificate {a b : ℝ}
     ring
   · rw [lipschitzWith_iff_dist_le_mul]
     intro u v
-    have h := hlip.dist_le_mul ⟨a + u, hshift u u.2⟩ ⟨a + v, hshift v v.2⟩
-    have hd : dist (⟨a + (u : ℝ), hshift u u.2⟩ : Icc a b)
-        ⟨a + (v : ℝ), hshift v v.2⟩ = dist u v := by
+    have h := hlip.dist_le_mul ⟨a + u, hshift u u.property⟩ ⟨a + v, hshift v v.property⟩
+    have hd : dist (⟨a + (u : ℝ), hshift u u.property⟩ : Icc a b)
+        ⟨a + (v : ℝ), hshift v v.property⟩ = dist u v := by
       change dist (a + (u : ℝ)) (a + (v : ℝ)) = dist (u : ℝ) (v : ℝ)
       simp only [dist_eq_norm]
       congr 1
@@ -145,8 +145,8 @@ private theorem shift_time_surjective {a b c d : ℝ} (e : ℝ)
     (ha : e + a = c) (hb : e + b = d) :
     Function.Surjective (chGapShiftTime e ha hb) := by
   intro u
-  have hl : a ≤ (u : ℝ) - e := by linarith [u.2.1]
-  have hr : (u : ℝ) - e ≤ b := by linarith [u.2.2]
+  have hl : a ≤ (u : ℝ) - e := by linarith [u.property.1]
+  have hr : (u : ℝ) - e ≤ b := by linarith [u.property.2]
   refine ⟨⟨(u : ℝ) - e, hl, hr⟩, ?_⟩
   apply Subtype.ext
   change e + ((u : ℝ) - e) = u
@@ -204,9 +204,9 @@ theorem ch_gap_shift_central_preimage {a b c d s t v w : ℝ} (e : ℝ)
     (n : ℕ) (δ : ℝ) :
     chGapShiftRows (n := n + 1) e ha hb ⁻¹'
       {p | ∃ i : Fin n, ∃ u : Icc s t,
-        p i.succ ⟨u, hsub u.2⟩ - p i.castSucc ⟨u, hsub u.2⟩ < δ} =
+        p i.succ ⟨u, hsub u.property⟩ - p i.castSucc ⟨u, hsub u.property⟩ < δ} =
     {p | ∃ i : Fin n, ∃ u : Icc v w,
-        p i.succ ⟨u, hsub' u.2⟩ - p i.castSucc ⟨u, hsub' u.2⟩ < δ} := by
+        p i.succ ⟨u, hsub' u.property⟩ - p i.castSucc ⟨u, hsub' u.property⟩ < δ} := by
   ext p
   simp only [mem_preimage, mem_ofPred_eq]
   constructor
@@ -301,7 +301,7 @@ theorem ch_central_acceptance_and_gap_uniform_threshold_physical
       let I := Icc a b
       let J := Icc (a + 1) (b - 1)
       let hmid : a + 1 < b - 1 := by linarith
-      let inc : J → I := fun u => ⟨u, by constructor <;> linarith [u.2.1, u.2.2]⟩
+      let inc : J → I := fun u => ⟨u, by constructor <;> linarith [u.property.1, u.property.2]⟩
       let s : I := inc ⟨a + 1, le_rfl, hmid.le⟩
       let t : I := inc ⟨b - 1, hmid.le, le_rfl⟩
       let μ := Measure.pi fun i =>
@@ -361,7 +361,7 @@ theorem ch_central_acceptance_and_gap_uniform_threshold_physical
       {q | (∀ u : J₀, StrictMono (fun i => q i u)) ∧ ∀ u : J₀, f₀ u < q 0 u} <
       ENNReal.ofReal δ}
   let B₀ : Set (Fin (n + 1) → C(I₀, ℝ)) := {p | ∃ i : Fin n, ∃ u : J₀,
-    p i.succ ⟨u, sub₀ u.2⟩ - p i.castSucc ⟨u, sub₀ u.2⟩ < δ}
+    p i.succ ⟨u, sub₀ u.property⟩ - p i.castSucc ⟨u, sub₀ u.property⟩ < δ}
   -- The cut-pinned bridge products have the same acceptance weight.
   have hA : E ⁻¹' A₀ = A := by
     ext p
@@ -369,7 +369,7 @@ theorem ch_central_acceptance_and_gap_uniform_threshold_physical
       n f p s₀ t₀ s t rfl hcutRight
     exact Iff.of_eq (congrArg (fun weight => weight < ENNReal.ofReal δ) hweight.symm)
   -- Compact attainment identifies the minimum test with the gap-witness test.
-  have sub : J ⊆ I := fun _ hu => (inc ⟨_, hu⟩).2
+  have sub : J ⊆ I := fun _ hu => (inc ⟨_, hu⟩).property
   let B' : Set (Fin (n + 1) → C(I, ℝ)) := {p | ∃ i : Fin n, ∃ u : J,
     p i.succ (inc u) - p i.castSucc (inc u) < δ}
   have hmin : B' = B := by
@@ -381,7 +381,7 @@ theorem ch_central_acceptance_and_gap_uniform_threshold_physical
       | zero => exact Fin.elim0 i
       | succ m =>
         let q : Fin (m + 2) → C(J, ℝ) :=
-          fun j => (p j).comp ⟨inc, continuous_subtype_val.subtype_mk _⟩
+          fun j => (p j).comp ⟨inc, continuous_subtypeVal.subtype_mk _⟩
         obtain ⟨j, v, hleast, htest⟩ := ch_adjacent_gap_compact_minimum hmid.le m q δ
         exact ⟨j, v, hleast, htest.mpr ⟨i, u, hu⟩⟩
     · rintro ⟨i, u, _, hu⟩

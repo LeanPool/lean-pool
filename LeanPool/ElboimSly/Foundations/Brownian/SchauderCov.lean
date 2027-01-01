@@ -312,7 +312,7 @@ theorem kernel_eq_min (u v : ℝ) : kernel u v = min (clamp u) (clamp v) := by
       clamp_of_mem (clamp_nonneg v) (clamp_le_one v)]
     congr 1
     refine tsum_congr fun n => Finset.sum_congr rfl fun k _ => ?_
-    rw [schauder_clamp k.2, schauder_clamp k.2]
+    rw [schauder_clamp k.isLt, schauder_clamp k.isLt]
   rw [h]
   exact kernel_eq_min_unit (clamp_nonneg u) (clamp_le_one u) (clamp_nonneg v) (clamp_le_one v)
 

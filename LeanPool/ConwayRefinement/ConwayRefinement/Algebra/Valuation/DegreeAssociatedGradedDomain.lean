@@ -76,9 +76,9 @@ theorem homogeneousNoZeroDivisors_of_isMultiplicative
           have hynotlt : ¬ν y < n :=
             fun hlt ↦ hy ((ν.componentMk_eq_zero_iff n y).mpr hlt)
           have hxdegree : ν x = (m : WithBot M) :=
-            le_antisymm ((ν.mem_filtrationLE_iff m x).mp x.2) (le_of_not_gt hxnotlt)
+            le_antisymm ((ν.mem_filtrationLE_iff m x).mp x.property) (le_of_not_gt hxnotlt)
           have hydegree : ν y = (n : WithBot M) :=
-            le_antisymm ((ν.mem_filtrationLE_iff n y).mp y.2) (le_of_not_gt hynotlt)
+            le_antisymm ((ν.mem_filtrationLE_iff n y).mp y.property) (le_of_not_gt hynotlt)
           intro hzero
           rw [ν.coe_component_eq_componentMk, ν.coe_component_eq_componentMk] at hzero
           rw [ν.componentMul_componentMk, ν.componentMk_eq_zero_iff] at hzero

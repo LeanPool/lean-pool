@@ -1,0 +1,48 @@
+slug: total-domination-error
+title: The largest error in Written on the Wall II, Problem 281
+summary: >-
+  For each vertex, measure the independence number of its open
+  neighborhood in the complement graph and let f count the minimizers.
+  On connected simple graphs of order n at least three, the sharp
+  maximum of total domination number minus matching number minus f
+  is max(0, floor((n-10)/3)). Counterexamples to Problem 281 exist
+  precisely from order thirteen. Earlier work already gives counterexamples.
+branch: combinatorics
+entry_module: LeanPool.TotalDominationError
+authors:
+- Ran Baixin
+source:
+  title: The largest error in Written on the Wall II, Problem 281
+  url: https://github.com/Ranbaixin/total-domination-error/tree/eebfe0958d0327cb1fd6578a4e377f99f54c1d25
+  github_repo: Ranbaixin/total-domination-error
+  commit: eebfe0958d0327cb1fd6578a4e377f99f54c1d25
+  provenance_url: https://github.com/Ranbaixin/total-domination-error/blob/eebfe0958d0327cb1fd6578a4e377f99f54c1d25/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- TotalDominationError.WOW281.wellDefined
+- TotalDominationError.WOW281.maximumError
+- TotalDominationError.WOW281.violationOrders
+main_results:
+- declaration: TotalDominationError.WOW281.wellDefined
+  informal: "On every finite connected simple graph of order at least three, the total domination number, the matching number, the minimum over vertices of the local independence number in the complement, and its frequency exist and are jointly unique."
+  source_ref: https://github.com/Ranbaixin/total-domination-error/blob/eebfe0958d0327cb1fd6578a4e377f99f54c1d25/Solution.lean (MaxInd.WOW281.wellDefined)
+- declaration: TotalDominationError.WOW281.maximumError
+  informal: "Take a connected simple graph of order n at least three. For each vertex take the independence number on its open neighborhood in the complement. Write f for the number of vertices attaining the smallest such value. The largest total domination number minus matching number minus f at order n equals max(0, floor((n-10)/3)). Every maximum is attained."
+  source_ref: https://github.com/Ranbaixin/total-domination-error/blob/eebfe0958d0327cb1fd6578a4e377f99f54c1d25/Solution.lean (MaxInd.WOW281.maximumError)
+- declaration: TotalDominationError.WOW281.violationOrders
+  informal: "Among orders of at least three, a connected simple graph violating Written on the Wall II Problem 281 exists exactly for orders at least thirteen."
+  source_ref: https://github.com/Ranbaixin/total-domination-error/blob/eebfe0958d0327cb1fd6578a4e377f99f54c1d25/Solution.lean (MaxInd.WOW281.violationOrders)
+tags:
+- total-domination
+- graph-matching
+- extremal-graph-theory
+msc:
+- 05C69
+- 05C70
+- 05C35

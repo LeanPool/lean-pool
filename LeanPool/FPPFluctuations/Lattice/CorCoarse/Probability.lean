@@ -126,7 +126,7 @@ theorem corCoarse_measure_compl_le (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have hrs : r ≤ K * r := Nat.le_mul_of_pos_left r (by dsimp [K]; omega)
   let A := corStripEdges k 0 N ∩ corInternalEdges (corBox k p (K * r))
   let L (x y : Vertex 1) : Set (Config 1) :=
-    {ω | (corTimeIn A ω x y : EReal) < ((μ.1 (point (y - x)) - ε * r : ℝ) : EReal)}
+    {ω | (corTimeIn A ω x y : EReal) < ((μ.val (point (y - x)) - ε * r : ℝ) : EReal)}
   let G (x : Vertex 1) : Set (Config 1) :=
     {ω | ∃ (y : Vertex 1) (γ : (latticeGraph 1).Walk x y), γ.IsPath ∧
       M * r ≤ γ.length ∧ (walkCost ω γ : ℝ) ≤ a * γ.length}
@@ -177,7 +177,7 @@ theorem corCoarse_measure_compl_le (F : Measure ℝ≥0) [IsProbabilityMeasure F
       have hlen : M * r ≤ γ.bypass.length := by
         have hlength := corCoarse_boundary_length_le hk hx hy γ.bypass
         simpa only [K, Nat.add_mul, one_mul, Nat.add_sub_cancel] using hlength
-      have hchord : μ.1 (point (w - z)) ≤ a * (γ.bypass.length : ℝ) := by
+      have hchord : μ.val (point (w - z)) ≤ a * (γ.bypass.length : ℝ) := by
         rw [point_sub]
         calc
           _ ≤ B * ‖point w - point z‖ := hnorm P hP μ hμ z w

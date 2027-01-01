@@ -123,8 +123,7 @@ theorem eq_comap_of_valuationSubring_le_comap_aux {L' : Type*} [Field L'] {v : V
       by
   have hvσ : Function.Surjective (v.comap σ.toRingHom) := fun γ => by
     obtain ⟨y, hy⟩ := hv γ
-    exact ⟨σ.symm y, by rw [comap_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.apply_symm_apply, hy]⟩
+    exact ⟨σ.symm y, by rw [comap_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, hy]⟩
   have : w.IsNontrivial := by
     obtain ⟨π, hπ⟩ := hw (WithZero.exp (-1))
     exact ⟨π, by rw [hπ]; exact ⟨WithZero.exp_ne_zero, by decide⟩⟩

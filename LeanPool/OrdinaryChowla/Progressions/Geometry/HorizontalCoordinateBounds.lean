@@ -204,7 +204,7 @@ theorem realFourAmbientCoordinates_component (x : ℝ ⊗[ℚ] (Fin 4 → L)) (k
         (f.baseChange ℝ).repr (a ⊗ₜ[ℚ] (F.layer d 2).mkQ (x k)) i
     rw [Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul, Pi.basis_repr]
     rfl
-  | add x y hx hy => simp only [map_add, Pi.add_apply, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, Pi.add_apply, add_apply, hx, hy]
 
 theorem realFourHorizontalCoordinates_component
     (x : ℝ ⊗[ℚ] (Fin 4 → F.HigherHorizontal d)) (k : Fin 4) (i : ι) :
@@ -218,7 +218,7 @@ theorem realFourHorizontalCoordinates_component
         (f.baseChange ℝ).repr (a ⊗ₜ[ℚ] F.higherHorizontalAmbient d (x k)) i
     rw [Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul, Pi.basis_repr]
     rfl
-  | add x y hx hy => simp only [map_add, Pi.add_apply, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, Pi.add_apply, add_apply, hx, hy]
 
 end Erdos3.DegreeRankLieFiltration
 
@@ -326,11 +326,11 @@ theorem realQuotientCoordinateMap_eq_zero_iff (f : Basis ι ℚ (L ⧸ V)) (x : 
   · intro h
     apply (f.baseChange ℝ).repr.injective
     ext i
-    simpa only [realQuotientCoordinateMap_apply, map_zero, Finsupp.zero_apply, Pi.zero_apply]
+    simpa only [realQuotientCoordinateMap_apply, map_zero, zero_apply, Pi.zero_apply]
       using congrFun h i
   · intro h
     funext i
-    simp only [realQuotientCoordinateMap_apply, h, map_zero, Finsupp.zero_apply, Pi.zero_apply]
+    simp only [realQuotientCoordinateMap_apply, h, map_zero, zero_apply, Pi.zero_apply]
 
 /-- Matrix of the quotient map restricted to `E` in the bases `e` and `f`. -/
 noncomputable def subspaceQuotientMatrix (e : Basis ν ℚ E) (f : Basis ι ℚ (L ⧸ V)) :
@@ -357,7 +357,7 @@ theorem exists_subspace_basis_coordinates [Fintype ν] (e : Basis ν ℚ E)
     ∃ v : ν → ℝ, bracketSystemLift e v = x := by
   obtain ⟨y, rfl⟩ := hx
   refine ⟨(e.baseChange ℝ).equivFun y, ?_⟩
-  simp only [bracketSystemLift, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [bracketSystemLift, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
 
 theorem subspaceQuotientMatrix_height [Fintype μ] (b : Basis μ ℚ L)
@@ -436,7 +436,7 @@ theorem realHigherHorizontalCoordinates_component (x : ℝ ⊗[ℚ] F.HigherHori
         (f.baseChange ℝ).repr (a ⊗ₜ[ℚ] F.higherHorizontalAmbient d x) i
     rw [Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul]
     rfl
-  | add x y hx hy => simp only [map_add, Pi.add_apply, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, Pi.add_apply, add_apply, hx, hy]
 
 theorem realHigherHorizontalCoordinates_injective :
     Function.Injective (F.realHigherHorizontalCoordinates d f) := by
@@ -492,7 +492,7 @@ theorem realQuotientCoordinateMap_eq_matrix (b : Basis μ ℚ L) (f : Basis ι �
     funext i
     exact realQuotientCoordinateMap_tmul_one f (b j) i
   have hx := DFunLike.congr_fun h ((b.baseChange ℝ).equivFun x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hx
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hx
   exact hx.trans (Matrix.mulVecLin_apply _ _)
 
 theorem realQuotientCoordinateMap_norm_bound (b : Basis μ ℚ L) (f : Basis ι ℚ (L ⧸ V))

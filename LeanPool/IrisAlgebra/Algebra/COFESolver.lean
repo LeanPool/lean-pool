@@ -89,14 +89,14 @@ instance : OFE (Tower F) where
 
 /-- Evaluate a chain of coherent towers at one level. -/
 def towerChain (c : Chain (Tower F)) (k : Nat) : Chain (A F k) where
-  chain i := c.1 i k
+  chain i := c.chain i k
   cauchy h := c.cauchy h k
 
 instance : COFE (Tower F) where
   compl c := by
-    refine ⟨fun k => compl ⟨fun i => c.1 i k, fun h => c.cauchy h k⟩, ?_⟩
+    refine ⟨fun k => compl ⟨fun i => c.chain i k, fun h => c.cauchy h k⟩, ?_⟩
     refine OFE.eq_dist_2 (fun n => ?_)
-    refine ((down ..).ne.1 conv_compl).trans <| .trans ?_ conv_compl.symm
+    refine ((down ..).ne.ne conv_compl).trans <| .trans ?_ conv_compl.symm
     exact (c.chain n).down.dist
   conv_compl _ := conv_compl
 
@@ -117,14 +117,14 @@ theorem downN_upN {k} (x : A F k) : ∀ {i}, downN F i (upN F i x) = x
   | n+1 => (congrArg (fun a => (downN F n) a) (down_up _)).trans (downN_upN _)
 
 protected theorem Tower.up (X : Tower F) : up F (k+1) (X (k+1)) ≡{k}≡ X (k+2) :=
-  ((up ..).ne.1 X.down.symm.dist).trans <| up_down _
+  ((up ..).ne.ne X.down.symm.dist).trans <| up_down _
 
 protected theorem Tower.upN (X : Tower F) : ∀ i, upN F i (X (k+1)) ≡{k}≡ X (k+1+i)
   | 0 => .rfl
   | n+1 => by
     have : ∀ j, k+n+1 = j → up F j (X j) ≡{k}≡ X (j+1) := by
       rintro _ rfl; exact X.up.le (Nat.le_add_right ..)
-    exact ((up ..).ne.1 (X.upN _)).trans <| this _ (Nat.add_right_comm ..)
+    exact ((up ..).ne.ne (X.upN _)).trans <| this _ (Nat.add_right_comm ..)
 
 protected theorem Tower.downN (X : Tower F) : ∀ i, downN F i (X (k+i)) = X k
   | 0 => rfl
@@ -153,7 +153,7 @@ def embed : A F k -n> A F i :=
 
 /-- Extend one approximation to a coherent tower. -/
 protected def Tower.embed (k) : A F k -n> Tower F := by
-  refine ⟨fun n => ⟨fun _ => embed n, fun {i} => ?_⟩, ⟨fun _ _ _ h _ => embed.ne.1 h⟩⟩
+  refine ⟨fun n => ⟨fun _ => embed n, fun {i} => ?_⟩, ⟨fun _ _ _ h _ => embed.ne.ne h⟩⟩
   dsimp [embed]; split <;> rename_i h₁
   · split <;> rename_i h₂
     · suffices ∀ a b (e₁ : k+a = i+1) (e₂ : k+b = i),
@@ -207,13 +207,13 @@ theorem Tower.embed_up (x : A F k) :
         downN F a (eqToHom e₁ (up F k x)) ≡{n}≡
         downN F b (eqToHom e₂ x) from this ..
       rintro a b eq rfl; cases Nat.add_left_cancel (m := b+1) eq
-      exact (downN ..).ne.1 (down_up x).dist
+      exact (downN ..).ne.ne (down_up x).dist
 
 theorem Tower.embed_self (X : Tower F) :
     Tower.embed (k+1) (X (k+1)) ≡{k}≡ X := by
   refine fun i => ?_
   dsimp [Tower.embed, embed]; split <;> rename_i h₁
-  · refine ((eqToHom _).ne.1 (X.upN _)).trans ?_
+  · refine ((eqToHom _).ne.ne (X.upN _)).trans ?_
     suffices ∀ a e, eqToHom e (X a) = X i from this .. ▸ .rfl
     rintro _ rfl; rfl
   · suffices ∀ a e, downN F a (eqToHom e (X (k + 1))) ≡{k}≡ X i from this ..
@@ -232,7 +232,7 @@ def unfoldChain (X : Tower F) : Chain (F (Tower F) (Tower F)) where
     induction k with
     | zero => exact .rfl
     | succ k ih =>
-      exact (((map ..).ne.1 X.up).le (Nat.le_add_right ..)).symm.trans <|
+      exact (((map ..).ne.ne X.up).le (Nat.le_add_right ..)).symm.trans <|
         (map_comp _ _ _ _ _).dist.symm.trans <|
         (map_ne.ne (·.down.dist) (fun Y => (Tower.embed_up Y).dist) _).trans ih
 
@@ -240,21 +240,21 @@ def unfoldChain (X : Tower F) : Chain (F (Tower F) (Tower F)) where
 def Tower.isoAux : OFE.Iso (F (Tower F) (Tower F)) (Tower F) where
   hom.f X := {
     val n := (down F n).comp (map (Tower.embed _) (Tower.proj _)) X
-    down {n} := OFE.eq_dist_2 fun m => (down ..).ne.1 <|
+    down {n} := OFE.eq_dist_2 fun m => (down ..).ne.ne <|
       (map_comp _ _ _ _ _).dist.symm.trans <|
         map_ne.ne (fun Y => (Tower.embed_up Y).dist) (fun Y => Y.down.dist) _
   }
-  hom.ne.1 _ _ _ h _ := by dsimp only; exact (Hom.ne _).1 h
+  hom.ne.1 _ _ _ h _ := by dsimp only; exact (Hom.ne _).ne h
   inv.f X := compl (unfoldChain X)
   inv.ne.1 n _ _ h := by
     refine conv_compl.trans <| .trans ?_ conv_compl.symm
-    exact (map ..).ne.1 (h (n+1))
+    exact (map ..).ne.ne (h (n+1))
   hom_inv {X} := OFE.eq_dist_2 fun n => by
     intro k
-    refine ((down ..).ne.1 (.trans ?_ (X.downN n).dist)).trans X.down.dist
-    refine ((map ..).ne.1 (conv_compl.trans
+    refine ((down ..).ne.ne (.trans ?_ (X.downN n).dist)).trans X.down.dist
+    refine ((map ..).ne.ne (conv_compl.trans
       ((unfoldChain ..).cauchy (show n ≤ k+n+1 by omega)).symm)).trans ?_
-    refine (((map ..).comp _).ne.1 (X.up.le (Nat.le_add_left ..)).symm).trans ?_
+    refine (((map ..).comp _).ne.ne (X.up.le (Nat.le_add_left ..)).symm).trans ?_
     refine ((map_comp _ _ _ _ _).trans
       (congrArg (fun a => (map ..) a) (map_comp _ _ _ _ _))).symm.dist.trans ?_
     refine .trans (y := map (upN F n) (downN F n) (X (k+n+1))) ?_ ?_
@@ -286,8 +286,8 @@ def Tower.isoAux : OFE.Iso (F (Tower F) (Tower F)) (Tower F) where
     refine ((map_comp _ _ _ _ _).trans
       (congrArg (fun a => (map ..) a) (map_comp _ _ _ _ _))).dist.symm.trans ?_
     refine (map_ne.ne (fun Y => ?_) (fun Y => ?_) _).trans (map_id _).dist
-    · exact ((Tower.embed _).ne.1 Y.up).trans (Y.embed_self.le (by omega))
-    · exact ((Tower.embed _).ne.1 Y.down.dist).trans Y.embed_self
+    · exact ((Tower.embed _).ne.ne Y.up).trans (Y.embed_self.le (by omega))
+    · exact ((Tower.embed _).ne.ne Y.down.dist).trans Y.embed_self
 
 /-- The tower isomorphism, kept irreducible during elaboration. -/
 @[irreducible] def Tower.iso : OFE.Iso (F (Tower F) (Tower F)) (Tower F) := Tower.isoAux

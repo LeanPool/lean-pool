@@ -133,7 +133,7 @@ order-isomorphic to the
 approximable maps `𝒟 → 𝒪`. -/
 def openIso (V : NeighborhoodSystem α) :
     {U : Set V.Element // IsOpen U} ≃o ApproximableMap V sierpinski where
-  toFun U := mapOfOpen V U.1
+  toFun U := mapOfOpen V U.val
   invFun f := ⟨openOfMap V f, openOfMap_isOpen V f⟩
   left_inv U := by
     apply Subtype.ext
@@ -143,8 +143,8 @@ def openIso (V : NeighborhoodSystem α) :
       rw [mapOfOpen_rel_empty] at hrel
       exact hrel.2 hxX
     · intro hx
-      obtain ⟨X, hxX, hsub⟩ := U.2 x hx
-      exact ⟨X, hxX, (mapOfOpen_rel_empty V U.1 X).mpr ⟨x.sub hxX, hsub⟩⟩
+      obtain ⟨X, hxX, hsub⟩ := U.property x hx
+      exact ⟨X, hxX, (mapOfOpen_rel_empty V U.val X).mpr ⟨x.sub hxX, hsub⟩⟩
   right_inv f := by
     apply ApproximableMap.ext
     intro X Y
@@ -163,12 +163,12 @@ def openIso (V : NeighborhoodSystem α) :
       · exact Or.inr ⟨rfl, fun z hz => ⟨X, hz, hf⟩⟩
   map_rel_iff' := by
     intro a b
-    change mapOfOpen V a.1 ≤ mapOfOpen V b.1 ↔ a ≤ b
+    change mapOfOpen V a.val ≤ mapOfOpen V b.val ↔ a ≤ b
     rw [ApproximableMap.le_iff]
     constructor
     · intro h x hx
-      obtain ⟨X, hxX, hsub⟩ := a.2 x hx
-      have hrelB := h X ∅ ((mapOfOpen_rel_empty V a.1 X).mpr ⟨x.sub hxX, hsub⟩)
+      obtain ⟨X, hxX, hsub⟩ := a.property x hx
+      have hrelB := h X ∅ ((mapOfOpen_rel_empty V a.val X).mpr ⟨x.sub hxX, hsub⟩)
       rw [mapOfOpen_rel_empty] at hrelB
       exact hrelB.2 hxX
     · intro h X Y hrel

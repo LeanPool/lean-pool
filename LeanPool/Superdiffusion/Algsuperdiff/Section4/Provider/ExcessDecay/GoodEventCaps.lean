@@ -137,7 +137,7 @@ theorem ae_errorObservableSup_le_of_mem_goodEventAt (d : ℕ) :
   obtain ⟨C, hCpos, hC⟩ := Algsuperdiff.Frozen.Section4.annular_decomposition d
   refine ⟨C, hCpos, ?_⟩
   intro M hregime t ht ep hep hsmall m z
-  have hbase := hC M hregime (t : ℝ) ht t.2 m
+  have hbase := hC M hregime (t : ℝ) ht t.property m
   have htrans := (GoodEvents.measurePreserving_translateCutoffSample M
     z).quasiMeasurePreserving.ae hbase
   filter_upwards [htrans] with omega homega

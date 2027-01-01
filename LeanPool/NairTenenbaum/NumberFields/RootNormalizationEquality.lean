@@ -24,15 +24,16 @@ theorem rootCount_integralNormalization_le {Q : ℤ[X]} (hdeg : 1 ≤ Q.natDegre
   have hc : (Q.leadingCoeff : ZMod p) ≠ 0 := by
     simpa only [ne_eq, ZMod.intCast_zmod_eq_zero_iff_dvd, Int.natCast_dvd] using hgood
   let f : ResidueRoots Q.integralNormalization p → ResidueRoots Q p := fun a =>
-    ⟨(Q.leadingCoeff : ZMod p)⁻¹ * a.1, by
+    ⟨(Q.leadingCoeff : ZMod p)⁻¹ * a.val, by
       have H := integralNormalization_eval₂_leadingCoeff_mul hdeg (Int.castRingHom (ZMod p))
-        ((Q.leadingCoeff : ZMod p)⁻¹ * a.1)
+        ((Q.leadingCoeff : ZMod p)⁻¹ * a.val)
       change Polynomial.eval₂ (Int.castRingHom (ZMod p))
-        ((Q.leadingCoeff : ZMod p) * ((Q.leadingCoeff : ZMod p)⁻¹ * a.1)) Q.integralNormalization =
+        ((Q.leadingCoeff : ZMod p) * ((Q.leadingCoeff : ZMod p)⁻¹ *
+            a.val)) Q.integralNormalization =
         (Q.leadingCoeff : ZMod p) ^ (Q.natDegree - 1) *
-          Polynomial.eval₂ (Int.castRingHom (ZMod p)) ((Q.leadingCoeff : ZMod p)⁻¹ * a.1) Q at H
+          Polynomial.eval₂ (Int.castRingHom (ZMod p)) ((Q.leadingCoeff : ZMod p)⁻¹ * a.val) Q at H
       rw [mul_inv_cancel_left₀ hc] at H
-      have HH := H.symm.trans a.2
+      have HH := H.symm.trans a.property
       exact (mul_eq_zero.mp HH).resolve_left (pow_ne_zero _ hc)⟩
   apply Nat.card_le_card_of_injective f
   intro a b h
@@ -93,7 +94,7 @@ theorem rootPrimePowerSum_integralNormalization_le {Q : ℤ[X]} (hQ : NoFixedPri
   have HS : ∀ p ∈ S.image Subtype.val, p.Prime := by
     intro p hp
     obtain ⟨r, _, rfl⟩ := mem_image.mp hp
-    exact r.2
+    exact r.property
   have H := primeRootSum_integralNormalization_le_add hdeg (S.image Subtype.val) HS hσ.le
   have HR := prime_finset_sum_le_tsum (fun p : ℕ => (rootCount Q p : ℝ) * (p : ℝ) ^ (-σ))
     (fun _ _ => mul_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _))

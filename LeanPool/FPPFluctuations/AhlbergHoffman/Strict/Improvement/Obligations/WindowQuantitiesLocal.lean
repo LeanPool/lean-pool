@@ -63,7 +63,7 @@ theorem windowQuantities_local
         ≤ 11} ⊆ R →
       (∀ i : ℤ, ⌊lo⌋ ≤ i → i ≤ ⌊hi⌋ + 1 → gaugeWindow g n c i ⊆ R) →
       letI := worldMeasurableSpace π.U Λ
-      let lvl : World π.U Λ → ℝ → ℝ := fun w v => (copyWalk π c w).1.2 (copyCut π c w (⌊lo⌋ : ℝ) +
+      let lvl : World π.U Λ → ℝ → ℝ := fun w v => (copyWalk π c w).val.2 (copyCut π c w (⌊lo⌋ : ℝ) +
         v)
       ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ᵐ y ∂(worldLaw P π.U Λ),
         (∀ v : ℝ, lo ≤ lvl x v → lvl x v ≤ hi →
@@ -110,9 +110,9 @@ theorem windowQuantities_local
     refine ⟨fun v hv1 hv2 => ?_, fun v v' hv1 hv2 hv1' hv2' => ?_⟩
     · obtain ⟨hu1, hu2⟩ := hmem v hv1 hv2
       refine ⟨?_, ?_, ?_⟩
-      · change (copyWalk π c (mergeWorld R x y)).1.2
+      · change (copyWalk π c (mergeWorld R x y)).val.2
             (copyCut π c (mergeWorld R x y) (⌊lo⌋ : ℝ) + v) =
-          (copyWalk π c x).1.2 (copyCut π c x (⌊lo⌋ : ℝ) + v)
+          (copyWalk π c x).val.2 (copyCut π c x (⌊lo⌋ : ℝ) + v)
         rw [hshift v]
         exact hκ.clock _ ⟨hu1, hu2.le⟩
       · rw [hshift v]

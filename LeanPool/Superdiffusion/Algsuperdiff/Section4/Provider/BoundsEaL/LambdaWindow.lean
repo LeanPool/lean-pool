@@ -286,7 +286,7 @@ theorem exists_cgExcess_atomTail_unconditional (d : ℕ) :
       (by positivity : (0 : ℝ) ≤ (Disorder.cstar M) ^ 10)
     exact le_trans hreg hmul
   obtain ⟨E0, hE0val, htail⟩ := hall M hreg0
-  have hE0pos : (0 : ℝ) < (E0 : ℝ) := lt_of_lt_of_le zero_lt_one E0.2
+  have hE0pos : (0 : ℝ) < (E0 : ℝ) := lt_of_lt_of_le zero_lt_one E0.property
   have hE0le : (E0 : ℝ) ≤ C * (Disorder.cstar M)⁻¹ := by
     rw [hE0val]
     exact mul_le_mul_of_nonneg_right hC0le hcsinv.le

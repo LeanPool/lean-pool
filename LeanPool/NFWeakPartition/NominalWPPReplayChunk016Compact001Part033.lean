@@ -22,46 +22,15 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_wecutisobranchcwknfdv`. -/
+/-- Stage 1 of the certificate `gWecutisobranchcwknfdv`, deriving `dv_cache_0001` through `p0004`.
+-/
 @[expose]
-noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
-    (D : Class) (R : Class) (S : Class) (h : Var) (E : Class) (dv_D_h : h ∉ D.fv)
-    (_dv_D_u : u ∉ D.fv) (dv_D_x : x ∉ D.fv) (_dv_D_y : y ∉ D.fv) (_dv_D_z : z ∉ D.fv)
-    (dv_E_h : h ∉ E.fv) (_dv_E_u : u ∉ E.fv) (dv_E_x : x ∉ E.fv) (_dv_E_y : y ∉ E.fv)
-    (_dv_E_z : z ∉ E.fv) (dv_R_h : h ∉ R.fv) (_dv_R_u : u ∉ R.fv) (dv_R_x : x ∉ R.fv)
-    (_dv_R_y : y ∉ R.fv) (_dv_R_z : z ∉ R.fv) (dv_S_h : h ∉ S.fv) (_dv_S_u : u ∉ S.fv)
-    (dv_S_x : x ∉ S.fv) (_dv_S_y : y ∉ S.fv) (_dv_S_z : z ∉ S.fv) (dv_h_u : h ≠ u)
-    (dv_h_x : h ≠ x) (dv_h_y : h ≠ y) (dv_h_z : h ≠ z) (_dv_u_x : u ≠ x) (_dv_u_y : u ≠ y)
-    (_dv_u_z : u ≠ z) (_dv_x_y : x ≠ y) (dv_x_z : x ≠ z) (_dv_y_z : y ≠ z)
-    (_hyp_wecutisobranchknterminalfdv_1 : Nominal.NPrf (synWbr R (synCwe) D))
-    (_hyp_wecutisobranchknterminalfdv_2 : Nominal.NPrf (synWbr S (synCwe) E))
-    (hyp_wecutisobranchknterminalfdv_3 :
-      Nominal.NPrf (.classMem (synCuni (synCwecutiso R D S E)) (synCvv))) :
-    Nominal.NPrf
-      (.imp (.neg (.classMem (.cv y) (synCdm (synCuni (synCwecutiso R D S E))))) (.imp
-          (synWiso (synCun (synCuni (synCwecutiso R D S E))
-              (synCsn (synCop (.cv y) (.cv u)))) R S (synCun
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-              (synCsn (.cv y))) (synCun
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
-              (synCsn (.cv u)))) (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
-                    (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-                    (synCsn (.cv y))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) (.classEq
-                (synCun (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
-                  (synCsn (.cv u))) E)) (synW3o (synWex h (synWiso (.cv h) R S D E))
-              (synWrex x E (synWex h (synWiso (.cv h) R (synCin S (synCxp (synCin E
-                          (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv x))))
-                        (synCin E (synCima (synCcnv (synCdif S (synCid)))
-                            (synCsn (.cv x)))))) D (synCin E
-                      (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv x)))))))
-              (synWrex x D (synWex h (synWiso (.cv h) S (synCin R (synCxp (synCin D
-                          (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-                        (synCin D (synCima (synCcnv (synCdif R (synCid)))
-                            (synCsn (.cv x)))))) E (synCin D
-                      (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))))))) :=
-  by
+noncomputable def gWecutisobranchcwknfdvStage1 (x y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (dv_D_h : h ∉ D.fv) (dv_D_x : x ∉ D.fv) (dv_E_h : h ∉ E.fv) (dv_E_x : x ∉ E.fv)
+    (dv_R_h : h ∉ R.fv) (dv_R_x : x ∉ R.fv) (dv_S_h : h ∉ S.fv) (dv_S_x : x ∉ S.fv) (dv_h_u : h ≠ u)
+    (dv_h_x : h ≠ x) (dv_h_y : h ≠ y) (dv_h_z : h ≠ z) (dv_x_z : x ≠ z) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0001 :
     h ∉
       ((synCcnv (synCun (synCuni (synCwecutiso R D S E))
@@ -90,7 +59,6 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
               (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) E
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : h ∉ (∅ : Finset Var) :=
@@ -114,7 +82,6 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have dv_cache_0003 : h ∉ ((Wff.classEq (.cv x) (.cv z))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : h ∉ (∅ : Finset Var) :=
@@ -126,7 +93,6 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           Finset.mem_singleton, dv_h_x, dv_h_z, or_false, not_false_eq_true])
   have dv_cache_0004 : x ∉ ((Class.cv z)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -137,7 +103,6 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           not_false_eq_true])
   have dv_cache_0005 : x ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -152,7 +117,6 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                 (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) E
             (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -232,6 +196,14 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
             (synCsn (.cv y)))
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))))
       (.classMem (.cv z) D) p0002 p0003
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 p0001 p0002 p0004
+
+/-- Stage 2 of the certificate `gWecutisobranchcwknfdv`, deriving `p0005` through `p0017`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage2 (y z u : Var) (D R S E : Class) (p0002 : _)
+    (p0004 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0005 :=
     @gA1i
       (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
@@ -407,6 +379,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           (synCun (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
             (synCsn (.cv u)))))
       p0015 p0016
+  exact continuation p0005 p0008 p0012 p0017
+
+/-- Stage 3 of the certificate `gWecutisobranchcwknfdv`, deriving `p0018` through `p0025`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage3 (y z u : Var) (D R S E : Class) (p0012 : _)
+    (p0017 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0018 :=
     @gBiimpd
       (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
@@ -566,6 +545,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
         (synCun (synCuni (synCwecutiso R D S E)) (synCsn (synCop (.cv y) (.cv u)))) R
         S (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))) E)
       p0024
+  exact continuation p0021 p0025
+
+/-- Stage 4 of the certificate `gWecutisobranchcwknfdv`, deriving `p0026` through `p0034`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage4 (y z u : Var) (D R S E : Class) (p0021 : _)
+    (p0025 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0026 :=
     @gA2i
       (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
@@ -736,6 +722,15 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
       (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))) S R
       (synCcnv
         (synCun (synCuni (synCwecutiso R D S E)) (synCsn (synCop (.cv y) (.cv u)))))
+  exact continuation p0033 p0034
+
+/-- Stage 5 of the certificate `gWecutisobranchcwknfdv`, deriving `p0035` through `p0045`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage5 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (hyp_wecutisobranchknterminalfdv_3 : Nominal.NPrf (.classMem (synCuni (synCwecutiso R D S E))
+    (synCvv))) (dv_cache_0001 : _) (dv_cache_0002 : _) (p0033 : _) (p0034 : _) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
   have p0035 :=
     @gBiimpi
       (synWiso (synCcnv (synCun (synCuni (synCwecutiso R D S E))
@@ -894,6 +889,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
             (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
             (synCsn (.cv u))) E))
       p0044
+  exact continuation p0039 p0045
+
+/-- Stage 6 of the certificate `gWecutisobranchcwknfdv`, deriving `p0046` through `p0052`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage6 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0039 : _) (p0045 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0046 :=
     @gA2i
       (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
@@ -1048,6 +1050,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
           (synCsn (.cv u))))
       p0051
+  exact continuation p0048 p0052
+
+/-- Stage 7 of the certificate `gWecutisobranchcwknfdv`, deriving `p0053` through `p0060`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage7 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0048 : _) (p0052 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0053 :=
     @gMpd
       (synWiso
@@ -1211,6 +1220,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                 (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))
                 (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) E
             (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))))
+  exact continuation p0059 p0060
+
+/-- Stage 8 of the certificate `gWecutisobranchcwknfdv`, deriving `p0061` through `p0064`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage8 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0059 : _) (p0060 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0061 :=
     @gA1i
       (.imp (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun (synCin D
@@ -1361,6 +1377,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
           (synCsn (.cv u))))
       p0063
+  exact continuation p0062 p0064
+
+/-- Stage 9 of the certificate `gWecutisobranchcwknfdv`, deriving `p0065` through `p0068`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage9 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0062 : _) (p0064 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0065 :=
     @gMpd
       (synWiso
@@ -1529,6 +1552,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                   (synCin D
                     (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))))))))
       p0065 p0067
+  exact continuation p0068
+
+/-- Stage 10 of the certificate `gWecutisobranchcwknfdv`, deriving `p0069` through `p0073`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage10 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0008 : _) (p0068 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0069 :=
     @gMpd
       (synWiso
@@ -1679,6 +1709,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                     (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))) (synCin D
                     (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) E
               (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))))))
+  exact continuation p0072 p0073
+
+/-- Stage 11 of the certificate `gWecutisobranchcwknfdv`, deriving `p0074` through `p0077`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage11 (y z u : Var) (D R S : Class) (h : Var) (E : Class)
+    (p0005 : _) (p0072 : _) (p0073 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0074 :=
     @gA1i
       (.imp (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun (synCin D
@@ -1843,6 +1880,14 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                 (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))
                 (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) E
             (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))))
+  exact continuation p0076 p0077
+
+/-- Stage 12 of the certificate `gWecutisobranchcwknfdv`, deriving `p0078` through `p0089`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage12 (x y z u : Var) (D R S : Class) (h : Var)
+    (E : Class) (p0001 : _) (p0076 : _) (p0077 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0078 :=
     @gA1i
       (.imp (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun (synCin D
@@ -2015,6 +2060,15 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z))))))
       (.cv h)
+  exact continuation p0080 p0083 p0088 p0089
+
+/-- Stage 13 of the certificate `gWecutisobranchcwknfdv`, deriving `p0090` through `p0102`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage13 (x y z u : Var) (D R S : Class) (h : Var)
+    (E : Class) (dv_cache_0003 : h ∉ ((Wff.classEq (.cv x) (.cv z))).fv)
+    (dv_cache_0004 : x ∉ ((Class.cv z)).fv) (dv_cache_0005 : x ∉ (D).fv) (dv_cache_0006 : _)
+    (p0080 : _) (p0083 : _) (p0088 : _) (p0089 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0090 :=
     @gSyl (.classEq (.cv x) (.cv z))
       (.classEq (synCin R (synCxp
@@ -2187,6 +2241,13 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                     (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) E
               (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))))
       p0080 p0101
+  exact continuation p0102
+
+/-- Stage 14 of the certificate `gWecutisobranchcwknfdv`, deriving `p0103` through `p0108`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdvStage14 (x y z u : Var) (D R S : Class) (h : Var)
+    (E : Class) (p0102 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0103 :=
     @gN3mix3
       (synWrex x D (synWex h (synWiso (.cv h) S (synCin R (synCxp
@@ -2343,6 +2404,67 @@ noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
                   (synCin D
                     (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))))))
       (.neg (.classMem (.cv y) (synCdm (synCuni (synCwecutiso R D S E))))) p0107
+  exact continuation p0108
+
+/-- Checked nominal proof certificate identified upstream as `g_wecutisobranchcwknfdv`. -/
+@[expose]
+noncomputable def gWecutisobranchcwknfdv (x : Var) (y : Var) (z : Var) (u : Var)
+    (D : Class) (R : Class) (S : Class) (h : Var) (E : Class) (dv_D_h : h ∉ D.fv)
+    (_dv_D_u : u ∉ D.fv) (dv_D_x : x ∉ D.fv) (_dv_D_y : y ∉ D.fv) (_dv_D_z : z ∉ D.fv)
+    (dv_E_h : h ∉ E.fv) (_dv_E_u : u ∉ E.fv) (dv_E_x : x ∉ E.fv) (_dv_E_y : y ∉ E.fv)
+    (_dv_E_z : z ∉ E.fv) (dv_R_h : h ∉ R.fv) (_dv_R_u : u ∉ R.fv) (dv_R_x : x ∉ R.fv)
+    (_dv_R_y : y ∉ R.fv) (_dv_R_z : z ∉ R.fv) (dv_S_h : h ∉ S.fv) (_dv_S_u : u ∉ S.fv)
+    (dv_S_x : x ∉ S.fv) (_dv_S_y : y ∉ S.fv) (_dv_S_z : z ∉ S.fv) (dv_h_u : h ≠ u)
+    (dv_h_x : h ≠ x) (dv_h_y : h ≠ y) (dv_h_z : h ≠ z) (_dv_u_x : u ≠ x) (_dv_u_y : u ≠ y)
+    (_dv_u_z : u ≠ z) (_dv_x_y : x ≠ y) (dv_x_z : x ≠ z) (_dv_y_z : y ≠ z)
+    (_hyp_wecutisobranchknterminalfdv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (_hyp_wecutisobranchknterminalfdv_2 : Nominal.NPrf (synWbr S (synCwe) E))
+    (hyp_wecutisobranchknterminalfdv_3 :
+      Nominal.NPrf (.classMem (synCuni (synCwecutiso R D S E)) (synCvv))) :
+    Nominal.NPrf
+      (.imp (.neg (.classMem (.cv y) (synCdm (synCuni (synCwecutiso R D S E))))) (.imp
+          (synWiso (synCun (synCuni (synCwecutiso R D S E))
+              (synCsn (synCop (.cv y) (.cv u)))) R S (synCun
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+              (synCsn (.cv y))) (synCun
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+              (synCsn (.cv u)))) (.imp (synWa (synWa (.classMem (.cv z) D) (.classEq (synCun
+                    (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+                    (synCsn (.cv y))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv z)))))) (.classEq
+                (synCun (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+                  (synCsn (.cv u))) E)) (synW3o (synWex h (synWiso (.cv h) R S D E))
+              (synWrex x E (synWex h (synWiso (.cv h) R (synCin S (synCxp (synCin E
+                          (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv x))))
+                        (synCin E (synCima (synCcnv (synCdif S (synCid)))
+                            (synCsn (.cv x)))))) D (synCin E
+                      (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv x)))))))
+              (synWrex x D (synWex h (synWiso (.cv h) S (synCin R (synCxp (synCin D
+                          (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+                        (synCin D (synCima (synCcnv (synCdif R (synCid)))
+                            (synCsn (.cv x)))))) E (synCin D
+                      (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))))))) :=
+  by
+  refine gWecutisobranchcwknfdvStage1 x y z u D R S h E dv_D_h dv_D_x dv_E_h dv_E_x dv_R_h dv_R_x
+      dv_S_h dv_S_x dv_h_u dv_h_x dv_h_y dv_h_z dv_x_z fun dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 p0001 p0002 p0004 ↦ ?_
+  refine gWecutisobranchcwknfdvStage2 y z u D R S E p0002 p0004 fun p0005 p0008 p0012 p0017 ↦ ?_
+  refine gWecutisobranchcwknfdvStage3 y z u D R S E p0012 p0017 fun p0021 p0025 ↦ ?_
+  refine gWecutisobranchcwknfdvStage4 y z u D R S E p0021 p0025 fun p0033 p0034 ↦ ?_
+  refine gWecutisobranchcwknfdvStage5 y z u D R S h E hyp_wecutisobranchknterminalfdv_3
+      dv_cache_0001 dv_cache_0002 p0033 p0034 fun p0039 p0045 ↦ ?_
+  refine gWecutisobranchcwknfdvStage6 y z u D R S h E p0039 p0045 fun p0048 p0052 ↦ ?_
+  refine gWecutisobranchcwknfdvStage7 y z u D R S h E p0048 p0052 fun p0059 p0060 ↦ ?_
+  refine gWecutisobranchcwknfdvStage8 y z u D R S h E p0059 p0060 fun p0062 p0064 ↦ ?_
+  refine gWecutisobranchcwknfdvStage9 y z u D R S h E p0062 p0064 fun p0068 ↦ ?_
+  refine gWecutisobranchcwknfdvStage10 y z u D R S h E p0008 p0068 fun p0072 p0073 ↦ ?_
+  refine gWecutisobranchcwknfdvStage11 y z u D R S h E p0005 p0072 p0073 fun p0076 p0077 ↦ ?_
+  refine gWecutisobranchcwknfdvStage12 x y z u D R S h E p0001 p0076 p0077 fun p0080 p0083 p0088
+      p0089 ↦ ?_
+  refine gWecutisobranchcwknfdvStage13 x y z u D R S h E dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 p0080 p0083 p0088 p0089 fun p0102 ↦ ?_
+  refine gWecutisobranchcwknfdvStage14 x y z u D R S h E p0102 fun p0108 ↦ ?_
   exact p0108
 
 

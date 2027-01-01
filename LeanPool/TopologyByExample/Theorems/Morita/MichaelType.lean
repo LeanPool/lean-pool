@@ -175,12 +175,12 @@ instance instParacompactSpace [PseudoMetrizableSpace M] : ParacompactSpace (Mich
     let := pseudoMetrizableSpacePseudoMetric G
     infer_instance
   obtain ⟨v, hvo, hvcov, hvlf, hvE⟩ := precise_refinement
-    (fun a ↦ (Subtype.val ⁻¹' E a : Set G)) (fun a ↦ (hEo a).preimage continuous_subtype_val)
+    (fun a ↦ (Subtype.val ⁻¹' E a : Set G)) (fun a ↦ (hEo a).preimage continuous_subtypeVal)
     (eq_univ_of_forall fun x ↦ by
       obtain ⟨a, ha⟩ := mem_iUnion.1 x.property
       exact mem_iUnion.2 ⟨a, ha⟩)
   set W : α → Set M := fun a ↦ Subtype.val '' v a
-  have hWo : ∀ a, IsOpen (W a) := fun a ↦ hGo.isOpenMap_subtype_val _ (hvo a)
+  have hWo : ∀ a, IsOpen (W a) := fun a ↦ hGo.isOpenMap_subtypeVal _ (hvo a)
   have hWE : ∀ a, W a ⊆ E a := by
     rintro a _ ⟨z, hz, rfl⟩
     exact hvE a hz
@@ -254,7 +254,7 @@ theorem not_normalSpace_prod {M : Type u} [MetricSpace M] (A : Set M)
   set B : Set (A × MichaelType M A) := {p | toM p.2 ∉ A}
   have hΔ : IsClosed Δ :=
     isClosed_diagonal.preimage
-      ((continuous_subtype_val.comp continuous_fst).prodMk (continuous_toM.comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).prodMk (continuous_toM.comp continuous_snd))
   have hB : IsClosed B := (isOpen_setOf_mem.preimage continuous_snd).isClosed_compl
   have hΔB : Disjoint Δ B := by
     rw [Set.disjoint_left]

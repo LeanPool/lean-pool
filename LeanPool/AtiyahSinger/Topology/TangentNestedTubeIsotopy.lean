@@ -66,7 +66,7 @@ private theorem exists_contMDiffOn_lift_of_open_preimage
     apply (ContMDiff.subtypeVal_comp_iff A k).mp
     intro x
     exact ((hf x x.property.1).contMDiffAt
-      (U.isOpen.mem_nhds x.property.1)).comp x contMDiff_subtype_val.contMDiffAt
+      (U.isOpen.mem_nhds x.property.1)).comp x contMDiff_subtypeVal.contMDiffAt
   let extended (x : X) := if hx : f x ∈ (A : Set Y) then q ⟨f x, hx⟩ else z₀
   have h : ContMDiff sourceModel targetModel ∞ (fun x : D ↦ extended x) := by
     apply (hq.comp hk).congr

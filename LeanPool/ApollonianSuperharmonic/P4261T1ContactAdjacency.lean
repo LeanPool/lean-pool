@@ -40,7 +40,7 @@ theorem P4261T1ContactAdjacency
     (pa : P4261T1PlacedOdometer cert h₀ C T h a)
     (pb : P4261T1PlacedOdometer cert h₀ D U f b)
     (hinc : AllowedSubtileIncidence a b) :
-    (D = C ∧ 1 < C.1.1.1 ∧ LeftLatticeAdjacent C T U h f) ∨
+    (D = C ∧ 1 < C.val.val.1 ∧ LeftLatticeAdjacent C T U h f) ∨
       SubtileLatticeAdjacent C D T U h f ∨
       SubtileLatticeAdjacent D C U T f h := by
 -- BODY
@@ -62,15 +62,15 @@ theorem P4261T1ContactAdjacency
       cases label <;> simp
   have rows := P3055T1ExteriorCentralIncidence a b ha' hb' hinc
   have left (r : Fin 4 → CircleCoordinates) (i : Fin 3) (e : Bool)
-      (hr : ProperBandQuadruple r) (hrC : r 0 = C.1.1)
-      (hDC : D.1.1 = C.1.1) (large : 1 < C.1.1.1)
+      (hr : ProperBandQuadruple r) (hrC : r 0 = C.val.val)
+      (hDC : D.val.val = C.val.val) (large : 1 < C.val.val.1)
       (hc : TileCentroid U - TileCentroid T =
         (if e = true then (1 : ℝ) else -1) •
           GaussianRealPoint (BandVectors.1 (r i.succ) (r 0)))
       (hs : pb.slope - pa.slope =
         (if e = true then (1 : ℝ) else -1) •
           GaussianRealPoint (BandVectors.2 (r i.succ) (r 0))) :
-      D = C ∧ 1 < C.1.1.1 ∧ LeftLatticeAdjacent C T U h f := by
+      D = C ∧ 1 < C.val.val.1 ∧ LeftLatticeAdjacent C T U h f := by
     have hDC' : D = C := Subtype.ext (Subtype.ext hDC)
     refine ⟨hDC', large, pa.odometer, ?_, pa.slope, pb.slope,
       pa.function_slope, pb.function_slope, Or.inr ?_⟩
@@ -83,8 +83,8 @@ theorem P4261T1ContactAdjacency
       (pa : P4261T1PlacedOdometer cert h₀ C T h a)
       (pb : P4261T1PlacedOdometer cert h₀ D U f b)
       (r : Fin 4 → CircleCoordinates) (i : Fin 3) (s : Fin 4)
-      (hr : ProperBandQuadruple r) (hrC : r 0 = C.1.1)
-      (hrD : r i.succ = D.1.1)
+      (hr : ProperBandQuadruple r) (hrC : r 0 = C.val.val)
+      (hrD : r i.succ = D.val.val)
       (hc : TileCentroid U - TileCentroid T =
         (1 / 2 : ℝ) • GaussianRealPoint
           ((⟨0, 1⟩ : GaussianInt) ^ s.val *
@@ -175,11 +175,11 @@ theorem P4261T1ContactAdjacency
       | exact cfg.secondParentOne.trans hC.symm
       | exact cfg.secondParentOne.trans hD.symm
       | exact hD.trans hC.symm
-      | (have hh : C.1.1.1 = (q 1).1 := congrArg Prod.fst hC
+      | (have hh : C.val.val.1 = (q 1).1 := congrArg Prod.fst hC
          have h₂ := cfg.secondLarge
          have h₁ := cfg.order12
          omega)
-      | (have hh : C.1.1.1 = (q 2).1 := congrArg Prod.fst hC
+      | (have hh : C.val.val.1 = (q 2).1 := congrArg Prod.fst hC
          have h₂ := cfg.secondLarge
          omega)
   all_goals

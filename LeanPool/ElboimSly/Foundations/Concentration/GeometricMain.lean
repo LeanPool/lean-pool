@@ -60,9 +60,9 @@ theorem geo_real_bound (n : ℕ) (hn : 4 ≤ n) (a : ℕ) (ha : a ≤ 4) :
       _ = (n : ℝ) ^ 12 := by ring
       _ ≤ (Real.exp ((n : ℝ) - 1)) ^ 12 := pow_le_pow_left₀ (by positivity) hn1 12
       _ = Real.exp (12 * ((n : ℝ) - 1)) := by
-          rw [← Real.exp_nat_mul]; norm_num
+          rw [← Real.exp_natCast_mul]; norm_num
   have h2 : (Real.exp (-2)) ^ (n ^ 3 - a) ≤ Real.exp (-2 * ((n : ℝ) ^ 3) + 8) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.2
     rw [Nat.cast_sub han]
     push_cast
@@ -113,7 +113,7 @@ theorem geo_count_ge_cube (hN : IsPoissonPointProcess N ((Measure.count : Measur
     exact_mod_cast Nat.choose_le_pow (n ^ 3) a
   calc ((n ^ 3).choose a : ℝ≥0∞) * _ ^ (n ^ 3 - a)
       ≤ ENNReal.ofReal (((n : ℝ) ^ 3) ^ a) * ENNReal.ofReal (Real.exp (-2)) ^ (n ^ 3 - a) :=
-        mul_le_mul' hc (pow_le_pow_left' hq2 _)
+        mul_le_mul' hc (pow_le_pow_left hq2 _)
     _ = ENNReal.ofReal ((((n : ℝ) ^ 3) ^ a) * (Real.exp (-2)) ^ (n ^ 3 - a)) := by
         rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (Real.exp_pos _).le]
     _ ≤ _ := ENNReal.ofReal_le_ofReal (geo_real_bound n hn a ha4)

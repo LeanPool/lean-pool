@@ -51,7 +51,7 @@ theorem lintegral_sq_enorm_goodHilbert_le {f : ℝ → ℂ} (hf : Integrable f) 
         (aestronglyMeasurable_stoppingGoodHilbertL2Representative hf),
         eLpNorm_stoppingGoodHilbertL2Representative_eq_enorm hf]
     _ ≤ (ENNReal.ofReal Real.pi * ‖stoppingGoodPartL2 f hf‖ₑ) ^ 2 :=
-      pow_le_pow_left' (enorm_stoppingGoodHilbertL2_le hf) 2
+      pow_le_pow_left (enorm_stoppingGoodHilbertL2_le hf) 2
     _ = ENNReal.ofReal Real.pi ^ 2 * (∫⁻ x, ‖stoppingGoodPart f x‖ₑ ^ 2) := by
       rw [mul_pow, enorm_stoppingGoodPartL2_sq_eq_lintegral hf]
     _ ≤ _ := mul_le_mul' le_rfl (lintegral_sq_enorm_stoppingGoodPart_le hf)

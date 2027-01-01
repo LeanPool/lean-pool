@@ -171,7 +171,7 @@ theorem seqInputs_of_isOrbitPartition {n : ℕ} {G : Subgroup (Perm (Fin n))} {w
   · rintro g hg u hu
     have hu' : u.val ∈ o := hu
     have := ((hblocks o ho).2 u.val hu' (g u).val).2
-      ⟨u.2, (g u).2, g, hg, rfl⟩
+      ⟨u.isLt, (g u).isLt, g, hg, rfl⟩
     exact this
   · ext u
     simp only [mem_seqUnion, List.mem_map, ptsSet]

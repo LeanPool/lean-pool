@@ -306,24 +306,24 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap H N sZ : ℕ} {BG BV : 
 /-- The conditions identifying an independent eddy datum with the actual weak stage and cell. -/
 structure WeakStageEddyPrimitiveRealization
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (χ : Vec (2 + 4 * c.chain.1.children.length) → ℝ)
+    (χ : Vec (2 + 4 * c.chain.val.children.length) → ℝ)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
-    (x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.1.children.length)
+    (x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.val.children.length)
       H N N 0 0 sZ BG BV 0) : Prop where
   response : x.response = D.weakPe level
-  left : x.data.primitive.a = D.slotStart level c.slot.1 / D.cellScaleSq level
+  left : x.data.primitive.a = D.slotStart level c.slot.val / D.cellScaleSq level
   right : x.data.primitive.b =
-    (((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level
-  carrier : x.data.primitive.U = actualIndependentCoarseNativeCarrier D c.chain.1 bw
-  metric : x.data.primitive.G = actualIndependentCoarseScaledExtendedMetric D c.chain.1
+    (((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level
+  carrier : x.data.primitive.U = actualIndependentCoarseNativeCarrier D c.chain.val bw
+  metric : x.data.primitive.G = actualIndependentCoarseScaledExtendedMetric D c.chain.val
     (D.eps (level - 1)) χ x.data.primitive.a x.data.primitive.b
-  drift : x.data.primitive.v = ocPulseCellDrift D.α D.q D.Λ D.ζ level (D.kap level) c.slot.1
+  drift : x.data.primitive.v = ocPulseCellDrift D.α D.q D.Λ D.ζ level (D.kap level) c.slot.val
   edge : x.data.primitive.edge = fun _ _ _ => []
   matrix : x.data.primitive.M = fun _ _ => 0
   coefficients : x.data.primitive.Cc = independentCarrierCoefficientExtension
-    (actualIndependentCoarseStoredCarrier D c.chain.1 bw)
-    (fun P => Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1 P))
-  phase : x.data.translations = independentFreshPhaseTranslations c.chain.1.children.length
+    (actualIndependentCoarseStoredCarrier D c.chain.val bw)
+    (fun P => Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val P))
+  phase : x.data.translations = independentFreshPhaseTranslations c.chain.val.children.length
 
 end AVRegularity.EntryWeakProofs
 end
@@ -408,9 +408,10 @@ structure WeakEddyStageMeanFamily
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)) where
   /-- The independent natural primitive datum chosen for each actual context. -/
   datum : ∀ c : WeakStageProductionContext D bw j₀ level minBase cap,
-    IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.1.children.length) H N N 0 0 sZ
+    IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.val.children.length) H N N 0 0 sZ
       BG BV 0
-  realization : ∀ c, WeakStageEddyPrimitiveRealization c (χ c.chain.1.children.length) Cc (datum c)
+  realization : ∀ c,
+    WeakStageEddyPrimitiveRealization c (χ c.chain.val.children.length) Cc (datum c)
 
 namespace WeakEddyStageMeanFamily
 variable {E : IndependentPositiveEddyDepthProducer (Fin 1) cap H N N 0 0 sZ BG BV 0}
@@ -422,7 +423,7 @@ def array (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
     (level := level) (minBase := minBase) E χ Cc)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (word : DerivativeWord2 (d - 1)) :=
-  weakEddyPhysicalArray E ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩ n
+  weakEddyPhysicalArray E ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩ n
     (F.datum c) D level d word
 
 theorem production (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
@@ -434,10 +435,10 @@ theorem production (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j�
       (∀ k ≤ H, Q.budget k ≤ D.weakPe level ^ 2 *
         (D.κ D.term * D.eps level ^ (n.val - 2) *
           D.eps (level - 1) ^ ((d : ℝ) - (n.val : ℝ)) * E.budget)) ∧
-      (∀ δ ∈ independentFreshPhaseTranslations c.chain.1.children.length,
+      (∀ δ ∈ independentFreshPhaseTranslations c.chain.val.children.length,
         IndependentSourceTranslationInvariant δ (F.array c n d word)) := by
   obtain ⟨Q, hQ, hphase⟩ := weakEddyPhysicalArray_production E
-    ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩ n (F.datum c) D level hκ hε
+    ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩ n (F.datum c) D level hκ hε
     (F.realization c).response d word
   refine ⟨Q, hQ, ?_⟩
   intro δ hδ
@@ -471,11 +472,11 @@ theorem uniform_weak_stage_eddy_mean_family (α s q : ℝ)
       IsOCStreamSeq α q Λ ζ D.Φ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
       ∀ bw j₀ level minBase, M ≤ minBase → D.term < level → ∀ Dm sX,
       ∀ Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ),
-      (∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-        IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-          (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-          N 0 (Cc p.1 A)) →
+      (∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+        IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+          (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+          N 0 (Cc p.val A)) →
       Nonempty (WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
         (level := level) (minBase := minBase) E χ Cc) := by
   obtain ⟨χ, BG, BV, hχ, hBG, hBV, E, M, hM, hprod⟩ :=
@@ -485,15 +486,15 @@ theorem uniform_weak_stage_eddy_mean_family (α s q : ℝ)
   intro D hterm hDα hDq hDΛ hDζ hstream hband bw j₀ level minBase hbase hweak Dm sX Cc hc
   have hΛ₁ : 1 ≤ D.Λ := by rw [hDΛ]; omega
   have hp (c : WeakStageProductionContext D bw j₀ level minBase J) :
-      ∃ x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.1.children.length)
+      ∃ x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.val.children.length)
         H N N 0 0 sZ BG BV 0,
-        WeakStageEddyPrimitiveRealization c (χ c.chain.1.children.length) Cc x := by
-    let A := c.chain.1
-    have hctx : A.ctxLevel = level := c.chain.2.1
-    have hslot : A.slot = c.slot.1 := c.chain.2.2.2.2.1
+        WeakStageEddyPrimitiveRealization c (χ c.chain.val.children.length) Cc x := by
+    let A := c.chain.val
+    have hctx : A.ctxLevel = level := c.chain.property.1
+    have hslot : A.slot = c.slot.val := c.chain.property.2.2.2.1
     have hA : IsAdmissibleChain D bw j₀ A.ctxLevel A.slot A := by
       rw [hctx, hslot]
-      exact c.chain.2
+      exact c.chain.property
     have hlast : A.lastLevel = level - 1 := by
       change A.lastLevel + 1 = level at hctx
       omega
@@ -501,12 +502,12 @@ theorem uniform_weak_stage_eddy_mean_family (α s q : ℝ)
         IsLiftSequence (familyLiftData (Dm := Dm) D A.ctxLevel A.slot B (D.eps (level - 1))
           (fun _ _ _ => [])) sX sZ (D.slotStart A.ctxLevel A.slot / D.cellScaleSq A.ctxLevel)
           ((((A.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ A.ctxLevel) / D.cellScaleSq A.ctxLevel)
-          N 0 (Cc c.slot.1 B) := by
+          N 0 (Cc c.slot.val B) := by
       simpa only [hctx, hslot] using hc c.slot
     obtain ⟨x, hresponse, ha, hb, hU, hG, hv, he, hmatrix, hCc', hphase, _hmean⟩ :=
       hprod D hterm hDα hDq hDΛ hDζ hstream hband A (hbase.trans c.base_bound)
         c.depth_bound (by rw [hctx]; exact hweak) bw j₀ hA (D.eps (level - 1))
-        (Construction.Stream.ocEpsilon_pos hΛ₁) (by rw [hlast]) Dm sX (Cc c.slot.1) hCc
+        (Construction.Stream.ocEpsilon_pos hΛ₁) (by rw [hlast]) Dm sX (Cc c.slot.val) hCc
     refine ⟨x, ?_⟩
     exact ⟨by simpa only [hctx] using hresponse,
       by simpa only [hctx, hslot] using ha,
@@ -533,54 +534,55 @@ theorem native_copy (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j�
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
-    (word : DerivativeWord2 (d - 1)) (Y : Vec (2 + 4 * c.chain.1.children.length))
-    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw
-      (D.eps (level - 1)) j₀ level c.slot.1)
+    (word : DerivativeWord2 (d - 1)) (Y : Vec (2 + 4 * c.chain.val.children.length))
+    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw
+      (D.eps (level - 1)) j₀ level c.slot.val)
     (t : ℝ) (ht : (D.cellScaleSq level)⁻¹ * t ∈ Icc
-      (D.slotStart level c.slot.1 / D.cellScaleSq level)
-      ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)) (z : Vec 2) :
+      (D.slotStart level c.slot.val / D.cellScaleSq level)
+      ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level))
+    (z : Vec 2) :
     fluxCoeff (weakEddyFlux D level (D.eps (level - 1))
-      (familyLiftData (Dm := Dm) D level c.slot.1 (c.atParameter Y hY).1
+      (familyLiftData (Dm := Dm) D level c.slot.val (c.atParameter Y hY).val
         (D.eps (level - 1)) (fun _ _ _ => []))
-      (Cc c.slot.1 (c.atParameter Y hY).1) n.val t) d word
-      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y) =
+      (Cc c.slot.val (c.atParameter Y hY).val) n.val t) d word
+      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.val.children.length) Y) =
       F.array c n d word t z Y := by
-  have hctx : c.chain.1.ctxLevel = level := c.chain.2.1
-  have hslot : c.chain.1.slot = c.slot.1 := c.chain.2.2.2.2.1
+  have hctx : c.chain.val.ctxLevel = level := c.chain.property.1
+  have hslot : c.chain.val.slot = c.slot.val := c.chain.property.2.2.2.1
   have hx := F.realization c
   have ha : (F.datum c).data.primitive.a =
-      D.slotStart c.chain.1.ctxLevel c.chain.1.slot / D.cellScaleSq c.chain.1.ctxLevel := by
+      D.slotStart c.chain.val.ctxLevel c.chain.val.slot / D.cellScaleSq c.chain.val.ctxLevel := by
     simpa only [hctx, hslot] using hx.left
   have hb : (F.datum c).data.primitive.b =
-      (((c.chain.1.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.1.ctxLevel) /
-        D.cellScaleSq c.chain.1.ctxLevel := by
+      (((c.chain.val.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.val.ctxLevel) /
+        D.cellScaleSq c.chain.val.ctxLevel := by
     simpa only [hctx, hslot] using hx.right
   have hv : (F.datum c).data.primitive.v = ocPulseCellDrift D.α D.q D.Λ D.ζ
-      c.chain.1.ctxLevel (D.kap c.chain.1.ctxLevel) c.chain.1.slot := by
+      c.chain.val.ctxLevel (D.kap c.chain.val.ctxLevel) c.chain.val.slot := by
     simpa only [hctx, hslot] using hx.drift
-  have hr : (F.datum c).response = D.weakPe c.chain.1.ctxLevel := by
+  have hr : (F.datum c).response = D.weakPe c.chain.val.ctxLevel := by
     simpa only [hctx] using hx.response
-  have hseq : IsLiftSequence (familyLiftData (Dm := Dm) D c.chain.1.ctxLevel c.chain.1.slot
-      (c.atParameter Y hY).1 (D.eps (level - 1)) (fun _ _ _ => [])) sX sZ
-      (D.slotStart c.chain.1.ctxLevel c.chain.1.slot / D.cellScaleSq c.chain.1.ctxLevel)
-      ((((c.chain.1.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.1.ctxLevel) /
-        D.cellScaleSq c.chain.1.ctxLevel) N 0 (Cc c.slot.1 (c.atParameter Y hY).1) := by
-    simpa only [hctx, hslot] using hCc c.slot (c.atParameter Y hY).1 (c.atParameter Y hY).2
-  have htime : (D.cellScaleSq c.chain.1.ctxLevel)⁻¹ * t ∈ Icc
-      (D.slotStart c.chain.1.ctxLevel c.chain.1.slot / D.cellScaleSq c.chain.1.ctxLevel)
-      ((((c.chain.1.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.1.ctxLevel) /
-        D.cellScaleSq c.chain.1.ctxLevel) := by
+  have hseq : IsLiftSequence (familyLiftData (Dm := Dm) D c.chain.val.ctxLevel c.chain.val.slot
+      (c.atParameter Y hY).val (D.eps (level - 1)) (fun _ _ _ => [])) sX sZ
+      (D.slotStart c.chain.val.ctxLevel c.chain.val.slot / D.cellScaleSq c.chain.val.ctxLevel)
+      ((((c.chain.val.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.val.ctxLevel) /
+        D.cellScaleSq c.chain.val.ctxLevel) N 0 (Cc c.slot.val (c.atParameter Y hY).val) := by
+    simpa only [hctx, hslot] using hCc c.slot (c.atParameter Y hY).val (c.atParameter Y hY).property
+  have htime : (D.cellScaleSq c.chain.val.ctxLevel)⁻¹ * t ∈ Icc
+      (D.slotStart c.chain.val.ctxLevel c.chain.val.slot / D.cellScaleSq c.chain.val.ctxLevel)
+      ((((c.chain.val.slot : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ c.chain.val.ctxLevel) /
+        D.cellScaleSq c.chain.val.ctxLevel) := by
     simpa only [hctx, hslot] using ht
   have hcopy := weakData_eddyFlux_produced_coefficient cap H N sZ BG BV E D hΛ hζ hband
-    c.chain.1 (by rw [hctx]; exact hweak) (by rw [hslot]; exact c.slot.property)
-    bw c.depth_bound (Cc c.slot.1) (F.datum c) hr ha hb hx.carrier hv hx.coefficients hx.phase
+    c.chain.val (by rw [hctx]; exact hweak) (by rw [hslot]; exact c.slot.property)
+    bw c.depth_bound (Cc c.slot.val) (F.datum c) hr ha hb hx.carrier hv hx.coefficients hx.phase
     n.val d (Finset.mem_Icc.mp n.property).1 (by have := (Finset.mem_Icc.mp n.property).2; omega)
     (by have := (Finset.mem_Icc.mp hd).1; omega) (Finset.mem_Icc.mp hd).2 word Y hY.1.1
     (D.eps (level - 1)) (Construction.Stream.ocEpsilon_pos hΛ) _
@@ -591,7 +593,7 @@ theorem native_copy (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j�
         (D.κ D.term * D.eps level ^ (n.val - 2) *
           D.eps (level - 1) ^ ((d : ℝ) - (n.val : ℝ)))
         (fun tt => (D.cellScaleSq level)⁻¹ * tt)
-        (fun tt _ W => E.field ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩
+        (fun tt _ W => E.field ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩
           (F.datum c) (n.val - 1) (by have := (Finset.mem_Icc.mp n.property).1; omega)
           (by have := (Finset.mem_Icc.mp n.property).2; omega) (d - 1)
           (Nat.sub_le_sub_right (Finset.mem_Icc.mp hd).2 1) word 0 0 tt 0 W) := by
@@ -620,35 +622,37 @@ theorem native_anchor_copy (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j�
     (hbw : bw ≤ 1 / 10000)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1))
     (t : ℝ) (ht : (D.cellScaleSq level)⁻¹ * t ∈ Icc
-      (D.slotStart level c.slot.1 / D.cellScaleSq level)
-      ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)) (z : Vec 2) :
+      (D.slotStart level c.slot.val / D.cellScaleSq level)
+      ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level))
+    (z : Vec 2) :
     fluxCoeff (weakEddyFlux D level (D.eps (level - 1))
-      (familyLiftData (Dm := Dm) D level c.slot.1 c.chain.1
+      (familyLiftData (Dm := Dm) D level c.slot.val c.chain.val
         (D.eps (level - 1)) (fun _ _ _ => []))
-      (Cc c.slot.1 c.chain.1) n.val t) d word
+      (Cc c.slot.val c.chain.val) n.val t) d word
       0 =
       F.array c n d word t z
-        (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0
-          (independentFreshCoarseChainPacking D c.chain.1)) := by
-  let Y := independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0
-    (independentFreshCoarseChainPacking D c.chain.1)
-  have hY := actualIndependentCoarseProductionCarrier_native_anchor D hq hΛ hζ c.chain.1 bw
-    (D.eps (level - 1)) hbw j₀ level c.slot.1 c.chain.2
+        (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0
+          (independentFreshCoarseChainPacking D c.chain.val)) := by
+  let Y := independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0
+    (independentFreshCoarseChainPacking D c.chain.val)
+  have hY := actualIndependentCoarseProductionCarrier_native_anchor D hq hΛ hζ c.chain.val bw
+    (D.eps (level - 1)) hbw j₀ level c.slot.val c.chain.property
   have hctx : c.atParameter Y hY = c.chain := by
     apply Subtype.ext
-    change actualIndependentCoarseParameterChain D c.chain.1
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y) = c.chain.1
+    change actualIndependentCoarseParameterChain D c.chain.val
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y) = c.chain.val
     rw [independentIntrinsicParameterPacking_stored]
-    exact actualIndependentCoarseParameterChain_native D (by omega) c.chain.1 c.chain.2.2.2.1
+    exact actualIndependentCoarseParameterChain_native D (by omega) c.chain.val
+      c.chain.property.2.2.1
   have hc := F.native_copy (by omega) hζ hband hweak Dm sX hCc c n d hd word Y hY t ht z
   rw [hctx] at hc
   simpa only [Y, independentIntrinsicParameterPacking_slow, smul_zero] using hc

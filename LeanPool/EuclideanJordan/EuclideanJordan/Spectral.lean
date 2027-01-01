@@ -196,7 +196,7 @@ theorem exists_annihilator_generator [Module.Finite ℝ J] (x : J) :
       rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single i₀]
       · simp only [coeff_monomial_same]
       · intro b _ hb
-        simp only [coeff_monomial, Finsupp.single_apply, Fin.val_ne_of_ne hb, ↓reduceIte]
+        simp only [coeff_monomial, Finsupp.single_apply, Fin.val_ne_of_ne hb.symm, ↓reduceIte]
       · simp only [Finset.mem_univ, not_true_eq_false, coeff_monomial_same, IsEmpty.forall_iff]
     rw [h, Polynomial.coeff_zero] at hco
     exact hi₀ hco.symm
@@ -480,8 +480,8 @@ theorem spectral_resolution (x : J) :
   classical
   obtain ⟨S, c, hidem, horth, hmem, hx⟩ := exists_orthIdem_finset x
   refine ⟨S.card, fun i => c (S.equivFin.symm i), fun i => ((S.equivFin.symm i : ℝ)),
-    ⟨fun i => hidem _ (S.equivFin.symm i).2, fun i j hij => ?_⟩, fun i => hmem _, ?_⟩
-  · refine horth _ (S.equivFin.symm i).2 _ (S.equivFin.symm j).2 fun h => hij ?_
+    ⟨fun i => hidem _ (S.equivFin.symm i).property, fun i j hij => ?_⟩, fun i => hmem _, ?_⟩
+  · refine horth _ (S.equivFin.symm i).property _ (S.equivFin.symm j).property fun h => hij ?_
     exact S.equivFin.symm.injective (Subtype.ext h)
   · rw [hx, ← Finset.sum_coe_sort S (fun a => a • c a)]
     exact (Equiv.sum_comp S.equivFin.symm (fun a : {y // y ∈ S} => (a : ℝ) • c a)).symm

@@ -1,0 +1,56 @@
+slug: degree-fibre-switches
+title: Switch distances and the first disconnected layer in integer boxes
+summary: >-
+  A switch moves a unit around a simple four-cycle. We characterize
+  when every degree-preserving change of a loopless multigraph admits
+  a shortest unrestricted switch sequence respecting all edge bounds.
+  For finite boxes we also determine the least full discrepancy of any
+  disconnected pair. A six-vertex example shows how the common edges
+  can affect reachability while the signed difference stays the same.
+branch: combinatorics
+entry_module: LeanPool.DegreeFibreSwitches
+authors:
+- Ran Baixin
+source:
+  title: Switch distances and the first disconnected layer in integer boxes
+  url: https://github.com/Ranbaixin/degree-fibre-switches/tree/684774d1f8b96139e5ce5180602fb509eaecc5d9
+  github_repo: Ranbaixin/degree-fibre-switches
+  commit: 684774d1f8b96139e5ce5180602fb509eaecc5d9
+  provenance_url: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/AUTHORS.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin directed and organized the research and selected the results.
+  OpenAI Codex GPT-6 and its native agents developed the mathematics, wrote
+  the proofs and Lean code, ported the project and performed automated checks.
+  No human mathematical verification, peer review or claim of priority.
+main_declarations:
+- DegreeBox.finite_isometry
+- DegreeBox.mixed_isometry
+- DegreeBox.first_disconnection
+- DegreeBox.layer_consequences
+- DegreeBox.Figure.figure_one
+main_results:
+- declaration: DegreeBox.finite_isometry
+  informal: "In a finite box, connectivity of every labelled degree fibre is equivalent to attaining the unrestricted switch distance for every equal-degree pair. This distance is half the full discrepancy minus the maximum number of alternating closed trails in a partition of the difference. The equivalent cycle and odd-trail tests are unchanged by capping residual widths at two."
+  source_ref: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/IsoFinite.lean#L46-L53
+- declaration: DegreeBox.mixed_isometry
+  informal: "When some or all upper bounds may be infinite, every degree fibre satisfies the unrestricted distance formula exactly when the cycle and odd-trail tests hold for every common finite replacement of infinite widths by an integer at least two. Equivalently, test once with all residual widths capped at two."
+  source_ref: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/IsoMixed.lean#L89-L98
+- declaration: DegreeBox.first_disconnection
+  informal: "For any natural budget k, some finite-box degree fibre has a disconnected pair of full discrepancy at most k if and only if an obstruction has total length at most k. An obstruction is a simple even cycle of length at least six without an odd-distance chord, or two odd closed trails meeting only at their root with no support edge joining their nonroot vertices. The trails use widths capped at two."
+  source_ref: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/BoxFinal.lean#L24-L32
+- declaration: DegreeBox.layer_consequences
+  informal: "In a finite box, every degree fibre is connected exactly when no obstruction exists. The least full discrepancy of a disconnected equal-degree pair, if finite, is even and at least six. Capping widths at two preserves every threshold. Widening them without changing the positive support cannot increase this minimum."
+  source_ref: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/BoxFinal.lean#L36-L66
+- declaration: DegreeBox.Figure.figure_one
+  informal: "In the six-label octahedral box with unit capacities, both pairs have full discrepancy six and the two states in each pair have equal labelled degrees. Three legal switches join the states with the printed common edges. Replacing those edges by the saturated triangle gives a disconnected pair."
+  source_ref: https://github.com/Ranbaixin/degree-fibre-switches/blob/684774d1f8b96139e5ce5180602fb509eaecc5d9/BoxRepair.lean#L13-L22
+tags:
+- graph-theory
+- degree-sequences
+- switches
+msc:
+- 05C07
+- 05C38

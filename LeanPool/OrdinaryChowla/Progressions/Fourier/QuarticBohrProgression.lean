@@ -709,7 +709,7 @@ lemma minkowskiSecondConstant_le_exp (m : ℕ) :
       apply pow_le_pow_left₀ (by norm_num)
       linarith [Real.add_one_le_exp (2 : ℝ)]
     _ = Real.exp (((m * (m - 1) / 2 : ℕ) : ℝ) * 2) :=
-      (Real.exp_nat_mul _ _).symm
+      (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp (2 * (m : ℝ) ^ 2) := by
       apply Real.exp_le_exp.mpr
       linarith
@@ -737,7 +737,7 @@ lemma progression_size_factor_lower_bound (m : ℕ) (hm : 0 < m)
       (δ / (8 * m)) ^ m := by
     calc
       _ = Real.exp (-(w + 8 * m)) ^ m := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
       _ ≤ _ := pow_le_pow_left₀ (Real.exp_pos _).le hbase _

@@ -35,21 +35,21 @@ theorem weighted_linear_bound_of_unit {E F ι κ : Type*}
       apply e.repr.injective
       ext i
       have hi : |e.repr x i| ≤ 0 := by simpa only [hzero, zero_div] using hx i
-      simpa only [map_zero, Finsupp.zero_apply] using (abs_nonpos_iff.mp hi)
+      simpa only [map_zero, zero_apply] using (abs_nonpos_iff.mp hi)
     intro j
-    simp only [hxi, map_zero, Finsupp.zero_apply, abs_zero, hzero, mul_zero, zero_div, le_refl]
+    simp only [hxi, map_zero, zero_apply, abs_zero, hzero, mul_zero, zero_div, le_refl]
   · have hpos : 0 < M := lt_of_le_of_ne hM (Ne.symm hzero)
     let y : E := M⁻¹ • x
     have hy : ∀ i, |e.repr y i| ≤ 1 / W i := by
       intro i
       change |e.repr (M⁻¹ • x) i| ≤ _
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hpos)]
+      rw [map_smul, smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hpos)]
       calc
         _ ≤ M⁻¹ * (M / W i) := mul_le_mul_of_nonneg_left (hx i) (inv_pos.mpr hpos).le
         _ = _ := by field_simp
     have hxy : x = M • y := by simp only [y, smul_smul, mul_inv_cancel₀ hzero, one_smul]
     intro j
-    rw [hxy, map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hpos]
+    rw [hxy, map_smul, map_smul, smul_apply, smul_eq_mul, abs_mul, abs_of_pos hpos]
     calc
       _ ≤ M * (C / V j) := mul_le_mul_of_nonneg_left (hΦ y hy j) hM
       _ = _ := by ring

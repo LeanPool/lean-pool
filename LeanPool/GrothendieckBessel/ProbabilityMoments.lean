@@ -48,7 +48,7 @@ instance closedComplexUnitDisk_nonempty : Nonempty ClosedComplexUnitDisk :=
 /-- Coercions from the closed unit disk have norm at most one. -/
 theorem ClosedComplexUnitDisk.norm_coe_le_one (z : ClosedComplexUnitDisk) :
     ‖(z : ℂ)‖ ≤ 1 := by
-  simpa using (mem_closedBall_zero_iff.mp z.2)
+  simpa using (mem_closedBall_zero_iff.mp z.property)
 
 /-- Package a complex number whose norm is at most one as a point of the closed unit disk. -/
 def Complex.toClosedUnitDisk (z : ℂ) (hz : ‖z‖ ≤ 1) : ClosedComplexUnitDisk :=
@@ -81,9 +81,9 @@ def diskMomentBCF {J : Type*} (j k : J) :
         ((x j : ClosedComplexUnitDisk) : ℂ) *
           star (((x k : ClosedComplexUnitDisk) : ℂ))
       continuous_toFun := by
-        exact ((continuous_subtype_val.comp (continuous_apply j)).mul
+        exact ((continuous_subtypeVal.comp (continuous_apply j)).mul
           (continuous_star.comp
-            (continuous_subtype_val.comp (continuous_apply k)))) }
+            (continuous_subtypeVal.comp (continuous_apply k)))) }
 
 /-- Complex-valued weak-continuity of integration of a bounded continuous test function. -/
 theorem continuous_probability_integral_complex

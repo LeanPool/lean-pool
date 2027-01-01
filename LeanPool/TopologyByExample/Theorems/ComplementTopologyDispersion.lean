@@ -98,7 +98,7 @@ private theorem discrete_of_notMem {s : Set (UltrafilterTopology F)} (hs : s ∉
   have hc : sᶜ ∈ filter F := Ultrafilter.compl_mem_iff_notMem.mpr hs
   have ho : IsOpen (insert (x : UltrafilterTopology F) sᶜ) :=
     isOpen_iff.mpr (Or.inl (mem_of_superset hc (subset_insert _ _)))
-  convert ho.preimage continuous_subtype_val using 1
+  convert ho.preimage continuous_subtypeVal using 1
   ext y
   simp [Subtype.ext_iff]
 

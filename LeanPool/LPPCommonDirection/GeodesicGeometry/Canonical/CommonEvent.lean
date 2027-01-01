@@ -236,7 +236,7 @@ theorem exists_directional_common_event
       (∀ ω ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
         B ξ true x (x + (1, 0)) ω ≤ B ξ false x (x + (1, 0)) ω ∧
         B ξ false x (x + (0, 1)) ω ≤ B ξ true x (x + (0, 1)) ω) ∧
-      (∀ ω ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 → ∀ x : Lattice,
+      (∀ ω ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 → ∀ x : Lattice,
         B ζ false x (x + (1, 0)) ω ≤ B ξ true x (x + (1, 0)) ω ∧
         B ξ true x (x + (0, 1)) ω ≤ B ζ false x (x + (0, 1)) ω) := by
   classical
@@ -256,7 +256,7 @@ theorem exists_directional_common_event
     rw [hι, hι]
     exact congrArg Subtype.val hTiltEq
   have hCrossTilt (ξ ζ : InteriorDirection) (s t : Bool)
-      (hξζ : ξ.1.1 < ζ.1.1) : (ι ξ s).val.1 ≤ (ι ζ t).val.1 := by
+      (hξζ : ξ.val.1 < ζ.val.1) : (ι ξ s).val.1 ≤ (ι ζ t).val.1 := by
     rw [hι, hι]
     exact support_first_coord_le_of_direction_lt g hShape.2.1 ξ ζ
       (tilt ξ s) (tilt ζ t) (by exact_mod_cast hξζ) (hSupport ξ s) (hSupport ζ t)
@@ -309,8 +309,8 @@ theorem exists_directional_common_event
     · exact (hC hω).1.2.2 (ι ξ true) (ι ζ false) hlt x
     · -- An equal cross-direction tilt is sampled strictly inside the flat interval.
       obtain ⟨i, hiSide, hiLim⟩ := exists_dense_directions_from_right q hq ξ
-      have hcoord := ((continuous_fst.comp continuous_subtype_val).tendsto ξ).comp hiLim
-      obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.1.1 hξζ).exists
+      have hcoord := ((continuous_fst.comp continuous_subtypeVal).tendsto ξ).comp hiLim
+      obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.val.1 hξζ).exists
       have hlow := hCrossTilt ξ (q (i n)) true false (hiSide n)
       have hupp := hCrossTilt (q (i n)) ζ false false hn
       have hSampleEq : ι (q (i n)) false = ι ξ true :=

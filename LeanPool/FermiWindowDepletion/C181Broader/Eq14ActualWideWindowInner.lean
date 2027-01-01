@@ -54,7 +54,7 @@ theorem eq14_wide_window_physical_inner {d : ℕ} (h : ℝ) (k : Fin d → ℤ)
   have hQI : Q ⊆ I := eq14_fundamental_subset_concentric_inner h q k
   have hF : F ≤ 1 := (setLIntegral_le_lintegral D η).trans_eq hMass
   have hFfin : F^2 ≠ ∞ :=
-    ne_top_of_le_ne_top ENNReal.one_ne_top (by simpa only [one_pow] using pow_le_pow_left' hF 2)
+    ne_top_of_le_ne_top ENNReal.one_ne_top (by simpa only [one_pow] using pow_le_pow_left hF 2)
   calc
     _ = F^2 * (∫⁻ x in Q, v x) := by
       rw [show F = (∫⁻ y in D, η y) from rfl, eq14_wide_physical_polynomial_gram hL c K a]
@@ -74,7 +74,7 @@ theorem eq14_wide_window_physical_inner {d : ℕ} (h : ℝ) (k : Fin d → ℤ)
       filter_upwards [ae_restrict_mem hQ] with x hx
       have hPl : F ≤ eq14PositiveSpatialConvolution M η x :=
         eq14_positive_physical_convolution_plateau h k hh hq η (hQI hx)
-      exact mul_le_mul_of_nonneg_right (pow_le_pow_left' hPl 2) zero_le
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_left hPl 2) zero_le
     _ ≤ _ := lintegral_mono' (Measure.restrict_mono_set _ hQI) le_rfl
 
 end C181Broader

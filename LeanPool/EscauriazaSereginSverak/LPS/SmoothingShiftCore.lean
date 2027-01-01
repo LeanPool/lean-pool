@@ -26,6 +26,8 @@ public section
 
 open MeasureTheory Set Filter Topology
 open CKN CKN.Foundation.Parabolic
+open scoped ENNReal
+
 noncomputable section
 namespace ESS.LPS
 
@@ -76,9 +78,44 @@ theorem lps_setIntegral_forwardShift (c d h : ℝ) (g : ParabolicPoint → ℝ) 
   exact (lps_forwardShift_measurePreserving h).setIntegral_preimage_emb
     (lps_forwardShift_measurableEmbedding h) g _
 
-/-- Integrability of a field on a slab passes to the translated field on every slab
-whose translate lies inside. -/
+/-- Almost-everywhere strong measurability and finite `eLpNorm` pass to the translated
+field on any slab whose translate lies inside. -/
 theorem lps_memLp_forwardShift {E : Type} [NormedAddCommGroup E] {p : ENNReal}
+    {a b c d h : ℝ} (hac : a ≤ c + h) (hdb : d + h ≤ b) {f : ParabolicPoint → E}
+    (hf : AEStronglyMeasurable f
+        (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) ∧
+      eLpNorm f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) < ∞) :
+    AEStronglyMeasurable (fun z : ParabolicPoint => f ((z.1, z.2 + h) : ParabolicPoint))
+        (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo c d))) ∧
+      eLpNorm (fun z : ParabolicPoint => f ((z.1, z.2 + h) : ParabolicPoint)) p
+        (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo c d))) < ∞ := by
+  have hμ := Measure.restrict_mono (lps_slab_subset hac hdb)
+    (le_rfl : (volume : Measure ParabolicPoint) ≤ volume)
+  have hmeas := hf.left.mono_measure hμ
+  have hshift := (lps_forwardShift_measurePreserving h).restrict_preimage_emb
+    (lps_forwardShift_measurableEmbedding h)
+    (spaceTimeSet (Set.univ : Set Vec3) (Ioo (c + h) (d + h)))
+  rw [← lps_forwardShift_preimage_slab c d h]
+  refine ⟨hmeas.comp_measurePreserving hshift, ?_⟩
+  exact (eLpNorm_comp_measurePreserving (p := p) hmeas hshift).trans_lt
+    ((eLpNorm_mono_measure f hμ).trans_lt hf.right)
+
+/-- Almost-everywhere strong measurability and finite `eLpNorm` on a slab pass to
+every slab over a subinterval. -/
+theorem lps_memLp_slab_mono {E : Type} [NormedAddCommGroup E] {p : ENNReal}
+    {a b c d : ℝ} (hac : a ≤ c) (hdb : d ≤ b) {f : ParabolicPoint → E}
+    (hf : AEStronglyMeasurable f
+        (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) ∧
+      eLpNorm f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) < ∞) :
+    AEStronglyMeasurable f (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo c d))) ∧
+      eLpNorm f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo c d))) < ∞ := by
+  have hμ := Measure.restrict_mono (lps_slab_subset hac hdb)
+    (le_rfl : (volume : Measure ParabolicPoint) ≤ volume)
+  exact ⟨hf.left.mono_measure hμ, (eLpNorm_mono_measure f hμ).trans_lt hf.right⟩
+
+/-- Mathlib's `MemLp` also passes to the translated field on any slab whose translate
+lies inside. -/
+theorem lps_memLp_forwardShift_of_memLp {E : Type} [NormedAddCommGroup E] {p : ENNReal}
     {a b c d h : ℝ} (hac : a ≤ c + h) (hdb : d + h ≤ b) {f : ParabolicPoint → E}
     (hf : MemLp f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b)))) :
     MemLp (fun z : ParabolicPoint => f ((z.1, z.2 + h) : ParabolicPoint)) p
@@ -91,8 +128,8 @@ theorem lps_memLp_forwardShift {E : Type} [NormedAddCommGroup E] {p : ENNReal}
     ((lps_forwardShift_measurePreserving h).restrict_preimage_emb
       (lps_forwardShift_measurableEmbedding h) _)
 
-/-- Integrability on a slab passes to every slab over a subinterval. -/
-theorem lps_memLp_slab_mono {E : Type} [NormedAddCommGroup E] {p : ENNReal}
+/-- Mathlib's `MemLp` on a slab passes to every slab over a subinterval. -/
+theorem lps_memLp_slab_mono_of_memLp {E : Type} [NormedAddCommGroup E] {p : ENNReal}
     {a b c d : ℝ} (hac : a ≤ c) (hdb : d ≤ b) {f : ParabolicPoint → E}
     (hf : MemLp f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b)))) :
     MemLp f p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo c d))) :=
@@ -224,10 +261,10 @@ theorem lps_hasSpaceTimeWeakDerivs_forwardShift {a b c d h : ℝ}
       (fun z => D2u ((z.1, z.2 + h) : ParabolicPoint))
       (fun z => Dtu ((z.1, z.2 + h) : ParabolicPoint)) := by
   obtain ⟨-, -, -, -, hid⟩ := hw
-  refine ⟨lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift hac hdb hu),
-    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift hac hdb hDu),
-    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift hac hdb hD2u),
-    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift hac hdb hDtu), ?_⟩
+  refine ⟨lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift_of_memLp hac hdb hu),
+    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift_of_memLp hac hdb hDu),
+    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift_of_memLp hac hdb hD2u),
+    lps_locallyIntegrableOn_of_memLp (lps_memLp_forwardShift_of_memLp hac hdb hDtu), ?_⟩
   intro φ hφ
   have hφs := lps_testFunction_backShift (V := ℝ) h hφ
   have hφb := lps_testFunction_slab_mono (V := ℝ) hac hdb hφs

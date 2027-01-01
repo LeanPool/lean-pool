@@ -63,7 +63,7 @@ theorem partialDerivative_harmonic_on (f : Space → ℝ) (hf : ContDiff ℝ ∞
     exact hh y hy
   unfold partialDerivative
   rw [heq.fderiv_eq]
-  simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [fderiv_fun_const, zero_apply]
 
 /-- Word derivative as an element of `word, f => partialDerivative (wordDerivative word f) i`. -/
 def wordDerivative : List (Fin 3) → (Space → ℝ) → Space → ℝ

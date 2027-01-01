@@ -54,7 +54,7 @@ theorem kGammaS_sub_gamma_apply_of_notMem_range_win {M : Model 𝒯 parabolicSem
   have hJ := hpoly _ (jMapP_mem_subspace M h P y (f y - M.gammaMap y x (f x)))
   have hN1 := hpoly _ (nVecS_mem_subspace M h P γ f y)
   have hN2 : M.gammaMap y x (nVecS M h P γ f x) j = 0 :=
-    hpoly _ (P.invariant _ (M.gamma y x).2 _ (nVecS_mem_subspace M h P γ f x))
+    hpoly _ (P.invariant _ (M.gamma y x).property _ (nVecS_mem_subspace M h P γ f x))
   simp only [Pi.add_apply, Pi.sub_apply] at hJ hN1 hN2 ⊢
   rw [hJ, hN1, hN2]; ring
 

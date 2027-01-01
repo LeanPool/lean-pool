@@ -57,7 +57,7 @@ theorem boxCoverCount_dimension_bound (d : ℕ) (K : ℝ≥0) {B ε p : ℝ}
     _ ≤ (Real.exp (3 * p + 4)) ^ d :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) (boxCoverMeshCount_add_one_le_exp K hB0 hε hp hB hK hinv)
         d
-    _ = Real.exp ((d : ℝ) * (3 * p + 4)) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp ((d : ℝ) * (3 * p + 4)) := (Real.exp_natCast_mul _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hd (by positivity))
 
 theorem exists_externalTestNet_size_budget :

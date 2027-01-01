@@ -154,22 +154,23 @@ theorem isLine_sg [T2Space (SurfaceModel a b c)] (m : ℤ) {z z' : ℝ × ℝ}
     exact clear_of_gap m (by linarith) (by linarith)
   refine ⟨?_, hcl⟩
   let pt : ℝ → ℝ × ℝ := fun s ↦ ((1 - s) * z.1 + s * z'.1, (1 - s) * z.2 + s * z'.2)
-  have hpt : ∀ t : unitInterval, pt t.1 ∈ sg z z' := fun t ↦ ⟨t.1, ⟨t.2.1, t.2.2⟩, rfl⟩
-  have hc : Continuous fun t : unitInterval ↦ pt t.1 := by
+  have hpt : ∀ t : unitInterval, pt t.val ∈ sg z z' := fun t ↦ ⟨t.val, ⟨t.property.1, t.property.2⟩,
+      rfl⟩
+  have hc : Continuous fun t : unitInterval ↦ pt t.val := by
     simp only [pt]
     fun_prop
   let g : C(unitInterval, SurfaceModel a b c) :=
-    ⟨fun t ↦ qq a b c (pt t.1), continuousOn_qq.comp_continuous hc fun t ↦ (hcl _ (hpt t)).ok⟩
+    ⟨fun t ↦ qq a b c (pt t.val), continuousOn_qq.comp_continuous hc fun t ↦ (hcl _ (hpt t)).ok⟩
   have hinj : Function.Injective g := by
     intro s t hst
-    have h₅ : pt s.1 = pt t.1 := eq_of_qq_eq (hcl _ (hpt s)) (hcl _ (hpt t)).ok hst
+    have h₅ : pt s.val = pt t.val := eq_of_qq_eq (hcl _ (hpt s)) (hcl _ (hpt t)).ok hst
     apply Subtype.ext
     obtain ⟨h₆, h₇⟩ := Prod.ext_iff.mp h₅
     simp only [pt] at h₆ h₇
-    have h₈ : (s.1 - t.1) * (z'.1 - z.1) = 0 := by linarith
-    have h₉ : (s.1 - t.1) * (z'.2 - z.2) = 0 := by linarith
+    have h₈ : (s.val - t.val) * (z'.1 - z.1) = 0 := by linarith
+    have h₉ : (s.val - t.val) * (z'.2 - z.2) = 0 := by linarith
     by_contra hst'
-    have h₁₀ : s.1 - t.1 ≠ 0 := sub_ne_zero.mpr hst'
+    have h₁₀ : s.val - t.val ≠ 0 := sub_ne_zero.mpr hst'
     have h₁₁ := (mul_eq_zero.mp h₈).resolve_left h₁₀
     have h₁₂ := (mul_eq_zero.mp h₉).resolve_left h₁₀
     exact hne (Prod.ext (by linarith) (by linarith))
@@ -196,29 +197,29 @@ theorem isOArc_of_lines {S : Type*} [TopologicalSpace S] [T2Space S] {L L' : Set
     IsOArc (L ∪ L') := by
   obtain ⟨f, rfl, rfl⟩ := h
   obtain ⟨f', hf₀, hf₁⟩ := h'
-  have hinj : ∀ {x y : unitInterval}, (f x).1 = (f y).1 → x = y := fun h ↦
+  have hinj : ∀ {x y : unitInterval}, (f x).val = (f y).val → x = y := fun h ↦
     f.injective (Subtype.ext h)
-  have hinj' : ∀ {x y : unitInterval}, (f' x).1 = (f' y).1 → x = y := fun h ↦
+  have hinj' : ∀ {x y : unitInterval}, (f' x).val = (f' y).val → x = y := fun h ↦
     f'.injective (Subtype.ext h)
-  have hra : range (fun t ↦ (f t).1) = L := by
+  have hra : range (fun t ↦ (f t).val) = L := by
     ext w
     constructor
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
     · intro hw
       exact ⟨f.symm ⟨w, hw⟩, by simp⟩
-  have hrb : range (fun t ↦ (f' t).1) = L' := by
+  have hrb : range (fun t ↦ (f' t).val) = L' := by
     ext w
     constructor
     · rintro ⟨t, rfl⟩
-      exact (f' t).2
+      exact (f' t).property
     · intro hw
       exact ⟨f'.symm ⟨w, hw⟩, by simp⟩
-  have := GraphMinor.Surface.oArc_of_two_arcs (a := fun t ↦ (f t).1) (b := fun t ↦ (f' t).1)
-    ⟨continuous_subtype_val.comp f.continuous, fun _ _ h ↦ hinj h⟩
-    ⟨continuous_subtype_val.comp f'.continuous, fun _ _ h ↦ hinj' h⟩ hf₀.symm hf₁.symm
+  have := GraphMinor.Surface.oArc_of_two_arcs (a := fun t ↦ (f t).val) (b := fun t ↦ (f' t).val)
+    ⟨continuous_subtypeVal.comp f.continuous, fun _ _ h ↦ hinj h⟩
+    ⟨continuous_subtypeVal.comp f'.continuous, fun _ _ h ↦ hinj' h⟩ hf₀.symm hf₁.symm
     (fun s t hst ↦ by
-      have hm : (f s).1 ∈ L ∩ L' := ⟨(f s).2, hst ▸ (f' t).2⟩
+      have hm : (f s).val ∈ L ∩ L' := ⟨(f s).property, hst ▸ (f' t).property⟩
       rcases huv hm with h | h
       · left
         have hs : s = 0 := hinj h

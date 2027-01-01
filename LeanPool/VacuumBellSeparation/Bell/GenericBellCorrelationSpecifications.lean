@@ -29,12 +29,12 @@ These are useful prerequisites, not hidden conditions defining a state. -/
 def BellContinuityAndBoundsSpecification : Prop :=
   ∀ A B : VonNeumannAlgebra H, Commuting A B →
     (Continuous (fun φ : StateSpace (jointAlgebra A B) =>
-      jointBellCorrelation A B φ.1)) ∧
+      jointBellCorrelation A B φ.val)) ∧
     (∀ φ : StateSpace (jointAlgebra A B),
-      1 ≤ jointBellCorrelation A B φ.1 ∧
-        jointBellCorrelation A B φ.1 ≤ Real.sqrt 2) ∧
+      1 ≤ jointBellCorrelation A B φ.val ∧
+        jointBellCorrelation A B φ.val ≤ Real.sqrt 2) ∧
     (Continuous (fun Ω : UnitSphere H =>
-      jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.1)))
+      jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.val)))
 
 /-- Definition bridge to the project's existing joint-algebra Bell quantity.
 It does not require or assert a normal extension to all bounded operators. -/

@@ -72,7 +72,7 @@ noncomputable def polymerPairMarginalRadonProcess (ϑ : ℝ) (N : ℕ) (D : Set 
     (ω : Disorder) : PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
   fun i => polymerPairMarginalRadonMeasure ϑ N
-    (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+    (i.val.1 : ℝ) (i.val.2 : ℝ) ω
 
 private theorem measurable_polymerPairMarginalRadonProcess
     (ϑ : ℝ) (N : ℕ) (D : Set ℝ) :
@@ -80,20 +80,20 @@ private theorem measurable_polymerPairMarginalRadonProcess
   apply measurable_pi_iff.mpr
   intro i
   exact measurable_polymerPairMarginalRadonMeasure ϑ N
-    (i.1.1 : ℝ) (i.1.2 : ℝ)
+    (i.val.1 : ℝ) (i.val.2 : ℝ)
 
 /-- The one-coordinate first-marginal Radon law in the disorder environment. -/
 noncomputable def polymerPlaneRadonCoordinateLaw (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) : ProbabilityMeasure RandomMeasure.PlaneRadonMeasure :=
   polymerDisorderProbability.map (fun ω => polymerMarginalRadonMeasure ϑ N
-    (i.1.1 : ℝ) (i.1.2 : ℝ) ω)
+    (i.val.1 : ℝ) (i.val.2 : ℝ) ω)
 
 /-- The first-marginal coordinate law is its disorder pushforward. -/
 theorem polymerPlaneRadonCoordinateLaw_eq_map_disorder (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) :
     (polymerPlaneRadonCoordinateLaw ϑ N D i : Measure _) =
       Measure.map (fun ω => polymerMarginalRadonMeasure ϑ N
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω) disorderLaw := rfl
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω) disorderLaw := rfl
 
 /-- The pair and first-marginal processes, coupled in the same disorder sample. -/
 noncomputable def polymerPairMarginalRadonProcessLaw (ϑ : ℝ) (N : ℕ)
@@ -114,7 +114,7 @@ theorem polymerPairMarginalCoordinateLaw_eq_map_disorder (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) :
     (polymerPairMarginalCoordinateLaw ϑ N D i : Measure _) =
       Measure.map (fun ω => polymerPairMarginalRadonMeasure ϑ N
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω) disorderLaw := by
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω) disorderLaw := by
   change Measure.map (fun m : PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) => m i)
     (Measure.map (polymerPairMarginalRadonProcess ϑ N D) disorderLaw) = _
@@ -126,14 +126,14 @@ private theorem measurable_polymerRadonProcessForJoint (ϑ : ℝ) (N : ℕ) (D :
     Measurable (polymerRadonProcess ϑ N D) := by
   apply measurable_pi_iff.mpr
   intro i
-  exact measurable_polymerRadonMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ)
+  exact measurable_polymerRadonMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ)
 
 /-- The pair coordinate law is its disorder pushforward. -/
 theorem polymerRadonCoordinateLaw_eq_map_disorder (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) :
     (polymerRadonCoordinateLaw ϑ N D i : Measure _) =
       Measure.map (fun ω => polymerRadonMeasure ϑ N
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω) disorderLaw := by
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω) disorderLaw := by
   change Measure.map (fun m : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure => m i)
     (Measure.map (polymerRadonProcess ϑ N D) disorderLaw) = _
   rw [Measure.map_map (measurable_pi_apply i)
@@ -152,7 +152,7 @@ private theorem map_fst_polymerPairMarginalCoordinateLaw (ϑ : ℝ) (N : ℕ)
     polymerRadonCoordinateLaw_eq_map_disorder,
     Measure.map_map measurable_fst
     (measurable_polymerPairMarginalRadonMeasure ϑ N
-      (i.1.1 : ℝ) (i.1.2 : ℝ))]
+      (i.val.1 : ℝ) (i.val.2 : ℝ))]
   rfl
 
 private theorem map_snd_polymerPairMarginalCoordinateLaw (ϑ : ℝ) (N : ℕ)
@@ -167,31 +167,31 @@ private theorem map_snd_polymerPairMarginalCoordinateLaw (ϑ : ℝ) (N : ℕ)
     polymerPlaneRadonCoordinateLaw_eq_map_disorder,
     Measure.map_map measurable_snd
     (measurable_polymerPairMarginalRadonMeasure ϑ N
-      (i.1.1 : ℝ) (i.1.2 : ℝ))]
+      (i.val.1 : ℝ) (i.val.2 : ℝ))]
   rfl
 
 private theorem lintegral_polymerPlaneMarginalCoordinateLaw_window (ϑ : ℝ)
     (N : ℕ) (D : Set ℝ) (i : PolymerPairIndex D) (k : ℕ) :
     ∫⁻ μ : RandomMeasure.PlaneRadonMeasure,
-        μ.1 (RandomMeasure.vagueCompactExhaustion Plane k)
+        μ.val (RandomMeasure.vagueCompactExhaustion Plane k)
       ∂(polymerPlaneRadonCoordinateLaw ϑ N D i : Measure _) =
-    ∫⁻ ω, ((polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω).map Prod.fst)
+    ∫⁻ ω, ((polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω).map Prod.fst)
       (RandomMeasure.vagueCompactExhaustion Plane k) ∂disorderLaw := by
   let g : RandomMeasure.PlaneRadonMeasure → ℝ≥0∞ :=
-    fun μ => μ.1 (RandomMeasure.vagueCompactExhaustion Plane k)
+    fun μ => μ.val (RandomMeasure.vagueCompactExhaustion Plane k)
   have hKmeas : MeasurableSet (RandomMeasure.vagueCompactExhaustion Plane k) :=
     ((RandomMeasure.vagueCompactExhaustion Plane).isCompact k).isClosed.measurableSet
   have hg : Measurable g :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   calc
     ∫⁻ μ, g μ ∂(polymerPlaneRadonCoordinateLaw ϑ N D i : Measure _) =
       ∫⁻ ω, g (polymerMarginalRadonMeasure ϑ N
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω) ∂disorderLaw := by
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω) ∂disorderLaw := by
           rw [polymerPlaneRadonCoordinateLaw_eq_map_disorder]
           exact lintegral_map hg
             (measurable_polymerMarginalRadonMeasure ϑ N
-              (i.1.1 : ℝ) (i.1.2 : ℝ))
-    _ = ∫⁻ ω, ((polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω).map Prod.fst)
+              (i.val.1 : ℝ) (i.val.2 : ℝ))
+    _ = ∫⁻ ω, ((polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω).map Prod.fst)
           (RandomMeasure.vagueCompactExhaustion Plane k) ∂disorderLaw := rfl
 
 private theorem isTight_polymerPlaneMarginalCoordinateLaws (ϑ : ℝ) (D : Set ℝ)
@@ -205,22 +205,22 @@ private theorem isTight_polymerPlaneMarginalCoordinateLaws (ϑ : ℝ) (D : Set �
   let S : Set (ProbabilityMeasure RandomMeasure.PlaneRadonMeasure) :=
     Set.range fun N : ℕ => polymerPlaneRadonCoordinateLaw ϑ N D i
   have hExp : ∀ k : ℕ, ∃ M : ℝ≥0∞, M < ∞ ∧
-      ∀ P ∈ S, ∫⁻ μ : RandomMeasure.PlaneRadonMeasure, μ.1 (K k)
+      ∀ P ∈ S, ∫⁻ μ : RandomMeasure.PlaneRadonMeasure, μ.val (K k)
           ∂(P : Measure _) ≤ M := by
     intro k
     refine ⟨volume (K k), (K.isCompact k).measure_lt_top, ?_⟩
     rintro P ⟨N, rfl⟩
     calc
-      ∫⁻ μ : RandomMeasure.PlaneRadonMeasure, μ.1 (K k)
+      ∫⁻ μ : RandomMeasure.PlaneRadonMeasure, μ.val (K k)
           ∂(polymerPlaneRadonCoordinateLaw ϑ N D i : Measure _) =
-          ∫⁻ ω, ((polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω).map Prod.fst)
+          ∫⁻ ω, ((polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω).map Prod.fst)
             (K k) ∂disorderLaw :=
               lintegral_polymerPlaneMarginalCoordinateLaw_window ϑ N D i k
       _ ≤ volume (K k) := by
             by_cases hN0 : N = 0
             · subst N
               have hzero (ω : Disorder) : polymerMeasure ϑ 0
-                  (i.1.1 : ℝ) (i.1.2 : ℝ) ω = 0 := by
+                  (i.val.1 : ℝ) (i.val.2 : ℝ) ω = 0 := by
                 rw [polymerMeasure]
                 ext A hA
                 simp [rescaledP2P]

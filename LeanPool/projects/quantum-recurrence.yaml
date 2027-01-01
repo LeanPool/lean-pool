@@ -1,0 +1,63 @@
+slug: quantum-recurrence
+title: Quantum recurrence and dephasing on a cubic lattice
+summary: >-
+  On the free positive-frequency transverse sector of a centered reciprocal two-field cubic-
+  lattice update, finite periodic packets return arbitrarily late at a strictly stable
+  full-band timestep. An explicit bound groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four and
+  revives at tick eight. In infinite volume, continuous spectra dephase at stable steps. At
+  any fixed tick, the conjugated, grid-normalized overlap of periodic samples of the
+  same spectrum converges to the infinite spatial overlap under the stated stability
+  hypotheses.
+branch: mathematical physics
+entry_module: LeanPool.C19QuantumRecurrence
+authors:
+- G. D. Partin
+source:
+  title: LeanQuantumRecurrenceDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369
+  github_repo: gpartin/LeanQuantumRecurrenceDerivation
+  commit: 7694e1138e22cc9a1cb4679e0617f6d92a237369
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean
+  proofs, verification, and downstream port.
+main_declarations:
+- C19Recurrence.periodic_quantitative_revival
+- C19Recurrence.orthogonal_four_revives_eight
+- C19Recurrence.infinite_overlap_dephases
+- C19Recurrence.sampled_overlap_tendsto
+- C19Recurrence.sampled_revival_escapes
+main_results:
+- declaration: C19Recurrence.periodic_quantitative_revival
+  informal: >-
+    At a strictly stable full-band timestep, for positive q and positive grid size,
+    a unit-spectral-mass packet's overlap comes within 2/q of the reference mode's
+    unit phase at a tick after any prescribed cutoff. The quantitative tick bound
+    counts distinct occupied relative phases.
+- declaration: C19Recurrence.orthogonal_four_revives_eight
+  informal: >-
+    The same spectral-edge packet has zero overlap at tick four and returns at tick eight up
+    to one common phase.
+- declaration: C19Recurrence.infinite_overlap_dephases
+  informal: >-
+    The spatial overlap of every continuous spectrum tends to zero on the infinite lattice
+    at a stable step.
+- declaration: C19Recurrence.sampled_overlap_tendsto
+  informal: >-
+    Under the stable-step and stable-band hypotheses, at each fixed tick the conjugated
+    and grid-normalized overlap of periodic samples tends to the infinite spatial overlap.
+- declaration: C19Recurrence.sampled_revival_escapes
+  informal: >-
+    Under the stable-step and stable-band hypotheses, for a spectrum with nonzero
+    initial infinite overlap, sufficiently large periodic grids keep the normalized
+    overlap amplitude below 3/4 on each fixed post-dephasing horizon.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

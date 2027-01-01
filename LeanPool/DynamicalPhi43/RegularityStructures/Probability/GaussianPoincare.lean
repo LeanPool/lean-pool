@@ -135,6 +135,61 @@ private theorem gaussian_stein_adjoint_sq {u : ℝ → ℝ}
       rw [hx', hsub', hadd']
       ring
 
+private theorem gaussian_neg_integral_mul_le {v u : ℝ → ℝ}
+    (hv : MemLp v 2 (gaussianReal 0 1)) (hu : MemLp u 2 (gaussianReal 0 1)) :
+    -∫ x, v x * u x ∂(gaussianReal 0 1) ≤
+      (∫ x, v x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
+        (∫ x, u x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := by
+  have hderiv_abs : MemLp (fun x => |v x|)
+      (ENNReal.ofReal (2 : ℝ)) (gaussianReal 0 1) := by
+    convert hv.abs using 1
+    · funext x
+      rfl
+    · norm_num
+  have hu_abs : MemLp (fun x => |u x|)
+      (ENNReal.ofReal (2 : ℝ)) (gaussianReal 0 1) := by
+    convert hu.abs using 1
+    · funext x
+      rfl
+    · norm_num
+  have h' := integral_mul_le_Lp_mul_Lq_of_nonneg
+    (μ := gaussianReal 0 1) (p := (2 : ℝ)) (q := (2 : ℝ))
+    Real.HolderConjugate.two_two
+    (ae_of_all _ fun x => abs_nonneg (v x))
+    (ae_of_all _ fun x => abs_nonneg (u x)) hderiv_abs hu_abs
+  have h'₂ :
+      (∫ x, |v x| * |u x| ∂(gaussianReal 0 1)) ≤
+        (∫ x, v x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
+          (∫ x, u x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := by
+    calc
+      _ ≤ (∫ x, |v x| ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
+          (∫ x, |u x| ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := h'
+      _ = _ := by
+        congr 1
+        · congr 1
+          apply integral_congr_ae
+          filter_upwards [] with x
+          norm_num [Real.rpow_two]
+        · congr 1
+          apply integral_congr_ae
+          filter_upwards [] with x
+          norm_num [Real.rpow_two]
+  have habs :
+      -∫ x, v x * u x ∂(gaussianReal 0 1) ≤
+        ∫ x, |v x| * |u x| ∂(gaussianReal 0 1) := by
+    calc
+      _ ≤ |∫ x, v x * u x ∂(gaussianReal 0 1)| :=
+        neg_le_abs _
+      _ ≤ ∫ x, |v x * u x| ∂(gaussianReal 0 1) :=
+        abs_integral_le_integral_abs
+      _ = ∫ x, |v x| * |u x| ∂(gaussianReal 0 1) := by
+        congr 1
+        funext x
+        rw [abs_mul]
+  calc
+    _ ≤ ∫ x, |v x| * |u x| ∂(gaussianReal 0 1) := habs
+    _ ≤ _ := h'₂
+
 theorem gaussian_poincare_one_dimensional_of_stein {f u : ℝ → ℝ}
     (hcont_f : ContDiff ℝ 1 f)
     (hcont_u : ContDiff ℝ 1 u)
@@ -260,59 +315,7 @@ theorem gaussian_poincare_one_dimensional_of_stein {f u : ℝ → ℝ}
         simpa [g, m] using hstein x
       rw [hg]]
     exact h_adjoint
-  have h_cauchy :
-      -∫ x, (fderiv ℝ f x 1) * u x ∂(gaussianReal 0 1) ≤
-        (∫ x, (fderiv ℝ f x 1) ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
-          (∫ x, u x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := by
-    have hderiv_abs : MemLp (fun x => |fderiv ℝ f x 1|)
-        (ENNReal.ofReal (2 : ℝ)) (gaussianReal 0 1) := by
-      convert hderiv_memLp.abs using 1
-      · funext x
-        rfl
-      · norm_num
-    have hu_abs : MemLp (fun x => |u x|)
-        (ENNReal.ofReal (2 : ℝ)) (gaussianReal 0 1) := by
-      convert hu_memLp.abs using 1
-      · funext x
-        rfl
-      · norm_num
-    have h' := integral_mul_le_Lp_mul_Lq_of_nonneg
-      (μ := gaussianReal 0 1) (p := (2 : ℝ)) (q := (2 : ℝ))
-      Real.HolderConjugate.two_two
-      (ae_of_all _ fun x => abs_nonneg ((fderiv ℝ f x 1)))
-      (ae_of_all _ fun x => abs_nonneg (u x)) hderiv_abs hu_abs
-    have h'₂ :
-        (∫ x, |fderiv ℝ f x 1| * |u x| ∂(gaussianReal 0 1)) ≤
-          (∫ x, (fderiv ℝ f x 1) ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
-            (∫ x, u x ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := by
-      calc
-        _ ≤ (∫ x, |fderiv ℝ f x 1| ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) *
-            (∫ x, |u x| ^ 2 ∂(gaussianReal 0 1)) ^ (1 / 2 : ℝ) := h'
-        _ = _ := by
-          congr 1
-          · congr 1
-            apply integral_congr_ae
-            filter_upwards [] with x
-            norm_num [Real.rpow_two]
-          · congr 1
-            apply integral_congr_ae
-            filter_upwards [] with x
-            norm_num [Real.rpow_two]
-    have habs :
-        -∫ x, (fderiv ℝ f x 1) * u x ∂(gaussianReal 0 1) ≤
-          ∫ x, |fderiv ℝ f x 1| * |u x| ∂(gaussianReal 0 1) := by
-      calc
-        _ ≤ |∫ x, (fderiv ℝ f x 1) * u x ∂(gaussianReal 0 1)| :=
-          neg_le_abs _
-        _ ≤ ∫ x, |(fderiv ℝ f x 1) * u x| ∂(gaussianReal 0 1) :=
-          abs_integral_le_integral_abs
-        _ = ∫ x, |fderiv ℝ f x 1| * |u x| ∂(gaussianReal 0 1) := by
-          congr 1
-          funext x
-          rw [abs_mul]
-    calc
-      _ ≤ ∫ x, |fderiv ℝ f x 1| * |u x| ∂(gaussianReal 0 1) := habs
-      _ ≤ _ := h'₂
+  have h_cauchy := gaussian_neg_integral_mul_le hderiv_memLp hu_memLp
   have h_variance_nonneg :
       0 ≤ Var[(fun x => f x); gaussianReal 0 1] := variance_nonneg _ _
   have h_energy_nonneg :

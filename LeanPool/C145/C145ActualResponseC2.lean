@@ -71,7 +71,7 @@ def extendPath {n : ℕ} {T : ℝ} (hT : 0 < T)
 
 /-- Restrict a continuous real forcing to the observation interval. -/
 def restrictInput (T : ℝ) (g : ℝ → ℝ) (hg : Continuous g) : Input T :=
-  ⟨fun t => g t, hg.comp continuous_subtype_val⟩
+  ⟨fun t => g t, hg.comp continuous_subtypeVal⟩
 
 /-- Pair the vertex state with the signed measurement port. -/
 def observe {n : ℕ} (b x : State n) : ℝ := ∑ v, b v * x v
@@ -389,20 +389,20 @@ private def linearPath {n : ℕ} {T : ℝ} (hT : 0 < T)
   ⟨fun t => ipLinear hT Q rates b f t,
     (intervalIntegral.continuous_primitive
       (fun a c => (continuous_linearIntegrand hT Q rates b f).intervalIntegrable a c) 0).comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
 
 private def quadraticPath {n : ℕ} {T : ℝ} (hT : 0 < T)
     (Q : Frame n) (rates : State n) (v w : Path n T) : Path n T :=
   ⟨fun t => ipQuadratic hT Q rates v w t,
     (intervalIntegral.continuous_primitive
       (fun a b => (continuous_quadraticIntegrand hT Q rates v w).intervalIntegrable a b) 0).comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
 
 private def heatPath {n : ℕ} {T : ℝ} (Q : Frame n) (rates : State n)
     (σ : ℝ) (v : Path n T) : Path n T :=
   ⟨fun t => C145.Pulse.heatAction Q rates (σ * (t : ℝ)) (v t),
     (continuous_heat Q rates).comp
-      ((continuous_const.mul continuous_subtype_val).prodMk v.continuous)⟩
+      ((continuous_const.mul continuous_subtypeVal).prodMk v.continuous)⟩
 
 private theorem linearPath_norm {n : ℕ} {T : ℝ} (hT : 0 < T)
     (Q : Frame n) (rates b : State n) (f : Input T) :
@@ -503,7 +503,7 @@ private theorem linearPath_add {n : ℕ} {T : ℝ} (hT : 0 < T)
   change ipLinear hT Q rates b (f + g) (t : ℝ) =
     ipLinear hT Q rates b f (t : ℝ) + ipLinear hT Q rates b g (t : ℝ)
   unfold ipLinear
-  simp only [extendInput, ContinuousMap.add_apply, add_smul]
+  simp only [extendInput, add_apply, add_smul]
   exact intervalIntegral.integral_add
     ((continuous_linearIntegrand hT Q rates b f).intervalIntegrable _ _)
     ((continuous_linearIntegrand hT Q rates b g).intervalIntegrable _ _)
@@ -515,7 +515,7 @@ private theorem linearPath_smul {n : ℕ} {T : ℝ} (hT : 0 < T)
   intro t
   change ipLinear hT Q rates b (c • f) (t : ℝ) = c • ipLinear hT Q rates b f (t : ℝ)
   unfold ipLinear
-  simp only [extendInput, ContinuousMap.smul_apply, smul_eq_mul, mul_smul]
+  simp only [extendInput, smul_apply, smul_eq_mul, mul_smul]
   exact intervalIntegral.integral_smul c _
 
 private theorem quadraticIntegrand_add_left {n : ℕ} {T : ℝ} (hT : 0 < T)

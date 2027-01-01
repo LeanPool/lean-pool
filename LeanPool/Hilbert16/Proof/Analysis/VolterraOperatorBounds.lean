@@ -149,7 +149,7 @@ theorem volterraOperatorBounds
   let V (a b : H) : H :=
     ⟨fun t ↦ ContinuousLinearMap.id ℝ E + ∫ u in (0 : ℝ)..(t : ℝ), F a b u,
       continuous_const.add
-        ((intervalIntegral.continuous_primitive (hInt a b) 0).comp continuous_subtype_val)⟩
+        ((intervalIntegral.continuous_primitive (hInt a b) 0).comp continuous_subtypeVal)⟩
   have hV (a b : H) (t : I) :
       V a b t = ContinuousLinearMap.id ℝ E + ∫ u in (0 : ℝ)..(t : ℝ), F a b u := rfl
   have habs (t : I) : |(t : ℝ)| ≤ h := abs_le.mpr t.property

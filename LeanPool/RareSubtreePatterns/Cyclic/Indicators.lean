@@ -87,11 +87,43 @@ end PlaneTree
 
 namespace PlaneTree
 
+private theorem forest_fringe_prefix_local {ts : List PlaneTree}
+    (ih : ∀ t ∈ ts, ∀ (i : ℕ) (hi : i < t.fringeTrees.length),
+      (t.fringeTrees[i]).dfsSeq <+: t.dfsSeq.drop i)
+    (i : ℕ) (hi : i < (ts.flatMap fringeTrees).length) :
+    ((ts.flatMap fringeTrees)[i]).dfsSeq <+: (forestSeq ts).drop i := by
+  induction ts generalizing i with
+  | nil => simp at hi
+  | cons t ts ihl =>
+    have hlt : t.dfsSeq.length = t.fringeTrees.length := length_dfsSeq t
+    simp only [List.flatMap_cons, forestSeq_cons] at hi ⊢
+    rcases lt_or_ge i t.fringeTrees.length with hit | hit
+    · rw [List.getElem_append_left hit, List.drop_append_of_le_length (by omega)]
+      exact (ih t (by simp) i hit).trans (List.prefix_append _ _)
+    · rw [List.getElem_append_right hit, List.drop_append, List.drop_eq_nil_of_le (by omega),
+        List.nil_append, hlt]
+      exact ihl (fun u hu => ih u (by simp [hu])) _ _
+
+private theorem dfsSeq_fringeTrees_prefix_local (T : PlaneTree) (i : ℕ)
+    (hi : i < T.fringeTrees.length) :
+    (T.fringeTrees[i]).dfsSeq <+: T.dfsSeq.drop i := by
+  induction T using induction_children generalizing i with
+  | step T ih =>
+    cases T with
+    | node ts =>
+      cases i with
+      | zero => simp
+      | succ i =>
+        simp only [fringeTrees_node, List.getElem_cons_succ, dfsSeq_node, List.drop_succ_cons]
+        simp only [fringeTrees_node, List.length_cons] at hi
+        exact forest_fringe_prefix_local
+          (fun t ht => ih t (by simpa using ht)) i (by omega)
+
 /-- The fringe subtree at the `i`-th vertex (DFS order, `0`-indexed) has at most `|T| - i`
 vertices. -/
 theorem vertexCount_fringeTrees_add_le (T : PlaneTree) (i : ℕ) (hi : i < T.fringeTrees.length) :
     (T.fringeTrees[i]).vertexCount + i ≤ T.vertexCount := by
-  have h := (dfsSeq_fringeTrees_prefix T i hi).length_le
+  have h := (dfsSeq_fringeTrees_prefix_local T i hi).length_le
   rw [length_dfsSeq, List.length_drop, length_dfsSeq] at h
   have : i < T.vertexCount := hi
   omega

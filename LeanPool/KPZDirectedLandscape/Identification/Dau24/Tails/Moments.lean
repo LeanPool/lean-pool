@@ -81,7 +81,7 @@ theorem abs_sub_le_wallOsc (T : ℝ) (g : C(ℝ, ℝ)) {u : ℝ} (hu : u ∈ Icc
 
 private theorem wallOsc_le {T : ℝ} {g : C(ℝ, ℝ)} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ u ∈ Icc 0 T, |g u - g 0| ≤ c) : wallOsc T g ≤ c :=
-  (ContinuousMap.norm_le _ hc).2 fun u => h u.1 u.2
+  (ContinuousMap.norm_le _ hc).2 fun u => h u.val u.property
 
 /-- `√s √(log (2/s)) ≤ √2` for `s ≥ 0`. -/
 private theorem sqrt_mul_sqrt_log_le {s : ℝ} (hs : 0 ≤ s) :

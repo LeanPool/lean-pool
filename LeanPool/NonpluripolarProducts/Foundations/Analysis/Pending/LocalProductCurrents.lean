@@ -100,18 +100,18 @@ theorem isSemipositiveOneOne_norm_smul_kahlerForm {β : RealForm n 2} (hβ : IsO
       Complex.norm_I, one_mul, Real.norm_eq_abs] at h
     nlinarith [h]
   refine ⟨⟨fun u v => ?_, fun v => ?_⟩, ⟨fun u v => ?_, fun v => ?_⟩⟩
-  · simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [sub_apply, smul_apply,
       smul_eq_mul]
     rw [show standardHermitianTwoForm n = Kahler.fundamentalFormAlt from rfl, hω u v, hβ u v]
-  · simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [sub_apply, smul_apply,
       smul_eq_mul, standardHermitianTwoForm_apply_I_smul_self]
     have := hbound v
     rw [abs_le] at this
     linarith [this.2]
-  · simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [add_apply, smul_apply,
       smul_eq_mul]
     rw [show standardHermitianTwoForm n = Kahler.fundamentalFormAlt from rfl, hω u v, hβ u v]
-  · simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [add_apply, smul_apply,
       smul_eq_mul, standardHermitianTwoForm_apply_I_smul_self]
     have := hbound v
     rw [abs_le] at this
@@ -172,7 +172,7 @@ theorem wedge_mem_formSpan {q : ℕ} {γ : RealForm n (2 * q)} (hγ : γ ∈ for
 /-- The wedge with a real `(1,1)`-form, as a linear map `Λ_q → Λ_{q+1}`. -/
 def wedgeLM (q : ℕ) {β : RealForm n 2} (hβ : IsOneOne β) :
     formSpan n q →ₗ[ℝ] formSpan n (q + 1) where
-  toFun γ := ⟨coordinateWedge (γ : RealForm n (2 * q)) β, wedge_mem_formSpan γ.2 hβ⟩
+  toFun γ := ⟨coordinateWedge (γ : RealForm n (2 * q)) β, wedge_mem_formSpan γ.property hβ⟩
   map_add' γ γ' := by
     ext1
     simp only [Submodule.coe_add, ← wedgeBilin_apply, map_add, LinearMap.add_apply]
@@ -332,7 +332,7 @@ theorem exists_density_of_measure (hT : IsPositive T) (σ : Measure U) [IsLocall
       ∀ φ : 𝓓(U, ℝ), T γ φ = ∫ x : U, φ x * f x ∂σ := by
   classical
   let _ : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
-  obtain ⟨C, hC, h₁, h₂⟩ := exists_orderUnit γ.2
+  obtain ⟨C, hC, h₁, h₂⟩ := exists_orderUnit γ.property
   set w₀ : formSpan n q := kahlerPower n q with hω
   set γ₁ : formSpan n q := C • w₀ + (-1 : ℝ) • γ with hγ₁def
   set γ₂ : formSpan n q := C • w₀ + γ with hγ₂def
@@ -487,7 +487,7 @@ def density (hT : IsPositive T) (γ : formSpan n q) : ComplexModel n → ℝ :=
   Function.extend Subtype.val (Classical.choose (hT.exists_densityOn γ)) 0
 
 theorem measurableEmbedding_val : MeasurableEmbedding (Subtype.val : U → ComplexModel n) :=
-  MeasurableEmbedding.subtype_coe U.isOpen.measurableSet
+  MeasurableEmbedding.subtypeVal U.isOpen.measurableSet
 
 theorem integral_traceMeasure_eq (hT : IsPositive T) (g : ComplexModel n → ℝ) :
     ∫ x, g x ∂(traceMeasure hT) = ∫ x : U, g x ∂(traceMeasureOn hT) :=
@@ -495,7 +495,7 @@ theorem integral_traceMeasure_eq (hT : IsPositive T) (g : ComplexModel n → ℝ
 
 theorem traceMeasure_compl (hT : IsPositive T) :
     traceMeasure hT ((U : Set (ComplexModel n))ᶜ) = 0 := by
-  rw [traceMeasure, Measure.map_apply measurable_subtype_coe U.isOpen.measurableSet.compl]
+  rw [traceMeasure, Measure.map_apply measurable_subtypeVal U.isOpen.measurableSet.compl]
   have : (Subtype.val : U → ComplexModel n) ⁻¹' (U : Set (ComplexModel n))ᶜ = ∅ := by
     ext x
     simp
@@ -504,7 +504,7 @@ theorem traceMeasure_compl (hT : IsPositive T) :
 theorem traceMeasure_lt_top (hT : IsPositive T) {K : Set (ComplexModel n)} (hK : IsCompact K)
     (hKU : K ⊆ U) : traceMeasure hT K < ⊤ := by
   have := isLocallyFiniteMeasure_traceMeasureOn hT
-  rw [traceMeasure, Measure.map_apply measurable_subtype_coe hK.measurableSet]
+  rw [traceMeasure, Measure.map_apply measurable_subtypeVal hK.measurableSet]
   have hK' : IsCompact ((Subtype.val : U → ComplexModel n) ⁻¹' K) := by
     rw [Topology.IsInducing.subtypeVal.isCompact_preimage_iff (by
       rw [Subtype.range_coe]; exact hKU)]
@@ -537,7 +537,7 @@ theorem exists_abs_density_le (hT : IsPositive T) (γ : formSpan n q) :
     exact hbound _
   · have hne : ¬ ∃ y : U, (y : ComplexModel n) = x := by
       rintro ⟨y, rfl⟩
-      exact hx y.2
+      exact hx y.property
     have : density hT γ x = 0 := by
       rw [density, Function.extend_apply' _ _ _ hne]
       rfl

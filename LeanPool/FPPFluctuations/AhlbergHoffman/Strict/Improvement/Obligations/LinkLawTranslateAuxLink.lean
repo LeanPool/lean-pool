@@ -55,17 +55,17 @@ theorem link_eq_of_corr (π : RoadPair P g n) (φ φ' : ℝ) (j j' k k' : ℤ)
     rw [hr1]
     exact copyCut_corr h1.toWalkCorr _
   have hF : ∀ a a' : ℤ,
-      (⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 (a + k0))
-          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 (a' + k1)))
+      (⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 (a + k0))
+          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 (a' + k1)))
         (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x (a + k0) (a' + k1) γ : EReal)) =
-      ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ' (true, j')) y).1.1 a)
-          ((copyWalk π (gridRoad g n φ' (true, j' + 1)) y).1.1 a'))
+      ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ' (true, j')) y).val.1 a)
+          ((copyWalk π (gridRoad g n φ' (true, j' + 1)) y).val.1 a'))
         (_ : IsAdmissibleCrossing g n φ' j' k' γ), (linkCost π φ' j' k' y a a' γ : EReal) := by
     intro a a'
-    have hu : Bridge.shiftIso W ((copyWalk π (gridRoad g n φ' (true, j')) y).1.1 a) =
-        (copyWalk π (gridRoad g n φ (true, j)) x).1.1 (a + k0) := (h0.walk.1 a).symm
-    have hv : Bridge.shiftIso W ((copyWalk π (gridRoad g n φ' (true, j' + 1)) y).1.1 a') =
-        (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 (a' + k1) := (h1.walk.1 a').symm
+    have hu : Bridge.shiftIso W ((copyWalk π (gridRoad g n φ' (true, j')) y).val.1 a) =
+        (copyWalk π (gridRoad g n φ (true, j)) x).val.1 (a + k0) := (h0.walk.1 a).symm
+    have hv : Bridge.shiftIso W ((copyWalk π (gridRoad g n φ' (true, j' + 1)) y).val.1 a') =
+        (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 (a' + k1) := (h1.walk.1 a').symm
     refine iInf_shiftWalk W hu hv _ _ (fun γ => linkCost π φ j k x (a + k0) (a' + k1) γ)
       (fun γ => linkCost π φ' j' k' y a a' γ) (fun γ => ?_) (fun γ => ?_)
     · exact isAdmissibleCrossing_shiftWalk g n φ φ' j j' k k' W hu hv γ hj hk
@@ -74,23 +74,23 @@ theorem link_eq_of_corr (π : RoadPair P g n) (φ φ' : ℝ) (j j' k k' : ℤ)
         correctedCost_corr h0, correctedCost_corr h1, gaugeAt_corr h0, gaugeAt_corr h1]
   unfold link
   calc (⨅ (a : ℤ) (a' : ℤ)
-        (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a'))
+        (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a'))
         (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x a a' γ : EReal))
       = ⨅ (a : ℤ) (a' : ℤ),
-        ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 (a + k0))
-          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 (a' + k1)))
+        ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 (a + k0))
+          ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 (a' + k1)))
         (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x (a + k0) (a' + k1) γ : EReal)
           := by
         refine ((Equiv.addRight k0).iInf_comp (g := fun a : ℤ => ⨅ (a' : ℤ)
-          (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-            ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a'))
+          (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+            ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a'))
           (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x a a' γ : EReal))).symm.trans
             ?_
         refine iInf_congr fun a => ?_
         exact ((Equiv.addRight k1).iInf_comp (g := fun a' : ℤ =>
-          ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 (a + k0))
-            ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a'))
+          ⨅ (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 (a + k0))
+            ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a'))
           (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x (a + k0) a' γ : EReal))).symm
     _ = _ := by
         refine iInf_congr fun a => iInf_congr fun a' => ?_

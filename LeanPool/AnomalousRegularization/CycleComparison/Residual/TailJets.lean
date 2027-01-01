@@ -92,9 +92,9 @@ theorem IsBoxSmooth.differentiableAt_diag_component {sX sZ : ℕ}
 /-- The zero field is box smooth. -/
 theorem isBoxSmooth_zero (sX sZ : ℕ) : IsBoxSmooth sX sZ (fun (_ _ : Vec 2) => (0 : E)) := by
   refine ⟨fun _ => contDiff_const, fun b _ z => ?_, fun a b _ _ => ?_⟩
-  · simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  · simp only [iteratedFDeriv_fun_zero]
     exact contDiff_const
-  · simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  · simp only [iteratedFDeriv_fun_zero]
     exact continuous_const
 
 /-- Every member of a cleanup chain of a box-smooth flux is box smooth. -/
@@ -233,7 +233,7 @@ theorem IsSlowSmooth.of_slowPartial {m : ℕ} {g : Vec 2 → Vec 2 → F}
   | succ b =>
     have hb : b ≤ m := by omega
     let L : Fin 2 → F →L[ℝ] (Vec 2 →L[ℝ] F) := fun k =>
-      (ContinuousLinearMap.smulRightL ℝ (Vec 2) F) (ContinuousLinearMap.proj (R := ℝ)
+      (StrongDual.smulRightL ℝ (Vec 2) F) (ContinuousLinearMap.proj (R := ℝ)
         (φ := fun _ : Fin 2 => ℝ) k)
     have hfd : ∀ (f : Vec 2 → F) (X : Vec 2), fderiv ℝ f X =
         ∑ k, L k (fderiv ℝ f X (basisVec k)) := by

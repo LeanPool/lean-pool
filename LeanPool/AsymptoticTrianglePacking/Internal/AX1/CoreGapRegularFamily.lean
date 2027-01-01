@@ -62,7 +62,7 @@ theorem card_clique2_sdiff_le (G G' : SimpleGraph V) [DecidableRel G.Adj] [Decid
       at hf
     obtain ⟨hfG, hfG'⟩ := hf
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hfG.card_eq
-    have hadj : G.Adj a b := hfG.1 (by simp) (by simp) hab
+    have hadj : G.Adj a b := hfG.isClique (by simp) (by simp) hab
     have hnadj : ¬ G'.Adj a b := by
       intro h
       refine hfG' ⟨?_, Finset.card_pair hab⟩
@@ -433,7 +433,7 @@ theorem card_clique2_le_card_edgeFinset (G : SimpleGraph V) [DecidableRel G.Adj]
     intro f hf
     simp only [Finset.mem_coe, SimpleGraph.mem_cliqueFinset_iff] at hf
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hf.card_eq
-    have hadj : G.Adj a b := hf.1 (by simp) (by simp) hab
+    have hadj : G.Adj a b := hf.isClique (by simp) (by simp) hab
     refine ⟨s(a, b), ?_, ?_⟩
     · simp only [Finset.mem_coe, SimpleGraph.mem_edgeFinset]
       exact hadj
@@ -492,7 +492,7 @@ theorem card_deleted_restrictAway_le (G : SimpleGraph V) [DecidableRel G.Adj] (L
     rw [Finset.mem_sdiff, SimpleGraph.mem_cliqueFinset_iff] at he
     obtain ⟨he1, he2⟩ := he
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he1.card_eq
-    have hadj : G.Adj a b := he1.1 (by simp) (by simp) hab
+    have hadj : G.Adj a b := he1.isClique (by simp) (by simp) hab
     have hnadj : ¬ (restrictAway G L).Adj a b := by
       intro h
       refine he2 (SimpleGraph.mem_cliqueFinset_iff.mpr ⟨?_, Finset.card_pair hab⟩)
@@ -878,7 +878,7 @@ theorem deleted_subset_heavy (G : SimpleGraph V) [DecidableRel G.Adj] (c : ℝ) 
   obtain ⟨hmem, hnot⟩ := he
   have hcl := SimpleGraph.mem_cliqueFinset_iff.mp hmem
   obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hcl.card_eq
-  have hadj : G.Adj a b := hcl.1 (by simp) (by simp) hab
+  have hadj : G.Adj a b := hcl.isClique (by simp) (by simp) hab
   by_contra hcon
   push Not at hcon
   refine hnot (SimpleGraph.mem_cliqueFinset_iff.mpr ⟨?_, Finset.card_pair hab⟩)
@@ -927,7 +927,8 @@ theorem gap_le_of_few_heavy_edges (ε : ℝ) (hε : 0 < ε) :
     intro e he
     rw [SimpleGraph.mem_cliqueFinset_iff] at he
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he.card_eq
-    have hadj : (deleteHeavy G (ρ * (Fintype.card V : ℝ))).Adj a b := he.1 (by simp) (by simp) hab
+    have hadj : (deleteHeavy G (ρ * (Fintype.card V : ℝ))).Adj a b :=
+      he.isClique (by simp) (by simp) hab
     have hmono : edgeTriangleDegree G' ({a, b} : Finset V)
         ≤ edgeTriangleDegree G ({a, b} : Finset V) := edgeTriangleDegree_mono G G' hle _
     have hbound : (edgeTriangleDegree G ({a, b} : Finset V) : ℝ) ≤ ρ * (Fintype.card V : ℝ) :=
@@ -1000,7 +1001,7 @@ theorem colorPart_hyperedge_color (G : SimpleGraph V) (col : Finset V → ℕ) (
   rw [Finset.mem_powersetCard] at he
   obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he.2
   have hadj : (colorPart G col i).Adj a b :=
-    ht.1 (he.1 (by simp)) (he.1 (by simp)) hab
+    ht.isClique (he.1 (by simp)) (he.1 (by simp)) hab
   exact hadj.2
 
 /-- Hyperedges of a triangle hypergraph are nonempty. -/

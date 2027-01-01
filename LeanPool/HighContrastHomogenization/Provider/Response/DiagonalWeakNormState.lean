@@ -53,22 +53,22 @@ section
 at almost every point. -/
 @[expose]
 noncomputable def transpose (a : CoeffSpace d) : CoeffSpace d where
-  val := AEEqFun.comp matTranspose continuous_id.matrix_transpose a.1
+  val := AEEqFun.comp matTranspose continuous_id.matrix_transpose a.val
   property := by
     intro R hR
-    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.2 R hR
+    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.property R hR
     refine ⟨lam, Lam, hlam, hle, ?_⟩
     filter_upwards [hEll,
-      AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.1] with x hx htranspose hxb
+      AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.val] with x hx htranspose hxb
     rw [htranspose]
     exact isEllipticMatrix_transpose (hx hxb)
 
 /-- The adjoint sample is represented almost everywhere by the pointwise
 transpose of the original sample. -/
 theorem transpose_ae (a : CoeffSpace d) :
-    (⇑(a.transpose.1) : CoeffField d) =ᵐ[volume]
-      fun x => matTranspose ((⇑a.1 : CoeffField d) x) :=
-  AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.1
+    (⇑(a.transpose.val) : CoeffField d) =ᵐ[volume]
+      fun x => matTranspose ((⇑a.val : CoeffField d) x) :=
+  AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.val
 
 /-- Taking the adjoint twice returns the original coefficient sample. -/
 @[simp] theorem transpose_transpose (a : CoeffSpace d) : a.transpose.transpose = a := by
@@ -89,13 +89,13 @@ point of each of them with that domain's own constants, together with the a.e.
 equality needed to transport its canonical optimizer. -/
 theorem exists_pointwise_coeffOn_family_aeeq (a : CoeffSpace d) :
     ∃ f : CoeffField d,
-      (⇑a.1 : CoeffField d) =ᵐ[volume] f ∧
+      (⇑a.val : CoeffField d) =ᵐ[volume] f ∧
         ∀ U : Book.Ch02.Domain d, ∃ (b : Book.Ch02.CoeffOn U) (lam Lam : ℝ),
           b.toCoeffField = f ∧ b.lam = lam ∧ b.Lam = Lam ∧
             IsEllipticFieldOn lam Lam (U : Set (Vec d)) f ∧
               Book.Ch02.CoeffOn.AEEq (a.coeffOn U) b := by
   obtain ⟨f, hfm, hae, hloc⟩ :=
-    exists_locally_pointwise_elliptic_representative a.2
+    exists_locally_pointwise_elliptic_representative a.property
   refine ⟨f, hae, fun U => ?_⟩
   obtain ⟨R, hR, hUR⟩ :=
     exists_ball_of_isBounded U.isDomain.isBoundedDomain.isBounded
@@ -105,7 +105,7 @@ theorem exists_pointwise_coeffOn_family_aeeq (a : CoeffSpace d) :
       (fun x hx => hell x (hUR hx))
   refine ⟨b, lam, Lam, hbf, hblam, hbLam, ?_, ?_⟩
   · exact hbEll
-  · change (⇑a.1 : CoeffField d) =ᵐ[volumeMeasureOn (U : Set (Vec d))]
+  · change (⇑a.val : CoeffField d) =ᵐ[volumeMeasureOn (U : Set (Vec d))]
       b.toCoeffField
     rw [hbf]
     exact ae_restrict_of_ae hae

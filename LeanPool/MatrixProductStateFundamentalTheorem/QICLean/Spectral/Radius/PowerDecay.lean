@@ -121,8 +121,7 @@ theorem spectralRadius_lt_one_of_eigenvalues_lt_one
   apply spectrum.spectralRadius_lt_of_forall_lt
   intro ν hν
   have hν_spec : ν ∈ spectrum ℂ F := by
-    rw [← AlgEquiv.spectrum_eq (Module.End.toContinuousLinearMap V)]
-    exact hν
+    rwa [← AlgEquiv.spectrum_eq (Module.End.toContinuousLinearMap (𝕜 := ℂ) V)]
   have hν_ev : Module.End.HasEigenvalue F ν :=
     Module.End.hasEigenvalue_iff_mem_spectrum.mpr hν_spec
   exact_mod_cast hF ν hν_ev

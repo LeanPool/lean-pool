@@ -140,7 +140,7 @@ private lemma fderiv_apply_apply_symm
   have hw := fderiv_clm_apply hfd hcw
   have hv' := congrArg (fun L : E →L[ℝ] ℝ => L w) hv
   have hw' := congrArg (fun L : E →L[ℝ] ℝ => L v) hw
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
     ContinuousLinearMap.flip_apply] at hv' hw'
   have hs :=
     second_derivative_symmetric

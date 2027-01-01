@@ -227,15 +227,15 @@ the next pulse fits inside the free-evolution interval of the previous one. -/
 def positiveTimes : ℕ → {h : ℝ // 0 < h} :=
   Nat.rec ⟨1 / 4, by norm_num⟩
     (fun n h =>
-      ⟨(choosePulse S n h.1 h.2).r / 4,
-        div_pos (choosePulse S n h.1 h.2).r_pos (by norm_num)⟩)
+      ⟨(choosePulse S n h.val h.property).r / 4,
+        div_pos (choosePulse S n h.val h.property).r_pos (by norm_num)⟩)
 
 /-- The time scale `h_n`. -/
-def h (n : ℕ) : ℝ := (positiveTimes S n).1
+def h (n : ℕ) : ℝ := (positiveTimes S n).val
 
 /-- The pulse `u_n` and the free-evolution time `r_n` selected at step `n`. -/
 def data (n : ℕ) : FrozenPulse S n (h S n) :=
-  choosePulse S n (h S n) (positiveTimes S n).2
+  choosePulse S n (h S n) (positiveTimes S n).property
 
 /-- The free-evolution time `r_n ∈ (0, h_n]`. -/
 def r (n : ℕ) : ℝ := (data S n).r
@@ -243,7 +243,7 @@ def r (n : ℕ) : ℝ := (data S n).r
 /-- The state `x_n = Φ_{h_n} u_n`. -/
 def x (n : ℕ) : X := S.Φ (h S n) (data S n).pulse.input
 
-lemma h_pos (n : ℕ) : 0 < h S n := (positiveTimes S n).2
+lemma h_pos (n : ℕ) : 0 < h S n := (positiveTimes S n).property
 lemma r_pos (n : ℕ) : 0 < r S n := (data S n).r_pos
 lemma r_le_h (n : ℕ) : r S n ≤ h S n := (data S n).r_le
 lemma h_zero : h S 0 = 1 / 4 := rfl

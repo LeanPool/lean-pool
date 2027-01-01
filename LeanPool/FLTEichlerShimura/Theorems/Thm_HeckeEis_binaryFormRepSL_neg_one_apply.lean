@@ -73,7 +73,8 @@ theorem solution (K : Type*) [CommRing K] (n : ℕ) (P : ↥(HeckeEis.BinaryForm
   classical
   apply Subtype.ext
   rw [binaryFormRepSL_apply_coe, Submodule.coe_smul]
-  have hhom : (P : MvPolynomial (Fin 2) K).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
+  have hhom : (P : MvPolynomial (Fin 2) K).IsHomogeneous n :=
+      (mem_homogeneousSubmodule n _).mp P.property
   have h0 : binarySubst K ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) (X 0) = -X 0 := by
     rw [binarySubst_X]; simp [Matrix.one_apply]
   have h1 : binarySubst K ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) (X 1) = -X 1 := by

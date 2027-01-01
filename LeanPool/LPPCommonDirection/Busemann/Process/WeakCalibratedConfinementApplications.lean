@@ -53,7 +53,7 @@ theorem ae_calibrated_confinement_of_shape_and_lower_bound
     (h : SupportTilt g)
     (hLower : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, 1 ≤ N ∧ ∀ z : ℕ × ℕ, N ≤ z.1 + z.2 →
-        -h.1.1 * (z.1 : ℝ) + -h.1.2 * (z.2 : ℝ) -
+        -h.val.1 * (z.1 : ℝ) + -h.val.2 * (z.2 : ℝ) -
           ε * ((z.1 + z.2 : ℕ) : ℝ) ≤
             C x (x + ((z.1 : ℤ), (z.2 : ℤ))) s)
     (left right : InteriorDirection)
@@ -61,8 +61,8 @@ theorem ae_calibrated_confinement_of_shape_and_lower_bound
       g (Real.toNNReal t, Real.toNNReal (1 - t))) (Set.Icc 0 1))
     (hContact : ∀ t : ℝ, t ∈ Set.Icc 0 1 →
       (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-        h.1.1 * t + h.1.2 * (1 - t) = 0 ↔
-          (left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ))) :
+        h.val.1 * t + h.val.2 * (1 - t) = 0 ↔
+          (left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ))) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
       (∀ n, (d n).1 + (d n).2 = n) →
       ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n),
@@ -70,8 +70,8 @@ theorem ae_calibrated_confinement_of_shape_and_lower_bound
           C ((p n).vertex k.castSucc) ((p n).vertex k.succ) s =
             weights s ((p n).vertex k.castSucc)) →
         ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
-          (left.1.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
-          ((d n).1 : ℝ) / (n : ℝ) < (right.1.1 : ℝ) + ε := by
+          (left.val.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
+          ((d n).1 : ℝ) / (n : ℝ) < (right.val.1 : ℝ) + ε := by
   classical
   -- Transfer the shape events through the weight map.
   have hWeightMP : MeasurePreserving weights P (environmentLaw μ) :=
@@ -116,18 +116,18 @@ theorem ae_calibrated_endpoints_confined_of_extreme_support_lower
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
-    (hext : (∀ k : SupportTilt g, SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
-      (∀ k : SupportTilt g, SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+    (hh : SupportsAt g η h.val)
+    (hext : (∀ k : SupportTilt g, SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
+      (∀ k : SupportTilt g, SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
-      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i)
+      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i)
     (left right : InteriorDirection)
     (hContinuous : ContinuousOn (fun t : ℝ =>
       g (Real.toNNReal t, Real.toNNReal (1 - t))) (Set.Icc 0 1))
     (hContact : ∀ t : ℝ, t ∈ Set.Icc 0 1 →
       (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-        h.1.1 * t + h.1.2 * (1 - t) = 0 ↔
-          (left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ))) :
+        h.val.1 * t + h.val.2 * (1 - t) = 0 ↔
+          (left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ))) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
       (∀ n, (d n).1 + (d n).2 = n) →
       ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n),
@@ -135,8 +135,8 @@ theorem ae_calibrated_endpoints_confined_of_extreme_support_lower
           B ((p n).vertex k.castSucc) ((p n).vertex k.succ) s =
             processEnvironment s ((p n).vertex k.castSucc)) →
         ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
-          (left.1.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
-          ((d n).1 : ℝ) / (n : ℝ) < (right.1.1 : ℝ) + ε := by
+          (left.val.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
+          ((d n).1 : ℝ) / (n : ℝ) < (right.val.1 : ℝ) + ε := by
   -- Combine the shape event with the lower cocycle estimate.
   have hHom (c : ℝ≥0) (z : Quadrant) :
       g (c • z) = (c : ℝ) * g z := hShape.2.1 c z

@@ -96,7 +96,7 @@ end EndpointSide
 def IsEndpointVertex
     (hp : Nat.Prime p) (N L : Nat) (s : EndpointSide)
     (x : GlobalVertex hp N L) : Prop :=
-  (globalPoint hp N L x).time.1 = s.time
+  (globalPoint hp N L x).time.val = s.time
 
 noncomputable instance endpointVertexDecidable
     (hp : Nat.Prime p) (N L : Nat) (s : EndpointSide)
@@ -122,7 +122,7 @@ noncomputable instance endpointVertexDecidableEq
 noncomputable def endpointSpatialPoint
     (hp : Nat.Prime p) (N L : Nat) (s : EndpointSide)
     (x : EndpointVertex hp N L s) : Realization p :=
-  (globalPoint hp N L x.1).spatial
+  (globalPoint hp N L x.val).spatial
 
 /-- On a fixed horizontal component, the spatial point determines the global sampled vertex. -/
 theorem endpointSpatialPoint_injective
@@ -137,15 +137,15 @@ theorem endpointSpatialPoint_injective
     intro u v huv
     exact Quotient.sound huv
   apply hglobal
-  cases hx : globalPoint hp N L x.1 with
+  cases hx : globalPoint hp N L x.val with
   | mk xs xt =>
-    cases hy : globalPoint hp N L y.1 with
+    cases hy : globalPoint hp N L y.val with
     | mk ys yt =>
       congr
       · simpa [endpointSpatialPoint, hx, hy] using hxy
-      · have hxt : xt.1 = s.time := by
+      · have hxt : xt.val = s.time := by
           simpa [IsEndpointVertex, hx] using x.property
-        have hyt : yt.1 = s.time := by
+        have hyt : yt.val = s.time := by
           simpa [IsEndpointVertex, hy] using y.property
         apply Subtype.ext
         exact hxt.trans hyt.symm
@@ -194,7 +194,7 @@ noncomputable def rawEndpointInterpolant
     (a : Assignment hp N L) (x : Realization p) : Fin p → Real :=
   ∑ v : EndpointVertex hp N L s,
     endpointCardinalWeight hp N L s v x •
-      vectorValue hp N L a v.1
+      vectorValue hp N L a v.val
 
 /-- The raw interpolant realizes every prescribed horizontal sample. -/
 @[simp] theorem rawEndpointInterpolant_sample
@@ -202,7 +202,7 @@ noncomputable def rawEndpointInterpolant
     (a : Assignment hp N L) (v : EndpointVertex hp N L s) :
     rawEndpointInterpolant hp N L s a
       (endpointSpatialPoint hp N L s v) =
-        vectorValue hp N L a v.1 := by
+        vectorValue hp N L a v.val := by
   classical
   unfold rawEndpointInterpolant
   rw [Finset.sum_eq_single v]
@@ -306,7 +306,7 @@ theorem endpointInterpolant_equivariant
     (a : Assignment hp N L) (v : EndpointVertex hp N L s) :
     endpointInterpolant hp N L s a
       (endpointSpatialPoint hp N L s v) =
-        vectorValue hp N L a v.1 := by
+        vectorValue hp N L a v.val := by
   classical
   change ((Fintype.card (PrimeSymmetry p) : Real)⁻¹) •
       ∑ g : PrimeSymmetry p,
@@ -317,18 +317,18 @@ theorem endpointInterpolant_equivariant
   have hterm : ∀ g : PrimeSymmetry p,
       g⁻¹ • rawEndpointInterpolant hp N L s a
           (g • endpointSpatialPoint hp N L s v) =
-        vectorValue hp N L a v.1 := by
+        vectorValue hp N L a v.val := by
     intro g
     let gv : EndpointVertex hp N L s :=
-      ⟨g • v.1, by simpa [IsEndpointVertex] using v.2⟩
+      ⟨g • v.val, by simpa [IsEndpointVertex] using v.property⟩
     have hpoint : endpointSpatialPoint hp N L s gv =
         g • endpointSpatialPoint hp N L s v := by
       simp [endpointSpatialPoint, gv]
     rw [← hpoint, rawEndpointInterpolant_sample]
-    simp [gv, vectorValue_smul hp N L a g v.1]
+    simp [gv, vectorValue_smul hp N L a g v.val]
   calc
     _ = ((Fintype.card (PrimeSymmetry p) : Real)⁻¹) •
-        ∑ _g : PrimeSymmetry p, vectorValue hp N L a v.1 := by
+        ∑ _g : PrimeSymmetry p, vectorValue hp N L a v.val := by
       congr 1
       apply Finset.sum_congr rfl
       intro g _
@@ -406,15 +406,15 @@ theorem endpointInterpolant_vertexValue
     · unfold IsEndpointVertex
       rw [globalPoint_sampleVertex]
       change ((RelativeCollarMiddlePrism.cellSystem hp N L).facetSignature
-        (endpointOccurrence hp N L EndpointSide.lower q eta) i).time.1 = 0
+        (endpointOccurrence hp N L EndpointSide.lower q eta) i).time.val = 0
       simpa [ExplicitAffineRelativeCollar.lowerCylinderPoint] using
-        congrArg (fun z : CylinderPoint p => z.time.1) hsig
+        congrArg (fun z : CylinderPoint p => z.time.val) hsig
     · unfold IsEndpointVertex
       rw [globalPoint_sampleVertex]
       change ((RelativeCollarMiddlePrism.cellSystem hp N L).facetSignature
-        (endpointOccurrence hp N L EndpointSide.upper q eta) i).time.1 = 1
+        (endpointOccurrence hp N L EndpointSide.upper q eta) i).time.val = 1
       simpa [ExplicitAffineRelativeCollar.upperCylinderPoint] using
-        congrArg (fun z : CylinderPoint p => z.time.1) hsig
+        congrArg (fun z : CylinderPoint p => z.time.val) hsig
   let v : EndpointVertex hp N L s :=
     ⟨sampleVertex hp N L (o.1, o.2.succAbove i), hendpoint⟩
   have hspatial : endpointSpatialPoint hp N L s v =
@@ -565,9 +565,9 @@ def EndpointStraightLineSafe
     (a : Assignment hp N L) : Prop :=
   ∀ (q : TopCell hp (N + L)) (w : StandardSimplex (p - 1))
     (u : Set.Icc (0 : Real) 1),
-    (1 - u.1) • (EndpointSide.zeroFreeMap (hp := hp) (F₀ := F₀) (F₁ := F₁) s).map
+    (1 - u.val) • (EndpointSide.zeroFreeMap (hp := hp) (F₀ := F₀) (F₁ := F₁) s).map
         (chart hp (N + L) q (StandardSimplex.toDelta w)) +
-      u.1 • value hp (N + L) (endpointInterpolant hp N L s a) q w ≠ 0
+      u.val • value hp (N + L) (endpointInterpolant hp N L s a) q w ≠ 0
 
 /-- Stable endpoint approximation extracted from one generic prism assignment. -/
 noncomputable def stableEndpointApproximation
@@ -597,19 +597,19 @@ theorem segment_ne_zero_of_norm_sub_lt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {x y : E} {r : Real} (hr : r ≤ ‖x‖) (hxy : ‖y - x‖ < r)
     (u : Set.Icc (0 : Real) 1) :
-    (1 - u.1) • x + u.1 • y ≠ 0 := by
+    (1 - u.val) • x + u.val • y ≠ 0 := by
   intro hzero
-  have hx : x = u.1 • (x - y) := by
+  have hx : x = u.val • (x - y) := by
     apply eq_of_sub_eq_zero
     calc
-      x - u.1 • (x - y) = (1 - u.1) • x + u.1 • y := by module
+      x - u.val • (x - y) = (1 - u.val) • x + u.val • y := by module
       _ = 0 := hzero
-  have hu0 : 0 ≤ u.1 := u.2.1
-  have hu1 : u.1 ≤ 1 := u.2.2
+  have hu0 : 0 ≤ u.val := u.property.1
+  have hu1 : u.val ≤ 1 := u.property.2
   have hnorm : ‖x‖ ≤ ‖y - x‖ := by
     calc
-      ‖x‖ = ‖u.1 • (x - y)‖ := congrArg norm hx
-      _ = u.1 * ‖x - y‖ := by
+      ‖x‖ = ‖u.val • (x - y)‖ := congrArg norm hx
+      _ = u.val * ‖x - y‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hu0]
       _ ≤ ‖x - y‖ := by
         nlinarith [norm_nonneg (x - y)]

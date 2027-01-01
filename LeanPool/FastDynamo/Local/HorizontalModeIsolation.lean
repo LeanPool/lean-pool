@@ -276,11 +276,11 @@ first graph coordinate is a nonzero null vector of `𝔸_w(λ)`. -/
 theorem horizontalPencilForm_apply_eq_zero_of_isEigenpair
     (N : ℝ) (w : WholePlaneC3LInf) (lambda : ℂ) (u : HorizontalFormDomain N w)
     (heig : (horizontalFormOperator N w).IsEigenpair lambda u) :
-    horizontalPencilForm N w lambda u.1.1 = 0 := by
+    horizontalPencilForm N w lambda u.val.1 = 0 := by
   refine ContinuousLinearMap.ext fun phi ↦ ?_
   have he := heig.2
-  change -u.1.2 = lambda • wholePlaneH1Embedding C2 u.1.1 at he
-  have hsum : u.1.2 + lambda • wholePlaneH1Embedding C2 u.1.1 = 0 := by
+  change -u.val.2 = lambda • wholePlaneH1Embedding C2 u.val.1 at he
+  have hsum : u.val.2 + lambda • wholePlaneH1Embedding C2 u.val.1 = 0 := by
     rw [← he, add_neg_cancel]
   have hpaired := congrArg (inner ℂ (wholePlaneH1Embedding C2 phi)) hsum
   rw [horizontalPencilForm_apply, horizontalFormDomain_relation N w u phi, zero_apply]
@@ -297,10 +297,10 @@ theorem mem_horizontalSpectrum_of_isEigenpair
   refine ⟨hlam, fun hinv => ?_⟩
   have hzero := horizontalPencilForm_apply_eq_zero_of_isEigenpair N w lambda u heig
   obtain ⟨e, he⟩ := hinv
-  have hb : u.1.1 = 0 := by
-    have h1 : e u.1.1 = 0 := by
-      rw [show e u.1.1 = horizontalPencilForm N w lambda u.1.1 from
-        congrArg (fun T : WholePlaneC2H1 →L[ℂ] ComplexAntiDual WholePlaneC2H1 => T u.1.1) he]
+  have hb : u.val.1 = 0 := by
+    have h1 : e u.val.1 = 0 := by
+      rw [show e u.val.1 = horizontalPencilForm N w lambda u.val.1 from
+        congrArg (fun T : WholePlaneC2H1 →L[ℂ] ComplexAntiDual WholePlaneC2H1 => T u.val.1) he]
       exact hzero
     have := congrArg e.symm h1
     simpa using this

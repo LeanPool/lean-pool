@@ -60,7 +60,8 @@ theorem exists_oArc_loop {F : Set S} (hF : IsOArc F) {a₀ : S} (ha : a₀ ∈ F
     omega
   have hIoo : ∀ {t : I}, t ≠ 0 → t ≠ 1 → (0 : ℝ) < t ∧ (t : ℝ) < 1 := by
     intro t h₁ h₂
-    refine ⟨lt_of_le_of_ne t.2.1 fun h' => h₁ (Subtype.ext h'.symm), lt_of_le_of_ne t.2.2 fun h' =>
+    refine ⟨lt_of_le_of_ne t.property.1 fun h' => h₁ (Subtype.ext h'.symm),
+        lt_of_le_of_ne t.property.2 fun h' =>
       h₂ (Subtype.ext h')⟩
   refine ⟨fun t => p (2 * Real.pi * t), by fun_prop, ?_, by simpa using h0, by simpa using h2,
     ?_, ?_⟩
@@ -185,23 +186,23 @@ theorem exists_cut_region (hS : IsClosedSurface S) (hmax : RadMax (PaintingOrDra
         · rintro z rfl
           exact ⟨line_left_mem hT, line_left_mem hF⟩
       obtain ⟨φ, h₀, h₁⟩ := IsLineWithEnds.union hT hF hcap
-      have hinj : Function.Injective fun t : I => (φ t).1 :=
+      have hinj : Function.Injective fun t : I => (φ t).val :=
         fun t t' h' => φ.injective (Subtype.ext h')
-      refine ⟨fun t => (φ t).1, by fun_prop, hinj.injOn, by
-        change (φ 0).1 ∉ s
+      refine ⟨fun t => (φ t).val, by fun_prop, hinj.injOn, by
+        change (φ 0).val ∉ s
         rw [h₀]
         exact hhs true, by
-        change (φ 1).1 ∉ s
+        change (φ 1).val ∉ s
         rw [h₁]
         exact hhs false, ?_, fun t h₂ h₃ => ?_⟩
       · ext z
         constructor
         · rintro ⟨t, rfl⟩
-          exact (φ t).2
+          exact (φ t).property
         · intro hz
           obtain ⟨t, ht⟩ := φ.surjective ⟨z, hz⟩
           exact ⟨t, congrArg Subtype.val ht⟩
-      · refine hCs _ (φ t).2 ?_ ?_
+      · refine hCs _ (φ t).property ?_ ?_
         · exact fun h' => h₂ (hinj (h'.trans h₀.symm))
         · exact fun h' => h₃ (hinj (h'.trans h₁.symm))
   obtain ⟨T₁, T₂, hT₁, hT₂, hT₁₂, hcov, hcl₁, hcl₂⟩ := exists_crosscut_sides hS hsd hac hai ha0 ha1

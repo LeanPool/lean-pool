@@ -23,7 +23,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4818T1ClosedOverlaps (K : DiamondParameter) :
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     let c : GaussianInt := ⟨-k - 1, k⟩
@@ -46,22 +46,22 @@ theorem P4818T1ClosedOverlaps (K : DiamondParameter) :
 -- BODY
   change {k : Nat // 0 < k} at K
   dsimp only
-  let k : Int := K.1
+  let k : Int := K.val
   let a : GaussianInt := ⟨0, -2 * k⟩
   let b : GaussianInt := ⟨k + 1, k⟩
   let c : GaussianInt := ⟨-k - 1, k⟩
   have hk : 0 < k := by
     dsimp [k]
-    exact_mod_cast K.2
+    exact_mod_cast K.property
   have mem (z : GaussianInt) : z ∈ DiamondVertexDomains K false ↔
       -k ≤ z.re ∧ z.re ≤ k ∧ 0 ≤ z.im ∧ z.im ≤ 2 * k ∧
       z.re + z.im ≤ 2 * k + 1 ∧ -z.re + z.im ≤ 2 * k + 1 ∧
       z.re - z.im ≤ 1 ∧ -z.re - z.im ≤ 1 := by
     have raw : z ∈ DiamondVertexDomains K false ↔
-        z.re.natAbs ≤ K.1 ∧ (z.im - k).natAbs ≤ K.1 ∧
-        z.re.natAbs + (z.im - k).natAbs ≤ K.1 + 1 := by
+        z.re.natAbs ≤ K.val ∧ (z.im - k).natAbs ≤ K.val ∧
+        z.re.natAbs + (z.im - k).natAbs ≤ K.val + 1 := by
       change max z.re.natAbs (max (z.im - k).natAbs
-        (z.re.natAbs + (z.im - k).natAbs - 1)) ≤ K.1 ↔ _
+        (z.re.natAbs + (z.im - k).natAbs - 1)) ≤ K.val ↔ _
       simp only [max_le_iff, Nat.sub_le_iff_le_add]
     rw [raw]
     have h1 := Int.natCast_natAbs z.re

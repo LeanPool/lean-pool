@@ -282,7 +282,7 @@ noncomputable def PolygonalCircle.edgeComplex (J : PolygonalCircle) : PlaneCompl
         exact (Finset.card_le_card hsi).trans hp)
     let e : s ↪ A :=
       { toFun := fun v =>
-          ⟨J.vertex v, Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩
+          ⟨J.vertex v, Finset.mem_image.mpr ⟨v, v.property, rfl⟩⟩
         inj' := by
           intro v w hvw
           apply Subtype.ext
@@ -941,19 +941,19 @@ interior a clopen piece of the connected polygon interior. -/
 theorem TriangleMesh.exists_edgeNeighbor_of_polygonalDisk (M : TriangleMesh)
     (J : PolygonalCircle) (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (hmore : 1 < M.triangles.card) :
-    ∃ U : M.Triangle, T.1 ≠ U.1 ∧ M.AreEdgeNeighbors T.1 U.1 := by
+    ∃ U : M.Triangle, T.val ≠ U.val ∧ M.AreEdgeNeighbors T.val U.val := by
   by_contra hexists
-  have hNoNeighbor {u : Finset M.Vertex} (hu : u ∈ M.triangles) (hne : T.1 ≠ u) :
-      ¬M.AreEdgeNeighbors T.1 u := by
+  have hNoNeighbor {u : Finset M.Vertex} (hu : u ∈ M.triangles) (hne : T.val ≠ u) :
+      ¬M.AreEdgeNeighbors T.val u := by
     intro hneighbor
     exact hexists ⟨⟨u, hu⟩, hne, hneighbor⟩
-  have hAllBoundary : ∀ e ∈ M.triangleEdges T.1, M.IsBoundaryEdge e := by
+  have hAllBoundary : ∀ e ∈ M.triangleEdges T.val, M.IsBoundaryEdge e := by
     intro e he
     have heData := Finset.mem_powersetCard.mp he
     have heEdges : e ∈ M.edges := by
       apply Finset.mem_biUnion.mpr
-      exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr heData⟩
-    have hincident : M.incidentTriangles e = {T.1} := by
+      exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr heData⟩
+    have hincident : M.incidentTriangles e = {T.val} := by
       ext u
       constructor
       · intro hu
@@ -965,65 +965,65 @@ theorem TriangleMesh.exists_edgeNeighbor_of_polygonalDisk (M : TriangleMesh)
       · intro hu
         rw [Finset.mem_singleton] at hu
         subst u
-        exact M.mem_incidentTriangles_iff.mpr ⟨T.2, heData.1⟩
+        exact M.mem_incidentTriangles_iff.mpr ⟨T.property, heData.1⟩
     exact ⟨heEdges, by rw [hincident]; simp⟩
-  have hfrontierTriangle : frontier (M.triangleCarrier T.1) ⊆
+  have hfrontierTriangle : frontier (M.triangleCarrier T.val) ⊆
       frontier M.toPlaneComplex.support := by
     intro p hp
-    obtain ⟨e, hecard, heT, hpEdge⟩ := M.exists_edge_of_mem_frontier_triangle T.2 hp
-    have heTriangle : e ∈ M.triangleEdges T.1 :=
+    obtain ⟨e, hecard, heT, hpEdge⟩ := M.exists_edge_of_mem_frontier_triangle T.property hp
+    have heTriangle : e ∈ M.triangleEdges T.val :=
       Finset.mem_powersetCard.mpr ⟨heT, hecard⟩
     exact M.boundaryEdgeCarrier_subset_frontier (hAllBoundary e heTriangle) hpEdge
-  have hfrontierCarrier : frontier (M.triangleCarrier T.1) ⊆ J.carrier := by
+  have hfrontierCarrier : frontier (M.triangleCarrier T.val) ⊆ J.carrier := by
     rw [← J.frontier_closedRegion, ← hsupport]
     exact hfrontierTriangle
-  have htriangleSubset : M.triangleCarrier T.1 ⊆ M.toPlaneComplex.support := by
+  have htriangleSubset : M.triangleCarrier T.val ⊆ M.toPlaneComplex.support := by
     rw [M.toPlaneComplex_support]
-    exact Set.subset_iUnion_of_subset T.1
-      (Set.subset_iUnion_of_subset T.2 (by rfl))
-  have hInteriorSubset : interior (M.triangleCarrier T.1) ⊆ J.interiorRegion := by
+    exact Set.subset_iUnion_of_subset T.val
+      (Set.subset_iUnion_of_subset T.property (by rfl))
+  have hInteriorSubset : interior (M.triangleCarrier T.val) ⊆ J.interiorRegion := by
     rw [← J.interior_closedRegion, ← hsupport]
     exact interior_mono htriangleSubset
-  have hCarrierClosed : IsClosed (M.triangleCarrier T.1) :=
-    (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
+  have hCarrierClosed : IsClosed (M.triangleCarrier T.val) :=
+    (T.val.finite_toSet.image M.position).isClosed_convexHull ℝ
   have hcover : J.interiorRegion ⊆
-      interior (M.triangleCarrier T.1) ∪ (M.triangleCarrier T.1)ᶜ := by
+      interior (M.triangleCarrier T.val) ∪ (M.triangleCarrier T.val)ᶜ := by
     intro p hp
-    by_cases hpT : p ∈ M.triangleCarrier T.1
+    by_cases hpT : p ∈ M.triangleCarrier T.val
     · left
       exact (mem_interior_iff_notMem_frontier hpT).mpr fun hpFrontier =>
         (show p ∈ J.carrierᶜ by
           rw [← J.interior_union_exterior]
           exact Or.inl hp) (hfrontierCarrier hpFrontier)
     · exact Or.inr hpT
-  have hdisjoint : Disjoint (interior (M.triangleCarrier T.1))
-      (M.triangleCarrier T.1)ᶜ := by
+  have hdisjoint : Disjoint (interior (M.triangleCarrier T.val))
+      (M.triangleCarrier T.val)ᶜ := by
     rw [Set.disjoint_left]
     intro p hpInterior hpCompl
     exact hpCompl (interior_subset hpInterior)
   obtain ⟨p, hpT⟩ := M.interior_triangleCarrier_nonempty T
   have hpInside := hInteriorSubset hpT
-  have hallInside : J.interiorRegion ⊆ interior (M.triangleCarrier T.1) :=
+  have hallInside : J.interiorRegion ⊆ interior (M.triangleCarrier T.val) :=
     J.isConnected_interiorRegion.isPreconnected.subset_left_of_subset_union
       isOpen_interior hCarrierClosed.isOpen_compl hdisjoint hcover ⟨p, hpInside, hpT⟩
   obtain ⟨a, b, ha, hb, hab⟩ := Finset.one_lt_card_iff.mp hmore
-  let u := if haT : a = T.1 then b else a
+  let u := if haT : a = T.val then b else a
   have hu : u ∈ M.triangles := by
     dsimp [u]
     split_ifs with haT
     · exact hb
     · exact ha
-  have hune : T.1 ≠ u := by
+  have hune : T.val ≠ u := by
     dsimp [u]
     split_ifs with haT
     · exact fun h => hab (haT.trans h)
     · exact fun h => haT h.symm
   let U : M.Triangle := ⟨u, hu⟩
   obtain ⟨q, hqU⟩ := M.interior_triangleCarrier_nonempty U
-  have hUCarrierSubset : M.triangleCarrier U.1 ⊆ M.toPlaneComplex.support := by
+  have hUCarrierSubset : M.triangleCarrier U.val ⊆ M.toPlaneComplex.support := by
     rw [M.toPlaneComplex_support]
-    exact Set.subset_iUnion_of_subset U.1
-      (Set.subset_iUnion_of_subset U.2 (by rfl))
+    exact Set.subset_iUnion_of_subset U.val
+      (Set.subset_iUnion_of_subset U.property (by rfl))
   have hqInside : q ∈ J.interiorRegion := by
     rw [← J.interior_closedRegion, ← hsupport]
     exact interior_mono hUCarrierSubset hqU
@@ -1036,41 +1036,41 @@ theorem TriangleMesh.exists_carrier_not_mem_triangleCarrier_of_polygonalDisk
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (hmore : 1 < M.triangles.card) :
-    ∃ p ∈ J.carrier, p ∉ M.triangleCarrier T.1 := by
+    ∃ p ∈ J.carrier, p ∉ M.triangleCarrier T.val := by
   obtain ⟨U, hTU, -⟩ := M.exists_edgeNeighbor_of_polygonalDisk J hsupport T hmore
   have hsupportNotSubset :
-      ¬M.toPlaneComplex.support ⊆ M.triangleCarrier T.1 := by
+      ¬M.toPlaneComplex.support ⊆ M.triangleCarrier T.val := by
     intro hall
-    have hUCarrierSubset : M.triangleCarrier U.1 ⊆ M.toPlaneComplex.support := by
+    have hUCarrierSubset : M.triangleCarrier U.val ⊆ M.toPlaneComplex.support := by
       rw [M.toPlaneComplex_support]
-      exact Set.subset_iUnion_of_subset U.1
-        (Set.subset_iUnion_of_subset U.2 (by rfl))
+      exact Set.subset_iUnion_of_subset U.val
+        (Set.subset_iUnion_of_subset U.property (by rfl))
     have hUInteriorSubset :
-        interior (M.triangleCarrier U.1) ⊆ M.triangleCarrier T.1 :=
+        interior (M.triangleCarrier U.val) ⊆ M.triangleCarrier T.val :=
       interior_subset.trans (hUCarrierSubset.trans hall)
     have hUInteriorSubsetInterior :
-        interior (M.triangleCarrier U.1) ⊆ interior (M.triangleCarrier T.1) :=
+        interior (M.triangleCarrier U.val) ⊆ interior (M.triangleCarrier T.val) :=
       interior_maximal hUInteriorSubset isOpen_interior
     obtain ⟨p, hpU⟩ := M.interior_triangleCarrier_nonempty U
     exact Set.disjoint_left.mp (M.disjoint_interior_triangleCarrier hTU)
       (hUInteriorSubsetInterior hpU) hpU
   obtain ⟨p, hpSupport, hpT⟩ := Set.not_subset.mp hsupportNotSubset
-  have hTClosed : IsClosed (M.triangleCarrier T.1) :=
-    (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
+  have hTClosed : IsClosed (M.triangleCarrier T.val) :=
+    (T.val.finite_toSet.image M.position).isClosed_convexHull ℝ
   obtain ⟨f, u, hfT, hufp⟩ := geometric_hahn_banach_closed_point
-    (convex_convexHull ℝ (M.position '' (T.1 : Set M.Vertex))) hTClosed hpT
+    (convex_convexHull ℝ (M.position '' (T.val : Set M.Vertex))) hTClosed hpT
   obtain ⟨q, hqSupport, hqMax⟩ :=
     M.toPlaneComplex.isCompact_support.exists_isMaxOn
       ⟨p, hpSupport⟩ f.continuous.continuousOn
-  have hqT : q ∉ M.triangleCarrier T.1 := by
+  have hqT : q ∉ M.triangleCarrier T.val := by
     intro hqT
     have := hfT q hqT
     have hpq := hqMax hpSupport
     change f p ≤ f q at hpq
     linarith
   have hfne : f ≠ 0 := by
-    obtain ⟨v, hv⟩ := Finset.card_pos.mp (by rw [M.card_triangle T.1 T.2]; omega)
-    have hvT : M.position v ∈ M.triangleCarrier T.1 :=
+    obtain ⟨v, hv⟩ := Finset.card_pos.mp (by rw [M.card_triangle T.val T.property]; omega)
+    have hvT : M.position v ∈ M.triangleCarrier T.val :=
       subset_convexHull ℝ _ ⟨v, hv, rfl⟩
     intro hfzero
     have hleft := hfT (M.position v) hvT
@@ -1130,8 +1130,8 @@ theorem TriangleMesh.exists_freeTriangle_with_neighbor_of_polygonalDisk
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (hmore : 1 < M.triangles.card) :
-    ∃ T U : M.Triangle, M.IsFreeTriangle T.1 ∧ T.1 ≠ U.1 ∧
-      M.AreEdgeNeighbors T.1 U.1 := by
+    ∃ T U : M.Triangle, M.IsFreeTriangle T.val ∧ T.val ≠ U.val ∧
+      M.AreEdgeNeighbors T.val U.val := by
   have hne : M.triangles.Nonempty := Finset.card_pos.mp (by omega)
   obtain ⟨t, htFree⟩ := M.exists_free_triangle_of_triangles_nonempty hne
   let T : M.Triangle := ⟨t, htFree.1⟩
@@ -1146,17 +1146,17 @@ theorem TriangleMesh.exists_two_freeTriangles_of_polygonalDisk
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (hmore : 1 < M.triangles.card) :
     ∃ T U : M.Triangle,
-      T.1 ≠ U.1 ∧ M.IsFreeTriangle T.1 ∧ M.IsFreeTriangle U.1 := by
+      T.val ≠ U.val ∧ M.IsFreeTriangle T.val ∧ M.IsFreeTriangle U.val := by
   obtain ⟨T, -, hTfree, -, -⟩ :=
     M.exists_freeTriangle_with_neighbor_of_polygonalDisk J hsupport hmore
   obtain ⟨q, hqCarrier, hqT⟩ :=
     M.exists_carrier_not_mem_triangleCarrier_of_polygonalDisk J hsupport T hmore
   have hqClosure : q ∈ closure (J.carrier \ Set.range M.position) :=
     J.carrier_subset_closure_sdiff_finite (Set.finite_range M.position) hqCarrier
-  have hTClosed : IsClosed (M.triangleCarrier T.1) :=
-    (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
+  have hTClosed : IsClosed (M.triangleCarrier T.val) :=
+    (T.val.finite_toSet.image M.position).isClosed_convexHull ℝ
   obtain ⟨r, hrT, hrCarrier, hrNotVertex⟩ :=
-    (mem_closure_iff.mp hqClosure) (M.triangleCarrier T.1)ᶜ
+    (mem_closure_iff.mp hqClosure) (M.triangleCarrier T.val)ᶜ
       hTClosed.isOpen_compl hqT
   have hrFrontier : r ∈ frontier M.toPlaneComplex.support := by
     rw [hsupport, J.frontier_closedRegion]
@@ -1168,7 +1168,7 @@ theorem TriangleMesh.exists_two_freeTriangles_of_polygonalDisk
   obtain ⟨u, hu, e, heBoundary, heu, hre⟩ :=
     M.exists_boundaryEdge_through_frontier_point hrFrontier hrv
   let U : M.Triangle := ⟨u, hu⟩
-  have hTU : T.1 ≠ U.1 := by
+  have hTU : T.val ≠ U.val := by
     intro h
     apply hrT
     apply convexHull_mono (Set.image_mono ?_) hre
@@ -1183,40 +1183,40 @@ theorem TriangleMesh.boundaryEdges_card_two_of_card_triangles_eq_two
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (hcard : M.triangles.card = 2) :
-    (M.boundaryEdges T.1).card = 2 := by
+    (M.boundaryEdges T.val).card = 2 := by
   have hmore : 1 < M.triangles.card := by omega
   obtain ⟨U, hTU, hneighbors⟩ :=
     M.exists_edgeNeighbor_of_polygonalDisk J hsupport T hmore
   obtain ⟨e, hecard, heT, heU⟩ := hneighbors
-  have hpairCard : ({T.1, U.1} : Finset (Finset M.Vertex)).card = 2 := by
+  have hpairCard : ({T.val, U.val} : Finset (Finset M.Vertex)).card = 2 := by
     simp only [Finset.mem_singleton, hTU, not_false_eq_true, Finset.card_insert_of_notMem,
       Finset.card_singleton,
     Nat.reduceAdd]
-  have htriangles : M.triangles = {T.1, U.1} := by
+  have htriangles : M.triangles = {T.val, U.val} := by
     apply Finset.eq_of_subset_of_card_le
     · intro t ht
       rw [Finset.mem_insert, Finset.mem_singleton]
       by_contra hnot
       push Not at hnot
       have hthree : 2 < M.triangles.card :=
-        Finset.two_lt_card_iff.mpr ⟨T.1, U.1, t, T.2, U.2, ht,
+        Finset.two_lt_card_iff.mpr ⟨T.val, U.val, t, T.property, U.property, ht,
           hTU, Ne.symm hnot.1, Ne.symm hnot.2⟩
       omega
     · rw [hcard, hpairCard]
   have heEdge : e ∈ M.edges := by
     apply Finset.mem_biUnion.mpr
-    exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr ⟨heT, hecard⟩⟩
+    exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr ⟨heT, hecard⟩⟩
   have heNotBoundary : ¬M.IsBoundaryEdge e := by
     intro heBoundary
-    have hTi : T.1 ∈ M.incidentTriangles e :=
-      M.mem_incidentTriangles_iff.mpr ⟨T.2, heT⟩
-    have hUi : U.1 ∈ M.incidentTriangles e :=
-      M.mem_incidentTriangles_iff.mpr ⟨U.2, heU⟩
+    have hTi : T.val ∈ M.incidentTriangles e :=
+      M.mem_incidentTriangles_iff.mpr ⟨T.property, heT⟩
+    have hUi : U.val ∈ M.incidentTriangles e :=
+      M.mem_incidentTriangles_iff.mpr ⟨U.property, heU⟩
     have htwo : 2 ≤ (M.incidentTriangles e).card :=
-      Finset.one_lt_card.mpr ⟨T.1, hTi, U.1, hUi, hTU⟩
+      Finset.one_lt_card.mpr ⟨T.val, hTi, U.val, hUi, hTU⟩
     rw [heBoundary.2] at htwo
     omega
-  have hboundary : M.boundaryEdges T.1 = (M.triangleEdges T.1).erase e := by
+  have hboundary : M.boundaryEdges T.val = (M.triangleEdges T.val).erase e := by
     ext d
     rw [M.mem_boundaryEdges_iff, Finset.mem_erase]
     constructor
@@ -1229,9 +1229,9 @@ theorem TriangleMesh.boundaryEdges_card_two_of_card_triangles_eq_two
       refine ⟨hdData.1, hdData.2, ?_⟩
       have hdEdge : d ∈ M.edges := by
         apply Finset.mem_biUnion.mpr
-        exact ⟨T.1, T.2, hdTriangle⟩
+        exact ⟨T.val, T.property, hdTriangle⟩
       refine ⟨hdEdge, ?_⟩
-      have hincident : M.incidentTriangles d = {T.1} := by
+      have hincident : M.incidentTriangles d = {T.val} := by
         ext s
         rw [M.mem_incidentTriangles_iff, Finset.mem_singleton]
         constructor
@@ -1246,11 +1246,11 @@ theorem TriangleMesh.boundaryEdges_card_two_of_card_triangles_eq_two
             apply hde
             exact hinterD.symm.trans hinterE
         · rintro rfl
-          exact ⟨T.2, hdData.1⟩
+          exact ⟨T.property, hdData.1⟩
       rw [hincident]
       simp only [Finset.card_singleton]
   rw [hboundary, Finset.card_erase_of_mem]
-  · rw [M.card_triangleEdges T.2]
+  · rw [M.card_triangleEdges T.property]
   · exact Finset.mem_powersetCard.mpr ⟨heT, hecard⟩
 
 /-- Both maximal triangles of a two-triangle polygonal disk are Figure 3.3 free triangles. -/
@@ -1271,23 +1271,23 @@ theorem TriangleMesh.cuttingDiagonals_interior_of_polygonalDisk
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) {a b v : M.Vertex}
     (hab : a ≠ b) (hva : v ≠ a) (hvb : v ≠ b)
-    (htriangle : T.1 = {a, b, v})
-    (hboundary : M.boundaryEdges T.1 = {{a, b}}) :
+    (htriangle : T.val = {a, b, v})
+    (hboundary : M.boundaryEdges T.val = {{a, b}}) :
     (convexHull ℝ (M.position '' (({a, v} : Finset M.Vertex) : Set M.Vertex)) \
         (M.position '' (({a, v} : Finset M.Vertex) : Set M.Vertex)) ⊆ J.interiorRegion) ∧
       (convexHull ℝ (M.position '' (({b, v} : Finset M.Vertex) : Set M.Vertex)) \
         (M.position '' (({b, v} : Finset M.Vertex) : Set M.Vertex)) ⊆ J.interiorRegion) := by
   have havCard : ({a, v} : Finset M.Vertex).card = 2 := by simp [Ne.symm hva]
   have hbvCard : ({b, v} : Finset M.Vertex).card = 2 := by simp [Ne.symm hvb]
-  have havT : ({a, v} : Finset M.Vertex) ⊆ T.1 := by
+  have havT : ({a, v} : Finset M.Vertex) ⊆ T.val := by
     rw [htriangle]
     simp
-  have hbvT : ({b, v} : Finset M.Vertex) ⊆ T.1 := by
+  have hbvT : ({b, v} : Finset M.Vertex) ⊆ T.val := by
     rw [htriangle]
     simp
   have havNotBoundary : ¬M.IsBoundaryEdge {a, v} := by
     intro havBoundary
-    have havMem : ({a, v} : Finset M.Vertex) ∈ M.boundaryEdges T.1 :=
+    have havMem : ({a, v} : Finset M.Vertex) ∈ M.boundaryEdges T.val :=
       M.mem_boundaryEdges_iff.mpr ⟨havT, havCard, havBoundary⟩
     rw [hboundary, Finset.mem_singleton] at havMem
     have hs : ({a, v} : Set M.Vertex) = {a, b} := by
@@ -1296,7 +1296,7 @@ theorem TriangleMesh.cuttingDiagonals_interior_of_polygonalDisk
     exact hs.elim (fun h => hvb h.2) (fun h => hab h.1)
   have hbvNotBoundary : ¬M.IsBoundaryEdge {b, v} := by
     intro hbvBoundary
-    have hbvMem : ({b, v} : Finset M.Vertex) ∈ M.boundaryEdges T.1 :=
+    have hbvMem : ({b, v} : Finset M.Vertex) ∈ M.boundaryEdges T.val :=
       M.mem_boundaryEdges_iff.mpr ⟨hbvT, hbvCard, hbvBoundary⟩
     rw [hboundary, Finset.mem_singleton] at hbvMem
     have hs : ({b, v} : Set M.Vertex) = {a, b} := by
@@ -1306,21 +1306,21 @@ theorem TriangleMesh.cuttingDiagonals_interior_of_polygonalDisk
   constructor
   · rw [← J.interior_closedRegion, ← hsupport]
     exact M.edgeCarrier_diff_vertices_subset_interior_support
-      T.2 havCard havT havNotBoundary
+      T.property havCard havT havNotBoundary
   · rw [← J.interior_closedRegion, ← hsupport]
     exact M.edgeCarrier_diff_vertices_subset_interior_support
-      T.2 hbvCard hbvT hbvNotBoundary
+      T.property hbvCard hbvT hbvNotBoundary
 
 /-- A bad weakly free triangle supplies the two proper polygonal crosscuts used in Moise's
 cutting induction. -/
 theorem TriangleMesh.exists_realizedProperChords_of_badFreeTriangle
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
-    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.1)
-    (hne : T.1 ≠ U.1) (hneighbors : M.AreEdgeNeighbors T.1 U.1)
-    (hnot : ¬M.HasNoIsolatedFrontierVertex T.1) :
+    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.val)
+    (hne : T.val ≠ U.val) (hneighbors : M.AreEdgeNeighbors T.val U.val)
+    (hnot : ¬M.HasNoIsolatedFrontierVertex T.val) :
     ∃ a b v : M.Vertex, ∃ Cav Cbv : J.ProperChord,
-      T.1 = {a, b, v} ∧ M.boundaryEdges T.1 = {{a, b}} ∧
+      T.val = {a, b, v} ∧ M.boundaryEdges T.val = {{a, b}} ∧
       Cav.P = M.position a ∧ Cav.Q = M.position v ∧
       Cbv.P = M.position b ∧ Cbv.Q = M.position v := by
   obtain ⟨a, b, v, hab, hva, hvb, htriangle, hboundary, hvFrontier⟩ :=
@@ -1328,7 +1328,7 @@ theorem TriangleMesh.exists_realizedProperChords_of_badFreeTriangle
   obtain ⟨havInterior, hbvInterior⟩ :=
     M.cuttingDiagonals_interior_of_polygonalDisk J hsupport T hab hva hvb
       htriangle hboundary
-  have habMem : ({a, b} : Finset M.Vertex) ∈ M.boundaryEdges T.1 := by
+  have habMem : ({a, b} : Finset M.Vertex) ∈ M.boundaryEdges T.val := by
     rw [hboundary]
     simp
   have habBoundary := (M.mem_boundaryEdges_iff.mp habMem).2.2
@@ -1372,11 +1372,11 @@ theorem TriangleMesh.exists_realizedProperChords_of_badFreeTriangle
 theorem TriangleMesh.exists_properChords_of_badFreeTriangle
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
-    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.1)
-    (hne : T.1 ≠ U.1) (hneighbors : M.AreEdgeNeighbors T.1 U.1)
-    (hnot : ¬M.HasNoIsolatedFrontierVertex T.1) :
+    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.val)
+    (hne : T.val ≠ U.val) (hneighbors : M.AreEdgeNeighbors T.val U.val)
+    (hnot : ¬M.HasNoIsolatedFrontierVertex T.val) :
     ∃ a b v : M.Vertex,
-      T.1 = {a, b, v} ∧ M.boundaryEdges T.1 = {{a, b}} ∧
+      T.val = {a, b, v} ∧ M.boundaryEdges T.val = {{a, b}} ∧
       Nonempty (J.ProperChord) ∧ Nonempty (J.ProperChord) := by
   obtain ⟨a, b, v, Cav, Cbv, htriangle, hboundary, -, -, -, -⟩ :=
     M.exists_realizedProperChords_of_badFreeTriangle J hsupport T U hfree hne hneighbors hnot
@@ -1386,9 +1386,9 @@ theorem TriangleMesh.exists_properChords_of_badFreeTriangle
 theorem TriangleMesh.exists_meshCrosscut_of_badFreeTriangle
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
-    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.1)
-    (hne : T.1 ≠ U.1) (hneighbors : M.AreEdgeNeighbors T.1 U.1)
-    (hnot : ¬M.HasNoIsolatedFrontierVertex T.1) :
+    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.val)
+    (hne : T.val ≠ U.val) (hneighbors : M.AreEdgeNeighbors T.val U.val)
+    (hnot : ¬M.HasNoIsolatedFrontierVertex T.val) :
     ∃ G : PolygonalTheta, Nonempty (G.MeshCrosscut M) := by
   obtain ⟨a, b, v, Cav, Cbv, htriangle, hboundary, hCavP, hCavQ, -, -⟩ :=
     M.exists_realizedProperChords_of_badFreeTriangle J hsupport T U hfree hne hneighbors hnot
@@ -1401,12 +1401,12 @@ theorem TriangleMesh.exists_meshCrosscut_of_badFreeTriangle
     simp only [Finset.mem_singleton, hav, not_false_eq_true, Finset.card_insert_of_notMem,
       Finset.card_singleton,
     Nat.reduceAdd]
-  have hedgeSubset : ({a, v} : Finset M.Vertex) ⊆ T.1 := by
+  have hedgeSubset : ({a, v} : Finset M.Vertex) ⊆ T.val := by
     rw [htriangle]
     simp only [Finset.subset_insert, Finset.insert_subset_insert]
   have hedgeMem : ({a, v} : Finset M.Vertex) ∈ M.edges := by
     apply Finset.mem_biUnion.mpr
-    exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr ⟨hedgeSubset, hedgeCard⟩⟩
+    exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr ⟨hedgeSubset, hedgeCard⟩⟩
   have hclosed : G.J12.closedRegion = J.closedRegion := by
     rw [G.J12.closedRegion_eq_union, J.closedRegion_eq_union]
     have hinter := (PolygonalCircle.regions_eq_of_carrier_eq hGcarrier).1
@@ -1444,20 +1444,20 @@ noncomputable def TriangleMesh.twoEdgeFreeBaseChord
   P_mem := by
     rw [← J.frontier_closedRegion, ← hsupport]
     have hp : M.freeTriangleOrder T k 0 ∈
-        frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 := by
+        frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val := by
       rw [hfree]
       exact Or.inl (left_mem_segment ℝ _ _)
     exact hp.1
   Q_mem := by
     rw [← J.frontier_closedRegion, ← hsupport]
     have hq : M.freeTriangleOrder T k 1 ∈
-        frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 := by
+        frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val := by
       rw [hfree]
       exact Or.inr (left_mem_segment ℝ _ _)
     exact hq.1
   interior_subset := by
     intro p hp
-    have hpTriangle : p ∈ M.triangleCarrier T.1 := by
+    have hpTriangle : p ∈ M.triangleCarrier T.val := by
       have hpBase : p ∈ convexHull ℝ
           (M.position '' (M.freeTriangleBaseEdge T k : Set M.Vertex)) := by
         rw [M.freeTriangleBaseEdge_carrier T k]
@@ -1476,8 +1476,8 @@ noncomputable def TriangleMesh.twoEdgeFreeBaseChord
       exact hpNotApex (hfree ▸ ⟨hpFrontier, hpTriangle⟩)
     have hpClosed : p ∈ J.closedRegion := by
       rw [← hsupport, M.toPlaneComplex_support]
-      exact Set.mem_iUnion_of_mem T.1
-        (Set.mem_iUnion_of_mem T.2 hpTriangle)
+      exact Set.mem_iUnion_of_mem T.val
+        (Set.mem_iUnion_of_mem T.property hpTriangle)
     rw [J.closedRegion_eq_union] at hpClosed
     exact hpClosed.resolve_right hpNotCarrier
 
@@ -1516,7 +1516,7 @@ theorem TriangleMesh.isBoundaryEdge_freeTriangleBaseEdge_of_oneEdgeFree
   have hpBase : p ∈ segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1) := by
     rwa [← M.freeTriangleBaseEdge_carrier T k]
-  have hpTrace : p ∈ frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 := by
+  have hpTrace : p ∈ frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val := by
     rw [hfree]
     exact hpBase
   obtain ⟨d, hdBoundary, hpd⟩ :=
@@ -1538,7 +1538,7 @@ private theorem TriangleMesh.not_isBoundaryEdge_freeTriangleApexEdge0_of_oneEdge
       (M.freeTriangleOrder T k 2) := by
     rwa [← M.freeTriangleApexEdge0_carrier T k]
   have hpFrontier := M.mem_frontier_of_mem_boundaryEdge hedgeBoundary hpEdge hpv
-  have hpTriangle : p ∈ M.triangleCarrier T.1 :=
+  have hpTriangle : p ∈ M.triangleCarrier T.val :=
     convexHull_mono (Set.image_mono (M.freeTriangleApexEdge0_subset T k)) hpEdge
   have hpBase : p ∈ segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1) := hfree ▸ ⟨hpFrontier, hpTriangle⟩
@@ -1562,7 +1562,7 @@ private theorem TriangleMesh.not_isBoundaryEdge_freeTriangleApexEdge1_of_oneEdge
       (M.freeTriangleOrder T k 2) := by
     rwa [← M.freeTriangleApexEdge1_carrier T k]
   have hpFrontier := M.mem_frontier_of_mem_boundaryEdge hedgeBoundary hpEdge hpv
-  have hpTriangle : p ∈ M.triangleCarrier T.1 :=
+  have hpTriangle : p ∈ M.triangleCarrier T.val :=
     convexHull_mono (Set.image_mono (M.freeTriangleApexEdge1_subset T k)) hpEdge
   have hpBase : p ∈ segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1) := hfree ▸ ⟨hpFrontier, hpTriangle⟩
@@ -1578,17 +1578,17 @@ private theorem TriangleMesh.not_isBoundaryEdge_freeTriangleApexEdge1_of_oneEdge
 /-- A non-boundary edge of `T` is carried by the support remaining after `T` is deleted. -/
 theorem TriangleMesh.edgeCarrier_subset_eraseTriangle_support_of_not_boundary
     (M : TriangleMesh) (T : M.Triangle) {e : Finset M.Vertex}
-    (hecard : e.card = 2) (heT : e ⊆ T.1) (heNotBoundary : ¬M.IsBoundaryEdge e) :
+    (hecard : e.card = 2) (heT : e ⊆ T.val) (heNotBoundary : ¬M.IsBoundaryEdge e) :
     convexHull ℝ (M.position '' (e : Set M.Vertex)) ⊆
-      (M.eraseTriangle T.1).toPlaneComplex.support := by
+      (M.eraseTriangle T.val).toPlaneComplex.support := by
   have hcard := M.card_incidentTriangles_eq_two_of_not_boundary
-    T.2 hecard heT heNotBoundary
-  have hTmem : T.1 ∈ M.incidentTriangles e :=
-    M.mem_incidentTriangles_iff.mpr ⟨T.2, heT⟩
-  have hother : ∃ u ∈ M.incidentTriangles e, u ≠ T.1 := by
+    T.property hecard heT heNotBoundary
+  have hTmem : T.val ∈ M.incidentTriangles e :=
+    M.mem_incidentTriangles_iff.mpr ⟨T.property, heT⟩
+  have hother : ∃ u ∈ M.incidentTriangles e, u ≠ T.val := by
     by_contra h
     push Not at h
-    have hsingle : M.incidentTriangles e = {T.1} := by
+    have hsingle : M.incidentTriangles e = {T.val} := by
       ext u
       constructor
       · exact fun hu => Finset.mem_singleton.mpr (h u hu)
@@ -1609,7 +1609,7 @@ the two apex edges. -/
 theorem TriangleMesh.eraseTriangle_support_inter_triangleCarrier_of_oneEdgeFree
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsOneEdgeFreeTriangle T k) :
-    (M.eraseTriangle T.1).toPlaneComplex.support ∩ M.triangleCarrier T.1 =
+    (M.eraseTriangle T.val).toPlaneComplex.support ∩ M.triangleCarrier T.val =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
         segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2) := by
   let e0 := M.freeTriangleApexEdge0 T k
@@ -1624,25 +1624,25 @@ theorem TriangleMesh.eraseTriangle_support_inter_triangleCarrier_of_oneEdgeFree
     obtain ⟨u, hu, hpU⟩ := hpErase
     have huData := Finset.mem_erase.mp hu
     let U : M.Triangle := ⟨u, huData.2⟩
-    let e : Finset M.Vertex := T.1 ∩ U.1
+    let e : Finset M.Vertex := T.val ∩ U.val
     have hpInter : p ∈ convexHull ℝ (M.position '' (e : Set M.Vertex)) := by
-      rw [show e = T.1 ∩ U.1 by rfl, ← M.triangle_inter T.1 T.2 U.1 U.2]
+      rw [show e = T.val ∩ U.val by rfl, ← M.triangle_inter T.val T.property U.val U.property]
       exact ⟨hpT, hpU⟩
     have heCardLe : e.card ≤ 2 := by
-      have hesub : e ⊆ T.1 := by
+      have hesub : e ⊆ T.val := by
         intro v hv
         exact Finset.inter_subset_left hv
-      have hle : e.card ≤ T.1.card := Finset.card_le_card hesub
-      rw [M.card_triangle T.1 T.2] at hle
+      have hle : e.card ≤ T.val.card := Finset.card_le_card hesub
+      rw [M.card_triangle T.val T.property] at hle
       by_contra h
       have heCard : e.card = 3 := by omega
-      have heT : e = T.1 := Finset.eq_of_subset_of_card_le
-        Finset.inter_subset_left (by rw [heCard, M.card_triangle T.1 T.2])
-      have hsub : T.1 ⊆ U.1 := by
+      have heT : e = T.val := Finset.eq_of_subset_of_card_le
+        Finset.inter_subset_left (by rw [heCard, M.card_triangle T.val T.property])
+      have hsub : T.val ⊆ U.val := by
         rw [← heT]
         exact Finset.inter_subset_right
-      have hTU : T.1 = U.1 := Finset.eq_of_subset_of_card_le hsub (by
-        rw [M.card_triangle T.1 T.2, M.card_triangle U.1 U.2])
+      have hTU : T.val = U.val := Finset.eq_of_subset_of_card_le hsub (by
+        rw [M.card_triangle T.val T.property, M.card_triangle U.val U.property])
       exact huData.1 hTU.symm
     have heNonempty : e.Nonempty := by
       by_contra h
@@ -1657,21 +1657,21 @@ theorem TriangleMesh.eraseTriangle_support_inter_triangleCarrier_of_oneEdgeFree
       have hpv : p = M.position v := by
         rw [heq] at hpInter
         simpa using hpInter
-      have hvT : v ∈ T.1 := by
+      have hvT : v ∈ T.val := by
         have hvE : v ∈ e := by rw [heq]; simp
         exact Finset.inter_subset_left hvE
       rw [hpv]
       exact M.triangleVertex_mem_freeTriangleApexEdges T k hvT
-    · have heTriangle : e ∈ M.triangleEdges T.1 :=
+    · have heTriangle : e ∈ M.triangleEdges T.val :=
         Finset.mem_powersetCard.mpr ⟨Finset.inter_subset_left, heCard⟩
       have heNotBoundary : ¬M.IsBoundaryEdge e := by
         intro heBoundary
-        have hTinc : T.1 ∈ M.incidentTriangles e :=
-          M.mem_incidentTriangles_iff.mpr ⟨T.2, Finset.inter_subset_left⟩
-        have hUinc : U.1 ∈ M.incidentTriangles e :=
-          M.mem_incidentTriangles_iff.mpr ⟨U.2, Finset.inter_subset_right⟩
+        have hTinc : T.val ∈ M.incidentTriangles e :=
+          M.mem_incidentTriangles_iff.mpr ⟨T.property, Finset.inter_subset_left⟩
+        have hUinc : U.val ∈ M.incidentTriangles e :=
+          M.mem_incidentTriangles_iff.mpr ⟨U.property, Finset.inter_subset_right⟩
         have htwo : 1 < (M.incidentTriangles e).card :=
-          Finset.one_lt_card.mpr ⟨T.1, hTinc, U.1, hUinc, huData.1.symm⟩
+          Finset.one_lt_card.mpr ⟨T.val, hTinc, U.val, hUinc, huData.1.symm⟩
         rw [heBoundary.2] at htwo
         omega
       rw [M.triangleEdges_eq_freeTriangleEdges T k] at heTriangle
@@ -1704,8 +1704,8 @@ theorem TriangleMesh.eraseTriangle_support_inter_triangleCarrier_of_oneEdgeFree
 theorem TriangleMesh.frontier_eraseTriangle_support_of_oneEdgeFree
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsOneEdgeFreeTriangle T k) :
-    frontier (M.eraseTriangle T.1).toPlaneComplex.support =
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
+    frontier (M.eraseTriangle T.val).toPlaneComplex.support =
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val) ∪
         (segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
           segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2)) := by
   rw [M.frontier_eraseTriangle_support T,
@@ -1716,11 +1716,11 @@ theorem TriangleMesh.frontier_eq_outside_triangle_union_base_of_oneEdgeFree
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsOneEdgeFreeTriangle T k) :
     frontier M.toPlaneComplex.support =
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val) ∪
         segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
   apply Set.Subset.antisymm
   · intro p hp
-    by_cases hpT : p ∈ M.triangleCarrier T.1
+    by_cases hpT : p ∈ M.triangleCarrier T.val
     · exact Or.inr (hfree ▸ ⟨hp, hpT⟩)
     · exact Or.inl ⟨hp, hpT⟩
   · rintro p (hp | hp)
@@ -1733,12 +1733,12 @@ theorem TriangleMesh.frontier_eq_outside_triangle_union_apex_of_twoEdgeFree
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsTwoEdgeFreeTriangle T k) :
     frontier M.toPlaneComplex.support =
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val) ∪
         (segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
           segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2)) := by
   apply Set.Subset.antisymm
   · intro p hp
-    by_cases hpT : p ∈ M.triangleCarrier T.1
+    by_cases hpT : p ∈ M.triangleCarrier T.val
     · exact Or.inr (hfree ▸ ⟨hp, hpT⟩)
     · exact Or.inl ⟨hp, hpT⟩
   · rintro p (hp | hp)
@@ -1751,13 +1751,13 @@ theorem TriangleMesh.image_frontier_eq_eraseTriangle_frontier_of_oneEdgeFree
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsOneEdgeFreeTriangle T k) (g : Plane ≃ₜ Plane)
     (hfix : Set.EqOn g id
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1))
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val))
     (hmove : g '' segment ℝ (M.freeTriangleOrder T k 0)
         (M.freeTriangleOrder T k 1) =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
         segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2)) :
     g '' frontier M.toPlaneComplex.support =
-      frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+      frontier (M.eraseTriangle T.val).toPlaneComplex.support := by
   rw [M.frontier_eq_outside_triangle_union_base_of_oneEdgeFree T k hfree,
     Set.image_union, hmove,
     M.frontier_eraseTriangle_support_of_oneEdgeFree T k hfree]
@@ -1776,10 +1776,10 @@ theorem TriangleMesh.exists_supported_frontier_move_of_oneEdgeFree
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (k : Fin 3)
     (hfree : M.IsOneEdgeFreeTriangle T k)
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ g : Plane ≃ₜ Plane, Set.EqOn g id Uᶜ ∧
       g '' frontier M.toPlaneComplex.support =
-        frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+        frontier (M.eraseTriangle T.val).toPlaneComplex.support := by
   obtain ⟨δ, hδ, hfixU, hfixBoundary, hmove⟩ :=
     M.exists_supported_triangle_push_fixing_boundaryCarrier T k hfree U hU hTU
   let g := transportedThinKiteHomeomorph (M.freeTriangleAffineEquiv T k) δ hδ
@@ -1800,19 +1800,19 @@ theorem side13Mesh_support_eq_triangleCarrier_of_twoEdgeFree
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
     (hbase : G.B3 = segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1))
-    (hT13 : T.1 ∈ C.side13Mesh.triangles) :
-    C.side13Mesh.toPlaneComplex.support = M.triangleCarrier T.1 := by
-  have htriangleSubset : M.triangleCarrier T.1 ⊆
+    (hT13 : T.val ∈ C.side13Mesh.triangles) :
+    C.side13Mesh.toPlaneComplex.support = M.triangleCarrier T.val := by
+  have htriangleSubset : M.triangleCarrier T.val ⊆
       C.side13Mesh.toPlaneComplex.support := by
     rw [TriangleMesh.toPlaneComplex_support]
-    exact Set.subset_iUnion_of_subset T.1
+    exact Set.subset_iUnion_of_subset T.val
       (Set.subset_iUnion_of_subset hT13 subset_rfl)
   have hsideInterior : G.J13.interiorRegion ⊆
-      interior (M.triangleCarrier T.1) := by
+      interior (M.triangleCarrier T.val) := by
     have hcover : G.J13.interiorRegion ⊆
-        interior (M.triangleCarrier T.1) ∪ (M.triangleCarrier T.1)ᶜ := by
+        interior (M.triangleCarrier T.val) ∪ (M.triangleCarrier T.val)ᶜ := by
       intro p hp13
-      by_cases hpT : p ∈ M.triangleCarrier T.1
+      by_cases hpT : p ∈ M.triangleCarrier T.val
       · left
         apply (mem_interior_iff_notMem_frontier hpT).mpr
         intro hpFrontier
@@ -1836,10 +1836,10 @@ theorem side13Mesh_support_eq_triangleCarrier_of_twoEdgeFree
             exact Or.inl hpInterior12
           exact hpCompl12 hpCarrier12
       · exact Or.inr hpT
-    have hclosed : IsClosed (M.triangleCarrier T.1) :=
-      (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
-    have hdisjoint : Disjoint (interior (M.triangleCarrier T.1))
-        (M.triangleCarrier T.1)ᶜ := by
+    have hclosed : IsClosed (M.triangleCarrier T.val) :=
+      (T.val.finite_toSet.image M.position).isClosed_convexHull ℝ
+    have hdisjoint : Disjoint (interior (M.triangleCarrier T.val))
+        (M.triangleCarrier T.val)ᶜ := by
       exact Set.disjoint_left.mpr fun _ hp hpc => hpc (interior_subset hp)
     obtain ⟨p, hpT⟩ := M.interior_triangleCarrier_nonempty T
     have hp13 := (C.mem_side13Mesh_triangles_iff.mp hT13).2 hpT
@@ -1856,8 +1856,8 @@ theorem side23Mesh_support_eq_triangleCarrier_of_twoEdgeFree
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
     (hbase : G.B3 = segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1))
-    (hT23 : T.1 ∈ C.side23Mesh.triangles) :
-    C.side23Mesh.toPlaneComplex.support = M.triangleCarrier T.1 := by
+    (hT23 : T.val ∈ C.side23Mesh.triangles) :
+    C.side23Mesh.toPlaneComplex.support = M.triangleCarrier T.val := by
   exact C.swap12.side13Mesh_support_eq_triangleCarrier_of_twoEdgeFree
     (G := G.swap12) T k hfree hbase hT23
 
@@ -1866,11 +1866,11 @@ theorem side13Mesh_triangles_eq_singleton_of_twoEdgeFree
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
     (hbase : G.B3 = segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1))
-    (hT13 : T.1 ∈ C.side13Mesh.triangles) :
-    C.side13Mesh.triangles = {T.1} := by
+    (hT13 : T.val ∈ C.side13Mesh.triangles) :
+    C.side13Mesh.triangles = {T.val} := by
   classical
   change (C.side13Mesh.triangles : Finset (Finset M.Vertex)) =
-    ({T.1} : Finset (Finset M.Vertex))
+    ({T.val} : Finset (Finset M.Vertex))
   have hsupport := C.side13Mesh_support_eq_triangleCarrier_of_twoEdgeFree
     T k hfree hbase hT13
   apply Finset.eq_singleton_iff_unique_mem.mpr
@@ -1883,8 +1883,8 @@ theorem side13Mesh_triangles_eq_singleton_of_twoEdgeFree
     rw [TriangleMesh.toPlaneComplex_support]
     exact Set.mem_iUnion_of_mem u
       (Set.mem_iUnion_of_mem hu (interior_subset hpU))
-  have hpTCarrier : p ∈ M.triangleCarrier T.1 := by rwa [hsupport] at hpSide
-  have hpTInterior : p ∈ interior (M.triangleCarrier T.1) :=
+  have hpTCarrier : p ∈ M.triangleCarrier T.val := by rwa [hsupport] at hpSide
+  have hpTInterior : p ∈ interior (M.triangleCarrier T.val) :=
     interior_mono (by
       intro q hq
       have hqSide : q ∈ C.side13Mesh.toPlaneComplex.support := by
@@ -1900,12 +1900,12 @@ theorem side23Mesh_support_eq_eraseTriangle_of_twoEdgeFree
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
     (hbase : G.B3 = segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1))
-    (hT13 : T.1 ∈ C.side13Mesh.triangles) :
+    (hT13 : T.val ∈ C.side13Mesh.triangles) :
     C.side23Mesh.toPlaneComplex.support =
-      (M.eraseTriangle T.1).toPlaneComplex.support := by
+      (M.eraseTriangle T.val).toPlaneComplex.support := by
   have hsingle := C.side13Mesh_triangles_eq_singleton_of_twoEdgeFree
     T k hfree hbase hT13
-  have htriangles : C.side23Mesh.triangles = M.triangles.erase T.1 := by
+  have htriangles : C.side23Mesh.triangles = M.triangles.erase T.val := by
     ext u
     constructor
     · intro hu23
@@ -1913,7 +1913,7 @@ theorem side23Mesh_support_eq_eraseTriangle_of_twoEdgeFree
       apply Finset.mem_erase.mpr
       refine ⟨?_, huM⟩
       intro huT
-      have hT23 : T.1 ∈ C.side23Mesh.triangles := huT ▸ hu23
+      have hT23 : T.val ∈ C.side23Mesh.triangles := huT ▸ hu23
       exact Finset.disjoint_left.mp C.disjoint_side_triangles hT13 hT23
     · intro hu
       have huData := Finset.mem_erase.mp hu
@@ -1921,7 +1921,7 @@ theorem side23Mesh_support_eq_eraseTriangle_of_twoEdgeFree
         rw [C.side_triangles_union]
         exact huData.2
       rcases Finset.mem_union.mp huUnion with hu13 | hu23
-      · have huT : u = T.1 := by
+      · have huT : u = T.val := by
           rw [hsingle] at hu13
           exact Finset.mem_singleton.mp hu13
         exact False.elim (huData.1 huT)
@@ -1935,9 +1935,9 @@ theorem side13Mesh_support_eq_eraseTriangle_of_twoEdgeFree
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
     (hbase : G.B3 = segment ℝ (M.freeTriangleOrder T k 0)
       (M.freeTriangleOrder T k 1))
-    (hT23 : T.1 ∈ C.side23Mesh.triangles) :
+    (hT23 : T.val ∈ C.side23Mesh.triangles) :
     C.side13Mesh.toPlaneComplex.support =
-      (M.eraseTriangle T.1).toPlaneComplex.support := by
+      (M.eraseTriangle T.val).toPlaneComplex.support := by
   have h := C.swap12.side23Mesh_support_eq_eraseTriangle_of_twoEdgeFree
     (G := G.swap12) T k hfree hbase hT23
   exact h
@@ -2064,39 +2064,39 @@ the first cut subdisk is glued back into the original polygonal disk. -/
 theorem isGeometricallyFreeTriangle_of_side13
     (T : C.side13Mesh.Triangle)
     (hfree : C.side13Mesh.IsGeometricallyFreeTriangle T)
-    (hchord : ¬C.chordEdge ⊆ T.1) :
+    (hchord : ¬C.chordEdge ⊆ T.val) :
     M.IsGeometricallyFreeTriangle
-      ⟨T.1, (C.mem_side13Mesh_triangles_iff.mp T.2).1⟩ := by
+      ⟨T.val, (C.mem_side13Mesh_triangles_iff.mp T.property).1⟩ := by
   obtain ⟨k, hfree | hfree⟩ := hfree
   · refine ⟨k, Or.inl ?_⟩
     rw [TriangleMesh.IsOneEdgeFreeTriangle]
-    rw [C.frontier_inter_triangleCarrier_side13 T.2 hchord]
+    rw [C.frontier_inter_triangleCarrier_side13 T.property hchord]
     exact hfree
   · refine ⟨k, Or.inr ?_⟩
     rw [TriangleMesh.IsTwoEdgeFreeTriangle]
-    rw [C.frontier_inter_triangleCarrier_side13 T.2 hchord]
+    rw [C.frontier_inter_triangleCarrier_side13 T.property hchord]
     exact hfree
 
 /-- The symmetric geometric-freeness transport theorem for the second cut subdisk. -/
 theorem isGeometricallyFreeTriangle_of_side23
     (T : C.side23Mesh.Triangle)
     (hfree : C.side23Mesh.IsGeometricallyFreeTriangle T)
-    (hchord : ¬C.chordEdge ⊆ T.1) :
+    (hchord : ¬C.chordEdge ⊆ T.val) :
     M.IsGeometricallyFreeTriangle
-      ⟨T.1, (C.mem_side23Mesh_triangles_iff.mp T.2).1⟩ := by
+      ⟨T.val, (C.mem_side23Mesh_triangles_iff.mp T.property).1⟩ := by
   obtain ⟨k, hfree | hfree⟩ := hfree
   · refine ⟨k, Or.inl ?_⟩
     rw [TriangleMesh.IsOneEdgeFreeTriangle]
-    rw [C.frontier_inter_triangleCarrier_side23 T.2 hchord]
+    rw [C.frontier_inter_triangleCarrier_side23 T.property hchord]
     exact hfree
   · refine ⟨k, Or.inr ?_⟩
     rw [TriangleMesh.IsTwoEdgeFreeTriangle]
-    rw [C.frontier_inter_triangleCarrier_side23 T.2 hchord]
+    rw [C.frontier_inter_triangleCarrier_side23 T.property hchord]
     exact hfree
 
 /-- Each cut subdisk has a maximal triangle incident to the new chord edge. -/
 theorem exists_side13_triangle_chordEdge_subset :
-    ∃ T : C.side13Mesh.Triangle, C.chordEdge ⊆ T.1 := by
+    ∃ T : C.side13Mesh.Triangle, C.chordEdge ⊆ T.val := by
   have hedgeCard := M.card_of_mem_edges C.chordEdge_mem
   obtain ⟨p, hpEdge, hpv⟩ := M.exists_nonvertex_mem_edgeCarrier hedgeCard
   have hpB3 : p ∈ G.B3 := by rwa [← C.chordCarrier]
@@ -2116,7 +2116,7 @@ theorem exists_side13_triangle_chordEdge_subset :
 
 /-- The symmetric chord-incidence existence theorem. -/
 theorem exists_side23_triangle_chordEdge_subset :
-    ∃ T : C.side23Mesh.Triangle, C.chordEdge ⊆ T.1 := by
+    ∃ T : C.side23Mesh.Triangle, C.chordEdge ⊆ T.val := by
   have hedgeCard := M.card_of_mem_edges C.chordEdge_mem
   obtain ⟨p, hpEdge, hpv⟩ := M.exists_nonvertex_mem_edgeCarrier hedgeCard
   have hpB3 : p ∈ G.B3 := by rwa [← C.chordCarrier]
@@ -2137,43 +2137,43 @@ theorem exists_side23_triangle_chordEdge_subset :
 /-- On either side of a crosscut there is at most one maximal triangle containing the chord. -/
 theorem side13_triangle_eq_of_chordEdge_subset
     (T U : C.side13Mesh.Triangle)
-    (hT : C.chordEdge ⊆ T.1) (hU : C.chordEdge ⊆ U.1) : T.1 = U.1 := by
+    (hT : C.chordEdge ⊆ T.val) (hU : C.chordEdge ⊆ U.val) : T.val = U.val := by
   by_contra hTU
   obtain ⟨V, hV⟩ := C.exists_side23_triangle_chordEdge_subset
-  have hTM := (C.mem_side13Mesh_triangles_iff.mp T.2).1
-  have hUM := (C.mem_side13Mesh_triangles_iff.mp U.2).1
-  have hVM := (C.mem_side23Mesh_triangles_iff.mp V.2).1
-  have hTi : T.1 ∈ M.incidentTriangles C.chordEdge :=
+  have hTM := (C.mem_side13Mesh_triangles_iff.mp T.property).1
+  have hUM := (C.mem_side13Mesh_triangles_iff.mp U.property).1
+  have hVM := (C.mem_side23Mesh_triangles_iff.mp V.property).1
+  have hTi : T.val ∈ M.incidentTriangles C.chordEdge :=
     M.mem_incidentTriangles_iff.mpr ⟨hTM, hT⟩
-  have hUi : U.1 ∈ M.incidentTriangles C.chordEdge :=
+  have hUi : U.val ∈ M.incidentTriangles C.chordEdge :=
     M.mem_incidentTriangles_iff.mpr ⟨hUM, hU⟩
-  have hVi : V.1 ∈ M.incidentTriangles C.chordEdge :=
+  have hVi : V.val ∈ M.incidentTriangles C.chordEdge :=
     M.mem_incidentTriangles_iff.mpr ⟨hVM, hV⟩
-  have hVT : V.1 ≠ T.1 := by
+  have hVT : V.val ≠ T.val := by
     intro h
-    have hT13 : (T.1 : Finset M.Vertex) ∈ C.side13Mesh.triangles := T.2
-    have hV13 : (V.1 : Finset M.Vertex) ∈ C.side13Mesh.triangles := h.symm ▸ hT13
-    have hV23 : (V.1 : Finset M.Vertex) ∈ C.side23Mesh.triangles := V.2
+    have hT13 : (T.val : Finset M.Vertex) ∈ C.side13Mesh.triangles := T.property
+    have hV13 : (V.val : Finset M.Vertex) ∈ C.side13Mesh.triangles := h.symm ▸ hT13
+    have hV23 : (V.val : Finset M.Vertex) ∈ C.side23Mesh.triangles := V.property
     exact Finset.disjoint_left.mp C.disjoint_side_triangles hV13 hV23
   have hUV := M.incidentTriangle_eq_of_ne
     (M.card_of_mem_edges C.chordEdge_mem) hTi hUi hVi (Ne.symm hTU) hVT
-  have hV23 : (V.1 : Finset M.Vertex) ∈ C.side23Mesh.triangles := V.2
-  have hU23 : (U.1 : Finset M.Vertex) ∈ C.side23Mesh.triangles := hUV.symm ▸ hV23
-  have hU13 : (U.1 : Finset M.Vertex) ∈ C.side13Mesh.triangles := U.2
+  have hV23 : (V.val : Finset M.Vertex) ∈ C.side23Mesh.triangles := V.property
+  have hU23 : (U.val : Finset M.Vertex) ∈ C.side23Mesh.triangles := hUV.symm ▸ hV23
+  have hU13 : (U.val : Finset M.Vertex) ∈ C.side13Mesh.triangles := U.property
   exact Finset.disjoint_left.mp C.disjoint_side_triangles hU13 hU23
 
 /-- Symmetric uniqueness on the second cut subdisk. -/
 theorem side23_triangle_eq_of_chordEdge_subset
     (T U : C.side23Mesh.Triangle)
-    (hT : C.chordEdge ⊆ T.1) (hU : C.chordEdge ⊆ U.1) : T.1 = U.1 := by
-  have hT' : T.1 ∈ C.swap12.side13Mesh.triangles := by
-    change T.1 ∈ C.side23Mesh.triangles
-    exact T.2
-  have hU' : U.1 ∈ C.swap12.side13Mesh.triangles := by
-    change U.1 ∈ C.side23Mesh.triangles
-    exact U.2
-  let T' : C.swap12.side13Mesh.Triangle := ⟨T.1, hT'⟩
-  let U' : C.swap12.side13Mesh.Triangle := ⟨U.1, hU'⟩
+    (hT : C.chordEdge ⊆ T.val) (hU : C.chordEdge ⊆ U.val) : T.val = U.val := by
+  have hT' : T.val ∈ C.swap12.side13Mesh.triangles := by
+    change T.val ∈ C.side23Mesh.triangles
+    exact T.property
+  have hU' : U.val ∈ C.swap12.side13Mesh.triangles := by
+    change U.val ∈ C.side23Mesh.triangles
+    exact U.property
+  let T' : C.swap12.side13Mesh.Triangle := ⟨T.val, hT'⟩
+  let U' : C.swap12.side13Mesh.Triangle := ⟨U.val, hU'⟩
   exact C.swap12.side13_triangle_eq_of_chordEdge_subset
     (G := G.swap12) (M := M) T' U' hT hU
 
@@ -2183,7 +2183,7 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
     (hcard : C.side13Mesh.triangles.card = 1) :
     ∃ T : C.side13Mesh.Triangle,
       M.IsGeometricallyFreeTriangle
-        ⟨T.1, (C.mem_side13Mesh_triangles_iff.mp T.2).1⟩ := by
+        ⟨T.val, (C.mem_side13Mesh_triangles_iff.mp T.property).1⟩ := by
   obtain ⟨T, hchordT⟩ := C.exists_side13_triangle_chordEdge_subset
   have hedgeCard := M.card_of_mem_edges C.chordEdge_mem
   have hchordNotBoundary : ¬M.IsBoundaryEdge C.chordEdge := by
@@ -2198,12 +2198,12 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
       M.boundaryEdgeCarrier_subset_frontier hboundary (by rwa [C.chordCarrier])
     exact Set.disjoint_left.mp disjoint_interior_frontier
       hxInteriorSupport hxFrontierSupport
-  have hTM := (C.mem_side13Mesh_triangles_iff.mp T.2).1
+  have hTM := (C.mem_side13Mesh_triangles_iff.mp T.property).1
   have hboundary :
-      M.boundaryEdges T.1 = (M.triangleEdges T.1).erase C.chordEdge := by
+      M.boundaryEdges T.val = (M.triangleEdges T.val).erase C.chordEdge := by
     ext d
-    rw [show d ∈ M.boundaryEdges T.1 ↔
-        d ⊆ T.1 ∧ d.card = 2 ∧ M.IsBoundaryEdge d from
+    rw [show d ∈ M.boundaryEdges T.val ↔
+        d ⊆ T.val ∧ d.card = 2 ∧ M.IsBoundaryEdge d from
       M.mem_boundaryEdges_iff]
     rw [Finset.mem_erase]
     constructor
@@ -2215,19 +2215,19 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
       have hdData := Finset.mem_powersetCard.mp hdTriangle
       have hdEdge : d ∈ M.edges := by
         apply Finset.mem_biUnion.mpr
-        exact ⟨T.1, hTM, hdTriangle⟩
+        exact ⟨T.val, hTM, hdTriangle⟩
       refine ⟨hdData.1, hdData.2, hdEdge, ?_⟩
       by_contra hdNotBoundary
       have hdNotBoundary' : ¬M.IsBoundaryEdge d :=
         fun h => hdNotBoundary h.2
       have hincidentCard := M.card_incidentTriangles_eq_two_of_not_boundary
         hTM hdData.2 hdData.1 hdNotBoundary'
-      have hTi : T.1 ∈ M.incidentTriangles d :=
+      have hTi : T.val ∈ M.incidentTriangles d :=
         M.mem_incidentTriangles_iff.mpr ⟨hTM, hdData.1⟩
-      have hother : ∃ u ∈ M.incidentTriangles d, u ≠ T.1 := by
+      have hother : ∃ u ∈ M.incidentTriangles d, u ≠ T.val := by
         by_contra h
         push Not at h
-        have hsingleton : M.incidentTriangles d = {T.1} := by
+        have hsingleton : M.incidentTriangles d = {T.val} := by
           ext u
           constructor
           · exact fun hu => Finset.mem_singleton.mpr (h u hu)
@@ -2237,7 +2237,7 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
         have hone : (M.incidentTriangles d).card = 1 := by
           calc
             (M.incidentTriangles d).card =
-                ({(T.1 : Finset M.Vertex)} : Finset (Finset M.Vertex)).card :=
+                ({(T.val : Finset M.Vertex)} : Finset (Finset M.Vertex)).card :=
               congrArg Finset.card hsingleton
             _ = 1 := Finset.card_singleton _
         omega
@@ -2248,18 +2248,18 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
         rcases C.triangle_interior_side U with hu13 | hu23
         · have hu13Mem : (u : Finset M.Vertex) ∈ C.side13Mesh.triangles :=
             C.mem_side13Mesh_triangles_iff.mpr ⟨huData.1, hu13⟩
-          have huEq : u = T.1 := by
+          have huEq : u = T.val := by
             by_contra hne
             have htwo : 1 < C.side13Mesh.triangles.card :=
-              Finset.one_lt_card.mpr ⟨T.1, T.2, u, hu13Mem, Ne.symm hne⟩
+              Finset.one_lt_card.mpr ⟨T.val, T.property, u, hu13Mem, Ne.symm hne⟩
             omega
           exact False.elim (huT huEq)
         · exact C.mem_side23Mesh_triangles_iff.mpr ⟨huData.1, hu23⟩
       obtain ⟨p, hpD, hpv⟩ := M.exists_nonvertex_mem_edgeCarrier hdData.2
       have hp13 : p ∈ G.J13.closedRegion := by
         rw [← C.side13Mesh_support, TriangleMesh.toPlaneComplex_support]
-        exact Set.mem_iUnion_of_mem T.1 <|
-          Set.mem_iUnion_of_mem T.2 <| convexHull_mono (Set.image_mono hdData.1) hpD
+        exact Set.mem_iUnion_of_mem T.val <|
+          Set.mem_iUnion_of_mem T.property <| convexHull_mono (Set.image_mono hdData.1) hpD
       have hp23 : p ∈ G.J23.closedRegion := by
         rw [← C.side23Mesh_support, TriangleMesh.toPlaneComplex_support]
         exact Set.mem_iUnion_of_mem u <|
@@ -2271,32 +2271,32 @@ theorem exists_geometricallyFreeTriangle_of_side13_card_one
         M.edge_eq_of_nonvertex_mem_edgeCarriers hdEdge C.chordEdge_mem
           hpD (by rwa [C.chordCarrier]) hpv
       exact hdne hde
-  have hboundaryCard : (M.boundaryEdges T.1).card = 2 := by
+  have hboundaryCard : (M.boundaryEdges T.val).card = 2 := by
     rw [hboundary, Finset.card_erase_of_mem]
     · rw [M.card_triangleEdges hTM]
     · exact Finset.mem_powersetCard.mpr ⟨hchordT, hedgeCard⟩
   have hnoIsolated :=
     M.hasNoIsolatedFrontierVertex_of_boundaryEdges_card_two
-      ⟨T.1, hTM⟩ hboundaryCard
+      ⟨T.val, hTM⟩ hboundaryCard
   exact ⟨T, M.isGeometricallyFreeTriangle_of_boundaryEdges_card_two
-    ⟨T.1, hTM⟩ hnoIsolated hboundaryCard⟩
+    ⟨T.val, hTM⟩ hnoIsolated hboundaryCard⟩
 
 /-- Symmetric one-triangle-side conclusion. -/
 theorem exists_geometricallyFreeTriangle_of_side23_card_one
     (hcard : C.side23Mesh.triangles.card = 1) :
     ∃ T : C.side23Mesh.Triangle,
       M.IsGeometricallyFreeTriangle
-        ⟨T.1, (C.mem_side23Mesh_triangles_iff.mp T.2).1⟩ := by
+        ⟨T.val, (C.mem_side23Mesh_triangles_iff.mp T.property).1⟩ := by
   have hcard' : C.swap12.side13Mesh.triangles.card = 1 := by
     change C.side23Mesh.triangles.card = 1
     exact hcard
   obtain ⟨T, hT⟩ := C.swap12.exists_geometricallyFreeTriangle_of_side13_card_one
     (G := G.swap12) (M := M) hcard'
-  have hT23 : T.1 ∈ C.side23Mesh.triangles := by
-    have hT' := T.2
-    change T.1 ∈ C.side23Mesh.triangles at hT'
+  have hT23 : T.val ∈ C.side23Mesh.triangles := by
+    have hT' := T.property
+    change T.val ∈ C.side23Mesh.triangles at hT'
     exact hT'
-  exact ⟨⟨T.1, hT23⟩, hT⟩
+  exact ⟨⟨T.val, hT23⟩, hT⟩
 
 end PolygonalTheta.MeshCrosscut
 
@@ -2307,8 +2307,8 @@ theorem TriangleMesh.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k) :
     ∃ J' : PolygonalCircle,
-      (M.eraseTriangle T.1).toPlaneComplex.support = J'.closedRegion ∧
-        J'.closedRegion ∩ M.triangleCarrier T.1 =
+      (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion ∧
+        J'.closedRegion ∩ M.triangleCarrier T.val =
           segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
   obtain ⟨G, C, hCedge⟩ :=
     M.exists_meshCrosscut_of_twoEdgeFreeTriangle J hsupport T k hfree
@@ -2321,20 +2321,20 @@ theorem TriangleMesh.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree
       _ = segment ℝ (M.freeTriangleOrder T k 0)
           (M.freeTriangleOrder T k 1) := M.freeTriangleBaseEdge_carrier T k
   rcases C.triangle_interior_side T with hT13 | hT23
-  · have hmem : T.1 ∈ C.side13Mesh.triangles :=
-      C.mem_side13Mesh_triangles_iff.mpr ⟨T.2, hT13⟩
+  · have hmem : T.val ∈ C.side13Mesh.triangles :=
+      C.mem_side13Mesh_triangles_iff.mpr ⟨T.property, hT13⟩
     have hremaining := (C.side23Mesh_support_eq_eraseTriangle_of_twoEdgeFree
       T k hfree hbase hmem).symm.trans C.side23Mesh_support
-    have htriangle : M.triangleCarrier T.1 = G.J13.closedRegion :=
+    have htriangle : M.triangleCarrier T.val = G.J13.closedRegion :=
       (C.side13Mesh_support_eq_triangleCarrier_of_twoEdgeFree
         T k hfree hbase hmem).symm.trans C.side13Mesh_support
     refine ⟨G.J23, hremaining, ?_⟩
     rw [htriangle, Set.inter_comm, G.closedRegion13_inter_closedRegion23, hbase]
-  · have hmem : T.1 ∈ C.side23Mesh.triangles :=
-      C.mem_side23Mesh_triangles_iff.mpr ⟨T.2, hT23⟩
+  · have hmem : T.val ∈ C.side23Mesh.triangles :=
+      C.mem_side23Mesh_triangles_iff.mpr ⟨T.property, hT23⟩
     have hremaining := (C.side13Mesh_support_eq_eraseTriangle_of_twoEdgeFree
       T k hfree hbase hmem).symm.trans C.side13Mesh_support
-    have htriangle : M.triangleCarrier T.1 = G.J23.closedRegion :=
+    have htriangle : M.triangleCarrier T.val = G.J23.closedRegion :=
       (C.side23Mesh_support_eq_triangleCarrier_of_twoEdgeFree
         T k hfree hbase hmem).symm.trans C.side23Mesh_support
     refine ⟨G.J13, hremaining, ?_⟩
@@ -2346,7 +2346,7 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (hmore : 1 < M.triangles.card) :
-    ∃ T U : M.Triangle, T.1 ≠ U.1 ∧
+    ∃ T U : M.Triangle, T.val ≠ U.val ∧
       M.IsGeometricallyFreeTriangle T ∧ M.IsGeometricallyFreeTriangle U := by
   classical
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M J with
@@ -2357,17 +2357,17 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
       M.exists_edgeNeighbor_of_polygonalDisk J hsupport T hmore
     obtain ⟨NU, hUNU, hUneighbor⟩ :=
       M.exists_edgeNeighbor_of_polygonalDisk J hsupport U hmore
-    have hardCase (X N : M.Triangle) (hXfree : M.IsFreeTriangle X.1)
-        (hXN : X.1 ≠ N.1) (hneighbor : M.AreEdgeNeighbors X.1 N.1)
-        (hbad : ¬M.HasNoIsolatedFrontierVertex X.1) :
-        ∃ T U : M.Triangle, T.1 ≠ U.1 ∧
+    have hardCase (X N : M.Triangle) (hXfree : M.IsFreeTriangle X.val)
+        (hXN : X.val ≠ N.val) (hneighbor : M.AreEdgeNeighbors X.val N.val)
+        (hbad : ¬M.HasNoIsolatedFrontierVertex X.val) :
+        ∃ T U : M.Triangle, T.val ≠ U.val ∧
           M.IsGeometricallyFreeTriangle T ∧ M.IsGeometricallyFreeTriangle U := by
       obtain ⟨G, ⟨C⟩⟩ :=
         M.exists_meshCrosscut_of_badFreeTriangle J hsupport X N
           hXfree hXN hneighbor hbad
       have hside13 : ∃ A : C.side13Mesh.Triangle,
           M.IsGeometricallyFreeTriangle
-            ⟨A.1, (C.mem_side13Mesh_triangles_iff.mp A.2).1⟩ := by
+            ⟨A.val, (C.mem_side13Mesh_triangles_iff.mp A.property).1⟩ := by
         by_cases hcard : C.side13Mesh.triangles.card = 1
         · exact C.exists_geometricallyFreeTriangle_of_side13_card_one hcard
         · have hmore13 : 1 < C.side13Mesh.triangles.card := by
@@ -2377,15 +2377,15 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
             C.side13Mesh.triangles.card
             (by simpa only [hcardM] using C.card_side13_triangles_lt)
             C.side13Mesh G.J13 C.side13Mesh_support hmore13 rfl
-          by_cases hAchord : C.chordEdge ⊆ A.1
-          · have hBchord : ¬C.chordEdge ⊆ B.1 := by
+          by_cases hAchord : C.chordEdge ⊆ A.val
+          · have hBchord : ¬C.chordEdge ⊆ B.val := by
               intro hBchord
               exact hAB (C.side13_triangle_eq_of_chordEdge_subset A B hAchord hBchord)
             exact ⟨B, C.isGeometricallyFreeTriangle_of_side13 B hBgeom hBchord⟩
           · exact ⟨A, C.isGeometricallyFreeTriangle_of_side13 A hAgeom hAchord⟩
       have hside23 : ∃ A : C.side23Mesh.Triangle,
           M.IsGeometricallyFreeTriangle
-            ⟨A.1, (C.mem_side23Mesh_triangles_iff.mp A.2).1⟩ := by
+            ⟨A.val, (C.mem_side23Mesh_triangles_iff.mp A.property).1⟩ := by
         by_cases hcard : C.side23Mesh.triangles.card = 1
         · exact C.exists_geometricallyFreeTriangle_of_side23_card_one hcard
         · have hmore23 : 1 < C.side23Mesh.triangles.card := by
@@ -2395,8 +2395,8 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
             C.side23Mesh.triangles.card
             (by simpa only [hcardM] using C.card_side23_triangles_lt)
             C.side23Mesh G.J23 C.side23Mesh_support hmore23 rfl
-          by_cases hAchord : C.chordEdge ⊆ A.1
-          · have hBchord : ¬C.chordEdge ⊆ B.1 := by
+          by_cases hAchord : C.chordEdge ⊆ A.val
+          · have hBchord : ¬C.chordEdge ⊆ B.val := by
               intro hBchord
               exact hAB (C.side23_triangle_eq_of_chordEdge_subset A B hAchord hBchord)
             exact ⟨B, C.isGeometricallyFreeTriangle_of_side23 B hBgeom hBchord⟩
@@ -2404,20 +2404,20 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
       obtain ⟨A, hAgeom⟩ := hside13
       obtain ⟨B, hBgeom⟩ := hside23
       let AM : M.Triangle :=
-        ⟨A.1, (C.mem_side13Mesh_triangles_iff.mp A.2).1⟩
+        ⟨A.val, (C.mem_side13Mesh_triangles_iff.mp A.property).1⟩
       let BM : M.Triangle :=
-        ⟨B.1, (C.mem_side23Mesh_triangles_iff.mp B.2).1⟩
-      have hAB : AM.1 ≠ BM.1 := by
+        ⟨B.val, (C.mem_side23Mesh_triangles_iff.mp B.property).1⟩
+      have hAB : AM.val ≠ BM.val := by
         intro h
-        have hB13 : B.1 ∈ C.side13Mesh.triangles := by
-          have hA13 : A.1 ∈ C.side13Mesh.triangles := A.2
+        have hB13 : B.val ∈ C.side13Mesh.triangles := by
+          have hA13 : A.val ∈ C.side13Mesh.triangles := A.property
           exact h.symm ▸ hA13
-        exact Finset.disjoint_left.mp C.disjoint_side_triangles hB13 B.2
+        exact Finset.disjoint_left.mp C.disjoint_side_triangles hB13 B.property
       exact ⟨AM, BM, hAB, hAgeom, hBgeom⟩
-    by_cases hTvertices : M.HasNoIsolatedFrontierVertex T.1
+    by_cases hTvertices : M.HasNoIsolatedFrontierVertex T.val
     · have hTgeom := M.isGeometricallyFreeTriangle_of_isFreeTriangle
         T NT hTfree hTNT hTneighbor hTvertices
-      by_cases hUvertices : M.HasNoIsolatedFrontierVertex U.1
+      by_cases hUvertices : M.HasNoIsolatedFrontierVertex U.val
       · exact ⟨T, U, hTU, hTgeom,
           M.isGeometricallyFreeTriangle_of_isFreeTriangle
             U NU hUfree hUNU hUneighbor hUvertices⟩
@@ -2539,13 +2539,13 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsOneEdgeFreeTriangle T k)
     (hmore : 1 < M.triangles.card)
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ g : Plane ≃ₜ Plane, ∃ J' : PolygonalCircle,
       ∃ _ : FinitePLHomeomorphOn g M.toPlaneComplex.support,
       Set.EqOn g id Uᶜ ∧
         g '' frontier M.toPlaneComplex.support =
-          frontier (M.eraseTriangle T.1).toPlaneComplex.support ∧
-        (M.eraseTriangle T.1).toPlaneComplex.support = J'.closedRegion := by
+          frontier (M.eraseTriangle T.val).toPlaneComplex.support ∧
+        (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion := by
   classical
   let E := M.freeTriangleAffineEquiv T k
   have h0 : E (planePoint (-1) 0) = M.freeTriangleOrder T k 0 := by
@@ -2561,7 +2561,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
     simpa only [h0, h1] using affineEquivHomeomorph_image_segment E
       (planePoint (-1) 0) (planePoint 1 0)
   have htriangleImage : E '' convexHull ℝ (Set.range kiteTrianglePosition) =
-      M.triangleCarrier T.1 := M.freeTriangleAffineEquiv_image_triangle T k
+      M.triangleCarrier T.val := M.freeTriangleAffineEquiv_image_triangle T k
   have hedgeNormalize : ∀ i : ZMod J.n,
       affineEquivHomeomorph E.symm '' J.edgeSegment i =
         segment ℝ (E.symm (J.vertex i)) (E.symm (J.vertex (i + 1))) := by
@@ -2589,7 +2589,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
       have hpFrontier : E p ∈ frontier M.toPlaneComplex.support := by
         rw [hsupport, J.frontier_closedRegion]
         simpa [hq] using hqJ
-      have hpWorldTriangle : E p ∈ M.triangleCarrier T.1 := by
+      have hpWorldTriangle : E p ∈ M.triangleCarrier T.val := by
         rw [← htriangleImage]
         exact ⟨p, hpTriangle, rfl⟩
       have hpWorldBase : E p ∈
@@ -2660,7 +2660,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
       rw [M.boundaryCarrier_eq_frontier_of_polygonalDisk J hsupport,
         hsupport, J.frontier_closedRegion]
       exact hpJ
-    have hpNotTriangle : E p ∉ M.triangleCarrier T.1 := by
+    have hpNotTriangle : E p ∉ M.triangleCarrier T.val := by
       intro hpTriangle
       rw [← htriangleImage] at hpTriangle
       obtain ⟨r, hr, hrp⟩ := hpTriangle
@@ -2701,7 +2701,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
       change E (thin (E.symm s)) = p
       exact (g_apply s).symm.trans hsp
   have hfrontier : g '' frontier M.toPlaneComplex.support =
-      frontier (M.eraseTriangle T.1).toPlaneComplex.support :=
+      frontier (M.eraseTriangle T.val).toPlaneComplex.support :=
     M.image_frontier_eq_eraseTriangle_frontier_of_oneEdgeFree T k hfree g
       (by
         intro p hp
@@ -2709,26 +2709,26 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
           rw [M.boundaryCarrier_eq_frontier_of_polygonalDisk J hsupport]
           exact hp.1), hp.2⟩)
       hmove
-  have hnewFrontier : frontier (M.eraseTriangle T.1).toPlaneComplex.support =
+  have hnewFrontier : frontier (M.eraseTriangle T.val).toPlaneComplex.support =
       J'.carrier := by
     calc
-      frontier (M.eraseTriangle T.1).toPlaneComplex.support =
+      frontier (M.eraseTriangle T.val).toPlaneComplex.support =
           g '' frontier M.toPlaneComplex.support := hfrontier.symm
       _ = g '' J.carrier := by rw [hsupport, J.frontier_closedRegion]
       _ = J'.carrier := hJ'carrier.symm
-  have hinterior : (interior (M.eraseTriangle T.1).toPlaneComplex.support).Nonempty := by
-    have hcard := M.card_eraseTriangle_triangles T.2
-    have hpos : 0 < (M.eraseTriangle T.1).triangles.card := by omega
+  have hinterior : (interior (M.eraseTriangle T.val).toPlaneComplex.support).Nonempty := by
+    have hcard := M.card_eraseTriangle_triangles T.property
+    have hpos : 0 < (M.eraseTriangle T.val).triangles.card := by omega
     obtain ⟨t, ht⟩ := Finset.card_pos.mp hpos
-    let R : (M.eraseTriangle T.1).Triangle := ⟨t, ht⟩
-    obtain ⟨p, hp⟩ := (M.eraseTriangle T.1).interior_triangleCarrier_nonempty R
+    let R : (M.eraseTriangle T.val).Triangle := ⟨t, ht⟩
+    obtain ⟨p, hp⟩ := (M.eraseTriangle T.val).interior_triangleCarrier_nonempty R
     refine ⟨p, interior_mono ?_ hp⟩
-    rw [(M.eraseTriangle T.1).toPlaneComplex_support]
+    rw [(M.eraseTriangle T.val).toPlaneComplex_support]
     intro q hq
     exact Set.mem_iUnion.mpr ⟨t, Set.mem_iUnion.mpr ⟨ht, hq⟩⟩
-  have hremaining : (M.eraseTriangle T.1).toPlaneComplex.support = J'.closedRegion :=
+  have hremaining : (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion :=
     J'.eq_closedRegion_of_isCompact_frontier_eq
-      (M.eraseTriangle T.1).toPlaneComplex.isCompact_support hnewFrontier hinterior
+      (M.eraseTriangle T.val).toPlaneComplex.isCompact_support hnewFrontier hinterior
   exact ⟨g, J',
     transportedThinKiteHomeomorphFinitePLOn E δ hδ M.toPlaneComplex
       M.toPlaneComplex_isPure2,
@@ -2740,13 +2740,13 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
     (M : TriangleMesh) (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion)
     (T : M.Triangle) (k : Fin 3) (hfree : M.IsTwoEdgeFreeTriangle T k)
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ g : Plane ≃ₜ Plane, ∃ J' : PolygonalCircle,
       ∃ _ : FinitePLHomeomorphOn g M.toPlaneComplex.support,
       Set.EqOn g id Uᶜ ∧
         g '' frontier M.toPlaneComplex.support =
-          frontier (M.eraseTriangle T.1).toPlaneComplex.support ∧
-        (M.eraseTriangle T.1).toPlaneComplex.support = J'.closedRegion := by
+          frontier (M.eraseTriangle T.val).toPlaneComplex.support ∧
+        (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion := by
   classical
   obtain ⟨J', hremaining, hregionInter⟩ :=
     M.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree J hsupport T k hfree
@@ -2764,8 +2764,8 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
     simpa only [h0, h1] using affineEquivHomeomorph_image_segment E
       (planePoint (-1) 0) (planePoint 1 0)
   have htriangleImage : E '' convexHull ℝ (Set.range kiteTrianglePosition) =
-      M.triangleCarrier T.1 := M.freeTriangleAffineEquiv_image_triangle T k
-  have htraceWorld : J'.carrier ∩ M.triangleCarrier T.1 =
+      M.triangleCarrier T.val := M.freeTriangleAffineEquiv_image_triangle T k
+  have htraceWorld : J'.carrier ∩ M.triangleCarrier T.val =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
     apply Set.Subset.antisymm
     · rintro p ⟨hpCarrier, hpTriangle⟩
@@ -2775,10 +2775,10 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
         exact Or.inr hpCarrier
       · exact hpTriangle
     · intro p hpBase
-      have hpData : p ∈ J'.closedRegion ∩ M.triangleCarrier T.1 := by
+      have hpData : p ∈ J'.closedRegion ∩ M.triangleCarrier T.val := by
         rw [hregionInter]
         exact hpBase
-      have hpFrontier : p ∈ frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+      have hpFrontier : p ∈ frontier (M.eraseTriangle T.val).toPlaneComplex.support := by
         rw [M.frontier_eraseTriangle_support T]
         exact Or.inr ⟨hremaining ▸ hpData.1, hpData.2⟩
       rw [hremaining, J'.frontier_closedRegion] at hpFrontier
@@ -2800,7 +2800,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
       have hqE : q = E p := by
         apply E.symm.injective
         simpa using hqp
-      have hpWorld : E p ∈ J'.carrier ∩ M.triangleCarrier T.1 := by
+      have hpWorld : E p ∈ J'.carrier ∩ M.triangleCarrier T.val := by
         constructor
         · simpa [hqE] using hq
         · rw [← htriangleImage]
@@ -2861,7 +2861,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
     obtain ⟨q, hq, rfl⟩ := hpPatch
     exact hp (hpatchW hq)
   have hfixWorld : Set.EqOn push id
-      (J'.carrier \ M.triangleCarrier T.1) := by
+      (J'.carrier \ M.triangleCarrier T.val) := by
     intro p hp
     have hpK : E.symm p ∈ K.carrier := by
       rw [hKcarrier, hLcarrier]
@@ -2876,16 +2876,16 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
     change push p = p
     rw [push_apply, hpFix]
     simp
-  have hnewFrontier : frontier (M.eraseTriangle T.1).toPlaneComplex.support =
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
+  have hnewFrontier : frontier (M.eraseTriangle T.val).toPlaneComplex.support =
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val) ∪
         segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
     rw [M.frontier_eraseTriangle_support T, hremaining, hregionInter]
   have hfixOutside : Set.EqOn push id
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) := by
+      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.val) := by
     intro p hp
     apply hfixWorld
     constructor
-    · have hpNew : p ∈ frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+    · have hpNew : p ∈ frontier (M.eraseTriangle T.val).toPlaneComplex.support := by
         rw [hnewFrontier]
         exact Or.inl hp
       rwa [hremaining, J'.frontier_closedRegion] at hpNew
@@ -2896,7 +2896,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
         segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2) :=
     by simpa only [push, h0, h1, h2] using
       transportedThinKiteHomeomorph_image_baseSegment E δ hδ
-  have hpush : push '' frontier (M.eraseTriangle T.1).toPlaneComplex.support =
+  have hpush : push '' frontier (M.eraseTriangle T.val).toPlaneComplex.support =
       frontier M.toPlaneComplex.support := by
     rw [hnewFrontier, Set.image_union, hmove]
     conv_rhs =>
@@ -2914,7 +2914,7 @@ theorem TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
     have hpp : push p = p := hfixU hp
     exact push.symm_apply_eq.mpr hpp.symm
   have hpull : pull '' frontier M.toPlaneComplex.support =
-      frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+      frontier (M.eraseTriangle T.val).toPlaneComplex.support := by
     rw [← hpush, Set.image_image]
     simp [pull]
   exact ⟨pull, J',
@@ -2978,15 +2978,15 @@ theorem polygonal_schoenflies_rel (U : Set Plane) (hU : IsOpen U)
           · have hmore : 1 < M.triangles.card := by omega
             obtain ⟨T, -, -, hTfree, -⟩ :=
               M.exists_two_geometricallyFreeTriangles_of_polygonalDisk K hsupport hmore
-            have hTU : M.triangleCarrier T.1 ⊆ U := by
+            have hTU : M.triangleCarrier T.val ⊆ U := by
               intro p hp
               apply hsubset
               rw [M.toPlaneComplex_support]
-              exact Set.mem_iUnion_of_mem T.1 (Set.mem_iUnion_of_mem T.2 hp)
-            have hcardErase := M.card_eraseTriangle_triangles T.2
-            have hlt : (M.eraseTriangle T.1).triangles.card < M.triangles.card := by omega
-            have hsubsetErase : (M.eraseTriangle T.1).toPlaneComplex.support ⊆ U :=
-              (M.eraseTriangle_support_subset T.1).trans hsubset
+              exact Set.mem_iUnion_of_mem T.val (Set.mem_iUnion_of_mem T.property hp)
+            have hcardErase := M.card_eraseTriangle_triangles T.property
+            have hlt : (M.eraseTriangle T.val).triangles.card < M.triangles.card := by omega
+            have hsubsetErase : (M.eraseTriangle T.val).toPlaneComplex.support ⊆ U :=
+              (M.eraseTriangle_support_subset T.val).trans hsubset
             obtain ⟨k, hTone | hTtwo⟩ := hTfree
             · obtain ⟨g, K', hpl, hfix, hfrontier, hsupport'⟩ :=
                 PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
@@ -2994,11 +2994,11 @@ theorem polygonal_schoenflies_rel (U : Set Plane) (hU : IsOpen U)
                   T k hTone hmore U hU hTU
               have himage :=
                 PolygonalCircle.TriangleMesh.image_support_eq_of_polygonalDisk_frontier
-                  M K' htriangles g (M.eraseTriangle T.1) hfrontier hsupport'
-              have htail := ih (M.eraseTriangle T.1).triangles.card
-                (by simpa [hcardM] using hlt) (M.eraseTriangle T.1) K'
+                  M K' htriangles g (M.eraseTriangle T.val) hfrontier hsupport'
+              have htail := ih (M.eraseTriangle T.val).triangles.card
+                (by simpa [hcardM] using hlt) (M.eraseTriangle T.val) K'
                 hsupport' hsubsetErase rfl
-              exact TriangleMesh.PLAmbientShellingIn.remove M T.1 T.2 g hpl hfix
+              exact TriangleMesh.PLAmbientShellingIn.remove M T.val T.property g hpl hfix
                 himage hfrontier htail
             · obtain ⟨g, K', hpl, hfix, hfrontier, hsupport'⟩ :=
                 PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_twoEdgeFree
@@ -3006,11 +3006,11 @@ theorem polygonal_schoenflies_rel (U : Set Plane) (hU : IsOpen U)
                   T k hTtwo U hU hTU
               have himage :=
                 PolygonalCircle.TriangleMesh.image_support_eq_of_polygonalDisk_frontier
-                  M K' htriangles g (M.eraseTriangle T.1) hfrontier hsupport'
-              have htail := ih (M.eraseTriangle T.1).triangles.card
-                (by simpa [hcardM] using hlt) (M.eraseTriangle T.1) K'
+                  M K' htriangles g (M.eraseTriangle T.val) hfrontier hsupport'
+              have htail := ih (M.eraseTriangle T.val).triangles.card
+                (by simpa [hcardM] using hlt) (M.eraseTriangle T.val) K'
                 hsupport' hsubsetErase rfl
-              exact TriangleMesh.PLAmbientShellingIn.remove M T.1 T.2 g hpl hfix
+              exact TriangleMesh.PLAmbientShellingIn.remove M T.val T.property g hpl hfix
                 himage hfrontier htail
     exact shelling J.closedRegionMesh J J.closedRegionMesh_support
       (J.closedRegionMesh_support.trans_le hregion)
@@ -3043,6 +3043,29 @@ theorem polygonal_schoenflies (J' : PolygonalCircle) :
   simp
 
 end PolygonalCircle
+
+/-- Removing a one-frontier-edge Figure 3.3 ear from a disk mesh with more than one triangle
+leaves another polygonal disk: the residual-disk part of
+`PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree`, without the
+ambient homeomorphism. Companion of
+`TriangleMesh.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree`.
+
+Adapted from the [downstream helper][one-edge-deletion] using the named subtype projection
+`T.val` in place of `T.1`.
+
+[one-edge-deletion]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Auxiliary/LeanPool/PolygonalDiskDeletion.lean#L22-L34
+-/
+theorem TriangleMesh.exists_polygonalDisk_eraseTriangle_of_oneEdgeFree
+    (M : TriangleMesh) (J : PolygonalCircle)
+    (hsupport : M.toPlaneComplex.support = J.closedRegion)
+    (T : M.Triangle) (k : Fin 3) (hfree : M.IsOneEdgeFreeTriangle T k)
+    (hmore : 1 < M.triangles.card) :
+    ∃ J' : PolygonalCircle,
+      (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion := by
+  obtain ⟨_, J', _, _, _, hremaining⟩ :=
+    PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
+      M J hsupport T k hfree hmore Set.univ isOpen_univ (Set.subset_univ _)
+  exact ⟨J', hremaining⟩
 
 end Moise
 end ClassificationOfSurfaces

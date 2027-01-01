@@ -29,12 +29,12 @@ private def domain : Submodule ℂ H where
   smul_mem' := fun c a ha => (ha.smul c).congr (Lp.coeFn_smul c a).symm
 
 private theorem dense_domain : DenseRange (domain V).subtype := by
-  apply denseRange_subtype_val.mpr
+  apply denseRange_subtypeVal.mpr
   apply Dense.mono _ (Lp.simpleFunc.dense (E:=ℂ) (μ:=(volume : Measure V)) (p:=2)
     ENNReal.ofNat_ne_top)
   intro f hf
   let s : Lp.simpleFunc ℂ 2 (volume : Measure V) := ⟨f, hf⟩
-  exact ((SimpleFunc.memLp_iff_integrable (by norm_num) ENNReal.ofNat_ne_top).mp
+  exact ((SimpleFunc.memLp_iff_integrable ENNReal.ofNat_ne_top).mp
     (Lp.simpleFunc.memLp s)).congr (Lp.simpleFunc.toSimpleFunc_eq_toFun s)
 
 private theorem dom_integrable (f : domain V) : Integrable (⇑f.val) volume := f.property

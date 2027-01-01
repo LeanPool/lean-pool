@@ -115,10 +115,11 @@ theorem fourierMultiplierCLM_fourier_toLp_eq_conv {r : ℝ≥0∞} [Fact (1 ≤ 
     TemperedDistribution.fourierMultiplierCLM_toTemperedDistributionCLM_eq
       (𝓕 η).hasTemperateGrowth, ← Lp.toTemperedDistribution_toLp_eq (p := r) (μ := volume)]
   refine (toTemperedDistribution_eq_of_ae_eq ?_).symm
+  have hr0 : r ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ r)).ne'
   filter_upwards [convLp_apply_ae hr η.integrable (φ.toLp r volume),
-    (SchwartzMap.fourierMultiplierCLM ℂ (𝓕 η : 𝓢(V, ℂ)) φ).coeFn_toLp r volume] with x h1 h2
+    (SchwartzMap.fourierMultiplierCLM ℂ (𝓕 η : 𝓢(V, ℂ)) φ).coeFn_toLp hr0 volume] with x h1 h2
   rw [h1, h2, fourierMultiplierCLM_fourier_eq_conv,
-    conv_congr_ae (φ.coeFn_toLp r volume)]
+    conv_congr_ae (φ.coeFn_toLp hr0 volume)]
 
 /-! ### The blocks of tempered distributions -/
 

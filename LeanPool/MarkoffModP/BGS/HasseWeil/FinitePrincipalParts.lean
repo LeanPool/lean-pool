@@ -139,7 +139,7 @@ theorem range_localPrincipalPartInclusion_eq_ker_layerMap
     rw [LinearMap.mem_ker] at hx
     change Submodule.Quotient.mk x = 0 at hx
     rw [Submodule.Quotient.mk_eq_zero] at hx
-    let y : localPoleSpace (K := K) (L := L) π n := ⟨x.1, hx⟩
+    let y : localPoleSpace (K := K) (L := L) π n := ⟨x.val, hx⟩
     refine ⟨Submodule.Quotient.mk y, ?_⟩
     rfl
 

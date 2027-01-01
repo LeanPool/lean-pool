@@ -38,14 +38,14 @@ theorem abs_unit_le (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T)
   have hy : ((t, x) : ParabolicSpace) ∈ timeSlab T := ⟨ht.1, ht.2⟩
   have hρ : 0 < timeZeroDist ((t, x) : ParabolicSpace) :=
     Inhomogeneity.timeZeroDist_pos_of_mem_timeSlab hy
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   have hdeg : (phi43RegularityStructureF κ).deg (.old .one) < gamma κ := by
     change homogeneity κ .one < gamma κ
     simp only [homogeneity, gamma]
     linarith
   have h := S.U.singularBoundOn_norm.1 _ hy hρ (.old .one) hdeg
   have hd0 : (phi43RegularityStructureF κ).deg (.old .one) = 0 := rfl
-  rw [hd0, sub_zero, min_eq_left η.2.le,
+  rw [hd0, sub_zero, min_eq_left η.property.le,
     Model.singularWeight_timeZeroDist_eq hy hyp.hT1] at h
   refine h.trans (le_of_eq ?_)
   congr 1
@@ -91,7 +91,7 @@ theorem abs_W_le (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T)
   have h1 := abs_unit_le hyp S ht x
   have h2 := hMψ t ⟨ht.1.le, ht.2⟩ x
   have h3 : 1 ≤ t ^ ((η : ℝ) / 2) := one_le_rpow_neg ⟨ht.1, ht.2.trans hyp.hT1⟩ (by
-    have := η.2; linarith)
+    have := η.property; linarith)
   calc |S.U.val (t, x) (.old .one) + phi43PsiAt N κ noise C (t + s, x)|
       ≤ |S.U.val (t, x) (.old .one)| + |phi43PsiAt N κ noise C (t + s, x)| := abs_add_le _ _
     _ ≤ ‖S.U‖ * t ^ ((η : ℝ) / 2) + Mψ * t ^ ((η : ℝ) / 2) :=
@@ -111,7 +111,7 @@ theorem abs_cubic_le (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T)
   have ht1 : t ∈ Ioc (0 : ℝ) 1 := ⟨ht.1, ht.2.trans hyp.hT1⟩
   have hw := hA t ht x
   set w := S.U.val (t, x) (.old .one) + phi43PsiAt N κ noise C (t + s, x)
-  have hη0 : (η : ℝ) < 0 := η.2
+  have hη0 : (η : ℝ) < 0 := η.property
   have hp1 : 1 ≤ t ^ ((η : ℝ) / 2) := one_le_rpow_neg ht1 (by linarith)
   have hp0 : 0 ≤ t ^ ((η : ℝ) / 2) := Real.rpow_nonneg ht.1.le _
   have hcube : (t ^ ((η : ℝ) / 2)) ^ 3 = t ^ (3 * (η : ℝ) / 2) := by
@@ -133,7 +133,7 @@ theorem abs_cubic_le (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T)
 
 /-- **Behaviour as `t → 0`**: `w(t, ·) → u(s)` uniformly. -/
 theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hN : 3 ≤ N)
-    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - (η : ℝ))
+    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - (η : ℝ))
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
       ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q)
@@ -146,7 +146,7 @@ theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ 
     ∃ E : ℝ → ℝ, Tendsto E (𝓝[>] 0) (𝓝 0) ∧ ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ,
       |S.U.val (t, x) (.old .one) + phi43PsiAt N κ noise C (t + s, x) - us (torusProj x)| ≤ E t :=
         by
-  have hη0 : (η : ℝ) < 0 := η.2
+  have hη0 : (η : ℝ) < 0 := η.property
   have hη3 : -1 < 3 * (η : ℝ) / 2 := by linarith
   obtain ⟨D, hD0, hD⟩ := abs_cubic_le hyp S C (3 * C₁ C - 9 * C₂ C)
   -- the forcing

@@ -91,7 +91,7 @@ theorem corCount_lintegral_activated_le (F : Measure ℝ≥0) [IsProbabilityMeas
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (ε C₀ a C C₂ : ℝ) (K₀ K C₃ : ℕ)
     (hK₀ : 2 ≤ K₀) (hC₀ : 0 ≤ C₀) (hε : 0 ≤ ε) (ha : 0 < a) (hεa : 2 * ε ≤ a / 2)
-    (hμa : ∀ k : ℤ, |k| ≤ 1 → ∀ z : Vertex 1, a * corRadius k z ≤ μ.1 (point z))
+    (hμa : ∀ k : ℤ, |k| ≤ 1 → ∀ z : Vertex 1, a * corRadius k z ≤ μ.val (point z))
     (hC : 2 ≤ C) (hC₂ : C + 1 + 10 * (2 * C + 2) ≤ C₂) (hC₃ : 1 ≤ C₃)
     (hbox : C₂ + C ≤ a / 2 * C₃) :
     ∃ B : ℝ, 0 < B ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →

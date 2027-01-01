@@ -144,8 +144,9 @@ theorem autoOf_auto {n : Nat} {f : Nat → Nat → Bool} {σ τ : Array Nat} (h�
 theorem ofOracle_congr {n : Nat} {f f' : Nat → Nat → Bool}
     (h : ∀ a, a < n → ∀ b, b < n → f a b = f' a b) :
     Graph.ofOracle n f = Graph.ofOracle n f' := by
-  have hrow : ∀ v : Fin n, (fun w : Fin n => f v.1 w.1) = (fun w : Fin n => f' v.1 w.1) := by
-    intro v; funext w; exact h v.1 v.2 w.1 w.2
+  have hrow : ∀ v : Fin n, (fun w : Fin n => f v.val w.val) =
+      (fun w : Fin n => f' v.val w.val) := by
+    intro v; funext w; exact h v.val v.isLt w.val w.isLt
   apply Graph.ext
   · rfl
   · simp only [Graph.ofOracle]
@@ -158,7 +159,7 @@ theorem ofOracle_congr {n : Nat} {f f' : Nat → Nat → Bool}
     refine List.filter_congr ?_
     intro x hx
     have hxn : x < n := by simpa using hx
-    rw [h v.1 v.2 x hxn]
+    rw [h v.val v.isLt x hxn]
 
 /-- `Reach` only looks at the oracle inside `{0, …, n-1}`. -/
 theorem reach_congr {n : Nat} {f f' : Nat → Nat → Bool}

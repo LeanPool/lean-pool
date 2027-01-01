@@ -65,10 +65,10 @@ lemma holderOnWith_flatPoints {f : E → F} {Q} {N : ℕ} (q : Convex ℝ Q)
  have C : dist (f x) (f y) ≤ (K : ℝ) * dist x y ^ (N + 1) := by
    rw [iteratedFDeriv_zero_eq_comp] at B; simpa only [Function.comp_apply, ← map_sub,
      dist_eq_norm, LinearIsometryEquiv.norm_map, Nat.zero_add]  using B
- have D : nndist (f x) (f y) ≤ K * nndist x y ^ (N + 1) := by exact_mod_cast C
+ have D : nnDist (f x) (f y) ≤ K * nnDist x y ^ (N + 1) := by exact_mod_cast C
  change edist _ _ ≤ (K:ℝ≥0∞) * edist x y ^ ((↑((_ : ℝ≥0)+1):ℝ))
  simp only [NNReal.coe_add, NNReal.coe_natCast, NNReal.coe_one]
- rw[← Nat.cast_one (R := ℝ), ← Nat.cast_add, ENNReal.rpow_natCast, edist_nndist, edist_nndist]
+ rw[← Nat.cast_one (R := ℝ), ← Nat.cast_add, ENNReal.rpow_natCast, eDist_nnDist, eDist_nnDist]
  exact_mod_cast D
 section chill
 variable [FiniteDimensional ℝ E]

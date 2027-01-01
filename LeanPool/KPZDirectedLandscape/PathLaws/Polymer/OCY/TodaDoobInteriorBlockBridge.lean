@@ -84,11 +84,11 @@ private theorem free_vector_interior_bridge_joint_finite (J : Type*) [Fintype J]
     (hW : IsBrownianReal (fun u w => w u) W.toMeasure)
     (x : J → ℝ) {a b : ℝ≥0} (hab : a < b) :
     let O := fun (w : J → C(ℝ≥0, ℝ)) i =>
-      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.1, by fun_prop⟩ :
+      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.val, by fun_prop⟩ :
         C(↥(Iic a ∪ Ici b), ℝ))
     let S := fun (w : J → C(ℝ≥0, ℝ)) i =>
       (⟨fun u : Icc (a : ℝ) (b : ℝ) =>
-        x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩ :
+        x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩ :
         C(Icc (a : ℝ) (b : ℝ), ℝ))
     let endpoint := fun (o : J → C(↥(Iic a ∪ Ici b), ℝ)) i =>
       (o i ⟨a, Or.inl le_rfl⟩, o i ⟨b, Or.inr le_rfl⟩)
@@ -103,14 +103,15 @@ private theorem free_vector_interior_bridge_joint_finite (J : Type*) [Fintype J]
   let E := C(↥(Iic a ∪ Ici b), ℝ)
   let T := C(Icc (a : ℝ) (b : ℝ), ℝ)
   let O (i : J) (w : C(ℝ≥0, ℝ)) : E :=
-    ⟨fun v => x i + w v.1, by fun_prop⟩
+    ⟨fun v => x i + w v.val, by fun_prop⟩
   let S (i : J) (w : C(ℝ≥0, ℝ)) : T :=
-    ⟨fun u => x i + w ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+    ⟨fun u => x i + w ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
   let ep (o : J → E) i := (o i ⟨a, Or.inl le_rfl⟩, o i ⟨b, Or.inr le_rfl⟩)
   have hO (i) : Measurable (O i) := ContinuousMap.measurable_iff_eval.mpr fun v =>
-    measurable_const.add (ContinuousMap.measurable_eval v.1)
+    measurable_const.add (ContinuousMap.measurable_eval v.val)
   have hS (i) : Measurable (S i) := ContinuousMap.measurable_iff_eval.mpr fun u =>
-    measurable_const.add (ContinuousMap.measurable_eval (⟨u.1, a.coe_nonneg.trans u.2.1⟩ : ℝ≥0))
+    measurable_const.add (ContinuousMap.measurable_eval (⟨u.val,
+        a.coe_nonneg.trans u.property.1⟩ : ℝ≥0))
   have hep : Measurable ep := .of_eval fun i =>
     ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).prodMk
       ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i))
@@ -219,11 +220,11 @@ theorem free_vector_interior_bridge_joint (k : ℕ)
     (hW : IsBrownianReal (fun u w => w u) W.toMeasure)
     (x : Fin k → ℝ) {a b : ℝ≥0} (hab : a < b) :
     let O := fun (w : Fin k → C(ℝ≥0, ℝ)) i =>
-      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.1, by fun_prop⟩ :
+      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.val, by fun_prop⟩ :
         C(↥(Iic a ∪ Ici b), ℝ))
     let S := fun (w : Fin k → C(ℝ≥0, ℝ)) i =>
       (⟨fun u : Icc (a : ℝ) (b : ℝ) =>
-        x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩ :
+        x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩ :
         C(Icc (a : ℝ) (b : ℝ), ℝ))
     let endpoint := fun (o : Fin k → C(↥(Iic a ∪ Ici b), ℝ)) i =>
       (o i ⟨a, Or.inl le_rfl⟩, o i ⟨b, Or.inr le_rfl⟩)
@@ -268,11 +269,11 @@ private theorem free_vector_interior_bridge_with_independent_complement_finite (
     (x : J → ℝ) {a b : ℝ≥0} (hab : a < b)
     {L : Type*} [MeasurableSpace L] (ν : Measure L) [IsProbabilityMeasure ν] :
     let O := fun (w : J → C(ℝ≥0, ℝ)) i =>
-      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.1, by fun_prop⟩ :
+      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.val, by fun_prop⟩ :
         C(↥(Iic a ∪ Ici b), ℝ))
     let S := fun (w : J → C(ℝ≥0, ℝ)) i =>
       (⟨fun u : Icc (a : ℝ) (b : ℝ) =>
-        x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩ :
+        x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩ :
         C(Icc (a : ℝ) (b : ℝ), ℝ))
     ∃ K : Kernel ((J → C(↥(Iic a ∪ Ici b), ℝ)) × L)
         (J → C(Icc (a : ℝ) (b : ℝ), ℝ)),
@@ -287,14 +288,14 @@ private theorem free_vector_interior_bridge_with_independent_complement_finite (
   let E := C(↥(Iic a ∪ Ici b), ℝ)
   let T := C(Icc (a : ℝ) (b : ℝ), ℝ)
   let O (w : J → C(ℝ≥0, ℝ)) : J → E := fun i =>
-    ⟨fun v => x i + w i v.1, by fun_prop⟩
+    ⟨fun v => x i + w i v.val, by fun_prop⟩
   let S (w : J → C(ℝ≥0, ℝ)) : J → T := fun i =>
-    ⟨fun u => x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+    ⟨fun u => x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
   have hO : Measurable O := .of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
-    measurable_const.add ((ContinuousMap.measurable_eval v.1).comp (measurable_pi_apply i))
+    measurable_const.add ((ContinuousMap.measurable_eval v.val).comp (measurable_pi_apply i))
   have hS : Measurable S := .of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
     measurable_const.add ((ContinuousMap.measurable_eval
-      (⟨u.1, a.coe_nonneg.trans u.2.1⟩ : ℝ≥0)).comp (measurable_pi_apply i))
+      (⟨u.val, a.coe_nonneg.trans u.property.1⟩ : ℝ≥0)).comp (measurable_pi_apply i))
   -- Use the vector bridge law and carry the independent observation alongside it.
   obtain ⟨κ, hκ, hκapply, hjoint⟩ := free_vector_interior_bridge_joint_finite J W hW x hab
   let : IsMarkovKernel κ := hκ
@@ -327,11 +328,11 @@ theorem free_vector_interior_bridge_with_independent_complement (k : ℕ)
     (x : Fin k → ℝ) {a b : ℝ≥0} (hab : a < b)
     {L : Type*} [MeasurableSpace L] (ν : Measure L) [IsProbabilityMeasure ν] :
     let O := fun (w : Fin k → C(ℝ≥0, ℝ)) i =>
-      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.1, by fun_prop⟩ :
+      (⟨fun v : ↥(Iic a ∪ Ici b) => x i + w i v.val, by fun_prop⟩ :
         C(↥(Iic a ∪ Ici b), ℝ))
     let S := fun (w : Fin k → C(ℝ≥0, ℝ)) i =>
       (⟨fun u : Icc (a : ℝ) (b : ℝ) =>
-        x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩ :
+        x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩ :
         C(Icc (a : ℝ) (b : ℝ), ℝ))
     ∃ K : Kernel ((Fin k → C(↥(Iic a ∪ Ici b), ℝ)) × L)
         (Fin k → C(Icc (a : ℝ) (b : ℝ), ℝ)),
@@ -359,13 +360,13 @@ local instance exteriorCompact (t a b : ℝ≥0) :
 /-- Read the exterior observation of the rows translated by the initial Toda state. -/
 def observeInteriorBlock {N : ℕ} (I : Finset (Fin (N + 1))) (t a b : ℝ≥0)
     (x : TodaState N) (w : InputPaths N) : InteriorBlockObservation I t a b :=
-  (fun i => ⟨fun v => x i + w i v.1, by fun_prop⟩,
+  (fun i => ⟨fun v => x i + w i v.val, by fun_prop⟩,
     fun i => brownianSegment t (x i) (w i))
 
 /-- Read the translated selected rows on the interior window. -/
 def interiorBlockSegment {N : ℕ} (I : Finset (Fin (N + 1))) (a b : ℝ≥0)
     (x : TodaState N) (w : InputPaths N) : {i // i ∈ I} → InteriorBlockWindow a b :=
-  fun i => ⟨fun u => x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+  fun i => ⟨fun u => x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
 
 /-- The boundary heights at both ends of the window, extracted from the exterior observation. -/
 def interiorBlockEndpoints {N : ℕ} {I : Finset (Fin (N + 1))} {t a b : ℝ≥0}
@@ -378,11 +379,12 @@ interface permits pushing a density through the observation. -/
 theorem measurable_observe {N : ℕ} (I : Finset (Fin (N + 1))) (t a b : ℝ≥0)
     (x : TodaState N) : Measurable (observeInteriorBlock I t a b x) :=
   (Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
-    measurable_const.add ((ContinuousMap.measurable_eval v.1).comp (measurable_pi_apply (X := fun _
-      : Fin (N + 1) => C(ℝ≥0, ℝ)) i.1))).prodMk
+    measurable_const.add ((ContinuousMap.measurable_eval v.val).comp (measurable_pi_apply (X :=
+        fun _
+      : Fin (N + 1) => C(ℝ≥0, ℝ)) i.val))).prodMk
   (Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
-    measurable_const.add ((ContinuousMap.measurable_eval (⟨v.1, v.2.1⟩ : ℝ≥0)).comp
-      (measurable_pi_apply (X := fun _ : Fin (N + 1) => C(ℝ≥0, ℝ)) i.1)))
+    measurable_const.add ((ContinuousMap.measurable_eval (⟨v.val, v.property.1⟩ : ℝ≥0)).comp
+      (measurable_pi_apply (X := fun _ : Fin (N + 1) => C(ℝ≥0, ℝ)) i.val)))
 
 /-- The segment in `free_toda_interior_block_joint` is measurable; this
 interface permits pushing a density through the joint observation. -/
@@ -390,8 +392,9 @@ theorem measurable_segment {N : ℕ} (I : Finset (Fin (N + 1))) (a b : ℝ≥0)
     (x : TodaState N) : Measurable (interiorBlockSegment I a b x) :=
   .of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
     measurable_const.add ((ContinuousMap.measurable_eval
-      (⟨v.1, a.coe_nonneg.trans v.2.1⟩ : ℝ≥0)).comp (measurable_pi_apply (X := fun _ : Fin (N + 1)
-        => C(ℝ≥0, ℝ)) i.1))
+      (⟨v.val, a.coe_nonneg.trans v.property.1⟩ : ℝ≥0)).comp (measurable_pi_apply (X :=
+          fun _ : Fin (N + 1)
+        => C(ℝ≥0, ℝ)) i.val))
 
 /-- The exterior observation recovers both bridge endpoints by
 `ContinuousMap.measurable_eval`, as in `blockBridgeKernel_apply`. -/
@@ -425,20 +428,21 @@ theorem free_toda_interior_block_joint (N : ℕ) (I : Finset (Fin (N + 1)))
   let μ := Measure.pi (fun _ : J => W.toMeasure)
   let ν := Measure.pi (fun _ : {i // i ∉ I} => W.toMeasure)
   let O₀ (w : J → C(ℝ≥0, ℝ)) (i : J) : C(↥(Iic a ∪ Ici b), ℝ) :=
-    ⟨fun v => x i.1 + w i v.1, by fun_prop⟩
+    ⟨fun v => x i.val + w i v.val, by fun_prop⟩
   let U₀ (w : J → C(ℝ≥0, ℝ)) (i : J) : InteriorBlockWindow a b :=
-    ⟨fun u => x i.1 + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+    ⟨fun u => x i.val + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
   let r (p : (J → C(↥(Iic a ∪ Ici b), ℝ)) × L) : InteriorBlockObservation I t a b :=
-    (fun (i : J) => ⟨fun v : InteriorBlockExterior t a b => p.1 i ⟨v.1, v.2.1⟩, by fun_prop⟩,
-      fun (i : {i // i ∉ I}) => brownianSegment t (x i.1) (p.2 i))
+    (fun (i : J) => ⟨fun v : InteriorBlockExterior t a b => p.1 i ⟨v.val, v.property.1⟩,
+        by fun_prop⟩,
+      fun (i : {i // i ∉ I}) => brownianSegment t (x i.val) (p.2 i))
   have hr : Measurable r :=
     (Measurable.of_eval fun (i : J) => ContinuousMap.measurable_iff_eval.mpr fun (v :
       InteriorBlockExterior t a b) =>
-      (ContinuousMap.measurable_eval (⟨v.1, v.2.1⟩ : ↥(Iic a ∪ Ici b))).comp
+      (ContinuousMap.measurable_eval (⟨v.val, v.property.1⟩ : ↥(Iic a ∪ Ici b))).comp
         ((measurable_pi_apply i).comp measurable_fst)).prodMk
     (Measurable.of_eval fun (i : {i // i ∉ I}) => ContinuousMap.measurable_iff_eval.mpr fun (v : Icc
       (0 : ℝ) (t : ℝ)) =>
-      measurable_const.add ((ContinuousMap.measurable_eval (⟨v.1, v.2.1⟩ : ℝ≥0)).comp
+      measurable_const.add ((ContinuousMap.measurable_eval (⟨v.val, v.property.1⟩ : ℝ≥0)).comp
         ((measurable_pi_apply i).comp measurable_snd)))
   -- Split the input coordinate product and apply the free vector joint law.
   have he : P.map e = μ.prod ν := by
@@ -448,10 +452,10 @@ theorem free_toda_interior_block_joint (N : ℕ) (I : Finset (Fin (N + 1)))
     J W hW (fun i => x i) hab ν
   let : IsMarkovKernel B := hB
   have hO₀ : Measurable O₀ := .of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
-    measurable_const.add ((ContinuousMap.measurable_eval v.1).comp (measurable_pi_apply i))
+    measurable_const.add ((ContinuousMap.measurable_eval v.val).comp (measurable_pi_apply i))
   have hU₀ : Measurable U₀ := .of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun v =>
     measurable_const.add ((ContinuousMap.measurable_eval
-      (⟨v.1, a.coe_nonneg.trans v.2.1⟩ : ℝ≥0)).comp (measurable_pi_apply i))
+      (⟨v.val, a.coe_nonneg.trans v.property.1⟩ : ℝ≥0)).comp (measurable_pi_apply i))
   have hpair : Measurable (fun p : (J → C(ℝ≥0, ℝ)) × L =>
       ((O₀ p.1, p.2), U₀ p.1)) := by fun_prop
   change (μ.prod ν).map (fun p => ((O₀ p.1, p.2), U₀ p.1)) = (μ.map O₀).prod ν ⊗ₘ B at hj
@@ -479,7 +483,8 @@ def interiorBlockWindowPaths {N : ℕ} {I : Finset (Fin (N + 1))} {t a b : ℝ�
     (z : {i // i ∈ I} → InteriorBlockWindow a b) (i : Fin (N + 1)) :
     InteriorBlockWindow a b :=
   if hi : i ∈ I then z ⟨i, hi⟩ else
-    ⟨fun u => o.2 ⟨i, hi⟩ ⟨u.1, a.coe_nonneg.trans u.2.1, u.2.2.trans hbt⟩, by fun_prop⟩
+    ⟨fun u => o.2 ⟨i, hi⟩ ⟨u.val, a.coe_nonneg.trans u.property.1, u.property.2.trans hbt⟩,
+        by fun_prop⟩
 
 /-- The incident-bond potential of `toda_block_weight_factorization`, evaluated
 using the proposed block and the observed complementary paths. -/
@@ -512,7 +517,7 @@ theorem interior_block_weight_data {N : ℕ} (I : Finset (Fin (N + 1))) {t a b :
       intro u
       simp only [Function.uncurry, interiorBlockWindowPaths, dite_eq_right hi, ContinuousMap.coe_mk]
       let u' : Icc ((0 : ℝ≥0) : ℝ) (t : ℝ) :=
-        ⟨u.1, a.coe_nonneg.trans u.2.1, u.2.2.trans hbt⟩
+        ⟨u.val, a.coe_nonneg.trans u.property.1, u.property.2.trans hbt⟩
       exact (ContinuousMap.measurable_eval u').comp
         ((measurable_pi_apply (X := fun _ : {i // i ∉ I} => InteriorBlockWindow 0 t)
           ⟨i, hi⟩).comp (measurable_snd.comp measurable_fst))
@@ -553,7 +558,7 @@ theorem exists_interior_block_tilt (N : ℕ) (I : Finset (Fin (N + 1)))
   have hκ o : κ o = F o := blockBridgeKernel_apply _ _ _
   let v : InteriorBlockObservation I t a b → ({i // i ∈ I} → InteriorBlockWindow a b) → ℝ≥0 :=
     fun o z => ⟨ρ o z, (hb o z).1.le⟩
-  have hv : Measurable (Function.uncurry v) := hm.subtype_mk
+  have hv : Measurable (Function.uncurry v) := hm.nnreal_mk
   have hp : ∀ o z, 0 < v o z := fun o z => (hb o z).1
   have hvb : ∀ o z, v o z ≤ 1 := fun o z => (hb o z).2
   -- Tilt the measurable free kernel and use the bounds on each fiber.
@@ -589,8 +594,8 @@ theorem exists_interior_block_tilt (N : ℕ) (I : Finset (Fin (N + 1)))
       apply congrArg (μ ⊗ₘ κ).withDensity
       funext p
       rw [mul_assoc, ← mul_assoc (m p.1),
-        ENNReal.mul_inv_cancel (BrownianBridgeGibbs.tiltMass κ v hv hp 1 hvb p.1).2.1.ne'
-          (BrownianBridgeGibbs.tiltMass κ v hv hp 1 hvb p.1).2.2.ne, one_mul]
+        ENNReal.mul_inv_cancel (BrownianBridgeGibbs.tiltMass κ v hv hp 1 hvb p.1).property.1.ne'
+          (BrownianBridgeGibbs.tiltMass κ v hv hp 1 hvb p.1).property.2.ne, one_mul]
       exact congrArg (c p.1 * ·) (ENNReal.ofReal_coe_nnreal (p := v p.1 p.2)).symm
     rw [← he, Measure.fst_compProd]
 

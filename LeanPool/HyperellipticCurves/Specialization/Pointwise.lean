@@ -115,8 +115,8 @@ theorem exists_center_finsum_emultiplicity_generic {f P Q : O[X]} [IsTopological
     ∃ a b : O, residue O a = ab ∧ residue O b = bb ∧ b ^ 2 = f.eval a ∧ IsUnit (f.eval a) ∧
       ∑ᶠ z : maximalIdeal O,
         (emultiplicity
-          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.1))
-            (algebraMap O K (b * PSeries.eval z.1 (diskSeriesGeneric f a))))
+          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.val))
+            (algebraMap O K (b * PSeries.eval z.val (diskSeriesGeneric f a))))
           (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
             HypRing K (f.map (algebraMap O K)))})).toNat
       = (emultiplicity (pointIdeal (f.map (residue O)) ab bb)
@@ -139,8 +139,8 @@ theorem exists_center_finsum_emultiplicity_weierstrass {f P Q : O[X]}
     (hf : f.Monic) (hdeg : 0 < f.natDegree) (h2 : IsUnit (2 : O))
     (hN : (P ^ 2 - f * Q ^ 2).map (residue O) ≠ 0)
     (hsq : ∀ (ω : O), f.eval ω = 0 → ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits)
     {ab : ResidueField O} (hroot : (f.map (residue O)).eval ab = 0) :
     ∃ (ω : O) (hω : f.eval ω = 0) (hu : IsUnit (f.derivative.eval ω)),
@@ -148,7 +148,7 @@ theorem exists_center_finsum_emultiplicity_weierstrass {f P Q : O[X]}
       ∑ᶠ z : maximalIdeal O,
         (emultiplicity
           (pointIdeal (f.map (algebraMap O K))
-            (algebraMap O K (weierstrassRoot hf hdeg hω hu z.2)) (algebraMap O K z.1))
+            (algebraMap O K (weierstrassRoot hf hdeg hω hu z.property)) (algebraMap O K z.val))
           (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
             HypRing K (f.map (algebraMap O K)))})).toNat
       = (emultiplicity (pointIdeal (f.map (residue O)) ab 0)

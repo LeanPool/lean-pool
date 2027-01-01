@@ -34,12 +34,12 @@ Domination is an inequality on every positive element of the original joint alge
 theorem jointBellCorrelation_maximal_of_mem_closure_dominated
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (ω : NormalStateSpace (jointAlgebra A B))
-    (hmax : jointBellCorrelation A B ω.1 = Real.sqrt 2)
+    (hmax : jointBellCorrelation A B ω.val = Real.sqrt 2)
     {φ : NormalStateSpace (jointAlgebra A B)}
     (hφ : φ ∈ closure {ψ : NormalStateSpace (jointAlgebra A B) |
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ T : (jointAlgebra A B).toStarSubalgebra,
-        0 ≤ T → t • ψ.1 T ≤ ω.1 T}) :
-    jointBellCorrelation A B φ.1 = Real.sqrt 2 := by
+        0 ≤ T → t • ψ.val T ≤ ω.val T}) :
+    jointBellCorrelation A B φ.val = Real.sqrt 2 := by
   apply jointBellCorrelation_eq_of_mem_closure_normal A B ?_ hφ
   rintro ψ ⟨t, ht, ht1, hdom⟩
   exact jointBellCorrelation_maximal_normal_of_dominated A B hcomm ω ψ hmax ht ht1 hdom

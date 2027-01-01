@@ -41,7 +41,7 @@ theorem exists_fixedPoint_closedBall_of_pos {E : Type*} [NormedAddCommGroup E]
     have h : ‖e (x : E) i‖ ≤ bound :=
       (norm_le_pi_norm (e (x : E)) i).trans <|
         (e.toContinuousLinearMap.le_opNorm (x : E)).trans <| by
-          have hnorm : ‖(x : E)‖ ≤ r := mem_closedBall_zero_iff.mp x.2
+          have hnorm : ‖(x : E)‖ ≤ r := mem_closedBall_zero_iff.mp x.property
           dsimp [bound]
           exact (mul_le_mul_of_nonneg_left hnorm (norm_nonneg _)).trans
             (le_add_of_nonneg_right zero_le_one)
@@ -63,7 +63,7 @@ theorem exists_fixedPoint_closedBall_of_pos {E : Type*} [NormedAddCommGroup E]
         (fun i ↦ (coordinates_bounds x i).1), ?_⟩
       rw [Fin.sum_univ_succ]
       simp⟩
-  let decode (z : S) : E := e.symm fun i ↦ scale * z.1 i.succ - bound
+  let decode (z : S) : E := e.symm fun i ↦ scale * z.val i.succ - bound
   have decode_encode (x : B) : decode (encode x) = x := by
     change e.symm (fun i ↦ scale * ((e (x : E) i + bound) / scale) - bound) = x
     apply e.injective
@@ -79,7 +79,7 @@ theorem exists_fixedPoint_closedBall_of_pos {E : Type*} [NormedAddCommGroup E]
   have retract_eq (x : B) : retract x = x := by
     apply Subtype.ext
     change (r / max r ‖(x : E)‖) • (x : E) = x
-    rw [max_eq_left (mem_closedBall_zero_iff.mp x.2), div_self hr.ne', one_smul]
+    rw [max_eq_left (mem_closedBall_zero_iff.mp x.property), div_self hr.ne', one_smul]
   let map : B → B := hm.restrict f B B
   have map_continuous : Continuous map := hf.mapsToRestrict hm
   have encode_continuous : Continuous encode := by
@@ -98,7 +98,7 @@ theorem exists_fixedPoint_closedBall_of_pos {E : Type*} [NormedAddCommGroup E]
     apply e.symm.continuous.comp
     apply continuous_pi
     intro i
-    exact (continuous_const.mul ((continuous_apply i.succ).comp continuous_subtype_val)).sub
+    exact (continuous_const.mul ((continuous_apply i.succ).comp continuous_subtypeVal)).sub
       continuous_const
   have retract_continuous : Continuous retract := by
     apply Continuous.subtype_mk
@@ -112,6 +112,6 @@ theorem exists_fixedPoint_closedBall_of_pos {E : Type*} [NormedAddCommGroup E]
   have h := congrArg (retract ∘ decode) hz
   change retract (decode (encode (map x))) = x at h
   rw [decode_encode, retract_eq] at h
-  exact ⟨x, x.2, congrArg Subtype.val h⟩
+  exact ⟨x, x.property, congrArg Subtype.val h⟩
 
 end SmoothedOctagon

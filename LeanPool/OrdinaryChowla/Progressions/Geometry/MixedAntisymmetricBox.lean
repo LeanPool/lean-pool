@@ -79,7 +79,7 @@ theorem exists_mixed_sum_antisymmetric_box (n : ℕ) :
       (boxPhaseMoment (n + 2) F).re := by
     have hpower : Real.exp (-((2 ^ (n + 2) : ℕ) : ℝ) * ((p + a) ^ a)) =
         Real.exp (-((p + a) ^ a)) ^ (2 ^ (n + 2)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     rw [hpower]

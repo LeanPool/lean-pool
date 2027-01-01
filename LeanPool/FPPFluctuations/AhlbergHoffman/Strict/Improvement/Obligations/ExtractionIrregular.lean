@@ -98,12 +98,12 @@ theorem extraction_irregular (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometr
           (∀ i, incr i = (1 / (n : ℝ)) • (toPlane (if i < rf then γ.support.getD (mf (i + 1))
             0 else z) -
         toPlane (γ.support.getD (mf i) 0))) →
-          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.1 (incr i) ≤
+          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.val (incr i) ≤
             ε₁ n * Nn ∧
-        ∑ i ∈ Finset.range (rf + 1), μ.1 (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
+        ∑ i ∈ Finset.range (rf + 1), μ.val (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
         ∀ i, i ≤ rf → i ∉ Bf → 0 ≤ abCoord g (incr i) 0 ∧ |abCoord g (incr i) 1| ≤ κ * abCoord g
           (incr i) 0 ∧
-          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.1 (incr i)) →
+          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.val (incr i)) →
           ∃ (Irr : Finset ℕ) (kf kk : ℕ → ℤ) (aa : ℕ → ℕ),
             Irr ⊆ Finset.range m' ∧
             (Irr.card : ℝ) ≤ (η / 8 + ε₂ n) * Nn ∧

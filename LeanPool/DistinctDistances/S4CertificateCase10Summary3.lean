@@ -104,10 +104,8 @@ private theorem rightLeftChecked :
     exact replaySummaryWithCachedRows_of_sharedEntries
       (replaySummaryWithSharedEntries_eq_of_integerRows rightLeftCheckedIntegerRows)
 
-private theorem rightRightCheckedIntegerRows :
-    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
-      rightRightRows = rightRightSummary := by
-  s4_check_equality
+s4_verify_integer_replay rightRightCheckedIntegerRows, 10,
+  rightRightRows, rightRightSummary, 3
 
 private theorem rightRightChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)

@@ -66,11 +66,12 @@ theorem weightedFormBound_momentKernel_conj (n : ℕ) (θ T : ℝ) {p a : ℝ} (
   intro t ht htT
   have htMax : t ≤ max T 1 := htT.trans (le_max_left _ _)
   let K : ℕ → Configuration n → Configuration n → ℝ≥0∞ := fun m x y =>
-    ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.1) t x y
+    ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.val) t x y
   have hWordMeas (m : ℕ) (w : CollisionWord n (m + 1)) :
-      Measurable (Function.uncurry (fun x y : Configuration n => diagramKernel θ (List.ofFn w.1) t x
+      Measurable (Function.uncurry (fun x y : Configuration n => diagramKernel θ
+          (List.ofFn w.val) t x
         y)) :=
-    measurable_diagramKernel_comp (List.ofFn w.1) measurable_const measurable_const measurable_fst
+    measurable_diagramKernel_comp (List.ofFn w.val) measurable_const measurable_const measurable_fst
       measurable_snd
   have hKMeas (m : ℕ) : Measurable (Function.uncurry (K m)) := by
     dsimp [K]
@@ -80,7 +81,8 @@ theorem weightedFormBound_momentKernel_conj (n : ℕ) (θ T : ℝ) {p a : ℝ} (
   have hWordBound (m : ℕ) (w : CollisionWord n (m + 1)) :
       WeightedFormBound volume volume (fun x => -(a * configurationOneNorm x))
         (fun y => a * configurationOneNorm y) p (p / (p - 1))
-        (fun x y : Configuration n => diagramKernel θ (List.ofFn w.1) t x y) (ENNReal.ofReal (d m))
+        (fun x y : Configuration n => diagramKernel θ (List.ofFn w.val) t x y) (ENNReal.ofReal
+            (d m))
           := by
     have hExp : Real.exp (rate * t) ≤ Real.exp (rate * max T 1) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htMax hRate0)

@@ -231,9 +231,9 @@ private theorem square_disk :
     continuous_toFun := ?_
     continuous_invFun := ?_ }⟩
   · apply Continuous.subtype_mk
-    exact (by fun_prop : Continuous f).comp continuous_subtype_val
+    exact (by fun_prop : Continuous f).comp continuous_subtypeVal
   · apply Continuous.subtype_mk
-    exact (by fun_prop : Continuous g).comp continuous_subtype_val
+    exact (by fun_prop : Continuous g).comp continuous_subtypeVal
 
 private theorem disk :
     (by

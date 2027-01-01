@@ -333,7 +333,7 @@ theorem realAdaptedPolynomialMap_adapted (x : ℝ ⊗[ℚ] F.adaptedLieSubalgebr
     rw [F.realAdaptedPolynomialMap_coefficient_tmul]
     exact LieSubmodule.tmul_mem_baseChange_of_mem a (p.property α)
   | add x y hx hy =>
-    rw [map_add, map_add, Finsupp.add_apply]
+    rw [map_add, map_add, add_apply]
     exact Submodule.add_mem _ hx hy
 
 /-- Map realified adapted polynomials to polynomials adapted to the realified filtration. -/
@@ -363,7 +363,7 @@ theorem realAdaptedPolynomialTensor_coordinates
     rw [F.realAdaptedPolynomialMap_coefficient_tmul, Basis.baseChange_repr_tmul,
       Basis.baseChange_repr_tmul, F.adaptedMonomialBasis_repr]
   | add x y hx hy =>
-    simp only [map_add, Finsupp.add_apply, hx, hy]
+    simp only [map_add, add_apply, hx, hy]
 
 include b ω hlayers in
 theorem realAdaptedPolynomialTensor_surjective :

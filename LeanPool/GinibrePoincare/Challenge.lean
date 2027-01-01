@@ -785,14 +785,14 @@ public theorem problem_ginibreOriginalEquilibrium_two_radius_gamma_product.{u_1}
                      (↑(Set.Icc 0 (↑T : ℝ)) : Type) →
                       GinibrePoincare.Configuration n)
                     ⟨(↑T : ℝ),
-                     (⟨T.property (p := fun (r : ℝ) ↦ 0 ≤ r), le_rfl⟩ :
+                     (⟨T.val_nonneg, le_rfl⟩ :
                       0 ≤ (↑T : ℝ) ∧ (↑T : ℝ) ≤ (↑T : ℝ))⟩),
                   GinibrePoincare.pairwiseRadius (n := n)
                    ((x :
                      (↑(Set.Icc 0 (↑T : ℝ)) : Type) →
                       GinibrePoincare.Configuration n)
                     ⟨(↑T : ℝ),
-                     (⟨T.property (p := fun (r : ℝ) ↦ 0 ≤ r), le_rfl⟩ :
+                     (⟨T.val_nonneg, le_rfl⟩ :
                       0 ≤ (↑T : ℝ) ∧ (↑T : ℝ) ≤ (↑T : ℝ))⟩)))
                 (GinibrePoincare.ginibreOriginalEquilibriumPathLaw n (↑α : ℝ) T P B) =
                (ProbabilityTheory.gammaMeasure 1 1).prod

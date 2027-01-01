@@ -83,7 +83,7 @@ private def reachableAvoidingVertex (G : Hypergraph α β) (v₁ : α) (S : Set 
 private lemma exists_separation_of_vertex_separator {B : Hypergraph α β} {v₁ v₂ : α} {S : Set α}
     (hv₁ : v₁ ∈ B.vertexSet) (hv₂ : v₂ ∈ B.vertexSet) (hS_sub : S ⊆ B.vertexSet)
     (hv₁S : v₁ ∉ S) (hv₂S : v₂ ∉ S)
-    (hsep_walk : ∀ p : B.skeleton.Path v₁ v₂, ∃ z ∈ p.1.support, z ∈ S) :
+    (hsep_walk : ∀ p : B.skeleton.Path v₁ v₂, ∃ z ∈ p.val.support, z ∈ S) :
     ∃ B₁ B₂ : Hypergraph α β,
       B.IsSeparation B₁ B₂ ∧
       v₁ ∈ B₁.vertexSet \ B₂.vertexSet ∧
@@ -203,8 +203,8 @@ theorem theorem_2_10_proof {G : Hypergraph α β} {θ : ℕ}
       ⟨Walk.cons hadj₁₃ (Walk.cons hadj₃₂ .nil),
         Walk.IsPath.cons (Walk.IsPath.cons .nil (by simp [hv₃₂])) (by simp [hv₁₃, hne])⟩
     have hp_eq : p₁ = p₂ := (hacyc.subsingleton_path v₁ v₂).elim p₁ p₂
-    have hlen : p₁.1.length = p₂.1.length :=
-      congrArg (fun p : B.skeleton.Path v₁ v₂ ↦ p.1.length) hp_eq
+    have hlen : p₁.val.length = p₂.val.length :=
+      congrArg (fun p : B.skeleton.Path v₁ v₂ ↦ p.val.length) hp_eq
     simp [p₁, p₂] at hlen
   by_cases hreach : B.skeleton.Reachable v₁ v₂
   · obtain ⟨w, hw_path⟩ := hreach.exists_isPath
@@ -223,7 +223,7 @@ theorem theorem_2_10_proof {G : Hypergraph α β} {θ : ℕ}
           simp only [Walk.support_cons, List.nodup_cons, List.mem_cons] at hnodup
           intro h
           exact hnodup.2.1 (h.symm ▸ Walk.end_mem_support rest')
-        have hsep_walk : ∀ q : B.skeleton.Path v₁ v₂, ∃ z ∈ q.1.support, z ∈ ({u} : Set α) := by
+        have hsep_walk : ∀ q : B.skeleton.Path v₁ v₂, ∃ z ∈ q.val.support, z ∈ ({u} : Set α) := by
           intro q
           have hqp : q = p := (hacyc.subsingleton_path v₁ v₂).elim q p
           refine ⟨u, ?_, Set.mem_singleton u⟩
@@ -235,8 +235,8 @@ theorem theorem_2_10_proof {G : Hypergraph α β} {θ : ℕ}
         have hge2 := theorem_2_10_claim_1 h𝒯 hext hv₁ hv₂ hB h₁ h₂
         rw [hordB, Set.ncard_singleton] at hge2
         omega
-  · have hsep_walk : ∀ q : B.skeleton.Path v₁ v₂, ∃ z ∈ q.1.support, z ∈ (∅ : Set α) :=
-      fun q ↦ (hreach q.1.reachable).elim
+  · have hsep_walk : ∀ q : B.skeleton.Path v₁ v₂, ∃ z ∈ q.val.support, z ∈ (∅ : Set α) :=
+      fun q ↦ (hreach q.val.reachable).elim
     obtain ⟨B₁, B₂, hB, h₁, h₂, hordB⟩ :=
       exists_separation_of_vertex_separator hv₁.2 hv₂.2 (Set.empty_subset _)
         (Set.notMem_empty v₁) (Set.notMem_empty v₂) hsep_walk

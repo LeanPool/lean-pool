@@ -30,7 +30,7 @@ variable {P} (D : Data P) (c : ℂˣ)
 /-- The Poincaré series 𝒫 as a linear map from columns on X₀ to forms of parameter ς and level g
 on Y₀, chosen to realise `Filling.Fits.poincare`. -/
 noncomputable def Data.poincare : D.Column →ₗ[ℂ] D.principalForms (D.spaceY 0) :=
-  D.filling_fits.poincareMap.1 ∘ₗ D.columnCoords
+  D.filling_fits.poincareMap.val ∘ₗ D.columnCoords
 
 private noncomputable def localReductionReindex : D.filling.GRes →* D.G :=
   .mk' (fun x j ↦ x j.1 j.2) (by tauto)
@@ -53,7 +53,7 @@ private lemma localProjection_spread :
       Nat.card D.filling.GRes * D.filling.besselDegree * mass D.E D.shape.r →
     IsSpread (fun g : D.filling.GRes ↦
       (localProjection D).rangeRestrict ∘ₗ (D.principalRep (D.spaceY 0))
-        (localReductionReindex D g) ∘ₗ D.filling_fits.poincareMap.1)
+        (localReductionReindex D g) ∘ₗ D.filling_fits.poincareMap.val)
       (19 / 2 * (D.filling.b ^ 4)⁻¹) := by
   have := D.hasLogLower_of_le (le_sub_iff_add_le.2 D.le_of_hasLogBound : D.b ^ 9 ≤ D.N - 1)
   exact Fits.exists_translate_finrank_comap_le (ρ :=
@@ -68,7 +68,7 @@ private lemma reindexedProjection_spread :
     IsSpread (fun g : D.filling.GRes ↦
       ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
         (D.principalRep (D.spaceY 0)) (localReductionReindex D g) ∘ₗ
-        D.filling_fits.poincareMap.1) (19 / 2 * (D.filling.b ^ 4)⁻¹) := by
+        D.filling_fits.poincareMap.val) (19 / 2 * (D.filling.b ^ 4)⁻¹) := by
   have h := localProjection_spread D
   rw [reindexedProjection D, Shape.r, D.card_rowIndex, ← Nat.card_congr (.piCurry _)] at h
   exact h D.finrank_rows_le_mass
@@ -80,7 +80,7 @@ univ maps columns onto ramified columns.
 
 Translates of the columns fill the rows. -/
 lemma Data.ramifiedColumns_fill_rows :
-  IsSpread (D.goodProjTranslate · ∘ₗ D.poincare ∘ₗ (c.1 • D.ramifyingOp .univ)) (D.b ^ 2)⁻¹ := by
+  IsSpread (D.goodProjTranslate · ∘ₗ D.poincare ∘ₗ (c.val • D.ramifyingOp .univ)) (D.b ^ 2)⁻¹ := by
   have := D.hasLogLower_of_le (le_sub_iff_add_le.2 D.le_of_hasLogBound : D.b ^ 9 ≤ D.N - 1)
   have h := reindexedProjection_spread D
   simp_rw [IsSpread, ← D.columnCoords.finrank_eq, ← (D.columnCoords.ofSubmodule' _).finrank_eq] at h

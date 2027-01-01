@@ -141,7 +141,7 @@ theorem exists_pairT_eq (D : RS.Divisor X) (φ : T D →ₗ[ℂ] ℂ)
   -- Step 4: rewrite the RHS via `pairT_mulInto`.
   have hf2mem : (f₂ : RS.Mero X) • ω₀ ∈ MForm.OmegaSpace (-(A - C)) := by
     have hmem := smul_mem_omegaSpace (F := -C) (E := A) (θ := ω₀) (f := (f₂ : RS.Mero X))
-      (fun p => RS.mem_linSys_iff.mp f₂.2 p) hω₀A
+      (fun p => RS.mem_linSys_iff.mp f₂.property p) hω₀A
     rwa [show A + (-C) = A - C from (sub_eq_add_neg A C).symm] at hmem
   have hpt2 : φ2 ∘ₗ nuL A C f₂ = pairT ((f₂ : RS.Mero X) • ω₀) hf2mem := by
     rw [hφ2_def, nuL_apply]
@@ -177,7 +177,7 @@ theorem exists_pairT_eq (D : RS.Divisor X) (φ : T D →ₗ[ℂ] ℂ)
       exact (WithTop.coe_untop₀_of_ne_top (MForm.ord_ne_top hω₀ p)).symm
     rw [hωord, ← WithTop.coe_add]
     have hf2ge : -(C p) ≤ RS.divisor (f₂ : RS.Mero X) p := by
-      have hb := RS.mem_linSys_iff.mp f₂.2 p
+      have hb := RS.mem_linSys_iff.mp f₂.property p
       rw [Mero.ord_eq_divisor hf2ne] at hb
       exact_mod_cast hb
     have hAKp : A p ≤ K p := Function.locallyFinsuppWithin.le_def.1 hAK p

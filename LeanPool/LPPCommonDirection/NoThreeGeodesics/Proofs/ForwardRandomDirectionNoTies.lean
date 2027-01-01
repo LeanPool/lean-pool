@@ -90,7 +90,7 @@ theorem Proof.no_tie_at_forward_random_direction
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (x : Lattice) (Θ : WeightEnvironment → ClosedDirection)
     (hΘ : @Measurable WeightEnvironment ClosedDirection

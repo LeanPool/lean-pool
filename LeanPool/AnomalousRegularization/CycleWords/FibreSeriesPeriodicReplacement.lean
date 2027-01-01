@@ -514,7 +514,6 @@ theorem lpCoordinateProjection_apply (s : Finset I) (f : lp (fun _ : I => E) 2) 
     lpCoordinateProjection s f = ∑ i ∈ s, lp.single 2 i (f i) := by
   simp [lpCoordinateProjection, sum_apply, ContinuousLinearMap.comp_apply, lp.evalCLM,
     lp.evalₗ]
-  rfl
 
 omit [Countable I] in
 theorem lp_coordinate_remainder_memLp (f : X → lp (fun _ : I => E) 2)

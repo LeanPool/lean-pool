@@ -76,7 +76,7 @@ private theorem compact_spatial_integral
   let ν : Measure ↥K := Measure.comap Subtype.val (volume : Measure V)
   let : IsFiniteMeasure ν := ⟨by
     change Measure.comap Subtype.val (volume : Measure V) univ < ⊤
-    rw [comap_subtype_coe_apply hK.measurableSet]
+    rw [comap_subtypeVal_apply hK.measurableSet]
     simpa only [Set.image_univ, Subtype.range_coe] using hK.measure_lt_top⟩
   let g (y : ↥K) (x : X) := f x y.val
   have hg (y : ↥K) : ContDiffOn ℝ ∞ (g y) univ :=
@@ -89,7 +89,7 @@ private theorem compact_spatial_integral
   have hjets (k : ℕ) : ContinuousOn
       (fun z : ↥K × X ↦ iteratedFDeriv ℝ k (g z.1) z.2) (univ ×ˢ univ) :=
     ((hD k).continuous.comp (continuous_snd.prodMk
-      (continuous_subtype_val.comp continuous_fst))).continuousOn
+      (continuous_subtypeVal.comp continuous_fst))).continuousOn
   have heq (x : X) : (∫ y : ↥K, g y x ∂ν) = ∫ y : V, f x y := by
     change (∫ y : ↥K, f x y.val ∂Measure.comap Subtype.val (volume : Measure V)) = _
     rw [integral_subtype_comap hK.measurableSet]
@@ -664,7 +664,7 @@ private theorem interval_integral_spatial_derivatives
   let ν : Measure ↥J := Measure.comap Subtype.val (volume : Measure ℝ)
   have hν : ν univ = 1 := by
     change Measure.comap Subtype.val (volume : Measure ℝ) univ = 1
-    rw [comap_subtype_coe_apply measurableSet_Icc]
+    rw [comap_subtypeVal_apply measurableSet_Icc]
     simp only [Set.image_univ, Subtype.range_coe, J, Real.volume_Icc,
       sub_zero, ENNReal.ofReal_one]
   let : IsFiniteMeasure ν := ⟨by rw [hν]; norm_num⟩
@@ -674,7 +674,7 @@ private theorem interval_integral_spatial_derivatives
   have hjets (k : ℕ) : ContinuousOn
       (fun p : ↥J × X ↦ iteratedFDeriv ℝ k (g p.1) p.2) (univ ×ˢ univ) :=
     ((contDiff_partial_iteratedFDeriv f hf k).continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)).continuousOn
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)).continuousOn
   have heq (x : X) : (∫ t : ↥J, g t x ∂ν) = ∫ t in (0 : ℝ)..1, f t x := by
     change (∫ t : ↥J, f t.val x ∂Measure.comap Subtype.val (volume : Measure ℝ)) = _
     rw [integral_subtype_comap measurableSet_Icc (fun t ↦ f t x),
@@ -1286,6 +1286,7 @@ private theorem mixed_zero {P : Type}
   have heq : (fun y ↦ iteratedFDeriv ℝ 0 (f y) ξ) =
       (continuousMultilinearCurryFin0 ℝ P V).symm ∘ (fun y ↦ f y ξ) := rfl
   rw [heq, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left]
+
 private theorem nested_add {P : Type}
     [NormedAddCommGroup P] [NormedSpace ℝ P] {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (f g : P → P → V) (hf : ContDiff ℝ ∞ (Function.uncurry f))
@@ -1304,6 +1305,31 @@ private theorem nested_add {P : Type}
       (contDiff_id.prodMk contDiff_const)).contDiffAt.of_le (by simp))
     (((contDiff_partial_iteratedFDeriv g hg j).comp
       (contDiff_id.prodMk contDiff_const)).contDiffAt.of_le (by simp))
+
+private abbrev amplitudeJet {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (a : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → V)
+    (i j k : ℕ) (x y ξ : EuclideanSpace ℝ (Fin n)) :=
+  iteratedFDeriv ℝ i
+    (fun z ↦ iteratedFDeriv ℝ j (fun w ↦ iteratedFDeriv ℝ k (a z w) ξ) y) x
+
+private theorem amplitudeJet_zero {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (a : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → V)
+    (i j : ℕ) (x y ξ : EuclideanSpace ℝ (Fin n)) :
+    ‖amplitudeJet a i j 0 x y ξ‖ =
+      ‖iteratedFDeriv ℝ i (fun z ↦ iteratedFDeriv ℝ j (fun w ↦ a z w ξ) y) x‖ := by
+  exact nested_isometry (continuousMultilinearCurryFin0 ℝ (EuclideanSpace ℝ (Fin n)) V).symm
+    (fun z w ↦ a z w ξ) i j x y
+
+private theorem amplitudeJet_shift {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (a : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → V)
+    (i j k : ℕ) (x y ξ : EuclideanSpace ℝ (Fin n)) :
+    ‖amplitudeJet (fun z w η ↦ fderiv ℝ (a z w) η) i j k x y ξ‖ =
+      ‖amplitudeJet a i j (k + 1) x y ξ‖ := by
+  unfold amplitudeJet
+  simp_rw [iteratedFDeriv_succ_eq_comp_right]
+  exact (nested_isometry
+    (continuousMultilinearCurryRightEquiv' ℝ k (EuclideanSpace ℝ (Fin n)) V).symm
+    (fun z w ↦ iteratedFDeriv ℝ k (fderiv ℝ (a z w)) ξ) i j x y).symm
 
 private theorem uniform_bilinear_amplitude_estimate
     {T : Type*} {n : ℕ}
@@ -1332,10 +1358,6 @@ private theorem uniform_bilinear_amplitude_estimate
   parameter and carry its two nonnegative weights through that same induction. -/
   classical
   let P := EuclideanSpace ℝ (Fin n)
-  let triple {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (a : P → P → P → V) (i j k : ℕ) (x y ξ : P) :=
-    iteratedFDeriv ℝ i
-      (fun z ↦ iteratedFDeriv ℝ j (fun w ↦ iteratedFDeriv ℝ k (a z w) ξ) y) x
   have parametric {X Y V : Type}
       [NormedAddCommGroup X] [NormedSpace ℝ X]
       [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -1343,27 +1365,13 @@ private theorem uniform_bilinear_amplitude_estimate
       (f : X → Y → V) (hf : ContDiff ℝ ∞ (Function.uncurry f)) (k : ℕ) :
       ContDiff ℝ ∞ (fun z : X × Y ↦ iteratedFDeriv ℝ k (f z.1) z.2) :=
     contDiff_partial_iteratedFDeriv f hf k
-  have triple_zero {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (a : P → P → P → V) (i j : ℕ) (x y ξ : P) :
-      ‖triple a i j 0 x y ξ‖ =
-        ‖iteratedFDeriv ℝ i (fun z ↦ iteratedFDeriv ℝ j (fun w ↦ a z w ξ) y) x‖ := by
-    exact nested_isometry (continuousMultilinearCurryFin0 ℝ P V).symm
-      (fun z w ↦ a z w ξ) i j x y
-  have triple_shift {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (a : P → P → P → V) (i j k : ℕ) (x y ξ : P) :
-      ‖triple (fun z w η ↦ fderiv ℝ (a z w) η) i j k x y ξ‖ =
-        ‖triple a i j (k + 1) x y ξ‖ := by
-    unfold triple
-    simp_rw [iteratedFDeriv_succ_eq_comp_right]
-    exact (nested_isometry (continuousMultilinearCurryRightEquiv' ℝ k P V).symm
-      (fun z w ↦ iteratedFDeriv ℝ k (fderiv ℝ (a z w)) ξ) i j x y).symm
   have triple_add {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
       (f g : P → P → P → V)
       (hf : ContDiff ℝ ∞ (fun z : (P × P) × P ↦ f z.1.1 z.1.2 z.2))
       (hg : ContDiff ℝ ∞ (fun z : (P × P) × P ↦ g z.1.1 z.1.2 z.2))
       (i j k : ℕ) (x y ξ : P) :
-      triple (fun z w η ↦ f z w η + g z w η) i j k x y ξ =
-        triple f i j k x y ξ + triple g i j k x y ξ := by
+      amplitudeJet (fun z w η ↦ f z w η + g z w η) i j k x y ξ =
+        amplitudeJet f i j k x y ξ + amplitudeJet g i j k x y ξ := by
     have heq (z w : P) : iteratedFDeriv ℝ k (fun η ↦ f z w η + g z w η) ξ =
         iteratedFDeriv ℝ k (f z w) ξ + iteratedFDeriv ℝ k (g z w) ξ := by
       have hff : ContDiff ℝ ∞ (f z w) :=
@@ -1372,8 +1380,13 @@ private theorem uniform_bilinear_amplitude_estimate
         hg.comp ((contDiff_const (c := (z, w))).prodMk contDiff_id)
       exact iteratedFDeriv_add_apply (hff.contDiffAt.of_le (by simp))
         (hgg.contDiffAt.of_le (by simp))
-    unfold triple
-    simp_rw [heq]
+    have derivatives_eq :
+        (fun z w : P ↦ iteratedFDeriv ℝ k (fun η ↦ f z w η + g z w η) ξ) =
+          fun z w ↦ iteratedFDeriv ℝ k (f z w) ξ + iteratedFDeriv ℝ k (g z w) ξ :=
+      funext fun z ↦ funext (heq z)
+    change iteratedFDeriv ℝ i (fun z ↦ iteratedFDeriv ℝ j
+      ((fun z w : P ↦ iteratedFDeriv ℝ k (fun η ↦ f z w η + g z w η) ξ) z) y) x = _
+    rw [derivatives_eq]
     apply nested_add
     · exact (parametric (Function.uncurry f) hf k).comp (contDiff_id.prodMk contDiff_const)
     · exact (parametric (Function.uncurry g) hg k).comp (contDiff_id.prodMk contDiff_const)
@@ -1390,7 +1403,7 @@ private theorem uniform_bilinear_amplitude_estimate
         (∀ i j : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ z y, y ∈ L → ∀ ξ,
           ‖mixed_derivative (g z) i j y ξ‖ ≤ C * w₂ z * (1 + ‖ξ‖) ^ (m - (j : ℝ))) →
         ∀ i j : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ z x, x ∈ K → ∀ y, y ∈ L → ∀ ξ,
-          ‖triple (fun x y ξ ↦ B (f z x ξ) (g z y ξ)) i j k x y ξ‖ ≤
+          ‖amplitudeJet (fun x y ξ ↦ B (f z x ξ) (g z y ξ)) i j k x y ξ‖ ≤
             C * w₁ z * w₂ z * (1 + ‖ξ‖) ^ (l + m - (k : ℝ)) := by
     induction k with
     | zero =>
@@ -1401,7 +1414,7 @@ private theorem uniform_bilinear_amplitude_estimate
       intro z x hx y hy ξ
       have hwf := hw₁ z
       have hwg := hw₂ z
-      rw [triple_zero]
+      rw [amplitudeJet_zero]
       let d := iteratedFDeriv ℝ j (fun y ↦ g z y ξ) y
       let A : V →L[ℝ] P [×j]→L[ℝ] Z :=
         ((ContinuousLinearMap.compContinuousMultilinearMapL ℝ
@@ -1504,7 +1517,7 @@ private theorem uniform_bilinear_amplitude_estimate
             (by simp))
           ((((hg z).comp (contDiff_const.prodMk contDiff_id)).contDiffAt).differentiableAt
             (by simp))
-      rw [← triple_shift, heq, triple_add (p₁ z) (p₂ z) hp₁ hp₂]
+      rw [← amplitudeJet_shift, heq, triple_add (p₁ z) (p₂ z) hp₁ hp₂]
       have h := (norm_add_le _ _).trans
         (add_le_add (h₁ z x hx y hy ξ) (h₂ z x hx y hy ξ))
       have he₁ : l + (m - 1) - (k : ℝ) = l + m - ((k + 1 : ℕ) : ℝ) := by
@@ -1662,6 +1675,32 @@ private theorem exists_weighted_symbol_add_bound
   exact ((norm_add_le _ _).trans (add_le_add (hCb z x hx ξ) (hDb z x hx ξ))).trans_eq
     (by ring)
 
+private theorem scaledRemainder {n r' q' : ℕ} (b : AmplitudeFunction n r' q')
+    (hb : IsAmplitude 0 b) (hcb : HasCompactSupport (Function.uncurry b))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K) (u v : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ h : {h : ℝ // 0 < h ∧ h ≤ 1}, ∀ x, x ∈ K → ∀ ξ,
+      ‖symbolDerivative (amplitudeSymbol (frequencyScaleAmplitude h.val b) -
+          (fun x ξ ↦ frequencyScaleAmplitude h.val b x x ξ)) u v x ξ‖ ≤
+        C * h.val * (1 + ‖ξ‖) ^ (-(v : ℝ)) := by
+  let T := {h : ℝ // 0 < h ∧ h ≤ 1}
+  let family : T → AmplitudeFunction n r' q' :=
+    fun h ↦ frequencyScaleAmplitude h.val b
+  let S := tsupport (Function.uncurry b)
+  have hfamily (h : T) : IsAmplitude 0 (family h) :=
+    hb.frequencyScale h.val h.property.1 h.property.2
+  have hsupp (h : T) : tsupport (Function.uncurry (family h)) ⊆ S :=
+    tsupport_frequencyScaleAmplitude_subset b h.val
+  have hbound : ∀ u v k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ h : T, ∀ x y,
+      (x, y) ∈ S → ∀ ξ,
+        ‖amplitudeDerivative (family h) u v (k + 1) x y ξ‖ ≤
+          C * h.val * (1 + ‖ξ‖) ^ (-(k : ℝ)) := by
+    intro u v k
+    obtain ⟨C, hC, hCb⟩ := hb.exists_frequencyScale_derivative_bound S hcb u v k
+    exact ⟨C, hC, fun h x y hxy ξ ↦
+      hCb h.val h.property.1 h.property.2 x y hxy ξ⟩
+  exact exists_uniform_amplitudeSymbol_sub_diagonal_bound family hfamily S hcb hsupp
+    (fun h : T ↦ h.val) (fun h ↦ h.property.1.le) hbound K hK u v
+
 -- Preserve the exact two amplitude reductions while choosing every constant before the scale.
 /-- The original composition symbol differs from the ordered scaled product by a common
 first-order parameter bound in every order-zero mixed seminorm. -/
@@ -1701,30 +1740,6 @@ theorem exists_compositionSymbol_frequencyScale_sub_bound
   have hχscaled (h : T) : ∀ x ∈ tsupport (ah h), χ x = 1 :=
     fun x hx ↦ hχone x (tsupport_frequencyScaleSymbol_subset a h.val hx)
   -- Combine the accepted scaling estimate and the first remainder on one original amplitude.
-  have scaledRemainder {r' q' : ℕ} (b : AmplitudeFunction n r' q')
-      (hb : IsAmplitude 0 b) (hcb : HasCompactSupport (Function.uncurry b))
-      (K : Set V) (hK : IsCompact K) (u v : ℕ) :
-      ∃ C : ℝ, 0 ≤ C ∧ ∀ h : T, ∀ x, x ∈ K → ∀ ξ,
-        ‖symbolDerivative (amplitudeSymbol (frequencyScaleAmplitude h.val b) -
-            (fun x ξ ↦ frequencyScaleAmplitude h.val b x x ξ)) u v x ξ‖ ≤
-          C * h.val * (1 + ‖ξ‖) ^ (-(v : ℝ)) := by
-    let family : T → AmplitudeFunction n r' q' :=
-      fun h ↦ frequencyScaleAmplitude h.val b
-    let S := tsupport (Function.uncurry b)
-    have hfamily (h : T) : IsAmplitude 0 (family h) :=
-      hb.frequencyScale h.val h.property.1 h.property.2
-    have hsupp (h : T) : tsupport (Function.uncurry (family h)) ⊆ S :=
-      tsupport_frequencyScaleAmplitude_subset b h.val
-    have hbound : ∀ u v k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ h : T, ∀ x y,
-        (x, y) ∈ S → ∀ ξ,
-          ‖amplitudeDerivative (family h) u v (k + 1) x y ξ‖ ≤
-            C * h.val * (1 + ‖ξ‖) ^ (-(k : ℝ)) := by
-      intro u v k
-      obtain ⟨C, hC, hCb⟩ := hb.exists_frequencyScale_derivative_bound S hcb u v k
-      exact ⟨C, hC, fun h x y hxy ξ ↦
-        hCb h.val h.property.1 h.property.2 x y hxy ξ⟩
-    exact exists_uniform_amplitudeSymbol_sub_diagonal_bound family hfamily S hcb hsupp
-      (fun h : T ↦ h.val) (fun h ↦ h.property.1.le) hbound K hK u v
   -- The actual right symbol is the adjoint of the actual reduced adjoint symbol.
   let rSym : T → SymbolFunction n r s := fun h ↦ symbolAdjoint (adjointSymbol χ (ah h))
   let δ : T → SymbolFunction n r s := fun h ↦ rSym h - ah h
@@ -1792,7 +1807,7 @@ theorem exists_compositionSymbol_frequencyScale_sub_bound
           C * h.val * (1 + ‖ξ‖) ^ (-(k : ℝ)) := by
     intro u v k
     let B := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin r))
-      (EuclideanSpace ℂ (Fin s)) (EuclideanSpace ℂ (Fin q))).bilinearRestrictScalars ℝ
+      (EuclideanSpace ℂ (Fin s)) (EuclideanSpace ℂ (Fin q))).bilinearRestrictScalars ℝ ℝ
     have hps (h : T) : ContDiff ℝ ∞ (Function.uncurry (ph h)) := by
       simpa only [univ_prod_univ, contDiffOn_univ] using (hph h).1
     have hδs (h : T) : ContDiff ℝ ∞ (Function.uncurry (δ h)) := by

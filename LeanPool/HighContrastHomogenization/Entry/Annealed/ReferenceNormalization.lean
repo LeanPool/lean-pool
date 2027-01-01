@@ -76,7 +76,7 @@ theorem refBlock_reference_order {d : ℕ} [NeZero d] {P : Measure (CoeffSpace d
   simp only [sub_self, mul_zero, Real.rpow_zero, hscale] at hbound
   let U := HighContrast.adaptedCellTranslate (1 : Mat d) (n : ℤ) 0
   have hs : IsSymmetricBlockMat (coarseBlock U a) :=
-    isSymmetricBlockMat_coarseBlockMatrix U (⇑a.1)
+    isSymmetricBlockMat_coarseBlockMatrix U (⇑a.val)
   have hp := posDef_toFullBlockMat hs
     (blockPosDef_coarseBlock_adapted (1 : Mat d) isUnit_one (n : ℤ) 0 a)
   have hpath := Analysis.blockMatLoewnerLE_swapConj_coarseBlock

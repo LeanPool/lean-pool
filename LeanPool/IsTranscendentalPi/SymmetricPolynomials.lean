@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Analysis.Complex.Order
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.RingTheory.MvPolynomial.Tower
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Symmetric polynomials
@@ -82,22 +84,22 @@ lemma symmetric_poly_at_roots_eq_poly_of_esymm
     ∃ Q : MvPolynomial (Fin n) ℤ,
       MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := S) a P
         = algebraMap R S (MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-              (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q) := by
+              (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q) := by
   obtain ⟨Q, hQ⟩ :=
     (MvPolynomial.esymmAlgHom_fin_surjective (R := ℤ) (m := n) (n := n) le_rfl) ⟨P, hP⟩
   refine ⟨Q, ?_⟩
   apply_fun (fun p : MvPolynomial.symmetricSubalgebra (Fin n) ℤ =>
-    MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := S) a p.1) at hQ
+    MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := S) a p.val) at hQ
   rw [MvPolynomial.esymmAlgHom_apply] at hQ
   rw [← hQ, MvPolynomial.comp_aeval_apply]
   rw [← MvPolynomial.aeval_algebraMap_apply
     (R := ℤ) (A := R) (B := S)
-    (x := fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) (p := Q)]
+    (x := fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) (p := Q)]
   congr with i
-  simpa [tsub_tsub_cancel_of_le (Nat.succ_le_of_lt i.2), ← mul_assoc, ← pow_add] using
-    congrArg (fun z : S => (-1 : S) ^ (i.1 + 1) * z)
+  simpa [tsub_tsub_cancel_of_le (Nat.succ_le_of_lt i.isLt), ← mul_assoc, ← pow_add] using
+    congrArg (fun z : S => (-1 : S) ^ (i.val + 1) * z)
     ((coeff_eq_esymm_of_roots
-      (B := B) (b := a) hmonic hroots (k := n - (i.1 + 1)) (Nat.sub_le _ _)).symm)
+      (B := B) (b := a) hmonic hroots (k := n - (i.val + 1)) (Nat.sub_le _ _)).symm)
 
 /-- If `P` is symmetric, then `P(b₀, …, bₙ₋₁) ∈ R` if `b₀, …, bₙ₋₁` are
 the roots of a monic polynomial over `R`. -/
@@ -109,4 +111,4 @@ lemma symmetric_poly_at_roots
     ∃ z : R, MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := S) a P = algebraMap R S z := by
   obtain ⟨Q, hQ⟩ := symmetric_poly_at_roots_eq_poly_of_esymm (B := B) (a := a) hmonic hroots P hP
   exact ⟨MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-    (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q, hQ⟩
+    (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q, hQ⟩

@@ -367,7 +367,7 @@ theorem tendsto_sqrt_integral_grad_sub_cubeSetAt (M : ABKModel d)
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     (hu : ∀ L : ℤ, HasZeroTraceDifferenceOn (cubeSetAt y n) (u L) h)
     (huw : ∀ L : ℤ, IsDivFormWeakSolutionOn
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) (cubeSetAt y n) (u L) g)
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) (cubeSetAt y n) (u L) g)
     (hv : HasZeroTraceDifferenceOn (cubeSetAt y n) v h)
     (hvw : IsDivFormWeakSolutionOn (streamCoefficient M.nu omega) (cubeSetAt y n) v g) :
     Tendsto (fun L : ℤ =>
@@ -383,7 +383,7 @@ theorem tendsto_sqrt_integral_grad_sub (M : ABKModel d) (omega : FullSample d M.
     {u : ℤ → H1Function (openCubeSet (originCube d m))}
     {v : H1Function (openCubeSet (originCube d m))}
     (hu : ∀ L : ℤ, IsDirichletSolutionOn
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) (originCube d m) (u L) h g)
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) (originCube d m) (u L) h g)
     (hv : IsDirichletSolutionOn (streamCoefficient M.nu omega) (originCube d m) v h g) :
     Tendsto (fun L : ℤ =>
         Real.sqrt (∫ z in openCubeSet (originCube d m),
@@ -406,13 +406,13 @@ theorem measure_preimage_val (M : ABKModel d) (s : Set (Cutoff.CutoffSample d))
     (hs : MeasurableSet s) :
     (fullSampleLaw M).toMeasure (Subtype.val ⁻¹' s) =
       (Cutoff.cutoffSampleLaw M).toMeasure s := by
-  rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hs]
+  rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hs]
 
 /-- The tail events of an `ℕ∞`-valued random variable transport to the
 full-sample carrier. -/
 theorem measure_tail_comp_val (M : ABKModel d) {X : Cutoff.CutoffSample d → ℕ∞}
     (hX : Measurable X) (N : ℕ) :
-    (fullSampleLaw M).toMeasure {omega : FullSample d M.gamma | (N : ℕ∞) ≤ X omega.1} =
+    (fullSampleLaw M).toMeasure {omega : FullSample d M.gamma | (N : ℕ∞) ≤ X omega.val} =
       (Cutoff.cutoffSampleLaw M).toMeasure {omega | (N : ℕ∞) ≤ X omega} :=
   measure_preimage_val M (X ⁻¹' Set.Ici (N : ℕ∞)) (hX MeasurableSet.of_discrete)
 
@@ -420,9 +420,9 @@ theorem measure_tail_comp_val (M : ABKModel d) {X : Cutoff.CutoffSample d → �
 carrier. -/
 theorem ae_comp_val (M : ABKModel d) {P : Cutoff.CutoffSample d → Prop}
     (h : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, P omega) :
-    ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.1 := by
+    ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.val := by
   rw [← map_fullSampleLaw_val M] at h
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable h
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable h
 
 end
 
@@ -536,7 +536,7 @@ theorem anomalous_regularity_provider
   obtain ⟨X, hXmeas, hXtail, hXae⟩ := hmain M hcstarM hgammaM alpha halpha halphaC m
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
   have hd : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
-  refine ⟨fun omega => X omega.1, hXmeas.comp measurable_subtype_coe, ?_, ?_⟩
+  refine ⟨fun omega => X omega.val, hXmeas.comp measurable_subtypeVal, ?_, ?_⟩
   · intro N
     rw [measure_tail_comp_val M hXmeas N]
     exact hXtail N
@@ -546,7 +546,7 @@ theorem anomalous_regularity_provider
     have hgL2 : MemVectorL2 (openCubeSet (originCube d m)) g :=
       memVectorL2_of_holderSeminormBoundOn hKg0 (by norm_num) hKg
     choose uL huL using fun L : ℤ =>
-      exists_isDirichletSolutionOn_cutoff M omega.1 m L h hgL2
+      exists_isDirichletSolutionOn_cutoff M omega.val m L h hgL2
     have htend := tendsto_sqrt_integral_grad_sub M omega m huL hsol
     have hxA : x ∈ (((fun y => x + y) '' openCubeSet (originCube d n)) ∩
         openCubeSet (originCube d m)) :=

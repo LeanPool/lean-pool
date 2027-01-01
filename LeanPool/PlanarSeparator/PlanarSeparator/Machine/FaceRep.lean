@@ -226,7 +226,7 @@ theorem trav_exec {d : ℕ} (hd : d < m) (c : Config) (hc : WordsBounded W c) (h
       if (∃ k' < k, f^[k'] d = x) then d + 1 else c.nmem (11 * m + x))
   obtain ⟨c₁, k₁, e₁, hI₁, rfl⟩ : ∃ c₁ k₁, Exec P W (block [.copyN 89 87, .addN 90 87 101,
       .copyN 91 100]) c c₁ k₁ ∧ I 0 c₁ ∧ k₁ = 3 := by
-    exec_block
+    exec_known_block
     · config_simp; omega
     refine ⟨⟨‹_›, rfl, fun r hr => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega,
@@ -265,7 +265,7 @@ theorem trav_exec {d : ℕ} (hd : d < m) (c : Config) (hc : WordsBounded W c) (h
       unfold tBody
       refine ⟨k + 1, ?_⟩
       refine spec_seq ?_
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1, r2]); omega)
       rw [r1] at *
       rw [r2] at *
@@ -372,7 +372,7 @@ theorem frep_exec (c : Config) (hc : WordsBounded W c) (hL : Lay n m c)
         rw [g110, hi]; exact hm i hlt
       unfold fBody
       refine spec_seq ?_
-      exec_block
+      exec_known_block
       · rw [g110, hi]; omega
       rw [r1] at *
       refine spec_seq ?_

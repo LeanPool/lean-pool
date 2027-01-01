@@ -105,7 +105,7 @@ private theorem late_exchange_of_common_edge (μ : PtNorm 1) (t : ℝ) (L i : �
     arrival μ t L pr .A ω i z' + arrival μ t L pr .B ω i z ≤
       arrival μ t L pr .A ω i z + arrival μ t L pr .B ω i z' := by
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have h := πA.adj_of_mem_edges heA
     obtain ⟨hil, hlj, qA, rA, rfl, hqA, hrA⟩ := late_split_at_edge hA h heA
     obtain ⟨_, _, qB, rB, rfl, hqB, hrB⟩ := late_split_at_edge hB h heB

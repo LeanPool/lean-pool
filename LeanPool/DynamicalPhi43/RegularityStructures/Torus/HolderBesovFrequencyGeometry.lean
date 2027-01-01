@@ -87,8 +87,8 @@ theorem sum_torusLittlewoodPaleyBlock_apply (n : ℕ) (f : C(Torus3, ℝ)) (x : 
       torusLittlewoodPaleyBlock j f x = ∑ k ∈ torusLPFrequencyBox n,
         ((torusDyadicFrequencySymbol j k : ℂ) *
           mFourierCoeff (fun y : Torus3 => (f y : ℂ)) k) * mFourier k x := by
-    simp only [torusLittlewoodPaleyBlock, ContinuousMap.sum_apply,
-      ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [torusLittlewoodPaleyBlock, sum_apply,
+      smul_apply, smul_eq_mul]
     apply Finset.sum_subset (torusLPFrequencyBox_mono (by simpa using Finset.mem_range.mp hj))
     intro k _ hk
     rw [torusDyadicFrequencySymbol_eq_zero_of_notMem_box j k hk,

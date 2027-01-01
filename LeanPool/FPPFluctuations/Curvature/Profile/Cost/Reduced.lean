@@ -56,7 +56,7 @@ theorem profileCost_reduced_triangle (μ : PtNorm 1) (t b : ℝ) (ω : Config 1)
 theorem profileCost_K_eq_norm_sub (μ : PtNorm 1) (t : ℝ) (x y : Vertex 1)
     (hl : 0 < (y - x).1) :
     profileK μ t ((y - x).1 : ℝ) (lineOffset t 0 (y - x)) =
-      μ.1 (point y - point x) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) := by
+      μ.val (point y - point x) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) := by
   let d := y - x
   let m := d.1.toNat
   have hmZ : (m : ℤ) = d.1 := Int.toNat_of_nonneg hl.le
@@ -65,7 +65,7 @@ theorem profileCost_K_eq_norm_sub (μ : PtNorm 1) (t : ℝ) (x y : Vertex 1)
   have hm₀ : (0 : ℝ) < m := by exact_mod_cast (Nat.zero_lt_of_lt hm)
   have hd : vtx (m : ℤ) (d.2 0) = d := by rw [hmZ, scCell_vtx_self]
   rw [← point_sub]
-  change profileK μ t (d.1 : ℝ) (lineOffset t 0 d) = μ.1 (point d) - tangentLine μ t _ d
+  change profileK μ t (d.1 : ℝ) (lineOffset t 0 d) = μ.val (point d) - tangentLine μ t _ d
   rw [← hd, norm_point_vtx_eq_mul_slopeCost μ m hm]
   change profileK μ t (m : ℝ) ((d.2 0 : ℝ) - 0 - t * m) =
     (m : ℝ) * slopeCost μ ((d.2 0 : ℝ) / m) -

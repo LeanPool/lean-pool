@@ -43,7 +43,7 @@ noncomputable def roadPeriodCost (ω : Config) (p : ParametrizedWalk) (i : ℤ) 
   let r := cutParameter p (i + 1)
   ∑ k ∈ Finset.Icc ⌊l⌋ ⌈r⌉,
     max 0 (min r ((k : ℝ) + 1) - max l (k : ℝ)) *
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)
 
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

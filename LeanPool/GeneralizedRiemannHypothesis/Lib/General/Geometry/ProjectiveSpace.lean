@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.RingTheory.TotallySplit
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Geometry.PointFunctions
+import Mathlib.Algebra.Module.NatInt
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -36,7 +37,7 @@ variable {X Y Z ι κ A} {L : LineBundle X ι} {M : LineBundle X κ} {u s} (hu :
   (K : LineBundle X ι) (p π : Y ⟶ X) (q : Z ⟶ Y) [Flat π] [Surjective π] [QuasiCompact π] {i j : ι}
 
 lemma LineBundle.isUnit_transition {t} : LandsIn t (K.opens i) → LandsIn t (K.opens j) →
-  IsUnit (K.transition i j A t) := by grind [K.5, → K.6]
+  IsUnit (K.transition i j A t) := by grind [K.transition_self, → K.transition_trans]
 
 @[simp] lemma LineBundle.pull_comp : K.pull (q ≫ p) = (K.pull p).pull q := rfl
 
@@ -141,9 +142,15 @@ lemma Pic.pull_comp c : pull (q ≫ p) c = pull q (pull p c) := c.out_eq ▸ rfl
 
 @[simp] lemma Pic.pull_id c : pull (𝟙 X) c = c := c.out_eq ▸ rfl
 
-lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 := c.ind' fun _ ↦
-    (exists_landsIn _ (𝟙 _)).elim fun i h ↦
-  picClass_eq_of_le _ (by tauto) (by simp [transition_self _ _ _ _ (mono _ h)])
+lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 := by
+  refine Quotient.inductionOn (motive := fun q : Pic (Spec A) => q = 0) c ?_
+  rintro ⟨_, bundle⟩
+  change bundle.picClass = (LineBundle.one (X := Spec A)).picClass
+  obtain ⟨i, hi⟩ := bundle.exists_landsIn (𝟙 _)
+  change ⊤ ≤ bundle.opens i at hi
+  refine picClass_eq_of_le (fun _ : Unit => i) (fun _ => hi) ?_
+  intro _ _ B t ht
+  exact (bundle.transition_self i B t (ht.mono hi)).symm
 
 end
 
@@ -155,6 +162,13 @@ lemma ProjSpace.X_mem_homogeneousSubmodule {ι : Type} (i : ι) : .X i ∈ homog
   isHomogeneous_X ..
 
 attribute [local instance] gradedAlgebra
+
+local instance (ι : Type) :
+    IsScalarTower ℤ (↥(homogeneousSubmodule ι ℤ 0)) (MvPolynomial ι ℤ) where
+  smul_assoc n a p := by
+    let f := algebraMap (↥(homogeneousSubmodule ι ℤ 0)) (MvPolynomial ι ℤ)
+    change f (n • a) * p = n • (f a * p)
+    rw [map_zsmul, zsmul_eq_mul, zsmul_eq_mul, mul_assoc]
 
 /-- Projective space over ℤ with homogeneous coordinates X_i, i in ι: the scheme Proj ℤ[X_i]. -/
 noncomputable abbrev ProjSpace ι := Proj (homogeneousSubmodule.{0} ι ℤ)
@@ -248,10 +262,10 @@ lemma ProjSpace.exists_isHomogCoords {S : Scheme} {ι : Type} {A : CommRingCat} 
   ((hyperplaneBundle ι).pull fst).IsHomogCoords s v := ⟨_, lift_snd .., by
   rw [IsHomogCoords.pull_iff, lift_fst]; convert!
     (isLinearSystem_hyperplaneBundle.2 (landsIn_fromSpec (isAffineOpen_chart i) (Spec.map
-    ((basicOpenIsoAway _ _ (X_mem_homogeneousSubmodule i) .refl).2 ≫ ofHom
+    ((basicOpenIsoAway _ _ (X_mem_homogeneousSubmodule i) .refl).inv ≫ ofHom
     ((awayLift (eval₂Hom (castRingHom _) v) (X i) (by simpa)).comp (algebraMap ..)))))).smul
     h; ext; dsimp [hyperplaneBundle, coordRatio]; erw [ofSection_map_fromSpec,
-    comp_apply, Iso.hom_inv_id_apply, awayLift_mk (v := h.unit.2), mul_left_comm] <;> simp⟩
+    comp_apply, Iso.hom_inv_id_apply, awayLift_mk (v := h.unit.inv), mul_left_comm] <;> simp⟩
 
 /-- L is a linear system, s: X → S is proper, and morphisms to X with the same composite to S
 and the same homogeneous coordinates under L are equal. -/
@@ -281,7 +295,7 @@ lemma isProjEmbedding_projSpace [Finite κ] :
     fun {i A a b} ⟨h, k, e⟩ _ ↦
   map_evalSection_fromSpec (ProjSpace.isAffineOpen_chart _) h ▸ map_evalSection_fromSpec _ k ▸ by
   congr 2; erw [← cancel_epi (basicOpenIsoAway _ _ (ProjSpace.X_mem_homogeneousSubmodule _)
-    .refl).1, CommRingCat.hom_ext_iff, ← RingHom.cancel_right (f :=
+    .refl).hom, CommRingCat.hom_ext_iff, ← RingHom.cancel_right (f :=
     eval₂Hom (castRingHom _) (fun j ↦ Away.isLocalizationElem
       (ProjSpace.X_mem_homogeneousSubmodule i) (ProjSpace.X_mem_homogeneousSubmodule j)))]
   · ext
@@ -319,7 +333,7 @@ lemma LineBundle.exists_picClass_eq_pull_hyperplane [Finite κ] [o : Surjective 
     q.2) (have := (r a).map (ProjSpace.isLinearSystem_hyperplaneBundle.pull _) (N.1
       a).2 φ; ?_) ?_).imp' (· ≫ fst) fun _ _ ↦ (⟨picClass_eq_iff.2
     ⟨s.uncurry ∘ .swap, ?_, ·⟩, ?_⟩) fun _ _ _ a ↦ (N.1 (a.mono (le_of_cover (mk _ 1 ?c) ?_))).2
-  · simpa [SetLike.ext_iff, o.1.forall] using fun x ↦ flip Exists.imp (L.exists_landsIn
+  · simpa [SetLike.ext_iff, o.surj.forall] using fun x ↦ flip Exists.imp (L.exists_landsIn
       (Y.fromSpecResidueField x ≫ p)) fun i a ↦
         (k i _ _ a).imp fun j ↦ (@N.2 ⟨a, ·.isUnit⟩ default)
   all_goals simp at *; grind

@@ -28,6 +28,79 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily
 open Hilbert16Target (Plane)
 
+private theorem integralCurveOn_shift {F : Plane → Plane} {path : ℝ → Plane} {c e : ℝ}
+    (hpath : IsIntegralCurveOn path (fun _ ↦ F) (Icc c e)) :
+    IsIntegralCurveOn (fun t ↦ path (t + c)) (fun _ ↦ F) (Icc 0 (e - c)) := by
+  intro t ht
+  have hd := hpath (t + c) ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  simpa only [Function.comp_def, id_eq, one_smul] using hd.scomp t
+    ((hasDerivAt_id t).add_const c).hasDerivWithinAt
+    (fun r hr ↦ by
+      dsimp only [id_eq]
+      exact ⟨by linarith [hr.1], by linarith [hr.2]⟩)
+
+private theorem exists_positive_upper_bound {f : ℝ × ℝ → ℝ} {C : Set (ℝ × ℝ)}
+    (hC : IsCompact C) (hf : ContinuousOn f C) : ∃ L : ℝ, 0 < L ∧ ∀ z ∈ C, f z ≤ L := by
+  obtain ⟨M, hM⟩ := hC.exists_bound_of_continuousOn hf
+  refine ⟨max M 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), fun z hz ↦ ?_⟩
+  have hbM : |f z| ≤ M := by simpa only [Real.norm_eq_abs] using hM z hz
+  exact (le_abs_self _).trans (hbM.trans (le_max_left _ _))
+
+private theorem corner_coordinates (H : OpenPartialHomeomorph (ℝ × ℝ) Plane)
+    {F : Plane → Plane} {A B : ℝ × ℝ → ℝ} {u v speed L : ℝ} (hu : 0 < u) (hv : 0 < v)
+    {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hCU : Icc (0 : ℝ) u ×ˢ Icc (0 : ℝ) v ⊆ U)
+    (hsource : U ⊆ H.source) (hH : ContDiffOn ℝ ∞ H U) (hHi : ContDiffOn ℝ ∞ H.symm (H '' U))
+    (hfield : ∀ z ∈ U, speed ≤ A z ∧ speed ≤ B z ∧
+      fderiv ℝ H z (-z.1 * A z, z.2 * B z) = F (H z))
+    (hupper : ∀ z ∈ Icc (0 : ℝ) u ×ˢ Icc (0 : ℝ) v, B z ≤ L)
+    {path : ℝ → Plane} {entry exit a b : ℝ}
+    (ha : a ∈ Ioo (0 : ℝ) v) (hb : b ∈ Ioo (0 : ℝ) u)
+    (hentry : path entry = H (u, a)) (hexit : path exit = H (b, v))
+    (hpath : IsIntegralCurveOn path (fun _ ↦ F) (Icc entry exit))
+    (hmid : ∀ t ∈ Icc entry exit, path t ∈ H '' (Ioc (0 : ℝ) u ×ˢ Ioc (0 : ℝ) v)) :
+    ∃ X Y X' Y' : ℝ → ℝ,
+      X 0 = u ∧ X (exit - entry) = b ∧ Y 0 = a ∧ Y (exit - entry) = v ∧
+      (∀ t ∈ Icc 0 (exit - entry), HasDerivWithinAt X (X' t) (Icc 0 (exit - entry)) t) ∧
+      (∀ t ∈ Icc 0 (exit - entry), HasDerivWithinAt Y (Y' t) (Icc 0 (exit - entry)) t) ∧
+      (∀ t ∈ Icc 0 (exit - entry), X' t ≤ -speed * X t ∧ Y' t ≤ L * Y t) := by
+  have hrect : Ioc (0 : ℝ) u ×ˢ Ioc (0 : ℝ) v ⊆ Icc (0 : ℝ) u ×ˢ Icc (0 : ℝ) v := by
+    rintro z ⟨hx, hy⟩
+    exact ⟨⟨hx.1.le, hx.2⟩, ⟨hy.1.le, hy.2⟩⟩
+  have hcontained (t : ℝ) (ht : t ∈ Icc 0 (exit - entry)) :
+      path (t + entry) ∈ H '' (Ioc (0 : ℝ) u ×ˢ Ioc (0 : ℝ) v) :=
+    hmid (t + entry) ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  let γ := fun t ↦ H.symm (path (t + entry))
+  have hγ := H.integralCurveOn_symm U hU hsource
+    (hH.differentiableOn (by simp)) (hHi.differentiableOn (by simp))
+    F (fun z ↦ (-z.1 * A z, z.2 * B z)) (fun z hz ↦ (hfield z hz).2.2)
+    (Icc 0 (exit - entry)) (fun t ↦ path (t + entry)) (integralCurveOn_shift hpath)
+    (fun t ht ↦ Set.image_mono (hrect.trans hCU) (hcontained t ht))
+  have hγmem (t : ℝ) (ht : t ∈ Icc 0 (exit - entry)) :
+      γ t ∈ Ioc (0 : ℝ) u ×ˢ Ioc (0 : ℝ) v := by
+    obtain ⟨z, hz, heq⟩ := hcontained t ht
+    change H.symm (path (t + entry)) ∈ _
+    rw [← heq, H.left_inv (hsource (hCU (hrect hz)))]
+    exact hz
+  have hγ0 : γ 0 = (u, a) := by
+    change H.symm (path (0 + entry)) = _
+    rw [zero_add, hentry, H.left_inv]
+    exact hsource (hCU ⟨⟨hu.le, le_rfl⟩, ⟨ha.1.le, ha.2.le⟩⟩)
+  have hγend : γ (exit - entry) = (b, v) := by
+    change H.symm (path ((exit - entry) + entry)) = _
+    rw [sub_add_cancel, hexit, H.left_inv]
+    exact hsource (hCU ⟨⟨hb.1.le, hb.2.le⟩, ⟨hv.le, le_rfl⟩⟩)
+  refine ⟨fun t ↦ (γ t).1, fun t ↦ (γ t).2,
+    fun t ↦ -(γ t).1 * A (γ t), fun t ↦ (γ t).2 * B (γ t),
+    congrArg Prod.fst hγ0, congrArg Prod.fst hγend,
+    congrArg Prod.snd hγ0, congrArg Prod.snd hγend,
+    fun t ht ↦ (hγ t ht).fst, fun t ht ↦ (hγ t ht).snd, ?_⟩
+  intro t ht
+  have hm := hγmem t ht
+  have hlow := (hfield (γ t) (hCU (hrect hm))).1
+  have hupp := hupper (γ t) (hrect hm)
+  dsimp only
+  constructor <;> nlinarith [hm.1.1, hm.2.1]
+
 /-- The supplied nominal trajectories admit incoming coordinates tending to zero,
 and their outgoing face is transported to the positive side of the original section.
 The middle trajectories satisfy the two scalar differential inequalities needed for
@@ -203,9 +276,6 @@ theorem separatedPassageNominalFaceData {s : ℕ} {d : HostSourceFamily.Data s} 
     rintro z ⟨hx, hy⟩
     exact ⟨⟨by linarith [hx.1], by linarith [hx.2]⟩,
       ⟨by linarith [hy.1], by linarith [hy.2]⟩⟩
-  have hrect : Ioc (0 : ℝ) (u k) ×ˢ Ioc (0 : ℝ) (v k) ⊆ C := by
-    rintro z ⟨hx, hy⟩
-    exact ⟨⟨hx.1.le, hx.2⟩, ⟨hy.1.le, hy.2⟩⟩
   have hsmooth : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ ↦ ((0 : Parameters s), z)) U :=
     contDiff_const.contDiffOn.prodMk contDiff_id.contDiffOn
   have hmaps : MapsTo (fun z : ℝ × ℝ ↦ ((0 : Parameters s), z)) U
@@ -216,12 +286,8 @@ theorem separatedPassageNominalFaceData {s : ℕ} {d : HostSourceFamily.Data s} 
       (fun _ hz ↦ ⟨hzero, hz⟩)
   have hB0 : ContinuousOn (B k 0) C :=
     ((hB.comp hsmooth hmaps).continuousOn).mono hCU
-  obtain ⟨M, hM⟩ := (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn hB0
-  let L : ℝ := max M 1
-  have hL : 0 < L := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
-  have hupper (z : ℝ × ℝ) (hz : z ∈ C) : B k 0 z ≤ L := by
-    have hbM : |B k 0 z| ≤ M := by simpa only [Real.norm_eq_abs] using hM z hz
-    exact (le_abs_self _).trans (hbM.trans (le_max_left _ _))
+  obtain ⟨L, hL, hupper⟩ :=
+    exists_positive_upper_bound (isCompact_Icc.prod isCompact_Icc) hB0
   have hchoose : ∀ x : ℝ, ∃ entry exit a b : ℝ,
       x ∈ Ioo (0 : ℝ) ε →
         0 < entry ∧ entry < exit ∧ exit < R.flight k 0 x ∧
@@ -245,57 +311,10 @@ theorem separatedPassageNominalFaceData {s : ℕ} {d : HostSourceFamily.Data s} 
   · filter_upwards [hevent] with x hx
     obtain ⟨hen, hee, hef, ha, hb, hentry, hexit, _, hmid, _⟩ := hw x hx
     have hR := R.realizes k (0, x) (by rw [hdom k]; exact ⟨hzero, hx⟩)
-    have hpath := hR.2.2.2.2.2.1
-    let path := fun t ↦ R.path k 0 x (t + entry x)
-    have htime (t : ℝ) (ht : t ∈ Icc 0 (exit x - entry x)) :
-        t + entry x ∈ Icc (entry x) (exit x) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have hshift : IsIntegralCurveOn path (fun _ ↦ parameterField d T 0)
-        (Icc 0 (exit x - entry x)) := by
-      intro t ht
-      have hm := htime t ht
-      have hd := hpath (t + entry x) ⟨by linarith [hm.1], by linarith [hm.2]⟩
-      simpa only [path, Function.comp_def, id_eq, one_smul] using hd.scomp t
-        ((hasDerivAt_id t).add_const (entry x)).hasDerivWithinAt
-        (fun r hr ↦ by
-          dsimp only [id_eq]
-          have hh := htime r hr
-          exact ⟨by linarith [hh.1], by linarith [hh.2]⟩)
-    have hcontained (t : ℝ) (ht : t ∈ Icc 0 (exit x - entry x)) :
-        path t ∈ H k 0 '' (Ioc (0 : ℝ) (u k) ×ˢ Ioc (0 : ℝ) (v k)) :=
-      hmid (t + entry x) (htime t ht)
-    let γ := fun t ↦ (H k 0).symm (path t)
-    have hγ := (H k 0).integralCurveOn_symm U hU (hchart 0 hzero).1
-      (hH0.differentiableOn (by simp)) (hHi0.differentiableOn (by simp))
-      (parameterField d T 0) (fun z ↦ (-z.1 * A k 0 z, z.2 * B k 0 z))
-      (fun z hz ↦ ((hfield 0 hzero).2 z hz).2.2)
-      (Icc 0 (exit x - entry x)) path hshift
-      (fun t ht ↦ Set.image_mono (hrect.trans hCU) (hcontained t ht))
-    have hγmem (t : ℝ) (ht : t ∈ Icc 0 (exit x - entry x)) :
-        γ t ∈ Ioc (0 : ℝ) (u k) ×ˢ Ioc (0 : ℝ) (v k) := by
-      obtain ⟨z, hz, heq⟩ := hcontained t ht
-      change (H k 0).symm (path t) ∈ _
-      rw [← heq, (H k 0).left_inv ((hchart 0 hzero).1 (hCU (hrect hz)))]
-      exact hz
-    have hγ0 : γ 0 = (u k, a x) := by
-      change (H k 0).symm (R.path k 0 x (0 + entry x)) = _
-      rw [zero_add, hentry, (H k 0).left_inv]
-      exact (hchart 0 hzero).1 (hCU ⟨⟨hu.le, le_rfl⟩, ⟨ha.1.le, ha.2.le⟩⟩)
-    have hγend : γ (exit x - entry x) = (b x, v k) := by
-      change (H k 0).symm (R.path k 0 x ((exit x - entry x) + entry x)) = _
-      rw [sub_add_cancel, hexit, (H k 0).left_inv]
-      exact (hchart 0 hzero).1 (hCU ⟨⟨hb.1.le, hb.2.le⟩, ⟨hv.le, le_rfl⟩⟩)
-    refine ⟨ha.1, hb.1, sub_nonneg.mpr hee.le,
-      fun t ↦ (γ t).1, fun t ↦ (γ t).2,
-      fun t ↦ -(γ t).1 * A k 0 (γ t), fun t ↦ (γ t).2 * B k 0 (γ t),
-      congrArg Prod.fst hγ0, congrArg Prod.fst hγend,
-      congrArg Prod.snd hγ0, congrArg Prod.snd hγend,
-      fun t ht ↦ (hγ t ht).fst, fun t ht ↦ (hγ t ht).snd, ?_⟩
-    intro t ht
-    have hm := hγmem t ht
-    have hlow := ((hfield 0 hzero).2 (γ t) (hCU (hrect hm))).1
-    have hupp := hupper (γ t) (hrect hm)
-    dsimp only
-    constructor <;> nlinarith [hm.1.1, hm.2.1]
+    exact ⟨ha.1, hb.1, sub_nonneg.mpr hee.le,
+      corner_coordinates (H k 0) hu hv hU hCU (hchart 0 hzero).1 hH0 hHi0
+        (hfield 0 hzero).2 hupper ha hb hentry hexit
+        (hR.2.2.2.2.2.1.mono (Icc_subset_Icc hen.le hef.le)) hmid⟩
   · filter_upwards [hevent] with x hx
     obtain ⟨_, _, hef, _, _, _, hexit, _, _, hout⟩ := hw x hx
     have hR := R.realizes k (0, x) (by rw [hdom k]; exact ⟨hzero, hx⟩)
@@ -306,16 +325,8 @@ theorem separatedPassageNominalFaceData {s : ℕ} {d : HostSourceFamily.Data s} 
         t + exit x ∈ Icc (exit x) (R.flight k 0 x) :=
       ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have hshift : IsIntegralCurveOn path (fun _ ↦ parameterField d T 0)
-        (Icc 0 (R.flight k 0 x - exit x)) := by
-      intro t ht
-      have hm := htime t ht
-      have hd := hpath (t + exit x) ⟨by linarith [hm.1], hm.2⟩
-      simpa only [path, Function.comp_def, id_eq, one_smul] using hd.scomp t
-        ((hasDerivAt_id t).add_const (exit x)).hasDerivWithinAt
-        (fun r hr ↦ by
-          dsimp only [id_eq]
-          have hh := htime r hr
-          exact ⟨by linarith [hh.1], hh.2⟩)
+        (Icc 0 (R.flight k 0 x - exit x)) :=
+      integralCurveOn_shift (hpath.mono (Icc_subset_Icc_left hexpos.le))
     have hc := hevolution k 0 hzero (R.flight k 0 x - exit x) (sub_pos.mpr hef)
       path hshift (fun t ht ↦ Or.inl (hout _ (htime t ht)))
       (R.flight k 0 x - exit x) ⟨(sub_pos.mpr hef).le, le_rfl⟩

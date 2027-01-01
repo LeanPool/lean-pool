@@ -47,7 +47,7 @@ theorem exists_integral_basis (Sg : Submodule K (ι → K)) :
       funext a
       rw [hs', Pi.smul_apply, smul_eq_mul]
     rw [e]
-    exact Submodule.smul_mem _ _ ((Module.finBasis K Sg) j).2
+    exact Submodule.smul_mem _ _ ((Module.finBasis K Sg) j).property
   · intro t ht
     have hli := (Module.finBasis K Sg).linearIndependent
     rw [Fintype.linearIndependent_iff] at hli

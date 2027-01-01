@@ -52,7 +52,7 @@ theorem alternatizeUncurryFin_smulRight_curryLeft_add {n p : ℕ}
         ξ v • α := by
   apply ContinuousAlternatingMap.ext
   intro w
-  simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [add_apply, smul_apply,
     ContinuousAlternatingMap.curryLeft_apply_apply, Matrix.vecCons,
     ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     ContinuousLinearMap.smulRight_apply]
@@ -217,6 +217,65 @@ private theorem sum_fderiv_complex_map_apply {n : ℕ}
   simp only [hjets, map_add, Finset.sum_add_distrib, sum_apply, ContinuousLinearMap.comp_apply]
   abel
 
+private theorem alternatingForms_finiteDimensional (n p : ℕ) :
+    FiniteDimensional ℂ (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) := by
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let L : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) →ₗ[ℂ]
+      ((Fin p → Fin n) → ℂ) :=
+    { toFun := fun a i ↦ a (fun k ↦ b (i k))
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun _ _ ↦ rfl }
+  refine FiniteDimensional.of_injective L ?_
+  intro a c h
+  have heq : a.toAlternatingMap = c.toAlternatingMap := by
+    apply b.ext_alternating
+    intro i hi
+    exact congrFun h i
+  ext v
+  exact congrArg (fun f : EuclideanSpace ℝ (Fin n) [⋀^Fin p]→ₗ[ℝ] ℂ ↦ f v) heq
+
+private def alternatingFormCoordinateChange {n p R : ℕ}
+    (e : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin R))
+    (L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℂ (Fin R) →L[ℂ] EuclideanSpace ℂ (Fin R) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun a ↦ e ((e.symm a).compContinuousLinearMap L)
+      map_add' := by
+        intro a b
+        rw [e.symm.map_add, ← e.map_add]
+        apply congrArg e
+        ext v
+        rfl
+      map_smul' := by
+        intro c a
+        rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
+        apply congrArg e
+        ext v
+        rfl }
+
+private theorem contDiff_alternatingFormCoordinateChange {n p R : ℕ}
+    (e : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin R)) :
+    ContDiff ℝ ∞ (alternatingFormCoordinateChange e) := by
+  let V := EuclideanSpace ℝ (Fin n)
+  let W := V [⋀^Fin p]→L[ℝ] ℂ
+  let C := alternatingFormCoordinateChange e
+  let B (L : V →L[ℝ] V) : W →L[ℝ] W :=
+    ContinuousAlternatingMap.compContinuousLinearMapCLM L
+  have hB : ContDiff ℝ ∞ B := contDiff_iff_contDiffAt.mpr fun L ↦
+    (ContinuousAlternatingMap.analyticAt_compContinuousLinearMapCLM L).contDiffAt
+  -- Complex linear maps are smooth exactly when their real coordinate columns are.
+  let e₀ := EuclideanSpace.equiv (Fin R) ℂ
+  let cols := (e₀.arrowCongr (ContinuousLinearEquiv.refl ℂ
+    (EuclideanSpace ℂ (Fin R)))).trans (ContinuousLinearEquiv.piRing (Fin R))
+  have hc : ContDiff ℝ ∞ (fun L ↦ cols (C L)) := by
+    apply contDiff_pi.mpr
+    intro i
+    exact (e.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp
+      (hB.clm_apply contDiff_const)
+  convert (cols.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp hc using 1
+  funext L
+  exact (cols.symm_apply_apply (C L)).symm
+
 /-- The actual form bundle admits native finite coordinates retaining sections and metric. -/
 theorem exists_smoothDifferentialForm_bundleModel (p : ℕ) :
   ∃ (R : ℕ) (Z : VectorBundleCore ℂ M (EuclideanSpace ℂ (Fin R))
@@ -242,65 +301,18 @@ theorem exists_smoothDifferentialForm_bundleModel (p : ℕ) :
       ∀ x a b, metric.pairing x a b =
         differentialFormInner g p x (e.symm a) (e.symm b) := by
   classical
-  have hfinite (p : ℕ) : FiniteDimensional ℂ
-      (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) := by
-    let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-    let L : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) →ₗ[ℂ]
-        ((Fin p → Fin n) → ℂ) :=
-      { toFun := fun a i ↦ a (fun k ↦ b (i k))
-        map_add' := fun _ _ ↦ rfl
-        map_smul' := fun _ _ ↦ rfl }
-    refine FiniteDimensional.of_injective L ?_
-    intro a c h
-    have heq : a.toAlternatingMap = c.toAlternatingMap := by
-      apply b.ext_alternating
-      intro i hi
-      exact congrFun h i
-    ext v
-    exact congrArg (fun f : EuclideanSpace ℝ (Fin n) [⋀^Fin p]→ₗ[ℝ] ℂ ↦ f v) heq
   classical
   let V := EuclideanSpace ℝ (Fin n)
   let I₀ := 𝓘(ℝ, V)
   let W := V [⋀^Fin p]→L[ℝ] ℂ
-  let : FiniteDimensional ℂ W := hfinite p
+  let : FiniteDimensional ℂ W := alternatingForms_finiteDimensional n p
   let R := Module.finrank ℂ W
   let e : W ≃L[ℂ] EuclideanSpace ℂ (Fin R) :=
     (Module.finBasis ℂ W).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin R) ℂ).symm
   let T := tangentBundleCore I₀ M
-  let C (L : V →L[ℝ] V) : (EuclideanSpace ℂ (Fin R)) →L[ℂ]
-      EuclideanSpace ℂ (Fin R) :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun a ↦ e ((e.symm a).compContinuousLinearMap L)
-        map_add' := by
-          intro a b
-          rw [e.symm.map_add, ← e.map_add]
-          apply congrArg e
-          ext v
-          rfl
-        map_smul' := by
-          intro c a
-          rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
-          apply congrArg e
-          ext v
-          rfl }
-  have hCsmooth : ContDiff ℝ ∞ C := by
-    let B (L : V →L[ℝ] V) : W →L[ℝ] W :=
-      ContinuousAlternatingMap.compContinuousLinearMapCLM L
-    have hB : ContDiff ℝ ∞ B := contDiff_iff_contDiffAt.mpr fun L ↦
-      (ContinuousAlternatingMap.analyticAt_compContinuousLinearMapCLM L).contDiffAt
-    -- Complex linear maps are smooth exactly when their real coordinate columns are.
-    let e₀ := EuclideanSpace.equiv (Fin R) ℂ
-    let cols := (e₀.arrowCongr (ContinuousLinearEquiv.refl ℂ
-      (EuclideanSpace ℂ (Fin R)))).trans (ContinuousLinearEquiv.piRing (Fin R))
-    have hc : ContDiff ℝ ∞ (fun L ↦ cols (C L)) := by
-      apply contDiff_pi.mpr
-      intro i
-      exact (e.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp
-        (hB.clm_apply contDiff_const)
-    convert (cols.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp hc using 1
-    funext L
-    exact (cols.symm_apply_apply (C L)).symm
+  let C := alternatingFormCoordinateChange e
+  have hCsmooth := contDiff_alternatingFormCoordinateChange e
   let Z : VectorBundleCore ℂ M (EuclideanSpace ℂ (Fin R)) (atlas V M) :=
     { baseSet := T.baseSet
       isOpen_baseSet := T.isOpen_baseSet
@@ -516,13 +528,13 @@ private theorem exists_coordinateDifferentialOperator_of_fderiv_comp {n r q : �
     have hinner :=
       ((ContinuousLinearMap.compL ℂ S W W' (K a)).restrictScalars ℝ).contDiff
         |>.comp_contDiffOn hDa
-    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn hB).clm_apply hinner
   have hC₁ (a : Fin n) : ContDiffOn ℝ ∞ (C₁ a) O := by
     have hinner :=
       ((ContinuousLinearMap.compL ℂ S W W' (K a)).restrictScalars ℝ).contDiff
         |>.comp_contDiffOn hA
-    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn hB).clm_apply hinner
   let Q : CoordinateDifferentialOperator n r q 1 U :=
     { coefficient := Fin.cases (fun _ ↦ C₀)
@@ -1011,6 +1023,26 @@ private theorem exists_nonzero_value_of_covector {X : Type*}
   intro w
   exact not_ne_iff.mp (fun hw ↦ h ⟨w, hw⟩)
 
+private theorem exteriorWedgeLinearMap_zero_eq_zero {n : ℕ}
+    {ξ₀ : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ} (hξ : ξ₀ ≠ 0)
+    {α : EuclideanSpace ℝ (Fin n) [⋀^Fin 0]→L[ℝ] ℂ}
+    (hwedge : exteriorWedgeLinearMap 0 ξ₀ α = 0) : α = 0 := by
+  let X := EuclideanSpace ℝ (Fin n)
+  obtain ⟨w, hw⟩ := exists_nonzero_value_of_covector ξ₀ hξ
+  have heval := congrArg (fun β : X [⋀^Fin 1]→L[ℝ] ℂ ↦ β (fun _ ↦ w)) hwedge
+  change (ContinuousAlternatingMap.alternatizeUncurryFin (ξ₀.smulRight α))
+    (fun _ ↦ w) = 0 at heval
+  rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply] at heval
+  change (∑ i : Fin 1, (-1 : ℤ) ^ i.val •
+    (ξ₀ w • α (i.removeNth (fun _ : Fin 1 ↦ w)))) = 0 at heval
+  rw [Fin.sum_univ_one] at heval
+  simp only [Fin.val_zero, pow_zero, one_smul] at heval
+  apply ContinuousAlternatingMap.ext
+  intro v
+  have heq : (0 : Fin 1).removeNth (fun _ ↦ w) = v := Subsingleton.elim _ _
+  rw [heq] at heval
+  exact (smul_eq_zero.mp heval).resolve_left hw
+
 section
 
 variable {r : ℕ} (E : VectorBundleCore ℂ M (EuclideanSpace ℂ (Fin r))
@@ -1200,7 +1232,6 @@ theorem exists_smoothFormHodgeLaplacian_parametrix (degree : ℕ) :
       (a : (core 0).Fiber x) (ha : (P 0).principalSymbol x ξ a = 0) : a = 0 := by
     let X := EuclideanSpace ℝ (Fin n)
     let ξ₀ : X →L[ℝ] ℝ := ξ
-    obtain ⟨w, hw⟩ := exists_nonzero_value_of_covector ξ₀ hξ
     let α := (coordinates 0).symm a
     have hwedge : wedge 0 ξ₀ α = 0 := by
       apply (coordinates 1).injective
@@ -1208,21 +1239,9 @@ theorem exists_smoothFormHodgeLaplacian_parametrix (degree : ℕ) :
       rw [hsymbol] at ha
       change Complex.I • coordinates 1 (wedge 0 ξ₀ α) = 0 at ha
       exact (smul_eq_zero.mp ha).resolve_left Complex.I_ne_zero
-    have heval := congrArg (fun β : X [⋀^Fin 1]→L[ℝ] ℂ ↦ β (fun _ ↦ w)) hwedge
-    change (ContinuousAlternatingMap.alternatizeUncurryFin (ξ₀.smulRight α))
-      (fun _ ↦ w) = 0 at heval
-    rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply] at heval
-    change (∑ i : Fin 1, (-1 : ℤ) ^ i.val •
-      (ξ₀ w • α (i.removeNth (fun _ : Fin 1 ↦ w)))) = 0 at heval
-    rw [Fin.sum_univ_one] at heval
-    simp only [Fin.val_zero, pow_zero, one_smul] at heval
     apply (coordinates 0).symm.injective
-    refine (show α = 0 from ?_).trans ((coordinates 0).symm.map_zero).symm
-    apply ContinuousAlternatingMap.ext
-    intro v
-    have heq : (0 : Fin 1).removeNth (fun _ ↦ w) = v := Subsingleton.elim _ _
-    rw [heq] at heval
-    exact (smul_eq_zero.mp heval).resolve_left hw
+    exact (exteriorWedgeLinearMap_zero_eq_zero hξ hwedge).trans
+      ((coordinates 0).symm.map_zero).symm
   have hSymbolAdjoint (p : ℕ) :=
     @DifferentialOperator.principalSymbol_metricFormalAdjoint_pairing
       n (rank p) (rank (p + 1)) M _ _

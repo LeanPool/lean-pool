@@ -27,11 +27,11 @@ open scoped ComplexConjugate
 
 theorem integrable_timeZeroBesselCovariance {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (u v : TimeZeroSource)
-    (hff : ∀ x y, u.1.1 x ≠ 0 → v.1.1 y ≠ 0 → d ≤ ‖x - y‖)
-    (hgg : ∀ x y, u.2.1 x ≠ 0 → v.2.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hff : ∀ x y, u.1.val x ≠ 0 → v.1.val y ≠ 0 → d ≤ ‖x - y‖)
+    (hgg : ∀ x y, u.2.val x ≠ 0 → v.2.val y ≠ 0 → d ≤ ‖x - y‖) :
     Integrable (fun xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.1 xy.1 * v.1.1 xy.2 +
-      spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.1 xy.1 * v.2.1 xy.2)
+      spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.val xy.1 * v.1.val xy.2 +
+      spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.val xy.1 * v.2.val xy.2)
       (volume.prod volume) := by
   have hf := (integrable_spatialFieldKernel_pairing hm hd u.1 v.1 hff).re
   have hg := (integrable_spatialMomentumKernel_pairing hm hd u.2 v.2 hgg).re
@@ -42,22 +42,22 @@ theorem integrable_timeZeroBesselCovariance {m d : ℝ} (hm : 0 < m) (hd : 0 < d
 
 theorem timeZeroFourierCovariance_eq_bessel_kernel {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (u v : TimeZeroSource)
-    (hff : ∀ x y, u.1.1 x ≠ 0 → v.1.1 y ≠ 0 → d ≤ ‖x - y‖)
-    (hgg : ∀ x y, u.2.1 x ≠ 0 → v.2.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hff : ∀ x y, u.1.val x ≠ 0 → v.1.val y ≠ 0 → d ≤ ‖x - y‖)
+    (hgg : ∀ x y, u.2.val x ≠ 0 → v.2.val y ≠ 0 → d ≤ ‖x - y‖) :
     timeZeroFourierCovariance m u v =
-      ∫ xy, spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.1 xy.1 * v.1.1 xy.2 +
-        spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.1 xy.1 * v.2.1 xy.2
+      ∫ xy, spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.val xy.1 * v.1.val xy.2 +
+        spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.val xy.1 * v.2.val xy.2
         ∂volume.prod volume := by
   have hf := spatialFourier_field_covariance_real_kernel hm hd u.1 v.1 hff
   have hg := spatialFourier_momentum_covariance_real_kernel hm hd u.2 v.2 hgg
   have hfi : Integrable (fun xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.1 xy.1 * v.1.1 xy.2)
+      spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.val xy.1 * v.1.val xy.2)
       (volume.prod volume) := by
     simpa only [RCLike.re_eq_complex_re, ← Complex.ofReal_mul,
       Complex.ofReal_re, Pi.add_apply] using
       (integrable_spatialFieldKernel_pairing hm hd u.1 v.1 hff).re
   have hgi : Integrable (fun xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.1 xy.1 * v.2.1 xy.2)
+      spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.val xy.1 * v.2.val xy.2)
       (volume.prod volume) := by
     simpa only [RCLike.re_eq_complex_re, ← Complex.ofReal_mul,
       Complex.ofReal_re, Pi.add_apply] using
@@ -81,11 +81,11 @@ theorem timeZeroFourierCovariance_eq_bessel_kernel {m d : ℝ} (hm : 0 < m) (hd 
 
 theorem timeZeroOneParticleInner_re_eq_bessel_kernel {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (u v : TimeZeroSource)
-    (hff : ∀ x y, u.1.1 x ≠ 0 → v.1.1 y ≠ 0 → d ≤ ‖x - y‖)
-    (hgg : ∀ x y, u.2.1 x ≠ 0 → v.2.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hff : ∀ x y, u.1.val x ≠ 0 → v.1.val y ≠ 0 → d ≤ ‖x - y‖)
+    (hgg : ∀ x y, u.2.val x ≠ 0 → v.2.val y ≠ 0 → d ≤ ‖x - y‖) :
     (timeZeroOneParticleInner m u v).re =
-      ∫ xy, spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.1 xy.1 * v.1.1 xy.2 +
-        spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.1 xy.1 * v.2.1 xy.2
+      ∫ xy, spatialFieldBesselKernel m (xy.1 - xy.2) * u.1.val xy.1 * v.1.val xy.2 +
+        spatialMomentumBesselKernel m (xy.1 - xy.2) * u.2.val xy.1 * v.2.val xy.2
         ∂volume.prod volume := by
   rw [timeZeroGram_identity hm]
   simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.div_ofNat_re,

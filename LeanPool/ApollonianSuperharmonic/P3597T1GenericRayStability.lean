@@ -232,6 +232,17 @@ private theorem hcriterion (n : Nat) (p : P3381T1PolygonBoundary n) (d : Real ×
   have hh := hitCriterion y (p.vertex i) (p.vertex (i + 1)) d hD
   simpa [H, T, U, det, Prod.fst_sub, Prod.snd_sub, div_eq_mul_inv] using hh
 
+private theorem ray_displacement_det_eq_zero
+    (x d p : Real × Real) (t : Real) (h : x + t • d = p) :
+    d.1 * (p - x).2 - d.2 * (p - x).1 = 0 := by
+  have h₁ := congrArg Prod.fst h
+  have h₂ := congrArg Prod.snd h
+  change x.1 + t * d.1 = p.1 at h₁
+  change x.2 + t * d.2 = p.2 at h₂
+  change d.1 * (p.2 - x.2) - d.2 * (p.1 - x.1) = 0
+  rw [show p.1 - x.1 = t * d.1 by linarith, show p.2 - x.2 = t * d.2 by linarith]
+  ring
+
 private theorem hVi (n : Nat) (p : P3381T1PolygonBoundary n) (x : Real × Real) (d : Real ×
     Real) (hx : x ∉ P3544T1BoundaryCarrier p) (hg : ∀ i, d.1 * (p.vertex i - x).2 - d.2 *
     (p.vertex i - x).1 ≠ 0) (hs : ∀ i, d.1 * (p.vertex (i + 1) - p.vertex i).2 - d.2 * (p.vertex
@@ -279,20 +290,7 @@ private theorem hVi (n : Nat) (p : P3381T1PolygonBoundary n) (x : Real × Real) 
     intro hu
     have hpoint : x + T i x • d = p.vertex i := by
       simpa [hu] using hparams'
-    have h1 : (p.vertex i - x).1 = T i x * d.1 := by
-      have hh := congrArg Prod.fst hpoint
-      dsimp [smul_eq_mul] at hh
-      change (p.vertex i).1 - x.1 = T i x * d.1
-      linarith
-    have h2 : (p.vertex i - x).2 = T i x * d.2 := by
-      have hh := congrArg Prod.snd hpoint
-      dsimp [smul_eq_mul] at hh
-      change (p.vertex i).2 - x.2 = T i x * d.2
-      linarith
-    have hz : d.1 * (p.vertex i - x).2 - d.2 * (p.vertex i - x).1 = 0 := by
-      rw [h1, h2]
-      ring
-    exact (hg i) hz
+    exact hg i (ray_displacement_det_eq_zero x d _ _ hpoint)
   have hU1 : U i x ≠ 1 := by
     intro hu
     have hpoint : x + T i x • d = p.vertex (i + 1) := by
@@ -300,21 +298,7 @@ private theorem hVi (n : Nat) (p : P3381T1PolygonBoundary n) (x : Real × Real) 
         x + T i x • d = p.vertex i + U i x •
             (p.vertex (i + 1) - p.vertex i) := hparams'
         _ = p.vertex (i + 1) := by simp [hu, sub_eq_add_neg, add_comm]
-    have h1 : (p.vertex (i + 1) - x).1 = T i x * d.1 := by
-      have hh := congrArg Prod.fst hpoint
-      dsimp [smul_eq_mul] at hh
-      change (p.vertex (i + 1)).1 - x.1 = T i x * d.1
-      linarith
-    have h2 : (p.vertex (i + 1) - x).2 = T i x * d.2 := by
-      have hh := congrArg Prod.snd hpoint
-      dsimp [smul_eq_mul] at hh
-      change (p.vertex (i + 1)).2 - x.2 = T i x * d.2
-      linarith
-    have hz : d.1 * (p.vertex (i + 1) - x).2 -
-        d.2 * (p.vertex (i + 1) - x).1 = 0 := by
-      rw [h1, h2]
-      ring
-    exact (hg (i + 1)) hz
+    exact hg (i + 1) (ray_displacement_det_eq_zero x d _ _ hpoint)
   have hT0 : 0 < U i x ∧ U i x < 1 → T i x ≠ 0 := by
     rintro ⟨hu0, hu1⟩ ht
     have hpoint : x = p.vertex i + U i x •

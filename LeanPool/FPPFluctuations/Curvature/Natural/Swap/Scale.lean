@@ -42,7 +42,7 @@ open scoped NNReal ENNReal Topology BigOperators
 open CurvatureVariance FPPLattice
 
 private theorem swap_scaleR_abs (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (s t : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (s t : ℝ) :
     scaleR μ s (|t|) = scaleR μ s t := by
   rcases le_total 0 t with ht | ht
   · rw [abs_of_nonneg ht]

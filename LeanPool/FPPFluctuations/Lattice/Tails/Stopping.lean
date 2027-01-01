@@ -210,7 +210,7 @@ theorem exists_apertureBlockChart_width_bounds (μ : PtNorm 1) (t₀ d r : ℝ)
     ∃ B s₀ : ℝ, 0 < B ∧ 1 ≤ s₀ ∧ ∀ (s t : ℝ) (hs : 0 < s), s₀ ≤ s →
       |t - t₀| ≤ s ^ (-(1 : ℝ) / 3) →
         let c := apertureBlockChart s t hs
-        c.Q ≤ μ.1 (pt2 0 1) * c.width μ ∧ c.width μ ≤ B * s ^ ((2 : ℝ) / 3) := by
+        c.Q ≤ μ.val (pt2 0 1) * c.width μ ∧ c.width μ ≤ B * s ^ ((2 : ℝ) / 3) := by
   let B := max 5 (1 + 1 / Real.sqrt d)
   have hB : 0 < B := (by norm_num : (0 : ℝ) < 5).trans_le (le_max_left _ _)
   have hdB : 1 < d * B ^ 2 := by
@@ -263,7 +263,7 @@ theorem exists_apertureBlockChart_width_bounds (μ : PtNorm 1) (t₀ d r : ℝ)
     rw [hroot, hQ] at hh
     have hlarge := mul_lt_mul_of_pos_right hdB (Real.rpow_pos_of_pos hs (-(2 : ℝ) / 3))
     exact (not_lt_of_ge (h.trans hh)) (by simpa only [one_mul] using hlarge)
-  change c.Q ≤ μ.1 (pt2 0 1) * c.width μ ∧ c.width μ ≤ B * s ^ ((2 : ℝ) / 3)
+  change c.Q ≤ μ.val (pt2 0 1) * c.width μ ∧ c.width μ ≤ B * s ^ ((2 : ℝ) / 3)
   constructor
   · have hh := (div_le_iff₀ c.length_pos).1 hL
     simpa only [ApertureChart.width, mul_assoc, mul_comm (c.widthSlope μ) c.length] using hh
@@ -416,17 +416,17 @@ private theorem apBlock_shape_small (c : ApertureChart) (μ : PtNorm 1) {b R Y :
 
 private theorem apBlock_b_bound (c : ApertureChart) (μ : PtNorm 1) {b : ℝ}
     (hb : |b - c.secant μ| * c.width μ ≤ c.Q) :
-    |b| ≤ 2 * μ.1 (pt2 0 1) := by
+    |b| ≤ 2 * μ.val (pt2 0 1) := by
   let u := c.widthSlope μ
   have hu : 0 < u := (symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)).1
   have he : secondDiff μ c.slope u = c.Q / c.length :=
     (symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)).2
-  have hq : c.Q ≤ μ.1 (pt2 0 1) * c.width μ := by
+  have hq : c.Q ≤ μ.val (pt2 0 1) * c.width μ := by
     have hh := secondDiff_le_mul_abs μ c.slope u
     rw [he, abs_of_pos hu, div_le_iff₀ c.length_pos] at hh
-    change c.Q ≤ μ.1 (pt2 0 1) * (c.length * u)
+    change c.Q ≤ μ.val (pt2 0 1) * (c.length * u)
     linarith only [hh]
-  have hp : |c.secant μ| ≤ μ.1 (pt2 0 1) := by
+  have hp : |c.secant μ| ≤ μ.val (pt2 0 1) := by
     have hh := abs_slopeCost_sub_le μ (c.slope + u) (c.slope - u)
     change |(slopeCost μ (c.slope + u) - slopeCost μ (c.slope - u)) / (2 * u)| ≤ _
     rw [abs_div, abs_of_pos (by positivity : 0 < 2 * u), div_le_iff₀ (by positivity : 0 < 2 * u)]
@@ -445,14 +445,14 @@ private theorem apBlock_edge_residual (μ : PtNorm 1) (c : ApertureChart)
     let N := (d.1 : ℝ)
     let j := (d.2 0 : ℝ)
     N * slopeCost μ (j / N) - scLinear μ c.slope b d ≤
-      2 * θ * l * c.Q + 9 * μ.1 (pt2 0 1) := by
+      2 * θ * l * c.Q + 9 * μ.val (pt2 0 1) := by
   dsimp only
   let N := (d.1 : ℝ)
   let j := (d.2 0 : ℝ)
   let R := N / c.length
   let E := j - c.slope * N - c.width μ * Y
   let t := c.slope + c.width μ * Y / N
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   obtain ⟨hlo, _, hY, hE, _⟩ := hfit
   have hN : 0 < N := by linarith only [hlo, hl]
@@ -612,7 +612,7 @@ theorem exists_measure_apertureBlock_connector_le
               C * c.Q * v < (passageTime ω o (if back then o - q else o + q) : ℝ) -
                 scLinear μ c.slope b q} ≤ ENNReal.ofReal (Real.exp (-v)) := by
   let D := A * (2 ^ ((1 : ℝ) / 3) + 2 ^ ((8 : ℝ) / 15) * (13 + B / 2) ^ ((3 : ℝ) / 5))
-  let K := D + 9 * μ.1 (pt2 0 1)
+  let K := D + 9 * μ.val (pt2 0 1)
   have hD : 0 < D := by dsimp [D]; positivity
   have hK : 0 < K := by dsimp [K]; positivity
   obtain ⟨C, hC, hsum⟩ := scCell_sum_thresholds (ρ := (1 : ℝ) / 3) (by norm_num) hK
@@ -688,7 +688,7 @@ theorem exists_measure_apertureBlock_connector_le
       rwa [← mul_div_assoc, mul_div_cancel_left₀ _ hv₀.ne'] at hh
     refine (measure_mono ?_).trans hprob
     intro ω hω
-    have hpt : μ.1 (point (u + d) - point u) = (N : ℝ) * slopeCost μ ((y : ℝ) / N) := by
+    have hpt : μ.val (point (u + d) - point u) = (N : ℝ) * slopeCost μ ((y : ℝ) / N) := by
       rw [← point_sub, hxy, norm_point_vtx_eq_mul_slopeCost μ N hN₁ y]
     rw [hpt]
     change budget j < apBlockCost μ c.slope b o back ω p q at hω
@@ -698,12 +698,12 @@ theorem exists_measure_apertureBlock_connector_le
       rw [apBlock_passage_eq]
     rw [hp] at hω
     have hbudget' : A * apertureQ t₀ N ((y : ℝ) / N) v' +
-        (2 * θ * l * c.Q + 9 * μ.1 (pt2 0 1)) ≤ budget j := by
+        (2 * θ * l * c.Q + 9 * μ.val (pt2 0 1)) ≤ budget j := by
       have hterm : A * apertureQ t₀ N ((y : ℝ) / N) v' ≤ D * S ^ ((1 : ℝ) / 3) * v' := by
         convert mul_le_mul_of_nonneg_left hthreshold hA.le using 1
         dsimp only [D]
         ring
-      have hround : 9 * μ.1 (pt2 0 1) ≤ 9 * μ.1 (pt2 0 1) * (S ^ ((1 : ℝ) / 3) * v') :=
+      have hround : 9 * μ.val (pt2 0 1) ≤ 9 * μ.val (pt2 0 1) * (S ^ ((1 : ℝ) / 3) * v') :=
         le_mul_of_one_le_right (by positivity) (one_le_mul_of_one_le_of_one_le hS' hv')
       have hbase : 2 * θ * l * c.Q ≤ 2 * θ * l * (v * c.Q) :=
         mul_le_mul_of_nonneg_left (le_mul_of_one_le_left c.Q_pos.le hv)
@@ -711,7 +711,7 @@ theorem exists_measure_apertureBlock_connector_le
       have hmain := mul_le_mul_of_nonneg_left hv'' (show 0 ≤ K * S ^ ((1 : ℝ) / 3) by positivity)
       calc
         _ ≤ D * S ^ ((1 : ℝ) / 3) * v' + (2 * θ * l * (v * c.Q) +
-            9 * μ.1 (pt2 0 1) * (S ^ ((1 : ℝ) / 3) * v')) :=
+            9 * μ.val (pt2 0 1) * (S ^ ((1 : ℝ) / 3) * v')) :=
           add_le_add hterm (add_le_add hbase hround)
         _ = 2 * θ * l * (v * c.Q) + K * S ^ ((1 : ℝ) / 3) * v' := by dsimp only [K]; ring
         _ ≤ 2 * θ * l * (v * c.Q) + K * S ^ ((1 : ℝ) / 3) * (v * scCellTail v v') :=
@@ -821,7 +821,7 @@ theorem exists_apertureBlock_chart_conditions (μ : PtNorm 1) (t₀ R B : ℝ)
     ∃ s₀ : ℝ, 1000 ≤ s₀ ∧ ∀ (c : ApertureChart), s₀ ≤ c.length →
       c.Q = c.length ^ ((1 : ℝ) / 3) →
       |c.slope - t₀| ≤ c.length ^ (-(1 : ℝ) / 3) →
-      c.Q ≤ μ.1 (pt2 0 1) * c.width μ →
+      c.Q ≤ μ.val (pt2 0 1) * c.width μ →
       c.width μ / c.length ≤ B * c.length ^ (-(1 : ℝ) / 3) →
       |c.slope| ≤ 3 / 2 ∧ 1 / c.length ≤ 1 / 1000 ∧
       (1 + |c.slope|) / c.width μ ≤ 1 / 1000 ∧
@@ -829,12 +829,12 @@ theorem exists_apertureBlock_chart_conditions (μ : PtNorm 1) (t₀ R B : ℝ)
       40 * (R + 3) * (c.width μ / c.length) ≤ 1 / 2 ∧
       1000 * (R + 3) * (|c.secant μ| * c.width μ / c.Q + 1) ≤
         c.length * slopeCost μ c.slope / c.Q := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let g := slopeCost μ t₀
   have hL : 0 ≤ L := apply_nonneg _ _
   have hg : 0 < g := by
     refine lt_of_le_of_ne (apply_nonneg _ _) fun h => ?_
-    have he := congrArg (fun p : Pt 1 => p.fst) (μ.2 _ h.symm)
+    have he := congrArg (fun p : Pt 1 => p.fst) (μ.property _ h.symm)
     exact one_ne_zero he
   let K := 1 + 80 * (R + 3) * B + 3000 * L + 2 * L / g +
     2000 * (R + 3) * (L * B + 1) / g

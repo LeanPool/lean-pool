@@ -27,7 +27,7 @@ deriving Repr, Inhabited
 
 
 /-
-In order to recieve a value to a given key, we need a
+In order to receive a value to a given key, we need a
 function that searches for key in map.
 If the given key is found in map, return corresponding value.
 If the key is not found in the map, return the default value.

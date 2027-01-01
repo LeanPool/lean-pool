@@ -35,8 +35,8 @@ theorem normalizedTranslate_continuousOn {K : Set (S → ℝ)} (z : S)
     Continuous (fun f : K => normalizedTranslate z f.val) := by
   apply continuous_pi
   intro x
-  exact ((continuous_apply (z * x)).comp continuous_subtype_val).div
-    ((continuous_apply z).comp continuous_subtype_val) (fun f => hz f.val f.property)
+  exact ((continuous_apply (z * x)).comp continuous_subtypeVal).div
+    ((continuous_apply z).comp continuous_subtypeVal) (fun f => hz f.val f.property)
 
 /-- Functions satisfying a fixed multiplicative scaling relation at one semiring element. -/
 def frozenConstraint (z : S) (c : ℝ) : Set (S → ℝ) :=
@@ -181,9 +181,9 @@ theorem exists_multiplicative_of_invariant_states {K : Set (S → ℝ)}
     change IsClosed {f : K | ∀ x, f.val (z.val * x) = f.val z.val * f.val x}
     simp only [ofPred_forall]
     exact isClosed_iInter fun x =>
-      isClosed_eq ((continuous_apply (z.val * x)).comp continuous_subtype_val)
-        (((continuous_apply z.val).comp continuous_subtype_val).mul
-          ((continuous_apply x).comp continuous_subtype_val))
+      isClosed_eq ((continuous_apply (z.val * x)).comp continuous_subtypeVal)
+        (((continuous_apply z.val).comp continuous_subtypeVal).mul
+          ((continuous_apply x).comp continuous_subtypeVal))
   have hFfinite (t : Finset {z : S // z ≠ 0}) : (⋂ z ∈ t, F z).Nonempty := by
     obtain ⟨C, hCK, hCne, _, _, _, hCt⟩ := exists_finite_multiplicative_slice
       hKcompact hKconvex hKne hKnorm hKnonzero hKmap t

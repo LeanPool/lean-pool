@@ -300,7 +300,7 @@ private lemma log_order_limit {F E : ℝ → ℂ} (hc : ContinuousOn F (Ioi 1))
     refine ((cg.continuousAt.tendsto.comp t).mul he.cexp).congr' ?_
     filter_upwards [self_mem_nhdsWithin, u.eventually hg] with s (hs : 1 < s) hgs
     dsimp [G]
-    rw [exp_add, h s hs, hgs, smul_eq_mul, exp_int_mul,
+    rw [exp_add, h s hs, hgs, smul_eq_mul, exp_intCast_mul,
       ← ofReal_exp, Real.exp_log (sub_pos.mpr hs), ofReal_sub, ofReal_one, zpow_neg]
     have nzs : ((s : ℂ) - 1) ^ m ≠ 0 := zpow_ne_zero _ (by exact_mod_cast (sub_pos.mpr hs).ne')
     field_simp

@@ -218,7 +218,7 @@ theorem exists_height_bound_S (S : Finset UpperHalfPlane) :
   · set M := S.sup' h_ne (fun s : ℍ => (s : ℂ).im) with hM_def
     have hM_pos : 0 < M := by
       obtain ⟨s, hs⟩ := h_ne
-      calc (0 : ℝ) < (s : ℂ).im := s.2
+      calc (0 : ℝ) < (s : ℂ).im := s.coe_im_pos
         _ ≤ M := Finset.le_sup' (fun s : ℍ => (↑s : ℂ).im) hs
     refine ⟨max 2 (M + 1), lt_of_lt_of_le ?_ (le_max_left _ _),
         lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2) (le_max_left _ _), ?_⟩
@@ -255,11 +255,11 @@ lemma sArcOfS_im_pos (S : Finset UpperHalfPlane) (s : ℂ) (hs : s ∈ sArcOfS S
   simp only [sArcOfS, Finset.mem_union, Finset.mem_image,
     Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton] at hs
   rcases hs with ⟨⟨p, ⟨_, _⟩, rfl⟩ | ⟨p, ⟨_, hp_norm⟩, rfl⟩⟩ | hs
-  · exact p.2
+  · exact p.coe_im_pos
   · have hz_ne : (↑p : ℂ) ≠ 0 := by intro h; simp [h] at hp_norm
     rw [show -(1 : ℂ) / (↑p : ℂ) = (-(↑p : ℂ))⁻¹ from by field_simp, Complex.inv_im]
     simp only [neg_im, neg_neg]
-    exact div_pos p.2 (Complex.normSq_pos.mpr (neg_ne_zero.mpr hz_ne))
+    exact div_pos p.coe_im_pos (Complex.normSq_pos.mpr (neg_ne_zero.mpr hz_ne))
   · rcases hs with rfl | rfl
     · change (0 : ℝ) < (-1/2 + (Real.sqrt 3 / 2) * I : ℂ).im
       simp only [add_im, neg_im, one_im, div_im, mul_im, I_re, I_im]; norm_num
@@ -270,7 +270,8 @@ omit f hf in
 /-- All elements of `sVertOfS S` have positive imaginary part. -/
 lemma sVertOfS_im_pos (S : Finset UpperHalfPlane) (s : ℂ) (hs : s ∈ sVertOfS S) : 0 < s.im := by
   simp only [sVertOfS, Finset.mem_union, Finset.mem_image] at hs
-  obtain ((⟨p, _, rfl⟩ | ⟨p, _, rfl⟩) | ⟨p, _, rfl⟩) | ⟨p, _, rfl⟩ := hs <;> simpa using p.2
+  obtain ((⟨p, _, rfl⟩ | ⟨p, _, rfl⟩) | ⟨p, _, rfl⟩) | ⟨p, _, rfl⟩ := hs <;>
+    simpa using p.coe_im_pos
 
 omit f hf in
 private lemma sVertOfS_re_bound (S : Finset UpperHalfPlane) (s : ℂ)
@@ -296,7 +297,7 @@ private lemma im_gt_sqrt3_half_of_re_half_and_norm_gt_one (p : ℍ)
   have h_im_sq' : (Real.sqrt 3 / 2) ^ 2 < (↑p : ℂ).im ^ 2 := by
     rw [div_pow, Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]; linarith only [h_nsq, h_re_sq]
   have h_sqrt_ineq := Real.sqrt_lt_sqrt (sq_nonneg (Real.sqrt 3 / 2)) h_im_sq'
-  have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.2.le
+  have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.coe_im_pos.le
   rw [Real.sqrt_sq (by positivity : (0 : ℝ) ≤ Real.sqrt 3 / 2), this] at h_sqrt_ineq
   exact h_sqrt_ineq
 
@@ -331,11 +332,11 @@ private lemma im_ge_sqrt3_half_of_re_half_and_norm_eq_one (p : ℍ)
     rw [div_pow, Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]; linarith
   rcases eq_or_lt_of_le h_im_sq' with h_eq | h_lt
   · have h_sqrt_eq := congr_arg Real.sqrt h_eq
-    have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.2.le
+    have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.coe_im_pos.le
     rw [Real.sqrt_sq (by positivity : (0 : ℝ) ≤ Real.sqrt 3 / 2), this] at h_sqrt_eq
     exact h_sqrt_eq ▸ le_refl _
   · have h_sqrt_ineq := Real.sqrt_lt_sqrt (sq_nonneg (Real.sqrt 3 / 2)) h_lt
-    have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.2.le
+    have : Real.sqrt ((↑p : ℂ).im ^ 2) = (↑p : ℂ).im := Real.sqrt_sq p.coe_im_pos.le
     rw [Real.sqrt_sq (by positivity : (0 : ℝ) ≤ Real.sqrt 3 / 2), this] at h_sqrt_ineq
     exact le_of_lt h_sqrt_ineq
 

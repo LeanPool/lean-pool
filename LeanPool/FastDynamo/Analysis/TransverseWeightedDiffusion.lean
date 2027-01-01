@@ -209,7 +209,7 @@ theorem transverseTrigDerivative_fourierPartial
   ext q
   by_cases hqn : q = n
   · subst q
-    rw [Finsupp.smul_apply, Finsupp.smul_apply, Finsupp.single_eq_same,
+    rw [smul_apply, smul_apply, Finsupp.single_eq_same,
       Finsupp.single_eq_same]
     simp only [smul_eq_mul]
     ring

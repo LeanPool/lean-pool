@@ -200,7 +200,7 @@ theorem disjoint_of_ancestrallyIndependent {S T : Finset (GObs Γ t)}
 /-- On an injectable set the vertex determines the copied observation, so the party read is
 an injective selection of coordinates. -/
 theorem injectable_vertex_injective {S : Finset (GObs Γ t)} (hS : GInjectable S) :
-    Function.Injective (fun o : S => o.1.1) := by
+    Function.Injective (fun o : S => o.val.1) := by
   obtain ⟨ι, hι⟩ := hS
   have key : ∀ o ∈ S, o = copyObs ι o.1 := by
     intro o ho
@@ -210,7 +210,7 @@ theorem injectable_vertex_injective {S : Finset (GObs Γ t)} (hS : GInjectable S
   intro o p hop
   simp only at hop
   apply Subtype.ext
-  rw [key o.1 o.2, key p.1 p.2, hop]
+  rw [key o.val o.property, key p.val p.property, hop]
 
 /-- The copied observation that diagonal row `r` reads at vertex `v`. -/
 def diagObs (Γ : PairGraph) (t : ℕ) (p : Σ _ : Fin t, Γ.V) : GObs Γ t := ⟨p.2, fun _ => p.1⟩
@@ -355,8 +355,8 @@ theorem flip_ancestralProducts (η : ℝ) (Δ : GAssign Γ t → ℝ) (P : GTarg
       by_contra hne
       have hdisj := disjoint_of_ancestrallyIndependent (hai m m' hne)
       rw [Finset.disjoint_left] at hdisj
-      have ho' : (o : GObs Γ t) ∈ S m' := by rw [hEq]; exact o'.2
-      exact hdisj o.2 ho'
+      have ho' : (o : GObs Γ t) ∈ S m' := by rw [hEq]; exact o'.property
+      exact hdisj o.property ho'
     subst hm
     simp only [Sigma.mk.injEq, heq_eq_eq, true_and]
     exact Subtype.ext hEq

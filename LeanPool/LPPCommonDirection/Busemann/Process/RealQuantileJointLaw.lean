@@ -139,7 +139,7 @@ theorem real_rightmost_quantile_joint_law
           {γ : ℕ → Lattice | pathSoutheastLE γ ρ} :=
         measurableSet_pathSoutheastLE.preimage
           (measurable_id.prodMk measurable_const)
-      exact hPath.preimage measurable_subtype_coe
+      exact hPath.preimage measurable_subtypeVal
     have hCutMass (ρ : ℕ → Lattice)
         (hρ : IsLocallyRightmostGeodesic ω u ρ) :
         (volume : Measure unitInterval)
@@ -168,7 +168,7 @@ theorem real_rightmost_quantile_joint_law
       intro S hS
       obtain ⟨ρ, hρ, rfl⟩ := hS
       rw [Measure.map_apply hf (hCutMeas ρ),
-        comap_subtype_coe_apply hG]
+        comap_subtypeVal_apply hG]
       have hImage : (fun γ : G => γ.val) ''
           {γ : G | pathSoutheastLE γ.val ρ} =
           G ∩ {γ : ℕ → Lattice | pathSoutheastLE γ ρ} := by
@@ -186,13 +186,13 @@ theorem real_rightmost_quantile_joint_law
       apply MeasureTheory.ext_of_generate_finite C
         (geodesic_lower_cuts_generate_borel ω u) hPi hCutEq
       rw [Measure.map_apply hf MeasurableSet.univ,
-        comap_subtype_coe_apply hG]
+        comap_subtypeVal_apply hG]
       simpa only [Set.preimage_univ, Set.image_univ, Subtype.range_coe,
         measure_univ] using hκG.symm
     have hPush := congrArg
       (fun τ : Measure G => τ.map (fun γ : G => γ.val)) hSubEq
-    rw [Measure.map_map measurable_subtype_coe hf,
-      map_comap_subtype_coe hG,
+    rw [Measure.map_map measurable_subtypeVal hf,
+      map_comap_subtypeVal hG,
       Measure.restrict_eq_self_of_ae_mem hκGae] at hPush
     simpa only [Function.comp_def, f] using hPush
   intro u

@@ -168,18 +168,19 @@ lemma blockDiagPart_eq x : blockDiagPart ε x = (2⁻¹ : ℂ) • (x + signMatr
 
 lemma blockDiagPart_mem x : blockDiagPart ε x ∈ blockDiagAlg ε := by simp_all [blockDiagPart]
 
-lemma U.inv_mat : g.1.1⁻¹ =
+lemma U.inv_mat : g.val.val⁻¹ =
   signMatrix ε * gᴴ * signMatrix ε := by simp [← coe_inv IsHermInvolution.mul_self]
 
-lemma maxCompactU.coe_inv (k : maxCompactU ε) : k.1.1.1⁻¹ = kᴴ :=
-  inv_eq_left_inv (U_one_mem_unitaryGroup ⟨_, k.2⟩).1
+lemma maxCompactU.coe_inv (k : maxCompactU ε) : k.val.val.val⁻¹ = kᴴ :=
+  inv_eq_left_inv (U_one_mem_unitaryGroup ⟨_, k.property⟩).1
 
 lemma mem_maxCompactU {g} : g ∈ maxCompactU ε ↔ ↑g ∈ blockDiagAlg ε := mem_U.trans (by
   revert g; simp [mem_U, ↓mem_blockDiagAlg_iff_commute]; grind [signMatrix_mul_self,
     mul_eq_one_comm, commute_iff_eq])
 
 lemma fderiv_eq_on_blockDiagAlg {Φ} {D : _ →L[ℂ] ℂ} (d : HasFDerivAt Φ D 1) (φ : _ →ₗ[ℂ] _) (h :
-  ∀ Y, (∀ t : ℝ, expU (t • Y) ∈ maxCompactU ε) → deriv (Φ <| exp <| · • Y.1) (0 : ℝ) = φ Y.1) (m :
+  ∀ Y, (∀ t : ℝ, expU (t • Y) ∈ maxCompactU ε) → deriv (Φ <| exp <| · • Y.val) (0 : ℝ) =
+  φ Y.val) (m :
   x ∈ blockDiagAlg ε) : D x = φ x := eq_unitaryLiePart_add_I_smul ε x ▸ by simp (disch := simp_all
   [unitaryLiePart, signMatrix, inv_diagonal, comm]) [fun Y m ↦ h Y (mem_maxCompactU.2 <|
   mem_blockDiagAlg_iff_commute.2 <| (mem_blockDiagAlg_iff_commute.1 m).smul_right · |>.exp_right) ▸
@@ -197,7 +198,7 @@ noncomputable abbrev diagTorusK t :=
     by_cases h : i = j
     · subst j
       simpa only [Matrix.diagonal_apply_eq, Function.comp_apply] using!
-        (continuous_subtype_val.comp (continuous_apply i) :
+        (continuous_subtypeVal.comp (continuous_apply i) :
           Continuous fun t : n → Circle ↦ (t i : ℂ))
     · simpa only [Matrix.diagonal_apply_ne _ h] using
         (continuous_const : Continuous fun _ : n → Circle ↦ (0 : ℂ))
@@ -226,15 +227,16 @@ attribute [local simp] IsAccretive mul_add add_mul mul_assoc
 
 /-- Polar decomposition: every g in U(diag ε) is kz with k in K = U(diag ε)∩U(n) and z in U(diag
 ε) positive definite and the exponential of an element of the Lie algebra. -/
-lemma exists_polar : ∃ (k : maxCompactU ε), ∃ z, z.1.1.PosDef ∧ g = k * z ∧ z ∈ Set.range expU := by
-  have e := CFC.exp_log (gᴴ * g.1.1) ⟨star_mul_self_nonneg _, by simp⟩
+lemma exists_polar : ∃ (k : maxCompactU ε), ∃ z, z.val.val.PosDef ∧ g = k * z ∧
+    z ∈ Set.range expU := by
+  have e := CFC.exp_log (gᴴ * g.val.val) ⟨star_mul_self_nonneg _, by simp⟩
   have h := congr(signMatrix ε * CFC.log ((signMatrix ε)⁻¹ * $e⁻¹ * signMatrix ε))
-  let z : USign ε := expU ((⅟2 : ℝ) • ⟨CFC.log (gᴴ * g.1.1), by
+  let z : USign ε := expU ((⅟2 : ℝ) • ⟨CFC.log (gᴴ * g.val.val), by
     rw [← Matrix.exp_neg, ← Matrix.exp_conj', CFC.log_exp _ _] at h <;> simp_all [unitaryLie,
       inv_eq_left_inv mul_self, star, IsSelfAdjoint, ← conjTranspose_nonsing_inv, isHermitian.eq,
       inv_mat] <;> grind [signMatrix_mul_self, add_neg_cancel, =_ star_eq_conjTranspose]⟩)
-  have p := (z.1.isStrictlyPositive_of_le (by cfc_tac)).posDef
-  exact ⟨⟨g * z⁻¹, mem_U.2 (by simp [p.inv.1.eq, show g.1.1ᴴ = z * z * g⁻¹ by
+  have p := (z.val.isStrictlyPositive_of_le (by cfc_tac)).posDef
+  exact ⟨⟨g * z⁻¹, mem_U.2 (by simp [p.inv.1.eq, show g.val.valᴴ = z * z * g⁻¹ by
     simp [z, e, ← Matrix.exp_add_of_commute, -invOf_eq_inv]])⟩, z, by aesop⟩
 
 omit [Fintype n] in
@@ -251,7 +253,7 @@ lemma _root_.Matrix.IsAccretive.setOf_mem_nhds [Finite n] : z.IsAccretive →
   have nonzero (p : n → Prop) [DecidablePred p] : principalMinor z p ≠ 0 := by
     have minor : (z.submatrix (Subtype.val : Subtype p → n) Subtype.val).IsAccretive :=
       hz.submatrix Subtype.val_injective
-    simpa only [principalMinor, toSquareBlockProp, Matrix.toBlock] using! minor.det_ne_zero
+    simpa only [principalMinor, Matrix.toBlock] using! minor.det_ne_zero
   refine finprod_ne_zero fun _ ↦ div_ne_zero (nonzero _) ?_
   split <;> simp [hz.det_ne_zero]
 
@@ -266,11 +268,13 @@ lemma _root_.Matrix.IsAccretive.det_ne_zero_and_inv_mul (h : (k⁻¹ * z).IsAccr
 @[simp] lemma isAccretive_blockDiagPart_inv_mul : (blockDiagPart ε g).det ≠ 0 ∧
   ((blockDiagPart ε g)⁻¹ * g).IsAccretive := (PosDef.isAccretive (by
   simpa [blockDiagPart_eq, isHermitian.eq, congr($(inv_mat g)ᴴ)] using (PosDef.one.add_posSemidef
-  g.1.1⁻¹.posSemidef_self_mul_conjTranspose).smul (one_half_pos (α := ℂ)))).det_ne_zero_and_inv_mul
+  g.val.val⁻¹.posSemidef_self_mul_conjTranspose).smul (one_half_pos (α :=
+  ℂ)))).det_ne_zero_and_inv_mul
 
 lemma exists_expU_eq_maxCompactU {n} [Fintype n] {ε : n → _} (k : maxCompactU ε) :
-  ∃ X, expU X = k.1 ∧ ↑X ∈ blockDiagAlg ε := have u := U_one_mem_unitaryGroup ⟨_, k.2⟩; have m :=
-      (mem_maxCompactU.1 k.2 _ rfl).symm
+  ∃ X, expU X = k.val ∧ ↑X ∈ blockDiagAlg ε := have u := U_one_mem_unitaryGroup ⟨_, k.property⟩;
+      have m :=
+      (mem_maxCompactU.1 k.property _ rfl).symm
     have c := Commute.cfc m ((isStarNormal_of_mem_unitary u).commute_star_left m) (arg · * I)
     ⟨⟨_, by simp [unitaryLie, ← star_eq_conjTranspose, ← cfc_star, cfc_neg, c.eq]⟩, by
       ext; rw [val_expU_coe, ← CFC.complex_exp_eq_normedSpace_exp,

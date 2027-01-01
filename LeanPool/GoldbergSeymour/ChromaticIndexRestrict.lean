@@ -27,9 +27,9 @@ theorem ChromaticIndexRestrict {V E : Type*} [Finite V] [Fintype E]
   let _ := Fintype.ofFinite V
   obtain ⟨φ, hproper, hfull⟩ := (ChromaticIndexSpec G).1
   apply (ChromaticIndexSpec (RestrictEdges G F)).2 (ChromaticIndex G)
-  refine ⟨(fun e => φ e.1), ProperColoringRestricts G F φ hproper, ?_⟩
+  refine ⟨(fun e => φ e.val), ProperColoringRestricts G F φ hproper, ?_⟩
   intro e
-  exact hfull e.1
+  exact hfull e.val
 
 end GoldbergSeymour
 

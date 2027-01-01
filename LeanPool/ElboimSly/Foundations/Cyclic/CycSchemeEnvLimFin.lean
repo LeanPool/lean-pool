@@ -46,24 +46,24 @@ theorem limEntry_of_const {Θ : Type*} {ρ : ℕ → Θ → CycRec I d} (junk : 
   refine Prod.ext ?_ (Subtype.ext (CPath.ext' ?_ (funext fun t => ?_)))
   · change (stageEntry ρ junk k 0 ϑ).data = e0.data
     rw [← stageEntry_data hext junk ϑ hk J, hJ J le_rfl]
-  · change (hchain.limPath hgood').len = e0.2.1.len
+  · change (hchain.limPath hgood').len = e0.2.val.len
     rw [CPath.IsChain.limPath_len]
     refine le_antisymm (iSup_le fun j => ?_) ?_
     · have : (stagePath ρ junk k ϑ j).len ≤ (stagePath ρ junk k ϑ (max j J)).len :=
         hchain.len_mono (le_max_left j J)
-      have h2 : stagePath ρ junk k ϑ (max j J) = e0.2.1 := by
-        change (stageEntry ρ junk k (max j J) ϑ).2.1 = _
+      have h2 : stagePath ρ junk k ϑ (max j J) = e0.2.val := by
+        change (stageEntry ρ junk k (max j J) ϑ).2.val = _
         rw [hJ _ (le_max_right _ _)]
       rw [h2] at this
       exact this
     · refine le_iSup_of_le J ?_
-      change _ ≤ (stageEntry ρ junk k J ϑ).2.1.len
+      change _ ≤ (stageEntry ρ junk k J ϑ).2.val.len
       rw [hJ J le_rfl]
-  · change (hchain.limPath hgood').fn t = e0.2.1.fn t
+  · change (hchain.limPath hgood').fn t = e0.2.val.fn t
     rw [CPath.IsChain.limPath_fn]
     obtain ⟨J', hJ'⟩ := hchain.limFn_spec hgood' t
     rw [hJ' (max J J') (le_max_right _ _) t le_rfl]
-    change (stageEntry ρ junk k (max J J') ϑ).2.1.fn t = _
+    change (stageEntry ρ junk k (max J J') ϑ).2.val.fn t = _
     rw [hJ _ (le_max_left _ _)]
 
 omit [Countable I] [MeasurableSingletonClass I] [Fact (0 < β)] in

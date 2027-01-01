@@ -738,7 +738,7 @@ noncomputable def diamondFanCenterRealization (a : ℝ) (ha0 : -2 < a) (ha1 : a 
 
 @[simp] theorem diamondFanCenterRealization_baryEval (a : ℝ) (ha0 : -2 < a) (ha1 : a < 2) :
     (diamondFanMesh a ha0 ha1).toPlaneComplex.baryEval
-        (diamondFanCenterRealization a ha0 ha1).1 = planePoint 0 a := by
+        (diamondFanCenterRealization a ha0 ha1).val = planePoint 0 a := by
   change (∑ v : Fin 5, Pi.single 4 1 v • diamondFanPosition a v) = planePoint 0 a
   simp only [Fin.isValue, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
     Finset.mem_univ,
@@ -786,7 +786,7 @@ theorem diamondFanSupportHomeomorph_center (a b : ℝ)
           ⟨planePoint 0 a, by
             rw [diamondFanMesh_support a ha0 ha1, diamondPatch_eq_inDiamond]
             simp [InDiamond]
-            constructor <;> linarith⟩).1) from
+            constructor <;> linarith⟩).val) from
     TriangleMesh.coe_repositionHomeomorph_apply _ _ _ _ _ _]
   have hinv :
       ((diamondFanMesh a ha0 ha1).toPlaneComplex.realizationHomeomorph
@@ -835,7 +835,7 @@ theorem diamondFanPatchHomeomorph_fixed_frontier (a b : ℝ)
     ⟨p, (diamondFanMesh a ha0 ha1).toPlaneComplex.isCompact_support.isClosed.frontier_subset hp⟩
   let x : GeometricRealization (Fin 5)
       (diamondFanMesh a ha0 ha1).toPlaneComplex.cells := e.symm z
-  let weights : Fin 5 → ℝ := x.1
+  let weights : Fin 5 → ℝ := x.val
   have hxstd : weights ∈ stdSimplex ℝ (Fin 5) := by
     simpa only [weights, diamondFanMesh, TriangleMesh.toPlaneComplex] using x.property.1
   have hxeval : (diamondFanMesh a ha0 ha1).toPlaneComplex.baryEval weights = p := by
@@ -863,7 +863,7 @@ theorem diamondFanPatchHomeomorph_fixed_frontier (a b : ℝ)
   have hmove : (diamondFanPatchHomeomorph a b ha0 ha1 hb0 hb1 z : Plane) =
       (diamondFanReposition a b ha0 ha1 hb0 hb1).toPlaneComplex.baryEval
         (((diamondFanMesh a ha0 ha1).toPlaneComplex.realizationHomeomorph
-          (diamondFanMesh a ha0 ha1).toPlaneComplex_isPure2).symm z).1 := by
+          (diamondFanMesh a ha0 ha1).toPlaneComplex_isPure2).symm z).val := by
     exact TriangleMesh.coe_repositionHomeomorph_trans_setCongr_apply
       (diamondFanMesh a ha0 ha1) (diamondFanPosition b)
       (diamondFanPosition_injective hb0 hb1)

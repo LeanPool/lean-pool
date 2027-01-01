@@ -34,12 +34,12 @@ namespace Legacy
 /-- The deliberately conservative project cutoff.  It is not the primorial
 constant from arXiv:2308.07579. -/
 noncomputable def explicitStrongApproximationCutoff : ℕ :=
-  explicitStrongApproximationCutoffData.1
+  explicitStrongApproximationCutoffData.val
 
 theorem explicitStrongApproximationCutoff_eq :
     explicitStrongApproximationCutoff =
       BGS.NumberTheory.explicitDivisorConstant + 1 :=
-  explicitStrongApproximationCutoffData.2
+  explicitStrongApproximationCutoffData.property
 
 private theorem fixedNumeral_pow_thirtyTwo_le_explicitDivisorConstant :
     100522 ^ 32 ≤ BGS.NumberTheory.explicitDivisorConstant := by
@@ -160,11 +160,11 @@ counts of `p - 1` and `p + 1`. -/
 
 /-- The explicit constant bounding the divisor moment in the numerical argument. -/
 def explicitDivisorMomentConstant : ℕ :=
-  explicitDivisorMomentConstantData.1
+  explicitDivisorMomentConstantData.val
 
 theorem explicitDivisorMomentConstant_eq :
     explicitDivisorMomentConstant = 2 ^ 9 * (9 ^ 9) ^ (2 ^ 9) :=
-  explicitDivisorMomentConstantData.2
+  explicitDivisorMomentConstantData.property
 
 theorem explicitDivisorMomentConstant_pos :
     0 < explicitDivisorMomentConstant := by
@@ -180,12 +180,12 @@ theorem explicitDivisorMomentConstant_pos :
 /-- The explicit project cutoff.  It is deliberately different from the
 primorial constant in arXiv:2308.07579. -/
 noncomputable def explicitStrongApproximationCutoff : ℕ :=
-  explicitStrongApproximationCutoffData.1
+  explicitStrongApproximationCutoffData.val
 
 theorem explicitStrongApproximationCutoff_eq :
     explicitStrongApproximationCutoff =
       2 ^ 9 * (48 ^ 3 + 1) ^ 18 * explicitDivisorMomentConstant ^ 8 + 1 :=
-  explicitStrongApproximationCutoffData.2
+  explicitStrongApproximationCutoffData.property
 
 theorem explicitCutoff_gt_one : 1 < explicitStrongApproximationCutoff := by
   rw [explicitStrongApproximationCutoff_eq]

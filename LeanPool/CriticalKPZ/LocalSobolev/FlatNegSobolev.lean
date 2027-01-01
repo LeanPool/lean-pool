@@ -685,14 +685,12 @@ private theorem lintegral_heat_time_weight_le_of_power_envelope
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
 /-- Uniform negative Sobolev moment bound for the centered regularized field. -/
-theorem kpzRegularized_flat_negSobolev_moment_le_of
-    (hVD : Smoothing.PropVDBound) (ϑ : ℝ)
+theorem kpzRegularized_flat_negSobolev_moment_le_of (hVD : Smoothing.PropVDBound) (ϑ : ℝ)
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
     (hHeatStartLogInput : HeatStartLogAt ϑ P Z) (hsym : ShfSymmetriesAt ϑ P Z)
     {t : ℝ} (ht : 0 < t) {a : ℝ} (ha : 0 < a) (χ : TestFn) :
-    ∃ C : ℝ, ∀ δ : ℝ, 0 < δ → δ < t / 2 →
-      ∫⁻ ω, localNegSobolevSq a
+    ∃ C : ℝ, ∀ δ : ℝ, 0 < δ → δ < t / 2 → ∫⁻ ω, localNegSobolevSq a
         (Distribution.ofFun ⊤ (fun x => kpzRegularized P Z t δ 0 x ω) volume ⊤) χ ∂P ≤
           ENNReal.ofReal C := by
   let p : ℝ := max 2 (a⁻¹ + 1)
@@ -721,8 +719,7 @@ theorem kpzRegularized_flat_negSobolev_moment_le_of
     hδ₀ (by linarith) hδ₀ (by linarith) (0 : Plane) y₀ hxy₀
   have hCcov : 0 ≤ Ccov := by
     have henv := CovarianceKernel.covarianceLogEnvelope_pos ((0 : Plane) - y₀)
-    have hupper : covariance (kpzRegularized P Z t δ₀ 0 0)
-        (kpzRegularized P Z t δ₀ 0 y₀) P ≤
+    have hupper : covariance (kpzRegularized P Z t δ₀ 0 0) (kpzRegularized P Z t δ₀ 0 y₀) P ≤
           Ccov * CovarianceKernel.covarianceLogEnvelope ((0 : Plane) - y₀) := by
       simpa [CovarianceKernel.covarianceLogEnvelope] using hcov₀xy.2.2
     by_contra hneg
@@ -730,8 +727,7 @@ theorem kpzRegularized_flat_negSobolev_moment_le_of
     have hprod : Ccov * CovarianceKernel.covarianceLogEnvelope
         ((0 : Plane) - y₀) < 0 := mul_neg_of_neg_of_pos hCneg henv
     linarith [hcov₀xy.2.1]
-  obtain ⟨B, L, A, hB, hL, hA, hpairBase⟩ :=
-    lintegral_testFn_pair_heatEnvelope_le χ hp
+  obtain ⟨B, L, A, hB, hL, hA, hpairBase⟩ := lintegral_testFn_pair_heatEnvelope_le χ hp
   let Cpair : ℝ := Ccov * (L * B)
   have hCpair : 0 ≤ Cpair := by dsimp [Cpair]; positivity
   let w0 : ℝ → ℝ := fun u => u ^ (a - 1) * Real.exp (-u)
@@ -740,8 +736,7 @@ theorem kpzRegularized_flat_negSobolev_moment_le_of
   let K1 : ℝ≥0∞ := ∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (w1 u)
   have hK0top : K0 < ⊤ := lintegral_rpow_exp_neg_finite (by linarith)
   have hK1top : K1 < ⊤ := lintegral_rpow_exp_neg_finite (by linarith)
-  let R : ℝ≥0∞ := ENNReal.ofReal Cpair *
-    (K0 + ENNReal.ofReal A * K1)
+  let R : ℝ≥0∞ := ENNReal.ofReal Cpair * (K0 + ENNReal.ofReal A * K1)
   have hRtop : R < ⊤ := by
     dsimp [R]
     apply ENNReal.mul_lt_top ENNReal.ofReal_lt_top
@@ -857,9 +852,7 @@ theorem kpzRegularized_flat_negSobolev_moment_le_of
       (kpzRegularized_spatial_covariance_integral_le P Yfield Ccov hCcov hcovAE χ
         B L A hB hL hA hpairBase)
   have hMofReal : ENNReal.ofReal M.toReal = M := ENNReal.ofReal_toReal hMtop.ne
-  have houter' :
-      (∫⁻ u : ℝ in Ioi 0,
-        ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
+  have houter' : (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
           (∫ q : Plane × Plane,
             (heatKernel (2 * u) (q.1 - q.2) * (χ q.1 * χ q.2) *
               covariance (Yfield · q.1) (Yfield · q.2) P) ∂volume.prod volume)) ≤ R :=
@@ -879,9 +872,7 @@ theorem kpzRegularized_flat_negSobolev_moment_le_of
       exact hω.restrict
     rw [hdist]
   rw [lintegral_congr_ae hLNSRaw, hYLNS]
-  change G *
-      (∫⁻ u : ℝ in Ioi 0,
-        ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
+  change G * (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
           (∫ q : Plane × Plane,
             (heatKernel (2 * u) (q.1 - q.2) * (χ q.1 * χ q.2) *
               covariance (Yfield · q.1) (Yfield · q.2) P) ∂volume.prod volume)) ≤

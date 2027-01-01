@@ -15,6 +15,7 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import LeanPool.FBLOrderContinuity.BanLat.Operators.Regular
 public import LeanPool.FBLOrderContinuity.BanLat.Operators.RieszKantorovich
 public import Mathlib.Analysis.Convex.Cone.Dual
+public import Mathlib.Analysis.Convex.Cone.Extension
 
 
 
@@ -120,10 +121,22 @@ theorem isLUB_sSup (S : Set (OrderDualSpace X)) (hbdd : BddAbove S)
   rw [dite_eq_left ⟨hne, hbdd⟩]
   exact (OrderBoundedHom.exists_isLUB hne hbdd).choose_spec
 
+/-- If the order dual has a least element, the chosen supremum of the empty set is one. -/
+theorem isBot_sSup_empty (hbot : ∃ φ : OrderDualSpace X, IsBot φ) :
+    IsBot (sSup (∅ : Set (OrderDualSpace X))) := by
+  classical
+  obtain ⟨φ, hφ⟩ := hbot
+  change IsBot (if h : (∅ : Set (OrderDualSpace X)).Nonempty ∧ BddAbove ∅ then
+      (OrderBoundedHom.exists_isLUB h.1 h.2).choose
+    else 0)
+  rw [dite_eq_right (fun h => Set.not_nonempty_empty h.1)]
+  have hφ_nonneg : 0 ≤ φ := (le_add_iff_nonneg_right φ).mp (hφ (φ + φ))
+  exact fun ψ => hφ_nonneg.trans (hφ ψ)
+
 /-- The order dual is conditionally complete. -/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (OrderDualSpace X) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup _ isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup _ isLUB_sSup isBot_sSup_empty
 
 end OrderDualSpace
 
@@ -385,10 +398,21 @@ theorem isLUB_sSup (S : Set (StrongDual ℝ X)) (hbdd : BddAbove S)
       rintro _ ⟨a, ha, rfl⟩
       exact hu ha)
 
+/-- If the strong dual has a least element, the chosen supremum of the empty set is one. -/
+theorem isBot_sSup_empty (hbot : ∃ φ : StrongDual ℝ X, IsBot φ) :
+    IsBot (sSup (∅ : Set (StrongDual ℝ X))) := by
+  obtain ⟨φ, hφ⟩ := hbot
+  have hφ' : IsBot (toOrderDualSpace φ) := fun ψ => hφ (ofOrderDualSpace ψ)
+  intro ψ
+  change sSup (toOrderDualSpace '' (∅ : Set (StrongDual ℝ X)) : Set (OrderDualSpace X)) ≤
+    toOrderDualSpace ψ
+  rw [Set.image_empty]
+  exact OrderDualSpace.isBot_sSup_empty ⟨_, hφ'⟩ _
+
 /-- The strong dual is conditionally complete. -/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (StrongDual ℝ X) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup _ isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup _ isLUB_sSup isBot_sSup_empty
 
 theorem toOrderDualSpace_add (f g : StrongDual ℝ X) :
     toOrderDualSpace (f + g) = toOrderDualSpace f + toOrderDualSpace g := by
@@ -557,6 +581,21 @@ theorem exists_decomposition_apply_add_apply_lt
     exact le_of_not_gt (fun hlt => hno ⟨y, z, hy, hz, hyz, hlt⟩)
   have hε_le_zero : ε ≤ 0 := hglb.2 hlower
   exact (not_lt_of_ge hε_le_zero) hε
+
+/-- Bound the value of a positive functional on a finite supremum by bounding every
+positive decomposition of that functional. -/
+theorem apply_finset_sup_le_of_decompositions {ι : Type*} {s : Finset ι}
+    (hs : s.Nonempty) {ψ : StrongDual ℝ X} (hψ : 0 ≤ ψ) (x : ι → X) {r : ℝ}
+    (bound : ∀ χ : ι → StrongDual ℝ X, (∀ i ∈ s, 0 ≤ χ i) →
+      (∑ i ∈ s, χ i) = ψ → (∑ i ∈ s, χ i (x i)) ≤ r) :
+    ψ (s.sup' hs x) ≤ r := by
+  let e := equivOrderDualSpace (X := X)
+  have hp : 0 ≤ e ψ := hψ
+  apply (OrderBoundedHom.isLUB_apply_finset_sup hs hp x).2
+  rintro _ ⟨θ, hθ, hsum, rfl⟩
+  refine bound (fun i => e.symm (θ i)) hθ ?_
+  rw [← map_sum, hsum]
+  exact e.symm_apply_apply ψ
 
 end BanachLattice
 

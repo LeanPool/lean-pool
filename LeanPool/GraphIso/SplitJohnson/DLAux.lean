@@ -170,7 +170,7 @@ theorem isCoh2On_cohOn (S : Finset (α ⊕ Finset α)) (c₀ : α ⊕ Finset α 
   have e : (fun x y : S => cohOn S c₀ x y) =
       fun x y => wlOn 2 (fun p : Fin 2 → S => c₀ (p 0).val (p 1).val) ![x, y] := by
     funext x y
-    rw [cohOn_apply S c₀ x.2 y.2]
+    rw [cohOn_apply S c₀ x.property y.property]
   rw [e]
   exact isCoherent2_pair (wlOn_isCoherent _)
 

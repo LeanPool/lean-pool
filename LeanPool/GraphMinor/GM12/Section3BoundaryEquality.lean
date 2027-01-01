@@ -38,7 +38,7 @@ theorem interiorPoint_subspace_mem_interior {S : Type*} [TopologicalSpace S]
     x.val ∈ interior C := by
   obtain ⟨U, h, g, hc, _, hg0⟩ := hx.exists_ballChart isOpen_univ (mem_univ x) (R := 1) one_pos
   have hg : ContinuousOn (fun z => (g z).val) (ball (0 : ℂ) 1) :=
-    continuous_subtype_val.comp_continuousOn hc.gc
+    continuous_subtypeVal.comp_continuousOn hc.gc
   have hgi : InjOn (fun z => (g z).val) (ball (0 : ℂ) 1) := by
     intro z hz z' hz' heq
     exact hc.hg.injOn hz hz' (Subtype.ext heq)

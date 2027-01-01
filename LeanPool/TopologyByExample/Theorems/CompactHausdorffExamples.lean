@@ -287,7 +287,7 @@ private theorem isPreconnected_circle_sdiff_singleton (p : Circle) :
     IsPreconnected ((Set.univ : Set Circle) \ {p}) := by
   obtain ⟨θ, rfl⟩ := Circle.exp_surjective p
   let f : Set.Ioo (θ : ℝ) (θ + 2 * Real.pi) → Circle := fun t ↦ Circle.exp t.val
-  have hf_cont : Continuous f := Circle.exp.continuous.comp continuous_subtype_val
+  have hf_cont : Continuous f := Circle.exp.continuous.comp continuous_subtypeVal
   have hf_range : range f = (Set.univ : Set Circle) \ {Circle.exp θ} := by
     ext z
     constructor
@@ -615,7 +615,7 @@ theorem stoneCechRemainder_weightAtMostContinuum : WeightAtMostContinuum StoneCe
   refine ⟨⟨(fun U ↦ Subtype.val ⁻¹' U) '' B, ?_, Cardinal.mk_image_le.trans hBc⟩⟩
   refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
   · rintro _ ⟨U, hUB, rfl⟩
-    exact (hB.isOpen hUB).preimage continuous_subtype_val
+    exact (hB.isOpen hUB).preimage continuous_subtypeVal
   · intro x W hxW hWo
     obtain ⟨V, hVo, rfl⟩ := isOpen_induced_iff.1 hWo
     obtain ⟨U, hUB, hxU, hUV⟩ := hB.isOpen_iff.1 hVo x.val hxW
@@ -856,9 +856,9 @@ theorem concentricCircles_eberleinCompact : EberleinCompactSpace ConcentricCircl
     cases k with
     | inl i =>
       fin_cases i
-      · exact Complex.continuous_re.comp (continuous_subtype_val.comp
+      · exact Complex.continuous_re.comp (continuous_subtypeVal.comp
           AlexandroffDuplicate.continuous_fst)
-      · exact Complex.continuous_im.comp (continuous_subtype_val.comp
+      · exact Complex.continuous_im.comp (continuous_subtypeVal.comp
           AlexandroffDuplicate.continuous_fst)
     | inr q =>
       rw [continuous_iff_continuousAt]
@@ -1113,7 +1113,7 @@ theorem compactUncountableStar_eberleinCompact :
         refine ContinuousAt.congr ?_ hev.symm
         by_cases hrg : toR r = γ
         · simp only [hrg, ite_true]
-          exact (continuous_const.sub (continuous_subtype_val.comp continuous_snd)).continuousAt
+          exact (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).continuousAt
         · simp only [hrg, ite_false]
           exact continuousAt_const
       exact (OnePoint.isOpenEmbedding_coe.continuousAt_iff (x := (r, t))).1 hcomp
@@ -1480,7 +1480,7 @@ theorem uncountablePetalBouquet_eberleinCompact :
         by_cases hαγ : α = γ
         · simp only [hαγ, ite_true]
           have hc : Continuous (fun p : PetalBase ↦ p.snd.val) :=
-            continuous_sigma_iff.2 fun _ ↦ continuous_subtype_val
+            continuous_sigma_iff.2 fun _ ↦ continuous_subtypeVal
           exact hc.continuousAt
         · simp only [hαγ, ite_false]
           exact continuousAt_const

@@ -46,7 +46,7 @@ theorem ringAt_reflect (z : Fin d → ℤ) (u : ℝ) :
 theorem bstep_spec (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) :
     bstepT ν z t < t ∧ (∀ u, bstepT ν z t < u → u < t → ¬ RingAt ν z u) ∧
       SwapRule ν (bstepT ν z t) z (bstepW ν z t) ∧
-      ((∃ e : Edge d, e.1 = s(z, bstepW ν z t) ∧ Rings ν e (bstepT ν z t)) ∨
+      ((∃ e : Edge d, e.val = s(z, bstepW ν z t) ∧ Rings ν e (bstepT ν z t)) ∨
         (bstepT ν z t = t - 1 ∧ bstepW ν z t = z ∧ ∀ u, ¬ RingAt ν z u)) := by
   obtain ⟨h1, h2, h3, h4⟩ := step_spec (good_reflectMeasure hν) z (-t)
   set T := stepT (reflectMeasure β ν) z (-t) with hT

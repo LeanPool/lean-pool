@@ -69,15 +69,29 @@ private theorem add_mul_le_add_mul {x y d e q C : ℝ} (he : e ≤ C) (hq : 0 �
   have h := mul_le_mul_of_nonneg_right he hq
   linarith only [h]
 
+private theorem measureReal_le_good_add_bad {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
+    [IsFiniteMeasure ν] (E U V : Set Ω) :
+    ν.real E ≤ ν.real (E ∩ Uᶜ ∩ Vᶜ) + ν.real U + ν.real V := by
+  have hsub : E ⊆ (E ∩ Uᶜ ∩ Vᶜ) ∪ U ∪ V := by
+    intro ω hω
+    by_cases hu : ω ∈ U
+    · exact Or.inl (Or.inr hu)
+    · by_cases hv : ω ∈ V
+      · exact Or.inr hv
+      · exact Or.inl (Or.inl ⟨⟨hω, hu⟩, hv⟩)
+  have hu1 := measureReal_union_le (μ := ν) ((E ∩ Uᶜ ∩ Vᶜ) ∪ U) V
+  have hu2 := measureReal_union_le (μ := ν) (E ∩ Uᶜ ∩ Vᶜ) U
+  have hmono := measureReal_mono (μ := ν) hsub
+  linarith only [hu1, hu2, hmono]
+
 /-- The finite-`s` change-of-measure inequality from the proof of Lemma 4.2 of the
 differentiability preprint, without the final limit. `α`, `c'` and the good set
 `I` come from part (ii) of Lemma 4.1 with `β = 16^(-1/φ)`; `δ`, `λ`, `R` are as
 in the paper. The
 hypothesis `_htop` identifies `Gtop` as the top-indicator shape at `ξ`; the
 finite inequality itself uses only `Gtop < 1`. -/
-theorem tilt_change_of_measure_le
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] (a : ℝ) (G0 dl dr Gtop : ℝ)
-    (_htop : Tendsto (fun m : ℕ => (∫ ω : Environment, lastPassage (fun z =>
+theorem tilt_change_of_measure_le (μ : Measure ℝ) [IsProbabilityMeasure μ] (a : ℝ) (G0 dl dr Gtop
+    : ℝ) (_htop : Tendsto (fun m : ℕ => (∫ ω : Environment, lastPassage (fun z =>
       if (ω z : EReal) = sSup ((fun t : ℝ => (t : EReal)) '' μ.support) then (1 : ℝ) else 0)
         0 (⌊(m : ℝ) * a⌋₊, ⌊(m : ℝ) * (1 - a)⌋₊) ∂environmentLaw μ) / (m : ℝ))
       atTop (𝓝 Gtop))
@@ -99,34 +113,26 @@ theorem tilt_change_of_measure_le
           (Int.ceil (a * (k : ℝ) - 8 * s)) (Int.floor (a * (k : ℝ) + 8 * s))).image
             (fun i => (i, k - i)))
         δ < 1 →
-        (environmentLaw μ).real {ω : Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧
-            ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-              (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) ∧
-              G0 * (n : ℝ) - K * s < pathWeight ω q} ≤
-          (environmentLaw μ).real {ω : Environment |
-            ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path u (i.val, n - i.val),
-              (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧
-                (q.2.vertex j).1 + (q.2.vertex j).2 ≤ (n : ℤ) ∧
+        (environmentLaw μ).real {ω : Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1
+          + e.2 = n ∧ ∃ q : Path u e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2
+          : ℝ)| ≤ 8 * s) ∧ G0 * (n : ℝ) - K * s < pathWeight ω q} ≤ (environmentLaw μ).real {ω :
+          Environment | ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path u (i.val, n - i.val), (∀ j, 0
+          ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧ (q.2.vertex j).1 + (q.2.vertex j).2 ≤ (n : ℤ) ∧
                 |(1 - a) * ((q.2.vertex j).1 : ℝ) - a * ((q.2.vertex j).2 : ℝ)| ≤ 8 * s) ∧
-              φ * (n : ℝ) < ((@Finset.filter Lattice
-                (fun z => ω z ∈ (I ∪ {t : ℝ | (t : EReal) = M})ᶜ)
-                (Classical.decPred _) q.2.collectedSites).card : ℝ)} +
-          (environmentLaw μ).real {ω : Environment | ∃ u : Lattice,
-            ∃ q : Σ i : Fin (n + 1), Path u (i.val, n - i.val),
-              (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧
-                (q.2.vertex j).1 + (q.2.vertex j).2 ≤ (n : ℤ) ∧
+              φ * (n : ℝ) < ((@Finset.filter Lattice (fun z => ω z ∈ (I ∪ {t : ℝ | (t : EReal) =
+                M})ᶜ) (Classical.decPred _) q.2.collectedSites).card : ℝ)} +
+          (environmentLaw μ).real {ω : Environment | ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path
+            u (i.val, n - i.val), (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧ (q.2.vertex j).1
+            + (q.2.vertex j).2 ≤ (n : ℤ) ∧
                 |(1 - a) * ((q.2.vertex j).1 : ℝ) - a * ((q.2.vertex j).2 : ℝ)| ≤ 8 * s) ∧
               (1 - 2 * φ) * (n : ℝ) < ((q.2.collectedSites.filter
                 (fun z => (ω z : EReal) = M)).card : ℝ)} +
-          Real.exp ((3 / 2 : ℝ) * δ ^ 2 * R.card) *
-            Real.sqrt ((environmentLaw μ).real {ω : Environment | ∃ u : Lattice,
-              u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-                (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) ∧
-                G0 * (((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) +
-                    ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) +
-                  dr * ((1 - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) -
-                    a * ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) -
-                  pathWeight ω q < -s}) +
+          Real.exp ((3 / 2 : ℝ) * δ ^ 2 * R.card) * Real.sqrt ((environmentLaw μ).real {ω :
+            Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u
+            e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) ∧ G0 *
+            (((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) + ((q.vertex (Fin.last (e.1 + e.2)) -
+            u).2 : ℝ)) + dr * ((1 - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) - a *
+            ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) - pathWeight ω q < -s}) +
           4 / lam := by
   intro M K φ η
   have hφ : 0 < φ := by
@@ -162,77 +168,53 @@ theorem tilt_change_of_measure_le
     rw [h3]
     linarith only [h1, h2]
   -- The four events and the good part `E° = E ∩ U ∩ V`.
-  set Ev : Set Environment := {ω : Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧
-      ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-        (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) ∧
-        G0 * (n : ℝ) - K * s < pathWeight ω q}
+  set Ev : Set Environment := {ω : Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 +
+      e.2 = n ∧ ∃ q : Path u e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)|
+      ≤ 8 * s) ∧ G0 * (n : ℝ) - K * s < pathWeight ω q}
   set A : Set ℝ := (I ∪ {t : ℝ | (t : EReal) = M})ᶜ
-  set Ub : Set Environment := {ω : Environment |
-      ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path u (i.val, n - i.val),
-        (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧
-          (q.2.vertex j).1 + (q.2.vertex j).2 ≤ (n : ℤ) ∧
+  set Ub : Set Environment := {ω : Environment | ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path u
+      (i.val, n - i.val), (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧ (q.2.vertex j).1 +
+      (q.2.vertex j).2 ≤ (n : ℤ) ∧
           |(1 - a) * ((q.2.vertex j).1 : ℝ) - a * ((q.2.vertex j).2 : ℝ)| ≤ 8 * s) ∧
         φ * (n : ℝ) < ((@Finset.filter Lattice (fun z => ω z ∈ A)
           (Classical.decPred _) q.2.collectedSites).card : ℝ)}
-  set Vb : Set Environment := {ω : Environment | ∃ u : Lattice,
-      ∃ q : Σ i : Fin (n + 1), Path u (i.val, n - i.val),
-        (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧
-          (q.2.vertex j).1 + (q.2.vertex j).2 ≤ (n : ℤ) ∧
+  set Vb : Set Environment := {ω : Environment | ∃ u : Lattice, ∃ q : Σ i : Fin (n + 1), Path u
+      (i.val, n - i.val), (∀ j, 0 ≤ (q.2.vertex j).1 + (q.2.vertex j).2 ∧ (q.2.vertex j).1 +
+      (q.2.vertex j).2 ≤ (n : ℤ) ∧
           |(1 - a) * ((q.2.vertex j).1 : ℝ) - a * ((q.2.vertex j).2 : ℝ)| ≤ 8 * s) ∧
         (1 - 2 * φ) * (n : ℝ) < ((q.2.collectedSites.filter
           (fun z => (ω z : EReal) = M)).card : ℝ)}
-  set Fe : Set Environment := {ω : Environment | ∃ u : Lattice,
-      u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-        (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) ∧
-        G0 * (((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) +
-            ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) +
-          dr * ((1 - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) -
-            a * ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) -
-          pathWeight ω q < -s}
-  have hAmeas : MeasurableSet A :=
-    (hImeas.union ((measurableSet_singleton M).preimage
+  set Fe : Set Environment := {ω : Environment | ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 +
+      e.2 = n ∧ ∃ q : Path u e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)|
+      ≤ 8 * s) ∧ G0 * (((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) + ((q.vertex (Fin.last (e.1 +
+      e.2)) - u).2 : ℝ)) + dr * ((1 - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) - a *
+      ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) - pathWeight ω q < -s}
+  have hAmeas : MeasurableSet A := (hImeas.union ((measurableSet_singleton M).preimage
       continuous_coe_real_ereal.measurable)).compl
-  have hEv : MeasurableSet Ev := measurableSet_level_zero_path_event n
-    (fun _ _ q => ∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s)
-    (fun _ _ q ω => G0 * (n : ℝ) - K * s < pathWeight ω q)
-    (fun _ _ q => measurableSet_lt measurable_const (measurable_pathWeight q))
+  have hEv : MeasurableSet Ev := measurableSet_level_zero_path_event n (fun _ _ q => ∀ i, |(1 - a)
+    * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) (fun _ _ q ω => G0 * (n : ℝ) - K *
+    s < pathWeight ω q) (fun _ _ q => measurableSet_lt measurable_const (measurable_pathWeight q))
   have hUb : MeasurableSet Ub := measurableSet_exists_closed_strip_bad_sites A hAmeas a s φ n
   have hVb : MeasurableSet Vb := measurableSet_closed_strip_top_sites μ a s φ n
-  have hFe : MeasurableSet Fe := measurableSet_level_zero_path_event n
-    (fun _ _ q => ∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s)
-    (fun u e q ω => G0 * (((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) +
-            ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) +
-          dr * ((1 - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) -
-            a * ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) -
-          pathWeight ω q < -s)
-    (fun _ _ q => measurableSet_lt (measurable_const.sub (measurable_pathWeight q))
-      measurable_const)
+  have hFe : MeasurableSet Fe := measurableSet_level_zero_path_event n (fun _ _ q => ∀ i, |(1 - a)
+    * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ 8 * s) (fun u e q ω => G0 * (((q.vertex
+    (Fin.last (e.1 + e.2)) - u).1 : ℝ) + ((q.vertex (Fin.last (e.1 + e.2)) - u).2 : ℝ)) + dr * ((1
+    - a) * ((q.vertex (Fin.last (e.1 + e.2)) - u).1 : ℝ) - a * ((q.vertex (Fin.last (e.1 + e.2)) -
+    u).2 : ℝ)) - pathWeight ω q < -s) (fun _ _ q => measurableSet_lt (measurable_const.sub
+    (measurable_pathWeight q)) measurable_const)
   set E0 : Set Environment := Ev ∩ Ubᶜ ∩ Vbᶜ
   have hE0 : MeasurableSet E0 := (hEv.inter hUb.compl).inter hVb.compl
   -- Split the event: `P(E) ≤ P(E°) + P(Uᶜ) + P(Vᶜ)`.
   have hsplit : (environmentLaw μ).real Ev ≤
-      (environmentLaw μ).real E0 + (environmentLaw μ).real Ub +
-        (environmentLaw μ).real Vb := by
-    have hsub : Ev ⊆ E0 ∪ Ub ∪ Vb := by
-      intro ω hω
-      by_cases hu : ω ∈ Ub
-      · exact Or.inl (Or.inr hu)
-      · by_cases hv : ω ∈ Vb
-        · exact Or.inr hv
-        · exact Or.inl (Or.inl ⟨⟨hω, hu⟩, hv⟩)
-    have hu1 := measureReal_union_le (μ := environmentLaw μ) (E0 ∪ Ub) Vb
-    have hu2 := measureReal_union_le (μ := environmentLaw μ) E0 Ub
-    have hmono := measureReal_mono (μ := environmentLaw μ) hsub
-    linarith only [hu1, hu2, hmono]
+      (environmentLaw μ).real E0 + (environmentLaw μ).real Ub + (environmentLaw μ).real Vb :=
+    measureReal_le_good_add_bad (environmentLaw μ) Ev Ub Vb
   -- Fiber by fiber: on `E°` the boost fails with
   -- conditional probability at most `4/λ`.
-  have hfiber : ∀ w ∈ E0,
-      ((environmentLaw μ).prod (Measure.infinitePi (fun _ : Lattice =>
+  have hfiber : ∀ w ∈ E0, ((environmentLaw μ).prod (Measure.infinitePi (fun _ : Lattice =>
         ENNReal.ofReal (1 - δ) • Measure.dirac false +
           ENNReal.ofReal δ • Measure.dirac true))).real
-        {r : Environment × (Lattice → Bool) | ((w, r.1), r.2) ∈
-          {p : (Environment × Environment) × (Lattice → Bool) |
-            (fun v => if v ∈ R ∧ p.2 v = true then max (p.1.1 v) (p.1.2 v)
+        {r : Environment × (Lattice → Bool) | ((w, r.1), r.2) ∈ {p : (Environment × Environment) ×
+          (Lattice → Bool) | (fun v => if v ∈ R ∧ p.2 v = true then max (p.1.1 v) (p.1.2 v)
               else p.1.1 v) ∉ Fe}} ≤ 4 / lam := by
     rintro w ⟨⟨hwE, hwU⟩, hwV⟩
     obtain ⟨u, hu, ⟨e1, e2⟩, he, q, hstrip, hweight⟩ := hwE
@@ -277,9 +259,8 @@ theorem tilt_change_of_measure_le
     have hmeanS : (K + 16 * |dr| + 1) * s ≤ c' * ((S.card : ℝ) * δ * α / 2) / 2 := by
       rw [hScard]
       exact hmean
-    have hb := tilt_fixed_witness_boost_failure_le μ hδ hα1 hc' a s G0 dr K n R S w
-      q hu he hstrip hweight hSq hSR hSne (fun v hv => (hSI' v hv).2.1)
-      (fun v hv => (hSI' v hv).2.2) hmeanS
+    have hb := tilt_fixed_witness_boost_failure_le μ hδ hα1 hc' a s G0 dr K n R S w q hu he hstrip
+      hweight hSq hSR hSne (fun v hv => (hSI' v hv).2.1) (fun v hv => (hSI' v hv).2.2) hmeanS
     rw [hScard] at hb
     exact hb
   -- Split under the joint law, then change measure.
@@ -305,11 +286,9 @@ theorem tilt_change_of_measure_le
     · exact Or.inr ⟨hp, h⟩
   have : IsProbabilityMeasure (((environmentLaw μ).prod (environmentLaw μ)).prod
       (Measure.infinitePi (fun _ : Lattice =>
-        ENNReal.ofReal (1 - δ) • Measure.dirac false +
-          ENNReal.ofReal δ • Measure.dirac true))) :=
+        ENNReal.ofReal (1 - δ) • Measure.dirac false + ENNReal.ofReal δ • Measure.dirac true))) :=
     maximum_modification_joint_is_probability μ hδI
-  have hE0bound : (environmentLaw μ).real E0 ≤
-      Real.exp ((3 / 2 : ℝ) * δ ^ 2 * R.card) *
+  have hE0bound : (environmentLaw μ).real E0 ≤ Real.exp ((3 / 2 : ℝ) * δ ^ 2 * R.card) *
         Real.sqrt ((environmentLaw μ).real Fe) + 4 / lam := by
     rw [← hE0joint]
     exact (measureReal_mono hcover).trans ((measureReal_union_le _ _).trans

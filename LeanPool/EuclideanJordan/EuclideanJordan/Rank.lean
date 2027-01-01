@@ -92,7 +92,7 @@ theorem isPrimitive_iff_of_idem {c : J} (hc : c * c = c) (hc0 : c ≠ 0) :
     IsPrimitive c ↔ ∀ d : ↥(peirceOneSub hc), d * d = d → d = 0 ∨ d = 1 := by
   constructor
   · rintro ⟨-, -, h⟩ d hd
-    rcases h (d : J) (congrArg Subtype.val hd) d.2 with h0 | h1
+    rcases h (d : J) (congrArg Subtype.val hd) d.property with h0 | h1
     · exact Or.inl (Subtype.ext h0)
     · exact Or.inr (Subtype.ext h1)
   · intro h

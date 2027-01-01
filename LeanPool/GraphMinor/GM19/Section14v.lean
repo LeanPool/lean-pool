@@ -34,7 +34,7 @@ variable {S Shat : Type} [TopologicalSpace S] [TopologicalSpace Shat] [T2Space S
 theorem IsLineWithEnds.isPathConnected_diff {T : Type} [TopologicalSpace T] {L : Set T} {u v : T}
   (h : IsLineWithEnds L u v) : IsPathConnected (L \ {u}) := by
   obtain ⟨f, hf₀, hf₁⟩ := h
-  have hs : L \ {u} = (fun x ↦ (f x).1) '' {x | x ≠ 0} := by
+  have hs : L \ {u} = (fun x ↦ (f x).val) '' {x | x ≠ 0} := by
     ext y
     constructor
     · rintro ⟨hy, hne⟩
@@ -45,19 +45,21 @@ theorem IsLineWithEnds.isPathConnected_diff {T : Type} [TopologicalSpace T] {L :
       rw [f.apply_symm_apply] at this
       exact (congrArg Subtype.val this).trans hf₀
     · rintro ⟨x, hx, rfl⟩
-      refine ⟨(f x).2, fun h' ↦ hx (f.injective (Subtype.ext (h'.trans hf₀.symm)))⟩
+      refine ⟨(f x).property, fun h' ↦ hx (f.injective (Subtype.ext (h'.trans hf₀.symm)))⟩
   rw [hs]
   refine IsPathConnected.image ?_ (by fun_prop)
-  have hconv : {x : unitInterval | x ≠ 0} = (fun t : Ioc (0 : ℝ) 1 ↦ (⟨t.1, t.2.1.le, t.2.2⟩ :
+  have hconv : {x : unitInterval | x ≠ 0} = (fun t : Ioc (0 : ℝ) 1 ↦ (⟨t.val, t.property.1.le,
+      t.property.2⟩ :
     unitInterval)) '' univ := by
     ext x
     constructor
     · intro hx
-      refine ⟨⟨x.1, lt_of_le_of_ne x.2.1 (fun h' ↦ hx (Subtype.ext h'.symm)), x.2.2⟩, mem_univ _,
+      refine ⟨⟨x.val, lt_of_le_of_ne x.property.1 (fun h' ↦ hx (Subtype.ext h'.symm)),
+          x.property.2⟩, mem_univ _,
         rfl⟩
     · rintro ⟨t, -, rfl⟩ h'
       have := congrArg Subtype.val h'
-      exact t.2.1.ne' this
+      exact t.property.1.ne' this
   rw [hconv]
   have : PathConnectedSpace (Ioc (0 : ℝ) 1) := isPathConnected_iff_pathConnectedSpace.mp
     ((convex_Ioc 0 1).isPathConnected ⟨1, by norm_num, le_rfl⟩)

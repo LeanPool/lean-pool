@@ -100,7 +100,7 @@ noncomputable def refinedCoordinateLinear
 theorem refinedChart_coordinate_eq_linear
     (hp : Nat.Prime p) (N : Nat) (q : TopCell hp N)
     (w : Delta (p - 1)) (c : BarredPermutation p) :
-    RefinedAffineMap.chart hp N q w c = refinedCoordinateLinear hp N q c w.1 := by
+    RefinedAffineMap.chart hp N q w c = refinedCoordinateLinear hp N q c w.val := by
   simp only [RefinedAffineMap.chart, Simplex.refinedContinuousMap,
     Simplex.realizationContinuousMap, Simplex.realizationPoint, StandardSimplex.ofDelta,
     ContinuousMap.comp_apply, refinedCoordinateLinear, realizationCoordinateLinear,
@@ -125,7 +125,7 @@ theorem refinedChart_barycentric
     RefinedAffineMap.chart hp N q x c =
       ∑ i : Fin (p + 1), w i * RefinedAffineMap.chart hp N q (v i) c := by
   rw [refinedChart_coordinate_eq_linear]
-  have hxvec : x.1 = ∑ i : Fin (p + 1), w i • (v i).1 := by
+  have hxvec : x.val = ∑ i : Fin (p + 1), w i • (v i).val := by
     funext r
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact hx r
@@ -157,13 +157,13 @@ theorem chart_spatial_affine
 /-- The time component of the lifted chart is affine in the source barycentric coordinates. -/
 theorem chart_time_affine
     (hp : Nat.Prime p) (N : Nat) (q : Cell hp N) (w : Delta p) :
-    (chart hp N q w).time.1 =
-      ∑ i : Fin (p + 1), w i * (vertex hp N q i).time.1 := by
+    (chart hp N q w).time.val =
+      ∑ i : Fin (p + 1), w i * (vertex hp N q i).time.val := by
   cases p with
   | zero => exact (hp.ne_zero rfl).elim
   | succ p =>
   change (RelativeSubdivisionCylinderCombinatorics.chart
-    p q.2 (localWeight hp w)).2.1 = _
+    p q.2 (localWeight hp w)).2.val = _
   rw [RelativeSubdivisionCylinderCombinatorics.chart_time_affine]
   simp [localWeight, localPoint, vertex, chart, liftPoint, CylinderPoint.ofProd,
     RelativeSubdivisionCylinderCombinatorics.chart_vertex]

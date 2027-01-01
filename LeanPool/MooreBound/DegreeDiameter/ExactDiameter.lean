@@ -50,7 +50,7 @@ def EvenEntryCandidate {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (j : ℕ) : Prop :=
-  (1 ≤ j ∧ ∃ hj : j ≤ k, e ∈ P.1 (evenRank k j hj)) ∨ j = k + 1
+  (1 ≤ j ∧ ∃ hj : j ≤ k, e ∈ P.val (evenRank k j hj)) ∨ j = k + 1
 
 theorem exists_evenEntryCandidate {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
@@ -93,7 +93,7 @@ theorem evenEntryBlock_le_of_mem {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (j : ℕ) (hj1 : 1 ≤ j) (hjk : j ≤ k)
-    (hmem : e ∈ P.1 (evenRank k j hjk)) :
+    (hmem : e ∈ P.val (evenRank k j hjk)) :
     evenEntryBlock k e P ≤ j := by
   classical
   exact Nat.find_min' (exists_evenEntryCandidate k e P)
@@ -103,7 +103,7 @@ theorem evenEntryBlock_mem {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (hblock : evenEntryBlock k e P ≤ k) :
-    e ∈ P.1 (evenRank k (evenEntryBlock k e P) hblock) := by
+    e ∈ P.val (evenRank k (evenEntryBlock k e P) hblock) := by
   rcases evenEntryBlock_spec k e P with h | h
   · exact h.2.choose_spec
   · omega
@@ -130,29 +130,29 @@ theorem evenEntryBlock_le_add_one_of_common_compatible
   by_cases hak : a < k
   · have ha_le : a ≤ k := by omega
     have ha1 : 1 ≤ a := one_le_evenEntryBlock k e P
-    have hmemP : e ∈ P.1 (evenRank k a ha_le) := evenEntryBlock_mem k e P ha_le
+    have hmemP : e ∈ P.val (evenRank k a ha_le) := evenEntryBlock_mem k e P ha_le
     obtain ⟨F, hFP, hFQ⟩ := hPQ
     obtain ⟨G, hGP', hGQ⟩ := hP'Q
     let ie : Fin ((2 * k + 1) + 1) := evenRank k a ha_le
     let io : Fin ((2 * k + 1) + 1) := ⟨2 * a + 1, by omega⟩
     let ie' : Fin ((2 * k + 1) + 1) := evenRank k (a + 1) (by omega)
     have heF : e ∈ F ie := by
-      have hm : e ∈ (PartialFlag.ofComplete 0 F).1 ie := by
+      have hm : e ∈ (PartialFlag.ofComplete 0 F).val ie := by
         rw [hFP]
         exact hmemP
       simpa [PartialFlag.ofComplete, flagPart, ie, evenRank] using hm
     have heFo : e ∈ F io := F.strictMono_space.monotone (by simp [ie, io, evenRank]) heF
-    have heQ : e ∈ Q.1 io := by
+    have heQ : e ∈ Q.val io := by
       rw [← hFQ]
       simpa [PartialFlag.ofComplete, flagPart, io] using heFo
     have heGo : e ∈ G io := by
-      have hm : e ∈ (PartialFlag.ofComplete 1 G).1 io := by
+      have hm : e ∈ (PartialFlag.ofComplete 1 G).val io := by
         rw [hGQ]
         exact heQ
       simpa [PartialFlag.ofComplete, flagPart, io] using hm
     have heGe : e ∈ G ie' :=
       G.strictMono_space.monotone (by simp [io, ie', evenRank]) heGo
-    have heP' : e ∈ P'.1 ie' := by
+    have heP' : e ∈ P'.val ie' := by
       rw [← hGP']
       simpa [PartialFlag.ofComplete, flagPart, ie', evenRank] using heGe
     exact evenEntryBlock_le_of_mem k e P' (a + 1) (by omega) (by omega) heP'

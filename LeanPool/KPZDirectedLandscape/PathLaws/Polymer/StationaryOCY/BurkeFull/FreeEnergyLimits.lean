@@ -79,7 +79,7 @@ theorem measurable_vectors {β : PositiveReal} {n m : ℕ}
   · apply Measurable.of_eval
     intro j
     exact (measurable_Z_F (k j)).2.comp
-      (measurable_subtype_coe.prodMk measurable_const)
+      (measurable_subtypeVal.prodMk measurable_const)
   · apply Measurable.of_eval
     intro j
     have hc := (continuous_H_joint (k j)).comp
@@ -88,7 +88,7 @@ theorem measurable_vectors {β : PositiveReal} {n m : ℕ}
           ⟨ε.val, ε.property.1.le⟩, y j), z.2)) from
         (((continuous_mollifiedEnvironment_input φ.toFun (mollifier_domain φ)
           ⟨ε.val, ε.property.1.le⟩).comp
-            (continuous_subtype_val.comp continuous_subtype_val)).comp continuous_fst
+            (continuous_subtypeVal.comp continuous_subtypeVal)).comp continuous_fst
               |>.prodMk continuous_const).prodMk continuous_snd)
     have hw := (Real.continuous_exp.comp (hc.const_mul β.val)).stronglyMeasurable
     exact ((hw.integral_prod_right').measurable.const_mul _).log.const_mul _

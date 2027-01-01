@@ -383,26 +383,32 @@ theorem charge_frozen (i : {i // G.frozen i}) :
   ((H).pad u).old_charge (G.external U.dyadic U.large p j) (((S).backdrop.emitted p
     j).divisible_pad u U.pos) _
 
+omit [Field F] in
+private theorem exterior_of_embedding {ι : Type} (D : Diagram F x y) (embed : ι ↪ D.V)
+    (left : slots x → ι) (right : slots y → ι) (v : ι)
+    (ends : ∀ q, Packing.portEnd D q = embed (Sum.elim left right q)) :
+    Packing.exterior D id (embed v) = Nat.card {i // left i = v} + Nat.card {i // right i = v} := by
+  have end_eq (q) : Packing.portEnd D q = embed v ↔ Sum.elim left right q = v :=
+    (ends q) ▸ embed.injective.eq_iff
+  simp only [Packing.exterior, id_eq, Fintype.card_eq_nat_card]
+  exact congrArg₂ (· + ·)
+    (Nat.card_congr (Equiv.subtypeEquivRight (fun i => end_eq (.inl i))))
+    (Nat.card_congr (Equiv.subtypeEquivRight (fun i => end_eq (.inr i))))
+
 omit [Finite K] in
 open scoped Classical in
 theorem exterior_frozen (i : {i // G.frozen i}) :
     Packing.exterior (Q').diagram id (B.frozenPlaces p i).val = (S).exteriorLoad i.val := by
   let D := ((H).routed (B.rules.script p j) u).drawing
-  have eq (q : slots x ⊕ slots y) :
-      Packing.portEnd (Q').diagram q = .inl (.inl (.inl (Sum.elim (S).left (S).right q))) := by
-    change Packing.portEnd D.diagram q = _
+  let embed : Layout.Place s.scene.cell ↪ D.diagram.V :=
+    ⟨fun j => .inl (.inl (.inl j)), fun _ _ h => Sum.inl.inj (Sum.inl.inj (Sum.inl.inj h))⟩
+  have ends (q : slots x ⊕ slots y) :
+      Packing.portEnd D.diagram q = embed (Sum.elim (S).left (S).right q) := by
     rw [D.exterior]
     cases q <;> rfl
-  have he (q : slots x ⊕ slots y) :
-      Packing.portEnd (Q').diagram q = (B.frozenPlaces p i).val ↔ Sum.elim (S).left (S).right q
-        = i.val := by
-    rw [eq]
-    change Sum.inl (Sum.inl (Sum.inl _)) = Sum.inl (Sum.inl (Sum.inl _)) ↔ _
-    simp only [Sum.inl.injEq]
-  unfold Packing.exterior Sharing.exteriorLoad
-  simp only [Fintype.card_eq_nat_card]
-  exact congrArg₂ (· + ·) (Nat.card_congr (Equiv.subtypeEquivRight (fun a => he (.inl a))))
-    (Nat.card_congr (Equiv.subtypeEquivRight (fun b => he (.inr b))))
+  have count := exterior_of_embedding D.diagram embed (S).left (S).right i.val ends
+  rw [Sharing.exteriorLoad, Fintype.card_eq_nat_card, Fintype.card_eq_nat_card]
+  exact count
 
 open scoped Classical in
 private theorem arity_cover {F : Type} {x y : Wire} (G : Diagram F x y) (v : G.V) :

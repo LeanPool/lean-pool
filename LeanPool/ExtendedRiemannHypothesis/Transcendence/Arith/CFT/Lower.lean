@@ -273,7 +273,7 @@ public lemma mem_norm_id (x : Idele K) :
       rw [Idele.single_ne hw]; exact one_mem _
   choose y hy hmem using hv
   refine ⟨⟨fun w ↦ y (w.comap (algebraMap K L)) w, ?_⟩, Idele.ext (fun v ↦ ?_)⟩
-  · filter_upwards [(Place.tendsto_comap (algebraMap K L)).eventually x.2] with w hw
+  · filter_upwards [(Place.tendsto_comap (algebraMap K L)).eventually x.property] with w hw
     exact hmem _ hw _
   erw [← hy v, Idele.normMap_apply, Idele.normMap_apply]
   exact Finset.prod_congr rfl (fun z _ ↦

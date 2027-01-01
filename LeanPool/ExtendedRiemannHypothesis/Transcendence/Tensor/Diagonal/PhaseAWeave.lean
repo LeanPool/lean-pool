@@ -128,7 +128,7 @@ theorem rooted :
 theorem roots : B.kit.roots (Multiset.tab (S.tile p)) = 1 := by
   rw [Knit.roots, Multiset.map_tab, Multiset.count_tab, Nat.card_eq_one_iff_unique]
   obtain ⟨v,hv,_,h⟩ := S.rooted p
-  exact ⟨⟨fun a b => Subtype.ext ((h _ a.2).trans (h _ b.2).symm)⟩, ⟨⟨v,hv⟩⟩⟩
+  exact ⟨⟨fun a b => Subtype.ext ((h _ a.property).trans (h _ b.property).symm)⟩, ⟨⟨v,hv⟩⟩⟩
 
 theorem panel : (S.inner p).Panel (S.terminal p) := by
   obtain ⟨v,_⟩ := S.rooted p

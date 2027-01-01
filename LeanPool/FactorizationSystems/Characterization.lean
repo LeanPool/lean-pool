@@ -7,7 +7,6 @@ module
 
 
 public import LeanPool.FactorizationSystems.OrthogonalComplements
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
 
 /-!

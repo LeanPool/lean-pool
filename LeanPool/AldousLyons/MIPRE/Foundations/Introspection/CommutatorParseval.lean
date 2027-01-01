@@ -52,7 +52,7 @@ theorem linearPreimage_mem_range (L : (Fin n → F) →ₗ[F] (Fin n → F))
 theorem sum_linear_fiber_sign (L : (Fin n → F) →ₗ[F] (Fin n → F))
     {a b : Fin n → F} (ha : a ∈ L.range) (hb : b ∈ L.range) :
     open scoped Classical in
-      (∑ v : CL.perp L.ker, sgn (trDot v.1 (linearPreimage L a + linearPreimage L b))) =
+      (∑ v : CL.perp L.ker, sgn (trDot v.val (linearPreimage L a + linearPreimage L b))) =
       if a = b then (Fintype.card (CL.perp L.ker) : ℂ) else 0 := by
   classical
   rw [sum_subspace_sign, CL.perp_perp]
@@ -69,14 +69,14 @@ theorem sum_norm_linearFourier_sq
     open scoped Classical in
       (Fintype.card (CL.perp L.ker) : ℝ)⁻¹ *
         (∑ v : CL.perp L.ker, ‖∑ y : Fin n → F,
-          sgn (trDot v.1 (linearPreimage L y)) • T y‖ ^ 2) =
+          sgn (trDot v.val (linearPreimage L y)) • T y‖ ^ 2) =
       ∑ y : Fin n → F, ‖T y‖ ^ 2 := by
   classical
   let G (v : CL.perp L.ker) : E :=
-    ∑ y : Fin n → F, sgn (trDot v.1 (linearPreimage L y)) • T y
+    ∑ y : Fin n → F, sgn (trDot v.val (linearPreimage L y)) • T y
   have hexpand (v : CL.perp L.ker) : ⟪G v, G v⟫_ℂ =
       ∑ a : Fin n → F, ∑ b : Fin n → F,
-        sgn (trDot v.1 (linearPreimage L a + linearPreimage L b)) * ⟪T a, T b⟫_ℂ := by
+        sgn (trDot v.val (linearPreimage L a + linearPreimage L b)) * ⟪T a, T b⟫_ℂ := by
     dsimp only [G]
     rw [sum_inner]
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -86,7 +86,7 @@ theorem sum_norm_linearFourier_sq
       mul_assoc]
   have hdiag (a b : Fin n → F) :
       (∑ v : CL.perp L.ker,
-        sgn (trDot v.1 (linearPreimage L a + linearPreimage L b))) * ⟪T a, T b⟫_ℂ =
+        sgn (trDot v.val (linearPreimage L a + linearPreimage L b))) * ⟪T a, T b⟫_ℂ =
       if a = b then (Fintype.card (CL.perp L.ker) : ℂ) * ⟪T a, T a⟫_ℂ else 0 := by
     by_cases ha : a ∈ L.range
     · by_cases hb : b ∈ L.range
@@ -127,13 +127,13 @@ theorem linear_measurement_parseval
     open scoped Classical in
       (∑ y : Fin n → F, ‖f (synOf w L y)‖ ^ 2) =
       (Fintype.card (CL.perp L.ker) : ℝ)⁻¹ *
-        (∑ v : CL.perp L.ker, ‖f (w v.1)‖ ^ 2) := by
+        (∑ v : CL.perp L.ker, ‖f (w v.val)‖ ^ 2) := by
   classical
   have h := sum_norm_linearFourier_sq L (fun y => f (synOf w L y))
     (fun y hy => by rw [synOf_eq_zero_of_not_mem_range w L y hy, map_zero])
-  have hv (v : CL.perp L.ker) : f (w v.1) =
-      ∑ y : Fin n → F, sgn (trDot v.1 (linearPreimage L y)) • f (synOf w L y) := by
-    rw [linear_measurement_fourier w L v.1 v.2, map_sum]
+  have hv (v : CL.perp L.ker) : f (w v.val) =
+      ∑ y : Fin n → F, sgn (trDot v.val (linearPreimage L y)) • f (synOf w L y) := by
+    rw [linear_measurement_fourier w L v.val v.property, map_sum]
     simp only [map_smul]
   simpa only [hv] using h.symm
 
@@ -166,7 +166,7 @@ theorem linear_measurement_commutator_parseval
       (∑ y : Fin n → F, Ψ.stateSqNorm
       (M * smulKron 1 (synOf w L y) - smulKron 1 (synOf w L y) * M)) =
     (Fintype.card (CL.perp L.ker) : ℝ)⁻¹ *
-      ∑ v : CL.perp L.ker, Ψ.stateSqNorm (M * smulKron 1 (w v.1) - smulKron 1 (w v.1) * M) :=
+      ∑ v : CL.perp L.ker, Ψ.stateSqNorm (M * smulKron 1 (w v.val) - smulKron 1 (w v.val) * M) :=
   linear_measurement_parseval w L (commutatorAction Ψ M)
 
 /-- The same identity summed over outcomes and averaged over questions. -/
@@ -182,7 +182,7 @@ theorem linear_measurement_commutator_parseval_avg
       (M x a * smulKron 1 (synOf w (L x) y) - smulKron 1 (synOf w (L x) y) * M x a)) =
     ∑ x, D x * ((Fintype.card (CL.perp (L x).ker) : ℝ)⁻¹ *
       ∑ v : CL.perp (L x).ker, ∑ a,
-        Ψ.stateSqNorm (M x a * smulKron 1 (w v.1) - smulKron 1 (w v.1) * M x a)) := by
+        Ψ.stateSqNorm (M x a * smulKron 1 (w v.val) - smulKron 1 (w v.val) * M x a)) := by
   classical
   apply Finset.sum_congr rfl
   intro x _

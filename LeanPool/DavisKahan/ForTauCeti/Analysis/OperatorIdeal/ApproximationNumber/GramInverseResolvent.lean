@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.ForTauCeti.Analysis.OperatorIdeal.ApproximationNumber.GramResolvent
@@ -187,7 +189,7 @@ theorem norm_gramContraction_apply_le_of_gramProjection_apply_eq_zero
         r ^ 2 * r ^ 2 * (‖z‖ ^ 2 + 2 * ‖Y z‖ ^ 2 + ‖w‖ ^ 2) := by
       rw [mul_pow, ← hηsq]; ring
     rw [hexp]
-    nlinarith [h4, h5, sq_nonneg r, sq_nonneg ‖w‖]
+    nlinarith only [h4, h5]
   have hlhs : 0 ≤ ‖w‖ * (1 + r ^ 2) := by positivity
   have hrhs : 0 ≤ r ^ 2 * ‖η‖ := by positivity
   exact (sq_le_sq₀ hlhs hrhs).1 hsq

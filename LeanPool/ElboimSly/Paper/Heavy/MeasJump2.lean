@@ -44,11 +44,11 @@ theorem AdaptedCyclic.measurableSet_jumpIn (h : AdaptedCyclic f w) {a p : ℝ} (
       · exact Or.inr ⟨⟨q, h1, h2⟩, h3⟩
     · rintro (h1 | ⟨q, h3⟩)
       · exact Or.inl h1
-      · exact Or.inr ⟨q.1, q.2.1, q.2.2, h3⟩
+      · exact Or.inr ⟨q.val, q.property.1, q.property.2, h3⟩
   rw [hset]
   refine (h.measurableSet_ne (ha.trans hap) ha hpt (hap.trans hpt)).union
     (MeasurableSet.iUnion fun q => ?_)
-  exact h.measurableSet_ne (ha.trans q.2.1.le) ha (q.2.2.le.trans hpt) (hap.trans hpt)
+  exact h.measurableSet_ne (ha.trans q.property.1.le) ha (q.property.2.le.trans hpt) (hap.trans hpt)
 
 theorem cutPts_countable (a b : ℝ) : (cutPts a b).Countable := by
   refine ((Set.countable_singleton b).union (Set.countable_range (fun q : ℚ => (q : ℝ)))).mono ?_

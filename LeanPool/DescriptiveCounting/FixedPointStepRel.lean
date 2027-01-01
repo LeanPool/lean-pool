@@ -104,7 +104,7 @@ theorem SOBlock.pullAssignRel_iff (B : SOBlock) (I : RelFOInterpretation L₁ L�
     {A : Type} [L₁.Structure A] (ρ : B.Assignment (I.MapRel A)) {i : B.ι}
     {τ : Fin (B.arity i) → Tag} {x : Fin (B.arity i * dm) → A}
     (y : Fin (B.arity i) → I.MapRel A)
-    (hy : ∀ k, (y k).1 = (τ k, fun j => x (finProdFinEquiv (k, j)))) :
+    (hy : ∀ k, (y k).val = (τ k, fun j => x (finProdFinEquiv (k, j)))) :
     B.pullAssignRel I ρ ⟨i, τ⟩ x ↔ ρ i y := by
   constructor
   · rintro ⟨h, hρ⟩
@@ -115,7 +115,7 @@ theorem SOBlock.pullAssignRel_iff (B : SOBlock) (I : RelFOInterpretation L₁ L�
   · intro hρ
     have h : ∀ k, (I.domFormula (τ k)).Realize fun j => x (finProdFinEquiv (k, j)) := by
       intro k
-      have h2 := (y k).2
+      have h2 := (y k).property
       rw [hy k] at h2
       exact h2
     refine ⟨h, ?_⟩
@@ -143,17 +143,17 @@ theorem SOBlock.pullAssignRel_injective (B : SOBlock)
     Function.Injective (B.pullAssignRel I (A := A)) := by
   intro ρ ρ' h
   funext i y
-  have key := congrFun (congrFun h ⟨i, fun k => (y k).1.1⟩)
-    fun m => (y (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2
+  have key := congrFun (congrFun h ⟨i, fun k => (y k).val.1⟩)
+    fun m => (y (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2
   have hcoord : ∀ (k : Fin (B.arity i)) (j : Fin dm),
-      (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).1.2
-        (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (y k).1.2 j :=
-    fun k j => congrArg (fun z : Fin (B.arity i) × Fin dm => (y z.1).1.2 z.2)
+      (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).val.2
+        (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (y k).val.2 j :=
+    fun k j => congrArg (fun z : Fin (B.arity i) × Fin dm => (y z.1).val.2 z.2)
       (Equiv.symm_apply_apply finProdFinEquiv (k, j))
-  have hy : ∀ k, (y k).1 = ((y k).1.1,
-      fun j => (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).1.2
+  have hy : ∀ k, (y k).val = ((y k).val.1,
+      fun j => (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).val.2
         (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2) :=
-    fun k => congrArg (Prod.mk (y k).1.1) (funext fun j => (hcoord k j).symm)
+    fun k => congrArg (Prod.mk (y k).val.1) (funext fun j => (hcoord k j).symm)
   refine propext ⟨fun hρ => ?_, fun hρ => ?_⟩
   · exact (B.pullAssignRel_iff I ρ' y hy).mp
       (key ▸ (B.pullAssignRel_iff I ρ y hy).mpr hρ)
@@ -258,27 +258,27 @@ noncomputable def RelFOInterpretation.extendSORelEquiv
       cases R with
       | inl r =>
         exact (LHom.realize_onFormula LHom.sumInl
-          (I.relFormula r fun i => (x i).1.1)).symm
+          (I.relFormula r fun i => (x i).val.1)).symm
       | inr r =>
-        have hcoord : ∀ (k : Fin (B.arity r.1)) (j : Fin dm),
-            (x (Fin.cast r.2 (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1)).1.2
+        have hcoord : ∀ (k : Fin (B.arity r.val)) (j : Fin dm),
+            (x (Fin.cast r.property (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1)).val.2
               (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 =
-              (x (Fin.cast r.2 k)).1.2 j :=
+              (x (Fin.cast r.property k)).val.2 j :=
           fun k j => congrArg
-            (fun z : Fin (B.arity r.1) × Fin dm => (x (Fin.cast r.2 z.1)).1.2 z.2)
+            (fun z : Fin (B.arity r.val) × Fin dm => (x (Fin.cast r.property z.1)).val.2 z.2)
             (Equiv.symm_apply_apply finProdFinEquiv (k, j))
-        have hy : ∀ k : Fin (B.arity r.1),
+        have hy : ∀ k : Fin (B.arity r.val),
             ((extendSORelPointEquiv I B A (B.pullAssignRel I ρ))
-                (x (Fin.cast r.2 k))).1 =
-              ((x (Fin.cast r.2 k)).1.1,
+                (x (Fin.cast r.property k))).val =
+              ((x (Fin.cast r.property k)).val.1,
                 fun j =>
-                  (x (Fin.cast r.2 (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1)).1.2
+                  (x (Fin.cast r.property (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1)).val.2
                     (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2) :=
-          fun k => congrArg (Prod.mk (x (Fin.cast r.2 k)).1.1)
+          fun k => congrArg (Prod.mk (x (Fin.cast r.property k)).val.1)
             (funext fun j => (hcoord k j).symm)
         exact (B.pullAssignRel_iff I ρ
           (fun k => (extendSORelPointEquiv I B A (B.pullAssignRel I ρ))
-            (x (Fin.cast r.2 k))) hy).symm }
+            (x (Fin.cast r.property k))) hy).symm }
 
 /-! ### The pulled induction and its stages -/
 

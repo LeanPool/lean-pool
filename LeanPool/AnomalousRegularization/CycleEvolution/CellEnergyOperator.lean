@@ -334,9 +334,9 @@ theorem cellCompactTimeProjection_measurePreserving {a b : ℝ} (hab : a ≤ b) 
     MeasurePreserving (projIcc a b hab) (volume.restrict (Icc a b))
       (volume : Measure (CellCompactTime a b)) := by
   have hc : MeasurePreserving ((↑) : CellCompactTime a b → ℝ) volume
-      (volume.restrict (Icc a b)) := measurePreserving_subtype_coe measurableSet_Icc
+      (volume.restrict (Icc a b)) := measurePreserving_subtypeVal measurableSet_Icc
   refine ⟨continuous_projIcc.measurable, ?_⟩
-  rw [← hc.map_eq, Measure.map_map continuous_projIcc.measurable measurable_subtype_coe]
+  rw [← hc.map_eq, Measure.map_map continuous_projIcc.measurable measurable_subtypeVal]
   have he : (projIcc a b hab ∘ ((↑) : CellCompactTime a b → ℝ)) = id := by
     funext t
     simp

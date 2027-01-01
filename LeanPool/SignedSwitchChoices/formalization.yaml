@@ -1,0 +1,136 @@
+version: v0.4
+project:
+  name: Shortest two-edge switches, prescribed lengths and greedy scheduling of minimum signed
+    sums
+  description: Consider two finite simple graphs on the same labels with equal degrees at each
+    label. Let r count edges in the first graph alone and p be the maximum number of alternating
+    closed trails partitioning their symmetric difference. We formalize the known distance formula
+    r-p. For a partition of size k the exact prescription r-k can fail at order five. The smallest
+    failure is witnessed by complementary five-cycles. The prescribed length or one fewer always
+    works. A separate four-vertex obstruction concerns a proof step in the one-switch lower bound.
+    We characterize shortest first steps by the replacement of a single old trail. For every fixed
+    minimum signed sum of four-cycle changes giving the target difference, arbitrary choices among
+    currently legal remaining summands achieve a shortest legal path. Initially at least p occurrences
+    are enabled. For a minimum list of length h, the union of their removed and added pairs
+    has size at least 5p-h and never has size five. We specify when it has size four.
+    No priority or official erratum status is claimed.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex (GPT-6), with native subagents conducting mathematical exploration,
+      independent derivations, adversarial checks, literature searches, Lean proof development
+      and submission drafting.
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native research
+    agents produced the mathematical derivations, Lean implementation, exposition, literature search
+    and automated reviews. No human mathematical verification or human peer review is claimed.
+    This port uses Lean 4.36.0. Nine exercises are drawn from 37 original targets.
+    All 37 source declarations are retained in the imported proof modules.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), with separate native research agents
+  notes: Separate agents examined the printed lemma, counterexamples, quantifiers of the switch
+    tests, signed sums and support estimates. In the original repository, comparison of 37 targets, default Lean kernel
+    replay and con-ron verified replay passed. No human review of the mathematics is claimed.
+sources:
+- title: Transforming Graphs with the Same Graphic Sequence
+  type: paper
+  authors:
+  - Sergey Bereg
+  - Hiro Ito
+  relationship: adapts
+  note: We distinguish the maximum and minimum readings of Lemma 6 and repair the length statement
+    of Lemma 8. https://doi.org/10.2197/ipsjjip.25.627
+- title: On the swap-distances of different realizations of a graphical degree sequence
+  type: paper
+  authors:
+  - Péter L. Erdős
+  - Zoltán Király
+  - István Miklós
+  relationship: independently-proves
+  note: Theorem 3.6 gives the established distance formula. https://arxiv.org/abs/1205.2842v3
+- title: 'The mixing time of the switch Markov chains: a unified approach'
+  type: paper
+  authors:
+  - Péter L. Erdős
+  - Catherine Greenhill
+  - Tamás Róbert Mezei
+  - István Miklós
+  - Dániel Soltész
+  - Lajos Soukup
+  relationship: background
+  note: The five-label trail, primitive splitting and upper bound occur in Figure 1 and Section
+    2. https://arxiv.org/abs/1903.06600v5
+- title: On realization graphs of degree sequences
+  type: paper
+  authors:
+  - Michael D. Barrus
+  relationship: background
+  note: Example 2 describes the realization graph underlying the parity argument. https://arxiv.org/abs/1503.06073v2
+- title: Reconfiguration of graphs with connectivity constraints
+  type: paper
+  authors:
+  - Nicolas Bousquet
+  - Arnaud Mary
+  relationship: background
+  note: The minimum signed length follows from the multigraph distance formula via adding parallel
+    copies. See Appendix A, https://arxiv.org/abs/1809.05443v1
+- title: Minimal Interchanges of 0-1 Matrices and Disjoint Circuits in a Graph
+  type: paper
+  authors:
+  - David W. Walkup
+  relationship: background
+  note: Theorem 2 gives a signed lower bound in the bipartite matrix setting. https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E5DA6D6BAFCFB321758056DC7CBAA147/S0008414X00039778a.pdf/minimal-interchanges-of-0-1-matrices-and-disjoint-circuits-in-a-graph.pdf#page=6
+related_formalizations:
+- name: Original switch choices project
+  id: https://github.com/Ranbaixin/signed-switch-choices/tree/44628daabf2d4ae7679f77f2c47c0891dacd2199
+  relationship: adapts
+scope:
+  compared_claims:
+  - TraceCounter.sharp
+  - TraceCounter.correctedGain
+  - TraceCounter.lemmaEightSharp
+  - TraceCounter.partitionRounded
+  - TraceCounter.liftOptimum
+  - TraceCounter.replacementIff
+  - TraceCounter.shortestChoices
+  - TraceCounter.minSupport
+  - TraceCounter.ExactCover.shape
+  definitions: Labels are Fin n. Edges are unordered pairs stored with smaller endpoint first.
+    Trails may repeat labels but cannot repeat edges. A switch replaces a matching of size two
+    by another on the same four distinct labels. A sequence may finish at any enumeration
+    of the target edge set. A
+    signed sum is a multiset identity and counts occurrences separately. Exact support counts pairs
+    once.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- Intermediate graphs need not be connected. These are unconstrained switches on simple graphs.
+- The extremal support constructions, exact interval and running-time discussion are on paper only.
+- The work does not resolve priority or replace the source publication.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TraceCounter.sharp
+  - declaration: TraceCounter.correctedGain
+  - declaration: TraceCounter.lemmaEightSharp
+  - declaration: TraceCounter.partitionRounded
+  - declaration: TraceCounter.liftOptimum
+  - declaration: TraceCounter.replacementIff
+  - declaration: TraceCounter.shortestChoices
+  - declaration: TraceCounter.minSupport
+  - declaration: TraceCounter.ExactCover.shape

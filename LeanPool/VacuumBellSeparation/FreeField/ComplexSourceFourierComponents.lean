@@ -59,11 +59,11 @@ noncomputable def complexSourceMomentumFourier (z : Fin 3 → ℂ) :
 
 theorem complexSourceFieldFourier_apply (z : Fin 3 → ℂ) (x : ComplexSourceTestSpace hm U) :
     complexSourceFieldFourier hm U z x =
-      complexSpatialFourier x.re.1.1 z + Complex.I * complexSpatialFourier x.im.1.1 z := rfl
+      complexSpatialFourier x.re.val.1 z + Complex.I * complexSpatialFourier x.im.val.1 z := rfl
 
 theorem complexSourceMomentumFourier_apply (z : Fin 3 → ℂ) (x : ComplexSourceTestSpace hm U) :
     complexSourceMomentumFourier hm U z x =
-      complexSpatialFourier x.re.1.2 z + Complex.I * complexSpatialFourier x.im.1.2 z := rfl
+      complexSpatialFourier x.re.val.2 z + Complex.I * complexSpatialFourier x.im.val.2 z := rfl
 
 theorem complexSourceTestWave_components (z : ComplexSpacetime)
     (x : ComplexSourceTestSpace hm U) :
@@ -115,13 +115,13 @@ theorem complexSourceMomentumFourier_norm_bound {e : ℂ} (he : e ≠ 0)
 theorem differentiable_complexSourceFieldFourier (x : ComplexSourceTestSpace hm U) :
     Differentiable ℂ (fun z : Fin 3 → ℂ => complexSourceFieldFourier hm U z x) := by
   simp only [complexSourceFieldFourier_apply]
-  exact (differentiable_complexSpatialFourier_spatial x.re.1.1).add
-    ((differentiable_complexSpatialFourier_spatial x.im.1.1).const_mul Complex.I)
+  exact (differentiable_complexSpatialFourier_spatial x.re.val.1).add
+    ((differentiable_complexSpatialFourier_spatial x.im.val.1).const_mul Complex.I)
 
 theorem differentiable_complexSourceMomentumFourier (x : ComplexSourceTestSpace hm U) :
     Differentiable ℂ (fun z : Fin 3 → ℂ => complexSourceMomentumFourier hm U z x) := by
   simp only [complexSourceMomentumFourier_apply]
-  exact (differentiable_complexSpatialFourier_spatial x.re.1.2).add
-    ((differentiable_complexSpatialFourier_spatial x.im.1.2).const_mul Complex.I)
+  exact (differentiable_complexSpatialFourier_spatial x.re.val.2).add
+    ((differentiable_complexSpatialFourier_spatial x.im.val.2).const_mul Complex.I)
 
 end VacuumBellSeparation

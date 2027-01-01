@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.RedJ.Def
 public import LeanPool.HyperellipticCurves.RedJ.Stability
@@ -50,6 +51,11 @@ theorem mk0_eq_mk0_of_isPrincipal_mul_eq {R : Type*} [CommRing R] [IsDedekindDom
   congr 1
   exact Subtype.ext heq
 
+private theorem map_span_singleton_mul {R S : Type*} [CommRing R] [CommRing S]
+    (φ : R →+* S) (x : R) (I : Ideal R) :
+    (Ideal.span {x} * I).map φ = Ideal.span {φ x} * I.map φ := by
+  rw [Ideal.map_mul, Ideal.map_span, Set.image_singleton]
+
 section RedJExtend
 
 universe u
@@ -64,21 +70,21 @@ noncomputable def extendNZ (L L' : IntermediateField K (AlgebraicClosure K)) [Al
     [IsScalarTower K L L']
     (I : (Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L))))⁰) :
     (Ideal (HypRing L' ((f.map (algebraMap O K)).map (algebraMap K L'))))⁰ :=
-  ⟨I.1.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L L')),
+  ⟨I.val.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L L')),
     mem_nonZeroDivisors_of_ne_zero
-      (map_baseChangeTo_ne_zero _ _ (mem_nonZeroDivisors_iff_ne_zero.mp I.2))⟩
+      (map_baseChangeTo_ne_zero _ _ (mem_nonZeroDivisors_iff_ne_zero.mp I.property))⟩
 
 @[simp] theorem extendNZ_coe (L L' : IntermediateField K (AlgebraicClosure K)) [Algebra L L']
     [IsScalarTower K L L']
     (I : (Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L))))⁰) :
-    (extendNZ L L' I).1 = I.1.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L L')) :=
+    (extendNZ L L' I).val = I.val.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L L')) :=
   rfl
 
 theorem extendNZ_ne_zero (L L' : IntermediateField K (AlgebraicClosure K)) [Algebra L L']
     [IsScalarTower K L L']
     (I : (Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L))))⁰) :
-    (extendNZ L L' I).1 ≠ 0 :=
-  mem_nonZeroDivisors_iff_ne_zero.mp (extendNZ L L' I).2
+    (extendNZ L L' I).val ≠ 0 :=
+  mem_nonZeroDivisors_iff_ne_zero.mp (extendNZ L L' I).property
 
 variable [CharZero K] [Fact (Squarefree (f.map (algebraMap O K)))]
 
@@ -123,9 +129,9 @@ theorem extendNZ_map_baseChangeTo (L₁ L₃ L₄ : IntermediateField K (Algebra
     [Algebra L₁ L₃] [IsScalarTower K L₁ L₃] [Algebra L₃ L₄] [IsScalarTower K L₃ L₄]
     [Algebra L₁ L₄] [IsScalarTower K L₁ L₄] [IsScalarTower L₁ L₃ L₄]
     (I₁ : (Ideal (HypRing L₁ ((f.map (algebraMap O K)).map (algebraMap K L₁))))⁰) :
-    (extendNZ (f := f) L₁ L₃ I₁).1.map
+    (extendNZ (f := f) L₁ L₃ I₁).val.map
         (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L₃ L₄))
-      = (extendNZ (f := f) L₁ L₄ I₁).1 := by
+      = (extendNZ (f := f) L₁ L₄ I₁).val := by
   rw [extendNZ_coe, extendNZ_coe, Ideal.map_map]
   congr 1
   refine RingHom.ext fun z ↦ ?_
@@ -188,26 +194,26 @@ theorem mk0_redIdealBar_extendNZ_mul
     [Algebra L₁ L₃] [IsScalarTower K L₁ L₃] [Algebra L₂ L₃] [IsScalarTower K L₂ L₃]
     (I₁ : (Ideal (HypRing L₁ ((f.map (algebraMap O K)).map (algebraMap K L₁))))⁰)
     (I₂ : (Ideal (HypRing L₂ ((f.map (algebraMap O K)).map (algebraMap K L₂))))⁰)
-    (hs₁ : SplitSupported I₁.1) (hs₂ : SplitSupported I₂.1) :
+    (hs₁ : SplitSupported I₁.val) (hs₂ : SplitSupported I₂.val) :
     ClassGroup.mk0 ⟨redIdealBar f L₃
         (extendNZ (f := f) L₁ L₃ I₁ * extendNZ (f := f) L₂ L₃ I₂ :
-          (Ideal (HypRing L₃ ((f.map (algebraMap O K)).map (algebraMap K L₃))))⁰).1,
+          (Ideal (HypRing L₃ ((f.map (algebraMap O K)).map (algebraMap K L₃))))⁰).val,
       mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₃ _)⟩
-    = ClassGroup.mk0 ⟨redIdealBar f L₁ I₁.1,
+    = ClassGroup.mk0 ⟨redIdealBar f L₁ I₁.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₁ _)⟩
-      * ClassGroup.mk0 ⟨redIdealBar f L₂ I₂.1,
+      * ClassGroup.mk0 ⟨redIdealBar f L₂ I₂.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₂ _)⟩ := by
-  have hst₁ : redIdealBar f L₃ (I₁.1.map (HypRing.baseChangeTo _
-      (map_map_algebraMap_eq f L₁ L₃))) = redIdealBar f L₁ I₁.1 :=
+  have hst₁ : redIdealBar f L₃ (I₁.val.map (HypRing.baseChangeTo _
+      (map_map_algebraMap_eq f L₁ L₃))) = redIdealBar f L₁ I₁.val :=
     redIdealBar_map_of_splitSupported f L₁ L₃
-      (mem_nonZeroDivisors_iff_ne_zero.mp I₁.2) hs₁
-  have hst₂ : redIdealBar f L₃ (I₂.1.map (HypRing.baseChangeTo _
-      (map_map_algebraMap_eq f L₂ L₃))) = redIdealBar f L₂ I₂.1 :=
+      (mem_nonZeroDivisors_iff_ne_zero.mp I₁.property) hs₁
+  have hst₂ : redIdealBar f L₃ (I₂.val.map (HypRing.baseChangeTo _
+      (map_map_algebraMap_eq f L₂ L₃))) = redIdealBar f L₂ I₂.val :=
     redIdealBar_map_of_splitSupported f L₂ L₃
-      (mem_nonZeroDivisors_iff_ne_zero.mp I₂.2) hs₂
+      (mem_nonZeroDivisors_iff_ne_zero.mp I₂.property) hs₂
   have hval : redIdealBar f L₃
-      ((extendNZ (f := f) L₁ L₃ I₁).1 * (extendNZ (f := f) L₂ L₃ I₂).1)
-      = redIdealBar f L₁ I₁.1 * redIdealBar f L₂ I₂.1 := by
+      ((extendNZ (f := f) L₁ L₃ I₁).val * (extendNZ (f := f) L₂ L₃ I₂).val)
+      = redIdealBar f L₁ I₁.val * redIdealBar f L₂ I₂.val := by
     rw [redIdealBar_mul f L₃ (extendNZ_ne_zero L₁ L₃ I₁) (extendNZ_ne_zero L₂ L₃ I₂)]
     exact congrArg₂ (· * ·) hst₁ hst₂
   exact (congrArg ClassGroup.mk0 (Subtype.ext ((congrArg (redIdealBar f L₃)
@@ -257,37 +263,37 @@ theorem mk0_redIdealBar_eq_of_span_mul_extendNZ
     [Algebra L₁ L₄] [IsScalarTower K L₁ L₄] [Algebra L₂ L₄] [IsScalarTower K L₂ L₄]
     (I₁ : (Ideal (HypRing L₁ ((f.map (algebraMap O K)).map (algebraMap K L₁))))⁰)
     (I₂ : (Ideal (HypRing L₂ ((f.map (algebraMap O K)).map (algebraMap K L₂))))⁰)
-    (hs₁ : SplitSupported I₁.1) (hs₂ : SplitSupported I₂.1)
+    (hs₁ : SplitSupported I₁.val) (hs₂ : SplitSupported I₂.val)
     {X₁ X₂ : Ideal (HypRing L₄ ((f.map (algebraMap O K)).map (algebraMap K L₄)))}
     (hX₁ : X₁ ≠ 0) (hX₂ : X₂ ≠ 0)
     (hp₁ : (redIdealBar f L₄ X₁).IsPrincipal) (hp₂ : (redIdealBar f L₄ X₂).IsPrincipal)
-    (hspan : X₁ * (extendNZ (f := f) L₁ L₄ I₁).1 = X₂ * (extendNZ (f := f) L₂ L₄ I₂).1) :
-    ClassGroup.mk0 ⟨redIdealBar f L₁ I₁.1,
+    (hspan : X₁ * (extendNZ (f := f) L₁ L₄ I₁).val = X₂ * (extendNZ (f := f) L₂ L₄ I₂).val) :
+    ClassGroup.mk0 ⟨redIdealBar f L₁ I₁.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₁ _)⟩
-      = ClassGroup.mk0 ⟨redIdealBar f L₂ I₂.1,
+      = ClassGroup.mk0 ⟨redIdealBar f L₂ I₂.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₂ _)⟩ := by
   have hext₁0 := extendNZ_ne_zero (f := f) L₁ L₄ I₁
   have hext₂0 := extendNZ_ne_zero (f := f) L₂ L₄ I₂
-  have hmul₁ : redIdealBar f L₄ (X₁ * (extendNZ (f := f) L₁ L₄ I₁).1)
-      = redIdealBar f L₄ X₁ * redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).1 :=
+  have hmul₁ : redIdealBar f L₄ (X₁ * (extendNZ (f := f) L₁ L₄ I₁).val)
+      = redIdealBar f L₄ X₁ * redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).val :=
     redIdealBar_mul f L₄ hX₁ hext₁0
-  have hmul₂ : redIdealBar f L₄ (X₂ * (extendNZ (f := f) L₂ L₄ I₂).1)
-      = redIdealBar f L₄ X₂ * redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).1 :=
+  have hmul₂ : redIdealBar f L₄ (X₂ * (extendNZ (f := f) L₂ L₄ I₂).val)
+      = redIdealBar f L₄ X₂ * redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).val :=
     redIdealBar_mul f L₄ hX₂ hext₂0
-  have hred' : redIdealBar f L₄ X₁ * redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).1
-      = redIdealBar f L₄ X₂ * redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).1 :=
+  have hred' : redIdealBar f L₄ X₁ * redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).val
+      = redIdealBar f L₄ X₂ * redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).val :=
     hmul₁.symm.trans ((congrArg (redIdealBar f L₄) hspan).trans hmul₂)
   have hmk := mk0_eq_mk0_of_isPrincipal_mul_eq
     (mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₄ _))
     (mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₄ _))
     (mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₄ _))
     (mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L₄ _)) hp₁ hp₂ hred'
-  have hstab₁ : redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).1 = redIdealBar f L₁ I₁.1 :=
+  have hstab₁ : redIdealBar f L₄ (extendNZ (f := f) L₁ L₄ I₁).val = redIdealBar f L₁ I₁.val :=
     redIdealBar_map_of_splitSupported f L₁ L₄
-      (mem_nonZeroDivisors_iff_ne_zero.mp I₁.2) hs₁
-  have hstab₂ : redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).1 = redIdealBar f L₂ I₂.1 :=
+      (mem_nonZeroDivisors_iff_ne_zero.mp I₁.property) hs₁
+  have hstab₂ : redIdealBar f L₄ (extendNZ (f := f) L₂ L₄ I₂).val = redIdealBar f L₂ I₂.val :=
     redIdealBar_map_of_splitSupported f L₂ L₄
-      (mem_nonZeroDivisors_iff_ne_zero.mp I₂.2) hs₂
+      (mem_nonZeroDivisors_iff_ne_zero.mp I₂.property) hs₂
   exact (congrArg ClassGroup.mk0 (Subtype.ext hstab₁.symm)).trans
     (hmk.trans (congrArg ClassGroup.mk0 (Subtype.ext hstab₂)))
 
@@ -338,11 +344,12 @@ theorem isRedJPair_unique (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have : IsScalarTower L₁ L₃ L₄ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower L₂ L₃ L₄ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   -- extend the connecting equation to L₄
-  have hspan₄ := congrArg
-    (Ideal.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L₃ L₄))) hspan
-  rw [Ideal.map_mul, Ideal.map_mul, Ideal.map_span, Set.image_singleton, Ideal.map_span,
-    Set.image_singleton, extendNZ_map_baseChangeTo L₁ L₃ L₄ I₁,
-    extendNZ_map_baseChangeTo L₂ L₃ L₄ I₂] at hspan₄
+  let baseChange := HypRing.baseChangeTo _ (map_map_algebraMap_eq f L₃ L₄)
+  have mapLeft := (map_span_singleton_mul baseChange h (extendNZ (f := f) L₁ L₃ I₁).val).trans
+    (congrArg (Ideal.span {baseChange h} * ·) (extendNZ_map_baseChangeTo L₁ L₃ L₄ I₁))
+  have mapRight := (map_span_singleton_mul baseChange k (extendNZ (f := f) L₂ L₃ I₂).val).trans
+    (congrArg (Ideal.span {baseChange k} * ·) (extendNZ_map_baseChangeTo L₂ L₃ L₄ I₂))
+  have hspan₄ := mapLeft.symm.trans ((congrArg (Ideal.map baseChange) hspan).trans mapRight)
   -- the principal parts have principal reductions
   have hkh := isPrincipal_redIdealBar_span_baseChangeTo L₃ L₄ hf hdeg hN0 hsplitN hsqN h
     hh0 (dvd_mul_right _ _)
@@ -378,17 +385,19 @@ theorem redJ_mul (hf : f.Monic) (hdeg : 0 < f.natDegree)
     IsScalarTower.of_algHom (IntermediateField.inclusion (le_sup_right : L₂ ≤ L₃))
   have hfd₁ : FiniteDimensional L₁ L₃ := Module.Finite.right K L₁ L₃
   have hfd₂ : FiniteDimensional L₂ L₃ := Module.Finite.right K L₂ L₃
-  have hs₁' : SplitSupported (extendNZ (f := f) L₁ L₃ I₁).1 :=
+  have hs₁' : SplitSupported (extendNZ (f := f) L₁ L₃ I₁).val :=
     hs₁.map_baseChangeTo _
-  have hs₂' : SplitSupported (extendNZ (f := f) L₂ L₃ I₂).1 :=
+  have hs₂' : SplitSupported (extendNZ (f := f) L₂ L₃ I₂).val :=
     hs₂.map_baseChangeTo _
-  refine (IsRedJPair.redJ_eq hf hdeg ⟨L₃, inferInstance,
-    extendNZ L₁ L₃ I₁ * extendNZ L₂ L₃ I₂, ?_, ?_, ?_⟩)
-  · exact hs₁'.mul hs₂'
-  · rw [map_mul, hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₁,
-      hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₂, ← MonoidHom.map_mul ClassGroup.mk0]
-  · rw [hr₁, hr₂]
-    exact (mk0_redIdealBar_extendNZ_mul L₁ L₂ L₃ I₁ I₂ hs₁ hs₂).symm
+  have hpair : IsRedJPair (c₁ * c₂) (redJ c₁ * redJ c₂) := by
+    refine ⟨L₃, inferInstance, extendNZ L₁ L₃ I₁ * extendNZ L₂ L₃ I₂, hs₁'.mul hs₂', ?_, ?_⟩
+    · exact (map_mul (HypJac.map (K' := L₃) (f.map (algebraMap O K))) c₁ c₂).trans
+        ((congrArg₂ (· * ·) (hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₁)
+          (hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₂)).trans
+            (MonoidHom.map_mul ClassGroup.mk0 (extendNZ L₁ L₃ I₁) (extendNZ L₂ L₃ I₂)).symm)
+    · exact (congrArg₂ (· * ·) hr₁ hr₂).trans
+        (mk0_redIdealBar_extendNZ_mul L₁ L₂ L₃ I₁ I₂ hs₁ hs₂).symm
+  exact hpair.redJ_eq hf hdeg
 
 /-- **The reduction homomorphism on the Jacobian** (`def:redJ`, `thm:redJ-hom`). -/
 noncomputable def redJHom (hf : f.Monic) (hdeg : 0 < f.natDegree) :

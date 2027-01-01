@@ -87,27 +87,27 @@ theorem potential_sub_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) {x y
 /-- The defect of the `k`-th occurrence edge of `p`. -/
 noncomputable def edgeDefect (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk) (k :
   ℤ) : ℝ :=
-  (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) -
-    tilt n * (h (toPlane (p.1.1 (k + 1))) - h (toPlane (p.1.1 k))) -
-    ((potential h n ω (p.1.1 (k + 1))).toReal - (potential h n ω (p.1.1 k)).toReal)
+  (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) -
+    tilt n * (h (toPlane (p.val.1 (k + 1))) - h (toPlane (p.val.1 k))) -
+    ((potential h n ω (p.val.1 (k + 1))).toReal - (potential h n ω (p.val.1 k)).toReal)
 
 theorem edgeDefect_nonneg {h : Plane →L[ℝ] ℝ} {n : ℕ+} {ω : Config}
     (hfin : ∀ x : ℤ × ℤ, potential h n ω x < ⊤) (p : ParametrizedWalk) (k : ℤ) :
     0 ≤ edgeDefect h n ω p k := by
-  have := potential_sub_le h n ω (p.2.1 k) (hfin _).ne
+  have := potential_sub_le h n ω (p.property.1 k) (hfin _).ne
   unfold edgeDefect
   linarith only [this]
 
 /-- The walk point is the interpolation of the vertex sequence, read through a linear form. -/
 theorem apply_walkPoint (h : Plane →L[ℝ] ℝ) (p : ParametrizedWalk) (u : ℝ) :
-    h (walkPoint p u) = Roads.interpolateSequence (fun k => h (toPlane (p.1.1 k))) u := by
+    h (walkPoint p u) = Roads.interpolateSequence (fun k => h (toPlane (p.val.1 k))) u := by
   simp only [walkPoint, Roads.interpolateSequence, map_add, map_smul, smul_eq_mul]
 
 /-- The real part of the interpolated potential is the interpolation of the real parts. -/
 theorem toReal_occurrencePotential (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
     (hfin : ∀ x : ℤ × ℤ, potential h n ω x < ⊤) (u : ℝ) :
     (occurrencePotential h n ω p u).toReal =
-      Roads.interpolateSequence (fun k => (potential h n ω (p.1.1 k)).toReal) u := by
+      Roads.interpolateSequence (fun k => (potential h n ω (p.val.1 k)).toReal) u := by
   have h0 : 0 ≤ u - (⌊u⌋ : ℝ) := sub_nonneg.2 (Int.floor_le u)
   have h1 : u - (⌊u⌋ : ℝ) ≤ 1 := (Int.fract_lt_one u).le
   have h2 : 0 ≤ 1 - (u - (⌊u⌋ : ℝ)) := sub_nonneg.2 h1
@@ -146,17 +146,17 @@ theorem monotone_defectPotential {h : Plane →L[ℝ] ℝ} {n : ℕ+} {ω : Conf
 theorem occurrenceDefect_eq_sub {h : Plane →L[ℝ] ℝ} {n : ℕ+} {ω : Config}
     (hfin : ∀ x : ℤ × ℤ, potential h n ω x < ⊤) (p : ParametrizedWalk) {a b : ℝ} (hab : a ≤ b) :
     occurrenceDefect h n ω p a b = defectPotential h n ω p b - defectPotential h n ω p a := by
-  have hφ := Roads.sum_occurrenceOverlap_sub (fun k => h (toPlane (p.1.1 k))) hab
-  have hP := Roads.sum_occurrenceOverlap_sub (fun k => (potential h n ω (p.1.1 k)).toReal) hab
+  have hφ := Roads.sum_occurrenceOverlap_sub (fun k => h (toPlane (p.val.1 k))) hab
+  have hP := Roads.sum_occurrenceOverlap_sub (fun k => (potential h n ω (p.val.1 k)).toReal) hab
   have hψ := Roads.sum_occurrenceOverlap_sub (defectSequence h n ω p) hab
   have key : ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, Roads.occurrenceOverlap a b k *
         (defectSequence h n ω p (k + 1) - defectSequence h n ω p k) =
       ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, Roads.occurrenceOverlap a b k *
-          (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) -
+          (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) -
         tilt n * ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, Roads.occurrenceOverlap a b k *
-          (h (toPlane (p.1.1 (k + 1))) - h (toPlane (p.1.1 k))) -
+          (h (toPlane (p.val.1 (k + 1))) - h (toPlane (p.val.1 k))) -
         ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, Roads.occurrenceOverlap a b k *
-          ((potential h n ω (p.1.1 (k + 1))).toReal - (potential h n ω (p.1.1 k)).toReal) := by
+          ((potential h n ω (p.val.1 (k + 1))).toReal - (potential h n ω (p.val.1 k)).toReal) := by
     simp only [defectSequence_succ_sub, edgeDefect, Finset.mul_sum, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun k _ => by ring
   unfold occurrenceDefect forwardExcess defectPotential

@@ -119,7 +119,7 @@ lemma Module.Basis.transvectEquiv_pow_irred_mul_eq (b : Basis (Fin 2) K (Fin 2 �
   rw [← LinearEquiv.toLinearMap_inj]
   apply (b.ntwist₂ hϖ n 0).ext
   intro i
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   match i with
   | 0 =>
       simpa [Subring.smul_def] using

@@ -19,6 +19,7 @@ elaborators of this file turn such a string into a term:
 * `s4_ctree% "n₁ d₁ n₂ d₂ n₃ d₃ …"`: an `LTree (ℚ × ℚ × ℚ)` (one triple per line);
 * `s4_rows% "z tag args …"`: a balanced `WTree Tag` of weighted row tags (one per line).
 
+Large tables supply a list of named string chunks in row order instead of a single literal.
 The elaborators only build terms; the kernel checks every use of the data. `LTree` stores
 the entry of index `i` at the path of the binary digits of `i`, lowest digit first, so that
 `LTree.get` is a short kernel computation.
@@ -41,6 +42,29 @@ noncomputable def LTree.get {α : Type} (t : LTree α) : Nat → α :=
     (fun _ _ fl fr k ↦ bif Nat.beq (k % 2) 0 then fl (k / 2) else fr (k / 2)) t
 
 meta section
+
+/-- Source text for a generated certificate table. -/
+declare_syntax_cat certificateText
+
+/-- A table supplied as a single string literal. -/
+syntax str : certificateText
+
+/-- A table supplied as an ordered list of names of string literals. -/
+syntax "[" ident,+ "]" : certificateText
+
+/-- Read a table literal or join its named literal chunks in row order. -/
+def readCertificateText (source : TSyntax `certificateText) : TermElabM String := do
+  match source with
+  | `(certificateText| $literal:str) => return literal.getString
+  | `(certificateText| [$[$chunks:ident],*]) => withoutExporting do
+      -- The elaborated table contains the parsed rows, so the string chunks can stay private.
+      let parts ← chunks.mapM fun chunk ↦ withRef chunk do
+        let name ← realizeGlobalConstNoOverloadWithInfo chunk
+        let .lit (.strVal text) := (← getConstInfoDefn name).value.consumeMData
+          | throwError "expected a certificate string literal"
+        return text
+      return String.intercalate "\n" parts.toList
+  | _ => throwUnsupportedSyntax
 
 /-- A natural-number literal for a certificate entry. -/
 def naturalExpression (n : Nat) : Expr := mkRawNatLit n
@@ -107,25 +131,25 @@ def productExpression (α β : Expr) (a b : Expr) : Expr :=
 def productType (α β : Expr) : Expr := mkApp2 (Lean.mkConst ``Prod [Level.zero, Level.zero]) α β
 
 /-- Elaborate rational pairs into a low-bit-indexed tree. -/
-elab "s4_qtree% " s:str : term => do
-  let xs ← (← certificateRows s.getString).toArray.mapM fun (row, words) ↦ do
+elab "s4_qtree% " s:certificateText : term => do
+  let xs ← (← certificateRows (← readCertificateText s)).toArray.mapM fun (row, words) ↦ do
     let fields ← parseFields row 2 words
     checkedRational row fields[0]! fields[1]!
   return lowBitExpressionTree (Lean.mkConst ``Rat) xs
 
 /-- Elaborate triples of natural numbers into a low-bit-indexed tree. -/
-elab "s4_ntree3% " s:str : term => do
+elab "s4_ntree3% " s:certificateText : term => do
   let nat := Lean.mkConst ``Nat
-  let xs ← (← certificateRows s.getString).toArray.mapM fun (row, words) ↦ do
+  let xs ← (← certificateRows (← readCertificateText s)).toArray.mapM fun (row, words) ↦ do
     let fields ← parseFields row 3 words
     return productExpression nat (productType nat nat) (naturalExpression fields[0]!)
       (productExpression nat nat (naturalExpression fields[1]!) (naturalExpression fields[2]!))
   return lowBitExpressionTree (productType nat (productType nat nat)) xs
 
 /-- Elaborate triples of rational numbers into a low-bit-indexed tree. -/
-elab "s4_ctree% " s:str : term => do
+elab "s4_ctree% " s:certificateText : term => do
   let q := Lean.mkConst ``Rat
-  let xs ← (← certificateRows s.getString).toArray.mapM fun (row, words) ↦ do
+  let xs ← (← certificateRows (← readCertificateText s)).toArray.mapM fun (row, words) ↦ do
     let fields ← parseFields row 6 words
     let first ← checkedRational row fields[0]! fields[1]!
     let second ← checkedRational row fields[2]! fields[3]!
@@ -168,10 +192,10 @@ termination_by hi - lo
 decreasing_by all_goals omega
 
 /-- Elaborate weighted geometric row tags into a balanced certificate tree. -/
-elab "s4_rows% " s:str : term => do
+elab "s4_rows% " s:certificateText : term => do
   let tagT := Lean.mkConst ``Tag
   let mut leaves : Array Expr := #[]
-  for (row, words) in ← certificateRows s.getString do
+  for (row, words) in ← certificateRows (← readCertificateText s) do
     let weight :: name :: args := words
       | throwError "certificate row {row}: expected a weight and tag"
     let some (constructor, count) := tagConstructor name

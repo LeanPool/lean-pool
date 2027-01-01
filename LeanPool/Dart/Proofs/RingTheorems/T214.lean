@@ -98,7 +98,7 @@ theorem isSimpleRing_of_prime [Nontrivial R] [IsSemisimpleRing R]
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I ↦ ?_
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
-  obtain ⟨a, haI, ha⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨a, haI, ha⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have ha : a ≠ 0 := ha
   obtain ⟨K, hK⟩ := exists_isCompl I.asIdeal
   have hKbot : K = ⊥ := by

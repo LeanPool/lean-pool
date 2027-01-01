@@ -458,7 +458,7 @@ theorem spatialCurl_tsupport_subset (A : VelocityField) :
   apply hz
   change SpatialCurl.curlLinear (fderiv ℝ (fun y : Space => A (z.1, y)) z.2) = 0
   rw [ResidualRegularity.space_fderiv_congr heq]
-  simp only [fderiv_fun_const, Pi.zero_apply, map_zero]
+  simp only [fderiv_fun_const, map_zero]
 
 theorem wave_tsupport_subset (k : ℝ) (Φ : PressureField) (a : VelocityField) :
     tsupport (wave k Φ a) ⊆ tsupport a :=
@@ -2224,13 +2224,13 @@ theorem explicitGraph_geometry {U : Set (ℝ × A)} (hU : IsOpen U)
   · intro x hx
     rw [radialField_aux_derivative v θ ((hK x hx).differentiableAt
         (WithTop.coe_ne_zero.2 ENat.top_ne_zero))]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
   · intro x hx
     rw [radialField_aux_derivative v z ((hK x hx).differentiableAt
         (WithTop.coe_ne_zero.2 ENat.top_ne_zero))]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
   · intro x hx
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
 
 end ExplicitGraph
 
@@ -2509,7 +2509,7 @@ theorem cylindricalCurl_tsupport_subset (R : D → ℝ) (Vr Vθ Vz : D → D)
       filter_upwards [he] with y hy
       exact congrFun hy i
     rw [hei.fderiv_eq]
-    simp only [fderiv_fun_const, Pi.zero_apply]
+    simp only [fderiv_fun_const]
   apply hx
   ext i
   fin_cases i <;> simp only [cylindricalCurl, HarmonicCalculus.along, Fin.isValue, hderiv,

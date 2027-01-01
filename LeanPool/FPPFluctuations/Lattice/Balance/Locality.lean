@@ -74,7 +74,7 @@ theorem ApertureChart.penalized_eq_penalizedIn_of_optimal_walk (c : ApertureChar
 
 private def apertureBalanceWindowEdges (c : ApertureChart) (μ : PtNorm 1) (L : ℝ) :
     Set (Edge 1) :=
-  {e | ∀ x ∈ e.1, |(c.coords μ x).2| ≤ L}
+  {e | ∀ x ∈ e.val, |(c.coords μ x).2| ≤ L}
 
 private theorem aperture_balance_penalizedIn_congr (c : ApertureChart) (μ : PtNorm 1) (N : ℤ)
     (M lam L : ℝ) (z : Plane) {ω ω' : Config 1}

@@ -553,8 +553,10 @@ private def candidate27GroupedRadical528Tail :=
 
 private def candidate27GroupedRadical528C : CompactQuaternaryCoefficients :=
   ⟨1, 2, 5, 29, 0, -1, -5, -1, -5, -3⟩
-private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate27GroupedRadical528B`. -/
+private def candidate27GroupedRadical528BChunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x10dd1e2ccf5,
       0xfeecf0c9a28489363780bcfb63be1fc9bacb1882db49eefce4c95d4b4142d73a,
       0xd3563e913a919fcfbe62af450e3e929a7233ac6e94a031e1e9a1a99575ebd3d0,
@@ -663,8 +665,11 @@ private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
               0xfffffffffffffffffffffffffffff2b438410000008000000000000000000000,
               4 × 0x0000000000000000000000000000000000000000000000000000000000000000
             ]],
-        []⟩,
-      ⟨[0x0,
+        []⟩
+
+/-- Chunk 1 of the table `candidate27GroupedRadical528B`. -/
+private def candidate27GroupedRadical528BChunk1 : BitPlane.Signed :=
+  ⟨[0x0,
           freelyPackedNat%[
               0x50000300,
               0x2084140182020000020400002000000006040a00040120080080400180000080,
@@ -809,8 +814,11 @@ private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
               0x00000000000000000000000000000000000000000000000000290dd9ffe49257,
               0x3222b04000000000000000000000000030bd362895c53f4a3222000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate27GroupedRadical528B`. -/
+private def candidate27GroupedRadical528BChunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1f6ffff7bf7,
           0xefe20000bffffeffedffffffffc7fffeffffffffeffd7f9fdfa7fef7fefdffe5,
           0xfefffbfffffef5ff7fdffb08400fefdfefefdffafbfffebfd7ffdfffebffedff,
@@ -913,8 +921,11 @@ private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
               0x0000000041400010000100000000400400004400000200004000000000400000,
               0x0000000000000800000000080010000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 3 of the table `candidate27GroupedRadical528B`. -/
+private def candidate27GroupedRadical528BChunk3 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x7c74a00000000000000000000000000000000000000000000000000000000,
           0x000000000000000000000080faf0000000000000000000000000000000000000,
           0x00000000000000000000000000000000000000000883f657821291d0b29a13e2,
@@ -960,8 +971,11 @@ private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
             0x000020000c000000008000000004000000000000000000000000000000000000,
             4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0040000000000008000000000000000184000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩
+
+/-- Chunk 4 of the table `candidate27GroupedRadical528B`. -/
+private def candidate27GroupedRadical528BChunk4 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x1ffffffffff,
         7 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f6d
@@ -1133,7 +1147,13 @@ private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
           0xfffffffffffffffffffffff,
           0xffffffffffffffffffffffffffffff0000000000000000000000000000000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate27GroupedRadical528B : BitPlane.InitialBatch :=
+  ⟨
+   ⟨candidate27GroupedRadical528BChunk0, candidate27GroupedRadical528BChunk1,
+    candidate27GroupedRadical528BChunk2, candidate27GroupedRadical528BChunk3⟩,
+   candidate27GroupedRadical528BChunk4,
     freelyPackedNat%[
         0xbfffff7fff,
         0xffeffffffffffffffffffffffffffffffffaffffffdfffffdffffffabf7fffff,
@@ -1410,8 +1430,10 @@ private def candidate27GroupedRadical496Tail :=
 
 private def candidate27GroupedRadical496C : CompactQuaternaryCoefficients :=
   ⟨1, 2, 5, 29, 0, -1, -7, -1, -1, 6⟩
-private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate27GroupedRadical496B`. -/
+private def candidate27GroupedRadical496BChunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1e406394630d84414aaeb13d144f8e1d7c8950360ca6561c94734,
       0xa3a402d013600f6fbe28800a3d6eb99a067b711948cc4431fba511f566409e00,
       0x9a748f960814ae090c2ee00b5140aa66006812f1683a55d821502c4024552016,
@@ -1512,8 +1534,11 @@ private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
               0xffffffffffffffffffffffffffff7fb3bcc19402800000000000000000000000,
               5 × 0x0000000000000000000000000000000000000000000000000000000000000000
             ]],
-        []⟩,
-      ⟨[freelyPackedNat%[
+        []⟩
+
+/-- Chunk 1 of the table `candidate27GroupedRadical496B`. -/
+private def candidate27GroupedRadical496BChunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x5d0226849022f6f29868394400915f698464145e301040204088,
           0x8401122208944c4080da82176510c8801148ab537f48068840240445207266ed,
           0x75b99868be7bc9dc555f3eec9e2755fc36ced72e974ff847d46dfbf616aecfe3,
@@ -1664,8 +1689,11 @@ private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000005e2e967079,
               0x7740290120000000000000000006a2e353316338600000000000000000000000,
               0x00000000000effb7de13e54b0bf9610000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate27GroupedRadical496B`. -/
+private def candidate27GroupedRadical496BChunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1ffb7fffbf6f00017ffff7ffffbfffffffdff5f7ffffffbeff7bf,
           0xffbfdffefbf7ffffbffef7bf7dfffffffbfbffdf7ffedeffbbfffff76fe00000,
           0x0000000010002000004004100002000300409204800000002704000800000001,
@@ -1766,8 +1794,11 @@ private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
               0x40000000000000000000000000000000,
               0x0000100000000000000000000000000000000000000000000000000000000000,
               4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 3 of the table `candidate27GroupedRadical496B`. -/
+private def candidate27GroupedRadical496BChunk3 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x48060000000000000000000000000000000000000,
           0x00000000000000000000000000000000000000000000000000000000001e8dc9,
           0x03b73b0099c10019ed17470626c46830e7a94432424f2b951c2ea1d40dd5ee39,
@@ -1812,7 +1843,12 @@ private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
             4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0001000000000800000000000000000200000000000000000010000000000000,
             0x0000000000000000000000000004000000002000000004000000000000100000
-          ]]⟩⟩,
+          ]]⟩
+
+private def candidate27GroupedRadical496B : BitPlane.InitialBatch :=
+  ⟨
+   ⟨candidate27GroupedRadical496BChunk0, candidate27GroupedRadical496BChunk1,
+    candidate27GroupedRadical496BChunk2, candidate27GroupedRadical496BChunk3⟩,
     [0xaa80a8f36d,
       freelyPackedNat%[
           0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff,

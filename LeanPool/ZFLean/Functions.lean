@@ -596,8 +596,7 @@ theorem fapply_Id {A x : ZFSet} (hx : x ∈ A) :
   generalize_proofs choose _
   obtain ⟨_, mem_id⟩ := choose_spec choose
   rw [pair_mem_Id_iff hx] at mem_id
-  congr
-  rw [←mem_id]
+  exact Subtype.ext mem_id.symm
 
 theorem fapply_mem_range {f A B : ZFSet} (hf : f.IsPFunc A B) {x : ZFSet} (hx : x ∈ f.Dom) :
     (@ᶻf ⟨x, hx⟩).val ∈ B := by

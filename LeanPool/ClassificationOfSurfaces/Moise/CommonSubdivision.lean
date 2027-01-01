@@ -173,13 +173,13 @@ noncomputable def triangleCoords (T : M.Triangle) :
     (M.position ∘ M.orderedVertex T)
     (M.orderedVertex_affineIndependent T)
   exact AffineMap.pi fun v =>
-    if hv : v ∈ T.1 then
+    if hv : v ∈ T.val then
       b.coord (M.triangleEquiv T ⟨v, hv⟩)
     else
       AffineMap.const ℝ Plane 0
 
 @[simp] theorem triangleCoords_apply_of_mem (T : M.Triangle)
-    {v : M.Vertex} (hv : v ∈ T.1) (p : Plane) :
+    {v : M.Vertex} (hv : v ∈ T.val) (p : Plane) :
     M.triangleCoords T p v =
       (affineBasisOfTriangle
         (M.position ∘ M.orderedVertex T)
@@ -189,13 +189,13 @@ noncomputable def triangleCoords (T : M.Triangle) :
   simp only [triangleCoords, AffineMap.pi_apply, hv, ↓reduceDIte]
 
 @[simp] theorem triangleCoords_apply_of_notMem (T : M.Triangle)
-    {v : M.Vertex} (hv : v ∉ T.1) (p : Plane) :
+    {v : M.Vertex} (hv : v ∉ T.val) (p : Plane) :
     M.triangleCoords T p v = 0 := by
   classical
   simp [triangleCoords, hv]
 
 theorem triangleCoords_support (T : M.Triangle) (p : Plane) :
-    ∀ v ∉ T.1, M.triangleCoords T p v = 0 :=
+    ∀ v ∉ T.val, M.triangleCoords T p v = 0 :=
   fun _ hv => M.triangleCoords_apply_of_notMem T hv p
 
 theorem sum_triangleCoords (T : M.Triangle) (p : Plane) :
@@ -206,17 +206,17 @@ theorem sum_triangleCoords (T : M.Triangle) (p : Plane) :
     (M.orderedVertex_affineIndependent T)
   calc
     ∑ v, M.triangleCoords T p v =
-        ∑ v ∈ T.1, M.triangleCoords T p v := by
+        ∑ v ∈ T.val, M.triangleCoords T p v := by
       symm
-      exact Finset.sum_subset (Finset.subset_univ T.1)
+      exact Finset.sum_subset (Finset.subset_univ T.val)
         (fun v _ hv => M.triangleCoords_apply_of_notMem T hv p)
-    _ = ∑ v : T.1, M.triangleCoords T p v.1 := by
+    _ = ∑ v : T.val, M.triangleCoords T p v.val := by
       rw [Finset.sum_coe_sort]
     _ =
-        ∑ v : T.1, b.coord (M.triangleEquiv T v) p := by
+        ∑ v : T.val, b.coord (M.triangleEquiv T v) p := by
       apply Finset.sum_congr rfl
       intro v hv
-      exact M.triangleCoords_apply_of_mem T v.2 p
+      exact M.triangleCoords_apply_of_mem T v.property p
     _ = ∑ i : Fin 3, b.coord i p :=
       (M.triangleEquiv T).sum_comp (fun i => b.coord i p)
     _ = 1 := b.sum_coord_apply_eq_one p
@@ -230,20 +230,20 @@ theorem baryEval_triangleCoords (T : M.Triangle) (p : Plane) :
   rw [M.toPlaneComplex.baryEval_eq_sum_of_support
     (M.triangleCoords_support T p)]
   calc
-    ∑ v ∈ T.1, M.triangleCoords T p v • M.toPlaneComplex.position v =
-        ∑ v : T.1, M.triangleCoords T p v.1 •
-          M.toPlaneComplex.position v.1 := (Finset.sum_coe_sort T.1 _).symm
-    _ = ∑ v : T.1, M.triangleCoords T p v.1 • M.position v.1 := rfl
+    ∑ v ∈ T.val, M.triangleCoords T p v • M.toPlaneComplex.position v =
+        ∑ v : T.val, M.triangleCoords T p v.val •
+          M.toPlaneComplex.position v.val := (Finset.sum_coe_sort T.val _).symm
+    _ = ∑ v : T.val, M.triangleCoords T p v.val • M.position v.val := rfl
     _ =
-        ∑ v : T.1, b.coord (M.triangleEquiv T v) p •
-          M.position v.1 := by
+        ∑ v : T.val, b.coord (M.triangleEquiv T v) p •
+          M.position v.val := by
       apply Finset.sum_congr rfl
       intro v hv
-      rw [M.triangleCoords_apply_of_mem T v.2 p]
+      rw [M.triangleCoords_apply_of_mem T v.property p]
     _ = ∑ i : Fin 3, b.coord i p •
           M.position (M.orderedVertex T i) := by
       calc
-        _ = ∑ v : T.1, b.coord (M.triangleEquiv T v) p •
+        _ = ∑ v : T.val, b.coord (M.triangleEquiv T v) p •
             M.position (M.orderedVertex T (M.triangleEquiv T v)) := by
           apply Finset.sum_congr rfl
           intro v hv
@@ -258,9 +258,9 @@ theorem baryEval_triangleCoords (T : M.Triangle) (p : Plane) :
       exact b.linear_combination_coord_eq_self p
 
 theorem triangleCoords_nonneg_of_mem (T : M.Triangle) {p : Plane}
-    (hp : p ∈ M.triangleCarrier T.1) (v : M.Vertex) :
+    (hp : p ∈ M.triangleCarrier T.val) (v : M.Vertex) :
     0 ≤ M.triangleCoords T p v := by
-  by_cases hv : v ∈ T.1
+  by_cases hv : v ∈ T.val
   · let k : Fin 3 := M.triangleEquiv T ⟨v, hv⟩
     rw [M.triangleCoords_apply_of_mem T hv p]
     change 0 ≤ M.oppositeCoord T k p
@@ -317,13 +317,13 @@ theorem exists_target_triangle_of_refineTo
     (N : TriangleMesh) (hsupport : M.toPlaneComplex.support = N.toPlaneComplex.support)
     (T : (M.refineTo N).Triangle) :
     ∃ U : N.Triangle,
-      (M.refineTo N).triangleCarrier T.1 ⊆ N.triangleCarrier U.1 := by
+      (M.refineTo N).triangleCarrier T.val ⊆ N.triangleCarrier U.val := by
   let R := M.refineTo N
   obtain ⟨x, hx⟩ := R.interior_triangleCarrier_nonempty T
   have hxSupport : x ∈ N.toPlaneComplex.support := by
     rw [← hsupport, ← M.refineTo_support N]
     rw [R.toPlaneComplex_support]
-    exact Set.mem_iUnion.mpr ⟨T.1, Set.mem_iUnion.mpr ⟨T.2, interior_subset hx⟩⟩
+    exact Set.mem_iUnion.mpr ⟨T.val, Set.mem_iUnion.mpr ⟨T.property, interior_subset hx⟩⟩
   rw [N.toPlaneComplex_support] at hxSupport
   simp only [Set.mem_iUnion] at hxSupport
   obtain ⟨u, hu, hxu⟩ := hxSupport
@@ -332,8 +332,8 @@ theorem exists_target_triangle_of_refineTo
   have hxCoordPos (k : Fin 3) : 0 < N.oppositeCoord U k x := by
     have hxnonneg : 0 ≤ N.oppositeCoord U k x :=
       N.oppositeCoord_nonneg_of_mem_parent U k hxu
-    rcases M.refineTo_isMonochromatic N U k T.1 T.2 with hpos | hneg
-    · have hsubset : R.triangleCarrier T.1 ⊆ {p | 0 ≤ N.oppositeCoord U k p} := by
+    rcases M.refineTo_isMonochromatic N U k T.val T.property with hpos | hneg
+    · have hsubset : R.triangleCarrier T.val ⊆ {p | 0 ≤ N.oppositeCoord U k p} := by
         apply convexHull_min
         · rintro p ⟨v, hv, rfl⟩
           exact hpos v hv
@@ -346,7 +346,7 @@ theorem exists_target_triangle_of_refineTo
       rw [interior_affine_nonneg_of_surjective (N.oppositeCoord U k)
         hsurj] at hxint
       exact hxint
-    · have hsubset : R.triangleCarrier T.1 ⊆ {p | N.oppositeCoord U k p ≤ 0} := by
+    · have hsubset : R.triangleCarrier T.val ⊆ {p | N.oppositeCoord U k p ≤ 0} := by
         apply convexHull_min
         · rintro p ⟨v, hv, rfl⟩
           exact hneg v hv
@@ -363,22 +363,22 @@ theorem exists_target_triangle_of_refineTo
   intro p hp
   let b := affineBasisOfTriangle (N.position ∘ N.orderedVertex U)
     (N.orderedVertex_affineIndependent U)
-  have hcarrier : N.triangleCarrier U.1 = {q | ∀ k : Fin 3, 0 ≤ b.coord k q} := by
+  have hcarrier : N.triangleCarrier U.val = {q | ∀ k : Fin 3, 0 ≤ b.coord k q} := by
     rw [TriangleMesh.triangleCarrier]
-    have hrange : N.position '' (U.1 : Set N.Vertex) = Set.range b := by
-      change N.position '' (U.1 : Set N.Vertex) =
+    have hrange : N.position '' (U.val : Set N.Vertex) = Set.range b := by
+      change N.position '' (U.val : Set N.Vertex) =
         Set.range (N.position ∘ N.orderedVertex U)
       rw [Set.range_comp, N.range_orderedVertex U]
     rw [hrange, b.convexHull_eq_nonneg_coord]
   rw [hcarrier]
   intro k
   change 0 ≤ N.oppositeCoord U k p
-  rcases M.refineTo_isMonochromatic N U k T.1 T.2 with hpos | hneg
+  rcases M.refineTo_isMonochromatic N U k T.val T.property with hpos | hneg
   · apply convexHull_min ?_
       ((convex_Ici (0 : ℝ)).affine_preimage (N.oppositeCoord U k)) hp
     rintro q ⟨v, hv, rfl⟩
     exact hpos v hv
-  · have hsubset : R.triangleCarrier T.1 ⊆ {q | N.oppositeCoord U k q ≤ 0} := by
+  · have hsubset : R.triangleCarrier T.val ⊆ {q | N.oppositeCoord U k q ≤ 0} := by
       apply convexHull_min
       · rintro q ⟨v, hv, rfl⟩
         exact hneg v hv
@@ -395,10 +395,10 @@ theorem exists_target_triangle_of_refineByLines_of_interior_inter_support
     (N : TriangleMesh) (lines : List (Plane →ᵃ[ℝ] ℝ))
     (hlines : ∀ a ∈ N.coordinateLines, a ∈ lines)
     (T : (M.refineByLines lines).Triangle)
-    (hhit : (interior ((M.refineByLines lines).triangleCarrier T.1) ∩
+    (hhit : (interior ((M.refineByLines lines).triangleCarrier T.val) ∩
       N.toPlaneComplex.support).Nonempty) :
     ∃ U : N.Triangle,
-      (M.refineByLines lines).triangleCarrier T.1 ⊆ N.triangleCarrier U.1 := by
+      (M.refineByLines lines).triangleCarrier T.val ⊆ N.triangleCarrier U.val := by
   let R := M.refineByLines lines
   obtain ⟨x, hxint, hxSupport⟩ := hhit
   rw [N.toPlaneComplex_support] at hxSupport
@@ -412,8 +412,8 @@ theorem exists_target_triangle_of_refineByLines_of_interior_inter_support
   have hxCoordPos (k : Fin 3) : 0 < N.oppositeCoord U k x := by
     have hxnonneg : 0 ≤ N.oppositeCoord U k x :=
       N.oppositeCoord_nonneg_of_mem_parent U k hxu
-    rcases hmono k T.1 T.2 with hpos | hneg
-    · have hsubset : R.triangleCarrier T.1 ⊆ {p | 0 ≤ N.oppositeCoord U k p} := by
+    rcases hmono k T.val T.property with hpos | hneg
+    · have hsubset : R.triangleCarrier T.val ⊆ {p | 0 ≤ N.oppositeCoord U k p} := by
         apply convexHull_min
         · rintro p ⟨v, hv, rfl⟩
           exact hpos v hv
@@ -426,7 +426,7 @@ theorem exists_target_triangle_of_refineByLines_of_interior_inter_support
       rw [interior_affine_nonneg_of_surjective (N.oppositeCoord U k)
         hsurj] at hxint'
       exact hxint'
-    · have hsubset : R.triangleCarrier T.1 ⊆ {p | N.oppositeCoord U k p ≤ 0} := by
+    · have hsubset : R.triangleCarrier T.val ⊆ {p | N.oppositeCoord U k p ≤ 0} := by
         apply convexHull_min
         · rintro p ⟨v, hv, rfl⟩
           exact hneg v hv
@@ -443,22 +443,22 @@ theorem exists_target_triangle_of_refineByLines_of_interior_inter_support
   intro p hp
   let b := affineBasisOfTriangle (N.position ∘ N.orderedVertex U)
     (N.orderedVertex_affineIndependent U)
-  have hcarrier : N.triangleCarrier U.1 = {q | ∀ k : Fin 3, 0 ≤ b.coord k q} := by
+  have hcarrier : N.triangleCarrier U.val = {q | ∀ k : Fin 3, 0 ≤ b.coord k q} := by
     rw [TriangleMesh.triangleCarrier]
-    have hrange : N.position '' (U.1 : Set N.Vertex) = Set.range b := by
-      change N.position '' (U.1 : Set N.Vertex) =
+    have hrange : N.position '' (U.val : Set N.Vertex) = Set.range b := by
+      change N.position '' (U.val : Set N.Vertex) =
         Set.range (N.position ∘ N.orderedVertex U)
       rw [Set.range_comp, N.range_orderedVertex U]
     rw [hrange, b.convexHull_eq_nonneg_coord]
   rw [hcarrier]
   intro k
   change 0 ≤ N.oppositeCoord U k p
-  rcases hmono k T.1 T.2 with hpos | hneg
+  rcases hmono k T.val T.property with hpos | hneg
   · apply convexHull_min ?_
       ((convex_Ici (0 : ℝ)).affine_preimage (N.oppositeCoord U k)) hp
     rintro q ⟨v, hv, rfl⟩
     exact hpos v hv
-  · have hsubset : R.triangleCarrier T.1 ⊆ {q | N.oppositeCoord U k q ≤ 0} := by
+  · have hsubset : R.triangleCarrier T.val ⊆ {q | N.oppositeCoord U k q ≤ 0} := by
       apply convexHull_min
       · rintro q ⟨v, hv, rfl⟩
         exact hneg v hv
@@ -470,10 +470,10 @@ theorem exists_target_triangle_of_refineByLines_of_interior_inter_support
 `exists_target_triangle_of_refineTo`, the source and target supports need not agree. -/
 theorem exists_target_triangle_of_refineTo_of_interior_inter_support
     (N : TriangleMesh) (T : (M.refineTo N).Triangle)
-    (hhit : (interior ((M.refineTo N).triangleCarrier T.1) ∩
+    (hhit : (interior ((M.refineTo N).triangleCarrier T.val) ∩
       N.toPlaneComplex.support).Nonempty) :
     ∃ U : N.Triangle,
-      (M.refineTo N).triangleCarrier T.1 ⊆ N.triangleCarrier U.1 := by
+      (M.refineTo N).triangleCarrier T.val ⊆ N.triangleCarrier U.val := by
   exact M.exists_target_triangle_of_refineByLines_of_interior_inter_support N
     N.coordinateLines (fun _ ha => ha) T hhit
 
@@ -515,7 +515,7 @@ theorem refineToSupport_support (N : TriangleMesh)
     obtain ⟨U, hTU⟩ :=
       M.exists_target_triangle_of_refineTo_of_interior_inter_support N T htData.2
     rw [TriangleMesh.toPlaneComplex_support]
-    exact Set.mem_iUnion.mpr ⟨U.1, Set.mem_iUnion.mpr ⟨U.2, hTU hxt⟩⟩
+    exact Set.mem_iUnion.mpr ⟨U.val, Set.mem_iUnion.mpr ⟨U.property, hTU hxt⟩⟩
   · rw [TriangleMesh.toPlaneComplex_support]
     intro x hx
     simp only [Set.mem_iUnion] at hx
@@ -569,8 +569,8 @@ theorem refineToSupport_subdivides (N : TriangleMesh)
     let T : (M.refineTo N).Triangle := ⟨t, htData.1⟩
     obtain ⟨U, hTU⟩ :=
       M.exists_target_triangle_of_refineTo_of_interior_inter_support N T htData.2
-    refine ⟨U.1, N.mem_faces_iff.mpr ⟨?_, U.1, U.2, subset_rfl⟩, ?_⟩
-    · exact Finset.card_pos.mp (by rw [N.card_triangle U.1 U.2]; omega)
+    refine ⟨U.val, N.mem_faces_iff.mpr ⟨?_, U.val, U.property, subset_rfl⟩, ?_⟩
+    · exact Finset.card_pos.mp (by rw [N.card_triangle U.val U.property]; omega)
     · exact (convexHull_mono (Set.image_mono hst)).trans hTU
 
 /-- `M.refineTo N` is a subdivision of `N` when the two meshes have the same support. -/
@@ -583,8 +583,8 @@ theorem refineTo_subdivides_right (N : TriangleMesh)
     obtain ⟨-, t, ht, hst⟩ := (M.refineTo N).mem_faces_iff.mp hs
     let T : (M.refineTo N).Triangle := ⟨t, ht⟩
     obtain ⟨U, hTU⟩ := M.exists_target_triangle_of_refineTo N hsupport T
-    refine ⟨U.1, N.mem_faces_iff.mpr ⟨?_, U.1, U.2, subset_rfl⟩, ?_⟩
-    · exact Finset.card_pos.mp (by rw [N.card_triangle U.1 U.2]; omega)
+    refine ⟨U.val, N.mem_faces_iff.mpr ⟨?_, U.val, U.property, subset_rfl⟩, ?_⟩
+    · exact Finset.card_pos.mp (by rw [N.card_triangle U.val U.property]; omega)
     · exact (convexHull_mono (Set.image_mono hst)).trans hTU
 
 /-- Two finite plane triangle meshes with equal support have an explicit common subdivision. -/
@@ -734,7 +734,7 @@ noncomputable def mapComplexOn (f : Plane → Plane)
       have hAcard : A.card ≤ 2 := Finset.card_image_le.trans hcard
       let e : s ↪ A :=
         { toFun := fun v =>
-            ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩
+            ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.property, rfl⟩⟩
           inj' := by
             intro v w hvw
             apply Subtype.ext
@@ -767,7 +767,7 @@ noncomputable def mapComplexOn (f : Plane → Plane)
       convert hmap using 1
       funext v
       simpa only [Function.comp_apply] using
-        hfg (subset_convexHull ℝ _ ⟨v, v.2, rfl⟩)
+        hfg (subset_convexHull ℝ _ ⟨v, v.property, rfl⟩)
   face_inter := by
     intro s hs t ht
     have hcarrier (u : Finset K.Vertex) (hu : u ∈ K.simplexes) :
@@ -843,7 +843,7 @@ noncomputable def mapComplex (f : Plane → Plane)
       have hAcard : A.card ≤ 2 := (Finset.card_image_le.trans hcard)
       have hAI := affineIndependent_finset_of_card_le_two A hAcard
       let e : s ↪ A :=
-        { toFun := fun v => ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩
+        { toFun := fun v => ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.property, rfl⟩⟩
           inj' := by
             intro v w hvw
             apply Subtype.ext
@@ -876,7 +876,7 @@ noncomputable def mapComplex (f : Plane → Plane)
       convert hmap using 1
       funext v
       simpa only [Function.comp_apply] using
-        hfg (subset_convexHull ℝ _ ⟨v, v.2, rfl⟩)
+        hfg (subset_convexHull ℝ _ ⟨v, v.property, rfl⟩)
   face_inter := by
     intro s hs t ht
     have hcarrier (u : Finset K.Vertex) (hu : u ∈ K.simplexes) :

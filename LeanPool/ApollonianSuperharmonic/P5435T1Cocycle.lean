@@ -38,44 +38,44 @@ theorem P5435T1Cocycle (K : DiamondParameter) :
 -- BODY
   classical
   let g := DiamondOdometer K
-  let k : Int := K.1
+  let k : Int := K.val
   have hk : (k : Real) ≠ 0 := by
-    have h : 0 < k := by dsimp [k]; exact_mod_cast K.2
+    have h : 0 < k := by dsimp [k]; exact_mod_cast K.property
     exact_mod_cast ne_of_gt h
   have hk1 : (k : Real) + 1 ≠ 0 := by
-    have h : 0 < k := by dsimp [k]; exact_mod_cast K.2
+    have h : 0 < k := by dsimp [k]; exact_mod_cast K.property
     have h' : (0 : Real) < k := by exact_mod_cast h
     linarith
   obtain ⟨ha, hb, _, hf⟩ := (Classical.choose_spec (DiamondOdometerExistsUnique K)).1
-  change (∀ x, g (x + ⟨0, -(2 * K.1 : Int)⟩) = g x +
-    (-(K.1 : Int))*x.re + ((K.1 : Int)-1)*x.im -
-      (K.1 : Int)*((K.1 : Int)-2)) at ha
-  change (∀ x, g (x + ⟨(K.1+1 : Int), (K.1 : Int)⟩) = g x +
-    (K.1 : Int)*x.re + x.im + (K.1 : Int)*(K.1+1)/2) at hb
+  change (∀ x, g (x + ⟨0, -(2 * K.val : Int)⟩) = g x +
+    (-(K.val : Int))*x.re + ((K.val : Int)-1)*x.im -
+      (K.val : Int)*((K.val : Int)-2)) at ha
+  change (∀ x, g (x + ⟨(K.val+1 : Int), (K.val : Int)⟩) = g x +
+    (K.val : Int)*x.re + x.im + (K.val : Int)*(K.val+1)/2) at hb
   have hF : ∀ x, x ∈ DiamondVertexDomains K false →
       g x = (Int.natAbs x.re : Int)*((Int.natAbs x.re : Int)-1)/2 -
         (x.re-x.im)^2/4 := hf
   have hzero : g 0 = 0 := by
     have hmem : (0 : GaussianInt) ∈ DiamondVertexDomains K false := by
       change max (Int.natAbs (0 : GaussianInt).re)
-        (max (Int.natAbs ((0 : GaussianInt).im - (K.1 : Int)))
+        (max (Int.natAbs ((0 : GaussianInt).im - (K.val : Int)))
           (Int.natAbs (0 : GaussianInt).re +
-            Int.natAbs ((0 : GaussianInt).im - (K.1 : Int)) - 1)) ≤ K.1
+            Int.natAbs ((0 : GaussianInt).im - (K.val : Int)) - 1)) ≤ K.val
       norm_num
     have h := hF 0 hmem
     norm_num at h
     exact h
   let H := quadraticCocycleSubgroup (DiamondPeakMatrix K) g hzero
-  have hgen : {v : GaussianInt | v = ⟨0, -(2 * K.1 : Int)⟩ ∨
-      v = ⟨(K.1 + 1 : Int), (K.1 : Int)⟩} ⊆ H := by
+  have hgen : {v : GaussianInt | v = ⟨0, -(2 * K.val : Int)⟩ ∨
+      v = ⟨(K.val + 1 : Int), (K.val : Int)⟩} ⊆ H := by
     intro v hv
     rcases hv with rfl | rfl
     · refine ⟨⟨-k, k-1⟩, ?_, ?_⟩
       · dsimp [DiamondPeakMatrix]
         ext i; fin_cases i <;>
           simp [Matrix.mulVec, dotProduct, k]
-        field_simp [show (K.1 : Real) ≠ 0 by simpa [k] using hk,
-          show (K.1 : Real)+1 ≠ 0 by simpa [k] using hk1]
+        field_simp [show (K.val : Real) ≠ 0 by simpa [k] using hk,
+          show (K.val : Real)+1 ≠ 0 by simpa [k] using hk1]
         ring
       · intro x
         have h := ha x
@@ -91,8 +91,8 @@ theorem P5435T1Cocycle (K : DiamondParameter) :
         ext i; fin_cases i <;>
           simp [Matrix.mulVec, dotProduct, k]
         all_goals
-          field_simp [show (K.1 : Real) ≠ 0 by simpa [k] using hk,
-            show (K.1 : Real)+1 ≠ 0 by simpa [k] using hk1]
+          field_simp [show (K.val : Real) ≠ 0 by simpa [k] using hk,
+            show (K.val : Real)+1 ≠ 0 by simpa [k] using hk1]
           ring
       · intro x
         have h := hb x

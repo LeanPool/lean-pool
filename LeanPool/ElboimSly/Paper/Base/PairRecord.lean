@@ -70,7 +70,7 @@ theorem pairPlan_coord (path : PathRule Unit d) (junk : CycEntry Unit d) {k : �
 omit [Fact (0 < β)] in
 theorem pairPlan_E_fn (path : PathRule Unit d) (k : ℕ) (s : ℝ≥0) :
     ((pairPlan d β a b ra rb L).E path k).path.fn s =
-      (path k ((pairPlan d β a b ra rb L).ideal path k)).1.fn (min s L) := by
+      (path k ((pairPlan d β a b ra rb L).ideal path k)).val.fn (min s L) := by
   unfold CycPlan.E CycPlan.nextEntry
   simp only [CycEntry.path, CycPath.cut]
   rw [pairPlan_stopLen]
@@ -92,7 +92,7 @@ theorem envFn_fwd (ν : Measure (Unit × RingSpace d β)) (δ : CycData Unit d)
     (hf : δ.fwd = true) (s : ℝ≥0) :
     envFn ν δ s = ElboimSly.cycWalk (cycSlice () ν) δ.start δ.phase (s : ℝ) := by
   unfold envFn ElboimSly.cycWalk
-  have h0 : (0 : ℝ) ≤ s := s.2
+  have h0 : (0 : ℝ) ≤ s := s.val_nonneg
   simp only [h0, ↓reduceIte]
   rw [Real.toNNReal_coe]
   simp [envMeasure, hf, CycData.copy, CycData.sgn]
@@ -106,7 +106,7 @@ theorem envFinal_coord_zero {ν : Measure (Unit × RingSpace d β)} (hν : CycGo
   rw [pairPlan_coord a b ra rb L _ junk (by norm_num), pairPlan_E_fn]
   have := (envPath_len (δ := (pairPlan d β a b ra rb L).start 0 ((pairPlan d β a b ra rb L).ideal
     (fun k ρ => envPath ν ((pairPlan d β a b ra rb L).start k ρ)) 0)) (hν ())).2
-  change (envPath ν _).1.fn _ = _
+  change (envPath ν _).val.fn _ = _
   rw [this]
   exact envFn_fwd ν _ rfl _
 
@@ -119,7 +119,7 @@ theorem envFinal_coord_one {ν : Measure (Unit × RingSpace d β)} (hν : CycGoo
   rw [pairPlan_coord a b ra rb L _ junk (by norm_num), pairPlan_E_fn]
   have := (envPath_len (δ := (pairPlan d β a b ra rb L).start 1 ((pairPlan d β a b ra rb L).ideal
     (fun k ρ => envPath ν ((pairPlan d β a b ra rb L).start k ρ)) 1)) (hν ())).2
-  change (envPath ν _).1.fn _ = _
+  change (envPath ν _).val.fn _ = _
   rw [this]
   exact envFn_fwd ν _ rfl _
 
@@ -135,7 +135,7 @@ def pairJx : ∀ k : ℕ, CycRecN Unit d k → Fin 2 := fun k _ => if k = 0 then
 /-- The path rule of the driven record of `𝔭`. -/
 noncomputable def pairDrvRule (X : Fin 2 → CycPath d) : PathRule Unit d := fun k ρ =>
   drivenPath β (CycRec.region β (Sum.inl ⟨k, ρ⟩)) (CycRec.ringSet β (Sum.inl ⟨k, ρ⟩))
-    ((pairPlan d β a b ra rb L).start k ρ) (X (pairJx k ρ)).1 (drvOffset pairJx ρ (pairJx k ρ))
+    ((pairPlan d β a b ra rb L).start k ρ) (X (pairJx k ρ)).val (drvOffset pairJx ρ (pairJx k ρ))
 
 omit [Fact (0 < β)] in
 theorem pairPlan_drivenFinal (X : Fin 2 → CycPath d) :
@@ -166,9 +166,9 @@ theorem drvOffset_one (ρ : CycRecN Unit d 1) :
   simp [pairJx]
 
 /-- The path of the first walk of the driven record: `a + X₁` on `[0, L]`. -/
-theorem pairDrvRule_zero (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0) (hL : (L : ℝ) < β) :
-    ∀ t ≤ L, (pairDrvRule (β := β) a b ra rb L X 0 Fin.elim0).1.fn t = a + (X 0).1.fn t := by
-  have h := drivenPath_one (a := a) (ra := ra) (X := (X 0).1) (X 0).2 hX0 hL
+theorem pairDrvRule_zero (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0) (hL : (L : ℝ) < β) :
+    ∀ t ≤ L, (pairDrvRule (β := β) a b ra rb L X 0 Fin.elim0).val.fn t = a + (X 0).val.fn t := by
+  have h := drivenPath_one (a := a) (ra := ra) (X := (X 0).val) (X 0).property hX0 hL
     (CycRec.region β (Sum.inl ⟨0, (Fin.elim0 : CycRecN Unit d 0)⟩))
     (CycRec.ringSet β (Sum.inl ⟨0, (Fin.elim0 : CycRecN Unit d 0)⟩))
     (fun e θ => by rw [region_zero]; exact notMem_empty _)
@@ -177,17 +177,17 @@ theorem pairDrvRule_zero (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0) (hL 
   rw [pairPlan_start_zero, drvOffset_zero', pairJx_zero]
   exact h
 
-theorem drivenFinal_coord_zero (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
+theorem drivenFinal_coord_zero (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
     (hL : (L : ℝ) < β) (junk : CycEntry Unit d) (s : ℝ≥0) :
     (((pairPlan d β a b ra rb L).drivenFinal pairJx X).coord junk 0).path.fn s =
-      a + (X 0).1.fn (min s L) := by
+      a + (X 0).val.fn (min s L) := by
   rw [pairPlan_drivenFinal, pairPlan_coord a b ra rb L _ junk (by norm_num), pairPlan_E_fn]
   exact pairDrvRule_zero a b ra rb L X hX0 hL _ (min_le_right _ _)
 
-theorem pairDrv_firstWalk (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
+theorem pairDrv_firstWalk (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
     (hL : (L : ℝ) < β) :
     FirstWalk ((pairPlan d β a b ra rb L).ideal (pairDrvRule (β := β) a b ra rb L X) 1) a ra
-      (X 0).1 L := by
+      (X 0).val L := by
   set P := pairPlan d β a b ra rb L with hP
   set path := pairDrvRule (β := β) a b ra rb L X with hpath
   have h0 : P.ideal path 1 0 = P.E path 0 := P.ideal_apply path 1 0
@@ -199,33 +199,33 @@ theorem pairDrv_firstWalk (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
     rw [min_eq_left ht] at this ⊢
     exact this
 
-theorem pairDrvRule_one (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
-    (hX1 : (X 1).1.fn 0 = 0) (hL : (L : ℝ) < β) :
+theorem pairDrvRule_one (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
+    (hX1 : (X 1).val.fn 0 = 0) (hL : (L : ℝ) < β) :
     ∀ t ≤ L, (pairDrvRule (β := β) a b ra ra L X 1
-      ((pairPlan d β a b ra ra L).ideal (pairDrvRule (β := β) a b ra ra L X) 1)).1.fn t =
-        twoParticle a b (X 0).1.fn (X 1).1.fn t := by
+      ((pairPlan d β a b ra ra L).ideal (pairDrvRule (β := β) a b ra ra L X) 1)).val.fn t =
+        twoParticle a b (X 0).val.fn (X 1).val.fn t := by
   have hfw := pairDrv_firstWalk a b ra ra L X hX0 hL
-  have h := drivenPath_two (b := b) (X 0).2 (X 1).2 hX0 hX1 hL hfw
+  have h := drivenPath_two (b := b) (X 0).property (X 1).property hX0 hX1 hL hfw
   unfold pairDrvRule
   rw [pairPlan_start_one, drvOffset_one, pairJx_one]
   exact h
 
 /-- **cyclic walks within one lap (b)**, driven record, walk 2: the two-particle path stopped at
 `L` . -/
-theorem drivenFinal_coord_one (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
-    (hX1 : (X 1).1.fn 0 = 0) (hL : (L : ℝ) < β) (junk : CycEntry Unit d) (s : ℝ≥0) :
+theorem drivenFinal_coord_one (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
+    (hX1 : (X 1).val.fn 0 = 0) (hL : (L : ℝ) < β) (junk : CycEntry Unit d) (s : ℝ≥0) :
     (((pairPlan d β a b ra ra L).drivenFinal pairJx X).coord junk 1).path.fn s =
-      twoParticle a b (X 0).1.fn (X 1).1.fn (min s L) := by
+      twoParticle a b (X 0).val.fn (X 1).val.fn (min s L) := by
   rw [pairPlan_drivenFinal, pairPlan_coord a b ra ra L _ junk (by norm_num), pairPlan_E_fn]
   exact pairDrvRule_one a b ra L X hX0 hX1 hL _ (min_le_right _ _)
 
-theorem pairDrvRule_one_far (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
-    (hX1 : (X 1).1.fn 0 = 0) (hL : (L : ℝ) < β) (h1 : ra + L < rb) (h2 : rb + L < ra + β) :
+theorem pairDrvRule_one_far (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
+    (hX1 : (X 1).val.fn 0 = 0) (hL : (L : ℝ) < β) (h1 : ra + L < rb) (h2 : rb + L < ra + β) :
     ∀ t ≤ L, (pairDrvRule (β := β) a b ra rb L X 1
-      ((pairPlan d β a b ra rb L).ideal (pairDrvRule (β := β) a b ra rb L X) 1)).1.fn t =
-        b + (X 1).1.fn t := by
+      ((pairPlan d β a b ra rb L).ideal (pairDrvRule (β := β) a b ra rb L X) 1)).val.fn t =
+        b + (X 1).val.fn t := by
   have hfw := pairDrv_firstWalk a b ra rb L X hX0 hL
-  have h := drivenPath_two_far (b := b) (X 1).2 hX1 hL hfw h1 h2
+  have h := drivenPath_two_far (b := b) (X 1).property hX1 hL hfw h1 h2
   unfold pairDrvRule
   rw [pairPlan_start_one, drvOffset_one, pairJx_one]
   exact h
@@ -233,11 +233,11 @@ theorem pairDrvRule_one_far (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
 /-- **cyclic walks within one lap (c)**, driven record, walk 2: `b + X₂` stopped at `L` , when the
 windows
 are disjoint modulo `β`. -/
-theorem drivenFinal_coord_one_far (X : Fin 2 → CycPath d) (hX0 : (X 0).1.fn 0 = 0)
-    (hX1 : (X 1).1.fn 0 = 0) (hL : (L : ℝ) < β) (h1 : ra + L < rb) (h2 : rb + L < ra + β)
+theorem drivenFinal_coord_one_far (X : Fin 2 → CycPath d) (hX0 : (X 0).val.fn 0 = 0)
+    (hX1 : (X 1).val.fn 0 = 0) (hL : (L : ℝ) < β) (h1 : ra + L < rb) (h2 : rb + L < ra + β)
     (junk : CycEntry Unit d) (s : ℝ≥0) :
     (((pairPlan d β a b ra rb L).drivenFinal pairJx X).coord junk 1).path.fn s =
-      b + (X 1).1.fn (min s L) := by
+      b + (X 1).val.fn (min s L) := by
   rw [pairPlan_drivenFinal, pairPlan_coord a b ra rb L _ junk (by norm_num), pairPlan_E_fn]
   exact pairDrvRule_one_far a b ra rb L X hX0 hX1 hL h1 h2 _ (min_le_right _ _)
 

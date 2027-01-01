@@ -124,7 +124,7 @@ def restrictKernelOperatorTime {a b c d ρ ν : ℝ} {k D : ℕ}
   hB_meas := by
     intro i j α q
     exact (P.hB_meas i j α q).comp
-      (((measurable_subtype_coe.comp measurable_fst).subtype_mk
+      (((measurable_subtypeVal.comp measurable_fst).subtype_mk
         (h := fun p : Set.Icc c d × Vec 2 => hsub p.1.property)).prodMk measurable_snd)
   hB_smooth := fun i j α q t ht => P.hB_smooth i j α q t (hsub ht)
   hB_per := fun i j α q t ht => P.hB_per i j α q t (hsub ht)
@@ -620,50 +620,50 @@ theorem contextCertified_exists_native_complex_bound
     (hε : 0 < D.eps (G.level - 1))
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2) :
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2) :
     ∃ (θ : ℝ) (f : GenSort.Sem .ctx)
       (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-      0 ≤ θ ∧ IsHolExtension D bw j₀ G.level p.1 f (F p) ∧
-      ctxSize D bw j₀ G.level F (compReserve k v.1) k.Lstar ≤ ENNReal.ofReal θ ∧
+      0 ≤ θ ∧ IsHolExtension D bw j₀ G.level p.val f (F p) ∧
+      ctxSize D bw j₀ G.level F (compReserve k v.val) k.Lstar ≤ ENNReal.ofReal θ ∧
       (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-        t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ (X z : Vec 2),
+        t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ (X z : Vec 2),
         G.fam.flux p ctx v u γ d I t X z c =
-          if IsAdmissibleChain D bw j₀ G.level p.1
-              (ctx.1.recenter D (D.eps (G.level - 1) • X))
-          then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1, ∀ (z : Vec 2) (Z : Fin 2 → ℂ),
-        (∑ a, |(Z a).im|) < (1 + compReserve k v.1 / 4) * (1 / 100) * D.eps (G.level - 1) →
-        ‖F p ⟨G.level - 1, [p.1]⟩ 0 t
+          if IsAdmissibleChain D bw j₀ G.level p.val
+              (ctx.val.recenter D (D.eps (G.level - 1) • X))
+          then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val, ∀ (z : Vec 2) (Z : Fin 2 → ℂ),
+        (∑ a, |(Z a).im|) < (1 + compReserve k v.val / 4) * (1 / 100) * D.eps (G.level - 1) →
+        ‖F p ⟨G.level - 1, [p.val]⟩ 0 t
           (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ)))‖ ≤ θ := by
   obtain ⟨θ, hθ, _, hforms⟩ := hG v u γ
   obtain ⟨f, F, hslots, hsize⟩ := hforms d I c
   obtain ⟨_, hF, he⟩ := hslots p
   refine ⟨θ d I c, f p, F, hθ d I c, hF, hsize, he, ?_⟩
   intro t ht z Z hZ
-  have ha (Y : Vec 2) : IsAdmissibleChain D bw j₀ G.level p.1
-      ⟨G.level - 1, [p.1], Y, []⟩ :=
-    nativeChain_isCarrier D bw j₀ G.level p.1 2 hi hj p.2 Y
+  have ha (Y : Vec 2) : IsAdmissibleChain D bw j₀ G.level p.val
+      ⟨G.level - 1, [p.val], Y, []⟩ :=
+    nativeChain_isCarrier D bw j₀ G.level p.val 2 hi hj p.property Y
   apply native_complex_context_norm_le D bw hb j₀ G.level p hε (f p) F hF ha t ht
-    (compReserve k v.1) hm hm2 k.Lstar (θ d I c) (hθ d I c) hsize
+    (compReserve k v.val) hm hm2 k.Lstar (θ d I c) (hθ d I c) hsize
     (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _) _ Z hZ
   intro Y
   have hp := native_context_sem_periodic G hi hj p v u γ d I c t (f p)
     (fun ctx X w => he ctx t ht X w) Y
-  have hpz : IsZ2Periodic (fun w => f p t ⟨G.level - 1, [p.1], Y, []⟩ (z + w)) := by
+  have hpz : IsZ2Periodic (fun w => f p t ⟨G.level - 1, [p.val], Y, []⟩ (z + w)) := by
     intro n w
-    change f p t ⟨G.level - 1, [p.1], Y, []⟩ (z + (w + latticeShift n)) = _
+    change f p t ⟨G.level - 1, [p.val], Y, []⟩ (z + (w + latticeShift n)) = _
     rw [← add_assoc]
     exact hp n (z + w)
-  have hper := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.1)
-  have heq (s : ℝ) : F p ⟨G.level - 1, [p.1]⟩ 0 t
+  have hper := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.val)
+  have heq (s : ℝ) : F p ⟨G.level - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a),
-        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) =
-      (f p t ⟨G.level - 1, [p.1], Y, []⟩ (z + s • basisVec (transverseIndex p.1)) : ℂ) := by
-    have hh := hF.2.2 ⟨G.level - 1, [p.1], Y, []⟩ t ht
-      (z + s • basisVec (transverseIndex p.1)) (ha Y)
-    change F p ⟨G.level - 1, [p.1]⟩ 0 t
-      ((⟨G.level - 1, [p.1], Y, []⟩ : RealChain).paramsC
-        (z + s • basisVec (transverseIndex p.1))) = _ at hh
+        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) =
+      (f p t ⟨G.level - 1, [p.val], Y, []⟩ (z + s • basisVec (transverseIndex p.val)) : ℂ) := by
+    have hh := hF.2.2 ⟨G.level - 1, [p.val], Y, []⟩ t ht
+      (z + s • basisVec (transverseIndex p.val)) (ha Y)
+    change F p ⟨G.level - 1, [p.val]⟩ 0 t
+      ((⟨G.level - 1, [p.val], Y, []⟩ : RealChain).paramsC
+        (z + s • basisVec (transverseIndex p.val))) = _ at hh
     rw [native_paramsC_phase_line] at hh
     exact hh
   intro s
@@ -689,8 +689,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The native stage data evaluated at an odd slot and its chosen spatial label. -/
 def nativeStageContext (G : GenStage D hr Dm bw j₀) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (p : OddSlot) (Y : Vec 2) : StageCtx D bw j₀ G.level p :=
-  ⟨⟨G.level - 1, [p.1], Y, []⟩,
-    nativeChain_isCarrier D bw j₀ G.level p.1 2 hi hj p.2 Y⟩
+  ⟨⟨G.level - 1, [p.val], Y, []⟩,
+    nativeChain_isCarrier D bw j₀ G.level p.val 2 hi hj p.property Y⟩
 
 open Classical in
 theorem native_flux_holomorphic_realization
@@ -699,25 +699,25 @@ theorem native_flux_holomorphic_realization
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
     (f : GenSort.Sem .ctx)
     (F : ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D bw j₀ G.level p.1 f F)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (hF : IsHolExtension D bw j₀ G.level p.val f F)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (Y z : Vec 2) :
-    F ⟨G.level - 1, [p.1]⟩ 0 t
+    F ⟨G.level - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ))) =
         (G.fam.flux p (nativeStageContext G hi hj p Y) v u γ d I t 0 z c : ℂ) := by
   let ctx := nativeStageContext G hi hj p Y
-  have hrec : ctx.1.recenter D (D.eps (G.level - 1) • (0 : Vec 2)) = ctx.1 := by
+  have hrec : ctx.val.recenter D (D.eps (G.level - 1) • (0 : Vec 2)) = ctx.val := by
     simp only [ctx, nativeStageContext, RealChain.recenter, smul_zero, add_zero]
     rfl
   have heq := he ctx 0 z
-  rw [hrec, ite_eq_left ctx.2] at heq
-  have hh := hF.2.2 ctx.1 t ht z ctx.2
-  have hparams : ctx.1.paramsC z =
+  rw [hrec, ite_eq_left ctx.property] at heq
+  have hh := hF.2.2 ctx.val t ht z ctx.property
+  have hparams : ctx.val.paramsC z =
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ))) := by
     apply Prod.ext
     · rfl
@@ -725,7 +725,7 @@ theorem native_flux_holomorphic_realization
       · funext a
         exact Fin.elim0 a
       · rfl
-  change F ⟨G.level - 1, [p.1]⟩ 0 t (ctx.1.paramsC z) = _ at hh
+  change F ⟨G.level - 1, [p.val]⟩ 0 t (ctx.val.paramsC z) = _ at hh
   rw [hparams, ← heq] at hh
   exact hh
 end
@@ -739,14 +739,14 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open Classical in
 theorem actual_native_flux_eq
     (G : GenStage D hr Dm bw j₀) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
-    (p : OddSlot) (ha : (G.actual p).1 = nativeChain G.level p.1)
+    (p : OddSlot) (ha : (G.actual p).val = nativeChain G.level p.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (t : ℝ) (f : GenSort.Sem .ctx)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (X z : Vec 2) :
     G.fam.flux p (G.actual p) v u γ d I t X z c =
       G.fam.flux p (nativeStageContext G hi hj p (D.eps (G.level - 1) • X))
@@ -758,14 +758,14 @@ theorem actual_native_flux_eq
 open Classical in
 theorem actual_native_dimFlux_eq
     (G : GenStage D hr Dm bw j₀) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
-    (p : OddSlot) (ha : (G.actual p).1 = nativeChain G.level p.1)
+    (p : OddSlot) (ha : (G.actual p).val = nativeChain G.level p.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (t : ℝ) (f : GenSort.Sem .ctx)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (hε : D.eps (G.level - 1) ≠ 0) (ν e : ℝ) (Y z : Vec 2) :
     G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t Y z c =
       (ν * e ^ (d - 2)) *
@@ -789,27 +789,28 @@ theorem native_complex_parallel_invariance
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (f : GenSort.Sem .ctx)
     (F : ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D bw j₀ G.level p.1 f F)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (hF : IsHolExtension D bw j₀ G.level p.val f F)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (Z : Fin 2 → ℂ)
     (hZ : (∑ a, |(Z a).im|) < (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1))
     (z : Vec 2) (s : ℝ) :
-    F ⟨G.level - 1, [p.1]⟩ 0 t
-      (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => ((z + s • basisVec (slotParallel p.1)) a : ℂ)))
+    F ⟨G.level - 1, [p.val]⟩ 0 t
+      (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => ((z + s • basisVec (slotParallel p.val)) a
+        : ℂ)))
         =
-    F ⟨G.level - 1, [p.1]⟩ 0 t
+    F ⟨G.level - 1, [p.val]⟩ 0 t
       (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ))) := by
   let R := (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1)
   have hR : 0 < R := by dsimp [R]; positivity
   apply holomorphic_two_label_eqOn_of_real_eq R hR
-    (native_holomorphic_base_slice D bw hb j₀ G.level p.1 f F hF t ht _
+    (native_holomorphic_base_slice D bw hb j₀ G.level p.val f F hF t ht _
       (fun _ => Complex.ofReal_im _))
-    (native_holomorphic_base_slice D bw hb j₀ G.level p.1 f F hF t ht _
+    (native_holomorphic_base_slice D bw hb j₀ G.level p.val f F hF t ht _
       (fun _ => Complex.ofReal_im _)) _ hZ
   intro Y
   rw [native_flux_holomorphic_realization G hi hj p v u γ d I c f F hF t ht he,
@@ -838,17 +839,17 @@ theorem native_real_phase_periodic
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (f : GenSort.Sem .ctx)
     (F : ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D bw j₀ G.level p.1 f F)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (hF : IsHolExtension D bw j₀ G.level p.val f F)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (Y z : Vec 2) :
-    Function.Periodic (fun s : ℝ => F ⟨G.level - 1, [p.1]⟩ 0 t
+    Function.Periodic (fun s : ℝ => F ⟨G.level - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a),
-        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) 1 := by
+        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) 1 := by
   let ctx := nativeStageContext G hi hj p Y
   have hpz : IsZ2Periodic (fun w : Vec 2 =>
       (G.fam.flux p ctx v u γ d I t 0 (z + w) c : ℂ)) := by
@@ -857,11 +858,11 @@ theorem native_real_phase_periodic
     rw [← add_assoc]
     exact congrArg (fun a : Vec 2 => (a c : ℂ))
       (G.fam.flux_periodic p ctx v u γ d I t 0 m (z + w))
-  have hp := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.1)
-  have heq (s : ℝ) : F ⟨G.level - 1, [p.1]⟩ 0 t
+  have hp := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.val)
+  have heq (s : ℝ) : F ⟨G.level - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a),
-        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) =
-      (G.fam.flux p ctx v u γ d I t 0 (z + s • basisVec (transverseIndex p.1)) c : ℂ) := by
+        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) =
+      (G.fam.flux p ctx v u γ d I t 0 (z + s • basisVec (transverseIndex p.val)) c : ℂ) := by
     rw [← complex_real_phase_shift]
     exact native_flux_holomorphic_realization G hi hj p v u γ d I c f F hF t ht he Y _
   intro s
@@ -931,25 +932,25 @@ theorem native_complex_fast_affine_regular_and_jets
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (f : GenSort.Sem .ctx)
     (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D bw j₀ G.level p.1 f (F p))
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (hF : IsHolExtension D bw j₀ G.level p.val f (F p))
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-          (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+          (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (mres : ℝ) (hm : 0 ≤ mres) (hm2 : mres ≤ 2) (L : ℕ)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ)
     (Z : Fin 2 → ℂ)
     (hZ : (∑ a, |(Z a).im|) < (1 + mres / 4) * (1 / 100) * D.eps (G.level - 1))
     (z : Vec 2) (lam : ℝ) (n : ℕ) :
-    ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 => F p ⟨G.level - 1, [p.1]⟩ 0 t
+    ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 => F p ⟨G.level - 1, [p.val]⟩ 0 t
       (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => ((z + lam • X) a : ℂ)))) ∧
       ∀ j ≤ n, ∀ X : Vec 2,
-        ‖iteratedFDeriv ℝ j (fun X : Vec 2 => F p ⟨G.level - 1, [p.1]⟩ 0 t
+        ‖iteratedFDeriv ℝ j (fun X : Vec 2 => F p ⟨G.level - 1, [p.val]⟩ 0 t
           (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => ((z + lam • X) a : ℂ)))) X‖ ≤
             (((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * bw)) ^ j) *
-              ‖lam • (ContinuousLinearMap.proj (transverseIndex p.1) : Vec 2 →L[ℝ] ℝ)‖ ^ j) * θ :=
+              ‖lam • (ContinuousLinearMap.proj (transverseIndex p.val) : Vec 2 →L[ℝ] ℝ)‖ ^ j) * θ :=
                 by
   have hZ' : (∑ a, |(Z a).im|) <
       (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1) := by
@@ -957,24 +958,24 @@ theorem native_complex_fast_affine_regular_and_jets
     apply mul_le_mul_of_nonneg_right _ hε.le
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
     linarith only [hm2]
-  let g : Vec 2 → ℂ := fun w => F p ⟨G.level - 1, [p.1]⟩ 0 t
+  let g : Vec 2 → ℂ := fun w => F p ⟨G.level - 1, [p.val]⟩ 0 t
     (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (w a : ℂ)))
-  have hp : ∀ w : Vec 2, ∀ s : ℝ, g (w + s • basisVec (slotParallel p.1)) = g w :=
+  have hp : ∀ w : Vec 2, ∀ s : ℝ, g (w + s • basisVec (slotParallel p.val)) = g w :=
     fun w s => native_complex_parallel_invariance G hi hj hb hε hpar p v u γ d I c f (F p)
       hF t ht he Z hZ' w s
   have hphase := native_complex_phase_regular_and_jet_bound D bw hb j₀ G.level p hε f F hF
-    (fun Y => nativeChain_isCarrier D bw j₀ G.level p.1 2 hi hj p.2 Y) t ht mres hm hm2 L
+    (fun Y => nativeChain_isCarrier D bw j₀ G.level p.val 2 hi hj p.property Y) t ht mres hm hm2 L
     θ hθ hsize (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _)
     (fun Y => native_real_phase_periodic G hi hj p v u γ d I c f (F p) hF t ht he Y z) Z hZ n
-  have heprof : (fun s : ℝ => g (z + s • basisVec (slotParallel p.1).rev)) =
-      (fun s : ℝ => F p ⟨G.level - 1, [p.1]⟩ 0 t
+  have heprof : (fun s : ℝ => g (z + s • basisVec (slotParallel p.val).rev)) =
+      (fun s : ℝ => F p ⟨G.level - 1, [p.val]⟩ 0 t
         (Z, (fun a : Fin 0 => Fin.elim0 a),
-          (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) := by
+          (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) := by
     funext s
     dsimp only [g]
     rw [complex_real_phase_shift, ← transverseIndex_eq_slotParallel_rev]
   rw [← heprof] at hphase
-  have hh := fast_affine_profile_regular_and_jet_bound (slotParallel p.1) g hp z lam n
+  have hh := fast_affine_profile_regular_and_jet_bound (slotParallel p.val) g hp z lam n
     hphase.1 (fun j => ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * bw)) ^ j) * θ)
     hphase.2
   simpa only [← transverseIndex_eq_slotParallel_rev, mul_assoc, mul_comm θ] using hh
@@ -998,10 +999,10 @@ theorem naturalPreparationJacobian_compact_scaled_jets {φ : ℝ → Vec 2 → �
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ T, ∀ a b j, j ≤ N → ∀ x,
       E ^ j * ‖iteratedFDeriv ℝ j (fun y => naturalPreparationJacobian hφ s t y a b) x‖ ≤ C := by
   have hex (a b : Fin 2) (j : Fin (N + 1)) :=
-    naturalPreparationJacobian_compact_time_jet_bound hφ s T hT a b j.1
+    naturalPreparationJacobian_compact_time_jet_bound hφ s T hT a b j.val
   choose B hB hb using hex
-  let C := ∑ a : Fin 2, ∑ b : Fin 2, ∑ j : Fin (N + 1), E ^ j.1 * B a b j
-  have hterm (a b : Fin 2) (j : Fin (N + 1)) : 0 ≤ E ^ j.1 * B a b j :=
+  let C := ∑ a : Fin 2, ∑ b : Fin 2, ∑ j : Fin (N + 1), E ^ j.val * B a b j
+  have hterm (a b : Fin 2) (j : Fin (N + 1)) : 0 ≤ E ^ j.val * B a b j :=
     mul_nonneg (pow_nonneg hE _) (hB a b j)
   have hC : 0 ≤ C := Finset.sum_nonneg (fun a _ => Finset.sum_nonneg
     (fun b _ => Finset.sum_nonneg (fun j _ => hterm a b j)))
@@ -1037,14 +1038,14 @@ theorem contextCertified_native_flux_diagonal_bounds
     (hε : 0 < D.eps (G.level - 1))
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2) (lam : ℝ) (n : ℕ) :
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2) (lam : ℝ) (n : ℕ) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1, ∀ j ≤ n, ∀ Y : Vec 2,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val, ∀ j ≤ n, ∀ Y : Vec 2,
         ‖iteratedFDeriv ℝ j (fun X : Vec 2 =>
           G.fam.flux p (nativeStageContext G hi hj p X) v u γ d I t 0 (lam • X) c) Y‖ ≤ C j := by
   obtain ⟨θ, f, F, hθ, hHol, hsize, hsem, hbound⟩ :=
     contextCertified_exists_native_complex_bound hG hi hj hb hε p v u γ d I c hm hm2
-  let S := (1 + compReserve k v.1 / 4) * (1 / 100) * D.eps (G.level - 1)
+  let S := (1 + compReserve k v.val / 4) * (1 / 100) * D.eps (G.level - 1)
   let T := (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1)
   have hS : 0 < S := by dsimp [S]; positivity
   have hST : S ≤ T := by
@@ -1053,20 +1054,20 @@ theorem contextCertified_native_flux_diagonal_bounds
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
     linarith only [hm2]
   let A : ℕ → ℝ := fun j => ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * bw)) ^ j) *
-    ‖lam • (ContinuousLinearMap.proj (transverseIndex p.1) : Vec 2 →L[ℝ] ℝ)‖ ^ j
+    ‖lam • (ContinuousLinearMap.proj (transverseIndex p.val) : Vec 2 →L[ℝ] ℝ)‖ ^ j
   have hA (j : ℕ) : 0 ≤ A j := by dsimp [A]; positivity
   obtain ⟨B, hB, hdiag⟩ := base_fast_diagonal_exists_jet_bounds S T hS hST lam A hA n
   refine ⟨fun j => B j * θ, fun j => mul_nonneg (hB j) hθ, ?_⟩
   intro t ht j hjn Y
-  let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.1]⟩ 0 t
+  let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.val]⟩ 0 t
     (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ)))
   have hd (z : Vec 2) : DifferentiableOn ℂ (fun Z => Fb Z z)
       {Z | (∑ a, |(Z a).im|) < T} :=
-    native_holomorphic_base_slice D bw hb j₀ G.level p.1 f (F p) hHol t ht
+    native_holomorphic_base_slice D bw hb j₀ G.level p.val f (F p) hHol t ht
       (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _)
   have hfast (Z : Fin 2 → ℂ) (hZ : (∑ a, |(Z a).im|) < S) (z : Vec 2) :=
     native_complex_fast_affine_regular_and_jets G hi hj hb hε hpar p v u γ d I c f F hHol
-      t ht (fun ctx X z => hsem ctx t ht X z) (compReserve k v.1) hm hm2 k.Lstar θ hθ hsize
+      t ht (fun ctx X z => hsem ctx t ht X z) (compReserve k v.val) hm hm2 k.Lstar θ hθ hsize
       Z hZ z lam n
   obtain ⟨hreg, hnorm⟩ := hdiag Fb hd (fun Z hZ z => (hfast Z hZ z).1) θ hθ
     (fun Z hZ z => hbound t ht z Z hZ)

@@ -78,9 +78,9 @@ theorem infra_78s_sc_close (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.mul_le_of_le hρ0 (hsub _ s.R_card) (hsub _ s.S_card)
   have hP := fun ab : Pr => infra_78s_scc_pair hW hμ hκ hμκ.le t.j t.j_arrow
-    (f.fX.mapOcc '' (Subtype.val '' ab.1.1)) (f.fY.mapOcc '' (Subtype.val '' ab.2.1))
-    (Cardinal.mk_image_le.trans (Cardinal.mk_image_le.trans ab.1.2))
-    (Cardinal.mk_image_le.trans (Cardinal.mk_image_le.trans ab.2.2))
+    (f.fX.mapOcc '' (Subtype.val '' ab.1.val)) (f.fY.mapOcc '' (Subtype.val '' ab.2.val))
+    (Cardinal.mk_image_le.trans (Cardinal.mk_image_le.trans ab.1.property))
+    (Cardinal.mk_image_le.trans (Cardinal.mk_image_le.trans ab.2.property))
   choose A V fa fv incl hfa hfv hincl hsq hcA hcB hrA hrB using hP
   -- (2) "Lemma 6.9 supplies copies of each top list in the current base": one representative
   -- list per subset of `λ` and values in `S_i`
@@ -97,7 +97,7 @@ theorem infra_78s_sc_close (W : WorkingScheme K S) (hW : IsWorkingPackage W)
         ((Cardinal.power_le_power_left hρne ?_).trans hpow.le)
       exact (Cardinal.mk_set_le U).trans (Cardinal.mk_out μ).le
   have hC := fun r : Rp => Hc μ κ hκT hμκ hμ0 hκ t.j t.j_arrow
-    (fun u : r.1 => f.fY.mapOcc (r.2 u).1) ((Cardinal.mk_set_le r.1).trans (Cardinal.mk_out μ).le)
+    (fun u : r.1 => f.fY.mapOcc (r.2 u).val) ((Cardinal.mk_set_le r.1).trans (Cardinal.mk_out μ).le)
   choose κI fam hκI hfam using hC
   -- the enlarged bookkeeping sets; "Their total number of coordinates is at most ρ"
   let R' : Set (Occurrence K S (W.asSystem hκ t.Xo)) :=
@@ -155,7 +155,7 @@ theorem infra_78s_sc_close (W : WorkingScheme K S) (hW : IsWorkingPackage W)
       exact (Cardinal.mul_le_of_le hμ0 le_rfl hJ).trans_lt hμκ
     · exact Or.inr (Set.mem_iUnion.2 ⟨r, Set.mem_iUnion.2 ⟨l, ⟨e a, rfl⟩⟩⟩)
     · refine le_trans ?_ (hfam r Z hι)
-      refine Cardinal.mk_le_of_injective (f := fun l => ⟨l.1, fun h => l.2 ?_⟩)
+      refine Cardinal.mk_le_of_injective (f := fun l => ⟨l.val, fun h => l.property ?_⟩)
         (fun a b h => Subtype.ext (by simpa using congrArg Subtype.val h))
       refine (W.diagram_reindex _ _ (Equiv.sumCongr e (Equiv.refl ι)) _ _).2
         (infra_613s_diagramEq_of_eq h (fun x => ?_) (fun x => ?_))

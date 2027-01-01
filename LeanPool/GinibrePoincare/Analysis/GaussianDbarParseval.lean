@@ -79,7 +79,7 @@ theorem complexGaussianDbarIntegrationByParts_of_integrable
   have hz : (fun z : ℂ ↦ (z.re : ℂ) * F z +
       Complex.I * ((z.im : ℂ) * F z)) = fun z ↦ z * F z := by
     funext z
-    apply Complex.ext <;> simp ; ring
+    apply Complex.ext <;> simp; ring
   have hint : (∫ z, z * F z
       ∂(complexCoordinateGaussianProbability n : Measure ℂ)) =
       (∫ z, (z.re : ℂ) * F z
@@ -908,7 +908,7 @@ theorem coeff_raw (ρ : ℝ) (p q : ℕ) (d : ComplexHermiteIndex →₀ ℕ) :
           (Nat.choose p k : ℂ) * (Nat.choose q k : ℂ)) by
     intro k
     exact C_mul_Z_pow_mul_W_pow_eq_monomial _ _ _]
-  simp [eq_comm]
+  simp
 
 theorem hermiteExponent_injective_of_le {p q k l : ℕ}
     (hk : k ≤ p) (hl : l ≤ p)

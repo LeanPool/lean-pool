@@ -67,8 +67,8 @@ def restrictedRep (K : Subgroup G) (U : G →* Matrix.unitaryGroup A ℂ)
   mul k l := by
     change (U ((k : G) * (l : G)) : Matrix A A ℂ) = _
     simp only [map_mul, Matrix.UnitaryGroup.mul_val]
-  unitary k := (U (k : G)).2
-  continuous := (continuous_subtype_val.comp hU).comp continuous_subtype_val
+  unitary k := (U (k : G)).property
+  continuous := (continuous_subtypeVal.comp hU).comp continuous_subtypeVal
 
 end Restriction
 

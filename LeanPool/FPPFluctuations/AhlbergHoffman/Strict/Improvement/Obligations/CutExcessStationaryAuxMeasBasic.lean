@@ -25,19 +25,19 @@ namespace AhlbergHoffman.Strict.Improvement.CutExcessStationaryAux
 /-- A closed monotone-clock window of positive width is the closure of its rational points.
 This includes the entire pauses at either endpoint. -/
 theorem window_subset_closure_rationals (R : ParametrizedWalk) {lo hi : ℝ} (h : lo < hi) :
-    R.1.2 ⁻¹' Icc lo hi ⊆ closure ((Set.range fun q : ℚ => (q : ℝ)) ∩
-      (R.1.2 ⁻¹' Icc lo hi)) := by
-  let W := R.1.2 ⁻¹' Icc lo hi
+    R.val.2 ⁻¹' Icc lo hi ⊆ closure ((Set.range fun q : ℚ => (q : ℝ)) ∩
+      (R.val.2 ⁻¹' Icc lo hi)) := by
+  let W := R.val.2 ⁻¹' Icc lo hi
   have hc : Convex ℝ W :=
-    (ordConnected_preimage (show ℝ →o ℝ from ⟨R.1.2, R.2.2.1⟩)).convex
+    (ordConnected_preimage (show ℝ →o ℝ from ⟨R.val.2, R.property.2.1⟩)).convex
   have hn : (interior W).Nonempty := by
     obtain ⟨t, ht⟩ := exists_between h
     obtain ⟨u, hu⟩ := Roads.clock_surjective R t
-    have hu' : u ∈ R.1.2 ⁻¹' Ioo lo hi := by
-      change lo < R.1.2 u ∧ R.1.2 u < hi
+    have hu' : u ∈ R.val.2 ⁻¹' Ioo lo hi := by
+      change lo < R.val.2 u ∧ R.val.2 u < hi
       rw [hu]
       exact ht
-    have ho := R.1.2.continuous.isOpen_preimage (Ioo lo hi) isOpen_Ioo
+    have ho := R.val.2.continuous.isOpen_preimage (Ioo lo hi) isOpen_Ioo
     exact ⟨u, interior_mono (preimage_mono Ioo_subset_Icc_self)
       (ho.interior_eq.symm ▸ hu')⟩
   have hd : interior W ⊆ closure ((Set.range fun q : ℚ => (q : ℝ)) ∩ W) := by
@@ -54,30 +54,30 @@ theorem window_subset_closure_rationals (R : ParametrizedWalk) {lo hi : ℝ} (h 
 /-- Countable reduction for a continuous nonnegative observable in a clock window. -/
 theorem window_iSup_eq_rat (R : ParametrizedWalk) {lo hi : ℝ} (h : lo < hi)
     (F : ℝ → ℝ≥0∞) (hF : Continuous F) :
-    (⨆ u ∈ R.1.2 ⁻¹' Icc lo hi, F u) =
-      ⨆ q : ℚ, ⨆ (_ : R.1.2 (q : ℝ) ∈ Icc lo hi), F q := by
+    (⨆ u ∈ R.val.2 ⁻¹' Icc lo hi, F u) =
+      ⨆ q : ℚ, ⨆ (_ : R.val.2 (q : ℝ) ∈ Icc lo hi), F q := by
   apply le_antisymm
   · refine iSup₂_le fun u hu => ?_
-    have hclosed : IsClosed {v | F v ≤ ⨆ q : ℚ, ⨆ (_ : R.1.2 (q : ℝ) ∈ Icc lo hi), F q} :=
+    have hclosed : IsClosed {v | F v ≤ ⨆ q : ℚ, ⨆ (_ : R.val.2 (q : ℝ) ∈ Icc lo hi), F q} :=
       isClosed_le hF continuous_const
-    apply closure_minimal (t := {v | F v ≤ ⨆ q : ℚ, ⨆ (_ : R.1.2 (q : ℝ) ∈ Icc lo hi), F q})
+    apply closure_minimal (t := {v | F v ≤ ⨆ q : ℚ, ⨆ (_ : R.val.2 (q : ℝ) ∈ Icc lo hi), F q})
       ?_ hclosed (window_subset_closure_rationals R h hu)
     rintro v ⟨⟨q, rfl⟩, hv⟩
-    change F (q : ℝ) ≤ ⨆ r : ℚ, ⨆ (_ : R.1.2 (r : ℝ) ∈ Icc lo hi), F r
+    change F (q : ℝ) ≤ ⨆ r : ℚ, ⨆ (_ : R.val.2 (r : ℝ) ∈ Icc lo hi), F r
     exact le_iSup₂_of_le q hv le_rfl
   · exact iSup₂_le fun q hq => le_iSup_of_le (q : ℝ) (le_iSup_of_le hq le_rfl)
 
 /-- The same reduction in both endpoints of a signed interval. -/
 theorem window_iSup₂_eq_rat (R : ParametrizedWalk) {lo hi : ℝ} (h : lo < hi)
     (F : ℝ → ℝ → ℝ≥0∞) (hF : Continuous (fun uv : ℝ × ℝ => F uv.1 uv.2)) :
-    (⨆ u ∈ R.1.2 ⁻¹' Icc lo hi, ⨆ v ∈ R.1.2 ⁻¹' Icc lo hi, F u v) =
-      ⨆ q : ℚ, ⨆ (_ : R.1.2 (q : ℝ) ∈ Icc lo hi),
-        ⨆ r : ℚ, ⨆ (_ : R.1.2 (r : ℝ) ∈ Icc lo hi), F q r := by
+    (⨆ u ∈ R.val.2 ⁻¹' Icc lo hi, ⨆ v ∈ R.val.2 ⁻¹' Icc lo hi, F u v) =
+      ⨆ q : ℚ, ⨆ (_ : R.val.2 (q : ℝ) ∈ Icc lo hi),
+        ⨆ r : ℚ, ⨆ (_ : R.val.2 (r : ℝ) ∈ Icc lo hi), F q r := by
   apply le_antisymm
   · refine iSup₂_le fun u hu => ?_
     rw [window_iSup_eq_rat R h (F u) (hF.comp (continuous_const.prodMk continuous_id))]
     refine iSup₂_le fun r hr => ?_
-    have hb : F u r ≤ ⨆ v ∈ R.1.2 ⁻¹' Icc lo hi, F v r :=
+    have hb : F u r ≤ ⨆ v ∈ R.val.2 ⁻¹' Icc lo hi, F v r :=
       le_iSup₂_of_le u hu le_rfl
     rw [window_iSup_eq_rat R h (fun v => F v r)
       (hF.comp (continuous_id.prodMk continuous_const))] at hb
@@ -103,7 +103,7 @@ theorem gauge_eq_interpolated (π : RoadPair P g n) (c : RoadCopy Λ)
     gaugeAt π c x u = R415.P2.interpolatedGauge ((tilt n) • f.h) x.1
       (copyWalk π c x) (markedGauge π c x) u := by
   have hm := Roads.monotone_cutParameter (copyWalk π c x)
-  have hu : copyCut π c x (⌊(copyWalk π c x).1.2 u⌋ : ℤ) ≤ u :=
+  have hu : copyCut π c x (⌊(copyWalk π c x).val.2 u⌋ : ℤ) ≤ u :=
     (Roads.cutParameter_le_iff _ _ _).mpr (Int.floor_le _)
   unfold gaugeAt R415.P2.interpolatedGauge R415.P2.gaugeInPeriod
   dsimp only

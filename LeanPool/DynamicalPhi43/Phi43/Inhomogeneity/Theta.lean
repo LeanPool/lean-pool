@@ -72,7 +72,7 @@ def phi43InhomTheta (κ : Kappa) (η : NegExponent)
     {Gc : ℕ → ℝ} (hGc : ∀ L, 0 ≤ Gc L) (hG : ∀ L, DerivHyp g (Gc L * B) L) :
     M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T) :=
   phi43InhomSlab κ η M hM hT w
-    (derivBound_duhamelField hg η.2.le hB Gc hGc hG) (measurable_duhamelField hg) hB
+    (derivBound_duhamelField hg η.property.le hB Gc hGc hG) (measurable_duhamelField hg) hB
     (thetaKc_nonneg hGc)
 
 end RegularityStructures.Phi43
@@ -111,7 +111,7 @@ theorem singularDiffBoundOn_phi43InhomTheta (κ : Kappa) (η : NegExponent)
       (phi43InhomTheta κ η M₂ h₂ hT w₂ hg₂ hB₂ hGc hG₂).val := by
   have hd : Datum.DerivBound (η : ℝ) B' (thetaKc Gc) (duhamelField hg₁ - duhamelField hg₂) := by
     rw [← duhamelField_sub hg₁ hg₂]
-    exact derivBound_duhamelField (hg₁.sub hg₂) η.2.le hB' Gc hGc hG'
+    exact derivBound_duhamelField (hg₁.sub hg₂) η.property.le hB' Gc hGc hG'
   exact singularDiffBoundOn_phi43InhomSlab κ η M₁ M₂ h₁ h₂ hT w₁ w₂ _ _
     (measurable_duhamelField hg₁) (measurable_duhamelField hg₂) hB₁ hB₂ hd hB' (thetaKc_nonneg hGc)
 

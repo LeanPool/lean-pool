@@ -89,7 +89,7 @@ theorem stopPath_revPath_can_eq {ν : Measure (Dir d × ℝ)} (hν : ν ∈ good
       rw [hcast] at this
       linarith [NNReal.coe_nonneg m]
     have hpos : (0 : ℝ) < (T : ℝ) - m := by rw [← hcast]; exact_mod_cast hr
-    have hrest := walk_sub_eq hν a.2 haT
+    have hrest := walk_sub_eq hν a.val_nonneg haT
     have hz := hnull' hν
     simp only [can]
     refine hrest.trans (Finset.sum_congr rfl fun v _ => ?_)
@@ -116,7 +116,7 @@ theorem stopPath_revPath_can_eq {ν : Measure (Dir d × ℝ)} (hν : ν ∈ good
         (hnull v)
   · have hmeq : m = T := le_antisymm hmT (not_lt.1 hlt)
     simp only [revPath, ite_eq_right hlt, can]
-    have hrest := walk_sub_eq hν (le_refl (0 : ℝ)) T.2
+    have hrest := walk_sub_eq hν (le_refl (0 : ℝ)) T.val_nonneg
     rw [walk_zero, sub_zero] at hrest
     refine hrest.trans (Finset.sum_congr rfl fun v _ => ?_)
     congr 3

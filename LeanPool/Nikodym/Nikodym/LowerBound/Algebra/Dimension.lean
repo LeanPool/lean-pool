@@ -130,26 +130,30 @@ theorem ringKrullDim_mvPolynomial_fin_eq (s : ℕ) :
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
   simp
 
+/-- A maximal ideal of a ring isomorphic to `S[X]`, with `S` a Noetherian Jacobson ring, has height
+one more than some maximal ideal of `S`, namely its contraction. -/
+private theorem exists_isMaximal_height_eq_add_one {R S : Type*} [CommRing R] [CommRing S]
+    [IsNoetherianRing S] [IsJacobsonRing S] (e : R ≃+* Polynomial S) (𝔫 : Ideal R)
+    [𝔫.IsMaximal] : ∃ 𝔪 : Ideal S, 𝔪.IsMaximal ∧ 𝔫.height = 𝔪.height + 1 := by
+  let 𝔫' : Ideal (Polynomial S) := 𝔫.map (e : R →+* Polynomial S)
+  have : 𝔫'.IsMaximal := Ideal.map_isMaximal_of_equiv e
+  have hmax : (𝔫'.under S).IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing 𝔫'
+  have := Ideal.over_under (A := S) 𝔫'
+  refine ⟨𝔫'.under S, hmax, ?_⟩
+  rw [← e.height_map 𝔫, ← Polynomial.height_eq_height_add_one (𝔫'.under S) 𝔫']
+
 /-- Blueprint A01 (3): **maximal ideals of a polynomial ring over a field have full height.** -/
 theorem height_eq_of_isMaximal_mvPolynomial_fin :
     ∀ (s : ℕ) (𝔫 : Ideal (MvPolynomial (Fin s) K)), 𝔫.IsMaximal → 𝔫.height = s
   | 0, 𝔫, h => by
-    have := h
-    let e := (MvPolynomial.isEmptyAlgEquiv K (Fin 0)).toRingEquiv
-    have hmax : (𝔫.map e).IsMaximal := Ideal.map_isMaximal_of_equiv e
-    rcases Ideal.eq_bot_or_top (𝔫.map e) with h0 | h0
-    · rw [← e.height_map 𝔫, h0, Ideal.height_bot]
-      simp
-    · exact absurd h0 hmax.ne_top
+    have hle := Ideal.height_le_ringKrullDim_of_ne_top h.ne_top
+    rw [ringKrullDim_mvPolynomial_fin_eq] at hle
+    simpa using hle
   | s + 1, 𝔫, h => by
     have := h
-    let e := (MvPolynomial.finSuccEquiv K s).toRingEquiv
-    have : (𝔫.map e).IsMaximal := Ideal.map_isMaximal_of_equiv e
-    have hmax : ((𝔫.map e).under (MvPolynomial (Fin s) K)).IsMaximal :=
-      Polynomial.isMaximal_comap_C_of_isJacobsonRing (𝔫.map e)
-    have := Ideal.over_under (A := MvPolynomial (Fin s) K) (𝔫.map e)
-    rw [← e.height_map 𝔫, Polynomial.height_eq_height_add_one ((𝔫.map e).under _) (𝔫.map e),
-      height_eq_of_isMaximal_mvPolynomial_fin s _ hmax]
+    obtain ⟨𝔪, hmax, hheight⟩ := exists_isMaximal_height_eq_add_one
+      (MvPolynomial.finSuccEquiv K s).toRingEquiv 𝔫
+    rw [hheight, height_eq_of_isMaximal_mvPolynomial_fin s _ hmax]
     push_cast
     rfl
 
@@ -317,7 +321,7 @@ variable {R : Type*} [CommRing R]
 (in any commutative ring, for `I` prime). -/
 theorem ringKrullDim_quotient_add_one_le_of_lt {I J : Ideal R} [I.IsPrime] (h : I < J) :
     ringKrullDim (R ⧸ J) + 1 ≤ ringKrullDim (R ⧸ I) := by
-  obtain ⟨x, hxJ, hxI⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨x, hxJ, hxI⟩ := exists_mem_notMem_of_lt h
   have hx : Ideal.Quotient.mk I x ∈ nonZeroDivisors (R ⧸ I) :=
     mem_nonZeroDivisors_of_ne_zero (by rwa [Ne, Ideal.Quotient.eq_zero_iff_mem])
   rw [ringKrullDim_eq_of_ringEquiv (DoubleQuot.quotQuotEquivQuotOfLE h.le).symm]

@@ -199,7 +199,7 @@ theorem native_initial_quartic_power_eq_wick
         simp [flags, times]
       have hCov :
           (fun i j : Fin n ↦ Call38.darkCovEntry G α κ T
-            (times i).1 (times j).1 (flags i) (flags j) ((natSite ∘ f) i) ((natSite ∘ f) j)) =
+            (times i).val (times j).val (flags i) (flags j) ((natSite ∘ f) i) ((natSite ∘ f) j)) =
           (fun i j ↦
             selectedCov (adjacency G) f (initialCovI α κ T) (initialCovA α κ T)
               (initialCovJ α κ T) .identity i j +

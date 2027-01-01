@@ -83,7 +83,7 @@ theorem exists_singularDiffBoundOn_kGammaRemG_win_near {𝒯 : RegularityStructu
   have hdeg' : ∀ j, (TwoModel.structSumU P).deg j < γ → -4 < (TwoModel.structSumU P).deg j := by
     intro j hj
     rcases j with i | i
-    · exact hdeg i.1 hj
+    · exact hdeg i.val hj
     · exact hdeg i hj
   have hni' : ∀ k : Fin 4 →₀ ℕ, (multiDeg k : ℝ) < γ + 2 →
       ∀ i, i ∉ Set.range (TwoModel.polySectorSum P).emb → α ≤ (TwoModel.structSumU P).deg i →
@@ -91,7 +91,7 @@ theorem exists_singularDiffBoundOn_kGammaRemG_win_near {𝒯 : RegularityStructu
         (multiDeg k : ℝ) ≠ (TwoModel.structSumU P).deg i + 2 := by
     intro k hk i hi h1 h2
     rcases i with i | i
-    · exact hni k hk i.1 i.2 h1 h2
+    · exact hni k hk i.val i.property h1 h2
     · exact hni k hk i (fun ⟨kk, hkk⟩ => hi ⟨kk, by simp [TwoModel.polySectorSum, hkk]⟩) h1 h2
   obtain ⟨C, hC0, hC⟩ := exists_singularBoundOn_kGammaRemG_win_near (𝒯 := TwoModel.structSumU P) γ
     η α

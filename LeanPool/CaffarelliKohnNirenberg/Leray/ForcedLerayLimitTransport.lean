@@ -122,7 +122,7 @@ theorem forcedLerayLimit_transport_eLpNorm_le
       obtain ⟨j, hj⟩ := h
       have hjtop : eLpNorm (fun x : Vec3 => u (x, t) j) p volume = ⊤ := by
         by_contra hne
-        exact hj (lt_top_iff_ne_top.2 hne)
+        exact hj ((memLp_iff_eLpNorm_of_ne_zero hp0).2 (lt_top_iff_ne_top.2 hne))
       have hsum : ∑ j : Fin 3, eLpNorm (fun x : Vec3 => u (x, t) j) p volume = ⊤ :=
         top_unique (hjtop ▸ Finset.single_le_sum (f := fun j : Fin 3 =>
           eLpNorm (fun x : Vec3 => u (x, t) j) p volume)

@@ -44,8 +44,9 @@ theorem aemeasurable_Y {b A ℓ : ℝ} {K i L : ℕ}
   · apply AEMeasurable.tsum
     intro z
     exact ((((Responses.aemeasurable_blockGain hb hn hW i j k
-      (fam.isBlockCoupling g₀ g₀.2).measurePreserving_old
-      (fam.isBlockCoupling z z.2).measurePreserving_new).div_const _).pow_const 2).ennreal_ofReal)
+      (fam.isBlockCoupling g₀ g₀.property).measurePreserving_old
+      (fam.isBlockCoupling z z.property).measurePreserving_new).div_const _).pow_const
+          2).ennreal_ofReal)
   · exact aemeasurable_const
 
 /-- At a good offset, the `4d` reward moment is small apart from the old localization event. -/
@@ -80,8 +81,8 @@ theorem lintegral_Y_pow_le_of_good_offset {Λ : X.LabelFamily} {b A ℓ ε : ℝ
   let g₀ : {z : Fin m → ℤ | IsBlockIndex L o z} :=
     ⟨blockLowerIndex L o g, isBlockIndex_blockLowerIndex L o g⟩
   have hsmall := lintegral_coreResponse_pow_le_of_label_eq hε hprof hi
-    (fam.isBlockCoupling g₀ g₀.2).measurePreserving_old
-    (fam.isBlockCoupling g₀ g₀.2).measurePreserving_new heq
+    (fam.isBlockCoupling g₀ g₀.property).measurePreserving_old
+    (fam.isBlockCoupling g₀ g₀.property).measurePreserving_new heq
   have hsmall' : ∫⁻ ω,
       (coreResponse b K A ℓ L i (blockLowerIndex L o g)
         (fam.old ω) (fam.new (blockLowerIndex L o g) ω) ^ 2) ^ (4 * (m + 1)) ∂fam.P' ≤

@@ -276,18 +276,18 @@ def seamLowRetained (K : ScalarConstants) (χlo : Vec 2 → ℝ) (n : ℕ) {μ :
     (η S ηg t₀ ϖ : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec 2) (X₀ : Vec 2) :
     l2Fields ι h →ₗ[ℝ] (∀ x, Vec 2 → h x) where
   toFun g := retainedMap K (fun ξ => χlo ξ ^ (n + 1)) π letters η S ηg t₀ ϖ G v X₀
-    (fun x => fourierCutoff μ (g.1 x))
+    (fun x => fourierCutoff μ (g.val x))
   map_add' g₁ g₂ := by
     by_cases hR : ∃ R, IsRetainedMap K (fun ξ => χlo ξ ^ (n + 1)) π letters η S ηg t₀ ϖ G v X₀ R
     · rw [← map_add]
       exact (retainedMap_spec hR).congr _ _ fun x =>
-        fourierCutoff_add_ae _ _ hμ.supp hμ.smooth (g₁.2 x) (g₂.2 x)
+        fourierCutoff_add_ae _ _ hμ.supp hμ.smooth (g₁.property x) (g₂.property x)
     · simp only [retainedMap_eq_zero hR, LinearMap.zero_apply, add_zero]
   map_smul' c g := by
     by_cases hR : ∃ R, IsRetainedMap K (fun ξ => χlo ξ ^ (n + 1)) π letters η S ηg t₀ ϖ G v X₀ R
     · rw [RingHom.id_apply, ← map_smul]
       exact (retainedMap_spec hR).congr _ _ fun x =>
-        fourierCutoff_smul_ae _ _ hμ.supp hμ.smooth c (g.2 x)
+        fourierCutoff_smul_ae _ _ hμ.supp hμ.smooth c (g.property x)
     · simp only [retainedMap_eq_zero hR, LinearMap.zero_apply, smul_zero]
 
 open Classical in

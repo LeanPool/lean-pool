@@ -43,7 +43,7 @@ theorem log_mul_remainder (p q : F.PolynomialOrbit w) {k : ℕ}
       change ⁅p.log, q.log⁆ ∈ P.layer (k + 1)
       simpa only [Nat.add_comm 1 k] using P.lie_mem hp hq)
   change (p * q).log - (p.log + q.log) ∈ F.polynomialLayer (k + 1) at hr
-  simpa only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] using hr α
+  simpa only [map_sub, map_add, sub_apply, add_apply] using hr α
 
 /-- A monomial in a single adapted direction gives a valid orbit. -/
 def shift (F : NilpotentLieFiltration M s) (w : σ → ℕ) (α : σ →₀ ℕ)
@@ -115,7 +115,7 @@ theorem coord_mul (H : Grid F b Γ ω B) (p q : F.PolynomialOrbit w)
     coord b (p * q) α i = coord b p α i + coord b q α i := by
   have hz := H.zero (ω j + 1) i (Nat.lt_succ_of_le (H.sorted hi))
     _ (log_mul_remainder p q h α)
-  rw [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] at hz
+  rw [map_sub, map_add, sub_apply, add_apply] at hz
   exact sub_eq_zero.mp hz
 
 theorem same_shift (H : Grid F b Γ ω B) (p : F.PolynomialOrbit w)

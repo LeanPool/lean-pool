@@ -81,7 +81,7 @@ theorem cubeDatumL2_ae (v : ℕ) {f : Vec d → ℝ} (hf : Measurable f) {D : �
   have hcoe : ⇑(cubeDatumL2 v hf hfD) =ᵐ[volumeMeasureOn (wholeSpaceCube d v)]
       domainExtension (f ∘ Subtype.val) :=
     boundedMeasurableToScalarL2_coeFn (isOpenBoundedConvexDomain_wholeSpaceCube d v)
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
   filter_upwards [hcoe,
     ae_restrict_mem (isOpenBoundedConvexDomain_wholeSpaceCube d v).isOpen.measurableSet]
     with x hx hxmem

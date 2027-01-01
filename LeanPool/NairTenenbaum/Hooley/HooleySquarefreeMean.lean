@@ -30,7 +30,7 @@ theorem momentPower_eq_log_cost {K t x : ℝ} {q : ℕ} (hKq : 0 < K * (q : ℝ)
       (Real.log x) ^ ((2 : ℝ) ^ t - t) *
         Real.exp ((q : ℝ) * Real.log (K * q) + t * Real.log (Real.log x) / q) := by
   have hl := Real.log_pos hx
-  rw [Real.rpow_add hl, Real.exp_add, Real.exp_nat_mul, Real.exp_log hKq,
+  rw [Real.rpow_add hl, Real.exp_add, Real.exp_natCast_mul, Real.exp_log hKq,
     Real.rpow_def_of_pos hl (t / q)]
   rw [show Real.log (Real.log x) * (t / q) = t * Real.log (Real.log x) / q by ring]
   ring

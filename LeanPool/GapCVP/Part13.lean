@@ -7813,7 +7813,7 @@ private theorem factor400BinaryProperFactorPairRank_mod
   rw [Nat.mul_add_mod' first.val (2 ^ degree) second.val,
     Nat.mod_eq_of_lt second.isLt]
 
-private theorem factor400BinaryIndexedProperFactorPairBit_rank
+theorem factor400BinaryIndexedProperFactorPairBit_rank
     {degree : ℕ} (lower : Word degree)
     (first second : Fin (2 ^ degree)) :
     binaryIndexedProperFactorPairBit degree lower

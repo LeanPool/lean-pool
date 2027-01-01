@@ -61,18 +61,18 @@ structure IsMaximalRowMatching {n : ℕ}
     (E M : Finset (RowPair n)) : Prop where
   subset : M ⊆ E
   matching : IsRowMatching M
-  covered : ∀ q ∈ E, ∃ r ∈ M, ¬Disjoint q.1 r.1
+  covered : ∀ q ∈ E, ∃ r ∈ M, ¬Disjoint q.val r.val
 
 /-- The vertices covered by a row matching. -/
 def rowMatchingVertices {n : ℕ} (M : Finset (RowPair n)) : Finset (Fin n) :=
-  M.biUnion fun q ↦ q.1
+  M.biUnion fun q ↦ q.val
 
 theorem rowMatchingVertices_card_le_two_mul {n : ℕ}
     (M : Finset (RowPair n)) :
     (rowMatchingVertices M).card ≤ 2 * M.card := by
   rw [show 2 * M.card = M.card * 2 by omega]
-  exact Finset.card_biUnion_le_card_mul M (fun q ↦ q.1) 2
-    (fun q _ ↦ q.2.le)
+  exact Finset.card_biUnion_le_card_mul M (fun q ↦ q.val) 2
+    (fun q _ ↦ q.property.le)
 
 /-- A maximal matching is a factor-two approximation to maximum cardinality.
 This proof uses only the fact that the competing edges are disjoint: choose,
@@ -85,14 +85,14 @@ theorem card_le_two_mul_of_maximalRowMatching {n : ℕ}
     S.card ≤ 2 * M.card := by
   classical
   let V := rowMatchingVertices M
-  have hinter : ∀ q : S, ∃ v : Fin n, v ∈ q.1.1 ∧ v ∈ V := by
+  have hinter : ∀ q : S, ∃ v : Fin n, v ∈ q.val.val ∧ v ∈ V := by
     intro q
-    obtain ⟨r, hrM, hqr⟩ := hM.covered q.1 (hSE q.2)
+    obtain ⟨r, hrM, hqr⟩ := hM.covered q.val (hSE q.property)
     obtain ⟨v, hvq, hvr⟩ := Finset.not_disjoint_iff.mp hqr
     refine ⟨v, hvq, ?_⟩
     exact Finset.mem_biUnion.mpr ⟨r, hrM, hvr⟩
   let chosen : S → Fin n := fun q ↦ (hinter q).choose
-  have hchosen_mem_edge (q : S) : chosen q ∈ q.1.1 :=
+  have hchosen_mem_edge (q : S) : chosen q ∈ q.val.val :=
     (hinter q).choose_spec.1
   have hchosen_mem_V (q : S) : chosen q ∈ V :=
     (hinter q).choose_spec.2
@@ -101,8 +101,8 @@ theorem card_le_two_mul_of_maximalRowMatching {n : ℕ}
     intro q q' heq
     apply Subtype.ext
     by_contra hqq'
-    have hdisj : Disjoint q.1.1 q'.1.1 :=
-      hS q.2 q'.2 hqq'
+    have hdisj : Disjoint q.val.val q'.val.val :=
+      hS q.property q'.property hqq'
     have hval : chosen q = chosen q' := congrArg Subtype.val heq
     exact (Finset.disjoint_left.mp hdisj)
       (hchosen_mem_edge q) (hval ▸ hchosen_mem_edge q')
@@ -118,7 +118,7 @@ def greedyRowMatchingList {n : ℕ} :
   | [] => ∅
   | q :: qs =>
       let M := greedyRowMatchingList qs
-      if ∀ r ∈ M, Disjoint q.1 r.1 then insert q M else M
+      if ∀ r ∈ M, Disjoint q.val r.val then insert q M else M
 
 theorem greedyRowMatchingList_isMaximal {n : ℕ}
     (edges : List (RowPair n)) :
@@ -129,7 +129,7 @@ theorem greedyRowMatchingList_isMaximal {n : ℕ}
         IsRowMatching], ?_⟩
       simp
   | cons q qs ih =>
-      rw [greedyRowMatchingList]
+      simp only [greedyRowMatchingList]
       split_ifs with hdisj
       · refine ⟨?_, ?_, ?_⟩
         · intro r hr
@@ -140,8 +140,8 @@ theorem greedyRowMatchingList_isMaximal {n : ℕ}
         · intro e he
           simp only [List.toFinset_cons, Finset.mem_insert] at he
           rcases he with heq | he
-          · have hecard := e.2
-            have hepos : 0 < e.1.card := by omega
+          · have hecard := e.property
+            have hepos : 0 < e.val.card := by omega
             obtain ⟨v, hv⟩ := Finset.card_pos.mp hepos
             exact ⟨e, by simp [heq],
               Finset.not_disjoint_iff.mpr ⟨v, hv, hv⟩⟩
@@ -187,7 +187,7 @@ def rowPairOfLT {n : ℕ} (i j : Fin n) (hij : i < j) : RowPair n :=
   have hzero := rowPairRow_mem q 0
   have hone := rowPairRow_mem q 1
   have hlt : rowPairRow q 0 < rowPairRow q 1 := by
-    exact (q.1.orderIsoOfFin q.2).lt_iff_lt.mpr (by decide)
+    exact (q.val.orderIsoOfFin q.property).lt_iff_lt.mpr (by decide)
   dsimp only [q] at hlt
   change rowPairRow (rowPairOfLT i j hij) 0 ∈ ({i, j} : Finset (Fin n)) at hzero
   change rowPairRow (rowPairOfLT i j hij) 1 ∈ ({i, j} : Finset (Fin n)) at hone
@@ -207,7 +207,7 @@ def rowPairOfLT {n : ℕ} (i j : Fin n) (hij : i < j) : RowPair n :=
   have hzero := rowPairRow_mem q 0
   have hone := rowPairRow_mem q 1
   have hlt : rowPairRow q 0 < rowPairRow q 1 := by
-    exact (q.1.orderIsoOfFin q.2).lt_iff_lt.mpr (by decide)
+    exact (q.val.orderIsoOfFin q.property).lt_iff_lt.mpr (by decide)
   dsimp only [q] at hlt
   change rowPairRow (rowPairOfLT i j hij) 0 ∈ ({i, j} : Finset (Fin n)) at hzero
   change rowPairRow (rowPairOfLT i j hij) 1 ∈ ({i, j} : Finset (Fin n)) at hone
@@ -238,7 +238,7 @@ theorem rowPairOfLT_mem_allRowPairsList {n : ℕ}
 
 theorem mem_allRowPairsList {n : ℕ} (q : RowPair n) :
     q ∈ allRowPairsList n := by
-  obtain ⟨i, j, hij, hq⟩ := Finset.card_eq_two.mp q.2
+  obtain ⟨i, j, hij, hq⟩ := Finset.card_eq_two.mp q.property
   rcases lt_or_gt_of_ne hij with hlt | hgt
   · have hmem := rowPairOfLT_mem_allRowPairsList i j hlt
     have heq : q = rowPairOfLT i j hlt := by

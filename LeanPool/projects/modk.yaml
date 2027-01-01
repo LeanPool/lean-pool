@@ -1,0 +1,40 @@
+slug: modk
+title: The 1 mod k chromatic index of d-degenerate graphs
+summary: Formalizes the 1 mod k edge-colouring theorem for finite simple d-degenerate graphs, together with sharpness for the paper's explicit 2-degenerate graph and the corresponding star and weighted-list bounds.
+branch: graph theory
+authors:
+- Alegonca
+source:
+  arxiv: '2612.35798'
+  github_repo: Alegonca/modk-degenerate-lean
+  commit: f8dfe6f00f4bea6a474a8cf917dc8be72630344206314a948efc02a0a38bd2d9
+license: Apache-2.0
+status: verified
+provenance: AI
+entry_module: LeanPool.ModK
+main_declarations:
+- ModK.modk_chromatic_index_degenerate
+- ModK.modk_sharp
+- ModK.Gk_index_eq
+- ModK.star_sharp
+- ModK.weighted_sharp
+main_results:
+- declaration: ModK.modk_chromatic_index_degenerate
+  informal: Every finite simple d-degenerate graph has a 1 mod k edge colouring with k + 2d - 2 colours for k at least 2 and d at least 1.
+- declaration: ModK.modk_sharp
+  informal: For every k at least 3 there is a 2-degenerate graph with no 1 mod k edge colouring using k + 1 colours.
+- declaration: ModK.Gk_index_eq
+  informal: The explicit graph G_k has a 1 mod k edge colouring with k + 2 colours and none with k + 1 colours.
+- declaration: ModK.star_sharp
+  informal: The star K_{1,k} needs k colours in the 1 mod k model.
+- declaration: ModK.weighted_sharp
+  informal: The strict inequality in the weighted list lemma cannot be relaxed.
+tags:
+- graph-theory
+- edge-colouring
+- degeneracy
+- extremal-combinatorics
+msc:
+- 05C15
+- 05C20
+- 05C35

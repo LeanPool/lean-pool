@@ -137,16 +137,16 @@ theorem cubeLowerEllipticityInvLiteral_translateCutoffSample (M : ABKModel d)
   let : NeZero d := neZero_of_model_payoff M
   rw [← cubeLowerEllipticityInvLiteral_originCube]
   rw [show cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega =
-      (Ch02.lambdaSq Q s q.1
+      (Ch02.lambdaSq Q s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale omega))⁻¹ by
     rw [← cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq, inv_inv]]
   rw [show cubeLowerEllipticityInvLiteral M (originCube d Q.scale) cutoffScale s q
       (translateCutoffSample (triadicCubeShift Q) omega) =
-      (Ch02.lambdaSq (originCube d Q.scale) s q.1
+      (Ch02.lambdaSq (originCube d Q.scale) s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale
           (translateCutoffSample (triadicCubeShift Q) omega)))⁻¹ by
     rw [← cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq, inv_inv]]
-  rw [lambdaSq_cutoff_translateCutoffSample M cutoffScale Q s q.1 omega]
+  rw [lambdaSq_cutoff_translateCutoffSample M cutoffScale Q s q.val omega]
 
 /-- **The pathwise off-centre identification, at the exported observable.**  On the
 source range `0 < s` the clamp is inert on both sides, so the covariance of the

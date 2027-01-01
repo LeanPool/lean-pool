@@ -136,12 +136,12 @@ theorem isContinuousRandomModelWithFieldsOn_gammaDiffCompactPullback
       have hc := (hgammaCont ω i j).domRestrict.comp hg
       change Continuous (fun z : (T ×ˢ T) =>
         (Z ω).gammaMap
-          ((f.symm ⟨z.1.2, z.2.2⟩ : S) : ParabolicSpace)
-          ((f.symm ⟨z.1.1, z.2.1⟩ : S) : ParabolicSpace)
+          ((f.symm ⟨z.val.2, z.property.2⟩ : S) : ParabolicSpace)
+          ((f.symm ⟨z.val.1, z.property.1⟩ : S) : ParabolicSpace)
           (Pi.single i 1) j) at hc
       change Continuous (fun z : (T ×ˢ T) =>
         (gammaDiffCompactPullbackModel (Z ω) L hL.ne').gammaMap
-          z.1.2 z.1.1 (Pi.single i 1) j)
+          z.val.2 z.val.1 (Pi.single i 1) j)
       simpa only [gammaDiffCompactPullbackModel_gammaMap, hf] using hc
   · intro ω i x
     simpa [gammaDiffCompactPullbackModel, Model.regPi] using

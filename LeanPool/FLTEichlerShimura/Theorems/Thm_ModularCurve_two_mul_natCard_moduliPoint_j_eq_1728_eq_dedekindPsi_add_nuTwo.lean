@@ -335,18 +335,18 @@ theorem σ_injective (u : Lˣ) (hu : (u : L) ^ 2 = -1) :
     Function.Injective (σ u hu) := autPt_injective _ _
 
 def τ (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) (H : CycSub L N) : CycSub L N :=
-  ⟨H.1.map (σ u hu), by
-    obtain ⟨hc, hcard⟩ := H.2
+  ⟨H.val.map (σ u hu), by
+    obtain ⟨hc, hcard⟩ := H.property
     refine ⟨?_, ?_⟩
     · have := hc
-      exact isAddCyclic_of_surjective ((σ u hu).addSubgroupMap H.1) ((σ u
-        hu).addSubgroupMap_surjective H.1)
-    · exact (Nat.card_congr (H.1.equivMapOfInjective (σ u hu) (σ_injective u
+      exact isAddCyclic_of_surjective ((σ u hu).addSubgroupMap H.val) ((σ u
+        hu).addSubgroupMap_surjective H.val)
+    · exact (Nat.card_congr (H.val.equivMapOfInjective (σ u hu) (σ_injective u
         hu)).symm.toEquiv).trans hcard⟩
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 theorem τ_val (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) (H : CycSub L N) :
-    (τ u hu N H).1 = H.1.map (σ u hu) := rfl
+    (τ u hu N H).val = H.val.map (σ u hu) := rfl
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 theorem map_σ_map_σ (u : Lˣ) (hu : (u : L) ^ 2 = -1) (H : AddSubgroup (W1 L).toAffine.Point) :
@@ -362,7 +362,7 @@ theorem map_σ_map_σ (u : Lˣ) (hu : (u : L) ^ 2 = -1) (H : AddSubgroup (W1 L).
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 theorem τ_τ (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) (H : CycSub L N) : τ u hu N (τ u hu N H) = H :=
-  Subtype.ext (map_σ_map_σ u hu H.1)
+  Subtype.ext (map_σ_map_σ u hu H.val)
 
 @[instance_reducible]
 def actC2 (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) :
@@ -405,31 +405,31 @@ theorem mem_fixedPoints_iff (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) (H : Cyc
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 theorem τ_eq_iff (u : Lˣ) (hu : (u : L) ^ 2 = -1) (N : ℕ) (hN : N ≠ 0) (H : CycSub L N) :
-    τ u hu N H = H ↔ ∀ T ∈ H.1, σ u hu T ∈ H.1 := by
+    τ u hu N H = H ↔ ∀ T ∈ H.val, σ u hu T ∈ H.val := by
   constructor
   · intro h T hT
-    have : σ u hu T ∈ (τ u hu N H).1 := ⟨T, hT, rfl⟩
+    have : σ u hu T ∈ (τ u hu N H).val := ⟨T, hT, rfl⟩
     rwa [h] at this
   · intro h
     apply Subtype.ext
-    have hle : H.1.map (σ u hu) ≤ H.1 := by
+    have hle : H.val.map (σ u hu) ≤ H.val := by
       rintro _ ⟨T, hT, rfl⟩; exact h T hT
-    have hfin : Finite H.1 := Nat.finite_of_card_ne_zero (by rw [H.2.2]; exact hN)
-    have hcard : Nat.card H.1 ≤ Nat.card (H.1.map (σ u hu)) := by
-      change Nat.card H.1 ≤ Nat.card (τ u hu N H).1
-      rw [(τ u hu N H).2.2, H.2.2]
+    have hfin : Finite H.val := Nat.finite_of_card_ne_zero (by rw [H.property.2]; exact hN)
+    have hcard : Nat.card H.val ≤ Nat.card (H.val.map (σ u hu)) := by
+      change Nat.card H.val ≤ Nat.card (τ u hu N H).val
+      rw [(τ u hu N H).property.2, H.property.2]
     exact AddSubgroup.eq_of_le_of_card_ge hle hcard
 
 variable (N : ℕ)
 
 def R (T T' : {T : (W1 L).toAffine.Point // addOrderOf T = N}) : Prop :=
   ∃ γ : VariableChange L, ∃ _ : γ • W1 L = W1 L, ∃ k : ℕ, k.Coprime N ∧
-    HEq T'.1 (k • Point.vcInvFun γ (W1 L).toAffine T.1)
+    HEq T'.val (k • Point.vcInvFun γ (W1 L).toAffine T.val)
 
 def cyc (T : {T : (W1 L).toAffine.Point // addOrderOf T = N}) : CycSub L N :=
-  ⟨AddSubgroup.zmultiples T.1, ⟨⟨T.1, AddSubgroup.mem_zmultiples T.1⟩, fun y => by
-      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp y.2
-      exact ⟨n, Subtype.ext (by simpa using hn)⟩⟩, by rw [Nat.card_zmultiples, T.2]⟩
+  ⟨AddSubgroup.zmultiples T.val, ⟨⟨T.val, AddSubgroup.mem_zmultiples T.val⟩, fun y => by
+      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp y.property
+      exact ⟨n, Subtype.ext (by simpa using hn)⟩⟩, by rw [Nat.card_zmultiples, T.property]⟩
 
 omit [IsAlgClosed L] in
 theorem map_autPt_eq_or (u : Lˣ) (hu : (u : L) ^ 2 = -1) (γ : VariableChange L)
@@ -511,8 +511,8 @@ theorem map_autPt_eq_or (u : Lˣ) (hu : (u : L) ^ 2 = -1) (γ : VariableChange L
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 theorem R_iff (T T' : {T : (W1 L).toAffine.Point // addOrderOf T = N}) :
-    R N T T' ↔ ∃ γ : VariableChange L, ∃ hγ : γ • W1 L = W1 L, ∃ k : ℕ, k.Coprime N ∧ T'.1 = k •
-      autPt γ hγ T.1 := by
+    R N T T' ↔ ∃ γ : VariableChange L, ∃ hγ : γ • W1 L = W1 L, ∃ k : ℕ, k.Coprime N ∧ T'.val = k •
+      autPt γ hγ T.val := by
   unfold R
   refine exists_congr (fun γ => exists_congr (fun hγ => exists_congr (fun k => and_congr_right (fun
     _ => ?_))))
@@ -529,15 +529,15 @@ theorem autPt_one (h1 : (1 : VariableChange L) • W1 L = W1 L) (P : (W1 L).toAf
 
 omit [Algebra ℚ L] [IsAlgClosed L] in
 private theorem _root_.P2MWs13.R2a.exists_generator (hN : N ≠ 0) (H : CycSub L N) :
-    ∃ T : (W1 L).toAffine.Point, addOrderOf T = N ∧ AddSubgroup.zmultiples T = H.1 := by
-  obtain ⟨hc, hcard⟩ := H.2
+    ∃ T : (W1 L).toAffine.Point, addOrderOf T = N ∧ AddSubgroup.zmultiples T = H.val := by
+  obtain ⟨hc, hcard⟩ := H.property
   have := hc
-  obtain ⟨g, hg⟩ := IsAddCyclic.exists_generator (α := H.1)
-  have hfin : Finite H.1 := Nat.finite_of_card_ne_zero (by rw [hcard]; exact hN)
+  obtain ⟨g, hg⟩ := IsAddCyclic.exists_generator (α := H.val)
+  have hfin : Finite H.val := Nat.finite_of_card_ne_zero (by rw [hcard]; exact hN)
   have hog : addOrderOf g = N := (addOrderOf_eq_card_of_forall_mem_zmultiples hg).trans hcard
-  refine ⟨g.1, by rw [AddSubgroup.addOrderOf_coe, hog], ?_⟩
-  have hle : AddSubgroup.zmultiples (g.1) ≤ H.1 := by
-    rw [AddSubgroup.zmultiples_le]; exact g.2
+  refine ⟨g.val, by rw [AddSubgroup.addOrderOf_coe, hog], ?_⟩
+  have hle : AddSubgroup.zmultiples (g.val) ≤ H.val := by
+    rw [AddSubgroup.zmultiples_le]; exact g.property
   refine AddSubgroup.eq_of_le_of_card_ge hle ?_
   rw [hcard, Nat.card_zmultiples, AddSubgroup.addOrderOf_coe, hog]
 
@@ -549,19 +549,19 @@ theorem cyc_eq_cyc_iff_or (u : Lˣ) (hu : (u : L) ^ 2 = -1)
     (cyc N T' = cyc N T ∨ cyc N T' = τ u hu N (cyc N T)) → R N T T' := by
   rw [R_iff]
   rintro (h | h)
-  · have h' : AddSubgroup.zmultiples T'.1 = AddSubgroup.zmultiples T.1 := congrArg Subtype.val h
-    obtain ⟨k, hk, hkT⟩ := exists_coprime_nsmul_of_zmultiples_eq hN T.2 T'.2 h'
+  · have h' : AddSubgroup.zmultiples T'.val = AddSubgroup.zmultiples T.val := congrArg Subtype.val h
+    obtain ⟨k, hk, hkT⟩ := exists_coprime_nsmul_of_zmultiples_eq hN T.property T'.property h'
     refine ⟨1, one_smul _ _, k, hk, ?_⟩
-    rw [hkT]; congr 1; exact (autPt_one (one_smul _ _) T.1).symm
-  · have h' : AddSubgroup.zmultiples T'.1 = AddSubgroup.zmultiples (σ u hu T.1) := by
+    rw [hkT]; congr 1; exact (autPt_one (one_smul _ _) T.val).symm
+  · have h' : AddSubgroup.zmultiples T'.val = AddSubgroup.zmultiples (σ u hu T.val) := by
       have := congrArg Subtype.val h
       rw [τ_val] at this
-      change AddSubgroup.zmultiples T'.1 = (AddSubgroup.zmultiples T.1).map (σ u hu) at this
+      change AddSubgroup.zmultiples T'.val = (AddSubgroup.zmultiples T.val).map (σ u hu) at this
       rw [this, AddMonoidHom.map_zmultiples]
-    have hordσ : addOrderOf (σ u hu T.1) = N := by
+    have hordσ : addOrderOf (σ u hu T.val) = N := by
       rw [show σ u hu = autPt _ (hσW u hu) from rfl, addOrderOf_injective (autPt _ (hσW u hu))
-        (autPt_injective _ _), T.2]
-    obtain ⟨k, hk, hkT⟩ := exists_coprime_nsmul_of_zmultiples_eq hN hordσ T'.2 h'
+        (autPt_injective _ _), T.property]
+    obtain ⟨k, hk, hkT⟩ := exists_coprime_nsmul_of_zmultiples_eq hN hordσ T'.property h'
     exact ⟨⟨u, 0, 0, 0⟩, hσW u hu, k, hk, hkT⟩
 
 omit [IsAlgClosed L] in
@@ -570,14 +570,15 @@ theorem R_imp_or (u : Lˣ) (hu : (u : L) ^ 2 = -1)
     cyc N T' = cyc N T ∨ cyc N T' = τ u hu N (cyc N T) := by
   rw [R_iff] at h
   obtain ⟨γ, hγ, k, hk, hkT⟩ := h
-  have hord : addOrderOf (autPt γ hγ T.1) = N := by
-    rw [addOrderOf_injective (autPt γ hγ) (autPt_injective γ hγ), T.2]
-  have hz : AddSubgroup.zmultiples T'.1 = (AddSubgroup.zmultiples T.1).map (autPt γ hγ) := by
+  have hord : addOrderOf (autPt γ hγ T.val) = N := by
+    rw [addOrderOf_injective (autPt γ hγ) (autPt_injective γ hγ), T.property]
+  have hz : AddSubgroup.zmultiples T'.val = (AddSubgroup.zmultiples T.val).map (autPt γ hγ) := by
     rw [hkT, zmultiples_nsmul_eq_of_coprime hk hord, AddMonoidHom.map_zmultiples]
-  rcases map_autPt_eq_or u hu γ hγ (AddSubgroup.zmultiples T.1) with h | h
-  · left; apply Subtype.ext; change AddSubgroup.zmultiples T'.1 = AddSubgroup.zmultiples T.1; rw
+  rcases map_autPt_eq_or u hu γ hγ (AddSubgroup.zmultiples T.val) with h | h
+  · left; apply Subtype.ext; change AddSubgroup.zmultiples T'.val = AddSubgroup.zmultiples T.val; rw
       [hz, h]
-  · right; apply Subtype.ext; change AddSubgroup.zmultiples T'.1 = (AddSubgroup.zmultiples T.1).map
+  · right; apply Subtype.ext; change AddSubgroup.zmultiples T'.val =
+        (AddSubgroup.zmultiples T.val).map
       (σ u hu); rw [hz, h]
 
 omit [IsAlgClosed L] in
@@ -655,11 +656,11 @@ theorem solution
     rw [hb] at hc
     have : Finite (Submodule.torsionBy ℤ (W1 L).toAffine.Point N) :=
       Nat.finite_of_card_ne_zero (by rw [hc]; positivity)
-    refine Finite.of_injective (fun T => (⟨T.1, ?_⟩ : Submodule.torsionBy ℤ (W1 L).toAffine.Point
+    refine Finite.of_injective (fun T => (⟨T.val, ?_⟩ : Submodule.torsionBy ℤ (W1 L).toAffine.Point
       N)) ?_
-    · rw [Submodule.mem_torsionBy_iff]; change (N : ℤ) • T.1 = 0
-      have hT0 := addOrderOf_nsmul_eq_zero T.1
-      rw [T.2] at hT0
+    · rw [Submodule.mem_torsionBy_iff]; change (N : ℤ) • T.val = 0
+      have hT0 := addOrderOf_nsmul_eq_zero T.val
+      rw [T.property] at hT0
       rw [natCast_zsmul]; exact hT0
     · intro a b h; exact Subtype.ext (congrArg Subtype.val h :)
   have : Finite (CycSub L N) := by
@@ -683,15 +684,16 @@ theorem solution
   have h5 : Nat.card (MulAction.fixedPoints (Multiplicative (ZMod 2)) (CycSub L N)) = nuTwo N := by
     rw [← WeierstrassCurve.natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo (1 : L)
       one_ne_zero u hu N hN]
-    refine Nat.card_congr ⟨fun H => ⟨H.1.1, H.1.2.1, H.1.2.2, ?_⟩, fun H => ⟨⟨H.1, H.2.1, H.2.2.1⟩,
+    refine Nat.card_congr ⟨fun H => ⟨H.val.val, H.val.property.1, H.val.property.2, ?_⟩,
+        fun H => ⟨⟨H.val, H.property.1, H.property.2.1⟩,
       ?_⟩, ?_, ?_⟩
-    · have hfix : τ u hu N H.1 = H.1 := (mem_fixedPoints_iff u hu N H.1).mp H.2
+    · have hfix : τ u hu N H.val = H.val := (mem_fixedPoints_iff u hu N H.val).mp H.property
       intro T hT
-      refine ⟨σ u hu T, (τ_eq_iff u hu N hN H.1).mp hfix T hT, ?_⟩
+      refine ⟨σ u hu T, (τ_eq_iff u hu N hN H.val).mp hfix T hT, ?_⟩
       exact (autPt_eq_iff_heq _ (hσW u hu) T _).mp rfl
     · rw [mem_fixedPoints_iff, τ_eq_iff u hu N hN]
       intro T hT
-      obtain ⟨T', hT', hheq⟩ := H.2.2.2 T hT
+      obtain ⟨T', hT', hheq⟩ := H.property.2.2 T hT
       have : σ u hu T = T' := (autPt_eq_iff_heq _ (hσW u hu) T T').mpr hheq
       rw [this]; exact hT'
     · intro H; rfl

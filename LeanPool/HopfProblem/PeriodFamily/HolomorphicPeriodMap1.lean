@@ -66,6 +66,14 @@ private theorem HolomorphicPeriodMap.quotientMap_surjective {V B : Type*} [Norme
   refine ⟨(b, P.periodEquiv b v), ?_⟩
   simpa [quotientMap] using congrArg (Prod.mk b) hv
 
+private theorem complexCoordinates_zero (x : Fin 4 → ℝ) :
+    complexCoordinates x 0 = ⟨x 0, x 1⟩ := by
+  rfl
+
+private theorem complexCoordinates_one (x : Fin 4 → ℝ) :
+    complexCoordinates x 1 = ⟨x 2, x 3⟩ := by
+  rfl
+
 private theorem HolomorphicPeriodMap.periodEquiv_coordinates {V B : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [TopologicalSpace B] [ChartedSpace V B] (P : HolomorphicPeriodMap V B)
     (b : B) (v : RealPlane₄) :
@@ -75,8 +83,8 @@ private theorem HolomorphicPeriodMap.periodEquiv_coordinates {V B : Type*} [Norm
   rw [periodEquiv_apply]
   ext i : 1
   fin_cases i <;> apply Complex.ext <;>
-    simp [complexCoordinates, PeriodPoint.realMatrix, dotProduct, Fin.sum_univ_four,
-      Complex.mul_re, Complex.mul_im]
+    simp [complexCoordinates_zero, complexCoordinates_one, PeriodPoint.realMatrix, dotProduct,
+      Fin.sum_univ_four, Complex.mul_re, Complex.mul_im]
 
 private theorem
     HolomorphicPeriodMap.holomorphic_periodEquiv_const {V B : Type*} [NormedAddCommGroup V]

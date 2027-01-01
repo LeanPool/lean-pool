@@ -139,12 +139,12 @@ theorem basisCoordinateProjection_eq_zero_iff (b : Basis ι K V) (S : Set ι) (x
   · intro hx i hi
     have hiS : i ∈ S := by simpa only [Set.mem_compl_iff, not_not] using hi
     have h := congrArg (fun v => b.repr v i) hx
-    simpa only [basisCoordinateProjection_repr, hiS, ↓reduceIte, map_zero, Finsupp.zero_apply] using
+    simpa only [basisCoordinateProjection_repr, hiS, ↓reduceIte, map_zero, zero_apply] using
       h
   · intro hx
     apply b.repr.injective
     ext i
-    simp only [basisCoordinateProjection_repr, map_zero, Finsupp.zero_apply]
+    simp only [basisCoordinateProjection_repr, map_zero, zero_apply]
     split_ifs with hi
     · exact hx i (by simpa only [Set.mem_compl_iff, not_not] using hi)
     · rfl

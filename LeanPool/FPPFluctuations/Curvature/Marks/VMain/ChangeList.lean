@@ -65,7 +65,7 @@ theorem vmain_glue_member (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hbound : ∏ c ∈ A, ρ c ≤ C := calc
     _ ≤ ∏ _ ∈ A, B := Finset.prod_le_prod hρ
     _ = B ^ A.card := Finset.prod_const _
-    _ ≤ B ^ (2 * K) := pow_le_pow_right' hB (vmain_choice_card_le hA)
+    _ ≤ B ^ (2 * K) := pow_le_pow_right hB (vmain_choice_card_le hA)
     _ ≤ C := hC
   let G'' : LocalChange (fun _ : Edge 1 => F) (edgesWithin L V) C :=
     { toFun := G'.toFun

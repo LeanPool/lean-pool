@@ -61,13 +61,11 @@ theorem rank_pow_nilpIndex_eq (K : ι → Matrix (Fin D) (Fin D) ℂ)
   suffices h :
       LinearMap.range ((K i₀ ^ r).mulVecLin) =
         LinearMap.range ((K i₀ ^ D).mulVecLin) by
-    unfold rank; rw [h]
+    rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin, h]
   have hr : (K i₀ ^ r).mulVecLin = f ^ r :=
-    ((toLin'_apply' (K i₀ ^ r)).symm).trans
-      (toLin'_pow (K i₀) r)
+    mulVecLin_pow (K i₀) r
   have hD : (K i₀ ^ D).mulVecLin = f ^ D :=
-    ((toLin'_apply' (K i₀ ^ D)).symm).trans
-      (toLin'_pow (K i₀) D)
+    mulVecLin_pow (K i₀) D
   rw [hr, hD, hrange]
 
 /-- **Rank identity**: `rank((K i₀)^D) + dim(V₀) = D`. -/
@@ -83,9 +81,8 @@ theorem rank_pow_D_add_dimV0 (K : ι → Matrix (Fin D) (Fin D) ℂ)
   have mulVecLin_eq :
       (K i₀ ^ nilpIndex f).mulVecLin =
         f ^ nilpIndex f :=
-    ((toLin'_apply' (K i₀ ^ nilpIndex f)).symm).trans
-      (toLin'_pow (K i₀) (nilpIndex f))
-  unfold rank; rw [mulVecLin_eq]
+    mulVecLin_pow (K i₀) (nilpIndex f)
+  rw [← Matrix.finrank_range_mulVecLin, mulVecLin_eq]
   convert finrank_range_pow_nilpIndex_add f using 1
   simp [Fintype.card_fin]
 
@@ -103,9 +100,10 @@ theorem range_mulLeft_pow_nilpIndex_eq
         LinearMap.range (f ^ D) :=
     (range_pow_eq_of_nilpIndex_le f
       (nilpIndex_le_D' f)).symm
+  have hpow (k : ℕ) : toLin' (K i₀ ^ k) = f ^ k := mulVecLin_pow (K i₀) k
   rw [range_mulLeft_eq_pi, range_mulLeft_eq_pi]
   ext M
-  simp [colRangeSubmodule, f, toLin'_pow, hrange_eq]
+  simp only [mem_colRangeSubmodule, hpow, hrange_eq]
 
 /-- Eigenvector in range of `toLin' ((K i₀)^r)`. -/
 theorem eigenvector_mem_range_toLin_pow_nilpIndex

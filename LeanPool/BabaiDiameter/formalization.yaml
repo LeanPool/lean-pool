@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial diameter of alternating and symmetric groups
+  description: There is an absolute constant C > 0 such that, for every n ≥ 3 and every generating set
+    of the alternating group A_n or the symmetric group S_n, the undirected Cayley graph is connected
+    and has diameter at most n^C. The same C works for both groups, all degrees and all generating sets.
+    Equivalently, every element is a product of at most n^d generators or their inverses for a uniform
+    positive integer d. For both families the diameter is also at most (log |G|)^D for an absolute D
+    > 0, where |G| is the order of the group. This proves Babai's diameter conjecture for the alternating
+    groups.
+  authors:
+  - Matija Bucić
+  license: Apache-2.0
+sources:
+- title: Polynomial diameter bounds for alternating and symmetric groups
+  authors:
+  - Matija Bucić
+  - Fankang He
+  - Filip Kučerák
+  id: https://hexagonmath.org/2612.04299v2
+  type: paper
+  location: Hexagon 2612.04299v2, 19 December 2026, main diameter bound
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The Lean development follows a working draft of this argument. The authors credit ChatGPT 6.3
+    Astra with finding the proof in exchanges with them. They describe the manuscript as primarily AI-generated
+    and report human understanding of some parts of the proof.
+related_formalizations:
+- id: https://github.com/mbucic4/polynomial-diameter-palomar/tree/9834e442632fb44b1041533d8567e115e70bf31a
+  relationship: adapts
+  note: Pinned upstream Lean development ported to the Lean Pool toolchain.
+- id: https://laxarchive.org/lax-998107/
+  relationship: other
+  note: The Lax record presents the same Lean development by Matija Bucić as a network of fifteen results.
+    The registered source is https://github.com/mbucic4/polynomial-diameter-lax/tree/9d281713765a3b4e7165ce3cf85594b0dbe79b01.
+    The Palomar submission includes the intermediate proofs and presents three unconditional results
+    on diameter in terms of degree, word length with inverses and diameter in terms of group order.
+classification:
+  arxiv:
+  - math.GR
+  - math.CO
+  msc2020:
+  - 20B30
+  - 05C25
+  - 05C12
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Codex wrote and revised Lean proofs using Lean 4, Mathlib, Lake and local scripts to
+      build the development and check its declarations.
+    prompting_notes: Matija Bucić supplied the manuscripts, directed the simplification and formalization
+      of successive arguments, and asked for checks that the exponent is independent of the degree and
+      generating set.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex agents prepared the Palomar challenge, solution and metadata and compared the
+      statement with the existing Lean theorem.
+  notes: The source authors' account of the discovery of the mathematical proof is separate from the
+    use of Codex to produce the Lean formalization. Exact model revisions for earlier proof-writing
+    sessions are unavailable.
+status:
+  scope: The result covers arbitrary generating sets, with no symmetry or size restriction, in the alternating
+    and symmetric groups of degree at least three. It gives an existential exponent for undirected diameter.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Babai.polynomial_diameter
+    file: Theorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Babai.signed_words
+    file: Theorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Babai.diameter_in_group_order
+    file: Theorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: Lean combines the alternating group bound and the symmetric group consequence in one
+    statement. It uses permutations of Fin n, expresses generation by Subgroup.closure S = ⊤, and proves
+    connectivity explicitly. In SimpleGraph.mulCayley S an edge allows a generator or its inverse. The
+    natural number diameter is cast to the reals for comparison with n^C. The proof reorganizes intermediate
+    arguments from the manuscript.
+review:
+  status: Under Lean Pool validation

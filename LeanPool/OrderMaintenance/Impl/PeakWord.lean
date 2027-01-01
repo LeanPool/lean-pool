@@ -342,7 +342,10 @@ theorem run_word_agree {m₀ : State} {KB w : Nat} (hkb : m₀.loc "kb" = KB) (h
     (hw : 128 * Nat.log2 (ops.length + 1) + 1286 ≤ w) :
     execW w initWS m₀ = exec initWS m₀ ∧ runMw w (exec initWS m₀).st ops = runM (exec initWS
       m₀).st ops := by
-  obtain ⟨hinit, hops, -⟩ := theoremW_M_run hkb h4 h512 ops hv
+  have hW : dpk initWS m₀ < 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) ∧
+      (∀ i (hi : i < ops.length), dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) <
+        2 ^ (128 * Nat.log2 (ops.length + 1) + 1286)) ∧ _ := theoremW_M_run hkb h4 h512 ops hv
+  obtain ⟨hinit, hops, -⟩ := hW
   exact ⟨Machine.execW_agree (lt_of_lt_of_le hinit (pow2_mono hw)),
     runMw_eq w ops _ (fun i hi => lt_of_lt_of_le (hops i hi) (pow2_mono hw))⟩
 

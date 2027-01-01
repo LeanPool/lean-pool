@@ -174,7 +174,7 @@ theorem sum_inv_card_fiber_sum {α β : Type*} [Fintype α] [Finite β] [Decidab
   · rw [hb]
     simp
   · have hcard : ((univ.filter fun a' => π a' = b).card : ℝ) ≠ 0 :=
-      Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr (Finset.nonempty_iff_ne_empty.mpr hb))
+      Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr (Finset.ne_empty_iff_nonempty.mp hb))
     rw [mul_inv_cancel_left₀ hcard]
 
 omit [Algebra (ZMod 2) F] in

@@ -59,7 +59,7 @@ def compContentSym (α : Fin N → ℕ) (hsum : ∑ j : Fin N, α j = n) :
 /-- A colouring has fibre sizes `α` iff its content is
 `compContent α`. -/
 theorem fibreCard_eq_iff (g : Fin n → Fin N) (α : Fin N → ℕ) :
-    (∀ j, fibreCard g j = α j) ↔ (content g).1 = compContent α := by
+    (∀ j, fibreCard g j = α j) ↔ (content g).val = compContent α := by
   constructor
   · intro h
     refine Multiset.ext.mpr fun j => ?_
@@ -77,9 +77,9 @@ theorem card_colourClass (α : Fin N → ℕ)
   classical
   obtain ⟨f₀, hf₀⟩ := exists_content_eq (compContentSym α hsum)
   have h := orbit_stab f₀ (card_fixing_perms f₀)
-  have hval : (content f₀).1 = compContent α := by
+  have hval : (content f₀).val = compContent α := by
     rw [hf₀]; rfl
-  have hcount : ∀ j : Fin N, (content f₀).1.count j = α j := by
+  have hcount : ∀ j : Fin N, (content f₀).val.count j = α j := by
     intro j
     rw [hval, compContent_count]
   have hequiv :
@@ -118,7 +118,7 @@ theorem sum_colourChar_weight (α : Fin N → ℕ)
     (∑ π : Equiv.Perm (Fin n), (colourChar α π : ℂ) * W π) =
       ∑ g : {g : Fin n → Fin N // ∀ j, fibreCard g j = α j},
         ∑ π ∈ Finset.univ.filter
-          (fun π : Equiv.Perm (Fin n) => g.1 ∘ π = g.1), W π := by
+          (fun π : Equiv.Perm (Fin n) => g.val ∘ π = g.val), W π := by
   calc (∑ π : Equiv.Perm (Fin n), (colourChar α π : ℂ) * W π)
       = ∑ π : Equiv.Perm (Fin n), ∑ g : Fin n → Fin N,
           (if (∀ j, fibreCard g j = α j) ∧ g ∘ π = g
@@ -146,7 +146,7 @@ theorem sum_colourChar_weight (α : Fin N → ℕ)
             ite_eq_right (fun hc => hg hc.1)]
     _ = ∑ g : {g : Fin n → Fin N // ∀ j, fibreCard g j = α j},
           ∑ π ∈ Finset.univ.filter
-            (fun π : Equiv.Perm (Fin n) => g.1 ∘ π = g.1), W π := by
+            (fun π : Equiv.Perm (Fin n) => g.val ∘ π = g.val), W π := by
         rw [← Finset.sum_filter]
         exact Finset.sum_subtype _ (fun g => by simp) _
 

@@ -56,7 +56,7 @@ lemma IsHCParam.paramsCorrespond_iff [NumberField E] [Fintype n] [Fintype n'] {�
   ParamsCorrespond (n := n) (n' := n') ea eb l l' 1 1 ↔ IsHCParam κ ea l' := by
   have z w p := (Finset.sum_subset (f :=
     κ w) (Finset.Ioc_subset_Ioo_right (a := p) F.2.1) (by grind [IsLiftWeight])).symm
-  use fun m w ↦ ⟨?_, fun r ↦ ((m w).3 r).elim (fun ⟨c, _⟩ ↦ ((h w).2 c).imp ?_) fun _ ↦ ⟨(ea w +
+  use fun m w ↦ ⟨?_, fun r ↦ ((m w).left r).elim (fun ⟨c, _⟩ ↦ ((h w).2 c).imp ?_) fun _ ↦ ⟨(ea w +
     (card n' - l' w r) / 2).toNat, ?_⟩⟩, fun h' w ↦ ⟨h'.hasGap .., (h.hasGap ..).neg, fun r ↦
     ((h' w).2 r).elim fun p _ ↦ (lt_or_ge p _).imp (h.exists_decrPosition_eq w · |>.imp ?_) ?_,
     fun c ↦ .inl (((h w).2 c).elim fun _ a ↦ (h'.exists_decrPosition_eq w (a.1.trans F.2.1)).imp
@@ -73,11 +73,12 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
   [WeilData E] (h : IsHCParam κ ec l) (h' : IsHCParam κ ea l') (hκ :
   IsLiftWeight n n' κ eb ec) {c} (hc : c ≠ 0) : ∃ β : ℂ, ∀ {a b : AutChar E} {ψ ψ'} {ha :
   a.HasWeight ea ψ} {hb : b.HasWeight eb ψ'} K [IsLevel K] k, thetaKernel hκ c ha hb K = k → ∀ f φ,
-  lift (pairThetaKer (stdSpace ..) _ a b) (integrated _ (jointHarmonic ea eb l l' 1 1) f.1)
+  lift (pairThetaKer (stdSpace ..) _ a b) (integrated _ (jointHarmonic ea eb l l' 1 1) f.val)
   (ofAlgForm l 1 φ) = (β / stdLevelIndex K) • ofAlgForm l' 1 (k.lift f φ) := by
   choose u U using fun w ↦ have m :=
       (h.paramsCorrespond_iff hκ).2 h' w; m.unique (Classical.epsilon_spec
-    m.exists_isJointHarmonic).2.isPreJointHarmonic (staircase_harmonic_highest m.2.1 m.1.1
+    m.exists_isJointHarmonic).isJointHighest.isPreJointHarmonic (staircase_harmonic_highest
+    m.gap'.injective m.gap.injective
       (by tauto) (Pi.single 1 (κ w)) (by fin_cases · <;> simp_all [IsLiftWeight, FitsRanks])
       (by simp) (by simp [h'.lowestKType_eq, diagramWeight_apply, vacuumWeight])).isPreJointHarmonic
   have ⟨β, e⟩ : ∃ c : ℂ, c • schurCoeffPoly (highestVector κ l' ᵥ* weylGramOver)
@@ -86,9 +87,9 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
       ← dotProduct_smul]
     erw [schur_mulVec_weylEval hκ.1, ← dotProduct_mulVec, ← PolyRep.eval_toPoly]
     simp only [of_apply, permArray, apply_ite, mul_one, mul_zero, toPoly_weylEval, weylKernel,
-      rowSubst, MvPolynomial.aeval_eq_bind₁, highestPoly, tableauPoly, minor, Function.comp_apply,
+      rowSubst, highestPoly, tableauPoly, minor, Function.comp_apply,
       Finset.prod_const, Finset.card_univ, card_fin, map_prod, map_pow, AlgHom.map_det,
-      AlgHom.mapMatrix_apply, Matrix.map, MvPolynomial.bind₁_X_right, Fin.val_castLE,
+      AlgHom.mapMatrix_apply, Matrix.map, MvPolynomial.aeval_X, Fin.val_castLE,
       RingHom.map_det, RingHom.mapMatrix_apply, map_sum, MvPolynomial.smul_eval,
       MvPolynomial.eval_X, smul_eq_mul, jointHarmonic, UnitsInt.univ, zsmul_eq_mul, Pi.one_apply,
       Units.val_one, one_mul, true_and, ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero,
@@ -120,13 +121,14 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
     · simp only [ite_eq_right rowMatches, map_zero])⟩
   let d := β / c ^ boxes κ (card n')
   use d / card (WeylIndex n κ); introv i
-  choose J _ H using exists_level_pairWeil a b f.2; ext ⟨y, z⟩
+  choose J _ H using exists_level_pairWeil a b f.property; ext ⟨y, z⟩
   let L := d • gramForm (highestVector κ l') ∘ₗ conjWeylRep κ ea y⁻¹
   rw [lift, integral_mul_eq_classIntegral h K ((pairThetaKer ..).isAutomorphic J
     (by erw [pairWeil_integrated_fin, H · ·]; simp) _) (L.comp <| k.jetMatrix
     <| k.ω ⟨·, z⟩ f), map_classIntegral L 1 (k.integrand_mem_smoothInvariants f φ z)]
   iterate 2 simp [L, algFormCoeff, Kernel.lift, field]
-  simp [← e, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, gramForm_apply, ← i,
+  simp [← e, MvPolynomial.aeval_X_left_apply, pairWeil_integrated_all,
+      realPairWeil_schurCoeffPoly hκ, gramForm_apply, ← i,
     thetaKernel, star_highestVector, field, conjWeylRep,
     schurJet_jetSeries_eq_smul hκ c, ↓dotProduct_schurJet_mulVec, dotProduct_mulVec, -mulVec_mulVec]
 
@@ -153,7 +155,7 @@ lemma isThetaLift_thetaKernel [CMType E] [WeilData E] [Fintype n] [Fintype n'] {
     ((kernel x u * (β / stdLevelIndex K)) •
       gramForm (highestVector κ (fun w i : _ ↦ hcParameter κ ea (card n') w (equivFin n' i))) ∘ₗ
       conjWeylRep κ ea (s := 1) u⁻¹).toContinuousLinearMap
-  refine ⟨∑ x ∈ r.support, (strongIntegral volume (T x)).1, ?_⟩
+  refine ⟨∑ x ∈ r.support, (strongIntegral volume (T x)).toLinearMap, ?_⟩
   introv
   simp_rw [algFormCoeff_apply, Finsupp.sum, LinearMap.sum_apply, ← algFormCoeff_apply,
     Finset.mul_sum]
@@ -190,8 +192,9 @@ lemma Space.height_reindex e he g : (S.reindex e he).height (.reindex (t := t) e
 
 lemma Space.integrable_moderate_mul_forms {k d e r} (h : IsConjKernelPair k) (w :
   S.ModerateWeight T) (f : S.Form (k d)) (y : T.Form e) : Integrable (fun z ↦ w.weightFn z * f z * y
-  (w.groupMap z * r)) S.quotMeasure := y.2.isBoundedMeasurable.integrable_mul_comp
-  (((h.form_mem_rapidFunctions f).2.mul w.3).integrable (w.weightFn.2.mul f.2.continuous)) _
+  (w.groupMap z * r)) S.quotMeasure := y.property.isBoundedMeasurable.integrable_mul_comp
+  (((h.form_mem_rapidFunctions f).2.mul w.isModerate).integrable (w.weightFn.continuous_toFun.mul
+      f.property.continuous)) _
 
 /-- The bilinear form (f, y) ↦ ∫ M(z) f(z) y(j(z)r) dz over [U(S)], for forms f on S, y on T,
 continuous moderate M, continuous j and a real point r. -/
@@ -225,7 +228,8 @@ lemma seesaw_periods [WeilData E]
       (a' o n') ((N o i).groupMap g, x)) ∘L (integrated _).flip (v o z)
   replace H v G u : L v u ∈ ℂ ∙ c :=
     denseRange_polyVector.induction_on u ((isClosed_of_finiteDimensional
-    _).preimage (L v).2) fun _ ↦ span_le (p := (ℂ ∙ c).comap ((L v).1 ∘ₗ polyVector _)).2 G (H ⟨⟩)
+    _).preimage (L v).cont) fun _ ↦
+    span_le (p := (ℂ ∙ c).comap ((L v).toLinearMap ∘ₗ polyVector _)).2 G (H ⟨⟩)
   simp_all only [Pi.mul_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp,
     MonoidHom.coe_ofClass, MulEquiv.coe_prodComm, Function.comp_apply, Prod.swap_prod_mk, θ_apply,
     periodPairing, LinearMap.mk₂_apply, Prod.forall, ContinuousLinearMap.coe_pi,
@@ -240,8 +244,10 @@ lemma seesaw_periods [WeilData E]
     modDatum, pairWeil_integrated, ← integral_const_mul (_ * _), L]
   refine (H _ (fun p Q Ψ M β hM ↦ ?_) _).imp fun _ ↦ (· · |>.symm)
   choose β H using β; choose α e using h.exists_lift_eq_realConv Q
-  have K o i (U : T.Form (l d)) := U.2.isBoundedMeasurable.integrable_mul_comp (α.integrable (μ :=
-    volume).mul_prod (((hf o i).2.mul (M o i).3).integrable ((hf ..).1.rec (by fun_prop)))) fun (r,
+  have K o i (U : T.Form (l d)) := U.property.isBoundedMeasurable.integrable_mul_comp
+      (α.integrable (μ :=
+    volume).mul_prod (((hf o i).2.mul (M o i).isModerate).integrable ((hf ..).1.rec (by
+        fun_prop)))) fun (r,
     x) ↦ (M o i).groupMap x * (r, 1)
   use ∫ r, α r * β r
   simp_rw [← integral_mul_const, mul_assoc (α _), ← H, Finset.mul_sum, mul_left_comm _ (u ..),
@@ -306,8 +312,8 @@ points, then ∫k(x)y(gx)dx = 0 for all g.
 Known result: Non-vanishing of theta lifts in large rank. -/
 lemma realConv_eq_zero_of_lift_eq_zero γ (hk : Integrable (realInner v <|
   realPairWeil γ γ' ⟨·, 1⟩ v)) : realConv (realInner v <| realPairWeil γ γ'
-  ⟨·, 1⟩ v) y = 0 := have m := IsBoundedMeasurable.of hy.2.bounded hy.1.1
-  let ⟨A, b⟩ := isAutomorphic_realConv _ m hy.1.2 hy.1.3.choose_spec hk
+  ⟨·, 1⟩ v) y = 0 := have m := IsBoundedMeasurable.of hy.2.bounded hy.1.continuous
+  let ⟨A, b⟩ := isAutomorphic_realConv _ m hy.1.rat_mul hy.1.exists_level.choose_spec hk
   A.eq_zero_of_petersson_self (b.memLp_top.mono_exponent le_top)
     (by simp [petersson_realConv_right m, ← conj_petersson (F' := realConv _ y),
     fun x ↦ m.comp (· * x), integral_eq_zero_of_lift_eq_zero hF v hJ hy hM h0 γ
@@ -326,12 +332,14 @@ lemma rallis_inner_product_euler {γ v e e'} (K : IsEdge (realPairWeil γ γ') e
   ⟨T.quotMeasure.real univ * _, by simpa using K.inner_ne_zero, fun a b ↦
   fun hF y hJ ↦ have A := (K.isArrow a b hF.mem_finitePart).1
   by simp only [A.coe_formLift]; use fun e ↦ by
-       simpa [y.2.petersson_real_translate K.isCuspKernel_source y.2, ← mul_assoc, K.inner_ne_zero,
+       simpa [y.property.petersson_real_translate K.isCuspKernel_source y.property, ← mul_assoc,
+           K.inner_ne_zero,
                             ← inner_eq_petersson] using (integral_eq_zero_of_lift_eq_zero hF v hJ
-         (A y).1 hM (A.coe_formLift y ▸ congr($e.1)) γ (A y).1), fun y' ↦ (inner_product_formula hM
+         (A y).1 hM (A.coe_formLift y ▸ congr($(e).val)) γ (A y).1),
+         fun y' ↦ (inner_product_formula hM
     _ _ (hF.clean v) (A y).1 (A y').1).rec fun I e ↦ e ▸ .congr_fun (.mul_left _ (by
-    simpa [↓hF.partialIntegral_eq v hJ γ, y'.2.petersson_real_translate K.isCuspKernel_source
-      (y.2.comp_mul_right _), ← mul_assoc] using hasSum_partialIntegral_coset ∅ cosetRep
+    simpa [↓hF.partialIntegral_eq v hJ γ, y'.property.petersson_real_translate K.isCuspKernel_source
+      (y.property.comp_mul_right _), ← mul_assoc] using hasSum_partialIntegral_coset ∅ cosetRep
       (hF.vacuum_off _ v disjoint_compl_right) I nofun (left_eq_inf.2 nofun) ((existsUnique_congr
       (by simp +contextual [cosetRep, Quotient.eq_mk_iff_out, QuotientGroup.leftRel_apply])).1 <|
       @existsUnique_eq _ ⟦·⟧))) fun _ ↦ by rw [cosetTerm]; ring!⟩

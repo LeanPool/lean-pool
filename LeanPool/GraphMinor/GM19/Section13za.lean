@@ -36,12 +36,12 @@ variable {D : TangleDatum cap χ} {Δ : Set Shat} {Sk : Drawing Shat} {G : Drawi
 apart in `Γ*`. -/
 theorem IsSkPart.exists_walk (h : D.IsSkPart Δ Sk G) {R : Set Δ} (hR : R ∈ G.R) {z₁ z₂ : Δ}
   (hz₁ : z₁ ∈ G.V) (hz₂ : z₂ ∈ G.V) (c₁ : z₁ ∈ closure R) (c₂ : z₂ ∈ closure R) :
-    ∃ K : GraphWalk D.rad.G.toGraph z₁.1 z₂.1, K.length ≤ 2 := by
+    ∃ K : GraphWalk D.rad.G.toGraph z₁.val z₂.val, K.length ≤ 2 := by
   have hS := χ.isSurface
   have hΓ := cap.isClosedEmbedding hS
   obtain ⟨q, hq, hRq⟩ := h.exists_region hR
-  have hcl : ∀ {z : Δ}, z ∈ closure R → z.1 ∈ closure q := fun hz ↦
-    closure_mono hRq (map_mem_closure continuous_subtype_val hz fun x hx ↦ mem_image_of_mem _ hx)
+  have hcl : ∀ {z : Δ}, z ∈ closure R → z.val ∈ closure q := fun hz ↦
+    closure_mono hRq (map_mem_closure continuous_subtypeVal hz fun x hx ↦ mem_image_of_mem _ hx)
   rcases z₁ with ⟨x₁, hx₁⟩
   rcases z₂ with ⟨x₂, hx₂⟩
   obtain ⟨a, ha, rfl⟩ := (h.mem_V _).mp hz₁
@@ -68,13 +68,13 @@ theorem IsSkPart.exists_walk (h : D.IsSkPart Δ Sk G) {R : Set Δ} (hR : R ∈ G
 
 omit [T2Space S] [T2Space Shat] in
 theorem IsSkPart.region_eq (h : D.IsSkPart Δ Sk G) {R : Set Δ} (hR : R ∈ G.R) {x : Δ}
-  (hx : x ∈ R) {w : Shat} (hxw : x.1 ∈ D.rad.regionOf w) :
+  (hx : x ∈ R) {w : Shat} (hxw : x.val ∈ D.rad.regionOf w) :
     ∃ q ∈ Sk.R, Subtype.val '' R ⊆ q ∧ q = D.rad.regionOf w := by
   have hS := χ.isSurface
   obtain ⟨q, hq, hRq⟩ := h.exists_region hR
   refine ⟨q, hq, hRq, ?_⟩
   have hxq := hRq (mem_image_of_mem _ hx)
-  have hxU : x.1 ∉ D.P.Γ.hatU cap := connectedComponentIn_subset _ _ hxw
+  have hxU : x.val ∉ D.P.Γ.hatU cap := connectedComponentIn_subset _ _ hxw
   rcases h.sk.region_cases hq with ⟨y, hy, rfl⟩ | ⟨c, hc, h3, hsub⟩
   · exact (connectedComponentIn_eq hxq).trans (connectedComponentIn_eq hxw).symm
   · obtain ⟨p, hp, hpe⟩ := hsub hxq
@@ -84,13 +84,13 @@ omit [T2Space Shat] in
 /-- A vertex on the closure of a region of the part of `sk(Γ)` is a neighbour of the centre of the
 region of `Γ` that holds it. -/
 theorem IsSkPart.exists_center_walk (h : D.IsSkPart Δ Sk G) {R : Set Δ} (hR : R ∈ G.R) {x : Δ}
-  (hx : x ∈ R) {w : Shat} (hw : w ∈ D.rad.Rstar) (hxw : x.1 ∈ D.rad.regionOf w) {z : Δ}
-    (hz : z ∈ G.V) (c : z ∈ closure R) : ∃ K : GraphWalk D.rad.G.toGraph w z.1, K.length ≤ 1 := by
+  (hx : x ∈ R) {w : Shat} (hw : w ∈ D.rad.Rstar) (hxw : x.val ∈ D.rad.regionOf w) {z : Δ}
+    (hz : z ∈ G.V) (c : z ∈ closure R) : ∃ K : GraphWalk D.rad.G.toGraph w z.val, K.length ≤ 1 := by
   obtain ⟨q, -, hRq, rfl⟩ := h.region_eq hR hx hxw
   rcases z with ⟨y, hy⟩
   obtain ⟨v, hv, rfl⟩ := (h.mem_V _).mp hz
   have hc : cap.emb v ∈ closure (D.rad.regionOf w) := closure_mono hRq (map_mem_closure (f
-    := Subtype.val) continuous_subtype_val c fun x hx ↦ mem_image_of_mem _ hx)
+    := Subtype.val) continuous_subtypeVal c fun x hx ↦ mem_image_of_mem _ hx)
   obtain ⟨e, hl⟩ := D.exists_link_of_closure hw hv hc
   exact ⟨.cons hl (.nil hl.2.2.1), by simp [GraphWalk.length, GraphWalk.edges]⟩
 
@@ -123,10 +123,11 @@ theorem chainLength_inr {T : Type} (R : Set T) (A : List (ChainTerm T)) : chainL
 theorem chainLength_nil {T : Type} : chainLength ([] : List (ChainTerm T)) = 0 := rfl
 
 theorem chain_from_vertex (h : D.IsSkPart Δ Sk G) {y : Δ} {z : Shat} {b : ℕ}
-  (hy : D.IsCenteredOn y.1 z b) (A : List (ChainTerm Δ)) (v : Δ) (hc : (Sum.inl v :: A).IsChain
+  (hy : D.IsCenteredOn y.val z b) (A : List (ChainTerm Δ)) (v : Δ) (hc : (Sum.inl v :: A).IsChain
     (ChainTerm.AreIncident G))
     (hv : v ∈ G.V) (hl : ChainTerm.MatchesEnd y ((Sum.inl v :: A).getLast (by simp))) :
-    ∃ K : GraphWalk D.rad.G.toGraph v.1 z, K.length + 2 ≤ 2 * chainLength (Sum.inl v :: A) + b := by
+    ∃ K : GraphWalk D.rad.G.toGraph v.val z, K.length + 2 ≤ 2 * chainLength (Sum.inl v :: A) + b :=
+        by
   induction hn : A.length using Nat.strong_induction_on generalizing A v with
   | _ n ih =>
   cases A with
@@ -187,7 +188,7 @@ theorem chain_from_vertex (h : D.IsSkPart Δ Sk G) {y : Δ} {z : Shat} {b : ℕ}
 and `y`, with two edges for each vertex of the chain, less two, and one more edge at each of
 `x, y` that is not a vertex. -/
 theorem IsSkPart.chain_walk (h : D.IsSkPart Δ Sk G) {x y : Δ} {z z' : Shat} {a b : ℕ}
-  (hx : D.IsCenteredOn x.1 z a) (hy : D.IsCenteredOn y.1 z' b) {A : List (ChainTerm Δ)}
+  (hx : D.IsCenteredOn x.val z a) (hy : D.IsCenteredOn y.val z' b) {A : List (ChainTerm Δ)}
     (hc : IsXYChain G x y A) : ∃ K : GraphWalk D.rad.G.toGraph z z', K.length + 2
       ≤ 2 * chainLength A + a + b := by
   obtain ⟨hne, hval, hch, hh, hl, -⟩ := hc

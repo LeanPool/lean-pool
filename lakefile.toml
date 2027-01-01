@@ -17,13 +17,13 @@ warningAsError = true
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+rev = "v4.37.0"
 
 # Keep Mathlib last so its transitive dependency pins take precedence.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "LeanPool"

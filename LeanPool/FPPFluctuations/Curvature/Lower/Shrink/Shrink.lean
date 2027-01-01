@@ -225,7 +225,7 @@ theorem windowWidth_shrink_of_contactBound_of_inputs
             ContactBound P μ a →
             ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
               |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-              |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+              |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
               |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹
               →
               |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹
@@ -242,7 +242,7 @@ theorem windowWidth_shrink_of_contactBound_of_inputs
               BddBelow (derivWindow μ q l) ∧
               deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
               deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-              (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+              (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
               c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
               windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
               ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -287,8 +287,8 @@ theorem windowWidth_shrink_of_contactBound_of_inputs
       (i : ℝ) (hi : l₀ ≤ i) :
       let x := sInf (derivWindow μ q i)
       let y := sSup (derivWindow μ q i)
-      |deriv (slopeCost μ) x| ≤ μ.1 (pt2 0 1) - 3 * κ ∧
-      |deriv (slopeCost μ) y| ≤ μ.1 (pt2 0 1) - 3 * κ := by
+      |deriv (slopeCost μ) x| ≤ μ.val (pt2 0 1) - 3 * κ ∧
+      |deriv (slopeCost μ) y| ≤ μ.val (pt2 0 1) - 3 * κ := by
     obtain ⟨s₀, hs₀, rfl⟩ := hq
     obtain ⟨_, _, _, hy, hx, hband, _⟩ := hwidth s₀ hs₀ i hi
     constructor
@@ -376,7 +376,7 @@ theorem windowWidth_shrink_of_contactBound_of_inputs
   have hwC : w ≤ C₀ * n := by
     rw [mul_comm C₀]
     exact mul_le_mul_of_nonneg_left huC (Nat.cast_nonneg _)
-  have hpt' : |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ := by
+  have hpt' : |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ := by
     linarith only [hpt, hκ]
   exact (not_lt_of_ge (hobst n hNn t w ht (hwp hL₀') hwC hpt' hleft hright)) hlt
 

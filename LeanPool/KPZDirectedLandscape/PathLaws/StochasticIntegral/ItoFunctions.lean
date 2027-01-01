@@ -59,13 +59,13 @@ noncomputable def C12Function.mul
         hessian_mul (F.spatialC2.1 z.1) (G.spatialC2.1 z.1) z.2
       simp_rw [he]
       have hfg : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-          (fderiv ℝ (F.toFun (z.1.1 : ℝ)) z.2).smulRight
-            (fderiv ℝ (G.toFun (z.1.1 : ℝ)) z.2)) :=
+          (fderiv ℝ (F.toFun (z.1.val : ℝ)) z.2).smulRight
+            (fderiv ℝ (G.toFun (z.1.val : ℝ)) z.2)) :=
         (isBoundedBilinearMap_smulRight (𝕜 := ℝ)).continuous.comp
           (F.continuous_gradient.prodMk G.continuous_gradient)
       have hgf : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-          (fderiv ℝ (G.toFun (z.1.1 : ℝ)) z.2).smulRight
-            (fderiv ℝ (F.toFun (z.1.1 : ℝ)) z.2)) :=
+          (fderiv ℝ (G.toFun (z.1.val : ℝ)) z.2).smulRight
+            (fderiv ℝ (F.toFun (z.1.val : ℝ)) z.2)) :=
         (isBoundedBilinearMap_smulRight (𝕜 := ℝ)).continuous.comp
           (G.continuous_gradient.prodMk F.continuous_gradient)
       exact ((F.continuous.smul G.spatialC2.2).add hfg).add
@@ -114,15 +114,17 @@ theorem C12Function.mul_generator
     (F.mul G).generator a u x = F.productGenerator G a u x := by
   let f := fun i => F.gradient u x (EuclideanSpace.single i 1)
   let g := fun i => G.gradient u x (EuclideanSpace.single i 1)
-  let HF := spatialHessian ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x
-  let HG := spatialHessian ⟨fun v : Set.Iic T => G.toFun (v.1 : ℝ), G.spatialC2⟩ u x
+  let HF := spatialHessian ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x
+  let HG := spatialHessian ⟨fun v : Set.Iic T => G.toFun (v.val : ℝ), G.spatialC2⟩ u x
   have hc : (∑ i, ∑ j, a i j * spatialHessian
-      ⟨fun v : Set.Iic T => (F.mul G).toFun (v.1 : ℝ), (F.mul G).spatialC2⟩ u x
+      ⟨fun v : Set.Iic T => (F.mul G).toFun (v.val : ℝ), (F.mul G).spatialC2⟩ u x
       (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) =
-      F.toFun (u.1 : ℝ) x * (∑ i, ∑ j, a i j * HG (EuclideanSpace.single i 1) (EuclideanSpace.single
+      F.toFun (u.val : ℝ) x * (∑ i, ∑ j, a i j * HG (EuclideanSpace.single i 1)
+          (EuclideanSpace.single
         j 1)) +
       (∑ i, ∑ j, a i j * f i * g j) +
-      G.toFun (u.1 : ℝ) x * (∑ i, ∑ j, a i j * HF (EuclideanSpace.single i 1) (EuclideanSpace.single
+      G.toFun (u.val : ℝ) x * (∑ i, ∑ j, a i j * HF (EuclideanSpace.single i 1)
+          (EuclideanSpace.single
         j 1)) +
       (∑ i, ∑ j, a i j * g i * f j) := by
     dsimp only [spatialHessian, C12Function.mul]
@@ -138,13 +140,13 @@ theorem C12Function.mul_generator
   rw [sum_symmetric_gradient_tensor a ha f g] at hc
   dsimp only [C12Function.generator, C12Function.productGenerator]
   rw [hc]
-  change F.timeDeriv (u.1 : ℝ) x * G.toFun (u.1 : ℝ) x +
-    F.toFun (u.1 : ℝ) x * G.timeDeriv (u.1 : ℝ) x + _ = _
-  change _ = F.toFun (u.1 : ℝ) x *
-    (G.timeDeriv (u.1 : ℝ) x + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * HG (EuclideanSpace.single i 1)
+  change F.timeDeriv (u.val : ℝ) x * G.toFun (u.val : ℝ) x +
+    F.toFun (u.val : ℝ) x * G.timeDeriv (u.val : ℝ) x + _ = _
+  change _ = F.toFun (u.val : ℝ) x *
+    (G.timeDeriv (u.val : ℝ) x + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * HG (EuclideanSpace.single i 1)
       (EuclideanSpace.single j 1)) +
-    G.toFun (u.1 : ℝ) x *
-    (F.timeDeriv (u.1 : ℝ) x + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * HF (EuclideanSpace.single i 1)
+    G.toFun (u.val : ℝ) x *
+    (F.timeDeriv (u.val : ℝ) x + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * HF (EuclideanSpace.single i 1)
       (EuclideanSpace.single j 1)) +
     ∑ i, ∑ j, a i j * f i * g j
   ring
@@ -162,7 +164,7 @@ def C12Function.ofSpatial
   continuous := hf.continuous.comp continuous_snd
   continuous_gradient := (hf.fderiv_right (m := 0) (by norm_num)).continuous.comp continuous_snd
   continuous_timeDeriv := continuous_const
-  hasDerivWithinAt := fun u x => (hasDerivAt_const (u.1 : ℝ) (f x)).hasDerivWithinAt
+  hasDerivWithinAt := fun u x => (hasDerivAt_const (u.val : ℝ) (f x)).hasDerivWithinAt
 
 /-- The first spatial derivative preserves constant real linear
 combinations; [BI-3.4a]. -/
@@ -201,13 +203,13 @@ noncomputable def C12Function.linear
     refine ⟨fun u => ((F.spatialC2.1 u).const_smul c).add
       ((G.spatialC2.1 u).const_smul d), ?_⟩
     change Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-      fderiv ℝ (fderiv ℝ (fun y => c • F.toFun (z.1.1 : ℝ) y + d • G.toFun (z.1.1 : ℝ) y)) z.2)
+      fderiv ℝ (fderiv ℝ (fun y => c • F.toFun (z.1.val : ℝ) y + d • G.toFun (z.1.val : ℝ) y)) z.2)
     simp_rw [hessian_linear (F.spatialC2.1 _) (G.spatialC2.1 _)]
     exact (F.spatialC2.2.const_smul c).add (G.spatialC2.2.const_smul d)
   continuous := (F.continuous.const_smul c).add (G.continuous.const_smul d)
   continuous_gradient := by
     change Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-      fderiv ℝ (fun y => c • F.toFun (z.1.1 : ℝ) y + d • G.toFun (z.1.1 : ℝ) y) z.2)
+      fderiv ℝ (fun y => c • F.toFun (z.1.val : ℝ) y + d • G.toFun (z.1.val : ℝ) y) z.2)
     simp_rw [fderiv_linear _ ((F.spatialC2.1 _).differentiable (by norm_num) _)
       ((G.spatialC2.1 _).differentiable (by norm_num) _) c d]
     exact (F.continuous_gradient.const_smul c).add (G.continuous_gradient.const_smul d)
@@ -222,7 +224,7 @@ theorem C12Function.linear_gradient
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F G : C12Function ι T) (c d : ℝ)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
     (F.linear G c d).gradient u x = c • F.gradient u x + d • G.gradient u x := by
-  change fderiv ℝ (fun y => c • F.toFun (u.1 : ℝ) y + d • G.toFun (u.1 : ℝ) y) x = _
+  change fderiv ℝ (fun y => c • F.toFun (u.val : ℝ) y + d • G.toFun (u.val : ℝ) y) x = _
   exact fderiv_linear x ((F.spatialC2.1 u).differentiable (by norm_num) x)
     ((G.spatialC2.1 u).differentiable (by norm_num) x) c d
 
@@ -233,7 +235,7 @@ theorem C12Function.linear_generator
     (F.linear G c d).generator a u x = c * F.generator a u x + d * G.generator a u x := by
   dsimp only [C12Function.generator, spatialHessian, C12Function.linear]
   have hh := hessian_linear (F.spatialC2.1 u) (G.spatialC2.1 u) c d x
-  change fderiv ℝ (fderiv ℝ (c • F.toFun (u.1 : ℝ) + d • G.toFun (u.1 : ℝ))) x = _ at hh
+  change fderiv ℝ (fderiv ℝ (c • F.toFun (u.val : ℝ) + d • G.toFun (u.val : ℝ))) x = _ at hh
   rw [hh]
   simp only [add_apply, smul_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   have he (i j) (v w : ℝ) : a i j * (c * v + d * w) = c * (a i j * v) + d * (a i j * w) := by ring

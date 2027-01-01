@@ -121,7 +121,7 @@ theorem exists_percolation_armEvent_le_exp (hG : G.Connected) (p : unitInterval)
     set j := (n - 1) / L
     have hlog : Real.log q < 0 := Real.log_neg hpos hq1
     have e1 : q ^ (j + 1) = Real.exp (((j + 1 : ℕ) : ℝ) * Real.log q) := by
-      rw [Real.exp_nat_mul, Real.exp_log hpos]
+      rw [Real.exp_natCast_mul, Real.exp_log hpos]
     rw [e1]
     refine Real.exp_le_exp.2 ?_
     have := hnle n hn
@@ -141,7 +141,7 @@ theorem percolation_armEvent_one_le (p : unitInterval) (v : V) :
     percolation G p (armEvent G v 1) ≤ 1 - ENNReal.ofReal ((1 - p) ^ G.degree v) := by
   classical
   let f : G.neighborFinset v → G.edgeSet := fun y =>
-    ⟨s(v, y.1), (SimpleGraph.mem_edgeSet G).2 ((G.mem_neighborFinset v y.1).1 y.2)⟩
+    ⟨s(v, y.val), (SimpleGraph.mem_edgeSet G).2 ((G.mem_neighborFinset v y.val).1 y.property)⟩
   have hf : Function.Injective f := by
     intro y y' h
     have := congrArg Subtype.val h
@@ -156,7 +156,7 @@ theorem percolation_armEvent_one_le (p : unitInterval) (v : V) :
   have hB : percolation G p B = ENNReal.ofReal ((1 - p) ^ G.degree v) := by
     rw [percolation, bernoulliProduct, Measure.infinitePi_pi _ fun _ _ => measurableSet_singleton _]
     simp only [bernoulliMeasure_false, Finset.prod_const, hcard]
-    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.2.2)]
+    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.property.2)]
   have hsub : armEvent G v 1 ⊆ Bᶜ := by
     rintro ω ⟨w, hw, q, hq⟩ hωB
     cases q with

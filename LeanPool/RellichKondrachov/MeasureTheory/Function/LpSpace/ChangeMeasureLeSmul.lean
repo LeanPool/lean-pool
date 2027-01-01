@@ -220,7 +220,7 @@ noncomputable def changeMeasureEquiv {c₁ c₂ : ℝ≥0∞} (hc₁ : c₁ ≠ 
   let bwd : Lp E p ν →L[ℝ] Lp E p μ :=
     changeMeasureL (μ := ν) (ν := μ) (E := E) (p := p) hc₂ hμ hp
   refine
-    ContinuousLinearEquiv.equivOfInverse'
+    ContinuousLinearEquiv.ofContinuousLinearMap
       (f₁ := fwd) (f₂ := bwd) ?_ ?_
   · refine ContinuousLinearMap.ext ?_
     intro g

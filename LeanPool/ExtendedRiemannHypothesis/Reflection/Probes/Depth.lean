@@ -119,9 +119,9 @@ theorem cover_finset {i : Type*} {s : Finset i} {g : i → Plane → ℝ}
     (hbound : ∀ P, 0 < f P → ∃ a ∈ s, f P ≤ g a P) : d.Has x f := by
   have : Nonempty {v // d.Has x v} := ⟨⟨_, d.bottom x⟩⟩
   have dir : Directed (· ≤ ·) (fun v : {v // d.Has x v} ↦ v.val) :=
-    fun v w ↦ ⟨⟨_, v.2.sup w.2⟩, le_sup_left, le_sup_right⟩
-  obtain ⟨v, hv⟩ := dir.finite_le (fun a : s ↦ ⟨_, h _ a.2⟩)
-  refine v.2.nonneg.mono fun P ↦ ?_
+    fun v w ↦ ⟨⟨_, v.property.sup w.property⟩, le_sup_left, le_sup_right⟩
+  obtain ⟨v, hv⟩ := dir.finite_le (fun a : s ↦ ⟨_, h _ a.property⟩)
+  refine v.property.nonneg.mono fun P ↦ ?_
   rcases le_or_gt (f P) 0 with hf | hf
   · exact le_max_of_le_right hf
   · obtain ⟨a, ha, hga⟩ := hbound P hf

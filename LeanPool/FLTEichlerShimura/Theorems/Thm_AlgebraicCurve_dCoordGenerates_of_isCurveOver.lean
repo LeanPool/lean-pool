@@ -455,7 +455,7 @@ private theorem isUnit_modelInclusion_of_not_mem_centerIdeal {s : A}
 private theorem isUnit_modelInclusion_of_mem_primeCompl (s :
   (v.centerIdeal A hA).primeCompl) :
     IsUnit (v.modelInclusion A hA (s : A)) :=
-  v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.2
+  v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.property
 
 private theorem modelAlgebra_isScalarTower :
     letI := v.modelAlgebra A hA
@@ -521,20 +521,20 @@ private theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal
   obtain ⟨u, hu⟩ := v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA ha
   have huF : ((u : v.toValuationSubring) : F) = (a : F) :=
     congrArg (Subtype.val : v.toValuationSubring → F) hu
-  have huinvF : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * (a : F) = 1 := by
-    have h1 : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * ((u : v.toValuationSubring) : F)
+  have huinvF : ((u⁻¹ : v.toValuationSubringˣ).val : F) * (a : F) = 1 := by
+    have h1 : ((u⁻¹ : v.toValuationSubringˣ).val : F) * ((u : v.toValuationSubring) : F)
         = ((1 : v.toValuationSubring) : F) :=
       congrArg (Subtype.val : v.toValuationSubring → F) u.inv_mul
     rw [huF] at h1; exact h1
-  have : ((u⁻¹ : v.toValuationSubringˣ).1 : F) = (a : F)⁻¹ :=
+  have : ((u⁻¹ : v.toValuationSubringˣ).val : F) = (a : F)⁻¹ :=
     eq_inv_of_mul_eq_one_left huinvF
-  exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).1 : v.toValuationSubring).2
+  exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).val : v.toValuationSubring).property
 
 private theorem div_mem_of_not_mem_centerIdeal (r : A) {a : A}
     (ha : a ∉ v.centerIdeal A hA) :
     (r : F) / (a : F) ∈ v.toValuationSubring := by
   rw [div_eq_mul_inv]
-  exact v.toValuationSubring.toSubring.mul_mem (hA r.2)
+  exact v.toValuationSubring.toSubring.mul_mem (hA r.property)
     (inv_mem_of_not_mem_centerIdeal v A hA ha)
 
 private theorem centerIdeal_ne_bot_of_isFractionRing [IsFractionRing A
@@ -600,8 +600,8 @@ private noncomputable def centerLocalizationValuationSubring
     have := v.centerLocalizationSubalgebra_isDiscreteValuationRing A hA
     rcases ValuationRing.isInteger_or_isInteger (v.centerLocalizationSubalgebra A hA) x with
       ⟨a, ha⟩ | ⟨a, ha⟩
-    · exact Or.inl (ha ▸ a.2)
-    · exact Or.inr (ha ▸ a.2)
+    · exact Or.inl (ha ▸ a.property)
+    · exact Or.inr (ha ▸ a.property)
 
 theorem coe_centerLocalizationValuationSubring [IsDedekindDomain A] [IsFractionRing A F] :
     ((v.centerLocalizationValuationSubring A hA : ValuationSubring F) : Set F)
@@ -644,7 +644,7 @@ private theorem isLocalization_centerIdeal_of_isDedekindDomain
   · exact v.isUnit_modelInclusion_of_mem_primeCompl A hA
   · intro x
     have hxP : (x : F) ∈ (v.centerLocalizationSubalgebra A hA : Subalgebra A F) :=
-      v.mem_centerLocalizationSubalgebra_of_mem A hA (x : F) x.2
+      v.mem_centerLocalizationSubalgebra_of_mem A hA (x : F) x.property
     obtain ⟨a, s, hs, hxeq⟩ := hxP
     refine ⟨⟨a, ⟨s, hs⟩⟩, Subtype.ext ?_⟩
     change (x : F) * ((s : A) : F) = ((a : A) : F)
@@ -697,7 +697,7 @@ private theorem mem_valuationSubring_of_isIntegral {x : F}
     (hx : IsIntegral v.toValuationSubring x) :
     x ∈ v.toValuationSubring := by
   obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff F).mp (v.isIntegrallyClosed_toValuationSubring) hx
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 variable (B : Subalgebra K F) (hB : (B : Set F) ⊆ (v.toValuationSubring : Set F))
 

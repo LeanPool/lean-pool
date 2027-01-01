@@ -49,10 +49,10 @@ theorem int_exists_limit_laws
         (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace),
         (∀ j h, (Ldisc j h : Measure intEpiSpace) =
           P.map (intNaturalEpi μ (n (φ j)) (t (φ j)) (hq (φ j))
-            (intDuration h.1 (n (φ j))))) ∧
+            (intDuration h.val (n (φ j))))) ∧
         ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)) := by
   let law (j : ℕ) (h : {h : ℚ // 0 < h}) : ProbabilityMeasure intEpiSpace := by
-    let epi := intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))
+    let epi := intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))
     have hmeas : Measurable epi :=
       int_measurable_gridEpi μ (t j) _ _ _ (hq j) (sq_pos_of_pos (hq j)) 0 _
     exact ⟨P.map epi, (Measure.isProbabilityMeasure_map_iff hmeas.aemeasurable).2 inferInstance⟩

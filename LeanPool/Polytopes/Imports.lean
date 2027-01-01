@@ -8,6 +8,8 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Polytopes
 public import LeanPool.Polytopes.Cutspace
+public import LeanPool.Polytopes.EulerCharacteristic
+public import LeanPool.Polytopes.EulerRelation
 public import LeanPool.Polytopes.Halfspace
 public import LeanPool.Polytopes.MainTheorem
 public import LeanPool.Polytopes.Polar

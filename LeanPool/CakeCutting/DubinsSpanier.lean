@@ -73,7 +73,7 @@ lemma ds_arith (a b c : ℝ≥0∞) (k : ℕ) (ha : a ≠ ⊤) (hc : ((k : ℝ�
   have h' : (a : ℝ) ≤ c + ((k : ℝ) + 1) * b := by exact_mod_cast h
   have : (a : ℝ) ≤ ((k : ℝ) + 2) * b := by
     have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    have hb0 : (0 : ℝ) ≤ b := b.2
+    have hb0 : (0 : ℝ) ≤ b := b.val_nonneg
     nlinarith
   exact_mod_cast this
 

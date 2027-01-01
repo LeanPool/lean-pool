@@ -134,7 +134,7 @@ theorem zero_count_disc {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (T : �
         _ ≤ Real.exp 1 ^ 4 * Real.exp 0.04 := by
           gcongr
           have := Real.add_one_le_exp (0.04 : ℝ); linarith
-        _ = Real.exp 4.04 := by rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        _ = Real.exp 4.04 := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have hpos : 0 < M / ‖χ.LFunction c‖ := by
       have : 0 < M := by linarith
       positivity

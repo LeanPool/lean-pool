@@ -40,18 +40,18 @@ open scoped Topology ContDiff BigOperators ComplexConjugate
 variable {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_add (a b : Coefficients D) (j : ℤ) (x : D) :
+theorem coeff_add (a b : Coefficients D) (j : ℤ) (x : D) :
     (a + b) j x = a j x + b j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_sub (a b : Coefficients D) (j : ℤ) (x : D) :
+theorem coeff_sub (a b : Coefficients D) (j : ℤ) (x : D) :
     (a - b) j x = a j x - b j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_neg (a : Coefficients D) (j : ℤ) (x : D) : (-a) j x = -a j x := rfl
+theorem coeff_neg (a : Coefficients D) (j : ℤ) (x : D) : (-a) j x = -a j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_zero (j : ℤ) (x : D) : (0 : Coefficients D) j x = 0 := rfl
+theorem coeff_zero (j : ℤ) (x : D) : (0 : Coefficients D) j x = 0 := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 @[simp] theorem constant_mul (f : D → ℂ) (a : Coefficients D) (j : ℤ) (x : D) :
@@ -82,9 +82,9 @@ theorem constant_add (f g : D → ℂ) :
   by_cases hj : j = 0
   · subst j
     simp only [constantCoefficient, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single,
-        Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same]
+        FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same]
   · simp only [constantCoefficient, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single,
-      Finsupp.coe_add, Pi.add_apply, ne_eq, hj, not_false_eq_true, Finsupp.single_eq_of_ne,
+      FunLike.coe_add, Pi.add_apply, ne_eq, hj, not_false_eq_true, Finsupp.single_eq_of_ne,
       Pi.zero_apply, add_zero]
 
 theorem differentiate_constant (V : D → D) (k : ℝ) (Φ : D → ℝ) (f : D → ℂ) :
@@ -108,10 +108,10 @@ theorem angularDifferentiate_constant (kp : ℤ) (f : D → ℂ) :
   by_cases hj : j = 0
   · subst j
     simp only [angularDifferentiate_apply, zero_mul, Int.cast_zero, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, Pi.zero_apply]
+        FunLike.coe_zero, Pi.zero_apply]
   · simp only [constantCoefficient, angularDifferentiate_apply, Int.cast_mul,
       AddMonoidAlgebra.coeff_single, ne_eq, hj, not_false_eq_true, Finsupp.single_eq_of_ne,
-      Pi.zero_apply, mul_zero, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero]
+      Pi.zero_apply, mul_zero, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 theorem rotate_constant (m : D → ComplexVector) (i : Fin 3) :
@@ -121,10 +121,10 @@ theorem rotate_constant (m : D → ComplexVector) (i : Fin 3) :
   fin_cases i <;> by_cases hj : j = 0 <;>
     simp only [HarmonicResidual.rotate, HarmonicResidual.constantVector, constantCoefficient,
         Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, AddMonoidAlgebra.coeff_neg,
-        AddMonoidAlgebra.coeff_single, hj, Finsupp.coe_neg, Pi.neg_apply, Finsupp.single_eq_same,
+        AddMonoidAlgebra.coeff_single, hj, FunLike.coe_neg, Pi.neg_apply, Finsupp.single_eq_same,
         angularGenerator, ne_eq, not_false_eq_true, Finsupp.single_eq_of_ne, Pi.zero_apply,
         neg_zero, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val,
-        AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero]
+        AddMonoidAlgebra.coeff_zero, FunLike.coe_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 theorem rotate_apply (a : HarmonicResidual.VectorCoefficients D) (j : ℤ) (x : D) (i : Fin 3) :
@@ -555,7 +555,7 @@ theorem nonconstant_sub (a b : Coefficients D) :
   by_cases hj : j = 0
   · subst j
     simp only [HarmonicResidual.nonconstant, AddMonoidAlgebra.coeff_erase,
-        AddMonoidAlgebra.coeff_sub, Finsupp.erase_sub, Finsupp.coe_sub, Pi.sub_apply,
+        AddMonoidAlgebra.coeff_sub, Finsupp.erase_sub, FunLike.coe_sub, Pi.sub_apply,
         Finsupp.erase_same, Pi.zero_apply, sub_self]
   · simp only [nonconstant_apply_of_ne _ hj, coeff_sub]
 
@@ -1576,7 +1576,7 @@ theorem nonconstant_add (a b : Coefficients D) :
   by_cases hj : j = 0
   · subst j
     simp only [HarmonicResidual.nonconstant, AddMonoidAlgebra.coeff_erase,
-        AddMonoidAlgebra.coeff_add, Finsupp.erase_add, Finsupp.coe_add, Pi.add_apply,
+        AddMonoidAlgebra.coeff_add, Finsupp.erase_add, FunLike.coe_add, Pi.add_apply,
         Finsupp.erase_same, Pi.zero_apply, add_zero]
   simp only [nonconstant_apply_of_ne _ hj, coeff_add]
 
@@ -1702,12 +1702,12 @@ theorem divergenceCoefficients_single (g : HarmonicResidual.Frame D)
   · subst m
     simp only [divergenceCoefficients, Fin.isValue, constantCoefficient, Complex.ofReal_inv,
         AddMonoidAlgebra.single_mul_single, zero_add, AddMonoidAlgebra.coeff_add,
-        AddMonoidAlgebra.coeff_single, Finsupp.coe_add, Pi.add_apply, differentiate_apply,
+        AddMonoidAlgebra.coeff_single, FunLike.coe_add, Pi.add_apply, differentiate_apply,
         Finsupp.single_eq_same, AddMonoidAlgebra.coeff_single_mul_apply, neg_zero, Pi.mul_apply,
         angularDifferentiate_apply, Int.cast_mul, AddMonoidAlgebra.single_add]
   · simp only [divergenceCoefficients, Fin.isValue, constantCoefficient, Complex.ofReal_inv,
       AddMonoidAlgebra.single_mul_single, zero_add, AddMonoidAlgebra.coeff_add,
-      AddMonoidAlgebra.coeff_single, Finsupp.coe_add, Pi.add_apply, differentiate_apply, ne_eq, hm,
+      AddMonoidAlgebra.coeff_single, FunLike.coe_add, Pi.add_apply, differentiate_apply, ne_eq, hm,
       not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, AddMonoidAlgebra.coeff_single_mul_apply,
       neg_zero, derivativeCoefficient, along, fderiv_zero, Pi.zero_apply, zero_apply, mul_zero,
       Pi.mul_apply, angularDifferentiate_apply, Int.cast_mul, AddMonoidAlgebra.single_add]

@@ -254,6 +254,8 @@ theorem solve_spec (hO : MeetsContractOn DV solverOps X.O)
       have hpreO : GroupPre DV .orbits ((n, gs, d), (u :: rest, mask)) := ⟨hGv, hwv, hinv⟩
       have hpostO := hO .orbits _ (Or.inl rfl) hpreO
       have hBorb := B.orbits gs d _ hs hG₀ hpreO
+      have hgensCost : gs.length * (5 * m + 3) ≤ s * (5 * n + 3) :=
+        Nat.mul_le_mul hs (by omega)
       change IsOrbitPartition (GensData.denote n gs) (u :: rest, mask)
         (X.O.run .orbits ((n, gs, d), (u :: rest, mask))) at hpostO
       rcases hos : X.O.run GroupOp.orbits ((n, gs, d), (u :: rest, mask)) with
@@ -349,8 +351,6 @@ theorem solve_spec (hO : MeetsContractOn DV solverOps X.O)
           (self := gs.length * (5 * m + 3) + B.Borb + B.Bstab + B.Btr + B.Bgen + 37) hPE
           (by
             simp only [hP, nodeCost]
-            have : gs.length * (5 * m + 3) ≤ s * (5 * n + 3) :=
-              Nat.mul_le_mul hs (by omega)
             omega) hm2 hm0 hN'pos
         simp only [hE, edgeCost] at harith
         nlinarith [harith, hBorb, hBstab, hBtr]
@@ -395,8 +395,6 @@ theorem solve_spec (hO : MeetsContractOn DV solverOps X.O)
             (self := gs.length * (5 * m + 3) + B.Borb + 17) hPE
             (by
               simp only [hP, nodeCost]
-              have : gs.length * (5 * m + 3) ≤ s * (5 * n + 3) :=
-                Nat.mul_le_mul hs (by omega)
               omega) hNpos hlen2 hpos (f := seqCost n fun o => 1 + solveBound Q o.length N)
             (fun o ho => by
               have hon : o.length ≤ n := (hpostO.length_lt ho).le.trans (hm ▸ hmn)

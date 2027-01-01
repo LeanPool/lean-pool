@@ -1,0 +1,41 @@
+slug: three-four-state-parity
+entry_module: LeanPool.ThreeFourStateParity
+title: Three-state negative-parity floor and stationary four-state boundary
+authors:
+- Mark Gladden
+source:
+  title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions and approximation
+    bounds'
+  github_repo: VanGogh7777/c153-lean
+  commit: f560f73d3d6cb2976c99164c44f28c2a426f09a3
+  url: https://github.com/VanGogh7777/c153-lean/tree/f560f73d3d6cb2976c99164c44f28c2a426f09a3/original-theorems-5-6-lean-pool
+  paper_url: https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+branch: Probability
+tags:
+- markov-processes
+- fourier-analysis
+- winding-number
+msc:
+- 60J27
+- 60E10
+- 60E15
+summary: Original v0.11 Theorems 5 and 6 only, including the actual range-one rate models, full-circle
+  Fourier floor, exact stationary four-state winding, parity limit and closing gap, and the upper and
+  lower total-variation estimates of the same process.
+main_declarations:
+- C153.JointVenue.theorem_five
+- C153.JointVenue.theorem_six
+main_results:
+- declaration: C153.JointVenue.theorem_five
+  informal: A fixed negative time-one parity margin forces a positive full-circle Fourier defect for all
+    range-one models with at most three states.
+  source_ref: '[Manuscript v0.11, Theorem 5](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf)'
+  import: LeanPool.ThreeFourStateParity
+- declaration: C153.JointVenue.theorem_six
+  informal: One stationary four-state family winds once and has a positive closing Fourier gap, the stated
+    limiting negative parity, and matching inverse-rate order for its uniform total-variation error.
+  source_ref: '[Manuscript v0.11, Theorem 6](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf)'
+  import: LeanPool.ThreeFourStateParity

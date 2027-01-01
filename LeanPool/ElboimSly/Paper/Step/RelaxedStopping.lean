@@ -108,8 +108,8 @@ theorem stepNextIn_le_iff {U : Set ℝ} (hU : IsLocIco U) (R : WithTop ℝ≥0) 
     · obtain ⟨u₁, hu₁U, hRu₁⟩ := hS
       obtain ⟨r, rfl⟩ := WithTop.ne_top_iff_exists.1 (ne_top_of_lt hRu₁)
       have hru₁ : (r : ℝ) < u₁ := by exact_mod_cast WithTop.coe_lt_coe.1 hRu₁
-      obtain ⟨mm, hmU, hrm, hlow, -⟩ := hU.sInf_eq_min r.2 ⟨(u₁ : ℝ), hu₁U, hru₁⟩
-      have hm0 : 0 ≤ mm := r.2.trans hrm
+      obtain ⟨mm, hmU, hrm, hlow, -⟩ := hU.sInf_eq_min r.val_nonneg ⟨(u₁ : ℝ), hu₁U, hru₁⟩
+      have hm0 : 0 ≤ mm := r.val_nonneg.trans hrm
       refine ⟨mm.toNNReal, by rwa [Real.coe_toNNReal _ hm0], ?_, ?_⟩
       · exact WithTop.coe_le_coe.2 (by rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hm0]; exact hrm)
       · have h1 : ((mm.toNNReal : ℝ≥0) : WithTop ℝ≥0) ≤ ⨅ (u : ℝ≥0) (_ : (u : ℝ) ∈ U ∧
@@ -130,7 +130,7 @@ theorem stepNextIn_le_iff {U : Set ℝ} (hU : IsLocIco U) (R : WithTop ℝ≥0) 
     refine le_trans ?_ (WithTop.coe_le_coe.2 hut)
     rcases hRu.lt_or_eq with hlt | heq
     · exact iInf₂_le_of_le u ⟨hu, hlt⟩ le_rfl
-    · obtain ⟨ε, hε, hsub⟩ := hU.exists_Ico u.2 hu
+    · obtain ⟨ε, hε, hsub⟩ := hU.exists_Ico u.val_nonneg hu
       refine le_of_forall_gt_imp_ge_of_dense fun a ha => ?_
       cases a with
       | top => exact le_top
@@ -184,14 +184,14 @@ theorem stepIndProc_rc {U : Ω → Set ℝ} (hloc : ∀ ω, IsLocIco (U ω)) (ω
     ∀ᶠ u in 𝓝[≥] t, stepIndProc U u ω = stepIndProc U t ω := by
   classical
   by_cases ht : (t : ℝ) ∈ U ω
-  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico t.2 ht
+  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico t.val_nonneg ht
     refine mem_nhdsGE_iff_exists_Ico_subset.2 ⟨t + ⟨ε, hε.le⟩, ?_, fun u hu => ?_⟩
     · exact lt_add_of_pos_right _ (by exact_mod_cast hε)
     · have hu' : (u : ℝ) ∈ U ω := hsub ⟨by exact_mod_cast hu.1, by
         have h2 : (u : ℝ) < ((t + ⟨ε, hε.le⟩ : ℝ≥0) : ℝ) := NNReal.coe_lt_coe.2 hu.2
         exact h2⟩
       simp [stepIndProc, hu', ht]
-  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico_compl t.2 ht
+  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico_compl t.val_nonneg ht
     refine mem_nhdsGE_iff_exists_Ico_subset.2 ⟨t + ⟨ε, hε.le⟩, ?_, fun u hu => ?_⟩
     · exact lt_add_of_pos_right _ (by exact_mod_cast hε)
     · have hu' : (u : ℝ) ∉ U ω := hsub _ ⟨by exact_mod_cast hu.1, by

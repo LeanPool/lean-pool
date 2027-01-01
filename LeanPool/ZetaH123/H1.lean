@@ -336,7 +336,7 @@ lemma F_lt_of_Phi_lt (q d _k : ℕ) (hq : 2 ≤ q)
         = (q : ℤ) ^ (d + 1) - (q : ℤ) ^ ((i : ℕ) + 1) := by
     intro i
     have hile : (i : ℕ) + 1 ≤ d + 1 := by
-      have := i.2; omega
+      have := i.isLt; omega
     rw [Finset.sum_Ico_eq_sub _ hile, mul_sub, mul_comm ((q : ℤ) - 1), mul_comm ((q : ℤ) - 1),
       geom_sum_mul, geom_sum_mul]
     ring
@@ -420,7 +420,7 @@ theorem row_take_top : ∀ (d : ℕ) (a : Fin (d + 1) → ℕ) (c : ℕ),
     · intro i; fin_cases i; simpa [Fin.sum_univ_one] using hcsum
     · simp
     · exact Nat.lt_of_lt_of_le Nat.zero_lt_one hc
-    · intro i hi; exact absurd i.2 (by omega)
+    · intro i hi; exact absurd i.isLt (by omega)
   | succ d ih =>
     intro a c hc hcsum
     rw [Fin.sum_univ_castSucc] at hcsum
@@ -457,7 +457,7 @@ theorem row_take_top : ∀ (d : ℕ) (a : Fin (d + 1) → ℕ) (c : ℕ),
       · simp only [Fin.lastCases_last]; omega
       · intro i hi
         exfalso
-        have := i.2
+        have := i.isLt
         simp only [Fin.val_last] at hi
         omega
 
@@ -554,7 +554,7 @@ theorem row_select_j (q d : ℕ) (hq : 2 ≤ q) (r : Fin (d + 1) → ℕ)
       · intro i _ hi
         simp only [Finset.mem_singleton] at hi
         apply hall
-        have := i.2
+        have := i.isLt
         rcases Nat.lt_or_ge (i : ℕ) d with h | h
         · exact h
         · exfalso; apply hi; apply Fin.ext; simp only [Fin.val_last]; omega
@@ -1967,7 +1967,7 @@ lemma column_sum_eq (q d k : ℕ) (hq : q.Prime) (kk : Fin (d + 1) → ℕ)
     by_cases hi : (i : ℕ) ≤ mm
     · rw [ite_eq_left hi]
       have hbig : kk i < q ^ (mm - (i : ℕ)) := by
-        have hile : (i : ℕ) ≤ d := by have := i.2; omega
+        have hile : (i : ℕ) ≤ d := by have := i.isLt; omega
         calc kk i ≤ k := hkkle i
           _ < q ^ N := hkN
           _ ≤ q ^ (mm - (i : ℕ)) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -1994,7 +1994,7 @@ lemma column_sum_eq (q d k : ℕ) (hq : q.Prime) (kk : Fin (d + 1) → ℕ)
           = kk i * q ^ (i : ℕ) := by
       intro i
       rw [reindex_col q (i : ℕ) M (fun n => digit q (kk i) n)]
-      have hMiN : N ≤ M - (i : ℕ) := by have := i.2; omega
+      have hMiN : N ≤ M - (i : ℕ) := by have := i.isLt; omega
       have hkkN : kk i < q ^ (M - (i : ℕ)) := by
         calc kk i ≤ k := hkkle i
           _ < q ^ N := hkN
@@ -2087,7 +2087,7 @@ lemma differing_cell_select (q d k : ℕ) (hq : q.Prime)
   set i₀ := (p₀.1 : ℕ) with hi₀def
   set n₀ := p₀.2 with hn₀def
   set m₀ := i₀ + n₀ with hm₀def
-  have hi₀lt : i₀ < d + 1 := p₀.1.2
+  have hi₀lt : i₀ < d + 1 := p₀.1.isLt
   have hi₀m₀ : i₀ ≤ m₀ := by omega
   have hn₀N : n₀ < N := (hDmem p₀).mp hp₀mem |>.1
   have hdiff₀ : digit q (a p₀.1) n₀ ≠ digit q (b p₀.1) n₀ := (hDmem p₀).mp hp₀mem |>.2
@@ -2108,7 +2108,7 @@ lemma differing_cell_select (q d k : ℕ) (hq : q.Prime)
     have hmem : (r, nn) ∈ D := by rw [hDmem]; exact ⟨hnnN, hcontra⟩
     have hmin := hp₀min (r, nn) hmem
     -- key (r,nn) = (r+nn)*(d + 1)+r. key p₀ = m₀*(d + 1)+i₀
-    have hrlt : (r : ℕ) < d + 1 := r.2
+    have hrlt : (r : ℕ) < d + 1 := r.isLt
     rw [hkeyp₀] at hmin
     simp only [hkeydef] at hmin
     -- (r+nn) < m₀ so (r+nn)*(d + 1)+r < m₀*(d + 1) ≤ m₀*(d + 1)+i₀
@@ -2197,7 +2197,7 @@ lemma differing_cell_select (q d k : ℕ) (hq : q.Prime)
       rw [hfaI, hfbI] at hsign
       omega
     have hij : i₀ < (J : ℕ) := by omega
-    have hjd : (J : ℕ) ≤ d := by have := J.2; omega
+    have hjd : (J : ℕ) ≤ d := by have := J.isLt; omega
     refine ⟨m₀, i₀, (J:ℕ), hi₀m₀, hJm, hjd, hij, hagree, Or.inr ⟨?_, ?_, ?_⟩⟩
     · -- 1 ≤ digit q (b ⟨i₀⟩)(m₀-i₀)
       rw [hpos₀, hI₀eq]
@@ -2221,7 +2221,7 @@ lemma differing_cell_select (q d k : ℕ) (hq : q.Prime)
       rw [hfaI, hfbI] at hsign
       omega
     have hij : i₀ < (J : ℕ) := by omega
-    have hjd : (J : ℕ) ≤ d := by have := J.2; omega
+    have hjd : (J : ℕ) ≤ d := by have := J.isLt; omega
     refine ⟨m₀, i₀, (J:ℕ), hi₀m₀, hJm, hjd, hij, hagree, Or.inl ⟨?_, ?_, ?_⟩⟩
     · rw [hpos₀, hI₀eq]
       rw [hfaI, hfbI] at hsign; omega
@@ -2256,7 +2256,7 @@ lemma parallelogram_exists (q d k : ℕ) (hq : q.Prime)
   -- We show that all rows `r > j₀` have `f r = 0`.
   have hzero : ∀ r : Fin (d + 1), j₀ < (r : ℕ) → f r = 0 := by
     intro r hr
-    have hrd : (r : ℕ) ≤ d := by have := r.2; omega
+    have hrd : (r : ℕ) ≤ d := by have := r.isLt; omega
     set t := (r : ℕ) - j₀ with ht
     have ht1 : 1 ≤ t := by omega
     have htjd : j₀ + t ≤ d := by omega

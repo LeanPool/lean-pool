@@ -226,9 +226,9 @@ noncomputable def pullbackSubdivision
   have hTsupport : T.support = B := hTcert.1.trans F.targetComplex_support
   have hTvertex : ∀ v : T.Vertex, T.position v ∈ T.support := by
     intro v
-    change T₀.position v.1 ∈ T.support
+    change T₀.position v.val ∈ T.support
     rw [T₀.active_support]
-    exact v.2
+    exact v.property
   exact
     { target := T
       target_support := hTsupport
@@ -319,9 +319,9 @@ noncomputable def transAmbient (F : FinitePLHomeomorphBetween f A B)
     hRtarget.1.trans F.targetComplex_support
   have hRvertex : ∀ v : R.Vertex, R.position v ∈ R.support := by
     intro v
-    change R₀.position v.1 ∈ R.support
+    change R₀.position v.val ∈ R.support
     rw [R₀.active_support]
-    exact v.2
+    exact v.property
   have hinverseAffine : ∀ s ∈ R.simplexes,
       IsAffineOn F.inverseOn (R.cellCarrier s) :=
     F.inverseOn_affineOn_of_subdivides_targetComplex hRtarget
@@ -515,23 +515,23 @@ noncomputable def extendByIdentity (F : FinitePLHomeomorphOn h A)
   intro s hs
   obtain ⟨-, t, ht, hst⟩ := R.mem_faces_iff.mp hs
   let T : R.Triangle := ⟨t, ht⟩
-  by_cases hhit : (interior (R.triangleCarrier T.1) ∩
+  by_cases hhit : (interior (R.triangleCarrier T.val) ∩
       target.toPlaneComplex.support).Nonempty
   · obtain ⟨U, hTU⟩ :=
       source.exists_target_triangle_of_refineTo_of_interior_inter_support target T hhit
-    have hUcell : U.1 ∈ F.complex.cells := U.2
-    have hUsimplex : U.1 ∈ F.complex.simplexes :=
+    have hUcell : U.val ∈ F.complex.cells := U.property
+    have hUsimplex : U.val ∈ F.complex.simplexes :=
       F.complex.mem_simplexes_of_mem_cells hUcell
-    apply (F.affineOn U.1 hUsimplex).mono
+    apply (F.affineOn U.val hUsimplex).mono
     exact (convexHull_mono (Set.image_mono hst)).trans hTU
-  · have heqInterior : Set.EqOn h id (interior (R.triangleCarrier T.1)) := by
+  · have heqInterior : Set.EqOn h id (interior (R.triangleCarrier T.val)) := by
       intro x hx
       apply hfix
       rw [Set.mem_compl_iff]
       intro hxA
       apply hhit
       exact ⟨x, hx, htargetSupport.symm ▸ hxA⟩
-    have heqTriangle : Set.EqOn h id (R.triangleCarrier T.1) := by
+    have heqTriangle : Set.EqOn h id (R.triangleCarrier T.val) := by
       rw [← R.closure_interior_triangleCarrier T]
       exact heqInterior.closure h.continuous continuous_id
     exact ⟨AffineMap.id ℝ Plane,

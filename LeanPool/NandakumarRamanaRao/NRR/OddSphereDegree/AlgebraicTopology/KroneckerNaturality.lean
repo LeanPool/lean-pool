@@ -162,7 +162,7 @@ theorem zmod2_factor_of_ker_le {M N : Type} [AddCommGroup M] [Module (ZMod 2) M]
     rw [e.apply_symm_apply]
     apply Subtype.ext
     rw [he, LinearMap.quotKerEquivRange_apply_mk]
-  simp only [LinearMap.comp_apply, h1, hf0, LinearEquiv.coe_coe, h2, hφbar,
+  simp only [LinearMap.comp_apply, h1, hf0, LinearEquiv.coe_toLinearMap, h2, hφbar,
     Submodule.liftQ_apply]
 
 /-- **The cycle inclusion realises the kernel of the differential.** Any chain

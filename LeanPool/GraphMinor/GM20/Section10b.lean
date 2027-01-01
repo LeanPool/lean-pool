@@ -66,8 +66,8 @@ theorem reachGrouping_paths
       | exact absurd (h₁.trans h₂.symm) hne₁
       | exact absurd (h₁.trans h₃.symm) hne₂
   · rintro D ⟨x, rfl⟩
-    have hx : x.1 ∈ X ∪ Y := x.2
-    have hxsupp : ∃ i, x.1 ∈ (L i).walk.support := by
+    have hx : x.val ∈ X ∪ Y := x.property
+    have hxsupp : ∃ i, x.val ∈ (L i).walk.support := by
       rcases hx with h | h
       · obtain ⟨i, hi⟩ := exists_first_eq hL hX hcX h
         exact ⟨i, hi ▸ first_mem_support i⟩
@@ -77,7 +77,7 @@ theorem reachGrouping_paths
     have hmem : ∀ {y}, y ∈ (component (reachGrouping (unionPaths L) (X ∪ Y)) x).verts →
         y ∈ (L i).walk.support := by
       intro y hy
-      have hsc : sameComponent (reachGrouping (unionPaths L) (X ∪ Y)) x.1 y := by
+      have hsc : sameComponent (reachGrouping (unionPaths L) (X ∪ Y)) x.val y := by
         rw [sameComponent_iff_connectedIn]
         exact ⟨_, ⟨x, rfl⟩, self_mem_componentVerts _ x, hy⟩
       rcases eq_or_mem_support_of_reachable hL
@@ -89,10 +89,10 @@ theorem reachGrouping_paths
     have hin : ∀ {y}, y ∈ X ∪ Y → y ∈ (L i).walk.support →
         y ∈ (component (reachGrouping (unionPaths L) (X ∪ Y)) x).verts := by
       intro y hy hyi
-      have hsc : sameComponent (reachGrouping (unionPaths L) (X ∪ Y)) x.1 y := by
-        by_cases hxy : x.1 = y
+      have hsc : sameComponent (reachGrouping (unionPaths L) (X ∪ Y)) x.val y := by
+        by_cases hxy : x.val = y
         · rw [← hxy, sameComponent_iff]
-          exact ⟨x.2, x.2, SimpleGraph.Reachable.refl _⟩
+          exact ⟨x.property, x.property, SimpleGraph.Reachable.refl _⟩
         · exact sameComponent_of_adj ⟨hx, hy, hxy, reachable_of_mem_support i hi hyi⟩
       obtain ⟨hp, hq, hr⟩ := sameComponent_iff.mp hsc
       exact ⟨hq, hr⟩
@@ -124,15 +124,15 @@ theorem node_mem_cuff (Γ : Painting S) {c : Set S} (hc : c ∈ Γ.C) {Θ : Set 
   have hnL : n ∈ closure c ∩ bd S := by
     rw [← hends] at hn
     obtain ⟨v, f, hf, -⟩ := hn
-    exact hf ▸ (f 0).2
+    exact hf ▸ (f 0).property
   have hconn : IsPreconnected (closure c ∩ bd S) := by
-    have := (isPreconnected_univ (α := unitInterval)).image (fun t ↦ (hL t).1)
-      (continuous_subtype_val.comp hL.continuous).continuousOn
-    have himg : (fun t ↦ (hL t).1) '' univ = closure c ∩ bd S := by
+    have := (isPreconnected_univ (α := unitInterval)).image (fun t ↦ (hL t).val)
+      (continuous_subtypeVal.comp hL.continuous).continuousOn
+    have himg : (fun t ↦ (hL t).val) '' univ = closure c ∩ bd S := by
       ext y
       constructor
       · rintro ⟨t, -, rfl⟩
-        exact (hL t).2
+        exact (hL t).property
       · intro hy
         exact ⟨hL.symm ⟨y, hy⟩, trivial, by simp⟩
     rwa [himg] at this

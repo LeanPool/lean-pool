@@ -351,19 +351,19 @@ variable {k V J : Type} [Field k] [AddCommGroup V] [Module k V]
 
 private def sumChart (S T : Submodule k V) (h : Disjoint S T) :
     S × T ≃ ↥(S ⊔ T) :=
-  Equiv.ofBijective (fun p => ⟨p.1 + p.2, Submodule.add_mem_sup p.1.2 p.2.2⟩) (by
+  Equiv.ofBijective (fun p => ⟨p.1 + p.2, Submodule.add_mem_sup p.1.property p.2.property⟩) (by
     constructor
     · intro x y he
       have eqn : (x.1 : V) + x.2 = (y.1 : V) + y.2 := congrArg Subtype.val he
       have hx : (x.1 : V) - y.1 = (y.2 : V) - x.2 := by
         rw [sub_eq_sub_iff_add_eq_add, add_comm (y.2 : V)]
         exact eqn
-      have hz := Submodule.disjoint_def.mp h _ (S.sub_mem x.1.2 y.1.2)
-        (hx.symm ▸ T.sub_mem y.2.2 x.2.2)
+      have hz := Submodule.disjoint_def.mp h _ (S.sub_mem x.1.property y.1.property)
+        (hx.symm ▸ T.sub_mem y.2.property x.2.property)
       exact Prod.ext (Subtype.ext (sub_eq_zero.mp hz))
         (Subtype.ext (sub_eq_zero.mp (hx.symm.trans hz)).symm)
     · intro z
-      obtain ⟨s, t, he⟩ := Submodule.mem_sup'.mp z.2
+      obtain ⟨s, t, he⟩ := Submodule.mem_sup'.mp z.property
       exact ⟨(s, t), Subtype.ext he⟩)
 
 variable [Fintype V] (I A : J → Type) [∀ j, Finite (I j)] [∀ j, Finite (A j)]
@@ -405,12 +405,12 @@ private lemma motion_sup [Finite V] (S T : Submodule k V) (h : Disjoint S T) :
     intro t j x i
     rw [read j (M.read t z j x) i, read j x i, (hz t j x).1, (hz t j x).2,
       add_sub_add_left_eq_sub, add_sub_add_left_eq_sub]
-    exact T.sub_mem ((c j (M.read t z j x)).2.2.1 i).2 ((c j x).2.2.1 i).2
+    exact T.sub_mem ((c j (M.read t z j x)).2.2.1 i).property ((c j x).2.2.1 i).property
   have middle : v ∈ M.pull (motion I A S) := by
     intro t j x i
     rw [read j (M.read t v j x) i, read j x i, (hv t j x).1, (hv t j x).2,
       add_sub_add_left_eq_sub, add_sub_add_right_eq_sub]
-    exact S.sub_mem ((c j (M.read t v j x)).2.1 i).2 ((c j x).2.1 i).2
+    exact S.sub_mem ((c j (M.read t v j x)).2.1 i).property ((c j x).2.1 i).property
   rw [he]
   exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mem_sup_right (outer u hu))
     (Subgroup.mem_sup_left middle)) (Subgroup.mem_sup_right (outer w hw))
@@ -418,12 +418,12 @@ private lemma motion_sup [Finite V] (S T : Submodule k V) (h : Disjoint S T) :
 omit [Fintype V] in
 /-- Plane motions generate any group closed under the required factorizations. -/
 theorem PermSystem.motion_generate [Finite V] (h : 2 ≤ Module.finrank k V) :
-    (⨆ P : VPlane k V, M.pull (motion I A P.1)) = ⊤ := by
+    (⨆ P : VPlane k V, M.pull (motion I A P.val)) = ⊤ := by
   classical
   let : Fintype V := Fintype.ofFinite V
-  let H := ⨆ P : VPlane k V, M.pull (motion I A P.1)
-  have plane (P : VPlane k V) : M.pull (motion I A P.1) ≤ H := le_iSup (fun P
-    => M.pull (motion I A P.1)) P
+  let H := ⨆ P : VPlane k V, M.pull (motion I A P.val)
+  have plane (P : VPlane k V) : M.pull (motion I A P.val) ≤ H := le_iSup (fun P
+    => M.pull (motion I A P.val)) P
   have spans (s : Finset V) : M.pull (motion I A (Submodule.span k (s : Set V))) ≤ H := by
     induction s using Finset.induction_on with
     | empty =>
@@ -437,7 +437,7 @@ theorem PermSystem.motion_generate [Finite V] (h : 2 ≤ Module.finrank k V) :
       · have hn : x ≠ 0 := fun he => hx (he.symm ▸ Submodule.zero_mem _)
         let p : VPoint k V := ⟨_, finrank_span_singleton hn⟩
         obtain ⟨⟨P, d⟩, hd⟩ := surjective_flagPoint h p
-        have hl : p.1 ≤ P.1 := by rw [← hd]; exact dir_le P d
+        have hl : p.val ≤ P.val := by rw [← hd]; exact dir_le P d
         exact (motion_sup I A M _ _ (Submodule.disjoint_span_singleton_of_notMem hx).symm).trans
           (sup_le ((M.pull_mono (motion_mono I A hl)).trans (plane P)) ih)
   have ht := spans Finset.univ
@@ -446,7 +446,7 @@ theorem PermSystem.motion_generate [Finite V] (h : 2 ≤ Module.finrank k V) :
 
 omit [Fintype V] in
 theorem motion_generate [Finite V] (h : 2 ≤ Module.finrank k V) :
-    (⨆ P : VPlane k V, motion I A P.1) = ⊤ := by
+    (⨆ P : VPlane k V, motion I A P.val) = ⊤ := by
   let : Fintype V := Fintype.ofFinite V
   simpa only [PermSystem.full_pull] using
     PermSystem.motion_generate I A (PermSystem.full (Labels V I A)) h
@@ -623,12 +623,12 @@ private theorem budget_limit {I : Type*} (s : Finset I) (u : ℕ → I → ℝ) 
     (hr : Tendsto r atTop (𝓝 R)) :
     ∃ b : I → ℝ, (∑ i ∈ s, (b i) ^ 2) ≤ R ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ∀ i ∈ s, Tendsto (fun n => u (φ n) i) atTop (𝓝 (b i)) := by
-  let f (n : ℕ) (i : ↥s) := u n i.1
+  let f (n : ℕ) (i : ↥s) := u n i.val
   have hh : ∀ᶠ n in atTop, f n ∈ Set.Icc 0 (fun _ => R + 2) := by
     filter_upwards [hr.eventually_le_const (lt_add_one _)] with n hn
     refine ⟨fun i => hu _ _, fun i => ?_⟩
     have hi : (f n i) ^ 2 ≤ R + 1 :=
-      ((single_le_sum (fun j _ => sq_nonneg (u n j)) i.2).trans (hb n)).trans hn
+      ((single_le_sum (fun j _ => sq_nonneg (u n j)) i.property).trans (hb n)).trans hn
     nlinarith only [hi, sq_nonneg (f n i - 1)]
   obtain ⟨v, _, φ, hφ, hv⟩ := isCompact_Icc.tendsto_subseq' hh.frequently
   let b (i : I) := if h : i ∈ s then v ⟨i, h⟩ else 0
@@ -715,7 +715,7 @@ theorem permutation_displacement [Finite V] {Y : Type*} [MetricSpace Y] [Complet
     (hi : Incidence Y (flagPoint (K := k) (V := V)) Prod.fst)
     (ha : Incidence Y Prod.fst (affineGraph (K := k) (V := W)))
     (x : Y) (hx : ∀ (p : VPlane k V) (g : 𝒢),
-      g ∈ motion I (Aux k W I R) p.1 → dist x (g • x) ≤ 1) :
+      g ∈ motion I (Aux k W I R) p.val → dist x (g • x) ≤ 1) :
     (∃ b, (∀ g : 𝒢, g • b = b) ∧ dist x b ≤ 600) ∧
       ∀ g : 𝒢, dist x (g • x) ≤ 1200 := by
   let : ∀ j, Fintype (I j) := fun j => Fintype.ofFinite (I j)

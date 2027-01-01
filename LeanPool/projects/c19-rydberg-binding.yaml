@@ -1,0 +1,42 @@
+slug: c19-rydberg-binding
+title: Two live binding frequencies on a cubic lattice point source
+summary: >-
+  For the linear transverse response of a centered reciprocal cubic-lattice update, two
+  prepared radial packets propagate on a common exact point-source history. Their kinetic
+  and onsite residual is small in the whole-lattice square norm relative to the binding
+  scale. Over any fixed positive slow-time interval the two phase readouts converge in the
+  weak-source limit, and the ratio of the second to the first tends to one quarter.
+branch: mathematical physics
+entry_module: LeanPool.C19RydbergBinding
+authors:
+- G. D. Partin
+source:
+  title: LeanRydbergDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanRydbergDerivation
+  github_repo: gpartin/LeanRydbergDerivation
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical investigation and reviewed its scope.
+  AI assistants wrote the Lean implementation and its downstream port.
+main_declarations:
+- Rydberg.Quiet.quiet_point_source_live_binding
+main_results:
+- declaration: Rydberg.Quiet.quiet_point_source_live_binding
+  informal: >-
+    For every positive slow observation time, there are refinements of one exact quiet
+    point-source family and a shared sequence of observation layers such that the two
+    prepared transverse radial packets have distinct binding-scaled phase limits.
+    The ratio of the second measured gap to the first tends to one quarter.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- discrete-green-function
+msc:
+- 39A12
+- 81Q05
+- 35Q55

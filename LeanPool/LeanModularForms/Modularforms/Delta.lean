@@ -57,7 +57,7 @@ lemma Delta_eq_eta_pow (z : ℍ) : Δ z = (η z) ^ 24 := by
     hm 24]
   congr
   · rw [Periodic.qParam]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     simp only [Nat.cast_ofNat, ofReal_ofNat, fieldEq]
   · ext n
@@ -67,7 +67,7 @@ lemma Delta_eq_eta_pow (z : ℍ) : Δ z = (η z) ^ 24 := by
 /-This should be easy from the definition and the Mulitpliable bit. -/
 lemma Δ_ne_zero (z : UpperHalfPlane) : Δ z ≠ 0 := by
   rw [Delta_eq_eta_pow]
-  simpa [ModularForm.eta] using (ModularForm.eta_ne_zero (z := (z : ℂ)) z.2)
+  simpa [ModularForm.eta] using (ModularForm.eta_ne_zero (z := (z : ℂ)) z.coe_im_pos)
 
 /-This one is easy.-/
 lemma Discriminant_T_invariant : (Δ ∣[(12 : ℤ)] ModularGroup.T) = Δ := by
@@ -88,17 +88,17 @@ lemma Discriminant_T_invariant : (Δ ∣[(12 : ℤ)] ModularGroup.T) = Δ := by
 lemma Discriminant_S_invariant : (Δ ∣[(12 : ℤ)] ModularGroup.S) = Δ := by
   ext z
   rw [ modular_slash_S_apply, Delta_eq_eta_pow, Delta_eq_eta_pow]
-  have he := eta_equality z.2
+  have he := eta_equality z.coe_im_pos
   simp only [comp_apply, Pi.smul_apply, Pi.mul_apply, smul_eq_mul,
     Int.reduceNeg, zpow_neg] at *
-  have hi : -1/(z.1 : ℂ) = (-(z : ℂ))⁻¹ := by
+  have hi : -1/(z.coe : ℂ) = (-(z : ℂ))⁻¹ := by
     rw [neg_div, ← neg_inv]
     simp
   rw [hi] at he
   rw [he, mul_pow, mul_pow, inv_pow, csqrt_I]
   simp only [inv_one, one_mul]
   rw [mul_comm]
-  have hzz := csqrt_pow_24 z.1 (ne_zero z)
+  have hzz := csqrt_pow_24 z.coe (ne_zero z)
   rw [hzz, ← mul_assoc]
   have hz := ne_zero z
   simp only [ne_eq] at hz
@@ -134,7 +134,7 @@ lemma I_in_atImInfty (A : ℝ) : { z : ℍ | A ≤ z.im} ∈ atImInfty := by
 
 instance natPosSMul : SMul ℕ+ ℍ where
   smul x z := UpperHalfPlane.mk (x * z) <| by simp only [mul_im, natCast_re, coe_im, natCast_im,
-    coe_re, zero_mul, add_zero, Nat.cast_pos, PNat.pos, mul_pos_iff_of_pos_left]; apply z.2
+    coe_re, zero_mul, add_zero, Nat.cast_pos, PNat.pos, mul_pos_iff_of_pos_left]; apply z.coe_im_pos
 
 theorem natPosSMul_apply (c : ℕ+) (z : ℍ) : ((c • z : ℍ) : ℂ) = (c : ℂ) * (z : ℂ) := by rfl
 
@@ -158,8 +158,8 @@ lemma atImInfy_pnat_mono (S : Set ℍ) (hS : S ∈ atImInfty) (B : ℝ) : ∃ A 
       have hn : (1 : ℝ) ≤ n := by
         norm_cast
         exact one_le
-      exact ⟨le_trans hs2.1 ((le_mul_iff_one_le_left s.2).mpr hn),
-        le_trans hs2.2 ((le_mul_iff_one_le_left s.2).mpr hn)⟩
+      exact ⟨le_trans hs2.1 ((le_mul_iff_one_le_left s.coe_im_pos).mpr hn),
+        le_trans hs2.2 ((le_mul_iff_one_le_left s.coe_im_pos).mpr hn)⟩
     simp_all only [sup_le_iff, and_self]
   · simp only [ inter_mem_iff, hS2, true_and]
     apply I_in_atImInfty
@@ -223,7 +223,19 @@ theorem Delta_boundedfactor :
   Tendsto (fun x : ℍ ↦ ∏' (n : ℕ), (1 - cexp (2 * ↑π * Complex.I * (↑n + 1) * ↑x)) ^ 24) atImInfty
     (𝓝 1) := by
   have := Complex.cexp_tsum_eq_tprod_func (fun n : ℕ => fun x : ℍ => (1 - (cexp (2 * ↑π * Complex.I
-    * (↑n + 1) * ↑x))) ^ 24 ) ?_ ?_
+    * (↑n + 1) * ↑x))) ^ 24 )
+    (by
+      intro x n
+      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff]
+      apply term_ne_zero)
+    (by
+      intro x
+      have := log_summable_pow (fun n => -cexp (2 * ↑π * Complex.I * (↑n + 1) * x)) ?_ 24
+      · apply this.congr
+        intro b
+        rw [sub_eq_add_neg]
+      · rw [←summable_norm_iff]
+        simpa using (summable_exp_pow x))
   conv =>
     enter [1]
     rw [← this]
@@ -278,16 +290,6 @@ theorem Delta_boundedfactor :
       rw [natPosSMul_apply K b] at HH
       norm_num [K, ← mul_assoc] at HH
       simpa [one_div] using HH.le
-  · intro x n
-    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff]
-    apply term_ne_zero
-  · intro x
-    have := log_summable_pow (fun n => -cexp (2 * ↑π * Complex.I * (↑n + 1) * x)) ?_ 24
-    · apply this.congr
-      intro b
-      rw [sub_eq_add_neg]
-    · rw [←summable_norm_iff]
-      simpa using (summable_exp_pow x)
 
 open Real
 
@@ -574,7 +576,8 @@ lemma tprod_pos_nat_im (z : ℍ) :
   0 < ∏' (n : ℕ), (1 - Real.exp (-(2 * π * ((n + 1) : ℝ) * z.im))) ^ 24 := by
   have hpos_pow : ∀ n : ℕ, 0 < (1 - Real.exp (-(2 * π * ((n + 1) : ℝ) * z.im))) ^ 24 :=
     fun n =>
-      pow_pos (by simpa [mul_comm, mul_left_comm, mul_assoc] using cexp_aux3 (t := z.im) n z.2) _
+      pow_pos (by simpa [mul_comm, mul_left_comm,
+                    mul_assoc] using cexp_aux3 (t := z.im) n z.coe_im_pos) _
   have hsum_log :
       Summable (fun n : ℕ =>
         Real.log ((1 - Real.exp (-(2 * π * ((n + 1) : ℝ) * z.im))) ^ 24)) := by

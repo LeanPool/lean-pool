@@ -60,7 +60,7 @@ noncomputable def assignmentOfMovableParameters
 @[simp] theorem assignmentOfMovableParameters_movable
     (base : Assignment hp C) (x : MovableParameterSpace hp C)
     (q : MovableParameter hp C) :
-    assignmentOfMovableParameters hp C base x q.1 = x q :=
+    assignmentOfMovableParameters hp C base x q.val = x q :=
   replaceMovable_eq_move hp C base x q
 
 @[simp] theorem assignmentOf_baseMovableParameters

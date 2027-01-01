@@ -31,7 +31,7 @@ open KPZDirectedLandscape KPZIdentification.RBM.TasepLimit KPZIdentification.RBM
 theorem nqrWedgeHeight_of_mem (h : FiniteWedge) (s : h.sites) :
     nqrWedgeHeight h s = h.height s := by
   unfold nqrWedgeHeight
-  exact dite_eq_left s.2
+  exact dite_eq_left s.property
 
 theorem nqrWedgeRow_eq (ε : TASEP.Positive) (s : ℝ) :
     nqrWedgeRow ε s = (⌈-2 * ε.val⁻¹ * s⌉).toNat := by rfl

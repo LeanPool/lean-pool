@@ -117,12 +117,12 @@ def constLayer (LG : LayeredGarden 1) (r : ℕ) : LayeredGarden 1 :=
   ⟨LG.garden, fun _ => r, ⟨fun _ _ => le_rfl, fun _ => rfl⟩⟩
 
 theorem branch_ne_lonePath {LG : LayeredGarden 1} {X : RegChain} (hX : X.DecodesTree LG.garden)
-    (b : GBranch LG.garden.tree) : b.1.2 ≠ X.lonePath := by
+    (b : GBranch LG.garden.tree) : b.val.2 ≠ X.lonePath := by
   intro h
   have hl := Links.lone_mem_leaves hX
-  have hb : b.1.2 ∈ (LG.garden.tree 0).branching := by
-    have := b.2
-    rwa [Links.fin_one_eq b.1.1] at this
+  have hb : b.val.2 ∈ (LG.garden.tree 0).branching := by
+    have := b.property
+    rwa [Links.fin_one_eq b.val.1] at this
   rw [h] at hb
   exact Comb.TreePath.not_mem_branching_of_mem_leaves _ hl hb
 
@@ -131,11 +131,11 @@ norm). -/
 theorem tree_item2_le (L γ δ : ℝ) (F : Mom d → ℝ)
     (hFs : ∀ k : Mom d, Summable fun n : Fin d → ℤ => |F (k + latticePoint L n)|)
     {X : RegChain} {LG : LayeredGarden 1} (hX : X.DecodesTree LG.garden) {q' r : ℕ} (hq : q' ≤ r)
-    (hlay : ∀ a : GNode LG.garden.tree, LG.layer a = if a.1.2 = X.lonePath then q' else r)
+    (hlay : ∀ a : GNode LG.garden.tree, LG.layer a = if a.val.2 = X.lonePath then q' else r)
     {η : ℝ} (hη : 0 ≤ η) {Λ : ℕ} (hΛ : Λ ≠ 0) {M : ℝ≥0∞}
     (hM : mixedRestrictionNorm η Λ 0 (timeBoxGt 0 0) Set.univ
-      (fun ts k => KTstar L γ δ (fun _ => F) (layer0 LG) (ts.1 0) (ts.1 1) k.1 -
-        X.app δ 0 F (LG.garden.sig 0) (ts.1 0) (ts.1 1) k.1) ≤ M) :
+      (fun ts k => KTstar L γ δ (fun _ => F) (layer0 LG) (ts.val 0) (ts.val 1) k.val -
+        X.app δ 0 F (LG.garden.sig 0) (ts.val 0) (ts.val 1) k.val) ≤ M) :
     XNormRestr η Λ 0 (timeBoxGt r q') Set.univ
       (fun ts k => KTstar L γ δ (fun _ => F) LG (ts 0) (ts 1) k -
         X.app δ r F (LG.garden.sig 0) (ts 0) (ts 1) k) ≤ traceConst (r := 2) η chiUnit * M := by
@@ -196,10 +196,10 @@ theorem tree_item2_le (L γ δ : ℝ) (F : Mom d → ℝ)
           obtain ⟨⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩, -⟩ := hts
           refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp <;> linarith
       _ ≤ mixedRestrictionNorm η Λ 0 (timeBox 0 0) Set.univ
-            (fun ts k => h₀ (Function.update ts.1 1 0) k.1) :=
+            (fun ts k => h₀ (Function.update ts.val 1 0) k.val) :=
           XNormRestr_le_mixedRestrictionNorm hΛ η _ _ _
       _ ≤ traceConst (r := 2) η chiUnit * mixedRestrictionNorm η Λ 0 (timeBoxGt 0 0) Set.univ
-            (fun ts k => h₀ ts.1 k.1) :=
+            (fun ts k => h₀ ts.val k.val) :=
           mixedRestrictionNorm_trace_le hΛ hη chiUnit_contDiff chiUnit_hasCompactSupport h₀ hcont 1
             0
             (fun t ht => update_mem_closure_interior ht) (fun t ht => coordinateCutoff_chiUnit ht)
@@ -251,10 +251,10 @@ theorem tree_item3_le (X : RegChain) {q' r : ℕ} (hq : q' ≤ r) {θ : ℝ} (h�
             rw [JBtree_of_le (r : ℝ) X (ts 0) (ts 1) hs, JBtree_shift (r : ℝ) X (ts 0) r, sub_self]
             congr 3
       _ = Fourier.mixedRestrictionNorm00 θ (timeBox 0 0) Set.univ
-            (fun ts v => J (Function.update ts.1 1 0) v.1) :=
+            (fun ts v => J (Function.update ts.val 1 0) v.val) :=
           NormBridgeScratch.XNorm00Restr_eq_mixedRestrictionNorm00 θ _ _ _
       _ ≤ traceConst (r := 2) θ chiUnit * Fourier.mixedRestrictionNorm00 θ (timeBoxGt 0 0) Set.univ
-            (fun ts v => J ts.1 v.1) :=
+            (fun ts v => J ts.val v.val) :=
           mixedRestrictionNorm00_trace_le hθ chiUnit_contDiff chiUnit_hasCompactSupport J hcont 1 0
             (fun t ht => update_mem_closure_interior ht) (fun t ht => coordinateCutoff_chiUnit ht)
       _ = traceConst (r := 2) θ chiUnit * XNorm00Restr (V := Unit) θ (timeBoxGt 0 0)

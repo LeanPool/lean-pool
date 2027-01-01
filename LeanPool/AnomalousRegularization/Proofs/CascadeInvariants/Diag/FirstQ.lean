@@ -181,27 +181,28 @@ theorem jetRepGQ_bridge (L : ChildLift D b j₀ 𝒮 Dm m k 𝒜 ρ sX sZ t₀ t
     (hσ : ENNReal.ofReal (12 / b) / ENNReal.ofReal (D.eps (m - 1) * Δ) ≤ σ) {n : ℕ}
     (hRX : n + Dm + 2 ≤ sX) (hRZ : n + Dm + 2 ≤ sZ) (c g : Fin 2) :
     JetRepGQ (famInvQ D b j₀ m k Δ μ₀ (Subtype.val : GoodPair D m t₀ t₁ 𝒜 → ℝ × RealChain)) σ n
-      (fun l y => hSem D m k c g l.1.1 (l.1.2.recenter D (l.1.2.famMapInv D l.1.1 y))) 0
+      (fun l y => hSem D m k c g l.val.1 (l.val.2.recenter D (l.val.2.famMapInv D l.val.1 y))) 0
       (compC (invP 2 n) n * (16 * sizeS D m Cd)) := by
   have hR := repAlgQ_famInvQ (D := D) (b := b) (j₀ := j₀) (m := m) (k := k) (Δ := Δ) (μ₀ := μ₀)
     (π := (Subtype.val : GoodPair D m t₀ t₁ 𝒜 → ℝ × RealChain)) hΔ.le
-  have hW : ∀ l : GoodPair D m t₀ t₁ 𝒜, l.1.2.WellSlotted := fun l => (L.hS.hA _ l.2.2).1
+  have hW : ∀ l : GoodPair D m t₀ t₁ 𝒜, l.val.2.WellSlotted := fun l => (L.hS.hA _ l.property.2).1
   obtain ⟨GH, hH⟩ := famInv_hSem (μ₀ := μ₀) env hm L.hκ L.hk hCd hc hκm hκle hΔ.le c g
   have hg := jetRepGQ_covariant_famInvQ (π := (Subtype.val : GoodPair D m t₀ t₁ 𝒜 → ℝ × RealChain))
     env hΔ hμ hσ n hH
   have hInv : ∀ n' a e, JetRepGQ (famInvQ D b j₀ m k Δ μ₀
       (Subtype.val : GoodPair D m t₀ t₁ 𝒜 → ℝ × RealChain)) σ n'
-      (fun l w => ((l.1.2.recenter D w).famJac D l.1.1)⁻¹ a e) 0 2 := by
+      (fun l w => ((l.val.2.recenter D w).famJac D l.val.1)⁻¹ a e) 0 2 := by
     intro n' a e
     obtain ⟨G, hF⟩ := famInv_jacInv (k := k) (Δ := Δ) (μ₀ := μ₀) env hm a e
     exact jetRepGQ_covariant_famInvQ env hΔ hμ hσ n' hF
   have hΨ := jetRepGQ_dLabel_famMapInv_of hR L.hζ
     (Subtype.val : GoodPair D m t₀ t₁ 𝒜 → ℝ × RealChain) hW hInv
-  refine JetRepGQ.comp hR (g := fun (l : GoodPair D m t₀ t₁ 𝒜) w => hSem D m k c g l.1.1
-      (l.1.2.recenter D w)) (Ψ := fun (l : GoodPair D m t₀ t₁ 𝒜) y => l.1.2.famMapInv D l.1.1 y)
-    (fun l => famMapInv_zero L.hζ l.1.2 l.1.1)
-    (fun l => L.contDiff_hSem_recenter l.2.2 l.2.1 hRX hRZ c g)
-    (fun l => (contDiff_famMapInv l.1.2 l.1.1).of_le (by exact_mod_cast le_top)) hg
+  refine JetRepGQ.comp hR (g := fun (l : GoodPair D m t₀ t₁ 𝒜) w => hSem D m k c g l.val.1
+      (l.val.2.recenter D w)) (Ψ := fun (l : GoodPair D m t₀ t₁ 𝒜) y => l.val.2.famMapInv D
+        l.val.1 y)
+    (fun l => famMapInv_zero L.hζ l.val.2 l.val.1)
+    (fun l => L.contDiff_hSem_recenter l.property.2 l.property.1 hRX hRZ c g)
+    (fun l => (contDiff_famMapInv l.val.2 l.val.1).of_le (by exact_mod_cast le_top)) hg
     fun a e => (hΨ n a e).mono hR le_rfl (Nat.zero_le _) le_rfl
 
 /-- The family function of the bridge leaf: the jet `β` at `0` of the entry `(c, g)`. -/
@@ -220,7 +221,7 @@ theorem famInv_bridgeLeaf (L : ChildLift D b j₀ 𝒮 Dm m k 𝒜 ρ sX sZ t₀
     (hRX : n + Dm + 2 ≤ sX) (hRZ : n + Dm + 2 ≤ sZ) (c g : Fin 2) {r : ℕ} (hr : r ≤ n)
     (β : DerivativeWord2 r) :
     ∃ (f : GenSort.Sem .fam) (G : Ext),
-      (∀ l : GoodPair D m t₀ t₁ 𝒜, bridgeLeafFam D m k c g β l.1.1 l.1.2 = f l.1.1 l.1.2) ∧
+      (∀ l : GoodPair D m t₀ t₁ 𝒜, bridgeLeafFam D m k c g β l.val.1 l.val.2 = f l.val.1 l.val.2) ∧
       ComplexContext.FamInv D b j₀ m k f G
         (profQ Δ μ₀ r (σ ^ r * (compC (invP 2 n) n * (16 * sizeS D m Cd)))) := by
   have hR := repAlgQ_famInvQ (D := D) (b := b) (j₀ := j₀) (m := m) (k := k) (Δ := Δ) (μ₀ := μ₀)
@@ -576,7 +577,7 @@ variable (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i : ℕ) (pc
 /-- **Sized context functions.** -/
 def ctxAlgQ : (CtxIdx P → ℝ) → ℕ → ℝ≥0 → Prop :=
   fun F r C => ∃ (φ : ℝ → RealChain → Vec 2 → ℝ) (e : Gen .ctx i pc),
-    (∀ l : CtxIdx P, F l = φ l.1.1 l.1.2.1 l.1.2.2) ∧ CtxRep D bw j₀ 𝒮 P φ e ∧
+    (∀ l : CtxIdx P, F l = φ l.val.1 l.val.2.1 l.val.2.2) ∧ CtxRep D bw j₀ 𝒮 P φ e ∧
     Gen.SolvedFree X.leaf e ∧ NoMark e ∧
     ∀ t ∈ ocPulseWindow D.α D.q D.Λ i pc, ∀ (mres : ℝ) (L : ℕ), 0 ≤ mres →
       mres + r * X.Δ ≤ X.μ₀ → L + r ≤ X.L₀ → genNorm D X.κ X.Δ X.a₀ X.leaf e X.a mres L t ≤ C
@@ -612,7 +613,7 @@ theorem ctxAlgQ_time (hX : X.Ok) (Lt : TimeLetter)
     (hs : Gen.IsScheduled D (Gen.time (s := .ctx) (i := i) (p := pc) Lt))
     (hLt : NoMark (Gen.time (s := .ctx) (i := i) (p := pc) Lt)) {C : ℝ≥0}
     (hC : ∀ t ∈ ocPulseWindow D.α D.q D.Λ i pc, |Lt.eval D t| ≤ C) :
-    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => Lt.eval D l.1.1) 0 C := by
+    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => Lt.eval D l.val.1) 0 C := by
   refine ⟨fun t _ _ => Lt.eval D t, Gen.time Lt, fun _ => rfl,
     ⟨hs, .time _, GenSort.ofTime .ctx (Lt.eval D), .time _, fun _ _ _ _ => rfl⟩, trivial,
     hLt, fun t ht mres L _ _ _ => ?_⟩
@@ -648,7 +649,7 @@ theorem jetRepGQ_covariant_ctxQ (hX : X.Ok) (hζ : IsFastProfile D.ζ) {σ : ℝ
       Gen.SolvedFree X.leaf a → NoMark a →
       (∀ t ∈ ocPulseWindow D.α D.q D.Λ i pc, ∀ (mres : ℝ) (L : ℕ), 0 ≤ mres →
         mres + r * X.Δ ≤ X.μ₀ → L + r ≤ X.L₀ → genNorm D X.κ X.Δ X.a₀ X.leaf a X.a mres L t ≤ C) →
-      (∀ l w, g l w = fa l.1.1 (l.1.2.1.recenter D w) (l.1.2.2 + (D.eps i)⁻¹ • w)) →
+      (∀ l w, g l w = fa l.val.1 (l.val.2.1.recenter D w) (l.val.2.2 + (D.eps i)⁻¹ • w)) →
       JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n g r C := by
   intro n
   induction n with
@@ -685,10 +686,11 @@ theorem jetRepGQ_covariant_ctxQ (hX : X.Ok) (hζ : IsFastProfile D.ζ) {σ : ℝ
         _ ≤ σ * C := mul_le_mul' hσ le_rfl
         _ = ((σ * C : ℝ≥0) : ℝ≥0∞) := by push_cast; rfl
     · simp only [dLabelG]
-      have hev : g l = fun w' => fa l.1.1 (l.1.2.1.recenter D w') (l.1.2.2 + (D.eps i)⁻¹ • w') :=
+      have hev : g l = fun w' => fa l.val.1 (l.val.2.1.recenter D w') (l.val.2.2 +
+        (D.eps i)⁻¹ • w') :=
         funext fun w' => hg l w'
       rw [hev]
-      exact (dOld_along hζ i fa l.1.1 l.1.2.1 l.1.2.2 w j).symm
+      exact (dOld_along hζ i fa l.val.1 l.val.2.1 l.val.2.2 w j).symm
 
 /-- **A marked certified leaf** is a sized context function with the size of its weighted
 profile. -/
@@ -697,7 +699,7 @@ theorem ctxAlgQ_mark (n : ℤ) {e : Gen .ctx i pc} {φ : ℝ → RealChain → V
     (hleaf : X.leaf (markE n e) = some B) {r : ℕ} {C : ℝ≥0}
     (hB : ∀ (mres : ℝ) (L : ℕ), 0 ≤ mres → mres + r * X.Δ ≤ X.μ₀ → L + r ≤ X.L₀ →
       wsum X.a L (B mres) ≤ C) :
-    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => φ l.1.1 l.1.2.1 l.1.2.2) r C := by
+    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => φ l.val.1 l.val.2.1 l.val.2.2) r C := by
   have hpart : CtxRep D bw j₀ 𝒮 P (fun t _ _ => TimeLetter.eval D (.partition 0 n) t)
       (Gen.time (s := .ctx) (i := i) (p := pc) (.partition 0 n)) :=
     ⟨.timePartition 0 n, .time _, GenSort.ofTime .ctx _, .time _, fun _ _ _ _ => rfl⟩
@@ -714,9 +716,9 @@ theorem ctxAlgQ_mark (n : ℤ) {e : Gen .ctx i pc} {φ : ℝ → RealChain → V
 /-- Sized family functions restrict to smaller windows. -/
 theorem famAlgQ_restrict {m : ℕ} {k : ℤ} {W W' : Set (ℝ × RealChain)} (hW : W' ⊆ W)
     {Xg : GCtx} {F : W → ℝ} {r : ℕ} {C : ℝ≥0} (hF : famAlgQ D bw j₀ 𝒮 m k W Xg F r C) :
-    famAlgQ D bw j₀ 𝒮 m k W' Xg (fun q => F ⟨q.1, hW q.2⟩) r C := by
+    famAlgQ D bw j₀ 𝒮 m k W' Xg (fun q => F ⟨q.val, hW q.property⟩) r C := by
   obtain ⟨c, hs, hf, ⟨fc, hd, hv⟩, hsf, hn⟩ := hF
-  exact ⟨c, hs, hf, ⟨fc, hd, fun q => hv ⟨q.1, hW q.2⟩⟩, hsf, hn⟩
+  exact ⟨c, hs, hf, ⟨fc, hd, fun q => hv ⟨q.val, hW q.property⟩⟩, hsf, hn⟩
 end
 
 end AVRegularity.Providers.CascadeInvariants
@@ -762,40 +764,40 @@ include hX hζ hσ hWg
 /-- **A covariant own-frame letter** has sized context jets of size `W_g`. -/
 theorem jetRepGQ_geoOwnQ (Lt : GeoLetter) (n : ℕ) :
     JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l w => Lt.evalAt D (l.1.2.1.recenter D w) l.1.1) 0 Wg :=
+      (fun l w => Lt.evalAt D (l.val.2.1.recenter D w) l.val.1) 0 Wg :=
   jetRepGQ_covariant_ctxQ hX hζ hσ n (a := Gen.geo (i := i) (p := pc) .own Lt) (.geoOwn _)
     (.geo _ _) (.geo _ _) trivial trivial
     (fun t _ mres L _ _ hL => (genNorm_geo_leW hX hWg .own Lt mres (by omega) t))
     fun _ _ => rfl
 
 /-- **The first derivatives of the centered map of the contexts** have sized jets. -/
-theorem jetRepGQ_ctx_dLabel_famMapQ (hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted) (n : ℕ)
+theorem jetRepGQ_ctx_dLabel_famMapQ (hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted) (n : ℕ)
     (b j : Fin 2) :
     JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (dLabelG j (fun l y => l.1.2.1.famMap D l.1.1 y b)) 0 Wg :=
+      (dLabelG j (fun l y => l.val.2.1.famMap D l.val.1 y b)) 0 Wg :=
   (jetRepGQ_geoOwnQ hX hζ hσ hWg (.jac b j) n).congr_germ fun l =>
     Filter.Eventually.of_forall fun w => by
       simp only [dLabelG]
-      rw [dLabel_famMap hζ l.1.2.1 (hW l) l.1.1 b j w]
+      rw [dLabel_famMap hζ l.val.2.1 (hW l) l.val.1 b j w]
       rfl
 
 /-- **The inverse Jacobian of the centered map of the contexts** has sized jets. -/
-theorem jetRepGQ_ctx_jacInvQ (hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted) (n : ℕ) (c k : Fin 2) :
+theorem jetRepGQ_ctx_jacInvQ (hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted) (n : ℕ) (c k : Fin 2) :
     JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l x => ((jacMatrix (l.1.2.1.famMap D l.1.1) x)⁻¹) c k) 0 Wg :=
+      (fun l x => ((jacMatrix (l.val.2.1.famMap D l.val.1) x)⁻¹) c k) 0 Wg :=
   (jetRepGQ_geoOwnQ hX hζ hσ hWg (.jacInv c k) n).congr_germ fun l =>
     Filter.Eventually.of_forall fun x => by
-      change GeoLetter.evalAt D (l.1.2.1.recenter D x) l.1.1 (GeoLetter.jacInv c k) =
-        (jacMatrix (l.1.2.1.famMap D l.1.1) x)⁻¹ c k
-      rw [jacMatrix_famMap hζ l.1.2.1 (hW l) l.1.1 x]
+      change GeoLetter.evalAt D (l.val.2.1.recenter D x) l.val.1 (GeoLetter.jacInv c k) =
+        (jacMatrix (l.val.2.1.famMap D l.val.1) x)⁻¹ c k
+      rw [jacMatrix_famMap hζ l.val.2.1 (hW l) l.val.1 x]
       rfl
 
 /-- **The first derivatives of the inverse centered map of the contexts** have sized jets. -/
-theorem jetRepGQ_ctx_dLabel_famMapInvQ (hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted) (n : ℕ)
+theorem jetRepGQ_ctx_dLabel_famMapInvQ (hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted) (n : ℕ)
     (b j : Fin 2) :
     JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (dLabelG j (fun l x => l.1.2.1.famMapInv D l.1.1 x b)) 0 (invP Wg n) :=
-  jetRepGQ_dLabel_famMapInv_of (repAlgQ_ctxAlgQ hX) hζ (fun l : CtxIdx P => (l.1.1, l.1.2.1)) hW
+      (dLabelG j (fun l x => l.val.2.1.famMapInv D l.val.1 x b)) 0 (invP Wg n) :=
+  jetRepGQ_dLabel_famMapInv_of (repAlgQ_ctxAlgQ hX) hζ (fun l : CtxIdx P => (l.val.1, l.val.2.1)) hW
     (fun n' b' j' => jetRepGQ_geoOwnQ hX hζ hσ hWg (.jacInv b' j') n') n b j
 
 omit hζ hσ hWg in
@@ -803,7 +805,7 @@ omit hζ hσ hWg in
 theorem ctxAlgQ_covMat (hκ : D.kap (i + 1) = D.κ (i + 1)) (hκ' : D.kap i = D.κ i) {C : ℝ≥0}
     (hC : ∀ t ∈ ocPulseWindow D.α D.q D.Λ i pc, ∀ a b, |covMat D (i + 1) 0 t a b| ≤ C)
     (a b : Fin 2) :
-    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => covMat D (i + 1) 0 l.1.1 a b) 0 C := by
+    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => covMat D (i + 1) 0 l.val.1 a b) 0 C := by
   have e : ∀ t, (TimeLetter.covPrimitive (i + 1) 0 a b).eval D t = covMat D (i + 1) 0 t a b :=
     fun t => by simp only [covMat, TimeLetter.eval, hκ, Nat.add_sub_cancel, hκ']
   have h := ctxAlgQ_time (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc) (P := P) hX
@@ -813,13 +815,13 @@ theorem ctxAlgQ_covMat (hκ : D.kap (i + 1) = D.κ (i + 1)) (hκ' : D.kap i = D.
 
 /-- **Sized context jets of the strain field** `x ↦ S_c(x)`. -/
 theorem jetRepGQ_strainAtQ (hΛ : 1 ≤ D.Λ)
-    (hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc)
+    (hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = pc)
     {p' : ℤ} (hp' : IsScheduledIn D i p' pc) (n : ℕ)
     (hreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ n (fun y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c))
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c))
     (a c : Fin 2) :
     JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c) 0
+      (fun l x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c) 0
       (compC (invP Wg n) n * (Real.toNNReal (ocA D.α D.q D.Λ i) * Wg)) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
@@ -833,7 +835,7 @@ theorem jetRepGQ_strainAtQ (hΛ : 1 ≤ D.Λ)
     Real.rpow_pos_of_pos (AVRegularity.Construction.Stream.ocEpsilon_pos hΛ) _
   have hA : ocA D.α D.q D.Λ i ≠ 0 := hA0.ne'
   have hG : JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n (fun l y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c) 0
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c) 0
       (Real.toNNReal (ocA D.α D.q D.Λ i) * Wg) := by
     refine jetRepGQ_covariant_ctxQ hX hζ hσ n (a := Gen.mul (Gen.time (.const (ocA D.α D.q D.Λ i)))
         (Gen.geo (i := i) (p := pc) (.child p') (.strain a c)))
@@ -846,10 +848,10 @@ theorem jetRepGQ_strainAtQ (hΛ : 1 ≤ D.Λ)
       exact mul_le_mul' (le_of_eq rfl) (genNorm_geo_leW hX hWg _ _ mres (by omega) t)
     · obtain ⟨hws, hlev, hslot⟩ := hP l
       have hw := recenter_wellSlotted D _ hws w
-      have hlev' : (l.1.2.1.recenter D w).ctxLevel = i := by rw [recenter_ctxLevel]; exact hlev
+      have hlev' : (l.val.2.1.recenter D w).ctxLevel = i := by rw [recenter_ctxLevel]; exact hlev
       rw [key _ _ _ hw.1 hlev' (by rw [hw.2]; exact hslot)]
-      have hll : ((l.1.2.1.recenter D w).appendChild D p' l.1.1
-          (l.1.2.2 + (D.eps i)⁻¹ • w)).lastLevel = i := by
+      have hll : ((l.val.2.1.recenter D w).appendChild D p' l.val.1
+          (l.val.2.2 + (D.eps i)⁻¹ • w)).lastLevel = i := by
         rw [← hlev']
         simp only [RealChain.appendChild, RealChain.lastLevel, RealChain.ctxLevel,
           List.length_append, List.length_singleton]
@@ -857,11 +859,12 @@ theorem jetRepGQ_strainAtQ (hΛ : 1 ≤ D.Λ)
       simp only [GenSort.mul, GenSort.ofTime, TimeLetter.eval, GeoLetter.eval,
         GeoLetter.isStrain, true_or, ite_true, GeoLetter.evalAt, hll]
       field_simp
-  have hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted := fun l => (hP l).1
+  have hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted := fun l => (hP l).1
   have hcomp := JetRepGQ.comp hR (n := n)
-    (g := fun l y => contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y)
+    (g := fun l y => contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 +
+      (D.eps i)⁻¹ • y)
       a c)
-    (Ψ := fun l x => l.1.2.1.famMapInv D l.1.1 x) (fun l => famMapInv_zero hζ _ _)
+    (Ψ := fun l x => l.val.2.1.famMapInv D l.val.1 x) (fun l => famMapInv_zero hζ _ _)
     (fun l => hreg l a c) (fun l => (contDiff_famMapInv _ _).of_le (by exact_mod_cast le_top)) hG
     (fun b j => (jetRepGQ_ctx_dLabel_famMapInvQ hX hζ hσ hWg hW n b j).mono hR le_rfl
       (Nat.zero_le _) le_rfl)
@@ -873,37 +876,37 @@ def jhK (n : ℕ) (Wg aI cH w : ℝ≥0) : ℝ≥0 := 4 * 2 ^ n * (compC (invP W
 
 /-- **Sized jets of the commutator arrays** `𝒥_H`. -/
 theorem arrJetGQ_jhArr (hΛ : 1 ≤ D.Λ)
-    (hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc)
+    (hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = pc)
     {p' : ℤ} (hp' : IsScheduledIn D i p' pc) (n : ℕ)
     (hreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ n (fun y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c))
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c))
     (hstr : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ n
-      (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c))
+      (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c))
     {cH w : ℝ≥0} (hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc P X
-      (fun l => covMat D (i + 1) 0 l.1.1 a b) 0 (cH * w ^ 2)) (c : Fin 2) :
+      (fun l => covMat D (i + 1) 0 l.val.1 a b) 0 (cH * w ^ 2)) (c : Fin 2) :
     ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ w n
-      (fun l => jhArr D (i + 1) 0 l.1.1 l.1.2.1 l.1.2.2 c) 0
+      (fun l => jhArr D (i + 1) 0 l.val.1 l.val.2.1 l.val.2.2 c) 0
       (jhK n Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH w) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
   set CS := compC (invP Wg n) n * (Real.toNNReal (ocA D.α D.q D.Λ i) * Wg) with hCS
   have hS := jetRepGQ_strainAtQ (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) hX hζ hσ hWg hΛ hP hp' n hreg
   have hHj : ∀ a b, JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l (_ : Vec 2) => covMat D (i + 1) 0 l.1.1 a b) 0 (cH * w ^ 2) :=
+      (fun l (_ : Vec 2) => covMat D (i + 1) 0 l.val.1 a b) 0 (cH * w ^ 2) :=
     fun a b => jetRepGQ_labelConst hR (hH a b) n
   have hMj : ∀ a b, JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l x => jhMat D (i + 1) 0 l.1.1 l.1.2.1 l.1.2.2 x a b) 0
+      (fun l x => jhMat D (i + 1) 0 l.val.1 l.val.2.1 l.val.2.2 x a b) 0
       (jhK n Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH w * w) := by
     intro a b
     have h1 := JetRepGQ.finsetSum hR (n := n) (r := 0) Finset.univ
-      (F := fun j l x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a j *
-        covMat D (i + 1) 0 l.1.1 j b)
+      (F := fun j l x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a j *
+        covMat D (i + 1) 0 l.val.1 j b)
       (fun j _ l => (hstr l a j).mul contDiff_const)
       (fun j _ => JetRepGQ.mul hR (fun l => hstr l a j) (fun _ => contDiff_const) (hS a j)
         (hHj j b))
     have h2 := JetRepGQ.finsetSum hR (n := n) (r := 0) Finset.univ
-      (F := fun j l x => covMat D (i + 1) 0 l.1.1 a j *
-        strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x b j)
+      (F := fun j l x => covMat D (i + 1) 0 l.val.1 a j *
+        strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x b j)
       (fun j _ l => contDiff_const.mul (hstr l b j))
       (fun j _ => JetRepGQ.mul hR (fun _ => contDiff_const) (fun l => hstr l b j) (hHj a j)
         (hS b j))
@@ -915,7 +918,7 @@ theorem arrJetGQ_jhArr (hΛ : 1 ≤ D.Λ)
       ring
     · simp [jhMat, Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply]
   have hMs : ∀ a b l, ContDiff ℝ n
-      (fun x => jhMat D (i + 1) 0 (l : CtxIdx P).1.1 l.1.2.1 l.1.2.2 x a b) := by
+      (fun x => jhMat D (i + 1) 0 (l : CtxIdx P).val.1 l.val.2.1 l.val.2.2 x a b) := by
     intro a b l
     simp only [jhMat, Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply]
     exact (ContDiff.sum fun j _ => (hstr l a j).mul contDiff_const).add
@@ -1062,37 +1065,39 @@ theorem firstSource_ctxAlgQ (hX : X.Ok) (hζ : IsFastProfile D.ζ)
     (hWg : ∀ L, L ≤ X.L₀ → geoW X.κ X.a L ≤ Wg) (hΛ : 1 ≤ D.Λ) {s : ℝ≥0} (hρ : 0 < ρ)
     (hσw : σ * Real.toNNReal ρ ≤ s) (hN : 1 ≤ N) (T : Finset ℤ)
     (hT : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D i k pc) {p' : ℤ} (hp' : IsScheduledIn D i p' pc)
-    (hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc)
+    (hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = pc)
     (hSreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c))
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c))
     (hreg : ∀ l : CtxIdx P, ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) →
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      LiftRegular (diagQ D Dm (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) ρ)
-        (Cc0 k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)) (0 : Fin 1)
-        ((D.cellScaleSq (i + 1))⁻¹ * l.1.1) 0 n (2 * p + Dm + 2))
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) →
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      LiftRegular (diagQ D Dm (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) ρ)
+        (Cc0 k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)) (0 : Fin 1)
+        ((D.cellScaleSq (i + 1))⁻¹ * l.val.1) 0 n (2 * p + Dm + 2))
     {cH : ℝ≥0} (hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc P X
-      (fun l => covMat D (i + 1) 0 l.1.1 a b) 0 (cH * Real.toNNReal ρ ^ 2))
+      (fun l => covMat D (i + 1) 0 l.val.1 a b) 0 (cH * Real.toNNReal ρ ^ 2))
     {rF : ℕ} {cF : ℝ≥0} (hdf : ∀ c, ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ (Real.toNNReal ρ)
-      (2 * p) (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.1.1 l.1.2.1 l.1.2.2 c) rF cF)
+      (2 * p) (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.val.1 l.val.2.1 l.val.2.2 c) rF cF)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
     ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l =>
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c)
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.val.1 l.val.2.1 l.val.2.2)
+        d I 0 c)
       (fsR N p rF)
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
         cF * Real.toNNReal ρ ^ (d - 1)) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
   have hw : Real.toNNReal ρ ≠ 0 := (Real.toNNReal_pos.mpr hρ).ne'
-  have hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted := fun l => (hP l).1
+  have hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted := fun l => (hP l).1
   -- the strain field in the label variable
   have hstr : ∀ l : CtxIdx P, ∀ a c', ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞)
-      (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c') := by
+      (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c') := by
     intro l a c'
-    have e : (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c') =
-        (fun y => contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a
+    have e : (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c') =
+        (fun y => contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 +
+          (D.eps i)⁻¹ • y) a
           c')
-          ∘ l.1.2.1.famMapInv D l.1.1 := by
+          ∘ l.val.2.1.famMapInv D l.val.1 := by
       funext x
       simp only [strainAt, Function.comp_apply, Nat.add_sub_cancel, (hP l).2.2]
     have htopV : ∀ (r : ℕ) {g : Vec 2 → Vec 2}, ContDiff ℝ (⊤ : ℕ∞) g →
@@ -1102,41 +1107,43 @@ theorem firstSource_ctxAlgQ (hX : X.Ok) (hζ : IsFastProfile D.ζ)
   have hjh := fun c' => arrJetGQ_jhArr (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) hX hζ hσ hWg hΛ hP hp'
     (4 * p) hSreg hstr hH c'
   have hF : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ (Real.toNNReal ρ) 0
-      (fun l => fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.1.1 l.1.2.1 l.1.2.2 c') (fsR N p rF)
+      (fun l => fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.val.1 l.val.2.1 l.val.2.2 c') (fsR N p rF)
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
         cF) := fun c' =>
-    arrJetGQ_fsArrQ hR hw hσw (fun l : CtxIdx P => (l.1.1, l.1.2.1, l.1.2.2)) hH hζ hW
+    arrJetGQ_fsArrQ hR hw hσw (fun l : CtxIdx P => (l.val.1, l.val.2.1, l.val.2.2)) hH hζ hW
       (fun b j => jetRepGQ_ctx_dLabel_famMapQ hX hζ hσ hWg hW 0 b j)
       (fun b j => jetRepGQ_ctx_dLabel_famMapInvQ hX hζ hσ hWg hW _ b j)
       (fun c k => jetRepGQ_ctx_jacInvQ hX hζ hσ hWg hW 0 c k) hjh hdf c'
   -- the extraction
   set K' := max (2 * p + (N + 1 + 2 * p)) (d - 1) with hK'
   have hA := rep_fluxCoeff_applyArrQ hR (K := K')
-    (A := fun l k => fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) d I
+    (A := fun l k => fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) d I
     (le_max_right _ _) c (fun m α => (hF c m α).1.value)
   have key : ∀ l : CtxIdx P,
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c =
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.val.1 l.val.2.1 l.val.2.2)
+        d I 0 c =
       fluxCoeff (fun g y k => applyArr K'
-        (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) g y 0) d I 0 c := by
+        (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) g y 0) d I 0 c := by
     intro l
     have hmono : ContDiff ℝ (⊤ : ℕ∞) (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) :=
       (contDiff_mono (0 : Vec 2) I).of_le le_top
-    have hS' : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D (i + 1 - 1) k l.1.2.1.slot := by
+    have hS' : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D (i + 1 - 1) k l.val.2.1.slot := by
       intro k; rw [Nat.add_sub_cancel, (hP l).2.2]; exact hT k
-    have hvec : firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.1.1 l.1.2.1 l.1.2.2
+    have hvec : firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.val.1 l.val.2.1 l.val.2.2
         (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 =
-        fun k => applyArr K' (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.1.1 l.1.2.1 l.1.2.2 k)
+        fun k => applyArr K' (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.val.1 l.val.2.1 l.val.2.2 k)
           (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 0 := by
       refine funext fun k => ?_
-      rw [firstSourceFlux_applyArr hζ hρ.ne' hN l.1.1 l.1.2.1 l.1.2.2 T hS' (hstr l) (hreg l)
+      rw [firstSourceFlux_applyArr hζ hρ.ne' hN l.val.1 l.val.2.1 l.val.2.2 T hS' (hstr l) (hreg l)
         hmono 0 k, applyArr_eq_of_supp (le_max_left _ (d - 1))
         (arrSupp_fsArr _ _ _ _ _ _ _ _ _ _ _ _ _ _ k)]
     unfold fluxCoeff
     rw [hvec]
   have e : (fun l : CtxIdx P =>
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c) =
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.val.1 l.val.2.1 l.val.2.2)
+        d I 0 c) =
       fun l => fluxCoeff (fun g y k => applyArr K'
-        (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) g y 0) d I 0 c :=
+        (fsArr D bw j₀ Dm (i + 1) ρ N p 0 Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) g y 0) d I 0 c :=
     funext key
   rw [e]
   exact hA

@@ -157,7 +157,7 @@ variable {c : J} (hc : c * c = c)
 to the
 membership proofs directly: membership unfolds to the eigenvalue equation. -/
 instance instMulPeirceOneSub : Mul ↥(peirceOneSub hc) :=
-  ⟨fun x y => ⟨(x : J) * (y : J), eigen_one_mul_one hc x.2 y.2⟩⟩
+  ⟨fun x y => ⟨(x : J) * (y : J), eigen_one_mul_one hc x.property y.property⟩⟩
 
 /-- ★ **The unit of `J₂(c)` is `c`, not `1`.** -/
 instance instOnePeirceOneSub : One ↥(peirceOneSub hc) := ⟨⟨c, hc⟩⟩
@@ -174,7 +174,7 @@ instance instEJAPeirceOneSub : EuclideanJordanAlgebra ↥(peirceOneSub hc) :=
     mul_comm := fun x y => Subtype.ext (_root_.mul_comm (x : J) (y : J))
     add_mul := fun x y z => Subtype.ext (_root_.add_mul (x : J) (y : J) (z : J))
     smul_mul := fun r x y => Subtype.ext (smul_mul r (x : J) (y : J))
-    one_mul := fun x => Subtype.ext x.2
+    one_mul := fun x => Subtype.ext x.property
     jordan := fun x y => Subtype.ext (jordan (x : J) (y : J))
     inner_assoc := fun x y z => inner_assoc (x : J) (y : J) (z : J) }
 
@@ -191,7 +191,7 @@ theorem one_sub_mem_peirceZeroSub : (1 : J) - c ∈ peirceZeroSub hc := by
   rw [mul_sub, mul_one', hc, sub_self]
 
 instance instMulPeirceZeroSub : Mul ↥(peirceZeroSub hc) :=
-  ⟨fun x y => ⟨(x : J) * (y : J), eigen_zero_mul_zero hc x.2 y.2⟩⟩
+  ⟨fun x y => ⟨(x : J) * (y : J), eigen_zero_mul_zero hc x.property y.property⟩⟩
 
 /-- ★ **The unit of `J₀(c)` is `1 - c`.** -/
 instance instOnePeirceZeroSub : One ↥(peirceZeroSub hc) :=
@@ -210,7 +210,7 @@ instance instEJAPeirceZeroSub : EuclideanJordanAlgebra ↥(peirceZeroSub hc) :=
     smul_mul := fun r x y => Subtype.ext (smul_mul r (x : J) (y : J))
     one_mul := fun x => Subtype.ext (by
       change ((1 : J) - c) * (x : J) = (x : J)
-      rw [sub_mul, EuclideanJordanAlgebra.one_mul, x.2, sub_zero])
+      rw [sub_mul, EuclideanJordanAlgebra.one_mul, x.property, sub_zero])
     jordan := fun x y => Subtype.ext (jordan (x : J) (y : J))
     inner_assoc := fun x y z => inner_assoc (x : J) (y : J) (z : J) }
 

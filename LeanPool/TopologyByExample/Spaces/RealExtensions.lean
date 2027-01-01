@@ -113,7 +113,7 @@ theorem interior_image_eq_empty_of_isCompact (hf : Continuous f) (hb : Bijective
     (hD : IsOpen D) (h1 : Dense (f '' D)) (h2 : Dense (f '' Dᶜ)) {K : Set X}
     (hK : IsCompact K) : interior (f '' K) = ∅ := by
   by_contra hne
-  have hV : (interior (f '' K)).Nonempty := (nonempty_iff_ne_empty.symm).1 hne
+  have hV : (interior (f '' K)).Nonempty := (ne_empty_iff_nonempty).1 hne
   have hcl : IsClosed (f '' (K ∩ Dᶜ)) := ((hK.inter_right hD.isClosed_compl).image hf).isClosed
   have hsub : interior (f '' K) ⊆ f '' (K ∩ Dᶜ) := by
     refine (h2.open_subset_closure_inter isOpen_interior).trans (closure_minimal ?_ hcl)
@@ -347,7 +347,7 @@ line), the space is a Baire space: `e ⁻¹' D` is a dense open subspace homeomo
 theorem baireSpace (hDo : IsOpen (e ⁻¹' D)) [IsCompletelyMetrizableSpace D] : BaireSpace X := by
   let g : e ⁻¹' D ≃ₜ D :=
     { toEquiv := e.subtypeEquiv fun _ ↦ Iff.rfl
-      continuous_toFun := (h.continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_toFun := (h.continuous.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := by
         refine Continuous.subtype_mk (continuous_iff_continuousAt.2 fun y ↦ ?_) _
         refine continuousAt_def.2 fun s hs ↦ ?_

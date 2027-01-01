@@ -647,10 +647,10 @@ theorem closedHalfPlane_finiteDimensional :
         rw [h2]
         field_simp [h1]
       continuous_toFun := Continuous.subtype_mk
-        (continuous_subtype_val.div (continuous_const.sub continuous_subtype_val)
+        (continuous_subtypeVal.div (continuous_const.sub continuous_subtypeVal)
           fun t ↦ ne_of_gt (sub_pos.2 t.property.2)) _
       continuous_invFun := Continuous.subtype_mk
-        (continuous_subtype_val.div (continuous_const.add continuous_subtype_val)
+        (continuous_subtypeVal.div (continuous_const.add continuous_subtypeVal)
           fun s ↦ by
             have hs : (0 : ℝ) ≤ (s : ℝ) := s.property
             change (1 : ℝ) + (s : ℝ) ≠ 0
@@ -680,8 +680,8 @@ theorem hyperbolicRegion_not_dimAtMostOne : ¬DimAtMostOneSpace HyperbolicRegion
   have hf : Topology.IsClosedEmbedding f := by
     refine Continuous.isClosedEmbedding ?_ ?_
     · exact Continuous.subtype_mk
-        (((continuous_subtype_val.comp continuous_fst).add continuous_const).prodMk
-          ((continuous_subtype_val.comp continuous_snd).add continuous_const)) _
+        (((continuous_subtypeVal.comp continuous_fst).add continuous_const).prodMk
+          ((continuous_subtypeVal.comp continuous_snd).add continuous_const)) _
     · intro a b h
       have h1 : (a.1 : ℝ) + 1 = (b.1 : ℝ) + 1 := congrArg (fun x ↦ x.val.1) h
       have h2 : (a.2 : ℝ) + 1 = (b.2 : ℝ) + 1 := congrArg (fun x ↦ x.val.2) h
@@ -696,8 +696,8 @@ theorem rationalTangentDisc_not_dimAtMostOne : ¬DimAtMostOneSpace RationalTange
   have hf : Topology.IsClosedEmbedding f := by
     refine Continuous.isClosedEmbedding ?_ ?_
     · exact RationalTangentDisc.continuous_ofHalfPlane.comp
-        (((continuous_subtype_val.comp continuous_fst).prodMk
-          ((continuous_subtype_val.comp continuous_snd).add continuous_const)).subtype_mk _)
+        (((continuous_subtypeVal.comp continuous_fst).prodMk
+          ((continuous_subtypeVal.comp continuous_snd).add continuous_const)).subtype_mk _)
     · intro a b h
       have h1 : (a.1 : ℝ) = (b.1 : ℝ) := by
         simpa [f, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val] using

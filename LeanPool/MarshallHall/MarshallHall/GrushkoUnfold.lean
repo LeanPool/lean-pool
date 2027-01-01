@@ -246,9 +246,9 @@ def unfoldReverseArrow
       (unfoldQuiver L e₀) x y) :
     @Quiver.Hom (UnfoldVertex (allArrowSource e₀))
       (unfoldQuiver L e₀) y x := by
-  refine ⟨unfoldEdgeReverse e.1, ?_, ?_⟩
-  · rw [unfoldEdgeSource_reverse, e.2.2]
-  · rw [unfoldEdgeTarget_reverse, e.2.1]
+  refine ⟨unfoldEdgeReverse e.val, ?_, ?_⟩
+  · rw [unfoldEdgeSource_reverse, e.property.2]
+  · rw [unfoldEdgeTarget_reverse, e.property.1]
 
 /-- The involutive reversal on the unfolded quiver. -/
 @[instance_reducible]
@@ -267,7 +267,7 @@ def unfoldHasReverse
     (by
       intro x y e
       apply Subtype.ext
-      exact unfoldEdgeReverse_reverse e.1)
+      exact unfoldEdgeReverse_reverse e.val)
 
 /-- The label of an unfolded edge, using the selected edge's label for its duplicate. -/
 def unfoldEdgeLabel
@@ -300,10 +300,10 @@ def unfoldLabelling
       (unfoldQuiver L e₀) (unfoldHasReverse L e₀) := by
   exact @BinaryLabelling.mk G H (UnfoldVertex (allArrowSource e₀)) _ _
     (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
-    (fun {x y} e => unfoldEdgeLabel L e₀ e.1)
+    (fun {x y} e => unfoldEdgeLabel L e₀ e.val)
     (by
       intro x y e
-      exact unfoldEdgeLabel_reverse L e₀ e.1)
+      exact unfoldEdgeLabel_reverse L e₀ e.val)
 
 /-! ### The old copy is monochromatic -/
 
@@ -324,7 +324,7 @@ theorem unfold_old_incident_color
       (unfoldQuiver L e₀))
     (h : unfoldOldIncident L e₀ e) :
     binarySumIndex (G := G) (H := H)
-        (unfoldEdgeLabel L e₀ e.2.2.1) =
+        (unfoldEdgeLabel L e₀ e.2.2.val) =
       unfoldEdgeColor L e₀ := by
   rcases e with ⟨x, y, e⟩
   rcases e with ⟨edge, hs, ht⟩
@@ -397,7 +397,7 @@ theorem unfoldOriginalEdgeAtColor_label
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y)
     (color : Bool) (hc : unfoldEdgeColor L (allArrowOf e) = color) :
     unfoldEdgeLabel L e₀
-        (unfoldOriginalEdgeAtColor L e₀ e color hc).1 = L.label e := by
+        (unfoldOriginalEdgeAtColor L e₀ e color hc).val = L.label e := by
   rfl
 
 /-- Lifts a monochromatic path to the corresponding factor side of the unfolded graph. -/
@@ -487,7 +487,7 @@ def unfoldAllArrowEquivEdge
     (e₀ : AllArrow (V := V)) :
     @AllArrow (UnfoldVertex (allArrowSource e₀))
       (unfoldQuiver L e₀) ≃ UnfoldEdge (V := V) :=
-  { toFun := fun e => e.2.2.1
+  { toFun := fun e => e.2.2.val
     invFun := fun e =>
       ⟨unfoldEdgeSource L e₀ e, unfoldEdgeTarget L e₀ e,
         ⟨e, rfl, rfl⟩⟩
@@ -581,7 +581,7 @@ theorem unfold_allArrow_reverse_ne
   have hedge : unfoldEdgeReverse edge = edge := by
     have he' := congrArg
       (fun z : @AllArrow (UnfoldVertex (allArrowSource e₀))
-        (unfoldQuiver L e₀) => z.2.2.1) he
+        (unfoldQuiver L e₀) => z.2.2.val) he
     change unfoldEdgeReverse edge = edge at he'
     exact he'
   cases edge with
@@ -1248,7 +1248,7 @@ def unfoldPathEdges
     intro x y p
     induction p with
     | nil => exact []
-    | cons p e ih => exact ih ++ [e.1]
+    | cons p e ih => exact ih ++ [e.val]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPathEdges_comp
@@ -1270,9 +1270,9 @@ theorem unfoldPathEdges_comp
     induction q with
     | nil => simp [unfoldPathEdges]
     | cons q e ih =>
-        change unfoldPathEdges L e₀ (p.comp q) ++ [e.1] =
+        change unfoldPathEdges L e₀ (p.comp q) ++ [e.val] =
           unfoldPathEdges L e₀ p ++
-            (unfoldPathEdges L e₀ q ++ [e.1])
+            (unfoldPathEdges L e₀ q ++ [e.val])
         rw [ih, List.append_assoc]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -1294,14 +1294,14 @@ theorem unfoldPathEdges_reverse
   | cons p e ih =>
       change unfoldPathEdges L e₀
           ((Quiver.reverse e).toPath.comp p.reverse) =
-        (unfoldPathEdges L e₀ p ++ [e.1]).reverse.map unfoldEdgeReverse
+        (unfoldPathEdges L e₀ p ++ [e.val]).reverse.map unfoldEdgeReverse
       rw [unfoldPathEdges_comp L e₀, ih]
       rw [List.reverse_append]
       simp only [List.reverse_cons, List.reverse_nil]
-      change [unfoldEdgeReverse e.1] ++
+      change [unfoldEdgeReverse e.val] ++
           (unfoldPathEdges L e₀ p).reverse.map unfoldEdgeReverse =
         List.map unfoldEdgeReverse
-          ([e.1] ++ (unfoldPathEdges L e₀ p).reverse)
+          ([e.val] ++ (unfoldPathEdges L e₀ p).reverse)
       rfl
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -1440,11 +1440,11 @@ theorem unfoldPath_avoid_duplicate
           ∃ f : AllArrow (V := V), z = Sum.inl f := by
         intro z hz
         apply hr z
-        change z ∈ unfoldPathEdges L e₀ r ++ [e.1]
+        change z ∈ unfoldPathEdges L e₀ r ++ [e.val]
         exact List.mem_append.mpr (Or.inl hz)
-      have he : ∃ f : AllArrow (V := V), e.1 = Sum.inl f := by
-        apply hr e.1
-        change e.1 ∈ unfoldPathEdges L e₀ r ++ [e.1]
+      have he : ∃ f : AllArrow (V := V), e.val = Sum.inl f := by
+        apply hr e.val
+        change e.val ∈ unfoldPathEdges L e₀ r ++ [e.val]
         exact List.mem_append.mpr (Or.inr (by simp))
       have hih := ih htail
       obtain ⟨f, hf⟩ := he
@@ -1452,16 +1452,16 @@ theorem unfoldPath_avoid_duplicate
           allArrowOf (unfoldDuplicateForward L e₀) := by
         intro h
         have h' := congrArg (fun z : AllArrow
-            (V := UnfoldVertex (allArrowSource e₀)) => z.2.2.1) h
-        change e.1 = Sum.inr false at h'
+            (V := UnfoldVertex (allArrowSource e₀)) => z.2.2.val) h
+        change e.val = Sum.inr false at h'
         rw [hf] at h'
         cases h'
       have hne' : allArrowOf e ≠
           allArrowReverse (allArrowOf (unfoldDuplicateForward L e₀)) := by
         intro h
         have h' := congrArg (fun z : AllArrow
-            (V := UnfoldVertex (allArrowSource e₀)) => z.2.2.1) h
-        change e.1 = Sum.inr true at h'
+            (V := UnfoldVertex (allArrowSource e₀)) => z.2.2.val) h
+        change e.val = Sum.inr true at h'
         rw [hf] at h'
         cases h'
       change foldSymmPathAvoid (qV := unfoldQuiver L e₀)

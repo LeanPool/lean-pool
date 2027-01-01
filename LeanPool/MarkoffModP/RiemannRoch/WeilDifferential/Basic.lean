@@ -215,7 +215,7 @@ theorem mul_mem_adeleFilt_add_diagonal (x : Kˣ) (D : DivisorA k K)
       WithZero.exp (-(principalDivisorA k K (Additive.ofMul x) v)) at hxval
     rw [hxval]
     have hv := ha₁ v
-    rw [Finsupp.add_apply, WithZero.exp_add] at hv
+    rw [add_apply, WithZero.exp_add] at hv
     calc
       WithZero.exp (-(principalDivisorA k K (Additive.ofMul x) v)) *
           placeValuation k K v (a₁.val v) ≤
@@ -698,7 +698,7 @@ theorem divOmega_smul (x : Kˣ) (ω : WeilDifferential k K) (hω : IsNonzero ω)
       have hle := hmax.2 (E - P) hE'
       intro v
       have hv := hle v
-      simp only [Finsupp.sub_apply, Finsupp.add_apply] at hv ⊢
+      simp only [sub_apply, add_apply] at hv ⊢
       omega
   let hex := exists_max_vanishingDivisor (k := k) (K := K) hxω
   have hchosen : WeilDifferential.divOmega ((x : K) • ω) hxω ∈
@@ -828,7 +828,7 @@ theorem duality {W : DivisorA k K} (hW : IsCanonical k K W) (D : DivisorA k K) :
         rw [hcv]
         apply WithZero.exp_le_exp.mpr
         have hlev := hDPle v
-        simp only [Finsupp.sub_apply] at hlev ⊢
+        simp only [sub_apply] at hlev ⊢
         omega
       refine ⟨⟨c, (mem_RRspace_iff k K (W - D) c).mpr hcmem⟩, ?_⟩
       apply Subtype.ext

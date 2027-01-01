@@ -301,7 +301,11 @@ private lemma conjTranspose_stringFrame_one_mul_self :
     RCLike.star_def,
     Complex.conj_ofReal, star_zero, star_inv₀, mul_add, mul_ite, mul_zero, Finset.sum_add_distrib,
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Fin.rev_inj, Matrix.one_apply]
-  split_ifs <;> first | lia | (norm_cast; grind)
+  split_ifs <;>
+    first
+    | lia
+    | norm_cast; grind
+    | norm_cast; simp only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one]; grind
 
 /-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`, and let `N` be a positive integer.
 Let `J` be the image under `φ` of `gradedGram e N`, the form that is the identity on `X ⊕ Unit`

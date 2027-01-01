@@ -116,7 +116,7 @@ theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemSh
     exact hmark
   have hbFin : #F.M.bIdx < ℵ₀ := by
     have : Finite F.M.bIdx := Finite.of_equiv (Fin P.n) (eA.trans (P.arity B.base.hμ X)).symm
-    exact Cardinal.lt_aleph0_of_finite _
+    exact Cardinal.mk_lt_aleph0 _
   have hlen : #q.idx < B.base.μ := by
     change #(F.M.bIdx ⊕ ι) < B.base.μ
     have hι : #ι < B.base.μ := by

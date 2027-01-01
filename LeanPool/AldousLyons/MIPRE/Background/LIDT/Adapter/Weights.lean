@@ -414,7 +414,7 @@ abbrev Seed (F : Type*) [Field F] [Fintype F] (m : ℕ) : Type _ :=
 /-- The seeded question a canonical-line question is played through, for a family member. -/
 noncomputable def qmapS (hm : m ∣ Fintype.card F) (σc : Seed F m) :
     Question F m → CL.Question F m :=
-  qmap hm σc.1 σc.2.1
+  qmap hm σc.1 σc.2.val
 
 @[simp] theorem qmapS_point (hm : m ∣ Fintype.card F) (σc : Seed F m) (u : Point F m) :
     qmapS hm σc (.point u) = .point (revPoint u) := rfl
@@ -633,7 +633,7 @@ theorem card_filter_seed_le (hm : m ∣ Fintype.card F) (i : Fin m) (s₀ : F)
       card_ne_singleton, card_ne_zero_eq]
   rw [hcard]
   refine Finset.card_le_card_of_injOn
-    (fun σc => (fun j => σc.1 j.1, σc.2)) (fun _ _ => Finset.mem_univ _) ?_
+    (fun σc => (fun j => σc.1 j.val, σc.2)) (fun _ _ => Finset.mem_univ _) ?_
   intro a ha b hb hab
   have h1 := congrArg Prod.fst hab
   have h2 := congrArg Prod.snd hab
@@ -1070,7 +1070,7 @@ theorem eq_diag_zero_of_qmapS (hm : m ∣ Fintype.card F) (σc : Seed F m)
       : CL.Question F m) = CL.Question.dline u₀ s₀ 0 := h1
   have hdir : (σc.2 : F) • (revPoint ℓ.2 : Point F m) = 0 := (CL.Question.dline.inj h1').2.2
   have hrev : (revPoint ℓ.2 : Point F m) = 0 :=
-    (smul_eq_zero.mp hdir).resolve_left σc.2.2
+    (smul_eq_zero.mp hdir).resolve_left σc.2.property
   have hℓ2 : (ℓ.2 : Point F m) = 0 := by
     have := congrArg revPoint hrev
     rwa [revPoint_revPoint, revPoint_zero] at this
@@ -1318,7 +1318,7 @@ theorem card_filter_pinned_le (i : Fin m) (P : Seed F m → Prop) [DecidablePred
       = (Finset.univ : Finset ({j : Fin m // j ≠ i} → Fin (Fintype.card F / m))).card := by
     rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, card_ne_singleton]
   rw [hcard]
-  refine Finset.card_le_card_of_injOn (fun σc => fun j => σc.1 j.1)
+  refine Finset.card_le_card_of_injOn (fun σc => fun j => σc.1 j.val)
     (fun _ _ => Finset.mem_univ _) ?_
   intro a ha b hb hab
   obtain ⟨hi, hc⟩ := hP a ha b hb
@@ -1425,7 +1425,7 @@ theorem forced_of_qmapS_dline (hm : m ∣ Fintype.card F) (σc : Seed F m)
       funext fun k => not_not.mp fun hc => hall ⟨k, hc⟩
     rw [hz0, through_zero] at hscale
     exact hw (by simpa using hscale.symm)
-  rw [hq0, through_eq_through_revPoint σc.2.2 hznz hscale]
+  rw [hq0, through_eq_through_revPoint σc.2.property hznz hscale]
 
 /-- **What a contributing sample forces, for a nondegenerate `DLine` question.** -/
 theorem base_of_qmapS_dline (hm : m ∣ Fintype.card F) (σc : Seed F m)
@@ -1449,7 +1449,7 @@ theorem base_of_qmapS_dline (hm : m ∣ Fintype.card F) (σc : Seed F m)
     rwa [hscale] at hz
   rw [← hb]
   have hgen := adapter_base_eq_rep (ℓ := (Line.through (revPoint yp) (revPoint w) : Line F m))
-    (x := yp) ⟨_, through_mem hwnz⟩ σc.2.2
+    (x := yp) ⟨_, through_mem hwnz⟩ σc.2.property
   rw [hscale] at hgen
   exact hgen
 

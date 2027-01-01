@@ -41,9 +41,9 @@ private theorem real_rn_ae {Y : Type*} [MeasurableSpace Y] {Q M : Measure Y}
 private theorem strong_to_real {Y : Type*} [MeasurableSpace Y] {Q : Measure Y}
     {f : Y → ℝ} {p C : ℝ≥0∞} (hC : C < ⊤) {t : ℝ} (ht : 0 ≤ t)
     (h : eLpNorm f p Q ≤ ENNReal.ofReal t * C) :
-    MemLp f p Q ∧ lpNorm f p Q ≤ t * C.toReal := by
+    eLpNorm f p Q < ⊤ ∧ lpNorm f p Q ≤ t * C.toReal := by
   have hfin : ENNReal.ofReal t * C < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC
-  refine ⟨memLp_iff.2 (h.trans_lt hfin), ?_⟩
+  refine ⟨h.trans_lt hfin, ?_⟩
   rw [← toReal_eLpNorm]
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal ht] using ENNReal.toReal_mono hfin.ne h
 
@@ -118,6 +118,8 @@ theorem native_regular_hierarchy_theorem4 {w : ℕ} (hw : 2 ≤ w)
   have hSf : eLpNorm (g-1) p Q ≤ ENNReal.ofReal u * B := by rw [hQ]; exact hnearS u hu.le hU₁
   obtain ⟨hfE, hfn⟩ := strong_to_real hA hu.le hRf
   obtain ⟨hgE, hgn⟩ := strong_to_real hB hu.le hSf
+  have hp0 : (p : ℝ≥0∞) ≠ 0 := by exact_mod_cast hp
+  rw [← memLp_iff_eLpNorm_of_ne_zero hp0] at hfE hgE
   have hOne : MemLp (1 : Call34.BrightPath H → ℝ) p Q := memLp_const 1
   have hf : MemLp f p Q := by simpa only [sub_add_cancel] using hfE.add hOne
   have hg : MemLp g p Q := by simpa only [sub_add_cancel] using hgE.add hOne

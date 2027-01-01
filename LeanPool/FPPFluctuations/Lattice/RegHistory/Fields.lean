@@ -103,7 +103,7 @@ theorem regHistory_stronglyMeasurable (μ : PtNorm 1) (t b M a₀ ε : ℝ)
       ((e.property.1 x hx).2).trans (max_le (sub_le_self _ (Nat.cast_nonneg _))
         (sub_le_self _ (Nat.cast_nonneg _)))
     exact measurable_iff_comap_le.mpr
-      (le_iSup (fun e : regPastEdges i => MeasurableSpace.comap (fun ω : Config 1 => ω e.1)
+      (le_iSup (fun e : regPastEdges i => MeasurableSpace.comap (fun ω : Config 1 => ω e.val)
         inferInstance) ⟨e.val, hei⟩)
   have hm := hf.comp hr
   change Measurable[regPast i] (fun ω => f (stripRestrict (min a a') (max a a') ω)) at hm

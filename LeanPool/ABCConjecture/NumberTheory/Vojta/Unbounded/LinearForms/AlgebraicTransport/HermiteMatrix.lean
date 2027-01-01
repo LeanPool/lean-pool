@@ -183,7 +183,7 @@ public lemma row_cleared (x y : 𝓞 K) (hH : 0 ≤ H)
     _ ≤ _ := by
       rw [mul_pow A A, ← pow_add, ← pow_add,
         show (10 : ℝ) * m * ν = ↑(10 * (m * ν)) by push_cast; ring,
-        Real.exp_nat_mul, Real.exp_add, Real.exp_log (by positivity)]
+        Real.exp_natCast_mul, Real.exp_add, Real.exp_log (by positivity)]
       exact pow_le_pow_right₀ ((by norm_num : (1 : ℝ) ≤ 2).trans ha) (by omega)
 
 end OAI.NumberTheory.Vojta.Unbounded.LinearForms.AlgebraicTransport.Hermite

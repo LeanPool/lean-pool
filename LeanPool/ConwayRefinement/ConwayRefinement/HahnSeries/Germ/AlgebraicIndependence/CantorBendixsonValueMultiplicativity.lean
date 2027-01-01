@@ -39,38 +39,38 @@ private abbrev Factor := {b : ↥(nonpositiveSubring G R) //
   1 < (b : HahnSeries G R).cantorBendixsonValue}
 
 private def factorOrdinal (b : Factor (G := G) (R := R)) : Ordinal.AdditivePrincipalAboveOne.{u} :=
-  ⟨(b.1 : HahnSeries G R).cantorBendixsonValue, by
-    have hb : 0 ∈ closure (b.1 : HahnSeries G R).support := by
+  ⟨(b.val : HahnSeries G R).cantorBendixsonValue, by
+    have hb : 0 ∈ closure (b.val : HahnSeries G R).support := by
       by_contra h
-      have hpos := b.2
+      have hpos := b.property
       rw [cantorBendixsonValue_of_notMem _ h] at hpos
       exact not_lt_of_ge (zero_le : (0 : Ordinal.{u}) ≤ 1) hpos
     rw [cantorBendixsonValue_of_mem _ hb]
-    exact Ordinal.isAdditivelyPrincipal_omega0_opow _, b.2⟩
+    exact Ordinal.isAdditivelyPrincipal_omega0_opow _, b.property⟩
 
 private def selection : Multiset.SelectionWeights.{u, max u v} (Factor (G := G) (R := R)) :=
-  ⟨fun b ↦ (factorOrdinal b).principalFactor, fun b ↦ (b.1 : HahnSeries G R).cantorBendixsonValue⟩
+  ⟨fun b ↦ (factorOrdinal b).principalFactor, fun b ↦ (b.val : HahnSeries G R).cantorBendixsonValue⟩
 
 private def eval (w : Multiset (Factor (G := G) (R := R))) :
-    ↥(nonpositiveSubring G R) := (w.map (·.1)).prod
+    ↥(nonpositiveSubring G R) := (w.map (·.val)).prod
 
 private def valueProd (w : Multiset (Factor (G := G) (R := R))) : NatOrdinal.{u} :=
-  (w.map fun x ↦ NatOrdinal.of (x.1 : HahnSeries G R).cantorBendixsonValue).prod
+  (w.map fun x ↦ NatOrdinal.of (x.val : HahnSeries G R).cantorBendixsonValue).prod
 
 private theorem eval_add (w w' : Multiset (Factor (G := G) (R := R))) :
     eval (w + w') = eval w * eval w' := by
   simp only [eval, Multiset.map_add, Multiset.prod_add]
 
 private theorem eval_singleton (x : Factor (G := G) (R := R)) :
-    eval {x} = x.1 := by
+    eval {x} = x.val := by
   simp only [eval, Multiset.map_singleton, Multiset.prod_singleton]
 
 private theorem valueProd_singleton (x : Factor (G := G) (R := R)) :
-    valueProd {x} = NatOrdinal.of (x.1 : HahnSeries G R).cantorBendixsonValue := by
+    valueProd {x} = NatOrdinal.of (x.val : HahnSeries G R).cantorBendixsonValue := by
   simp only [valueProd, Multiset.map_singleton, Multiset.prod_singleton]
 
 private theorem eval_replicate (n : ℕ) (x : Factor (G := G) (R := R)) :
-    eval (Multiset.replicate n x) = x.1 ^ n := by
+    eval (Multiset.replicate n x) = x.val ^ n := by
   simp only [eval, Multiset.map_replicate, Multiset.prod_replicate]
 
 private theorem valueProd_add (w w' : Multiset (Factor (G := G) (R := R))) :
@@ -79,7 +79,7 @@ private theorem valueProd_add (w w' : Multiset (Factor (G := G) (R := R))) :
 
 private theorem valueProd_replicate (n : ℕ) (x : Factor (G := G) (R := R)) :
     valueProd (Multiset.replicate n x) =
-      NatOrdinal.of (x.1 : HahnSeries G R).cantorBendixsonValue ^ n := by
+      NatOrdinal.of (x.val : HahnSeries G R).cantorBendixsonValue ^ n := by
   simp only [valueProd, Multiset.map_replicate, Multiset.prod_replicate]
 
 private theorem one_le_valueProd (w : Multiset (Factor (G := G) (R := R))) :
@@ -89,16 +89,16 @@ private theorem one_le_valueProd (w : Multiset (Factor (G := G) (R := R))) :
   | cons a s ih =>
     rw [valueProd, Multiset.map_cons, Multiset.prod_cons, ← valueProd]
     simpa only [NatOrdinal.of_one, one_mul] using mul_le_mul'
-      (NatOrdinal.of.le_iff_le.mpr a.2.le) ih
+      (NatOrdinal.of.le_iff_le.mpr a.property.le) ih
 
 private theorem one_lt_valueProd {w : Multiset (Factor (G := G) (R := R))} (hw : w ≠ 0) :
     1 < valueProd w := by
   obtain ⟨a, ha⟩ := Multiset.exists_mem_of_ne_zero hw
   obtain ⟨s, rfl⟩ := Multiset.exists_cons_of_mem ha
   rw [valueProd, Multiset.map_cons, Multiset.prod_cons, ← valueProd]
-  calc (1 : NatOrdinal.{u}) < NatOrdinal.of (a.1 : HahnSeries G R).cantorBendixsonValue :=
-        a.2
-    _ = NatOrdinal.of (a.1 : HahnSeries G R).cantorBendixsonValue * 1 := (mul_one _).symm
+  calc (1 : NatOrdinal.{u}) < NatOrdinal.of (a.val : HahnSeries G R).cantorBendixsonValue :=
+        a.property
+    _ = NatOrdinal.of (a.val : HahnSeries G R).cantorBendixsonValue * 1 := (mul_one _).symm
     _ ≤ _ := mul_le_mul' le_rfl (one_le_valueProd s)
 
 private theorem eval_zero : eval (0 : Multiset (Factor (G := G) (R := R))) = 1 := by
@@ -152,35 +152,35 @@ private theorem value_eval (w : Multiset (Factor (G := G) (R := R))) :
     ⟨s.selectedExponent w hw - 1, by have := s.one_le_selectedExponent w hw; omega⟩
   have hdecomp : w = Multiset.replicate (m + 1) x + r := by
     rw [hrdef, hx, ← hm, s.replicate_selectedExponent_add_unselected]
-  have heval : eval w = x.1 ^ (m + 1) * eval r := by
+  have heval : eval w = x.val ^ (m + 1) * eval r := by
     conv_lhs => rw [hdecomp]
     rw [eval_add, eval_replicate]
-  have hvp : valueProd w = V x.1 ^ (m + 1) * valueProd r := by
+  have hvp : valueProd w = V x.val ^ (m + 1) * valueProd r := by
     conv_lhs => rw [hdecomp]
     rw [valueProd_add, valueProd_replicate]
   have hr : V (eval r) = valueProd r :=
     IH r fun hr0 ↦ s.complexityLT_unselected hw hr0
   have hIHred : ∀ t : Multiset (Factor (G := G) (R := R)),
-      (∀ u ∈ t, V u.1 < V x.1) →
+      (∀ u ∈ t, V u.val < V x.val) →
       (∀ u ∈ t, (factorOrdinal x).principalFactor ≤ (factorOrdinal u).principalFactor) →
-      V (eval t * x.1 ^ m * (eval r * eval r)) =
-        valueProd t * V x.1 ^ m * (valueProd r * valueProd r) := by
+      V (eval t * x.val ^ m * (eval r * eval r)) =
+        valueProd t * V x.val ^ m * (valueProd r * valueProd r) := by
     intro t ht htp
     have hred := IH (s.reduced w hw t) fun hne ↦
       s.complexityLT_reduced w hw t ht htp hne
     rw [s.reduced_eq, hm, Nat.add_sub_cancel] at hred
     simpa only [eval_add, eval_replicate, valueProd_add, valueProd_replicate] using hred
   have hkey : ∀ᶠ γ in 𝓝[<] (0 : G),
-      V (translated x.1 γ) = NatOrdinal.of (factorOrdinal x).residualFactor →
-      V (translated x.1 γ * x.1 ^ m * (eval r * eval r)) =
-        V x.1 ^ m * V (translated x.1 γ) * valueProd r * valueProd r := by
-    have hcut := ((x.1 : HahnSeries G R).eventually_value_translated_truncLE_lt
-      (ne_of_gt (zero_lt_one.trans x.2))).filter_mono
+      V (translated x.val γ) = NatOrdinal.of (factorOrdinal x).residualFactor →
+      V (translated x.val γ * x.val ^ m * (eval r * eval r)) =
+        V x.val ^ m * V (translated x.val γ) * valueProd r * valueProd r := by
+    have hcut := ((x.val : HahnSeries G R).eventually_value_translated_truncLE_lt
+      (ne_of_gt (zero_lt_one.trans x.property))).filter_mono
         (nhdsWithin_le_nhds (s := Iio (0 : G)))
     filter_upwards [hcut, self_mem_nhdsWithin] with γ hγ hneg he
-    have hsmall : V (translated x.1 γ) < V x.1 := hγ (ne_of_lt hneg)
-    by_cases hg1 : 1 < V (translated x.1 γ)
-    · let z : Factor (G := G) (R := R) := ⟨translated x.1 γ, hg1⟩
+    have hsmall : V (translated x.val γ) < V x.val := hγ (ne_of_lt hneg)
+    by_cases hg1 : 1 < V (translated x.val γ)
+    · let z : Factor (G := G) (R := R) := ⟨translated x.val γ, hg1⟩
       have hpri : (factorOrdinal x).principalFactor ≤ (factorOrdinal z).principalFactor :=
         (factorOrdinal x).principalFactor_le_principalFactor_of_eq_residualFactor
           (factorOrdinal z) (NatOrdinal.of.injective he)
@@ -188,33 +188,33 @@ private theorem value_eval (w : Multiset (Factor (G := G) (R := R))) :
         (fun u hu ↦ by rw [Multiset.mem_singleton.mp hu]; exact hsmall)
         (fun u hu ↦ by rw [Multiset.mem_singleton.mp hu]; exact hpri)
       rw [eval_singleton, valueProd_singleton] at h
-      change V (translated x.1 γ * x.1 ^ m * (eval r * eval r)) = _ at h
+      change V (translated x.val γ * x.val ^ m * (eval r * eval r)) = _ at h
       dsimp only at h
       rw [h]
       ac_rfl
-    · have hone : V (translated x.1 γ) = 1 := by
-        have hne : V (translated x.1 γ) ≠ 0 := by
+    · have hone : V (translated x.val γ) = 1 := by
+        have hne : V (translated x.val γ) ≠ 0 := by
           dsimp only
           rw [he]
           exact (factorOrdinal x).residualFactor_isAdditivelyPrincipal.ne_zero
         exact le_antisymm (not_lt.mp hg1) (Order.one_le_iff_pos.mpr (pos_iff_ne_zero.mpr hne))
       have h := hIHred 0 (by simp) (by simp)
       rw [eval_zero, valueProd_zero, one_mul, one_mul] at h
-      have hmul : V (translated x.1 γ * (x.1 ^ m * (eval r * eval r))) =
-          V (x.1 ^ m * (eval r * eval r)) :=
+      have hmul : V (translated x.val γ * (x.val ^ m * (eval r * eval r))) =
+          V (x.val ^ m * (eval r * eval r)) :=
         congrArg NatOrdinal.of (cantorBendixsonValue_mul_of_left_eq_one _ _
-          (translated x.1 γ).property (x.1 ^ m * (eval r * eval r)).property
+          (translated x.val γ).property (x.val ^ m * (eval r * eval r)).property
           (NatOrdinal.of.injective hone))
       dsimp only at hmul h hone
       rw [mul_assoc, hmul, h, hone]
       ac_rfl
   rcases eq_or_ne r 0 with hr0 | hr0
   · rw [heval, hvp, hr0, eval_zero, valueProd_zero, mul_one, mul_one]
-    apply cantorBendixsonValue_pow_eq_of_eventually (x.1 : HahnSeries G R) x.1.property
+    apply cantorBendixsonValue_pow_eq_of_eventually (x.val : HahnSeries G R) x.val.property
       (factorOrdinal x) rfl m
     filter_upwards [hkey] with γ hγ he
     have h := hγ he
-    change V (translated x.1 γ) = _ at he
+    change V (translated x.val γ) = _ at he
     dsimp only at he
     rw [he] at h
     simpa only [hr0, eval_zero, valueProd_zero, mul_one, Subring.coe_mul,
@@ -229,19 +229,19 @@ private theorem value_eval (w : Multiset (Factor (G := G) (R := R))) :
         exact (s.isSelected_selected w hw).min_priority z (s.mem_unselected.mp hz).1
       · simpa only [Multiset.map_map, Function.comp_def, valueProd, factorOrdinal] using hr
     have hev : ∀ᶠ γ in 𝓝[<] (0 : G),
-        V (translated x.1 γ) = NatOrdinal.of (factorOrdinal x).residualFactor →
-        V (translated x.1 γ * (x.1 ^ m * c.1 ^ 2)) =
-          V x.1 ^ m * NatOrdinal.of (factorOrdinal x).residualFactor * V c.1 * V c.1 := by
+        V (translated x.val γ) = NatOrdinal.of (factorOrdinal x).residualFactor →
+        V (translated x.val γ * (x.val ^ m * c.val ^ 2)) =
+          V x.val ^ m * NatOrdinal.of (factorOrdinal x).residualFactor * V c.val * V c.val := by
       filter_upwards [hkey] with γ hγ he
       have h := hγ he
       rw [he] at h
       dsimp only at hr
       simpa only [c, sq, mul_assoc, hr] using h
     have h := cantorBendixsonValue_pow_mul_eq_of_eventually
-      (x.1 : HahnSeries G R) (c.1 : HahnSeries G R) x.1.property c.1.property
+      (x.val : HahnSeries G R) (c.val : HahnSeries G R) x.val.property c.val.property
       (factorOrdinal x) (factorOrdinal c) rfl rfl hp' m hev
     rw [heval, hvp]
-    exact h.trans (congrArg (V x.1 ^ (m + 1) * ·) hr)
+    exact h.trans (congrArg (V x.val ^ (m + 1) * ·) hr)
 
 /-- The Cantor–Bendixson value is multiplicative on nonpositive Hahn series over a
 characteristic-zero domain with an ordered exponent group that is Cauchy complete. -/

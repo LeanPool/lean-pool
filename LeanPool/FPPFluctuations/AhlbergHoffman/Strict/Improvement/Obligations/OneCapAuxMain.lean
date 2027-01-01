@@ -213,6 +213,175 @@ private theorem discrepancy_budget {κ C N j : ℝ} (hC : 0 ≤ C) (hκ : 0 ≤ 
   _ ≤ κ / 12 * N := mul_le_mul_of_nonneg_right (mul_div_succ_le hC hκ (by norm_num)) hN
   _ = κ * N / 12 := by ring
 
+private theorem oneCap_main_part1 (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0)
+    (_hPF : IsIIDWeights P F) (p : ℝ) (_hp : (1 : ℝ) < p)
+    (_hMoment : ∫⁻ (t : ℝ≥0), (↑t : ℝ≥0∞) ^ p ∂F < ∞)
+    (_hAtom : (F : Set ℝ≥0 → ℝ≥0∞) {weightEssInf F} < (1 / 2 : ℝ≥0∞)) (μ : PlaneNorm)
+    (_hμ : IsShapeNorm P μ) (f : FlatFace μ) (q_s : ℕ) (_hqs : q_s % (8000 : ℕ) = (1 : ℕ))
+    (hqpos : (0 : ℕ) < q_s) (_r₀₀ _r₀ S rObs K Hw : ℕ) (cS a Hord c Cj CK δ₁ : ℝ) (m₀ : ℕ)
+    (hc : (0 : ℝ) < c) (hCj : (0 : ℝ) < Cj) (hCK : (0 : ℝ) ≤ CK) (C : ℝ) (hC : (0 : ℝ) < C)
+    (Cneg : ℝ) (hCneg : (0 : ℝ) < Cneg) (Q : ℝ)
+    (_hQ : (↑(⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (4 : ℕ)) : ℝ) ≤ Q) (ζ : ℝ) (hζ : (0 : ℝ) < ζ)
+    (hQ1 : (1 : ℝ) ≤ Q) (hQq : (↑(⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (3 : ℕ)) : ℝ) + (1 : ℝ) ≤ Q)
+    (hκ : (0 : ℝ) < c * ζ) (F' : ℕ) (hF'1 : (1 : ℕ) ≤ F')
+    (hF' : (12 : ℝ) * C / (c * ζ) ≤ (↑F' : ℝ)) (CF : ℝ) (hCF : (0 : ℝ) < CF) (T : ℝ)
+    (_hT : max (1 : ℝ) (((24 : ℝ) * CF / (c * ζ)) ^ (2 : ℕ)) ≤ T) (J : ℕ) (hJ : (1 : ℕ) ≤ J)
+    (hT1 : (1 : ℝ) ≤ T) (hT0 : (0 : ℝ) ≤ T) (hsqrtT : (24 : ℝ) * CF / (c * ζ) ≤ √T) (δ₀' η₀' : ℝ)
+    (hδ₀' : (0 : ℝ) < δ₀') (hη₀' : (0 : ℝ) < η₀') (N₀ : ℕ) (η : ℝ) (hηpos : (0 : ℝ) < η)
+    (hη2 : CK * η ≤ δ₀' * c / (2 : ℝ)) (hη3 : CK * η ≤ η₀' * c / (2 : ℝ))
+    (hη4 : T * CK * η ≤ c * ζ / (24 : ℝ)) (g : RoadGeometry f)
+    (E : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℝ) (εs πs : ℕ+ → ℝ) (_q'x _qT Nn' qn : ℕ+)
+    (_hn' : ∀ (n : ℕ+), Nn' ≤ n → (↑qn : ℕ) ∣ (↑n : ℕ) → ∀ (π : RoadPair P g n), ∀ a < q_s, ∀ (j k
+        : ℤ), ∫⁻ (x : World π.U (Bool × ℤ)), (-link π ((↑a : ℝ) * rowSpacing g) j k x).toENNReal
+        ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (Cneg * π.value)) (_ql _qp Nt : ℕ+)
+    (_ht' : ∀ (n : ℕ+), Nt ≤ n → ∀ (π : RoadPair P g n) (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool
+        × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π φ j k x < ⊤) (Ne : ℕ+)
+    (_hNe : ∀ (n : ℕ+), Ne ≤ n → εs n ≤ min (δ₀' * c / (2 : ℝ)) (min (η₀' * c / (2 : ℝ)) (c * ζ /
+        ((24 : ℝ) * (T + (1 : ℝ)))))) (Nπ : ℕ+) (hNπ : ∀ (n : ℕ+), Nπ ≤ n → πs n ≤ (1 / 2 : ℝ))
+    (Msz : ℕ) (_hMsz : max ((12 : ℝ) * CF / (c * ζ)) (max ((↑N₀ : ℝ) / c) (1 : ℝ)) ≤ (↑Msz : ℝ))
+    (n : ℕ+) (π : RoadPair P g n) (_hq3 : (↑qn : ℕ) ∣ (↑n : ℕ)) (hn_π : Nπ ≤ n) (_hn_e : Ne ≤ n)
+    (_hn_n : Nn' ≤ n) (_hn_S : (⟨Msz + (1 : ℕ), Nat.succ_pos Msz⟩ : { n : ℕ // (0 : ℕ) < n }) ≤ n)
+    (_hn_t : Nt ≤ n) (_hnM : Msz + (1 : ℕ) ≤ (↑n : ℕ)) :
+    let _aux3 : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
+    ∀ [_hPm : IsProbabilityMeasure (worldLaw P π.U (Bool × ℤ))] (_hβ1 : (1 : ℝ) ≤ π.value)
+      (_hβ0 : (0 : ℝ) < π.value) (_hmeas : ∀ (φ : ℝ) (j k : ℤ), Measurable (link π φ j k))
+      (_hnegint : ∀ a < q_s, ∀ (j k : ℤ), ∫⁻ (x : World π.U (Bool × ℤ)), (-link π ((↑a : ℝ) *
+          rowSpacing g) j k x).toENNReal ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (Cneg *
+          π.value))
+      (_hltTop : ∀ (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ),
+          link π φ j k x < ⊤)
+      (_hfinAll : ∀ (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π (0
+          : ℝ) j k x ≠ ⊤ ∧ link π (0 : ℝ) j k x ≠ ⊥),
+    let Gf : ℤ → ℤ → World π.U (Bool × ℤ) → ℝ := fun (i k : ℤ) (x : World π.U (Bool × ℤ)) ↦
+        capWeight Q T J ((link π (0 : ℝ) i k x).toReal / π.value)
+    let mbar : ℝ := (1 : ℝ) / (↑q_s : ℝ) * ∑ h ∈ Finset.range q_s, ∫ (x : World π.U (Bool × ℤ)),
+        Gf (0 : ℤ) (↑h : ℤ) x ∂worldLaw P π.U (Bool × ℤ)
+    ∀ (W : ℤ → ℤ → World π.U (Bool × ℤ) → ℝ)
+      (_hWae : ∀ (i k : ℤ), W i k =ᵐ[worldLaw P π.U (Bool × ℤ)] Gf i k)
+      (_hGood : ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), (∀ (j k : ℤ), link π (0
+          : ℝ) j k x ≠ ⊤ ∧ link π (0 : ℝ) j k x ≠ ⊥) ∧ ∀ (i k : ℤ), W i k x = Gf i k x) (Nn : ℕ)
+      (jn : ℕ) (_hNn : (↑n : ℕ) ^ (2 : ℕ) ≤ Nn) (_hj1 : c * (↑Nn : ℝ) ≤ (↑jn : ℝ))
+      (_hj2 : (↑jn : ℝ) ≤ Cj * (↑Nn : ℝ)) (Ω : Set (World π.U (Bool × ℤ)))
+      (_hΩm : MeasurableSet Ω)
+      (_hΩπ : (worldLaw P π.U (Bool × ℤ) : Set (World π.U (Bool × ℤ)) → ℝ≥0∞) Ωᶜ ≤ ENNReal.ofReal
+          (πs n))
+      (_hΩx : ∀ x ∈ Ω, ∃ (m' : ℕ) (R : Finset ℕ) (I : Finset ℕ) (v : ℕ → ℕ) (qq : ℕ → ℕ) (kk : ℕ →
+          ℤ) (rows : ℕ → ℤ) (z : ℕ → ℤ × ℤ) (cost : ℕ → ℝ), R ⊆ Finset.range m' ∧ I ⊆ Finset.range
+          m' \ R ∧ ∑ i ∈ Finset.range m' \ R, cost i ≤ εs n * (↑Nn : ℝ) ∧ (∃ (l : List (ℤ × ℤ)), l
+          = List.map z (List.filter (fun (i : ℕ) ↦ decide (i ∉ R)) (List.range m')) ∧ (∀ (k : ℤ ×
+          ℤ), List.count k l ≤ m₀) ∧ List.Pairwise (fun (u w : ℤ × ℤ) ↦ ∀ (i : Fin (2 : ℕ)), -Hord
+          ≤ (E⁻¹ *ᵥ (cellCoord w - cellCoord u)) i) l ∧ ∀ k ∈ l, -Hord ≤ (E⁻¹ *ᵥ cellCoord k) (0 :
+          Fin (2 : ℕ)) ∧ (E⁻¹ *ᵥ cellCoord k) (0 : Fin (2 : ℕ)) ≤ a * (↑Nn : ℝ) + Hord ∧ -Hord ≤
+          (E⁻¹ *ᵥ cellCoord k) (1 : Fin (2 : ℕ)) ∧ (E⁻¹ *ᵥ cellCoord k) (1 : Fin (2 : ℕ)) ≤ min δ₁
+          ((1 : ℝ) / (↑F' : ℝ) ^ (2 : ℕ)) * (↑Nn : ℝ) + Hord) ∧ (↑I.card : ℝ) ≤ (CK * η + εs n) *
+          (↑Nn : ℝ) ∧ (∀ i ∈ Finset.range m' \ (R ∪ I), qq i ≤ ⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (3 : ℕ) ∧ ∑
+          ν ∈ Finset.range (qq i), link π (0 : ℝ) (↑(v i + ν) : ℤ) (kk i) x ≤ (↑(π.value * cost i)
+          : EReal) ∧ ∀ ν < qq i, v i + ν < jn ∧ rows (v i + ν) = kk i) ∧ (∀ i ∈ Finset.range m' \
+          (R ∪ I), ∀ i' ∈ Finset.range m' \ (R ∪ I), i < i' → v i + qq i ≤ v i') ∧ c * (↑Nn : ℝ) ≤
+          (↑(∑ i ∈ Finset.range m' \ (R ∪ I), qq i) : ℝ) ∧ (↑(Finset.range jn \ (Finset.range m' \
+          (R ∪ I)).biUnion fun (i : ℕ) ↦ Finset.Ico (v i) (v i + qq i)).card : ℝ) ≤ (CK * η + εs
+          n) * (↑Nn : ℝ) ∧ (↑(|rows (0 : ℕ)| + ∑ i ∈ Finset.Ico (1 : ℕ) jn, |rows i - rows (i - (1
+          : ℕ))|) : ℝ) ≤ (CK * η + εs n) * (↑Nn : ℝ) ∧ ∀ i ∈ Finset.range m' \ R, ENNReal.ofReal
+          (max (-cost i) (0 : ℝ)) ≤ ENNReal.ofReal (accessField π S rObs (z i) x) + ENNReal.ofReal
+          cS + (2 : ℝ≥0∞) * ∑ b ∈ Finset.Icc ((z i).1 - (3 : ℤ) * (↑K : ℤ)) ((z i).1 + (3 : ℤ) *
+          (↑K : ℤ)) ×ˢ Finset.Icc ((z i).2 - (3 : ℤ) * (↑K : ℤ)) ((z i).2 + (3 : ℤ) * (↑K : ℤ)),
+          cutExcess π { S := S, rObs := rObs, K := K, H := Hw, m := (24 : ℕ), aₙ := π.value +
+          (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ) : AccessParams } b x) (_hNn1 : (1 : ℕ) ≤ Nn)
+      (_hNnM : Msz + (1 : ℕ) ≤ Nn) (_hNnR1 : (1 : ℝ) ≤ (↑Nn : ℝ))
+      (_hNnR : max ((12 : ℝ) * CF / (c * ζ)) (max ((↑N₀ : ℝ) / c) (1 : ℝ)) ≤ (↑Nn : ℝ))
+      (H : World π.U (Bool × ℤ) → ℝ≥0∞) (_hHm : Measurable H)
+      (_hHint : ∫⁻ (x : World π.U (Bool × ℤ)), H x ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (C
+          * (↑Nn : ℝ) / (↑F' : ℝ) + CF + CF * ((↑Nn : ℝ) + (1 : ℝ)) / √T))
+      (_hHle : ∀ (x : World π.U (Bool × ℤ)) (l : List (ℤ × ℤ)), ((∀ (k : ℤ × ℤ), List.count k l ≤
+          m₀) ∧ List.Pairwise (fun (u v : ℤ × ℤ) ↦ ∀ (i : Fin (2 : ℕ)), -Hord ≤ (E⁻¹ *ᵥ (cellCoord
+          v - cellCoord u)) i) l ∧ ∀ k ∈ l, -Hord ≤ (E⁻¹ *ᵥ cellCoord k) (0 : Fin (2 : ℕ)) ∧ (E⁻¹
+          *ᵥ cellCoord k) (0 : Fin (2 : ℕ)) ≤ a * (↑Nn : ℝ) + Hord ∧ -Hord ≤ (E⁻¹ *ᵥ cellCoord k)
+          (1 : Fin (2 : ℕ)) ∧ (E⁻¹ *ᵥ cellCoord k) (1 : Fin (2 : ℕ)) ≤ min δ₁ ((1 : ℝ) / (↑F' : ℝ)
+          ^ (2 : ℕ)) * (↑Nn : ℝ) + Hord) → tailSum (fun (z : ℤ × ℤ) ↦ Jfield π S rObs K Hw cS z x)
+          T l ≤ H x) (D : World π.U (Bool × ℤ) → ℝ≥0∞)
+      (_hDint : ∫⁻ (x : World π.U (Bool × ℤ)), D x ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (c
+          * ζ / ((12 : ℝ) * (Cj + (1 : ℝ))) * (↑jn : ℝ)))
+      (_hDle : ∀ (x : World π.U (Bool × ℤ)) (k : ℕ → ℤ) (O : Finset ℕ), O ⊆ Finset.range jn ∧
+          (↑(|k (0 : ℕ)| + ∑ i ∈ Finset.Ico (1 : ℕ) jn, |k i - k (i - (1 : ℕ))|) : ℝ) ≤ δ₀' * (↑jn
+          : ℝ) ∧ (↑O.card : ℝ) ≤ η₀' * (↑jn : ℝ) → ENNReal.ofReal |∑ i ∈ Finset.range jn \ O, (W
+          (↑i : ℤ) (k i) x - mbar)| ≤ D x)
+      (_hεn : εs n ≤ min (δ₀' * c / (2 : ℝ)) (min (η₀' * c / (2 : ℝ)) (c * ζ / ((24 : ℝ) * (T + (1
+          : ℝ)))))),
+    (∀ h < q_s, ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π (0 : ℝ) (0 : ℤ)
+        (↑h : ℤ) x ≠ ⊤ ∧ link π (0 : ℝ) (0 : ℤ) (↑h : ℤ) x ≠ ⊥) ∧ (∀ h < q_s, Integrable (fun (x :
+        World π.U (Bool × ℤ)) ↦ capWeight Q T J ((link π (0 : ℝ) (0 : ℤ) (↑h : ℤ) x).toReal /
+        π.value)) (worldLaw P π.U (Bool × ℤ)) ∧ Integrable (fun (x : World π.U (Bool × ℤ)) ↦ min
+        (max ((link π (0 : ℝ) (0 : ℤ) (↑h : ℤ) x).toReal / π.value) (0 : ℝ)) T) (worldLaw P π.U
+        (Bool × ℤ))) ∧ (1 : ℝ) / (↑q_s : ℝ) * ∑ h ∈ Finset.range q_s, ∫ (x : World π.U (Bool ×
+        ℤ)), capWeight Q T J ((link π (0 : ℝ) (0 : ℤ) (↑h : ℤ) x).toReal / π.value) ∂worldLaw P
+        π.U (Bool × ℤ) ≤ ζ ∧ (1 : ℝ) / (↑q_s : ℝ) * ∑ h ∈ Finset.range q_s, ∫ (x : World π.U (Bool
+        × ℤ)), min (max ((link π (0 : ℝ) (0 : ℤ) (↑h : ℤ) x).toReal / π.value) (0 : ℝ)) T
+        ∂worldLaw P π.U (Bool × ℤ) ≤ Cneg + ζ := by
+  intro _ hPm hβ1 hβ0 hmeas hnegint hltTop hfinAll Gf mbar W hWae hGood Nn jn hNn hj1 hj2 Ω hΩm
+    hΩπ hΩx hNn1 hNnM hNnR1 hNnR H hHm hHint hHle D hDint hDle hεn
+  have hep : max (εs n) 0 ≤ c * ζ / (24 * (T + 1)) :=
+    max_le (hεn.trans ((min_le_right _ _).trans (min_le_right _ _))) (by positivity)
+  have hNn0 : (0 : ℝ) ≤ Nn := by linarith only [hNnR1]
+  have hvarb := row_error_le hδ₀'.le hNn0 hj1 hη2 (hεn.trans (min_le_left _ _))
+  have hombd := row_error_le hη₀'.le hNn0 hj1 hη3
+    (hεn.trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have hepn : 0 ≤ max (εs n) 0 := le_max_right _ _
+  have hCKη : 0 ≤ CK * η := mul_nonneg hCK hηpos.le
+  -- the pointwise inequality on the extraction event
+  have hmain : 0 < mbar → mbar ≤ ζ := by
+    intro hmb
+    have hpt : ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), x ∈ Ω →
+        ENNReal.ofReal (mbar * (c * Nn)) ≤
+          ENNReal.ofReal (max (εs n) 0 * Nn + T * ((CK * η + max (εs n) 0) * Nn)) + H x + D x := by
+      filter_upwards [hGood] with x hx hxΩ
+      obtain ⟨hfinx, hWx⟩ := hx
+      obtain ⟨m', R, I, v, qq, kk, rows, z, cost, hR, hI, hcost, ⟨l, hl, hcount, hpair, hmem⟩,
+        hcard, hq,
+        hdisj, hSq, hOm, hVar, hJz⟩ := hΩx x hxΩ
+      have hH : tailSum (fun w => Jfield π S rObs K Hw cS w x) T
+          (((List.range m').filter (fun i => decide (i ∉ R))).map z) ≤ H x := by
+        rw [← hl]; exact hHle x l ⟨hcount, hpair, hmem⟩
+      exact pointwise Q T J (⌈2 * (K : ℝ)⌉₊ + 3) hJ hT0 hQq π.value hβ0 (fun c r => link π 0 c r x)
+        hfinx
+        (fun c r => W c r x) (fun c r => hWx c r) m' jn R I hI v qq kk rows z
+          cost
+        (fun w => Jfield π S rObs K Hw cS w x) (max (εs n) 0 * Nn) ((CK * η + max (εs n) 0) * Nn)
+        (mul_nonneg hepn hNn0) (mul_nonneg (add_nonneg hCKη hepn) hNn0)
+        (hcost.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hNn0))
+        (hcard.trans (mul_le_mul_of_nonneg_right (by linarith only [le_max_left (εs n) 0]) hNn0))
+        hq hdisj hJz mbar (c * Nn) hmb hSq (H x) (D x) hH
+        (hDle x rows _ ⟨Finset.sdiff_subset, hVar.trans hvarb, hOm.trans hombd⟩)
+    have hcomb := integral_combine (worldLaw P π.U (Bool × ℤ)) Ω hΩm (max (πs n) 0)
+      (hΩπ.trans (ENNReal.ofReal_le_ofReal (le_max_left _ _))) (le_max_right _ _)
+      (max_le (hNπ n hn_π) (by norm_num)) H D hHm (C * Nn / F' + CF + CF * (Nn + 1) / Real.sqrt T)
+      (c * ζ / (12 * (Cj + 1)) * jn) (max (εs n) 0 * Nn + T * ((CK * η + max (εs n) 0) * Nn))
+      (mbar * (c * Nn)) (by positivity) (by positivity)
+      (add_nonneg (mul_nonneg hepn hNn0) (mul_nonneg hT0 (mul_nonneg (add_nonneg hCKη hepn) hNn0)))
+      hHint hDint hpt
+    exact bound_final hc hζ (by linarith only [hNnR1]) (bound_K hT0 hep hη4 hNn0)
+      (bound_tail hCF (by exact_mod_cast hF'1) hκ hNnR1 hF' ((le_max_left _ _).trans hNnR) hsqrtT)
+      (discrepancy_budget hCj.le hκ.le hNn0 hj2) hcomb
+  have hmbζ : mbar ≤ ζ := by
+    by_cases hmb : 0 < mbar
+    · exact hmain hmb
+    · linarith only [hmb, hζ]
+  have hneg : ∀ h : ℕ, Integrable (fun x => max (-((link π 0 0 (h : ℤ) x).toReal / π.value)) 0)
+      (worldLaw P π.U (Bool × ℤ)) ∧ ∫ x, max (-((link π 0 0 (h : ℤ) x).toReal / π.value)) 0
+        ∂(worldLaw P π.U (Bool × ℤ)) ≤ Cneg := by
+    intro h
+    have h1 := hnegint 0 hqpos 0 h
+    simp only [Nat.cast_zero, zero_mul] at h1
+    exact negPart_bound _ (link π 0 0 (h : ℤ)) (hmeas 0 0 _) (hfinAll 0 h) π.value hβ0 Cneg
+      hCneg.le h1
+  have hMeanBound : (1 / (q_s : ℝ)) * ∑ h ∈ Finset.range q_s,
+      ∫ x, capWeight Q T J ((link π 0 0 (h : ℤ) x).toReal / π.value)
+        ∂(worldLaw P π.U (Bool × ℤ)) ≤ ζ := hmbζ
+  have hMeasure : ∀ h : ℕ, Measurable (fun x => (link π 0 0 (h : ℤ) x).toReal / π.value) :=
+    fun h => (measurable_ereal_toReal.comp (hmeas 0 0 h)).div_const _
+  obtain ⟨hIntegrable, hClipped⟩ := capIntegrability_and_positiveMean (worldLaw P π.U (Bool × ℤ))
+    hqpos hJ hQ1 hT0 hMeasure hneg hMeanBound
+  exact ⟨fun h _ => hfinAll 0 h, fun h _ => hIntegrable h, hMeanBound, hClipped⟩
+
 theorem oneCap_main
     (P : Measure Config) [IsProbabilityMeasure P]
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -382,67 +551,11 @@ theorem oneCap_main
   obtain ⟨D, hDint, hDle⟩ := disc_package (worldLaw P π.U (Bool × ℤ)) _ _ _ hRCapp
   -- the sizes of the error terms
   have hεn : εs n ≤ min (δ₀' * c / 2) (min (η₀' * c / 2) (c * ζ / (24 * (T + 1)))) := hNe n hn_e
-  have hep : max (εs n) 0 ≤ c * ζ / (24 * (T + 1)) :=
-    max_le (hεn.trans ((min_le_right _ _).trans (min_le_right _ _))) (by positivity)
-  have hNn0 : (0 : ℝ) ≤ Nn := by linarith only [hNnR1]
-  have hvarb := row_error_le hδ₀'.le hNn0 hj1 hη2 (hεn.trans (min_le_left _ _))
-  have hombd := row_error_le hη₀'.le hNn0 hj1 hη3
-    (hεn.trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hepn : 0 ≤ max (εs n) 0 := le_max_right _ _
-  have hCKη : 0 ≤ CK * η := mul_nonneg hCK hηpos.le
-  -- the pointwise inequality on the extraction event
-  have hmain : 0 < mbar → mbar ≤ ζ := by
-    intro hmb
-    have hpt : ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), x ∈ Ω →
-        ENNReal.ofReal (mbar * (c * Nn)) ≤
-          ENNReal.ofReal (max (εs n) 0 * Nn + T * ((CK * η + max (εs n) 0) * Nn)) + H x + D x := by
-      filter_upwards [hGood] with x hx hxΩ
-      obtain ⟨hfinx, hWx⟩ := hx
-      obtain ⟨m', R, I, v, qq, kk, rows, z, cost, hR, hI, hcost, ⟨l, hl, hcount, hpair, hmem⟩,
-        hcard, hq,
-        hdisj, hSq, hOm, hVar, hJz⟩ := hΩx x hxΩ
-      have hH : tailSum (fun w => Jfield π S rObs K Hw cS w x) T
-          (((List.range m').filter (fun i => decide (i ∉ R))).map z) ≤ H x := by
-        rw [← hl]; exact hHle x l ⟨hcount, hpair, hmem⟩
-      exact pointwise Q T J (⌈2 * (K : ℝ)⌉₊ + 3) hJ hT0 hQq π.value hβ0 (fun c r => link π 0 c r x)
-        hfinx
-        (fun c r => W c r x) (fun c r => hWx c r) m' jn R I hI v qq kk rows z
-          cost
-        (fun w => Jfield π S rObs K Hw cS w x) (max (εs n) 0 * Nn) ((CK * η + max (εs n) 0) * Nn)
-        (mul_nonneg hepn hNn0) (mul_nonneg (add_nonneg hCKη hepn) hNn0)
-        (hcost.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hNn0))
-        (hcard.trans (mul_le_mul_of_nonneg_right (by linarith only [le_max_left (εs n) 0]) hNn0))
-        hq hdisj hJz mbar (c * Nn) hmb hSq (H x) (D x) hH
-        (hDle x rows _ ⟨Finset.sdiff_subset, hVar.trans hvarb, hOm.trans hombd⟩)
-    have hcomb := integral_combine (worldLaw P π.U (Bool × ℤ)) Ω hΩm (max (πs n) 0)
-      (hΩπ.trans (ENNReal.ofReal_le_ofReal (le_max_left _ _))) (le_max_right _ _)
-      (max_le (hNπ n hn_π) (by norm_num)) H D hHm (C * Nn / F' + CF + CF * (Nn + 1) / Real.sqrt T)
-      (c * ζ / (12 * (Cj + 1)) * jn) (max (εs n) 0 * Nn + T * ((CK * η + max (εs n) 0) * Nn))
-      (mbar * (c * Nn)) (by positivity) (by positivity)
-      (add_nonneg (mul_nonneg hepn hNn0) (mul_nonneg hT0 (mul_nonneg (add_nonneg hCKη hepn) hNn0)))
-      hHint hDint hpt
-    exact bound_final hc hζ (by linarith only [hNnR1]) (bound_K hT0 hep hη4 hNn0)
-      (bound_tail hCF (by exact_mod_cast hF'1) hκ hNnR1 hF' ((le_max_left _ _).trans hNnR) hsqrtT)
-      (discrepancy_budget hCj.le hκ.le hNn0 hj2) hcomb
-  have hmbζ : mbar ≤ ζ := by
-    by_cases hmb : 0 < mbar
-    · exact hmain hmb
-    · linarith only [hmb, hζ]
-  have hneg : ∀ h : ℕ, Integrable (fun x => max (-((link π 0 0 (h : ℤ) x).toReal / π.value)) 0)
-      (worldLaw P π.U (Bool × ℤ)) ∧ ∫ x, max (-((link π 0 0 (h : ℤ) x).toReal / π.value)) 0
-        ∂(worldLaw P π.U (Bool × ℤ)) ≤ Cneg := by
-    intro h
-    have h1 := hnegint 0 hqpos 0 h
-    simp only [Nat.cast_zero, zero_mul] at h1
-    exact negPart_bound _ (link π 0 0 (h : ℤ)) (hmeas 0 0 _) (hfinAll 0 h) π.value hβ0 Cneg
-      hCneg.le h1
-  have hMeanBound : (1 / (q_s : ℝ)) * ∑ h ∈ Finset.range q_s,
-      ∫ x, capWeight Q T J ((link π 0 0 (h : ℤ) x).toReal / π.value)
-        ∂(worldLaw P π.U (Bool × ℤ)) ≤ ζ := hmbζ
-  have hMeasure : ∀ h : ℕ, Measurable (fun x => (link π 0 0 (h : ℤ) x).toReal / π.value) :=
-    fun h => (measurable_ereal_toReal.comp (hmeas 0 0 h)).div_const _
-  obtain ⟨hIntegrable, hClipped⟩ := capIntegrability_and_positiveMean (worldLaw P π.U (Bool × ℤ))
-    hqpos hJ hQ1 hT0 hMeasure hneg hMeanBound
-  exact ⟨fun h _ => hfinAll 0 h, fun h _ => hIntegrable h, hMeanBound, hClipped⟩
+  exact oneCap_main_part1 P F hPF p hp hMoment hAtom μ hμ f q_s hqs hqpos r₀₀ r₀ S rObs K Hw cS a
+    Hord c Cj CK δ₁ m₀ hc hCj hCK C hC Cneg hCneg Q hQ ζ hζ hQ1 hQq hκ F' hF'1 hF' CF hCF T hT J
+    hJ hT1 hT0 hsqrtT δ₀' η₀' hδ₀' hη₀' N₀ η hηpos hη2 hη3 hη4 g E εs πs q'x qT Nn' qn hn' ql qp
+    Nt ht' Ne hNe Nπ hNπ Msz hMsz n π hq3 hn_π hn_e hn_n hn_S hn_t hnM hβ1 hβ0 hmeas hnegint
+    hltTop hfinAll W hWae hGood Nn jn hNn hj1 hj2 Ω hΩm hΩπ hΩx hNn1 hNnM hNnR1 hNnR H hHm hHint
+    hHle D hDint hDle hεn
 
 end AhlbergHoffman.Strict.Improvement.OneCapAux

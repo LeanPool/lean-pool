@@ -60,12 +60,12 @@ private lemma Filling.schur_numeric_bound :
     let scale := S.b ^ (6 * 𝔰.n + 2)
     let positions := S.termPosition c c' γ
     let spanSmall := colLattice (Ô E)
-      (((S.latMiddle _).frameGram positions).submatrix (fun x : IndexBelow j ↦ x.1.castSucc) id)ᴴ
+      (((S.latMiddle _).frameGram positions).submatrix (fun x : IndexBelow j ↦ x.val.castSucc) id)ᴴ
     let spanLarge := colLattice (Ô E) (xRows ((S.latMiddle _).frameGram positions))ᴴ
     ENNReal.ofReal (↑((S.gIdele • spanSmall).toAddSubgroup.relIndex
       (S.gIdele • spanLarge).toAddSubgroup) ^ Fintype.card 𝔰.MiddleIndex) *
         (ENNReal.ofReal S.tailScale * ∏ i, ENNReal.ofReal
-          (((2 * scale ^ 2) ^ j.1 /
+          (((2 * scale ^ 2) ^ j.val /
                 ‖((realFrameGram (S.ratToInf γ i)).submatrix (castLE j.is_le)
                   (castLE j.is_le)).det‖) ^ (𝔰.k + 𝔰.n) *
             (π ^ Fintype.card (IndexBelow j) / (Fintype.card (IndexBelow j)).factorial /
@@ -89,12 +89,12 @@ private lemma Filling.schur_numeric_bound :
   refine S.of_size_bounds fun g τ b t _ _ N ν o _ _ ↦ ?_
   have D v : _ = _ * Φ v (leadingMinor (S.frameProducts γ) j) :=
     det_submatrix_realFrameGram_ratToInf ..
-  let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.2⟩, id fun _ ↦ by grind⟩
+  let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.property⟩, id fun _ ↦ by grind⟩
   have := (one_le_prod_norm_Φ · h.2.1) (.det fun _ _ ↦ isIntegral_frameProducts hk ..)
   simp (disch := intros; positivity) only [abs_norm_eq_prod_norm_sq, prod_pow, pow_mul', D,
     sqrt_sq, ← div_pow, ← ofReal_prod_of_nonneg, ← ofReal_mul,
     pow_add _ 𝔰.k, ← ofReal_natCast, ofReal_le_ofReal_iff, prod_mul_distrib]
-  have C (x : ℝ) : x ^ j.1 = x ^ (j - 𝔰.ϱ) * x ^ min 𝔰.ϱ j := by simp [← pow_add, min_comm 𝔰.ϱ]
+  have C (x : ℝ) : x ^ j.val = x ^ (j - 𝔰.ϱ) * x ^ min 𝔰.ϱ j := by simp [← pow_add, min_comm 𝔰.ϱ]
   apply le_of_le_of_eq
     (by grw [show _ ^ 𝔰.n ≤ S.tailScale / ((∏ v, ‖Φ v _‖) / (S.N ^ numInfPlaces E) ^ (j - 𝔰.ϱ)) by
     simp only [mul_pow, val_castLE, Finset.prod_div_distrib, Finset.prod_const, card_univ,
@@ -110,7 +110,7 @@ private lemma Filling.schur_numeric_bound :
     grw [← le_g, t]; simp only [mul_pow, div_pow, fieldLe, ← pow_mul, ← pow_add]
     gcongr; grind [S.ϱ_le], two_le_pi, ← Nat.factorial_le bot_le])
   simp [R, C, Fintype.card_subtype, card_filter_val_lt, pow_right_comm _ _ 2, prod_pow_eq_pow_sum,
-    e, ← sum_of_injective e e.2 _ (𝔰.ϱ - ·) (by simp [Fin.forall_iff]; lia) fun _ ↦ rfl]
+    e, ← sum_of_injective e e.inj' _ (𝔰.ϱ - ·) (by simp [Fin.forall_iff]; lia) fun _ ↦ rfl]
   field
 
 seal Finset.univ Finset.sum Finset.prod in
@@ -126,10 +126,10 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   γ) / √(S.minorNorm j γ)) ^ (𝔰.k + 1))) := S.of_size_bounds fun g τ b t _ _ N ν o _ _ ↦ by
   have D v : _ = _ * Φ v (leadingMinor (S.frameProducts γ) j) :=
     det_submatrix_realFrameGram_ratToInf ..
-  let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.2⟩, id fun _ ↦ by grind⟩
+  let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.property⟩, id fun _ ↦ by grind⟩
   let R v := diagonal fun i : IndexBelow j ↦ π * S.g / (S.b * S.basisScale v (.inl i))
   let s (x : _ → Matrix _ (IndexBelow j) ℂ) v :=
-    unipotentOf (inclMatrix ℂ (·.1 : IndexBelow j → _) * (x v * R v)ᴴ, 0)
+    unipotentOf (inclMatrix ℂ (·.val : IndexBelow j → _) * (x v * R v)ᴴ, 0)
   have := (by fun_prop : Continuous s).measurable
   simp (disch := fun_prop) only [schurIntegral, ← lintegral_tsum, ENNReal.tsum_mul_left,
     Fintype.card_pi, Nat.cast_prod, _root_.mul_inv_rev, mul_pow, inv_pow, minorNorm,
@@ -152,7 +152,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
       S.schurWeight c' · (u * s x * y)) _ fun B (hB : ∀ ⦃_⦄, _) p₀ i r ↦ ?_]
   on_goal 1 =>
     choose! l _ M using fun p h ↦ (G _ (hB i)).exists_frameImage_toRows₂_eq_add
-      (.subtype (·.1 < ↑j)) (by simp) (G _ (hB h)) (by simp [*])
+      (.subtype (·.val < ↑j)) (by simp) (G _ (hB h)) (by simp [*])
       (Submodule.mem_sup_left <| by
         simpa [*, frameGram_termPosition, Pi.sub_def] using! r p h _ i ·)
   on_goal 1 =>
@@ -191,7 +191,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   on_goal 1 =>
     grw [tsum_classCutoff_box_le (V := (piMap fun v ↦
       ((Fintype.linearCombination ℂ _).restrictScalars ℝ).compLeft _).range)
-      (fun _ ↦ Subtype.ext) (fun p hp ↦ ⟨O _ (hB p.2), by simp, by
+      (fun _ ↦ Subtype.ext) (fun p hp ↦ ⟨O _ (hB p.property), by simp, by
       exact (by simpa [schurWeight, boxCutoff, W p hp] using hp :).2.1.1, ?_⟩) fun p a r b ↦
       ⟨_, funext₂ fun v _ ↦ (frameVector_sub_eq_sum (by simp [M, W _ a, W _ b]) ..).symm⟩,
       pow_le_tailScale (by grw [finrank_range_le]; simp; lia)]
@@ -214,7 +214,8 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
         implies_true, Pi.mul_apply, frameVolume_mul_left, Pi.inv_apply, div_pow, inv_inv,
         Std.le_refl, s, *]
   on_goal 1 =>
-    simpa [↓mul_inclMatrix, ↓basisScale_besselFrame, L, W p hp, by simpa using congrFun₂ (M _ p.2),
+    simpa [↓mul_inclMatrix, ↓basisScale_besselFrame, L, W p hp, by
+        simpa using congrFun₂ (M _ p.property),
       Matrix.mul_apply, mul_sum, R, *, add_left_comm (_ * _), add_mul, add_sub, e, ← castSucc_mk,
       sum_mul,
       inclMatrix, frameX₀Part, diagonal_apply, add_assoc, sub_eq_iff_eq_add'] using fun _ _ ↦

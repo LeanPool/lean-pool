@@ -87,7 +87,7 @@ inductive ScPenaltyChoice
     (mode : ScPenaltyChoice) (lam : ℝ) (i : Fin 2) (s : ℝ) : ℝ :=
   match mode with
   | .symm M => scPenSym M lam s
-  | .asymm δ => scPenAsym (μ.1 (pt2 0 1)) δ lam (c.secant μ) (c.width μ / c.Q)
+  | .asymm δ => scPenAsym (μ.val (pt2 0 1)) δ lam (c.secant μ) (c.width μ / c.Q)
       (if i = 0 then 1 else -1) s
 
 /-- Penalized strip kernel at a fixed pair of grid endpoints. -/

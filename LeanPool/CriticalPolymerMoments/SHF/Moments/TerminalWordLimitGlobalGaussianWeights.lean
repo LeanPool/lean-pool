@@ -105,7 +105,7 @@ theorem integrable_wordEmbeddingGaussian_pair_inverse_gap {h : ℕ}
     (α β : CollisionPair h) (hne : α ≠ β) {c : ℝ} (hc : 0 < c) :
     Integrable (fun p : FusedConfiguration α × FusedConfiguration α =>
       wordEmbeddingGaussian α c p.1 * wordEmbeddingGaussian α c p.2 *
-        (1 + ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹)) := by
+        (1 + ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹)) := by
   have hi := integrable_incomingKernel_pair_mul_one_add_inverse_gap α β hne
     (by positivity : 0 < 1 / (2 * c))
   have hp := hi.const_mul (((2 * Real.pi * (1 / (2 * c))) ^ h) ^ 2)

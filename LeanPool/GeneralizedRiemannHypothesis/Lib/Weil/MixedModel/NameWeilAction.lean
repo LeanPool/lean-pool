@@ -68,7 +68,8 @@ lemma Std.beta_phi : ∀ x y, σ ((adelicHeis E s₁).β (D.φ x) (D.φ y)) = (a
 e(φx) = e(x) for all x. -/
 lemma Std.vacuumFn_apply : ∀ x, vacuumFn (D.φ x) = vacuumFn x := by
   simpa [reindex_equiv (adelicSum E s).equiv, OrthogonalSum.vac_equiv, apply_adelicSum,
-    vac_realEquiv] using fun _ x ↦ isVacuum_finVac.4 x ▸ by aesop (add simp [stdLattice.finVac,
+    vac_realEquiv] using fun _ x ↦ isVacuum_finVac.conj_apply x ▸ by
+    aesop (add simp [stdLattice.finVac,
     dot_finEquiv, finEquiv_mem, Complex.inv_eq_conj, AddChar.map_neg_eq_inv])
 
 lemma Std.apply_finVec x : D.φ (finVec x) =
@@ -178,7 +179,7 @@ lemma Space.boxProd_name {Θ} (hS : S.IsConjDisjoint) [hΨ : IsSchwartzBruhat S 
 
 end
 
-attribute [local simp ↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
+attribute [local simp↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
   Space.name_projOn idem_apply
 
 variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
@@ -221,7 +222,7 @@ the indicator of vectors integral at S. Then P^S u = u and ω(g)(Ψ⊗f) = Ψ(g�
 on functions through its finite part. -/
 lemma Space.omega_name g f : let u := V.ω g (V.name S (boxIndicator n S <| g.2 *ᵥ ·) f)
   V.projOn S u = u ∧ V.ω g (V.name S Ψ f) = V.name S (Ψ <| ↑g.2⁻¹ *ᵥ ·) u := by
-  let T := (V.ω g ∘L .apply ℂ _ f).1 ∘ₗ V.name S ∘ₗ .funLeft ℂ ℂ g.2.1.1.mulVec
+  let T := (V.ω g ∘L .apply ℂ _ f).toLinearMap ∘ₗ V.name S ∘ₗ .funLeft ℂ ℂ g.2.val.val.mulVec
   intro u
   have A y : T (schrodingerAct S y (boxIndicator n S)) = V.ϱ (finVec (idem S.conjClosure • y))
     u := by erw [← (mulVec_surjective_of_invertible g.2 y).choose_spec, ← mulVec_smul,
@@ -234,7 +235,7 @@ lemma Space.omega_name g f : let u := V.ω g (V.name S (boxIndicator n S <| g.2 
 /-- Let S be disjoint from its conjugate and Ψ Schwartz–Bruhat on S. For a finite unitary g
 supported on S ∪ SBar, ω(g)(Ψ⊗f) = υ(det g_S)⁻¹ |det g_S|^(−1/2) Ψ(g⁻¹·)⊗f. -/
 lemma Space.ω_name_on {g} (hg : g ∈ Gf.supportedOn n S) f : V.ω g (V.name S Ψ f) = starRingEnd ℂ
-    (chiAdelic (detOn S g.1)) • V.name S (Ψ <| ↑g⁻¹ *ᵥ ·) f :=
+    (chiAdelic (detOn S g.val)) • V.name S (Ψ <| ↑g⁻¹ *ᵥ ·) f :=
   (V.omega_name hS (Ψ := Ψ) g f).rec fun h _ ↦ by
   obtain _ := finMultiplier_ne_zero g,
     V.eq_zero_of_dataInner_self (by rw [← dataInner_projOn, map_sub _ _ ((_ : ℂ) • _), ←

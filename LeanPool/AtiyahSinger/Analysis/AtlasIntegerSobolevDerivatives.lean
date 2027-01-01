@@ -45,6 +45,60 @@ private theorem sq_norm_schwartz_toLp_two {dimension rank : ℕ}
   rw [← Real.sqrt_eq_rpow]
   exact Real.sq_sqrt (integral_nonneg (fun z ↦ sq_nonneg ‖v z‖))
 
+-- Finite ordered coordinate evaluations determine each multilinear derivative.
+private theorem exists_multilinear_coordinate_norm_bounds (n r j : ℕ) :
+    ∃ d D : ℝ, 0 < d ∧ 0 < D ∧
+    ∀ F : ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ EuclideanSpace ℝ (Fin n))
+        (EuclideanSpace ℂ (Fin r)),
+      d * ‖F‖ ^ 2 ≤ ∑ p : Fin j → Fin n,
+        ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2 ∧
+      (∑ p : Fin j → Fin n,
+        ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2) ≤ D * ‖F‖ ^ 2 := by
+  let V := ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ EuclideanSpace ℝ (Fin n))
+    (EuclideanSpace ℂ (Fin r))
+  let W := PiLp 2 (fun _ : Fin j → Fin n ↦ EuclideanSpace ℂ (Fin r))
+  let T : V →ₗ[ℝ] W := {
+    toFun := fun F ↦ WithLp.toLp 2
+      (fun p ↦ F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)))
+    map_add' := fun _ _ ↦ rfl
+    map_smul' := fun _ _ ↦ rfl }
+  have hT : Function.Injective T := by
+    intro F G hFG
+    apply ContinuousMultilinearMap.toMultilinearMap_injective
+    apply Module.Basis.ext_multilinear
+      (fun _ : Fin j ↦ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    intro p
+    have h := congrArg (fun t : W ↦ t p) hFG
+    change F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) =
+      G (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) at h
+    simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply,
+      ContinuousMultilinearMap.coe_coe] using h
+  let : FiniteDimensional ℝ V := Module.Finite.of_injective T hT
+  let Tc : V →L[ℝ] W := T.toContinuousLinearMap
+  obtain ⟨B, hB, hb⟩ := T.injective_iff_antilipschitz.mp hT
+  let d : ℝ := (B : ℝ)⁻¹ ^ 2
+  let D : ℝ := (max ‖Tc‖ 1) ^ 2
+  have hBpos : 0 < (B : ℝ) := hB
+  have hDpos : 0 < max ‖Tc‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+  refine ⟨d, D, sq_pos_of_pos (inv_pos.mpr hBpos), sq_pos_of_pos hDpos, ?_⟩
+  intro F
+  have hnorm : ‖T F‖ ^ 2 = ∑ p : Fin j → Fin n,
+      ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2 :=
+    PiLp.norm_sq_eq_of_L2 _ (T F)
+  have hlo : ‖F‖ ≤ (B : ℝ) * ‖T F‖ := by
+    simpa only [map_zero, dist_zero_right] using hb.le_mul_dist F 0
+  have hlo' : (B : ℝ)⁻¹ * ‖F‖ ≤ ‖T F‖ := by
+    exact (inv_mul_le_iff₀ hBpos).mpr hlo
+  have hup : ‖T F‖ ≤ max ‖Tc‖ 1 * ‖F‖ :=
+    (Tc.le_opNorm F).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg F))
+  rw [← hnorm]
+  constructor
+  · dsimp only [d]
+    simpa only [mul_pow] using
+      pow_le_pow_left₀ (mul_nonneg (inv_nonneg.mpr hBpos.le) (norm_nonneg F)) hlo' 2
+  · dsimp only [D]
+    simpa only [mul_pow] using pow_le_pow_left₀ (norm_nonneg (T F)) hup 2
+
 omit [T2Space M] [SecondCountableTopology M] in
 /-- The original Fourier norm is equivalent to the full Fréchet derivative norms of its own cutoffs.
 The constants are uniform over sections and over the finite family of local ranks. -/
@@ -123,62 +177,10 @@ theorem exists_norm_smoothToSobolev_sq_derivatives_comparison
     · rw [Finset.mul_sum]
       exact Finset.sum_le_sum (fun a _ ↦ (hlocal a u).2.trans
         (mul_le_mul_of_nonneg_right (hC_le a) (hQ a u)))
-  -- Finite ordered coordinate evaluations determine each multilinear derivative.
-  have hjet (r j : ℕ) : ∃ d D : ℝ, 0 < d ∧ 0 < D ∧
-      ∀ F : ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ EuclideanSpace ℝ (Fin n))
-          (EuclideanSpace ℂ (Fin r)),
-        d * ‖F‖ ^ 2 ≤ ∑ p : Fin j → Fin n,
-          ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2 ∧
-        (∑ p : Fin j → Fin n,
-          ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2) ≤ D * ‖F‖ ^ 2 := by
-    let V := ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ EuclideanSpace ℝ (Fin n))
-      (EuclideanSpace ℂ (Fin r))
-    let W := PiLp 2 (fun _ : Fin j → Fin n ↦ EuclideanSpace ℂ (Fin r))
-    let T : V →ₗ[ℝ] W := {
-      toFun := fun F ↦ WithLp.toLp 2
-        (fun p ↦ F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)))
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
-    have hT : Function.Injective T := by
-      intro F G hFG
-      apply ContinuousMultilinearMap.toMultilinearMap_injective
-      apply Module.Basis.ext_multilinear
-        (fun _ : Fin j ↦ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
-      intro p
-      have h := congrArg (fun t : W ↦ t p) hFG
-      change F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) =
-        G (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) at h
-      simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply,
-        ContinuousMultilinearMap.coe_coe] using h
-    let : FiniteDimensional ℝ V := Module.Finite.of_injective T hT
-    let Tc : V →L[ℝ] W := T.toContinuousLinearMap
-    obtain ⟨B, hB, hb⟩ := T.injective_iff_antilipschitz.mp hT
-    let d : ℝ := (B : ℝ)⁻¹ ^ 2
-    let D : ℝ := (max ‖Tc‖ 1) ^ 2
-    have hBpos : 0 < (B : ℝ) := hB
-    have hDpos : 0 < max ‖Tc‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
-    refine ⟨d, D, sq_pos_of_pos (inv_pos.mpr hBpos), sq_pos_of_pos hDpos, ?_⟩
-    intro F
-    have hnorm : ‖T F‖ ^ 2 = ∑ p : Fin j → Fin n,
-        ‖F (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2 :=
-      PiLp.norm_sq_eq_of_L2 _ (T F)
-    have hlo : ‖F‖ ≤ (B : ℝ) * ‖T F‖ := by
-      simpa only [map_zero, dist_zero_right] using hb.le_mul_dist F 0
-    have hlo' : (B : ℝ)⁻¹ * ‖F‖ ≤ ‖T F‖ := by
-      exact (inv_mul_le_iff₀ hBpos).mpr hlo
-    have hup : ‖T F‖ ≤ max ‖Tc‖ 1 * ‖F‖ :=
-      (Tc.le_opNorm F).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg F))
-    rw [← hnorm]
-    constructor
-    · dsimp only [d]
-      simpa only [mul_pow] using
-        pow_le_pow_left₀ (mul_nonneg (inv_nonneg.mpr hBpos.le) (norm_nonneg F)) hlo' 2
-    · dsimp only [D]
-      simpa only [mul_pow] using pow_le_pow_left₀ (norm_nonneg (T F)) hup 2
   obtain ⟨c, C, hc, hC, hFourier⟩ := hFourier
   let I := Fin L.size × Fin (k + 1)
   choose d D hd hD hjet using
-    (fun t : I ↦ hjet (A.rank (L.frameIndex t.1)) t.2.val)
+    (fun t : I ↦ exists_multilinear_coordinate_norm_bounds n (A.rank (L.frameIndex t.1)) t.2.val)
   let d₀ : ℝ := ∏ t : I, min 1 (d t)
   let D₀ : ℝ := 1 + ∑ t : I, D t
   have hd₀ : 0 < d₀ := Finset.prod_pos (fun t _ ↦ lt_min zero_lt_one (hd t))
@@ -219,7 +221,7 @@ theorem exists_norm_smoothToSobolev_sq_derivatives_comparison
         ‖iteratedFDeriv ℝ j.val (L.localizedFunction a u) z
           (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ))‖ ^ 2) := by
     have hi := ((LineDeriv.iteratedLineDerivOp
-      (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) (L.localize a u)).memLp 2
+      (fun b ↦ EuclideanSpace.single (p b) (1 : ℝ)) (L.localize a u)).memLp 2 (by norm_num)
         (volume : Measure (EuclideanSpace ℝ (Fin n))))
       |>.integrable_norm_pow (show (2 : ℕ) ≠ 0 by decide)
     have hfun : ⇑(L.localize a u) = L.localizedFunction a u := rfl

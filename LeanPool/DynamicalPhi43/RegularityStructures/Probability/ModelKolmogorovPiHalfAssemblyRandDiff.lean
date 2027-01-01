@@ -70,7 +70,7 @@ theorem lintegral_piHalfCellDiffRand_pow_le (𝒯 : RegularityStructure ι) (Dπ
             piHalfScale j ^ ((𝒯.deg k + κ) / 4)) := by ring
         _ = _ := by rw [this]
     rw [hexp]
-    refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+    refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (hKfk k) hm0) hC) (Real.rpow_nonneg hs.le _)
   have hMink := lintegral_sum_pow_le_card_mul (P := P) F g q hq (B := B) (fun k _ => hgm k) hterm

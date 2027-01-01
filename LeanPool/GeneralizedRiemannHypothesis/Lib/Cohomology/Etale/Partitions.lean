@@ -93,14 +93,14 @@ lemma trans (h : IsCohomDense F V) (k : IsCohomDense F (U.preimage V.ι)) : IsCo
 /-- If the subfunctor U of Y is dense for F and V is a subfunctor of Y containing U, then V is
 dense for F. -/
 lemma mono (h : IsCohomDense F U) (hU : U ≤ V) : IsCohomDense F V :=
-  h.trans (of_top_le (fun _ ↦ hU · ·.2))
+  h.trans (of_top_le (fun _ ↦ hU · ·.property))
 
 lemma of_preimage_le (h : IsCohomDense F U) p {W} : U.preimage p ≤ W → @IsCohomDense C _ E F W :=
   (h.preimage p).mono
 
 /-- If the subfunctors U and V of Y are both dense for F, then so is their intersection U ∩ V. -/
 lemma inf (h : IsCohomDense F U) (k : IsCohomDense F V) : IsCohomDense F (U ⊓ V) :=
-  h.trans (k.of_preimage_le _ fun _ ↦ (⟨·.2, ·⟩))
+  h.trans (k.of_preimage_le _ fun _ ↦ (⟨·.property, ·⟩))
 
 end IsCohomDense
 
@@ -123,14 +123,15 @@ variable {C : _} [Category C] {Y : _} {ι} {F : _} {A} (hF : @HasPartitions C _ 
 bijective for every n. -/
 lemma H.push_bijective_of_points {G} β (h : ∀ A, Y A → Bijective (β A)) n : Bijective (@push C _
     (freeAb Y) F G β n) :=
-  pull_id_eq_push β ▸ freeAb.3 Y ▸ HasUnivPoints.isBijective (⟨·, ·, 𝟙 _, by aesop⟩) n
+  pull_id_eq_push β ▸ freeAb.map_id Y ▸ HasUnivPoints.isBijective (⟨·, ·, 𝟙 _, by aesop⟩) n
 
 /-- Let U be a subfunctor of Hom(X,−) and z: X → L a member of U. If every member of U factors
 uniquely through z, then z represents U: the map Hom(L,D) → U(D) is bijective for every D. -/
 lemma pointMap_bijective_of_existsUnique {L} (U : Subfunctor (reprBy A)) (z : U.toFunctor L) (h :
   ∀ D y, .up y ∈
-  U D → ∃! a, z.1.1 ≫ a = y) : AllBijective (pointMap z ·) := fun D ↦ .of_existsUnique _
-  ((Equiv.ulift.existsUnique_congr fun _ ↦ Subtype.ext_iff.trans ULift.ext_iff).2 <| h D _ ·.2)
+  U D → ∃! a, z.val.down ≫ a = y) : AllBijective (pointMap z ·) := fun D ↦ .of_existsUnique _
+  ((Equiv.ulift.existsUnique_congr fun _ ↦ Subtype.ext_iff.trans ULift.ext_iff).2 <| h D _
+      ·.property)
 
 /-- Let f: E → B be a map to a commutative ring with `IsComparableRing` f, and g an element
 outside a maximal ideal m of B. Then some idempotent e of E has f(e) ∉ m and g ∣ f(e). -/
@@ -143,7 +144,7 @@ lemma exists_idempotent_dvd_of_notMem {E B} [Mul E] [CommRing B] {f : E → B} (
 /-- For a functor ι from C to commutative rings and e in ι(A), the subfunctor of h_A of
 morphisms f: A → B with ι(f)(e) = 0. -/
 abbrev elemKillingMaps : Subfunctor (reprBy A) :=
-  ⟨fun _ ↦ {f | ι.map f.1 e = 0}, by delta reprBy reprFunctor; simp_all⟩
+  ⟨fun _ ↦ {f | ι.map f.down e = 0}, by delta reprBy reprFunctor; simp_all⟩
 
 include hF
 
@@ -151,7 +152,7 @@ include hF
 is non-empty, then H^n(Y,F) = 0 for all n. -/
 lemma HasPartitions.eq_zero_of_zero_ring (h : ∀ B, Y B → (0 : ι B) = 1) n (x : H (freeAb Y) F n) :
   x = 0 := (push_bijective_of_points 0 (fun B y
-  ↦ @bijective_of_subsingleton _ ⟨by simpa [h B y] using hF.2 (𝟙 B) (𝟙 B)⟩ _) n).1
+  ↦ @bijective_of_subsingleton _ ⟨by simpa [h B y] using hF.bijective_prod (𝟙 B) (𝟙 B)⟩ _) n).1
   (by simp [H.push])
 
 /-- Let F satisfy `HasPartitions` for the rings ι(A). For an idempotent e of ι(A), the maps
@@ -169,15 +170,17 @@ lemma HasPartitions.isCohomDense_partition (he : IsIdempotentElem e) :
     erw [ι.map_comp_apply]
   by_cases e = 1 ∨ e = 0
   · exact (of_top_le (by aesop)).isCohomEquiv
-  obtain ⟨⟨_, π, a, c, s, i⟩, _, ρ, b, d, t, j⟩ := hF.1 _ _ he (by tauto), hF.1 _ _ he.one_sub (by
+  obtain ⟨⟨_, π, a, c, s, i⟩, _, ρ, b, d, t, j⟩ := hF.exists_quotient _ _ he (by
+      tauto), hF.exists_quotient _ _ he.one_sub (by
     grind); cases projective_and_eval_bijective F _
     (pointMap_bijective_of_existsUnique (elemKillingMaps _) ⟨_, a⟩ c)
   cases projective_and_eval_bijective F _ (pointMap_bijective_of_existsUnique (elemKillingMaps _)
     ⟨_, b⟩ d); exact (isBijective_reprBy_iff.2 ⟨.of_comp_left (f := fun w ↦
-    (w _ (.of ⟨_, .inl a⟩), w _ (.of ⟨_, .inr b⟩))) (by convert hF.2 π ρ ⟨fun x y
+    (w _ (.of ⟨_, .inl a⟩), w _ (.of ⟨_, .inr b⟩))) (by convert hF.bijective_prod π ρ ⟨fun x y
     _ ↦ by rcases @i (x - y), @j (x - y); grind [he.eq, mem_span_singleton', mem_ker], (s.prodMap
     t).forall.2 fun (x, y) ↦ ⟨x + e * (y - x), by grind⟩⟩ <;> apply homOfValue_app) fun _ _ _ ↦
-    mayer_vietoris_shortExact.2.3.1 _ _ (by apply biprod.hom_ext' <;> apply Bijective.injective ‹_›
+    mayer_vietoris_shortExact.2.epi_g.left_cancellation _ _ (by
+        apply biprod.hom_ext' <;> apply Bijective.injective ‹_›
     <;> simp only [biprod.inl_desc_assoc, biprod.inr_desc_assoc, NatTrans.comp_app,
       AddCommGrpCat.hom_comp, toFunctor_obj, yoneda_obj_obj, Set.mem_ofPred_eq,
       AddMonoidHom.coe_comp] <;> injections), fun _ ↦
@@ -195,8 +198,9 @@ lemma HasPartitions.hasZariskiDescent {κ} (η : ι ⟶ κ) (z : ∀ A x, η A x
   fun g ⟨N, h⟩ ↦ (exists_idempotent_dvd_of_notMem (c _) l N).elim fun e ⟨k, i, d⟩ ↦
   k (o ((hF.isCohomDense_partition e i).mono fun B f ↦
   .imp (by simpa using congrArg (η B) ·) fun k ↦ h _ _ (isUnit_of_dvd_unit (map_dvd _ d) (by simp
-  [← η.naturality_apply, ← (sub_mem_ker_iff _).1 k])))))) fun B f ↦ f.2.elim (fun k
-  n ↦ have s D (x : reprBy B D) := (z D 1 (by simpa using (elemKillingMaps 1).2 x.1 k)).symm; by
+  [← η.naturality_apply, ← (sub_mem_ker_iff _).1 k])))))) fun B f ↦ f.property.elim (fun k
+  n ↦ have s D (x : reprBy B D) := (z D 1 (by
+  simpa using (elemKillingMaps 1).map x.down k)).symm; by
     simp [hF.eq_zero_of_zero_ring s, hF.eq_zero_of_zero_ring
       (s · ∘ Subfunctor.ι _ _)]) (isCohomEquiv <| of_top_le fun _ _ _ ↦ Subfunctor.map _ _ ·))
 

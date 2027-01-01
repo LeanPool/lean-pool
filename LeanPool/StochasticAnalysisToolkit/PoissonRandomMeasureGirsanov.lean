@@ -6,9 +6,8 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
-public import TauCeti.Probability.PointProcess.Poisson.Construction
+public import LeanPool.StochasticAnalysisToolkit.PoissonLaw
 public import TauCeti.MeasureTheory.Measure.PiWithDensity
-public import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
 
 /-!
 # Girsanov theorem for Poisson random measures of finite intensity
@@ -24,7 +23,9 @@ On `[0, ∞)` the two laws are mutually singular for any constant `φ ≠ 1`, so
 is needed.
 
 The proof uses Tau Ceti's sampling representation (`Measure.finitePoissonLawOf`): a Poisson
-number of independent points with law `Λ / Λ(X)`. Conditionally on `n` points, the change of
+number of independent points with law `Λ / Λ(X)`. The shared lemma
+`Measure.poissonLaw_eq_finitePoissonLawOf` identifies this sampling law with `Λ.poissonLaw`.
+Conditionally on `n` points, the change of
 intensity is a product density on `Xⁿ` (Tau Ceti's `pi_withDensity`), and the Poisson weights
 match: `(a/b)ⁿ · e^{-b} bⁿ/n! = e^{a-b} · e^{-a} aⁿ/n!`.
 
@@ -33,8 +34,6 @@ match: `(a/b)ⁿ · e^{-b} bⁿ/n! = e^{a-b} · e^{-a} aⁿ/n!`.
 * `MeasureTheory.Measure.lintegral_finitePoissonLawOf_withDensity`,
   `MeasureTheory.Measure.finitePoissonLawOf_withDensity_eq`: the change of intensity for the
   sampling law, for integrals and as measures.
-* `MeasureTheory.Measure.poissonLaw_eq_finitePoissonLawOf`: for a finite intensity, Tau Ceti's
-  two constructions of the Poisson law agree.
 * `MeasureTheory.Measure.poissonLaw_withDensity_eq`: the Girsanov density.
 * `MeasureTheory.Measure.poissonLaw_withDensity_equiv`: mutual absolute continuity.
 * `MeasureTheory.Measure.poissonLaw_withDensity_Icc_eq`: the Poisson process on `[0, T]`.
@@ -229,16 +228,6 @@ theorem finitePoissonLawOf_withDensity_eq (Λ : Measure X) [IsFiniteMeasure Λ]
     ← lintegral_indicator hs]
   refine lintegral_congr fun ξ => ?_
   by_cases h : ξ ∈ s <;> simp [h]
-
-/-- For a finite intensity, the countable sampling construction `poissonLaw` is the single-piece
-sampling law `finitePoissonLawOf`: both are the law of a Poisson random measure. -/
-theorem poissonLaw_eq_finitePoissonLawOf (Λ : Measure X) [IsFiniteMeasure Λ] :
-    Λ.poissonLaw = Λ.finitePoissonLawOf := by
-  have h : IsPoissonRandomMeasure Λ.finitePoissonLawOf id Λ :=
-    isPoissonRandomMeasure_of_laplaceFunctional measurable_id
-      fun _ hf => laplaceFunctional_finitePoissonLawOf Λ hf
-  have := h.hasLaw_poissonLaw.map_eq
-  rwa [Measure.map_id, eq_comm] at this
 
 /-- The Girsanov density of the Poisson random measure with intensity `φ • Λ` against the one
 with intensity `Λ`: `exp (Λ(X) - (φΛ)(X)) · ∏_{x ∈ ξ} φ x`. -/

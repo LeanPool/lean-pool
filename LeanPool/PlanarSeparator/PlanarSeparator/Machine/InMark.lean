@@ -112,7 +112,7 @@ theorem inLoop_exec (hm1 : 1 ≤ m) (hW : memTop n m + 10 ≤ W) (quF pdF AF : �
           c₁.nreg 75 = quF i ∧ c₁.nreg 77 = AF (pdF (quF i)) / 3 ∧
           c₁.nreg 78 = c'.nmem (12 * m + AF (pdF (quF i)) / 3) ∧ c₁.nmem = c'.nmem ∧
           R c' c₁ ∧ k₁ = 8 := by
-        exec_block
+        exec_known_block
         all_goals try (config_simp; (try simp only [r1, r2, r3, g103]); omega)
         rw [r1] at *
         rw [r2] at *
@@ -155,7 +155,7 @@ theorem inLoop_exec (hm1 : 1 ≤ m) (hW : memTop n m + 10 ≤ W) (quF pdF AF : �
           rw [hr₂ 74 (by omega)]; exact (show c₁.nreg 74 = i by
             have := e₁.nreg_of_wr (r := 74) (by decide); rw [this, h74])
         have g75 : c₂.nreg 75 = quF i := by rw [hr₂ 75 (by omega), h75]
-        exec_block
+        exec_known_block
         all_goals try (config_simp; omega)
         exact ⟨by config_simp; omega, by config_simp; rw [g111', g75, hm₂, hm₁],
           fun r h1 h2 h3 h4 h5 h6 => by

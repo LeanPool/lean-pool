@@ -87,7 +87,7 @@ is nonnegative. -/
 theorem goodEventAmplitude_nonneg (M : ABKModel d) (s : {s : ℝ // 0 < s}) {ep : ℝ}
     (hep : 0 ≤ ep) :
     (0 : ℝ) ≤ (s : ℝ) * ep * Real.sqrt (Disorder.cstar M) * (Real.sqrt M.gamma)⁻¹ :=
-  mul_nonneg (mul_nonneg (mul_nonneg s.2.le hep) (Real.sqrt_nonneg _))
+  mul_nonneg (mul_nonneg (mul_nonneg s.property.le hep) (Real.sqrt_nonneg _))
     (inv_nonneg.2 (Real.sqrt_nonneg _))
 
 /-- The square of the `𝒢₁` amplitude, in the form the third and fourth

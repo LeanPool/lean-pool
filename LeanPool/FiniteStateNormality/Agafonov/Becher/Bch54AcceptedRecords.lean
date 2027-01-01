@@ -49,7 +49,7 @@ abbrev PrefixRecord (b q m N : ℕ) :=
 
 /-- Encode a bounded output word without losing its length. -/
 def encodeShortOutput {b N : ℕ} (w : ShortOutput b N) : ShortWords b N :=
-  ⟨⟨w.1.length, w.2⟩, fun i => w.1.get i⟩
+  ⟨⟨w.val.length, w.property⟩, fun i => w.val.get i⟩
 
 /-- Decode the finite-vector representation of an output word. -/
 def decodeShortOutput {b N : ℕ} (w : ShortWords b N) : List (Fin b) :=
@@ -58,7 +58,7 @@ def decodeShortOutput {b N : ℕ} (w : ShortWords b N) : List (Fin b) :=
 /-- Encoding and decoding preserve every finite output word. -/
 @[simp] theorem decodeShortOutput_encodeShortOutput {b N : ℕ}
     (w : ShortOutput b N) :
-    decodeShortOutput (encodeShortOutput w) = w.1 := by
+    decodeShortOutput (encodeShortOutput w) = w.val := by
   simp [decodeShortOutput, encodeShortOutput]
 
 /-- The finite-vector encoding is injective on bounded output words. -/

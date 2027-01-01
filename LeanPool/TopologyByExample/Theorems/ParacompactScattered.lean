@@ -59,8 +59,8 @@ theorem exists_isClopen_separator_of_locallyFinite_closed_cover {ι : Type*}
     let Ai : Set X := A ∪ ⋃ (j : ι) (h : r j i), (rec j h).1
     let Bi : Set X := B ∪ ⋃ (j : ι) (h : r j i), (rec j h).2
     if h : IsClosed Ai ∧ IsClosed Bi ∧ Disjoint Ai Bi then
-      let hsep := hFu i (h.1.preimage continuous_subtype_val)
-        (h.2.1.preimage continuous_subtype_val)
+      let hsep := hFu i (h.1.preimage continuous_subtypeVal)
+        (h.2.1.preimage continuous_subtypeVal)
         (h.2.2.preimage Subtype.val)
       (Subtype.val '' hsep.choose, Subtype.val '' (hsep.choose)ᶜ)
     else
@@ -129,8 +129,8 @@ theorem exists_isClopen_separator_of_locallyFinite_closed_cover {ι : Type*}
       split_ifs with hcond'
       swap
       · exact (hcond' hcond).elim
-      set hsep := hFu i (hcond'.1.preimage continuous_subtype_val)
-        (hcond'.2.1.preimage continuous_subtype_val) (hcond'.2.2.preimage Subtype.val)
+      set hsep := hFu i (hcond'.1.preimage continuous_subtypeVal)
+        (hcond'.2.1.preimage continuous_subtypeVal) (hcond'.2.2.preimage Subtype.val)
       set U : Set (F i) := hsep.choose
       have hUclop : IsClopen U := hsep.choose_spec.1
       have hAU : Subtype.val ⁻¹' Ai ⊆ U := hsep.choose_spec.2.1
@@ -203,7 +203,7 @@ private theorem isUltranormal_closed_subset_loc [ParacompactSpace X] {C : Set X}
     fun x ↦ hCO x.val x.property
   choose U hUo hxU hUu using hcov_pt
   obtain ⟨ι, W, hWo, hWcov, hWf, hWU⟩ := ParacompactSpace.locallyFinite_refinement C
-    (fun x : C ↦ Subtype.val ⁻¹' U x) (fun x ↦ (hUo x).preimage continuous_subtype_val)
+    (fun x : C ↦ Subtype.val ⁻¹' U x) (fun x ↦ (hUo x).preimage continuous_subtypeVal)
     (eq_univ_of_forall fun x ↦ mem_iUnion.mpr ⟨x, hxU x⟩)
   intro A B hA hB hAB
   refine exists_isClopen_separator_of_locallyFinite_closed_cover
@@ -212,7 +212,7 @@ private theorem isUltranormal_closed_subset_loc [ParacompactSpace X] {C : Set X}
   intro i A' B'
   obtain ⟨x, hWx⟩ := hWU i
   have hsub : Subtype.val '' closure (W i) ⊆ closure (U x) := by
-    refine (image_closure_subset_closure_image continuous_subtype_val).trans (closure_mono ?_)
+    refine (image_closure_subset_closure_image continuous_subtypeVal).trans (closure_mono ?_)
     rintro _ ⟨y, hy, rfl⟩
     exact hWx hy
   let e : closure (W i) → closure (U x) := fun y ↦ ⟨y.val.val, hsub ⟨y.val, y.property, rfl⟩⟩
@@ -221,8 +221,8 @@ private theorem isUltranormal_closed_subset_loc [ParacompactSpace X] {C : Set X}
   have hcomp : IsInducing ((Subtype.val : C → X) ∘ (Subtype.val : closure (W i) → C)) :=
     Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
   have he_ind : IsInducing e :=
-    Topology.IsInducing.of_comp ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
-      continuous_subtype_val hcomp
+    Topology.IsInducing.of_comp ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _)
+      continuous_subtypeVal hcomp
   have he_range : IsClosed (range e) := by
     have hclX : IsClosed (Subtype.val '' closure (W i) : Set X) :=
       hC.isClosedEmbedding_subtypeVal.isClosedMap _ isClosed_closure
@@ -235,7 +235,7 @@ private theorem isUltranormal_closed_subset_loc [ParacompactSpace X] {C : Set X}
       · rintro ⟨y, hy, rfl⟩
         exact ⟨⟨y, hy⟩, rfl⟩
     rw [hreq]
-    exact hclX.preimage continuous_subtype_val
+    exact hclX.preimage continuous_subtypeVal
   exact isUltranormal_of_isClosedEmbedding ⟨⟨he_ind, he_inj⟩, he_range⟩ (hUu x)
 
 /-- **Telgársky's theorem (clopen separation form).** In every paracompact Hausdorff scattered
@@ -256,7 +256,7 @@ theorem exists_isClopen_separator_of_paracompactSpace_of_t2Space_of_scatteredSpa
   have hKempty : K = ∅ := by
     by_contra hKne
     obtain ⟨p, hpK, W, hWnhds, hWK⟩ :=
-      scatteredSpace_iff_exists_isolated.mp ‹_› K (Set.nonempty_iff_ne_empty.mpr hKne)
+      scatteredSpace_iff_exists_isolated.mp ‹_› K (Set.ne_empty_iff_nonempty.mp hKne)
     obtain ⟨t, ht, htc, htW⟩ := exists_mem_nhds_isClosed_subset hWnhds
     let G : Set X := interior t
     have hGo : IsOpen G := isOpen_interior
@@ -292,8 +292,8 @@ theorem exists_isClopen_separator_of_paracompactSpace_of_t2Space_of_scatteredSpa
         have hB2_cl : IsClosed B2 := hBs_cl.union (isClosed_closure.inter isClosed_closure)
         have hAB2 : Disjoint As B2 := disjoint_union_right.mpr
           ⟨hAsBs, hHA_disj.mono_right inter_subset_right⟩
-        obtain ⟨U₀, hU₀clop, hAU₀, hU₀B⟩ := hCu (hAs_cl.preimage continuous_subtype_val)
-          (hB2_cl.preimage continuous_subtype_val) (hAB2.preimage Subtype.val)
+        obtain ⟨U₀, hU₀clop, hAU₀, hU₀B⟩ := hCu (hAs_cl.preimage continuous_subtypeVal)
+          (hB2_cl.preimage continuous_subtypeVal) (hAB2.preimage Subtype.val)
         let U' : Set X := Subtype.val '' U₀
         have hU'_cl : IsClosed U' := hCc.isClosedEmbedding_subtypeVal.isClosedMap _ hU₀clop.isClosed
         have hcompl_eq : closure G \ U' = (Subtype.val '' U₀ᶜ) ∪ (closure G ∩ closure H) := by
@@ -318,9 +318,9 @@ theorem exists_isClopen_separator_of_paracompactSpace_of_t2Space_of_scatteredSpa
         have hU_compl : Uᶜ = Subtype.val ⁻¹' (closure G \ U') := by
           ext ⟨z, hzG⟩
           simp [U]
-        refine ⟨U, ⟨hU'_cl.preimage continuous_subtype_val, isClosed_compl_iff.mp ?_⟩, ?_, ?_⟩
+        refine ⟨U, ⟨hU'_cl.preimage continuous_subtypeVal, isClosed_compl_iff.mp ?_⟩, ?_, ?_⟩
         · rw [hU_compl]
-          exact hcompl_cl.preimage continuous_subtype_val
+          exact hcompl_cl.preimage continuous_subtypeVal
         · intro a ha
           have haA : (a : X) ∈ As := ⟨a, ha, rfl⟩
           have haH : (a : X) ∉ H := fun h ↦ disjoint_left.mp hHA_disj haA (subset_closure h)

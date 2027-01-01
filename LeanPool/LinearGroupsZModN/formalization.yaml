@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The orders of GL(n) and SL(n) over finite commutative rings and strong approximation for SL(n, Z)
+  description: For a finite commutative ring R, with q_m the order of R/m for a maximal ideal m, this
+    project proves that GL(n, R) has order |R|^(n^2) prod_m prod_{i=1}^n (1 - q_m^-i), that for
+    positive n SL(n, R) has order |R|^(n^2 - 1) prod_m prod_{i=2}^n (1 - q_m^-i), and that R^n has
+    |R|^n prod_m (1 - q_m^-n) unimodular vectors, with products over all maximal ideals.
+    The finite-ring counts extend the finite-field formulas in Mathlib and the modular-integer counts
+    in the existing LinearGroupsZModN project. They also give the kernel index of reduction to a
+    finite quotient in positive rank. The project provides special-linear and column lifting over
+    semilocal targets as supporting results. Diamond and Shurman, Section 1.2, Exercises 1.2.2(b)
+    and 1.2.3(b), give background for rank-two integer reduction and its congruence index.
+    For positive modulus N, the project also computes the orders of GL(n, Z/N) and, for positive n,
+    SL(n, Z/N). The rank-two kernel index is N^3 prod_{p | N} (1 - p^-2), and Jordan's totient counts
+    the unimodular vectors of (Z/N)^n.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20G40
+  - 11F06
+  - 20H05
+  - 11A25
+sources:
+- title: LinearGroupsZModN Lean formalization
+  id: https://github.com/mycaule/lean-pool/tree/f78082ba099dbf7406c7359baecf06fb01c6d655/LeanPool/LinearGroupsZModN
+  authors: [Michel Hua]
+  type: software
+  relationship: other
+  license: Apache-2.0
+  note: The Lean source for the finite-ring counting extension.
+- title: F. Diamond and J. Shurman, A first course in modular forms, Graduate Texts in Mathematics
+    228, Springer (2005)
+  id: https://doi.org/10.1007/978-0-387-27226-9
+  relationship: background
+  note: Exercise 1.2.2(b) states surjectivity of SL(2, Z) -> SL(2, Z/N), and Exercise
+    1.2.3(b) gives the index N^3 prod (1 - p^-2) of Gamma(N). The finite-ring counts and semilocal
+    lifts extend beyond these rank-two exercises.
+- title: Lean Pool semilocal stable range theorem
+  id: https://github.com/LeanPool/lean-pool/blob/3c254e8282608aabdea09693701a6affdce2f8f0/LeanPool/CommutativeAlgebraToolkit/SemilocalStableRange.lean#L27-L32
+  type: software
+  relationship: adapts
+  license: Apache-2.0
+  note: The lifting proof applies IsCoprime.exists_isUnit_add_mul to the target ring, which has finitely
+    many maximal ideals.
+- title: Tau Ceti elementary action on unimodular rows
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Stability/Surjective.lean
+  type: software
+  relationship: adapts
+  license: Apache-2.0
+  note: The pinned row action and lifting of elementary matrices supply column reduction for this project.
+- title: Tau Ceti special-linear lifting over rings of stable range one
+  id: https://github.com/TauCetiProject/TauCeti/blob/406f1067fe6a1ecb54f5886a75d557334c8d8d33/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Stability/SpecialLinear.lean
+  type: software
+  relationship: background
+  license: Apache-2.0
+  note: This development beyond the dependency pin proves the general special-linear lifting theorem.
+- title: Tau Ceti lifting of unimodular rows
+  id: https://github.com/TauCetiProject/TauCeti/blob/96b270e5462e0a670a39923e49c8ee75468a6d00/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Stability/Surjective.lean
+  type: software
+  relationship: background
+  license: Apache-2.0
+  note: This development beyond the dependency pin proves a row-lifting result for the elementary subgroup.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_finite
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_finite
+  - declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_finite
+  - declaration: LeanPool.LinearGroupsZModN.index_ker_map_eq
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_prime_pow
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_mul
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod_mul
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_zmod
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_two_zmod
+  - declaration: LeanPool.LinearGroupsZModN.map_intCast_surjective
+  - declaration: LeanPool.LinearGroupsZModN.index_principalCongruenceSubgroup_eq
+  - declaration: LeanPool.LinearGroupsZModN.index_Gamma_eq
+  - declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_zmod
+  - declaration: LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

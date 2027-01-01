@@ -22,7 +22,7 @@ external field (`inl i`) has the open-line flavour, and the field of vertex `t` 
 def fermionFlavor {F : Type} (Φ : Flavors F) {nf N : ℕ} {κ : Fin N → Wick.VertexKind}
     (φ : Flavoring Φ κ) : Fin nf ⊕ Wick.FermionVertex κ → F
   | .inl _ => Φ.openLine
-  | .inr t => φ.1 t
+  | .inr t => φ.val t
 
 end QED.Lepton
 

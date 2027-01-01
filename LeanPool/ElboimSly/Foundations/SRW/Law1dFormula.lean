@@ -119,7 +119,7 @@ theorem IsSRW.real_eval_eq {Y : Ω → PathSpace 1} (hY : IsSRW P Y) (t : ℝ≥
     filter_upwards [walk_ae_eq hN' t] with ω hω
     exact Iff.of_eq (congrArg (· = k) (hω 0))
   rw [Measure.real, h1, measure_congr h2, ← Measure.real]
-  exact real_coordY_eq hN' t.2 0 k
+  exact real_coordY_eq hN' t.val_nonneg 0 k
 
 /-- One-dimensional law at a fixed time: the law is symmetric. -/
 theorem IsSRW.real_eval_neg {Y : Ω → PathSpace 1} (hY : IsSRW P Y) (t : ℝ≥0) (k : ℤ) :

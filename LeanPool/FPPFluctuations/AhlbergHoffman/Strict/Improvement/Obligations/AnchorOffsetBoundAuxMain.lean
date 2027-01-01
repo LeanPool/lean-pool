@@ -61,8 +61,8 @@ theorem offset_estimate {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n)
     (hKfin : ∀ᵐ x ∂(worldLaw P π.U Unit), boxDeficit μ n B x.1 ≠ ∞)
     (hcross : ∀ᵐ x ∂(worldLaw P π.U Unit), ∃ kA kB : ℤ,
       crossingVertex π (referenceCopy false) (referenceCopy true) 0 x = some (kA, kB) ∧
-      |(copyWalk π (referenceCopy false) x).1.2 kA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π (referenceCopy true) x).1.2 kB| ≤ 6 * ((g.s : ℝ) / 1000))
+      |(copyWalk π (referenceCopy false) x).val.2 kA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π (referenceCopy true) x).val.2 kB| ≤ 6 * ((g.s : ℝ) / 1000))
     (herror : ∫⁻ x, ENNReal.ofReal |referenceTrip π x -
       (cutPotential π true 0 x - cutPotential π false 0 x)| ∂(worldLaw P π.U Unit) ≤ ENNReal.ofReal
         E) :
@@ -101,26 +101,28 @@ theorem offset_estimate {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n)
       constructor <;> linarith only [hab.1, hab.2, hs]
     have hboxA := reference_box π false hg x hta
     have hboxB := reference_box π true hg x htb
-    have hboxA' : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy false) x).1.2 u →
-        (copyWalk π (referenceCopy false) x).1.2 u ≤ 1 → ∀ i : Fin 2,
+    have hboxA' : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy false) x).val.2 u →
+        (copyWalk π (referenceCopy false) x).val.2 u ≤ 1 → ∀ i : Fin 2,
         |walkPoint (copyWalk π (referenceCopy false) x) u i - (0 : Plane) i| ≤ B * (n : ℝ) := by
       simpa only [hB] using hboxA
-    have hboxB' : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy true) x).1.2 u →
-        (copyWalk π (referenceCopy true) x).1.2 u ≤ 1 → ∀ i : Fin 2,
+    have hboxB' : ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy true) x).val.2 u →
+        (copyWalk π (referenceCopy true) x).val.2 u ≤ 1 → ∀ i : Fin 2,
         |walkPoint (copyWalk π (referenceCopy true) x) u i - (0 : Plane) i| ≤ B * (n : ℝ) := by
       simpa only [hB] using hboxB
-    have hcutA : (copyWalk π (referenceCopy false) x).1.2 (copyCut π (referenceCopy false) x 0) =
+    have hcutA : (copyWalk π (referenceCopy false) x).val.2 (copyCut π (referenceCopy false) x 0) =
       0 :=
       Roads.clock_cutParameter _ _
-    have hcutB : (copyWalk π (referenceCopy true) x).1.2 (copyCut π (referenceCopy true) x 0) = 0 :=
+    have hcutB : (copyWalk π (referenceCopy true) x).val.2 (copyCut π (referenceCopy true) x 0) =
+        0 :=
       Roads.clock_cutParameter _ _
-    have hzeroA : -1 < (copyWalk π (referenceCopy false) x).1.2 (copyCut π (referenceCopy false) x
+    have hzeroA : -1 < (copyWalk π (referenceCopy false) x).val.2 (copyCut π (referenceCopy false) x
       0) ∧
-        (copyWalk π (referenceCopy false) x).1.2 (copyCut π (referenceCopy false) x 0) < 1 :=
+        (copyWalk π (referenceCopy false) x).val.2 (copyCut π (referenceCopy false) x 0) < 1 :=
           by rw [hcutA]; norm_num
-    have hzeroB : -1 < (copyWalk π (referenceCopy true) x).1.2 (copyCut π (referenceCopy true) x 0)
+    have hzeroB : -1 < (copyWalk π (referenceCopy true) x).val.2 (copyCut π
+        (referenceCopy true) x 0)
       ∧
-        (copyWalk π (referenceCopy true) x).1.2 (copyCut π (referenceCopy true) x 0) < 1 :=
+        (copyWalk π (referenceCopy true) x).val.2 (copyCut π (referenceCopy true) x 0) < 1 :=
           by rw [hcutB]; norm_num
     have hlA := leg_majorant π B false x hk hboxA' _ (kA : ℝ) hzeroA (hlevel hkA)
     have hlB := leg_majorant π B true x hk hboxB' (kB : ℝ) _ (hlevel hkB) hzeroB
@@ -211,8 +213,8 @@ theorem main :
     rfl rfl ⟨0, reference_nominal false⟩ ⟨0, reference_nominal true⟩
   have hcross' : ∀ᵐ x ∂(worldLaw P π.U Unit), ∃ kA kB : ℤ,
       crossingVertex π (referenceCopy false) (referenceCopy true) 0 x = some (kA, kB) ∧
-      |(copyWalk π (referenceCopy false) x).1.2 kA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π (referenceCopy true) x).1.2 kB| ≤ 6 * ((g.s : ℝ) / 1000) := by
+      |(copyWalk π (referenceCopy false) x).val.2 kA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π (referenceCopy true) x).val.2 kB| ≤ 6 * ((g.s : ℝ) / 1000) := by
     filter_upwards [hcross] with x hx
     obtain ⟨kA, kB, hc, _, ha, hb⟩ := hx
     rw [reference_parameter, sub_zero] at ha hb

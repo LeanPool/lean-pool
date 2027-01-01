@@ -560,13 +560,15 @@ omit [FiniteDimensional ℂ E] in
 /-- The submission and library predicates for Weierstrass division are equivalent. -/
 private theorem isWeierstrassDivisionAt_iff {d : ℕ} {f g q : E × ℂ → ℂ} {a : Fin d → E → ℂ} :
     IsWeierstrassDivisionAt f g q a ↔ SeveralComplexVariables.IsWeierstrassDivisionAt f g q a :=
-  ⟨fun h => ⟨h.1, h.2.1, h.2.2⟩, fun h => ⟨h.1, h.2, h.3⟩⟩
+  ⟨fun h => ⟨h.1, h.2.1, h.2.2⟩,
+    fun h => ⟨h.analyticAt_quotient, h.analyticAt_coeff, h.eq⟩⟩
 
 omit [FiniteDimensional ℂ E] in
 /-- The submission and library predicates for Weierstrass preparation are equivalent. -/
 private theorem isWeierstrassPreparationAt_iff {d : ℕ} {f u : E × ℂ → ℂ} {a : Fin d → E → ℂ} :
     IsWeierstrassPreparationAt f u a ↔ SeveralComplexVariables.IsWeierstrassPreparationAt f u a :=
-  ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4, h.5⟩⟩
+  ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩,
+    fun h => ⟨h.analyticAt_unit, h.unit_ne_zero, h.analyticAt_coeff, h.coeff_zero, h.eq⟩⟩
 -- END SOLUTION ONLY
 
 omit [FiniteDimensional ℂ E] in
@@ -618,7 +620,7 @@ theorem coordinatePower_division [Finite ι] (d : ℕ) {r : ι → ℝ} {R : ℝ
   let := Fintype.ofFinite ι
   subst hP
   obtain ⟨q, a, hdiv, hb, -⟩ := SeveralComplexVariables.coordinatePower_division d (r := r) hR hg
-  exact ⟨q, a, hdiv.1, hdiv.2, hdiv.3, hb⟩
+  exact ⟨q, a, hdiv.differentiableOn_quotient, hdiv.differentiableOn_coeff, hdiv.eq, hb⟩
 
 /-- **40. Weierstrass division theorem**, with uniqueness of quotient and remainder as germs. -/
 theorem weierstrass_division {d : ℕ} {f g : E × ℂ → ℂ} (hf : AnalyticAt ℂ f 0)
@@ -854,7 +856,7 @@ omit [FiniteDimensional ℂ E] in
 private theorem isLocalDefiningFunction_iff {U : Set E} {p : E} {ρ : E → ℝ} {V : Set E} :
     IsLocalDefiningFunction U p ρ V ↔ SeveralComplexVariables.IsLocalDefiningFunction U p ρ V :=
   ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩,
-    fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6⟩⟩
+    fun h => ⟨h.isOpen, h.mem, h.contDiffOn, h.eq_zero, h.fderiv_ne, h.inter_eq⟩⟩
 
 omit [FiniteDimensional ℂ E] in
 /-- The submission and library predicates for Levi pseudoconvexity are equivalent. -/

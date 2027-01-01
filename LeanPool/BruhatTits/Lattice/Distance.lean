@@ -67,7 +67,7 @@ lemma smulBasis_apply_of_isLattice {M : Submodule R (ι → K)} [IsLattice M] (g
     coe_units_inv, Units.val_mul]
   change (Finset.univ.sum fun x ↦ g.val.mulVec (Finsupp.single i 1) x * (b x).val j) =
     (b.toGL * g.val.map Subtype.val) j i
-  rw [Finsupp.single_eq_pi_single]
+  rw [Finsupp.coe_single]
   simp only [mulVec_single]
   rw [Matrix.mul_apply]
   congr

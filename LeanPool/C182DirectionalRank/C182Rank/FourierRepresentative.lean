@@ -28,7 +28,7 @@ private theorem test_pair {f : X → ℂ} (h₁ : Integrable f) (h₂ : MemLp f 
     _ = ∫ y, inner ℂ (𝓕 s y) (f y) := by
       rw [L2.inner_def]
       apply integral_congr_ae
-      filter_upwards [(𝓕 s).coeFn_toLp 2, h₂.coeFn_toLp] with y hy hz
+      filter_upwards [(𝓕 s).coeFn_toLp (p := 2) (by norm_num), h₂.coeFn_toLp] with y hy hz
       rw [hy,hz]
     _ = ∫ y, inner ℂ (s y) (𝓕⁻ f y) := by
       simpa [SchwartzMap.fourier_coe] using!
@@ -55,7 +55,7 @@ theorem unitary_eq_classical_inverse_ae {f : X → ℂ} (h₁ : Integrable f) (h
   calc
     _ = ∫ x, inner ℂ ((s.toLp 2 volume) x) (F x) := by
       apply integral_congr_ae
-      filter_upwards [s.coeFn_toLp 2 volume] with x hx
+      filter_upwards [s.coeFn_toLp (p := 2) (by norm_num) volume] with x hx
       rw [hx,hs]
       simp [RCLike.inner_apply, Complex.real_smul, mul_comm]
     _ = _ := hh

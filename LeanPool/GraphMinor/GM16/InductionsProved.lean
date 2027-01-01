@@ -332,7 +332,7 @@ theorem theorem_3_1_of_tower
           (T_star : Set (Hypergraph α β × Hypergraph α β))
           (hT : IsGraphTangle G θ_G T_star),
           p ≤ θ_G → ¬ ControlsMinor G L T_star →
-          ∀ (i : Fin tower.n), tower.n - m ≤ i.1 →
+          ∀ (i : Fin tower.n), tower.n - m ≤ i.val →
           ∀ (H : Drawing (tower.Surf i)) (η : SpanEmbedding H G) (θ_span : ℕ)
             (T : Set (Hypergraph (tower.Surf i) (Set (tower.Surf i)) ×
               Hypergraph (tower.Surf i) (Set (tower.Surf i)))),
@@ -352,7 +352,7 @@ theorem theorem_3_1_of_tower
       intro _
       refine ⟨0, 0, 0, fun _ => 1, fun _ => le_rfl, ?_⟩
       intro α β G θ_G T_star hT _ _ i hi
-      exact absurd i.2 (not_lt_of_ge (by omega))
+      exact absurd i.isLt (not_lt_of_ge (by omega))
     | succ m ih =>
       intro hm_le
       obtain ⟨κ_prev, ρ_prev, ζ_prev, θ_prev, hθ_prev_pos, hprev⟩ := ih (by omega)
@@ -375,8 +375,8 @@ theorem theorem_3_1_of_tower
           · subst hi_eq
             have hθ_draw_le : θ_draw ≤ θ_span := by simpa [θ_new] using hθ_le
             exact (hno_span G θ_G T_star H η θ_span T hT hnot_L hθ_draw_le hSpan).elim
-          · have hi_gt : tower.n - m ≤ i.1 := by
-              have : i.1 ≠ tower.n - (m + 1) := fun h => hi_eq (Fin.ext h)
+          · have hi_gt : tower.n - m ≤ i.val := by
+              have : i.val ≠ tower.n - (m + 1) := fun h => hi_eq (Fin.ext h)
               omega
             have hθ_prev_le : θ_prev i ≤ θ_span := by simpa [θ_new, hi_eq] using hθ_le
             exact hprev G θ_G T_star hT hp_le hnot_L i hi_gt H η θ_span T hθ_prev_le hSpan
@@ -403,8 +403,8 @@ theorem theorem_3_1_of_tower
             · obtain ⟨j, hij, H_j, η_j, θ_span_j, T_j, hφ_j, hSpan_j⟩ :=
                 tower.step_index idx_m hdraw G θ_G φ_m T_star S' H' η' θ_span' T'
                   hCS' hconnS' hAdd hφ_le' hSpan'
-              have hj_ge : tower.n - m ≤ j.1 := by
-                have : idx_m.1 < j.1 := hij
+              have hj_ge : tower.n - m ≤ j.val := by
+                have : idx_m.val < j.val := hij
                 dsimp [idx_m] at this
                 omega
               have hθ_prev_j : θ_prev j ≤ θ_span_j := (hφ_ge j).trans hφ_j
@@ -428,8 +428,8 @@ theorem theorem_3_1_of_tower
                   (by simpa using hp_le)
               have hgm12_L := hp_ctrl G θ_G T_star hT hgm12_Kp
               exact (hnot_L (controlsMinor_of_gm12 hgm12_L)).elim
-          · have hi_gt : tower.n - m ≤ i.1 := by
-              have : i.1 ≠ tower.n - (m + 1) := fun h => hi_eq (Fin.ext h)
+          · have hi_gt : tower.n - m ≤ i.val := by
+              have : i.val ≠ tower.n - (m + 1) := fun h => hi_eq (Fin.ext h)
               omega
             have hθ_prev_le : θ_prev i ≤ θ_span := by simpa [θ_new, hi_eq] using hθ_le
             obtain ⟨Z, S_seg, S_out, htop_out, ht2_out, α_disc, α_pt,

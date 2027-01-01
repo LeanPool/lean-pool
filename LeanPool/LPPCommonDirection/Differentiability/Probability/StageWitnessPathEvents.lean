@@ -200,47 +200,47 @@ theorem exists_stage_witness_path_event (a s : ℝ) (m : ℕ) (η G0 dl dr K : �
     exact ⟨hc.1.trans hR, hc.2.trans hR⟩
   -- The index set: paths in the box, with a label `0`, `1` (defect, slopes
   -- `dl`, `dr`) or `2` (crossing), and the geometric condition of that label.
-  let I := {x : (Σ ue : box, Path ue.1.1 ue.1.2) × Fin 3 //
-    (x.2 ≠ 2 → ∀ i, block b (x.1.2.vertex i)) ∧ (x.2 = 2 → cross x.1.1.1.1 x.1.1.1.2 x.1.2)}
-  let st : I → Lattice := fun x => x.1.1.1.1.1
-  let dp : I → ℕ × ℕ := fun x => x.1.1.1.1.2
-  let pa : (x : I) → Path (st x) (dp x) := fun x => x.1.1.2
+  let I := {x : (Σ ue : box, Path ue.val.1 ue.val.2) × Fin 3 //
+    (x.2 ≠ 2 → ∀ i, block b (x.1.2.vertex i)) ∧ (x.2 = 2 → cross x.1.1.val.1 x.1.1.val.2 x.1.2)}
+  let st : I → Lattice := fun x => x.val.1.1.val.1
+  let dp : I → ℕ × ℕ := fun x => x.val.1.1.val.2
+  let pa : (x : I) → Path (st x) (dp x) := fun x => x.val.1.2
   let threshold : I → ℝ := fun x =>
-    if x.1.2 = 0 then
+    if x.val.2 = 0 then
       G0 * (((dp x).1 : ℝ) + ((dp x).2 : ℝ)) + dl * ((1 - a) * ((dp x).1 : ℝ) - a *
         ((dp x).2 : ℝ)) + η * s
-    else if x.1.2 = 1 then
+    else if x.val.2 = 1 then
       G0 * (((dp x).1 : ℝ) + ((dp x).2 : ℝ)) + dr * ((1 - a) * ((dp x).1 : ℝ) - a *
         ((dp x).2 : ℝ)) + η * s
     else G0 * (m : ℝ) - K * s
   have hk3 : ∀ k : Fin 3, k ≠ 0 → k ≠ 1 → k = 2 := by decide
-  have ht0 : ∀ x : I, x.1.2 = 0 → threshold x =
+  have ht0 : ∀ x : I, x.val.2 = 0 → threshold x =
       G0 * (((dp x).1 : ℝ) + ((dp x).2 : ℝ)) + dl * ((1 - a) * ((dp x).1 : ℝ) - a *
         ((dp x).2 : ℝ)) + η * s :=
     fun x hx => ite_eq_left hx
-  have ht1 : ∀ x : I, x.1.2 = 1 → threshold x =
+  have ht1 : ∀ x : I, x.val.2 = 1 → threshold x =
       G0 * (((dp x).1 : ℝ) + ((dp x).2 : ℝ)) + dr * ((1 - a) * ((dp x).1 : ℝ) - a *
         ((dp x).2 : ℝ)) + η * s := by
     intro x hx
-    have h0 : x.1.2 ≠ 0 := by rw [hx]; decide
+    have h0 : x.val.2 ≠ 0 := by rw [hx]; decide
     exact (ite_eq_right h0).trans (ite_eq_left hx)
-  have ht2 : ∀ x : I, x.1.2 = 2 → threshold x = G0 * (m : ℝ) - K * s := by
+  have ht2 : ∀ x : I, x.val.2 = 2 → threshold x = G0 * (m : ℝ) - K * s := by
     intro x hx
-    have h0 : x.1.2 ≠ 0 := by rw [hx]; decide
-    have h1 : x.1.2 ≠ 1 := by rw [hx]; decide
+    have h0 : x.val.2 ≠ 0 := by rw [hx]; decide
+    have h1 : x.val.2 ≠ 1 := by rw [hx]; decide
     exact (ite_eq_right h0).trans (ite_eq_right h1)
   have hfwd : ∀ (ω : Environment) (x : I), threshold x < pathWeight ω (pa x) →
       defW ω (st x) (dp x) (pa x) ∨ crossW ω (st x) (dp x) (pa x) := by
     intro ω x hthr
-    by_cases h2 : x.1.2 = 2
+    by_cases h2 : x.val.2 = 2
     · rw [ht2 x h2] at hthr
-      obtain ⟨hu, he, hband⟩ := x.2.2 h2
+      obtain ⟨hu, he, hband⟩ := x.property.2 h2
       exact Or.inr ⟨hu, he, hband, hthr⟩
-    · refine Or.inl ⟨x.2.1 h2, ?_⟩
-      by_cases h0 : x.1.2 = 0
+    · refine Or.inl ⟨x.property.1 h2, ?_⟩
+      by_cases h0 : x.val.2 = 0
       · rw [ht0 x h0] at hthr
         exact min_lt_iff.mpr (Or.inl (by linarith))
-      · have h1 : x.1.2 = 1 := by
+      · have h1 : x.val.2 = 1 := by
           by_contra h1
           exact h2 (hk3 _ h0 h1)
         rw [ht1 x h1] at hthr

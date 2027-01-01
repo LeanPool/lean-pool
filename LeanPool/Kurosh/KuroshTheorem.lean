@@ -74,7 +74,7 @@ theorem kurosh_factor_is_conjugate_intersection {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     (j : KuroshActiveVertexIndex G H) :
     ∃ (i : ι) (g : FreeProduct G),
-      treeVertexStabilizer G H j.1 = intersectionFactorInH H i g :=
+      treeVertexStabilizer G H j.val = intersectionFactorInH H i g :=
   kurosh_active_vertex_intersection G H j
 
 end GraphCoveringTheory.Kurosh

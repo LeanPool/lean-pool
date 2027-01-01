@@ -1,0 +1,118 @@
+version: v0.4
+project:
+  name: Sharp support bounds for integer two-port permanent junctions
+  description: >-
+    Fix two distinct ports of an integer square matrix. Require the whole
+    permanent, the two single principal deletions at the ports and the
+    double principal deletion to vanish. The two crossed single deletions
+    must have the same prescribed nonzero permanent c. Solutions exist
+    precisely in order n at least four with c even. At every feasible order
+    and transfer the minimum number of nonzero positions is n+6. At order
+    four a single matrix attains this support minimum and the minimum number
+    of entries of absolute value greater than one. The latter minimum is
+    zero at c equal to 2 or −2 and two at all other feasible values.
+    The support may vary freely. An earlier public transfer-two example is credited
+    to akiezun. The counting reduction of Valiant is unaffected.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex (GPT-6), with native subagents conducting mathematical exploration,
+      independent derivations, adversarial checks, literature searches, Lean proof development
+      and submission drafting.
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native research
+    agents produced the mathematical derivations, Lean implementation, exposition, literature search
+    and automated reviews. No human mathematical verification or human peer review is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), with independent native research agents
+  notes: >-
+    Independent agents audited the source coordinates, known example,
+    retained-minor induction, parity condition, small orders, port relabeling,
+    simultaneous minima and the exact comparison statements. No human
+    mathematical verification or peer review is claimed. The source project
+    uses Lean 4.37.1. This adaptation targets Lean 4.36.0.
+sources:
+- title: The complexity of computing the permanent
+  type: paper
+  authors:
+  - Leslie G. Valiant
+  relationship: adapts
+  note: >-
+    Conditions (i) through (v) and the note on page 196 specify the tests
+    and allow any common nonzero transfer. The lower bound on order was
+    stated there, as was the parity restriction in (d). We minimize support in all orders and qualify assertion
+    (c) for transfer two in absolute value. The reduction uses transfer four
+    and remains valid. https://doi.org/10.1016/0304-3975(79)90044-6
+- title: Lee–Yang theorems and the complexity of computing averages
+  type: paper
+  authors:
+  - Alistair Sinclair
+  - Piyush Srivastava
+  relationship: background
+  note: >-
+    Figure 3 and the explanation following Observation 5.4 include an
+    earlier weight-two construction on Valiant’s original arc set
+    with entries of absolute value greater than one. https://arxiv.org/abs/1211.2376
+- title: The permanent, graph gadgets and counting solutions for certain types of planar formulas
+  type: paper
+  authors:
+  - Christian Schridde
+  relationship: adapts
+  note: >-
+    Figure 3, equation (3) and Proposition 2.2 give the parity obstruction.
+    The Lean development proves the product condition by a direct expansion
+    with repeated rows and columns and uses it in the feasibility criterion.
+    https://arxiv.org/abs/1205.4124
+related_formalizations:
+- name: Original integer two-port minima project
+  id: https://github.com/Ranbaixin/permanent-port-minima/tree/4da3a9c855e84a651bfd07e597d0fe818e2c762a
+  relationship: adapts
+- id: https://github.com/facebookresearch/atlas-lean/blob/b96b4e4dad0aacb90dcae7db48fa199d0cb3ebb2/CSLibExt/Complexity/KeyTheorems/PermanentSharpPComplete/Gadgets/Xor.lean
+  relationship: other
+  note: >-
+    The public contribution by akiezun in PR 31351, also in replacement PR 61635,
+    contains the transfer-two example and minor identities in a different
+    representation. The example in the source paper Proof.md, equation (3), agrees after transposition and
+    row and column reordering. We use our own proofs and index-list permanent,
+    and optimize over all integer matrices. No matrix priority is claimed.
+scope:
+  compared_claims:
+  - PortGlobal.classification
+  - PortFour.classification
+  definitions: >-
+    A port is a distinguished index on both axes. A minor is defined by
+    deleting the requested rows and columns before expanding the permanent
+    without permutation signs. The empty permanent is one. All entries are integers.
+    The support counts occupied positions separately, including repeated
+    values and diagonal entries. A large entry has magnitude greater than one.
+    Competitors may have different zero patterns. The article uses a
+    matching decomposition and an adjugate argument. Lean uses induction on
+    retained minors, a five-index obstruction and integer expansions for
+    parity. The comparison covers the feasibility and minimum in Theorem 1
+    and the unrestricted case of Theorem 3.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- Structural classification, orbit counts and the prescribed-arc variant appear only as separate arguments in the source paper Proof.md.
+- The minimum number of entries of absolute value greater than one is compared only in order four.
+- No historical priority, endorsement or official correction is claimed.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PortGlobal.classification
+  - declaration: PortFour.classification

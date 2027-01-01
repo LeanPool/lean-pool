@@ -487,21 +487,21 @@ private theorem helper_continuation_212.{u_1, u_2} :
   have hBetaGamma : beta ≠ gamma := by
     intro h
     exact hBetaData.2 (h ▸ hGammaUsed)
-  have hBetaDelta : beta ≠ d.1 := by
+  have hBetaDelta : beta ≠ d.val := by
     intro h
-    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-      have hd := (Finset.mem_filter.mp d.2).2
+    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+      have hd := (Finset.mem_filter.mp d.property).2
       simpa only [DefectiveColor, X] using hd
     obtain ⟨f, hf⟩ := Finset.card_pos.mp
       (lt_of_lt_of_le Nat.zero_lt_two hdcard)
     have := hXclosed (Finset.mem_filter.mp hf).1 (by simpa [X] using hvX)
       (Finset.mem_filter.mp hf).2
     exact this (by simpa [h] using hBetaMissing)
-  have colorFixed (c : Fin k) (hcGamma : c ≠ gamma) (hcDelta : c ≠ d.1)
+  have colorFixed (c : Fin k) (hcGamma : c ≠ gamma) (hcDelta : c ≠ d.val)
       (f : E) : phiD f = some c ↔ phi f = some c := by
     simp only [phiD, TwoColorComponentSwap]
     by_cases hf : Sum.inr f ∈
-        TwoColorComponent G phi gamma d.1 (Sum.inl (D.v0 d))
+        TwoColorComponent G phi gamma d.val (Sum.inl (D.v0 d))
     · simp only [hf, ite_eq_left]
       by_cases hfg : phi f = some gamma
       · rw [hfg]
@@ -511,7 +511,7 @@ private theorem helper_continuation_212.{u_1, u_2} :
           exact False.elim (hcDelta (Option.some.inj hnew).symm)
         · intro hold
           exact False.elim (hcGamma (Option.some.inj hold).symm)
-      · by_cases hfd : phi f = some d.1
+      · by_cases hfd : phi f = some d.val
         · rw [hfd]
           simp only [Option.some.injEq, hgammaDelta.symm, ite_false, ite_eq_left]
           constructor
@@ -648,7 +648,7 @@ theorem ScheideReplacementAbsorbing {V E : Type*}
     {R.u1, R.u2} ⊆ AbsorbingVertices T phi := by
   classical
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let X := TreeSequenceVertexSet T
   let ug0 := C.blockVertex (D.gammaIndex d) 0
   let ug1 := C.blockVertex (D.gammaIndex d) 1
@@ -700,7 +700,7 @@ theorem ScheideReplacementAbsorbing {V E : Type*}
     intro z hz
     rw [hXDsplit]
     exact Finset.mem_union_left _ hz
-  have hgammaDelta : gamma ≠ d.1 := by
+  have hgammaDelta : gamma ≠ d.val := by
     intro heq
     have hmissing : gamma ∈ MissingColors G phi (D.v0 d) := by
       simpa [gamma] using D.gamma_missing_at_v0 d
@@ -755,7 +755,7 @@ theorem ScheideReplacementAbsorbing {V E : Type*}
   have huXD : u ∈ XD := by
     rw [hXDsplit]
     exact Finset.mem_union_right _ huPair
-  have huDeltaIncident : ∃ f : E, Incident G u f ∧ phi f = some d.1 := by
+  have huDeltaIncident : ∃ f : E, Incident G u f ∧ phi f = some d.val := by
     simp only [Finset.mem_insert, Finset.mem_singleton] at huPair
     rcases huPair with rfl | rfl
     · refine ⟨R.f1, ?_, R.f1_color⟩
@@ -770,10 +770,10 @@ theorem ScheideReplacementAbsorbing {V E : Type*}
     change u ∈ G.ends fGamma
     rw [hfGammaEnds]
     simpa [huPairNe] using huPair
-  have hAlphaDelta : alpha ≠ d.1 := by
+  have hAlphaDelta : alpha ≠ d.val := by
     rintro rfl
     obtain ⟨f, huf, hfc⟩ := huDeltaIncident
-    have hpresent : d.1 ∈ PresentColors G phi u := by
+    have hpresent : d.val ∈ PresentColors G phi u := by
       simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨f, huf, hfc⟩
     exact (Finset.mem_sdiff.mp hAlpha).2 hpresent

@@ -80,12 +80,12 @@ theorem orderAdherence_cardinality_bound
     Cardinal.mk (orderAdherence D) ≤
       (2 : Cardinal) ^ ((2 : Cardinal) ^ Cardinal.mk D) := by
   let Φ : orderAdherence D → Set (Set D) := fun x ↦
-    {A | x.1 ∈ orderAdherence ((fun z : D ↦ z.1) '' A)}
+    {A | x.val ∈ orderAdherence ((fun z : D ↦ z.val) '' A)}
   have hΦ : Function.Injective Φ := by
     intro x y hxy
     apply Subtype.ext
     by_contra hne
-    rcases x.2 with ⟨ι, hpre, hdir, hnon, f, hfD, hfx⟩
+    rcases x.property with ⟨ι, hpre, hdir, hnon, f, hfD, hfx⟩
     let : Preorder ι := hpre
     let : IsDirected ι (· ≤ ·) := hdir
     let : Nonempty ι := hnon
@@ -93,26 +93,26 @@ theorem orderAdherence_cardinality_bound
     let : Preorder κ := hκpre
     let : IsDirected κ (· ≤ ·) := hκdir
     let : Nonempty κ := hκnon
-    have hk : ∃ k, ¬ |x.1 - y.1| ≤ r k := by
+    have hk : ∃ k, ¬ |x.val - y.val| ≤ r k := by
       by_contra hk
       push Not at hk
-      have hlower : |x.1 - y.1| ∈ lowerBounds (Set.range r) := by
+      have hlower : |x.val - y.val| ∈ lowerBounds (Set.range r) := by
         rintro _ ⟨k, rfl⟩
         exact hk k
-      have habs : |x.1 - y.1| = 0 :=
+      have habs : |x.val - y.val| = 0 :=
         le_antisymm (hrglb.2 hlower) (abs_nonneg _)
       exact hne (sub_eq_zero.mp ((abs_eq_zero_iff_zero _).mp habs))
     obtain ⟨k, hk⟩ := hk
     obtain ⟨i₀, hi₀⟩ := Filter.eventually_atTop.mp (hbound k)
     let fD : ι → D := fun i ↦ ⟨f i, hfD i⟩
-    let A : Set D := Set.range (fun i : Set.Ici i₀ ↦ fD i.1)
+    let A : Set D := Set.range (fun i : Set.Ici i₀ ↦ fD i.val)
     have hIci : DirectedOn (· ≤ ·) (Set.Ici i₀) := by
       intro a ha b hb
       obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a b
       exact ⟨c, ha.trans hac, hac, hbc⟩
     let : IsDirectedOrder (Set.Ici i₀) := hIci.isDirectedOrder
     let : Nonempty (Set.Ici i₀) := ⟨⟨i₀, le_rfl⟩⟩
-    have hrestrict : OrderConvergesTo (fun i : Set.Ici i₀ ↦ f i.1) x.1 := by
+    have hrestrict : OrderConvergesTo (fun i : Set.Ici i₀ ↦ f i.val) x.val := by
       refine ⟨κ, inferInstance, inferInstance, inferInstance, r, hranti, hrnonneg,
         hrglb, ?_⟩
       intro l
@@ -121,28 +121,28 @@ theorem orderAdherence_cardinality_bound
       apply Filter.eventually_atTop.mpr
       refine ⟨⟨m, hi₀m⟩, ?_⟩
       intro j hj
-      exact hi₁ j.1 (hi₁m.trans hj)
-    have hxA : x.1 ∈ orderAdherence ((fun z : D ↦ z.1) '' A) := by
+      exact hi₁ j.val (hi₁m.trans hj)
+    have hxA : x.val ∈ orderAdherence ((fun z : D ↦ z.val) '' A) := by
       refine ⟨Set.Ici i₀, inferInstance, inferInstance, inferInstance,
-        fun i ↦ f i.1, ?_, hrestrict⟩
+        fun i ↦ f i.val, ?_, hrestrict⟩
       intro i
-      exact ⟨fD i.1, ⟨i, rfl⟩, rfl⟩
+      exact ⟨fD i.val, ⟨i, rfl⟩, rfl⟩
     have hxA' : A ∈ Φ x := hxA
     have hyA' : A ∈ Φ y := by
       rw [← hxy]
       exact hxA'
-    change y.1 ∈ orderAdherence ((fun z : D ↦ z.1) '' A) at hyA'
+    change y.val ∈ orderAdherence ((fun z : D ↦ z.val) '' A) at hyA'
     rcases hyA' with ⟨τ, hτpre, hτdir, hτnon, a, haA, hay⟩
     let : Preorder τ := hτpre
     let : IsDirected τ (· ≤ ·) := hτdir
     let : Nonempty τ := hτnon
-    have habound : ∀ j, |a j - x.1| ≤ r k := by
+    have habound : ∀ j, |a j - x.val| ≤ r k := by
       intro j
       rcases haA j with ⟨z, ⟨i, rfl⟩, hza⟩
       rw [← hza]
-      exact hi₀ i.1 i.2
-    have hybound : |y.1 - x.1| ≤ r k :=
-      (hay.sub (orderConvergesTo_const x.1)).abs.le_of_forall_le habound
+      exact hi₀ i.val i.property
+    have hybound : |y.val - x.val| ≤ r k :=
+      (hay.sub (orderConvergesTo_const x.val)).abs.le_of_forall_le habound
     exact hk (by simpa [abs_sub_comm] using hybound)
   calc
     Cardinal.mk (orderAdherence D) ≤ Cardinal.mk (Set (Set D)) :=
@@ -179,11 +179,11 @@ theorem exists_solid_large_orderAdherence (κ : Cardinal.{u}) :
           by_contra hAfin
           have hAlt : Cardinal.mk A < Cardinal.aleph0 := lt_of_not_ge hAfin
           let : Finite A := Cardinal.mk_lt_aleph0_iff.mp hAlt
-          have hchoice : ∀ a : A, ∃ n, |a.1| ≤ |g n| := by
+          have hchoice : ∀ a : A, ∃ n, |a.val| ≤ |g n| := by
             intro a
-            have haS : a.1 ∈ S := by
+            have haS : a.val ∈ S := by
               rw [← hAS]
-              exact ⟨a.1, a.2, le_rfl⟩
+              exact ⟨a.val, a.property, le_rfl⟩
             rcases haS with ⟨b, ⟨n, rfl⟩, hab⟩
             exact ⟨n, hab⟩
           choose N hN using hchoice
@@ -266,7 +266,7 @@ theorem exists_solid_large_orderAdherence (κ : Cardinal.{u}) :
         have hlt : Cardinal.mk A < Cardinal.mk Γ := lt_of_not_ge hsmall
         obtain ⟨e⟩ := (Cardinal.le_def A Γ).mp hlt.le
         let d : Γ → ℝ := Function.extend e
-          (fun a : A ↦ |a.1 (some (e a)) 0| + 1) (fun _ ↦ 0)
+          (fun a : A ↦ |a.val (some (e a)) 0| + 1) (fun _ ↦ 0)
         let f : X := fun γ m ↦ match γ, m with
           | some δ, 0 => d δ
           | _, _ => 0
@@ -277,7 +277,7 @@ theorem exists_solid_large_orderAdherence (κ : Cardinal.{u}) :
         let aa : A := ⟨a, haA⟩
         have hcoord := hfa (some (e aa)) 0
         change |f (some (e aa)) 0| ≤ |a (some (e aa)) 0| at hcoord
-        change |Function.extend (⇑e) (fun a : A => |a.1 (some (e a)) 0| + 1)
+        change |Function.extend (⇑e) (fun a : A => |a.val (some (e a)) 0| + 1)
           (fun _ => 0) (e aa)| ≤ |a (some (e aa)) 0| at hcoord
         rw [Function.Injective.extend_apply e.injective] at hcoord
         rw [abs_of_nonneg (by positivity)] at hcoord
@@ -436,19 +436,19 @@ theorem solid_orderAdherence_cardinality_bound
       exact ⟨hS hs hsneg, negPart_nonneg s⟩
   have hadhE : orderAdherence S ⊆ E := fun _ hx ↦
     signedPositiveSubsetSuprema_isOrderClosed hS (orderAdherence_mono hSE hx)
-  let Aplus : E → Set X := fun x ↦ Classical.choose x.2.1
-  let Aminus : E → Set X := fun x ↦ Classical.choose x.2.2
+  let Aplus : E → Set X := fun x ↦ Classical.choose x.property.1
+  let Aminus : E → Set X := fun x ↦ Classical.choose x.property.2
   have hAplus : ∀ x : E,
-      Aplus x ⊆ S ∩ Ici 0 ∧ IsLUB (Aplus x) x.1⁺ := fun x ↦
-    Classical.choose_spec x.2.1
+      Aplus x ⊆ S ∩ Ici 0 ∧ IsLUB (Aplus x) x.val⁺ := fun x ↦
+    Classical.choose_spec x.property.1
   have hAminus : ∀ x : E,
-      Aminus x ⊆ S ∩ Ici 0 ∧ IsLUB (Aminus x) x.1⁻ := fun x ↦
-    Classical.choose_spec x.2.2
+      Aminus x ⊆ S ∩ Ici 0 ∧ IsLUB (Aminus x) x.val⁻ := fun x ↦
+    Classical.choose_spec x.property.2
   let Ψ : E → Set S := fun x ↦
-    {s | s.1 ∈ Aplus x ∨ -s.1 ∈ Aminus x}
+    {s | s.val ∈ Aplus x ∨ -s.val ∈ Aminus x}
   have hΨ : Function.Injective Ψ := by
     intro x y hxy
-    have hplus_le : x.1⁺ ≤ y.1⁺ := (hAplus x).2.2 fun a ha ↦ by
+    have hplus_le : x.val⁺ ≤ y.val⁺ := (hAplus x).2.2 fun a ha ↦ by
       by_cases ha0 : a = 0
       · simp [ha0]
       · have haS : a ∈ S := ((hAplus x).1 ha).1
@@ -461,7 +461,7 @@ theorem solid_orderAdherence_cardinality_bound
         · have hnega0 : 0 ≤ -a := ((hAminus y).1 hnega).2
           have : a = 0 := le_antisymm (by simpa using hnega0) ((hAplus x).1 ha).2
           exact (ha0 this).elim
-    have hplus_ge : y.1⁺ ≤ x.1⁺ := (hAplus y).2.2 fun a ha ↦ by
+    have hplus_ge : y.val⁺ ≤ x.val⁺ := (hAplus y).2.2 fun a ha ↦ by
       by_cases ha0 : a = 0
       · simp [ha0]
       · have haS : a ∈ S := ((hAplus y).1 ha).1
@@ -474,7 +474,7 @@ theorem solid_orderAdherence_cardinality_bound
         · have hnega0 : 0 ≤ -a := ((hAminus x).1 hnega).2
           have : a = 0 := le_antisymm (by simpa using hnega0) ((hAplus y).1 ha).2
           exact (ha0 this).elim
-    have hminus_le : x.1⁻ ≤ y.1⁻ := (hAminus x).2.2 fun a ha ↦ by
+    have hminus_le : x.val⁻ ≤ y.val⁻ := (hAminus x).2.2 fun a ha ↦ by
       by_cases ha0 : a = 0
       · simp [ha0]
       · have haS : a ∈ S := ((hAminus x).1 ha).1
@@ -490,7 +490,7 @@ theorem solid_orderAdherence_cardinality_bound
           have : a = 0 := le_antisymm (by simpa using hnega0) ((hAminus x).1 ha).2
           exact (ha0 this).elim
         · exact (hAminus y).2.1 (by simpa using hay)
-    have hminus_ge : y.1⁻ ≤ x.1⁻ := (hAminus y).2.2 fun a ha ↦ by
+    have hminus_ge : y.val⁻ ≤ x.val⁻ := (hAminus y).2.2 fun a ha ↦ by
       by_cases ha0 : a = 0
       · simp [ha0]
       · have haS : a ∈ S := ((hAminus y).1 ha).1
@@ -508,15 +508,15 @@ theorem solid_orderAdherence_cardinality_bound
         · exact (hAminus x).2.1 (by simpa using hax)
     apply Subtype.ext
     calc
-      x.1 = x.1⁺ - x.1⁻ := (posPart_sub_negPart x.1).symm
-      _ = y.1⁺ - y.1⁻ := by
+      x.val = x.val⁺ - x.val⁻ := (posPart_sub_negPart x.val).symm
+      _ = y.val⁺ - y.val⁻ := by
         rw [le_antisymm hplus_le hplus_ge, le_antisymm hminus_le hminus_ge]
-      _ = y.1 := posPart_sub_negPart y.1
-  let θ : orderAdherence S → E := fun x ↦ ⟨x.1, hadhE x.2⟩
+      _ = y.val := posPart_sub_negPart y.val
+  let θ : orderAdherence S → E := fun x ↦ ⟨x.val, hadhE x.property⟩
   have hθ : Function.Injective θ := fun x y hxy ↦ by
     apply Subtype.ext
     dsimp [θ] at hxy
-    exact congrArg (fun z : E ↦ z.1) hxy
+    exact congrArg (fun z : E ↦ z.val) hxy
   calc
     Cardinal.mk (orderAdherence S) ≤ Cardinal.mk E := Cardinal.mk_le_of_injective hθ
     _ ≤ Cardinal.mk (Set S) := Cardinal.mk_le_of_injective hΨ

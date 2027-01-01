@@ -53,7 +53,7 @@ theorem meanTime_le_add_meanRate [IsProbabilityMeasure P]
     {a c₀ : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hc₀ : 0 < c₀) (hcheap : CheapPaths P a c₀)
     {C c : ℝ} (hC : 0 ≤ C) (hc : 0 < c) (hlow : MinCostLowerTail P C c) :
     ∃ C' : ℝ, 0 < C' ∧ ∀ x : Vertex m, 1 ≤ ‖point x‖ →
-      meanTime P x ≤ μ.1 (point x) + C' * meanRate ‖point x‖ := by
+      meanTime P x ≤ μ.val (point x) + C' * meanRate ‖point x‖ := by
   obtain ⟨lo, hi, hlo0, hhi0, hb⟩ := PtNorm.exists_bounds μ
   obtain ⟨M, C₁, r₀, hM, hC₁, hr₀, hchap⟩ := convexHullApprox_meanTime hT hI hE hμ hlo0 hhi0
     (fun x => (hb x).1) (fun x => (hb x).2) ha ha1 hc₀ hcheap hC hc hlow

@@ -67,7 +67,7 @@ theorem isOpen_iff {U : Set Space} : IsOpen U ↔
 /-- The deleted corkscrew is scattered. -/
 theorem scatteredSpace : ScatteredSpace Space := by
   let _ := TychonoffCorkscrew.scatteredSpace
-  exact ScatteredSpace.of_injective Subtype.val_injective continuous_subtype_val
+  exact ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- The surviving closed plank obstructs first countability. -/
 theorem not_firstCountableTopology : ¬FirstCountableTopology Space := by
@@ -131,7 +131,7 @@ private theorem clopen_at_chart (n : ℤ) (y : DeletedTychonoffPlank)
   have hxO : x ∈ O := ⟨mem_interior_iff_mem_nhds.mpr hx, hne⟩
   let xK : K := ⟨x, interior_subset hxO.1⟩
   obtain ⟨V, hV, hxV, hVO⟩ := exists_isClopen_mem_of_isOpen
-    (hO.preimage (continuous_subtype_val (p := (· ∈ K)))) (show xK ∈ _ from hxO)
+    (hO.preimage (continuous_subtypeVal (p := (· ∈ K)))) (show xK ∈ _ from hxO)
   let A := ((↑) : K → TychonoffCorkscrew.Space) '' V
   have hAc : IsClosed A := hK.isClosed.isClosedEmbedding_subtypeVal.isClosedMap _ hV.1
   obtain ⟨W, hW, heW⟩ := isOpen_induced_iff.mp hV.2
@@ -159,7 +159,7 @@ theorem totallySeparatedSpace : TotallySeparatedSpace Space := by
     | layer n y =>
       obtain ⟨A, hA, hx, hz⟩ := clopen_at_chart n y z.val
         (fun hh ↦ hxz (Subtype.ext (hw.symm.trans hh)))
-      exact ⟨Subtype.val ⁻¹' A, hA.preimage continuous_subtype_val,
+      exact ⟨Subtype.val ⁻¹' A, hA.preimage continuous_subtypeVal,
         (show x.val ∈ A from hw ▸ hx), hz⟩
   intro x z h
   by_cases hxp : x = pos
@@ -175,7 +175,7 @@ theorem not_completelyRegularSpace : ¬CompletelyRegularSpace Space := by
   obtain ⟨U, V, hu, hv, hU, hV, hd⟩ := t2_separation
     (show (DoubleJones.Space.neg : TychonoffCorkscrew.Space) ≠ .pos by intro h; cases h)
   obtain ⟨f, hf, hfp, hfo⟩ := h.completely_regular_isOpen pos
-    (Subtype.val ⁻¹' V) (hv.preimage continuous_subtype_val) hV
+    (Subtype.val ⁻¹' V) (hv.preimage continuous_subtypeVal) hV
   let F (x : TychonoffCorkscrew.Space) : unitInterval :=
     if h : x ≠ .neg then f ⟨x, h⟩ else 1
   have hF (x : Space) : F x.val = f x := by
@@ -249,7 +249,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace Space := by
     rintro ⟨(_ | _ | ⟨_, _⟩), h, he⟩ <;> contradiction
   let C (k : ℕ) := ((↑) : Space → TychonoffCorkscrew.Space) ⁻¹' B k
   apply countablyMetacompactSpace_of_countable_closed_cover C (fun k ↦
-    (hB k).preimage continuous_subtype_val)
+    (hB k).preimage continuous_subtypeVal)
   · apply eq_univ_of_forall
     intro x
     obtain ⟨w, hw⟩ := gluing.surjective_quotient x.val

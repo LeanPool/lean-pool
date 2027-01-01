@@ -33,7 +33,7 @@ variable {L m : ℕ}
 
 /-- One distinguishable slot for every unit of inventory in every leaf. -/
 abbrev CountSlot (x : InventoryState (DyadicNode L) m) :=
-  Σ i : DyadicNode L, Fin (x.1 i)
+  Σ i : DyadicNode L, Fin (x.val i)
 
 /-- Enumerate all count slots by the `m` supply labels. -/
 noncomputable def countSlotEquiv
@@ -41,7 +41,7 @@ noncomputable def countSlotEquiv
     Fin m ≃ CountSlot x :=
   Fintype.equivOfCardEq (by
     rw [Fintype.card_fin, Fintype.card_sigma]
-    simpa using x.2.symm)
+    simpa using x.property.symm)
 
 /-- The leaf label obtained by forgetting which copy of a count slot was used. -/
 noncomputable def countAssignment
@@ -52,11 +52,11 @@ noncomputable def countAssignment
 /-- A fiber of the slot projection consists of exactly the slots at that leaf. -/
 private def countSlotFiberEquiv
     (x : InventoryState (DyadicNode L) m) (i : DyadicNode L) :
-    {s : CountSlot x // s.1 = i} ≃ Fin (x.1 i) where
+    {s : CountSlot x // s.1 = i} ≃ Fin (x.val i) where
   toFun s :=
     Fin.cast
-      (congrArg (fun k => x.1 k) s.2)
-      s.1.2
+      (congrArg (fun k => x.val k) s.property)
+      s.val.2
   invFun k :=
     ⟨⟨i, k⟩, rfl⟩
   left_inv := by
@@ -72,33 +72,33 @@ private noncomputable def countAssignmentFiberSlotEquiv
     ↥(Finset.univ.filter fun j : Fin m => countAssignment x j = i) ≃
       {s : CountSlot x // s.1 = i} where
   toFun j :=
-    ⟨countSlotEquiv x j.1, by
-      simpa [countAssignment] using (Finset.mem_filter.mp j.2).2⟩
+    ⟨countSlotEquiv x j.val, by
+      simpa [countAssignment] using (Finset.mem_filter.mp j.property).2⟩
   invFun s :=
-    ⟨(countSlotEquiv x).symm s.1, by
+    ⟨(countSlotEquiv x).symm s.val, by
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      change (countSlotEquiv x ((countSlotEquiv x).symm s.1)).1 = i
+      change (countSlotEquiv x ((countSlotEquiv x).symm s.val)).1 = i
       rw [Equiv.apply_symm_apply]
-      exact s.2⟩
+      exact s.property⟩
   left_inv j := by
     apply Subtype.ext
-    exact (countSlotEquiv x).symm_apply_apply j.1
+    exact (countSlotEquiv x).symm_apply_apply j.val
   right_inv s := by
     apply Subtype.ext
-    exact (countSlotEquiv x).apply_symm_apply s.1
+    exact (countSlotEquiv x).apply_symm_apply s.val
 
 /-- The labels assigned to one leaf are equivalent to that leaf's count slots. -/
 private noncomputable def countAssignmentFiberEquiv
     (x : InventoryState (DyadicNode L) m) (i : DyadicNode L) :
     ↥(Finset.univ.filter fun j : Fin m => countAssignment x j = i) ≃
-      Fin (x.1 i) :=
+      Fin (x.val i) :=
   (countAssignmentFiberSlotEquiv x i).trans (countSlotFiberEquiv x i)
 
 /-- The slot enumeration has exactly the prescribed fiber cardinalities. -/
 private theorem countAssignment_fiber_card
     (x : InventoryState (DyadicNode L) m) (i : DyadicNode L) :
     (Finset.univ.filter fun j : Fin m => countAssignment x j = i).card =
-      x.1 i := by
+      x.val i := by
   rw [← Fintype.card_coe
     (Finset.univ.filter fun j : Fin m => countAssignment x j = i)]
   simpa only [Fintype.card_fin] using
@@ -129,10 +129,10 @@ theorem ofCountState_location
 @[simp]
 theorem ofCountState_leafCount
     (x : InventoryState (DyadicNode L) m) (i : DyadicNode L) :
-    (ofCountState x).leafCount i = x.1 i := by
+    (ofCountState x).leafCount i = x.val i := by
   change
     (Finset.univ.filter fun j : Fin m => countAssignment x j = i).card =
-      x.1 i
+      x.val i
   exact countAssignment_fiber_card x i
 
 /-- The canonical spatial realization projects back to the original state. -/

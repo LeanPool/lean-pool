@@ -132,7 +132,7 @@ theorem isPrimitive_of_unit {u d : J} (hd : d * d = d) (hd0 : d ≠ 0) (hud : u 
 theorem isPrimitive_coe_of_peirceOne {c : J} (hc : c * c = c) {d : ↥(peirceOneSub hc)}
     (hd : IsPrimitive d) : IsPrimitive (d : J) := by
   refine isPrimitive_of_unit (congrArg Subtype.val hd.idem)
-    (fun h => hd.ne_zero (Subtype.ext (h.trans (ZeroMemClass.coe_zero _).symm))) d.2 ?_
+    (fun h => hd.ne_zero (Subtype.ext (h.trans (ZeroMemClass.coe_zero _).symm))) d.property ?_
   intro y hy hdy hcy
   rcases hd.eq_zero_or_eq (d := ⟨y, hcy⟩) (Subtype.ext hy) (Subtype.ext hdy) with h | h
   · exact Or.inl (congrArg Subtype.val h)
@@ -143,7 +143,7 @@ theorem isPrimitive_coe_of_peirceOne {c : J} (hc : c * c = c) {d : ↥(peirceOne
 `J₀(c)` read backwards. -/
 theorem isPrimitive_coe_of_peirceZero {c : J} (hc : c * c = c) {d : ↥(peirceZeroSub hc)}
     (hd : IsPrimitive d) : IsPrimitive (d : J) := by
-  have hd2 : c * (d : J) = 0 := d.2
+  have hd2 : c * (d : J) = 0 := d.property
   have hud : ((1 : J) - c) * (d : J) = (d : J) := by
     rw [sub_mul, EuclideanJordanAlgebra.one_mul, hd2, sub_zero]
   refine isPrimitive_of_unit (congrArg Subtype.val hd.idem)
@@ -173,7 +173,8 @@ theorem exists_frame_of_split {c : J} (hc : c * c = c) {n₁ n₀ : ℕ}
     congrArg Subtype.val (F₁.orthIdem.orth i j hij)
   have hborth : ∀ i j, i ≠ j → b i * b j = 0 := fun i j hij =>
     congrArg Subtype.val (F₀.orthIdem.orth i j hij)
-  have hcross : ∀ i j, a i * b j = 0 := fun i j => eigen_one_mul_zero hc (F₁.p i).2 (F₀.p j).2
+  have hcross : ∀ i j, a i * b j = 0 := fun i j =>
+    eigen_one_mul_zero hc (F₁.p i).property (F₀.p j).property
   refine ⟨{ p := Fin.append a b, orthIdem := ⟨?_, ?_⟩, primitive := ?_, complete := ?_ }⟩
   · refine Fin.addCases ?_ ?_
     · intro i; simp only [Fin.append_left]; exact haidem i

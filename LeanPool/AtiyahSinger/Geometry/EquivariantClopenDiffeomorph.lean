@@ -79,10 +79,10 @@ def openPreimageDiffeomorph
   right_inv x := Subtype.ext (e.apply_symm_apply x.val)
   contMDiff_toFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    exact e.contMDiff.comp contMDiff_subtype_val
+    exact e.contMDiff.comp contMDiff_subtypeVal
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    exact e.symm.contMDiff.comp contMDiff_subtype_val
+    exact e.symm.contMDiff.comp contMDiff_subtypeVal
 
 variable [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N]
@@ -100,11 +100,11 @@ theorem cotangentDiffeomorph_openPreimage
   -- Both actual open inclusions have identity native derivatives.
   have hderiv (y : U) : mfderiv I I d.symm y = mfderiv I I e.symm y.val := by
     have hleft := mfderiv_comp (I := I) (I' := I) (I'' := I) y
-      ((contMDiff_subtype_val (U := V) (n := ∞)).mdifferentiable (by simp) (d.symm y))
+      ((contMDiff_subtypeVal (U := V) (n := ∞)).mdifferentiable (by simp) (d.symm y))
       (d.symm.mdifferentiable (by simp) y)
     have hright := mfderiv_comp (I := I) (I' := I) (I'' := I) y
       (e.symm.mdifferentiable (by simp) y.val)
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) y)
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) y)
     have hmaps : (Subtype.val : V → N) ∘ d.symm = e.symm ∘ (Subtype.val : U → M) := rfl
     rw [hmaps, hright, mfderiv_openSubtypeVal, mfderiv_openSubtypeVal] at hleft
     apply ContinuousLinearMap.ext

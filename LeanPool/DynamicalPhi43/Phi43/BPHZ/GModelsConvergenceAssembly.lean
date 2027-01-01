@@ -61,9 +61,9 @@ theorem phi43GModels_convergence_of_steps' (hG1 : RenormalisedCanonicalModelStat
     (hin : ∀ (N : ℕ) (κ : RegularityStructures.Phi43.Kappa),
       RegularityStructures.Phi43.ShiftedBphzInputs.{u} N κ) :
     ∀ (κ : RegularityStructures.Phi43.Kappa)
-    (_hκE : κ.1 ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (_hN : 5 ≤ N)
+    (_hκE : κ.val ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (_hN : 5 ≤ N)
     (η : RegularityStructures.NegExponent)
-    (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ))) (_hκη : κ.1 < -(1 / 2 : ℝ) - η)
+    (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ))) (_hκη : κ.val < -(1 / 2 : ℝ) - η)
     (ρ ρ' : RegularityStructures.ParabolicSpace → ℝ)
     (_hρ : RegularityStructures.Phi43.IsMollifier ρ) (_hρ' : RegularityStructures.Phi43.IsMollifier
       ρ')

@@ -69,7 +69,7 @@ private lemma detector_tropical (P : Place F) :
     rw [neg_neg]
     apply Finsupp.ext
     intro Q
-    simp only [Finsupp.sup_apply, Finsupp.zero_apply, Finsupp.inf_apply, Finsupp.neg_apply,
+    simp only [Finsupp.sup_apply, zero_apply, Finsupp.inf_apply, neg_apply,
       divs_apply]
     by_cases h : Q = P
     · subst Q

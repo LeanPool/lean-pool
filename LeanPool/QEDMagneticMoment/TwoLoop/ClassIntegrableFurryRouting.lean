@@ -100,17 +100,17 @@ theorem lineIdx_fermion_lt : ∀ f : FermionLine cP, (lineIdx (.inl f : Line cP)
 /-! ### External momenta and the frozen routing -/
 
 theorem extPsi_iff (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cP.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cP.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cP.1.2 (.inl 0) = .inr a) ↔ v = 2 := by
+    (∃ a : PS, a.1 = v ∧ cP.val.2 (.inl 0) = .inr a) ↔ v = 2 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cP.1.1 (.inl 0) = .inr t) ↔ v = 1 := by
+    (∃ t : FV, t.val = v ∧ cP.val.1 (.inl 0) = .inr t) ↔ v = 1 := by
   revert v
   decide +kernel
 
@@ -215,24 +215,24 @@ theorem lineMomentum₂_cP {pOut pIn kIn : Fin 1 → Fin 4 → ℝ} (hmom : pOut
 
 /-- The flavoring with the open line of flavour `0` and the loop `2, 3, 4` of flavour `f`. -/
 def flavF (f : Fin 3) : Flavoring (gauges 5) :=
-  ⟨fun t => if 2 ≤ t.1.val then f else 0, fun _ h => absurd rfl h⟩
+  ⟨fun t => if 2 ≤ t.val.val then f else 0, fun _ h => absurd rfl h⟩
 
-theorem flavF_apply (f : Fin 3) : (flavF f).1 (fv5 0) = 0 ∧ (flavF f).1 (fv5 1) = 0 ∧
-    (flavF f).1 (fv5 2) = f ∧ (flavF f).1 (fv5 3) = f ∧ (flavF f).1 (fv5 4) = f := by
+theorem flavF_apply (f : Fin 3) : (flavF f).val (fv5 0) = 0 ∧ (flavF f).val (fv5 1) = 0 ∧
+    (flavF f).val (fv5 2) = f ∧ (flavF f).val (fv5 3) = f ∧ (flavF f).val (fv5 4) = f := by
   simp [flavF, fv5]
 
 theorem preserves_flavF : ∀ f : Fin 3, Preserves cP (flavF f) := by
   unfold Preserves
   decide +kernel
 
-theorem fermionPerm_cP : cP.1.1 (.inr (fv5 0)) = .inl 0 ∧ cP.1.1 (.inr (fv5 1)) = .inr (fv5 0) ∧
-    cP.1.1 (.inl 0) = .inr (fv5 1) ∧ cP.1.1 (.inr (fv5 2)) = .inr (fv5 4) ∧
-    cP.1.1 (.inr (fv5 3)) = .inr (fv5 2) ∧ cP.1.1 (.inr (fv5 4)) = .inr (fv5 3) := by
+theorem fermionPerm_cP : cP.val.1 (.inr (fv5 0)) = .inl 0 ∧ cP.val.1 (.inr (fv5 1)) = .inr (fv5 0) ∧
+    cP.val.1 (.inl 0) = .inr (fv5 1) ∧ cP.val.1 (.inr (fv5 2)) = .inr (fv5 4) ∧
+    cP.val.1 (.inr (fv5 3)) = .inr (fv5 2) ∧ cP.val.1 (.inr (fv5 4)) = .inr (fv5 3) := by
   decide +kernel
 
 /-- **The preserved flavorings**: the open line has flavour `0`, the loop one flavour. -/
 theorem preserves_iff (φ : Flavoring (gauges 5)) :
-    Preserves cP φ ↔ φ = flavF (φ.1 (fv5 2)) := by
+    Preserves cP φ ↔ φ = flavF (φ.val (fv5 2)) := by
   refine ⟨fun hφ => ?_, fun h => h ▸ preserves_flavF _⟩
   obtain ⟨s0, s1, s2, s3, s4, s5⟩ := fermionPerm_cP
   have h0 := hφ (.inr (fv5 0))
@@ -247,7 +247,7 @@ theorem preserves_iff (φ : Flavoring (gauges 5)) :
   apply Subtype.ext
   funext t
   obtain ⟨j, hj⟩ := t
-  change φ.1 (fv5 j) = (flavF (φ.1 (fv5 2))).1 (fv5 j)
+  change φ.val (fv5 j) = (flavF (φ.val (fv5 2))).val (fv5 j)
   fin_cases j
   · exact h0.symm.trans (flavF_apply _).1.symm
   · exact (h1.symm.trans h0.symm).trans (flavF_apply _).2.1.symm
@@ -260,18 +260,18 @@ theorem sum_preserves {M : Type*} [AddCommMonoid M]
     [DecidablePred (Preserves cP)] (F : Flavoring (gauges 5) → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring (gauges 5))).filter (Preserves cP), F φ =
       ∑ f : Fin 3, F (flavF f) :=
-  Finset.sum_nbij' (fun φ => φ.1 (fv5 2)) flavF (fun _ _ => Finset.mem_univ _)
+  Finset.sum_nbij' (fun φ => φ.val (fv5 2)) flavF (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, preserves_flavF f⟩)
     (fun φ hφ => ((preserves_iff φ).mp (Finset.mem_filter.mp hφ).2).symm)
     (fun f _ => (flavF_apply f).2.2.1)
     (fun φ hφ => by rw [← (preserves_iff φ).mp (Finset.mem_filter.mp hφ).2])
 
-theorem not_sameCycle_ext_loop : ¬ Equiv.Perm.SameCycle cP.1.1 (.inl 0) (.inr (fv5 2)) := by
+theorem not_sameCycle_ext_loop : ¬ Equiv.Perm.SameCycle cP.val.1 (.inl 0) (.inr (fv5 2)) := by
   rw [sameCycle_iff_of_pow_three cP_pow_three]
   decide +kernel
 
-theorem sameCycle_ext_or_loop : ∀ x : Fin 1 ⊕ FV, Equiv.Perm.SameCycle cP.1.1 x (.inl 0) ∨
-    Equiv.Perm.SameCycle cP.1.1 x (.inr (fv5 2)) := by
+theorem sameCycle_ext_or_loop : ∀ x : Fin 1 ⊕ FV, Equiv.Perm.SameCycle cP.val.1 x (.inl 0) ∨
+    Equiv.Perm.SameCycle cP.val.1 x (.inr (fv5 2)) := by
   simp only [sameCycle_iff_of_pow_three cP_pow_three]
   decide +kernel
 
@@ -294,9 +294,9 @@ open scoped Classical in
 /-- The regulator weight (X₇) of the flavour-`f` loop is `c_f`. -/
 theorem loopWeight_flavF (P : Params) (f : Fin 3) : loopWeight P cP (flavF f) = P.loopCoeff f := by
   rw [loopWeight, Fintype.prod_eq_single loopF fun q hq => absurd (eq_loopF q) hq]
-  have hq : (Quotient.mk _ loopF.1.out : Quotient (Equiv.Perm.SameCycle.setoid cP.1.1)) =
+  have hq : (Quotient.mk _ loopF.val.out : Quotient (Equiv.Perm.SameCycle.setoid cP.val.1)) =
       Quotient.mk _ (.inr (fv5 2)) := Quotient.out_eq _
-  have hsc : Equiv.Perm.SameCycle cP.1.1 loopF.1.out (.inr (fv5 2)) := Quotient.exact hq
+  have hsc : Equiv.Perm.SameCycle cP.val.1 loopF.val.out (.inr (fv5 2)) := Quotient.exact hq
   rw [fermionFlavor_eq_of_sameCycle (preserves_flavF f) hsc]
   simp only [fermionFlavor, (flavF_apply f).2.2.1]
 

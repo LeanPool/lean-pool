@@ -75,7 +75,7 @@ theorem ginibreBrownian_original_killed_compact_path_law {Ω : Type*}
       (ginibreBrownianFullContinuousNoise n B α ω).val))).restrict
         (ginibreHamiltonianCompactSurvival n T R)=
     (P.withDensity (fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-      ginibreHamiltonianKilledOUActionWeight n α T R T.property
+      ginibreHamiltonianKilledOUActionWeight n α T R T.val_nonneg
         (ginibreHamiltonianOUReferenceHorizon n α z B T ω)))).map
           (ginibreHamiltonianOUReferenceHorizon n α z B T) := by
   classical
@@ -92,7 +92,7 @@ theorem ginibreBrownian_original_killed_compact_path_law {Ω : Type*}
   let G := ginibreHamiltonianCompactSurvival n (T : ℝ) R
   let S := O ⁻¹' G
   let e := fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-    ginibreHamiltonianOUActionWeight n α T T.property (O ω))
+    ginibreHamiltonianOUActionWeight n α T T.val_nonneg (O ω))
   have hOm : Measurable O := ginibreHamiltonianOUReferenceHorizon_measurable n α z B P hB T
   have hG : MeasurableSet G := ginibreHamiltonianCompactSurvival_measurableSet n T R
   have hS : MeasurableSet S := hG.preimage hOm
@@ -104,7 +104,7 @@ theorem ginibreBrownian_original_killed_compact_path_law {Ω : Type*}
           by
     constructor
     · intro h t ht
-      have hh := h (⟨t, ⟨t.property, by exact_mod_cast ht⟩⟩ : Icc (0 : ℝ) (T : ℝ))
+      have hh := h (⟨t, ⟨t.val_nonneg, by exact_mod_cast ht⟩⟩ : Icc (0 : ℝ) (T : ℝ))
       change ginibreHamiltonianOUReferenceProcess n α z B (t : ℝ).toNNReal ω∈_ at hh
       simpa only [Real.toNNReal_coe] using hh
     · intro h t
@@ -132,12 +132,12 @@ theorem ginibreBrownian_original_killed_compact_path_law {Ω : Type*}
     change ENNReal.ofReal (brownianVectorExponentialIntegralDensity
       (fun i r ω => ginibreInteractionBrownianTilt n α (Y r ω) i) T (fun i => M i T) ω)=
       ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-        ginibreHamiltonianOUActionWeight n α T T.property (O ω))
+        ginibreHamiltonianOUActionWeight n α T T.val_nonneg (O ω))
     rw [hh.2.2, hLocal]
   have hdeP : ∀ᵐ ω ∂P, ω∈S → d ω=e ω := hPQ.ae_le hdeQ
   have hIndicator : S.indicator e=fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n
       z)*
-      ginibreHamiltonianKilledOUActionWeight n α T R T.property (O ω)) := by
+      ginibreHamiltonianKilledOUActionWeight n α T R T.val_nonneg (O ω)) := by
     funext ω
     by_cases hmem : ω∈S
     · have hm : O ω∈ginibreHamiltonianCompactSurvival n T R := hmem

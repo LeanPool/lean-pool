@@ -115,7 +115,7 @@ theorem existsUnique_representationCharacter :
   have hext (f k : RepresentationGrothendieckGroup G →+ (G → ℂ))
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = k (finiteRepresentationClass ρ)) : f = k := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Extend tensor multiplicativity first in the second variable, then in the first.
   have hρ (ρ : FiniteContinuousRepresentation G) :
@@ -192,7 +192,7 @@ theorem representationCharacter_continuous (a : RepresentationGrothendieckGroup 
   refine Quotient.inductionOn a ?_
   intro z
   change Continuous (representationCharacter G ((QuotientAddGroup.mk' _) z))
-  induction z using FreeAbelianGroup.induction_on with
+  induction z using FreeAddCommGroup.induction_on with
   | zero => simpa only [map_zero, Pi.zero_def] using (continuous_const (y := (0 : ℂ)))
   | of ρ =>
     change Continuous (representationCharacter G (finiteRepresentationClass ρ))
@@ -215,7 +215,7 @@ theorem representationCharacter_conj (a : RepresentationGrothendieckGroup G) (g 
       (Pi.evalAddMonoidHom (fun _ : G ↦ ℂ) g).comp
         (representationCharacter G).toAddMonoidHom := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     change representationCharacter G (finiteRepresentationClass ρ) (h * g * h⁻¹) =
       representationCharacter G (finiteRepresentationClass ρ) g
@@ -236,7 +236,7 @@ theorem representationCharacter_apply_one (a : RepresentationGrothendieckGroup G
         (representationCharacter G).toAddMonoidHom =
       (Int.castAddHom ℂ).comp (representationDimension G) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     change representationCharacter G (finiteRepresentationClass ρ) 1 =
       (representationDimension G (finiteRepresentationClass ρ) : ℂ)
@@ -264,7 +264,7 @@ theorem representationCharacter_restrict (φ : H →ₜ* G)
       (Pi.evalAddMonoidHom (fun _ : G ↦ ℂ) (φ h)).comp
         (representationCharacter G).toAddMonoidHom := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     change representationCharacter H (representationRestriction φ (finiteRepresentationClass ρ)) h =
       representationCharacter G (finiteRepresentationClass ρ) (φ h)
@@ -292,7 +292,7 @@ theorem representationCharacter_injective [CompactSpace G] [T2Space G] :
     change ∃ ρ σ : FiniteContinuousRepresentation G,
       (QuotientAddGroup.mk' _) v = finiteRepresentationClass ρ - finiteRepresentationClass σ
     let τ := FiniteContinuousRepresentation.trivial (G := G)
-    induction v using FreeAbelianGroup.induction_on with
+    induction v using FreeAddCommGroup.induction_on with
     | zero => exact ⟨τ, τ, by simp⟩
     | of ρ =>
       refine ⟨ρ.directSum τ, τ, ?_⟩

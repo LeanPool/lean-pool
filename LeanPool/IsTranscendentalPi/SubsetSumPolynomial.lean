@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Polynomial.OfFn
 public import LeanPool.IsTranscendentalPi.ComplexExponential
 import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Polynomial.Vieta
 
 /-!
@@ -157,7 +158,7 @@ lemma coeff_polyOfSubsetSums_as_coeff_poly
     ∃ Q : MvPolynomial (Fin n) ℤ,
       ((polyOfSubsetSums (valuesFin b)).coeff k)
         = algebraMap R S (MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-          (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q) := by
+          (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q) := by
   obtain ⟨Q, hQ⟩ := symmetric_poly_at_roots_eq_poly_of_esymm
     (B := B) (a := b) hmonic hroots
     (((-1 : ℤ) ^ ((subsetSums (valuesFin b)).card - k)) •
@@ -178,7 +179,7 @@ lemma coeff_polyOfNonzeroSubsetSums_as_coeff_poly
     ∃ Q : MvPolynomial (Fin n) ℤ,
       ((polyOfNonzeroSubsetSums (valuesFin b)).coeff k)
         = algebraMap R S (MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-          (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q) := by
+          (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q) := by
   obtain ⟨Q, hQ⟩ := coeff_polyOfSubsetSums_as_coeff_poly (B := B) (b := b) hmonic hroots
     (k := k + (subsetSums (valuesFin b)).count 0) hk
   refine ⟨Q, ?_⟩
@@ -198,7 +199,7 @@ lemma polyOfNonzeroSubsetSums_as_poly
   by_cases hk : k + (subsetSums (valuesFin a)).count 0 ≤ (subsetSums (valuesFin a)).card
   · obtain ⟨Q, hQ⟩ := coeff_polyOfNonzeroSubsetSums_as_coeff_poly B a hmonic hroots hk
     refine ⟨MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-      (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q, ?_⟩
+      (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q, ?_⟩
     simpa [eq_comm] using hQ
   · refine ⟨0, ?_⟩
     simp only [_root_.map_zero]

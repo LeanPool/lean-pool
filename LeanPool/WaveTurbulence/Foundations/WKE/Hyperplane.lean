@@ -56,7 +56,7 @@ theorem span_unitVec {ℓ : Mom d} (hℓ : ℓ ≠ 0) : (ℝ ∙ unitVec ℓ) = 
   Submodule.span_singleton_smul_eq (by simpa using hℓ) ℓ
 
 theorem inner_eq_zero_of_mem_perp {ℓ : Mom d} (w : ↥(ℝ ∙ ℓ)ᗮ) : ⟪ℓ, (w : Mom d)⟫_ℝ = 0 :=
-  Submodule.mem_orthogonal_singleton_iff_inner_right.mp w.2
+  Submodule.mem_orthogonal_singleton_iff_inner_right.mp w.property
 
 theorem inner_unitVec_eq_zero_of_mem_perp {ℓ : Mom d} (w : ↥(ℝ ∙ ℓ)ᗮ) :
     ⟪unitVec ℓ, (w : Mom d)⟫_ℝ = 0 := by

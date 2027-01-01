@@ -101,9 +101,9 @@ theorem isKernelWeakSolutionTorus_reindex [Fintype ι₁] [Fintype ι₂] [∀ i
     [∀ i j, Fintype (Γ₂ i j)] (σ : ι₁ ≃ ι₂) (e : ∀ i j, Γ₁ i j ≃ Γ₂ (σ i) (σ j))
     {ν t₀ t₁ : ℝ} {bv : ℝ → Vec 2 → Vec 2} {k Dm : ℕ}
     {B₁ : ∀ (i j : ι₁) (_ : Γ₁ i j) (d : ↥(Finset.Icc 2 Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
     {B₂ : ∀ (i j : ι₂) (_ : Γ₂ i j) (d : ↥(Finset.Icc 2 Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
     {S₁ : ∀ i j (_ : Γ₁ i j), ℝ → (Lp ℝ 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
       (Lp ℝ 2 (volume.restrict AVenhance.unitCube))}
     {S₂ : ∀ i j (_ : Γ₂ i j), ℝ → (Lp ℝ 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -139,14 +139,14 @@ theorem isKernelWeakSolutionTorus_reindex [Fintype ι₁] [Fintype ι₂] [∀ i
   · intro i' t ht φ
     obtain ⟨i, rfl⟩ := σ.surjective i'
     have hflux : (fun s x => ∑ j' : ι₂, ∑ α' : Γ₂ (σ i) j', ∑ d : ↥(Finset.Icc 2 Dm),
-        B₂ (σ i) j' α' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y' (σ i) j' α' s).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        B₂ (σ i) j' α' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y' (σ i) j' α' s).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) =
         (fun s x => ∑ j : ι₁, ∑ α : Γ₁ i j, ∑ d : ↥(Finset.Icc 2 Dm),
-        B₁ i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        B₁ i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y i j α s).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) := by
       funext s x
       rw [← σ.sum_comp]
@@ -170,17 +170,17 @@ theorem isRegSolution_reindex {G Gw : GenStage D ScalarH Dm b j₀}
     (hS : ∀ v u (γ : G.fam.Γ v u), Gw.sysS P' seedK' freshK' φ₀ hφ₀ (ι v) (ι u) (e v u γ) =
       G.sysS P seedK freshK φ₀ hφ₀ v u γ)
     {ν : ℝ} {bv : ℝ → Vec 2 → Vec 2} {k : ℕ} {t₀ t₁ : ℝ}
-    {f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.1.root)}
-    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root)}
-    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root)}
-    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.val.root)}
+    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root)}
+    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root)}
+    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root)}
     (h : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0) U W Y) :
-    ∃ Y' : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root),
+    ∃ Y' : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root),
       Gw.IsRegSolution P' seedK' freshK' φ₀ hφ₀ ν bv k t₀ t₁ (fun v => f (ι.symm v))
         (fun _ _ => 0) (fun _ _ => 0) (rerootFamily ι U) (rerootFamily ι W) Y' :=
   (isKernelWeakSolutionTorus_reindex (Γ₁ := G.fam.Γ) (Γ₂ := Gw.fam.Γ) ι e
-    (B₁ := fun v u γ d => G.physCoeff v u γ d.1) (B₂ := fun v u γ d => Gw.physCoeff v u γ d.1)
-    (fun v u γ d => hB v u γ d.1) hS h : _)
+    (B₁ := fun v u γ d => G.physCoeff v u γ d.val) (B₂ := fun v u γ d => Gw.physCoeff v u γ d.val)
+    (fun v u γ d => hB v u γ d.val) hS h : _)
 
 /-- **The raw system of the weak stage** (`WeakEntryRawSolutionStatement`). -/
 theorem weak_entry_raw_solution (plan : Assembly.WeakEntryGluePlan) :
@@ -264,9 +264,9 @@ private theorem full_fiber_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j�
     (G : GenStage D ScalarH Dm b j₀) (hgen : WeakHolGen G)
     (k : ℤ) (hk : Odd k) (ρ : ℝ)
     (A : RealChain) (hA : IsAdmissibleChain D b j₀ G.level k A)
-    (v u : CompIn G.comps) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ)
+    (v u : CompIn G.comps) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ)
     (hγ : γ ∈ (familyLiftData D G.level k A ρ (G.fam.fiber ⟨k, hk⟩ ⟨A, hA⟩)).edge v u d)
-    (β : DerivativeWord2 (d.1 - 1)) (c : Fin 2) :
+    (β : DerivativeWord2 (d.val - 1)) (c : Fin 2) :
     let Ω := ladderOmega D b j₀ G.level k A ρ
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
@@ -285,7 +285,7 @@ private theorem full_fiber_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j�
   split_ifs at hγ₁ with hd
   · simp only [Option.some.injEq] at hγ₁
     subst γ₀
-    obtain ⟨f, F, hF, hval⟩ := hgen v u γ₁ d.1 β c
+    obtain ⟨f, F, hF, hval⟩ := hgen v u γ₁ d.val β c
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
     let Ω := ladderOmega D b j₀ G.level k A ρ
@@ -295,7 +295,7 @@ private theorem full_fiber_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j�
     obtain ⟨hr, hm, hj⟩ := holomorphic_recenter_data hΛ hb (hF ⟨k, hk⟩).2 A ρ T
       (fun t => D.cellScaleSq G.level * t) (continuous_const.mul continuous_id) hclock
     have he t (ht : t ∈ T) (X : Vec 2 × Vec 2) (hX : X.2 ∈ Ω) :
-        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ γ₁ d.1 β
+        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ γ₁ d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • X.2) X.1 c =
           f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • X.2)) X.1 := by
       rw [hval ⟨k, hk⟩ ⟨A, hA⟩ _ (hclock ht), smul_smul, mul_div_cancel₀ _ hε]
@@ -305,12 +305,12 @@ private theorem full_fiber_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j�
     · intro Y hY
       convert hm Y hY using 1
       funext Z
-      exact he Z.1 Z.1.2 (Z.2, Y) hY
+      exact he Z.1 Z.1.property (Z.2, Y) hY
     · intro K hK hKO n
       obtain ⟨B, hB, hbound⟩ := hj K hK hKO n
       refine ⟨B, hB, fun t ht X hX => ?_⟩
       have heq : (fun Z : Vec 2 × Vec 2 =>
-          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ γ₁ d.1 β
+          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ γ₁ d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • Z.2) Z.1 c) =ᶠ[𝓝 X]
           (fun Z => f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • Z.2)) Z.1) := by
         filter_upwards [((AVRegularity.Providers.GenSem.isOpen_ladderOmega D b j₀ G.level k A
@@ -409,13 +409,13 @@ theorem weak_full_readout_models_of_generation (plan : WeakEntryGluePlan)
     · exact weakConstruction_output_natural x.P _ x.M A.Jw 0 _ g.stage g.construction i
         (by omega) (by omega)
   have hj : x.j₀ ≤ i := by
-    have ha := ((g.stage i).actual ⟨k, hk⟩).2
+    have ha := ((g.stage i).actual ⟨k, hk⟩).property
     rw [hn.2.2.1 ⟨k, hk⟩] at ha
     have hh := ha.2.1
     simpa only [nativeChain, List.length_nil, Nat.add_zero, hl,
       Nat.sub_add_cancel (show 1 ≤ i by omega)] using hh
   have hA : IsAdmissibleChain x.D A.bw x.j₀ (g.stage i).level k (nativeChain i k) := by
-    have hh := ((g.stage i).actual ⟨k, hk⟩).2
+    have hh := ((g.stage i).actual ⟨k, hk⟩).property
     rw [hn.2.2.1 ⟨k, hk⟩] at hh
     simpa only [hl] using hh
   have hctx : (g.stage i).actual ⟨k, hk⟩ = ⟨nativeChain i k, hA⟩ :=

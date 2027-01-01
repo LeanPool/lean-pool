@@ -46,7 +46,7 @@ noncomputable def corThinLaw (F : Measure ℝ≥0) (A : Finset (Edge 1))
     (α : Icc (0 : ℝ≥0) 1) : Measure (Config 1) := by
   classical
   exact Measure.infinitePi (fun e =>
-    if e ∈ A then (1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F else F)
+    if e ∈ A then (1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F else F)
 
 private theorem measurable_cor_min : Measurable (fun uv : ℝ≥0 × ℝ≥0 => min uv.1 uv.2) :=
   measurable_fst.min measurable_snd
@@ -86,7 +86,7 @@ private theorem corMinLaw_rnDeriv_le (F : Measure ℝ≥0) [IsProbabilityMeasure
 /-- The single-edge mixture density relative to the original weight law. -/
 noncomputable def corThinDensity (F : Measure ℝ≥0) (α : Icc (0 : ℝ≥0) 1)
     (x : ℝ≥0) : ℝ≥0∞ :=
-  1 - (α.1 : ℝ≥0∞) + (α.1 : ℝ≥0∞) * (corMinLaw F).rnDeriv F x
+  1 - (α.val : ℝ≥0∞) + (α.val : ℝ≥0∞) * (corMinLaw F).rnDeriv F x
 
 theorem measurable_corThinDensity (F : Measure ℝ≥0) (α : Icc (0 : ℝ≥0) 1) :
     Measurable (corThinDensity F α) :=
@@ -95,9 +95,9 @@ theorem measurable_corThinDensity (F : Measure ℝ≥0) (α : Icc (0 : ℝ≥0) 
 theorem corThinDensity_withDensity (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (α : Icc (0 : ℝ≥0) 1) :
     F.withDensity (corThinDensity F α) =
-      (1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F := by
-  have h : corThinDensity F α = (1 - (α.1 : ℝ≥0∞)) • (1 : ℝ≥0 → ℝ≥0∞) +
-      (α.1 : ℝ≥0∞) • (corMinLaw F).rnDeriv F := by
+      (1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F := by
+  have h : corThinDensity F α = (1 - (α.val : ℝ≥0∞)) • (1 : ℝ≥0 → ℝ≥0∞) +
+      (α.val : ℝ≥0∞) • (corMinLaw F).rnDeriv F := by
     funext x
     simp only [corThinDensity, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.one_apply, mul_one]
   rw [h, withDensity_add_left (by fun_prop), withDensity_smul _ (f := (1 : ℝ≥0 →
@@ -107,9 +107,9 @@ theorem corThinDensity_withDensity (F : Measure ℝ≥0) [IsProbabilityMeasure F
 
 private theorem corThin_mix_mass (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (α : Icc (0 : ℝ≥0) 1) :
-    IsProbabilityMeasure ((1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F) := by
+    IsProbabilityMeasure ((1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F) := by
   constructor
-  have ha : (α.1 : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.2.2
+  have ha : (α.val : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.property.2
   simpa only [add_apply, MeasurableSet.univ, smul_apply, smul_eq_mul,
     measure_univ, mul_one] using tsub_add_cancel_of_le ha
 
@@ -117,7 +117,7 @@ open scoped Classical in
 private theorem corThinLaw_coordinate_probability (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1) (e : Edge 1) :
     IsProbabilityMeasure
-      (if e ∈ A then (1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F else F) := by
+      (if e ∈ A then (1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F else F) := by
   split
   · exact corThin_mix_mass F α
   · infer_instance
@@ -134,7 +134,7 @@ open scoped Classical in
 theorem corThinLaw_map_eval (F : Measure ℝ≥0) [IsProbabilityMeasure F] (A : Finset (Edge 1))
     (α : Icc (0 : ℝ≥0) 1) (e : Edge 1) :
     (corThinLaw F A α).map (fun x => x e) =
-      if e ∈ A then (1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F else F := by
+      if e ∈ A then (1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F else F := by
   unfold corThinLaw
   let (i : Edge 1) := corThinLaw_coordinate_probability F A α i
   exact Measure.infinitePi_map_eval _ _
@@ -145,14 +145,14 @@ theorem corThinLaw_empty (F : Measure ℝ≥0) (α : Icc (0 : ℝ≥0) 1) :
   simp [corThinLaw]
 
 theorem corThinLaw_of_zero (F : Measure ℝ≥0) (A : Finset (Edge 1))
-    (α : Icc (0 : ℝ≥0) 1) (hα : α.1 = 0) :
+    (α : Icc (0 : ℝ≥0) 1) (hα : α.val = 0) :
     corThinLaw F A α = Measure.infinitePi (fun _ : Edge 1 => F) := by
   simp [corThinLaw, hα]
 
 private theorem corThinDensity_sq_bound (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (α : Icc (0 : ℝ≥0) 1) :
-    ∫⁻ x, corThinDensity F α x ^ 2 ∂F ≤ 1 + (α.1 : ℝ≥0∞) ^ 2 := by
-  let a : ℝ≥0∞ := α.1
+    ∫⁻ x, corThinDensity F α x ^ 2 ∂F ≤ 1 + (α.val : ℝ≥0∞) ^ 2 := by
+  let a : ℝ≥0∞ := α.val
   let c : ℝ≥0∞ := 1 - a
   let f := (corMinLaw F).rnDeriv F
   have hf : Measurable f := Measure.measurable_rnDeriv _ _
@@ -160,8 +160,8 @@ private theorem corThinDensity_sq_bound (F : Measure ℝ≥0) [IsProbabilityMeas
     rw [← setLIntegral_univ, Measure.setLIntegral_rnDeriv' (corMinLaw_ac F) MeasurableSet.univ,
       measure_univ]
   have ha : a ≤ 1 := by
-    change (α.1 : ℝ≥0∞) ≤ 1
-    exact_mod_cast α.2.2
+    change (α.val : ℝ≥0∞) ≤ 1
+    exact_mod_cast α.property.2
   have hc : c + a = 1 := tsub_add_cancel_of_le ha
   change ∫⁻ x, (c + a * f x) ^ 2 ∂F ≤ 1 + a ^ 2
   calc
@@ -226,13 +226,13 @@ private theorem cor_infinitePi_withDensity [DecidableEq ι] (F : Measure W) [IsP
     · simpa only [d, ite_eq_left hi] using hg
     · simp only [d, ite_eq_right hi]
       exact measurable_const
-  have hb (i : ι) : Measurable (b i) := measurable_const.indicator (ht i)
+  have hb (i : ι) (hi : i ∈ s) : Measurable (b i) := measurable_const.indicator (ht i hi)
   have hk (i : ι) : Measurable (k i) := by
     by_cases hi : i ∈ s
-    · simpa only [k, hi, ite_true] using (hd i).fun_mul (hb i)
+    · simpa only [k, hi, ite_true] using (hd i).fun_mul (hb i hi)
     · simpa only [k, hi, ite_false, mul_one] using hd i
   have hbox : MeasurableSet ((s : Set ι).pi t) :=
-    MeasurableSet.pi s.countable_toSet fun i _ => ht i
+    MeasurableSet.pi s.countable_toSet ht
   have hsplit (x : ι → W) :
       ((s : Set ι).pi t).indicator (fun x => ∏ i ∈ A, g (x i)) x =
         ∏ i ∈ A ∪ s, k i (x i) := by
@@ -254,7 +254,7 @@ private theorem cor_infinitePi_withDensity [DecidableEq ι] (F : Measure W) [IsP
   have hfactor (i : ι) :
       (∫⁻ y, k i y ∂F) = if i ∈ s then ν i (t i) else 1 := by
     by_cases hi : i ∈ s
-    · rw [ite_eq_left hi, ← hdν, withDensity_apply _ (ht i), ← lintegral_indicator (ht i)]
+    · rw [ite_eq_left hi, ← hdν, withDensity_apply _ (ht i hi), ← lintegral_indicator (ht i hi)]
       apply lintegral_congr
       intro y
       by_cases hy : y ∈ t i <;> simp [k, hi, b, hy]
@@ -311,7 +311,7 @@ private theorem cor_setLIntegral_sq_le {W : Type*} [MeasurableSpace W] (P : Meas
   rw [show (∫⁻ x, b x ∂P) = P E by exact lintegral_indicator_fun_one hE] at h
   calc
     _ ≤ ((∫⁻ x, D x ^ 2 ∂P) ^ (1 / (2 : ℝ)) * (P E) ^ (1 / (2 : ℝ))) ^ (2 : ℕ) :=
-      pow_le_pow_left' h 2
+      pow_le_pow_left h 2
     _ = _ := by
       rw [mul_pow, ← htwo, ← htwo, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
       norm_num
@@ -320,24 +320,24 @@ theorem corThinLaw_measure_sq_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) (hP : IsIIDWeights P F) (A : Finset (Edge 1))
     (α : Icc (0 : ℝ≥0) 1) (E : Set (Config 1)) (hE : MeasurableSet E) :
     (corThinLaw F A α E) ^ 2 ≤
-      ENNReal.ofReal (Real.exp (A.card * (α.1 : ℝ) ^ 2)) * P E := by
+      ENNReal.ofReal (Real.exp (A.card * (α.val : ℝ) ^ 2)) * P E := by
   let D : Config 1 → ℝ≥0∞ := fun x => ∏ e ∈ A, corThinDensity F α (x e)
   have hD : Measurable D := A.measurable_prod fun e _ =>
     (measurable_corThinDensity F α).comp (measurable_pi_apply e)
-  have hmoment : ∫⁻ x, D x ^ 2 ∂P ≤ ENNReal.ofReal (Real.exp (A.card * (α.1 : ℝ) ^ 2)) := by
+  have hmoment : ∫⁻ x, D x ^ 2 ∂P ≤ ENNReal.ofReal (Real.exp (A.card * (α.val : ℝ) ^ 2)) := by
     rw [CurvatureVariance.Infra.FPP.IsIIDWeights.eq_infinitePi hP]
     simp only [D, ← Finset.prod_pow]
     rw [cor_lintegral_prod F A (fun _ x => corThinDensity F α x ^ (2 : ℕ))
       (fun _ => (measurable_corThinDensity F α).pow_const _)]
     calc
-      _ ≤ ∏ _e ∈ A, ENNReal.ofReal (Real.exp ((α.1 : ℝ) ^ 2)) := by
+      _ ≤ ∏ _e ∈ A, ENNReal.ofReal (Real.exp ((α.val : ℝ) ^ 2)) := by
         refine Finset.prod_le_prod fun _ _ => (corThinDensity_sq_bound F α).trans ?_
         rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_pow (by positivity),
           ← ENNReal.ofReal_one, ← ENNReal.ofReal_add (by norm_num : (0 : ℝ) ≤ 1) (sq_nonneg _)]
-        exact ENNReal.ofReal_le_ofReal (by simpa only [add_comm] using Real.add_one_le_exp ((α.1 :
+        exact ENNReal.ofReal_le_ofReal (by simpa only [add_comm] using Real.add_one_le_exp ((α.val :
           ℝ) ^ 2))
       _ = _ := by
-        rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
   rw [corThinLaw_eq_withDensity F P hP A α, withDensity_apply _ hE]
   exact (cor_setLIntegral_sq_le P D hD E hE).trans (by gcongr)
 
@@ -345,18 +345,18 @@ section Sampling
 
 /-- A Bernoulli selector with success probability `α`. -/
 noncomputable def corThinSelector (α : Icc (0 : ℝ≥0) 1) : Measure Bool :=
-  (1 - (α.1 : ℝ≥0∞)) • Measure.dirac false + (α.1 : ℝ≥0∞) • Measure.dirac true
+  (1 - (α.val : ℝ≥0∞)) • Measure.dirac false + (α.val : ℝ≥0∞) • Measure.dirac true
 
 instance corThinSelector.instIsProbabilityMeasure (α : Icc (0 : ℝ≥0) 1) :
     IsProbabilityMeasure (corThinSelector α) := by
   constructor
-  have ha : (α.1 : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.2.2
+  have ha : (α.val : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.property.2
   simpa only [corThinSelector, add_apply, MeasurableSet.univ, smul_apply,
     smul_eq_mul, measure_univ, mul_one] using tsub_add_cancel_of_le ha
 
 @[simp]
 theorem corThinSelector_apply_true (α : Icc (0 : ℝ≥0) 1) :
-    corThinSelector α {true} = (α.1 : ℝ≥0∞) := by
+    corThinSelector α {true} = (α.val : ℝ≥0∞) := by
   simp [corThinSelector, add_apply, smul_apply, Measure.dirac_apply']
 
 /-- Use the minimum of the old and fresh weights at the selected edges of `A`. -/
@@ -390,7 +390,7 @@ theorem measurable_corThinSample (A : Finset (Edge 1)) : Measurable (corThinSamp
 private theorem corThinSampleEdge_map (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1) (e : Edge 1) :
     ((F.prod F).prod (corThinSelector α)).map (corThinSampleEdge A e) =
-      if e ∈ A then (1 - (α.1 : ℝ≥0∞)) • F + (α.1 : ℝ≥0∞) • corMinLaw F else F := by
+      if e ∈ A then (1 - (α.val : ℝ≥0∞)) • F + (α.val : ℝ≥0∞) • corMinLaw F else F := by
   classical
   have h := measurable_corThinSampleEdge A e
   have hfalse : corThinSampleEdge A e ∘ (fun u => (u, false)) = Prod.fst := by
@@ -410,7 +410,7 @@ private theorem corThinSampleEdge_map (F : Measure ℝ≥0) [IsProbabilityMeasur
   · have htrue : corThinSampleEdge A e ∘ (fun u => (u, true)) = Prod.fst := by
       funext u
       simp [corThinSampleEdge, he]
-    have ha : (α.1 : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.2.2
+    have ha : (α.val : ℝ≥0∞) ≤ 1 := by exact_mod_cast α.property.2
     rw [ite_eq_right he, htrue, Measure.map_fst_prod, measure_univ, one_smul,
       ← add_smul, tsub_add_cancel_of_le ha, one_smul]
 

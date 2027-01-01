@@ -391,6 +391,17 @@ local notation "N" => raw R T L u t z Δ C B r
 local notation "N'" => next R T L u t z Δ C B r
 local notation "s'" => slots A r
 
+omit [Fintype F] in
+open scoped Classical in
+private theorem prepare_then_sweep {I : Type*} {input prepared ready output : Format}
+    {a : I → input.obj} {b : I → prepared.obj} {c : I → ready.obj} {d : I → output.obj}
+    {v preCost readyCost sweepCost : ℕ} {W : Set (Table F)} {weight : I → F}
+    (pre : Computes F v W input prepared a b (fun _ => 1) preCost)
+    (process : Computes F v W prepared ready b c (fun _ => 1) readyCost)
+    (sweep : Computes F v W ready output c d weight sweepCost) :
+    Computes F v W input output a d weight (preCost + readyCost + sweepCost) := by
+  simpa only [one_mul] using (pre.comp process).comp sweep
+
 open scoped Classical in
 theorem device {v : ℕ} (hu : 3 ≤ v) (hw : width R A L u t z Δ C B r ≤ v)
     (lo : 1 ≤ T.scheme.m) (hi : T.scheme.m + T.scheme.d ≤ p.w) :
@@ -409,9 +420,10 @@ theorem device {v : ℕ} (hu : 3 ≤ v) (hw : width R A L u t z Δ C B r ≤ v)
   have ready := net hu ha small (p.access hu (lo.trans (Nat.le_add_right ..)) hi _)
   have sweep := Attachment.Query.sweep_net (L := (keys : Set (Table F))) E.query hu hs
     (Finset.mem_insert_self ..)
-  have run := (hpre.comp ready).comp sweep
-  simp only [one_mul] at run
-  exact ⟨keys, few R gates card, Finset.mem_insert_of_mem (Finset.mem_insert_self ..), run⟩
+  refine ⟨keys, few R gates card, Finset.mem_insert_of_mem (Finset.mem_insert_self ..), ?_⟩
+  have run := prepare_then_sweep hpre ready sweep
+  delta next
+  exact run
 
 end MatrixMultiplicationAllFields.MatrixExponent.Rounds.Contraction.Reset.Choice
 end
@@ -464,7 +476,7 @@ theorem rebuild {v : ℕ} {W : Set (Table F)}
   have first := lo.trans (Nat.le_add_right _ T.scheme.d)
   have last : 1 ≤ (N).scheme.m + (N).scheme.d :=
     (lo.trans (Nat.le_add_right _ shift)).trans (Nat.le_add_right ..)
-  exact Attachment.Query.rebuild_net hu (Nat.sub_le ..)
+  exact Attachment.Query.rebuild_net (A := A) (Y := N) (k := s') (p := 0) hu (Nat.sub_le ..)
     (p.access hu first hi _) le_rfl (p.access hu last end' _) le_rfl
     (Setup.parent T shift) (fun _ => none) E.swept 0 (fun _ _ _ => rfl)
     (fun i => i.val.q.core.reciprocal) (fun i => (E.posted i).reciprocal)

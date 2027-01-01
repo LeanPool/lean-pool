@@ -282,7 +282,7 @@ open Classical in
 theorem view_address (u : Fin R) (y : Slot R n → Bool) (s : Slot R n) (h : sees u s.1) :
     view u y (address s) = y s := by
   have hi : Function.Injective (fun t : {s : Slot R n // sees u s.1} => address t.val) :=
-    fun a b he => Subtype.ext (address_injective u a.2 b.2 he)
+    fun a b he => Subtype.ext (address_injective u a.property b.property he)
   exact hi.extend_apply _ _ ⟨s, h⟩
 
 variable (hs : ∀ u v, q u v = q v u) (hq : ∀ u, ∑ v, q u v ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
@@ -640,7 +640,7 @@ theorem load (u : Fin R) :
   let T := {e // src e ≠ dst e ∧ (src e = u ∨ dst e = u)}
   let E : {b : Bits src dst w // left src dst w b = u ∨ right src dst w b = u} ≃
       (Σ e : T, Fin (w e.val)) := {
-    toFun := fun b => ⟨⟨b.1.1.val, b.1.1.property, b.2⟩, b.1.2⟩
+    toFun := fun b => ⟨⟨b.val.1.val, b.val.1.property, b.property⟩, b.val.2⟩
     invFun := fun s => ⟨⟨⟨s.1.val, s.1.property.1⟩, s.2⟩, s.1.property.2⟩
     left_inv _ := rfl
     right_inv _ := rfl
@@ -830,7 +830,7 @@ private theorem packet_bill (p : Packet n r d) :
     have hu (k : Index n h) : A.src hn N R (e k) = π.sender p (.inl ⟨k, marked⟩) :=
       owner_plan A hn N s _
     let f : {k // P k} → T := fun k =>
-      ⟨.inl ⟨k.val, marked⟩, k.2.imp (fun h => (hu _).symm.trans h) id⟩
+      ⟨.inl ⟨k.val, marked⟩, k.property.imp (fun h => (hu _).symm.trans h) id⟩
     apply Fintype.card_le_of_injective f
     intro i j he
     apply Subtype.ext

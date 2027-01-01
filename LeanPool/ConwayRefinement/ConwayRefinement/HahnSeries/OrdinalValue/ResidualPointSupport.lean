@@ -80,15 +80,15 @@ theorem exists_strictMono_cutoff_of_residualPointTail
         hfinalTail.orderType_eq_typeLT_of_orderIso (OrderIso.refl finalTail)
   let e : b.principalValue.val.ToType ≃o finalTail :=
     OrderIso.ofRelIsoLT (Classical.choice (Ordinal.type_eq.mp htypes))
-  let γ : b.principalValue.val.ToType → ℝ := fun i ↦ (e i).1
+  let γ : b.principalValue.val.ToType → ℝ := fun i ↦ (e i).val
   refine ⟨γ, ?_, ?_, ?_⟩
   · intro i j hij
     exact e.strictMono hij
   · intro i
-    exact (e i).2.1
+    exact (e i).property.1
   · intro i
-    have hθγ : θ < γ i := (e i).2.2
-    have hγTail : γ i ∈ residualPointTail b η := (e i).2.1
+    have hθγ : θ < γ i := (e i).property.2
+    have hγTail : γ i ∈ residualPointTail b η := (e i).property.1
     have hγ0 : γ i < 0 :=
       residualPointSet_subset_Iio b
         (residualPointTail_subset_residualPointSet b η hγTail)

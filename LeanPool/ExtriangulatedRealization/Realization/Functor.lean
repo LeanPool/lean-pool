@@ -140,17 +140,13 @@ private lemma ιX_nat_on_intervals {i j : I} {hi : LabelInJ (k := k) J (A i)}
 
 lemma ιX_nat {a b : IntervalJ (k := k) J} (g : a ⟶ b) (x : (psiJ J D).obj a) :
     R.ιX hR b (((psiJ J D).map g).hom x) = R.ιX hR a x ≫ (R.FB).map g := by
-  have zero_input :
-      R.ιX hR b (((psiJ J D).map g).hom 0) = R.ιX hR a 0 ≫ (R.FB).map g := by
-    rw [map_zero, map_zero, map_zero, zero_comp]
+  have zero_source (subsingleton : Subsingleton ((psiJ J D).obj a)) :
+      R.ιX hR b (((psiJ J D).map g).hom x) = R.ιX hR a x ≫ (R.FB).map g := by
+    rw [subsingleton.elim x 0, map_zero, map_zero, map_zero, zero_comp]
   rcases a with ⟨_ | j | j, ha⟩
-  · have : Subsingleton ((psiJ J D).obj ⟨Y, ha⟩) := inferInstanceAs (Subsingleton PUnit)
-    obtain rfl : x = 0 := Subsingleton.elim _ _
-    exact zero_input
+  · exact zero_source (inferInstanceAs (Subsingleton PUnit))
   rotate_left
-  · have : Subsingleton ((psiJ J D).obj ⟨P j, ha⟩) := inferInstanceAs (Subsingleton PUnit)
-    obtain rfl : x = 0 := Subsingleton.elim _ _
-    exact zero_input
+  · exact zero_source (inferInstanceAs (Subsingleton PUnit))
   rcases b with ⟨_ | i | i, hb⟩
   · exact (R.hom_Xc_eq_zero (l := Y) trivial _).symm
   rotate_left

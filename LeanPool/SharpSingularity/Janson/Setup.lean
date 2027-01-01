@@ -7,6 +7,7 @@ Authors: Yuhao Lei
 module
 
 public import LeanPool.SharpSingularity.Pairing.Pattern
+import Mathlib.Data.Nat.Choose.Vandermonde
 
 /-!
 # Loops and double edges in a general configuration model

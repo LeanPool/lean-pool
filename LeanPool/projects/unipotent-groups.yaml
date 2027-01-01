@@ -1,0 +1,78 @@
+slug: unipotent-groups
+title: Smooth connected unipotent groups are successive extensions of the additive group
+summary: 'Let G be a smooth connected unipotent affine group of finite type over an algebraically closed
+  field k, of any characteristic. It is proved that G is a successive extension of additive groups G_a.
+  The groups are given by their commutative Hopf algebras, and unipotence is the property defined in
+  Tau Ceti: every geometric point acts unipotently in every finite-dimensional representation. The successive
+  extensions are defined inductively from the trivial group by exact sequences 1 -> G_a -> G -> H ->
+  1, where G -> H is faithfully flat and G_a is its kernel. The proof builds the coordinate ring A of
+  G as a tower of polynomial Hopf subalgebras B[a]. At each step the element a is chosen so that B[a]
+  is saturated, that is, contains the elements of A which are algebraic over it and additive modulo
+  its tensor square; in characteristic p the choice uses the Euclidean algorithm for additive polynomials.
+  The theorem is classical.'
+branch: algebraic geometry
+entry_module: LeanPool.UnipotentGroups
+authors:
+- Michel Hua
+source:
+  title: J. S. Milne, Algebraic Groups, version 2.00 (2015), 15.55 and 15.57
+  authors:
+  - James S. Milne
+  url: https://www.jmilne.org/math/CourseNotes/iAG200.pdf
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: c2ad43129afde9d48e30896f2670661255f8b3ba
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The author reports that an AI system predominantly produced the Lean proofs. The adapted
+  upstream Lean sources credit Michel Hua.
+main_declarations:
+- LeanPool.UnipotentGroups.isIteratedGaExtension_of_unipotent
+- LeanPool.UnipotentGroups.isIteratedGaExtension_of_isDomain
+- LeanPool.UnipotentGroups.isDomain_of_connectedSpace
+- LeanPool.UnipotentGroups.exists_addMod_of_unipotent
+- LeanPool.UnipotentGroups.exists_saturated_step
+- LeanPool.UnipotentGroups.exists_additive_relation
+- LeanPool.UnipotentGroups.mem_range_of_isAlgebraic
+main_results:
+- declaration: LeanPool.UnipotentGroups.isIteratedGaExtension_of_unipotent
+  informal: 'Over an algebraically closed field, of any characteristic, a smooth connected unipotent
+    affine group of finite type is a successive extension of groups G_a: it is obtained from the trivial
+    group by finitely many exact sequences 1 -> G_a -> G -> H -> 1, up to isomorphism.'
+- declaration: LeanPool.UnipotentGroups.isIteratedGaExtension_of_isDomain
+  informal: The same conclusion for a unipotent affine group of finite type whose coordinate ring is
+    a domain.
+- declaration: LeanPool.UnipotentGroups.isDomain_of_connectedSpace
+  informal: The coordinate ring of a connected reduced affine group of finite type over an algebraically
+    closed field is a domain.
+- declaration: LeanPool.UnipotentGroups.exists_addMod_of_unipotent
+  informal: 'Let G = Spec A be a reduced unipotent affine group of finite type over an algebraically
+    closed field, and let j : B -> A be a morphism of Hopf algebras which is not surjective. Some element
+    a of A outside the image of j has its defect of additivity (the comultiplication of a, minus a ⊗
+    1 and 1 ⊗ a) in the image of B ⊗ B.'
+- declaration: LeanPool.UnipotentGroups.exists_saturated_step
+  informal: Let B ⊆ A be finite-type commutative Hopf algebras over an algebraically closed
+    field. Assume A and B ⊗ B are domains. The subalgebra B is saturated if it contains
+    every element of A which is algebraic
+    over B and has its defect of additivity in B ⊗ B. If B is saturated and some element of A outside
+    B has its defect in B ⊗ B, there is such an element a which is transcendental over B and for which
+    the Hopf subalgebra B[a] is saturated.
+- declaration: LeanPool.UnipotentGroups.exists_additive_relation
+  informal: Let B ⊆ A be finite-type commutative Hopf algebras over an algebraically closed
+    field of characteristic p, with A a domain. An element c of A which is algebraic over B and
+    has its defect of additivity in B ⊗ B satisfies a relation c^(p^m) + sum over i < m of γ_i c^(p^i)
+    in B, with constant coefficients γ_i.
+- declaration: LeanPool.UnipotentGroups.mem_range_of_isAlgebraic
+  informal: Let B ⊆ A be finite-type commutative Hopf algebras over an algebraically closed
+    field of characteristic zero, with A a domain. An element of A which is algebraic over B and
+    has its defect of additivity in B ⊗ B belongs to B.
+tags:
+- unipotent-groups
+- algebraic-groups
+- hopf-algebras
+- additive-polynomials
+msc:
+- 20G15
+- 14L17
+- 16T05

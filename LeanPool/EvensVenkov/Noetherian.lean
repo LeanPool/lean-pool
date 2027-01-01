@@ -540,6 +540,23 @@ abbrev algebraOfCenterMap {C B : Type*} [CommRing C] [Ring B] [Algebra k C] [Alg
   ((Subalgebra.center k B).val.comp j).toRingHom.toAlgebra' fun c b =>
     ((Subalgebra.mem_center_iff.mp (j c).property) b).symm
 
+private theorem scalarTower_of_centerMap {C B : Type*} [CommRing C] [Ring B]
+    [Algebra k C] [Algebra k B] (j : C →ₐ[k] Subalgebra.center k B) :
+    letI := algebraOfCenterMap j
+    IsScalarTower k C B := by
+  let := algebraOfCenterMap j
+  exact IsScalarTower.of_algebraMap_eq fun c =>
+    (((Subalgebra.center k B).val.comp j).commutes c).symm
+
+private theorem isNoetherian_of_finite_centerMap {C B : Type*} [CommRing C] [Ring B]
+    [Algebra k C] [Algebra k B] (j : C →ₐ[k] Subalgebra.center k B)
+    (hC : Algebra.FiniteType k C) (hB : letI := algebraOfCenterMap j; Module.Finite C B) :
+    letI := algebraOfCenterMap j
+    IsNoetherian C B := by
+  let := algebraOfCenterMap j
+  exact @isNoetherian_of_isNoetherianRing_of_finite C B _ _ _
+    (Algebra.FiniteType.isNoetherianRing k C) hB
+
 /-- A finite set of norm-polynomial coefficients in the parent even ring gives a single
 finite-type commutative parameter algebra. Its two central actions agree under restriction,
 and the subgroup ring is finite over this algebra. -/
@@ -876,11 +893,17 @@ theorem finiteOverCentralImage_of_centralScalars
   have tower := @IsScalarTower.of_algebraMap_eq C Z B _ _ _ cz zb cb (fun _ => rfl)
   exact @Module.Finite.of_restrictScalars_finite C Z B _ _ _ _ _ _ tower hfin
 
+private theorem HasCentralRestrictionScalars.finiteOverCentralImage
+    {k A B : Type u} [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]
+    (f : A →ₐ[k] B) (scalars : HasCentralRestrictionScalars f) :
+    FiniteOverCentralImage f := by
+  obtain ⟨C, _, _, _, p, q, hcomm, hfin⟩ := scalars
+  exact finiteOverCentralImage_of_centralScalars f q (fun c => ⟨(p c).val, (hcomm c).symm⟩) hfin
+
 theorem finiteOverCentralImage_of_parameters
     (k : Type u) [Field k] {G : Type u} [Group G] (H : Subgroup G)
     (par : HasRestrictionParameters k H) : FiniteOverCentralImage (cohomologyRestriction k H) := by
-  obtain ⟨C, _, _, _, p, q, hcomm, hfin⟩ := par
-  exact finiteOverCentralImage_of_centralScalars _ q (fun c => ⟨(p c).val, (hcomm c).symm⟩) hfin
+  exact HasCentralRestrictionScalars.finiteOverCentralImage (cohomologyRestriction k H) par
 
 /-- A finite cyclic quotient of prime order gives a two-step extension whose obstructions
 land in the cohomology of the subgroup, with the same central coefficients. -/
@@ -893,10 +916,8 @@ theorem finiteType_of_primeIndex_parameters (k : Type u) [Field k] {G : Type u} 
   let B := cohomologyRing k (MonoidAlgebra k H)
   let : Algebra C R := algebraOfCenterMap p
   let : Algebra C B := algebraOfCenterMap q
-  have ht : IsScalarTower k C R := IsScalarTower.of_algebraMap_eq fun c =>
-    (((Subalgebra.center k R).val.comp p).commutes c).symm
-  have hnoeth : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing k C
-  have hNB : IsNoetherian C B := @isNoetherian_of_isNoetherianRing_of_finite C B _ _ _ hnoeth hfin
+  have ht := scalarTower_of_centerMap (k := k) (C := C) (B := R) p
+  have hNB := isNoetherian_of_finite_centerMap (k := k) (C := C) (B := B) q hC hfin
   apply finiteType_of_twoStep_noetherian (primeIndexExtension k H hi) C
   exact permutationExt_isNoetherian k H C fun c => (hcomm c).symm
 

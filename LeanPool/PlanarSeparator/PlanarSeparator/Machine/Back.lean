@@ -107,8 +107,8 @@ theorem back_exec {D Q : Type*} [Fintype D] [DecidableEq D] [Fintype Q] [Decidab
   generalize ha : c₂.nreg 53 = a at hout
   have haδ : a < 3 * m ∧ (0 < mode → δ < 3 * m) := by
     rcases hout with ⟨h0, a', ha', -⟩ | ⟨h1, δ', a', hδ', ha', -⟩
-    · exact ⟨by rw [← ha']; exact (cd a').2, fun h => absurd h (by omega)⟩
-    · exact ⟨by rw [← ha']; exact (cd a').2, fun _ => by rw [← hδ']; exact (cd δ').2⟩
+    · exact ⟨by rw [← ha']; exact (cd a').isLt, fun h => absurd h (by omega)⟩
+    · exact ⟨by rw [← ha']; exact (cd a').isLt, fun _ => by rw [← hδ']; exact (cd δ').isLt⟩
   have hAa : c.nmem a < 3 * m := hC.tri.A_lt a haδ.1
   -- the copy
   obtain ⟨c₃, k₃, e₃, h127, h128, h129, hr₃, hm₃, ho₃, rfl⟩ : ∃ c₃ k₃, Exec P W copyOut c₂ c₃ k₃ ∧
@@ -117,7 +117,7 @@ theorem back_exec {D Q : Type*} [Fintype D] [DecidableEq D] [Fintype Q] [Decidab
       c₃.output = c₂.output ∧ k₃ = 3 := by
     have hw₂ := e₂.wb_right
     unfold copyOut
-    exec_block
+    exec_known_block
     refine ⟨by config_simp; exact hmo, by config_simp; exact hδ, by config_simp; exact ha,
       fun r h1 h2 h3 => by simp only [upd_apply, h1, h2, h3, ↓reduceIte], rfl, rfl, rfl⟩
   have hr₃' : ∀ r, 100 ≤ r → r ≠ 127 → r ≠ 128 → r ≠ 129 → c₃.nreg r = c.nreg r :=

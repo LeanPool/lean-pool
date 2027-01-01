@@ -27,7 +27,7 @@ private noncomputable def brownianTime {H : ℝ} (t : Horizon H) : BrownianTimes
   ⟨(t : ℝ).toNNReal, zero_le, Real.toNNReal_mono t.property.2⟩
 
 private theorem continuous_brownianTime (H : ℝ) : Continuous (brownianTime (H := H)) :=
-  (continuous_real_toNNReal.comp continuous_subtype_val).subtype_mk
+  (continuous_real_toNNReal.comp continuous_subtypeVal).subtype_mk
     (fun t ↦ (brownianTime t).property)
 
 private def realTime {H : ℝ} (hH : 0 ≤ H) (t : BrownianTimes H.toNNReal) : Horizon H :=
@@ -36,7 +36,7 @@ private def realTime {H : ℝ} (hH : 0 ≤ H) (t : BrownianTimes H.toNNReal) : H
     simpa only [Real.coe_toNNReal H hH] using ht⟩
 
 private theorem continuous_realTime {H : ℝ} (hH : 0 ≤ H) : Continuous (realTime hH) :=
-  (NNReal.continuous_coe.comp continuous_subtype_val).subtype_mk (fun t ↦ (realTime hH t).property)
+  (NNReal.continuous_coe.comp continuous_subtypeVal).subtype_mk (fun t ↦ (realTime hH t).property)
 
 private noncomputable def scaledForcing (T H : ℝ)
     (w : ι → C(BrownianTimes H.toNNReal, ℝ)) : StatePath ι H :=

@@ -915,7 +915,7 @@ theorem native_weight_pair_removal {I : Type} [Fintype I] [Nonempty I]
     weight u (Real.exp_pos (-p)) (Real.exp_pos (-(3 * p))) hw hu hsize huc
   have hthreshold : Real.exp (-(8 * p + 1)) ≤ (Real.exp (-p) * Real.exp (-(3 * p))) ^ 2 / 2 := by
     have heq : (Real.exp (-p) * Real.exp (-(3 * p))) ^ 2 = Real.exp (-(8 * p)) := by
-      rw [← Real.exp_add, ← Real.exp_nat_mul]
+      rw [← Real.exp_add, ← Real.exp_natCast_mul]
       congr 1
       ring
     rw [heq]

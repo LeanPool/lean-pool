@@ -71,11 +71,11 @@ theorem regularisedBesselLocalRealFixedPoint
     exact_mod_cast (by norm_num : (1 / 2 : ℝ) < 1)
   have hLipschitz (u v : S) :
       dist (f u) (f v) ≤ κ * dist u v := by
-    change dist (f u.1) (f v.1) ≤ κ * dist u.1 v.1
+    change dist (f u.val) (f v.val) ≤ κ * dist u.val v.val
     rw [dist_eq_norm, dist_eq_norm]
     have hlip := regularisedBesselLocalMap_contraction
-      ρ ε hε k b u.1 v.1 u.2.1 v.2.1
-    change ‖f u.1 - f v.1‖ ≤ (1 / 2 : ℝ) * ‖u.1 - v.1‖ at hlip
+      ρ ε hε k b u.val v.val u.property.1 v.property.1
+    change ‖f u.val - f v.val‖ ≤ (1 / 2 : ℝ) * ‖u.val - v.val‖ at hlip
     exact hlip
   have hlip : LipschitzWith κ (hmap.restrict f S S) :=
     LipschitzWith.of_dist_le_mul fun u v => by

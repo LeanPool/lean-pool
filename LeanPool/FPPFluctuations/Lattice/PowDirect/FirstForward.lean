@@ -39,21 +39,21 @@ open CurvatureVariance SimpleGraph
 private theorem pow_direct_exists_first_macro_support (μ : PtNorm 1)
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (t : ℝ) (v : Pt 1) (N : ℝ), 0 < N → N / 4 ≤ ‖v‖ →
-      μ.1 v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t) v ≤ δ * N →
-      ‖fderiv ℝ (fun w => μ.1 w) v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t)‖ ≤ θ / 2 := by
+      μ.val v - fderiv ℝ (fun w => μ.val w) (pt2 1 t) v ≤ δ * N →
+      ‖fderiv ℝ (fun w => μ.val w) v - fderiv ℝ (fun w => μ.val w) (pt2 1 t)‖ ≤ θ / 2 := by
   obtain ⟨C, hC, hgap⟩ := exists_pow_direct_support_le_of_gap μ hC1
   let δ := (θ / (2 * C)) ^ (5 : ℕ) / 4
   have hδ : 0 < δ := by dsimp [δ]; positivity
   refine ⟨δ, hδ, ?_⟩
   intro t v N hN hv hdef
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have ht₀ : pt2 1 t ≠ 0 := by
     intro ht'
     have hh := congrArg (fun w : Pt 1 => w.fst) ht'
     change (1 : ℝ) = 0 at hh
     exact one_ne_zero hh
   have hv₀ : 0 < ‖v‖ := by linarith only [hN, hv]
-  have hupper : (μ.1 v - L (pt2 1 t) v) / ‖v‖ ≤ 4 * δ := by
+  have hupper : (μ.val v - L (pt2 1 t) v) / ‖v‖ ≤ 4 * δ := by
     apply (div_le_iff₀ hv₀).mpr
     exact hdef.trans (by nlinarith only [mul_le_mul_of_nonneg_left hv hδ.le])
   have hlo := sub_nonneg.mpr (fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀) v)
@@ -84,7 +84,7 @@ private theorem pow_direct_exists_forwardAt_goodEvent
     (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (K : ℕ) (A : ℝ) (hA : 0 < A) (a : ℝ) (ha : 0 < a) (ha₁ : a < 1) :
     ∃ η : ℝ, 0 < η ∧ ∀ q : ℝ, 0 < q → ∃ n₀ : ℕ, 2 ≤ n₀ ∧
       ∀ n : ℕ, n₀ ≤ n →
@@ -139,7 +139,7 @@ private theorem pow_direct_exists_forwardAt_goodEvent
       linarith only [hh])) hnear hbox'
   let R := (powFirstMove a n : ℝ) / 4
   let v (i : ℕ) := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have hx : γ.getVert j ∈ stripCompareBox 0 ⌈(B + 1) * (n : ℝ)⌉₊ := by
     apply stripCompare_mem_box
     have hh := norm_sub_le_norm_sub_add_norm_sub (point (γ.getVert j)) (point (vtx 0 k))

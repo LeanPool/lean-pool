@@ -45,12 +45,10 @@ private theorem offMatching_cross_inner_le {E : Type*} [NormedAddCommGroup E]
   simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 25 / 52),
     abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 25 / 12), inner_sub_left,
     inner_sub_right, inner_add_left, inner_add_right, real_inner_smul_right,
-    real_inner_comm] at hplus hminus
-  ring_nf at hplus hminus
+    real_inner_comm, mul_pow] at hplus hminus
   rw [norm_sub_sq_real p₁ w₁, norm_sub_sq_real p₂ w₂] at hplus
   rw [norm_add_sq_real p₁ w₁, norm_add_sq_real p₂ w₂] at hminus
-  ring_nf at hplus hminus ⊢
-  nlinarith
+  linear_combination hplus + hminus
 
 private theorem offMatching_pair_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (e x₁ x₂ : E) (he : ‖e‖ = 1)
@@ -63,8 +61,8 @@ private theorem offMatching_pair_le {E : Type*} [NormedAddCommGroup E]
   let z := (39 / 10 : ℝ) • x₁ + (3 / 2 : ℝ) • x₂
   let Q := 1053 / 50 * ‖x₁‖ ^ 2 + 81 / 10 * ‖x₂‖ ^ 2 -
     117 / 20 * barC ^ 2
-  have hseparationSq : barC ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 := by
-    nlinarith [barC_pos, norm_nonneg (x₁ - x₂)]
+  have hseparationSq : barC ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 :=
+    pow_le_pow_left₀ barC_pos.le hseparation 2
   have hzUpper : ‖z‖ ^ 2 ≤ Q := by
     rw [show ‖z‖ ^ 2 =
       ((39 / 10 : ℝ) + 3 / 2) *
@@ -72,7 +70,7 @@ private theorem offMatching_pair_le {E : Type*} [NormedAddCommGroup E]
         (39 / 10 : ℝ) * (3 / 2) * ‖x₁ - x₂‖ ^ 2 by
       exact weighted_norm_sq x₁ x₂ (by norm_num) (by norm_num)]
     dsimp only [Q]
-    nlinarith
+    linear_combination (117 / 20 : ℝ) * hseparationSq
   have hinner := real_inner_le_norm (-e) z
   simp only [inner_neg_left, norm_neg, he, one_mul] at hinner
   have hnorm : 2 * ‖z‖ ≤ 84 / 25 + ‖z‖ ^ 2 / (84 / 25) :=
@@ -83,7 +81,7 @@ private theorem offMatching_pair_le {E : Type*} [NormedAddCommGroup E]
       -2 * ⟪e, z⟫_ℝ ≤ 84 / 25 + 351 / 56 * ‖x₁‖ ^ 2 +
         135 / 56 * ‖x₂‖ ^ 2 - 195 / 112 * barC ^ 2 := by
     dsimp only [Q] at hscaled
-    nlinarith
+    linear_combination 2 * hinner + hnorm + hscaled
   have hsum : barC ≤ ‖x₁‖ + ‖x₂‖ :=
     hseparation.trans (norm_sub_le x₁ x₂)
   have hvertices := separableQuadratic_le_radial_vertices
@@ -106,10 +104,12 @@ private theorem offMatching_pair_le {E : Type*} [NormedAddCommGroup E]
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
     constructor
-    · nlinarith [sq_nonneg (barC - 1)]
-    constructor <;> nlinarith [sq_nonneg (barC - 1)]
+    · nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+    constructor <;> nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
   dsimp only [z] at horientation
-  nlinarith [hvertices.trans hvertexBound]
+  have hradial := hvertices.trans (show _ ≤ (831 / 100 : ℝ) by
+    simpa only [one_pow, mul_one] using hvertexBound)
+  linear_combination horientation + hradial
 
 /-- A global rational tangent separator for the off-matching coincident endpoint cell. -/
 theorem offMatchingCoincidentTangentCertificate {E : Type*} [NormedAddCommGroup E]
@@ -129,18 +129,16 @@ theorem offMatchingCoincidentTangentCertificate {E : Type*} [NormedAddCommGroup 
   rw [norm_sub_sub_sq e p₂ w₁] at h₂₁
   simp only [he, one_pow] at h₁₁ h₁₂ h₂₁
   have hcross := offMatching_cross_inner_le p₁ p₂ w₁ w₂
-  have hpsepSq : barC ^ 2 ≤ ‖p₁ - p₂‖ ^ 2 := by
-    nlinarith [barC_pos, norm_nonneg (p₁ - p₂)]
-  have hwsepSq : barC ^ 2 ≤ ‖w₁ - w₂‖ ^ 2 := by
-    nlinarith [barC_pos, norm_nonneg (w₁ - w₂)]
+  have hpsepSq : barC ^ 2 ≤ ‖p₁ - p₂‖ ^ 2 := pow_le_pow_left₀ barC_pos.le hpsep 2
+  have hwsepSq : barC ^ 2 ≤ ‖w₁ - w₂‖ ^ 2 := pow_le_pow_left₀ barC_pos.le hwsep 2
   have hpinner :
       2 * ⟪p₁, p₂⟫_ℝ ≤ ‖p₁‖ ^ 2 + ‖p₂‖ ^ 2 - barC ^ 2 := by
     rw [norm_sub_sq_real] at hpsepSq
-    nlinarith
+    linear_combination hpsepSq
   have hwinner :
       2 * ⟪w₁, w₂⟫_ℝ ≤ ‖w₁‖ ^ 2 + ‖w₂‖ ^ 2 - barC ^ 2 := by
     rw [norm_sub_sq_real] at hwsepSq
-    nlinarith
+    linear_combination hwsepSq
   have hp := offMatching_pair_le e p₁ p₂ he hp₁ hp₂ hpsep
   have hw := offMatching_pair_le e w₁ w₂ he hw₁ hw₂ hwsep
   have hconstant :
@@ -148,10 +146,10 @@ theorem offMatchingCoincidentTangentCertificate {E : Type*} [NormedAddCommGroup 
         2 * (831 / 100) < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
   simp only [inner_add_right, real_inner_smul_right] at hp hw
-  ring_nf at h₁₁ h₁₂ h₂₁ hcross hpinner hwinner hp hw ⊢
-  nlinarith
+  linear_combination h₁₁ + h₁₂ + h₂₁ + hcross + (15 / 16 : ℝ) * (hpinner + hwinner) +
+    hp + hw + hconstant
 
 /-- The off-matching coincident lens bound holds for every admissible configuration. -/
 theorem offMatchingCoincidentLensBound_of_admissible

@@ -72,10 +72,10 @@ theorem selfAdjointSpectralRestriction_semibounded_of_subset_Icc
   constructor
   · intro x
     exact (TauCeti.LinearPMap.re_inner_apply_bounds_of_subset_Icc hA B hB hBsub
-      x.1.2 x.2).1
+      x.val.property x.property).1
   · intro x
     exact (TauCeti.LinearPMap.re_inner_apply_bounds_of_subset_Icc hA B hB hBsub
-      x.1.2 x.2).2
+      x.val.property x.property).2
 
 /-- If the selecting set is disjoint from an open interval, the spectrum of the
 restriction avoids that interval. -/

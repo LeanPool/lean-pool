@@ -31,7 +31,7 @@ SOFTWARE.
 
 module
 
-public import LeanPool.ErdosMatchingThree.CertificateForms
+public import LeanPool.ErdosMatchingThree.Uniform.CertificateArithmetic
 
 /-!
 Certificate.lean — THE CERTIFICATE, and the kernel computations that check it.
@@ -467,9 +467,6 @@ def gV (p₀ p₁ A₀ B₀ A₁ B₁ A₂ B₂ A₃ B₃ : ℤ) : List (List �
   compV (A₀ * p₁ + B₀) (A₀ * p₀ + B₀) (A₁ * p₁ + B₁) (A₁ * p₀ + B₁) (A₂ * p₁ + B₂) (A₂ * p₀ + B₂)
     (A₃ * p₁ + B₃) (A₃ * p₀ + B₃)
     (qpowsV 30720000 92160000 92160000 30720000 qs [[1]]) [[qTop]]
-
-/-- `3 P₁ - P₂ - 2 P₃` has coefficients `≥ 0`. -/
-def chkE (P₁ P₂ P₃ : List (List ℤ)) : Bool := chkT 3 (-1) (-2) 0 P₁ P₂ P₃ P₂
 
 /-- `r ∈ [0, 1/4]`, `z = s`. -/
 def boxaL (p₀ p₁ : ℤ) : Bool :=

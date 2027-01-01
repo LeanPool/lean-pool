@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Global phase symmetry of a finite lattice Lagrangian
+  description: A finite complex three-component lattice action is differentiated in real
+    coordinates. The complete potential and Lagrangian variations vanish along the common phase
+    tangent. The separate Ψ and χ phase rates give canonical time-link charges from the
+    shared C19 kinetic derivative. The centered Euler–Lagrange equation in all state
+    directions preserves both charges at every nonzero time step.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37J35
+  - 49J40
+  - 70H03
+sources:
+- title: LeanNoetherDerivation
+  id: https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58
+  relationship: other
+  note: Primary source project. This card is a reviewed local adaptation pending external review.
+related_formalizations:
+- id: https://github.com/LeanPool/lean-pool/blob/c95030b136b32ea9f1715153fc42f5034155b2d5/LeanPool/LatticeDiracDerivation/Core/VariationalTools.lean
+  relationship: builds-on
+  note: The existing real directional kinetic derivative and centered second difference
+    provide the momentum and acceleration used here.
+- id: https://github.com/LeanPool/lean-pool/blob/c95030b136b32ea9f1715153fc42f5034155b2d5/LeanPool/LatticeDiracDerivation/Gauge/Noether.lean
+  relationship: other
+  note: The native gauge development proves a local continuity equation and conservation of the
+    total Ψ charge for its normalized update. The weak substrate equation here gives separate
+    Ψ and weighted χ link charges from the independent global phase directions.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanNoether.substrate_potential_phase_contraction_zero
+  - declaration: LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
+  - declaration: LeanNoether.canonical_momentum_is_kinetic_directional_derivative
+  - declaration: LeanNoether.phaseLinkCharge_conserved
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the mathematical development; AI assistants assisted with Lean
+    implementation, refactoring, porting, and verification.
+review:
+  status: External CI pending
+  notes: The three source declarations are pinned to the recorded owner commit. The
+    centered charge result extends the import. The challenge and submission pair all four
+    statements through the project entry.

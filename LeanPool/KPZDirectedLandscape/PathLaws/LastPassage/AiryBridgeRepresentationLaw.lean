@@ -81,19 +81,19 @@ theorem measurable_orderedBrownianBridgeKernel_endpoints {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) :
     Measurable (fun q : {x : Fin n → ℝ // StrictMono x} ×
         {y : Fin n → ℝ // StrictMono y} =>
-      orderedBrownianBridgeKernel T hT q.1.1 q.2) := by
+      orderedBrownianBridgeKernel T hT q.1.val q.2) := by
   -- Both the restricted law and its normalizing mass vary measurably.
   have hm : Measurable (fun q : {x : Fin n → ℝ // StrictMono x} ×
-      {y : Fin n → ℝ // StrictMono y} => orderedBridgeRestricted T hT q.1.1 q.2.1) :=
+      {y : Fin n → ℝ // StrictMono y} => orderedBridgeRestricted T hT q.1.val q.2.val) :=
     (measurable_orderedBridgeRestricted_endpoints T hT).comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk
-        (measurable_subtype_coe.comp measurable_snd))
+      ((measurable_subtypeVal.comp measurable_fst).prodMk
+        (measurable_subtypeVal.comp measurable_snd))
   apply Measure.measurable_of_measurable_coe
   intro E hE
   change Measurable (fun q : {x : Fin n → ℝ // StrictMono x} ×
       {y : Fin n → ℝ // StrictMono y} =>
-    (orderedBridgeRestricted T hT q.1.1 q.2.1 univ)⁻¹ *
-      orderedBridgeRestricted T hT q.1.1 q.2.1 E)
+    (orderedBridgeRestricted T hT q.1.val q.2.val univ)⁻¹ *
+      orderedBridgeRestricted T hT q.1.val q.2.val E)
   exact ((Measure.measurable_coe MeasurableSet.univ).comp hm).inv.mul
     ((Measure.measurable_coe hE).comp hm)
 
@@ -179,8 +179,8 @@ ordered endpoint vectors (DOV Definition D:bridge-rep). -/
 noncomputable def varianceTwoBridgeLaw {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x y : {z : Fin n → ℝ // StrictMono z}) :
     Measure (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
-  (varianceTwoBridgeRestricted T hT x.1 y.1 univ)⁻¹ •
-    varianceTwoBridgeRestricted T hT x.1 y.1
+  (varianceTwoBridgeRestricted T hT x.val y.val univ)⁻¹ •
+    varianceTwoBridgeRestricted T hT x.val y.val
 
 /-- The variance-two bridge law is the spatial pushforward of the ordered
 Brownian bridge kernel at divided endpoints (DOV Definition D:bridge-rep). -/
@@ -188,13 +188,13 @@ theorem varianceTwoBridgeLaw_eq_map_orderedBrownianBridgeKernel {n : ℕ} (T : �
     (hT : (0 : ℝ) < T) (x y : {z : Fin n → ℝ // StrictMono z}) :
     varianceTwoBridgeLaw T hT x y =
       (orderedBrownianBridgeKernel T hT
-        (fun i => x.1 i / Real.sqrt 2)
-        (⟨fun i => y.1 i / Real.sqrt 2,
-          fun _ _ hij => div_lt_div_of_pos_right (y.2 hij)
+        (fun i => x.val i / Real.sqrt 2)
+        (⟨fun i => y.val i / Real.sqrt 2,
+          fun _ _ hij => div_lt_div_of_pos_right (y.property hij)
             (Real.sqrt_pos.2 (by norm_num))⟩ : {z : Fin n → ℝ // StrictMono z})).map
         (fun X i => (Real.sqrt 2) • X i) := by
   let M := orderedBridgeRestricted T hT
-    (fun i => x.1 i / Real.sqrt 2) (fun i => y.1 i / Real.sqrt 2)
+    (fun i => x.val i / Real.sqrt 2) (fun i => y.val i / Real.sqrt 2)
   have hS : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => (Real.sqrt 2) • X i) :=
     Measurable.of_eval fun i =>
@@ -212,14 +212,14 @@ theorem varianceTwoBridgeLaw_isProbability {n : ℕ} (T : ℝ≥0)
   -- Kernel markovity supplies unit mass, preserved by spatial pushforward.
   rw [varianceTwoBridgeLaw_eq_map_orderedBrownianBridgeKernel T hT x y]
   let y' : {z : Fin n → ℝ // StrictMono z} :=
-    ⟨fun i => y.1 i / Real.sqrt 2,
-      fun _ _ hij => div_lt_div_of_pos_right (y.2 hij)
+    ⟨fun i => y.val i / Real.sqrt 2,
+      fun _ _ hij => div_lt_div_of_pos_right (y.property hij)
         (Real.sqrt_pos.2 (by norm_num))⟩
   let _ : IsProbabilityMeasure
-      (orderedBrownianBridgeKernel T hT (fun i => x.1 i / Real.sqrt 2) y') :=
+      (orderedBrownianBridgeKernel T hT (fun i => x.val i / Real.sqrt 2) y') :=
     (orderedBrownianBridgeKernel_isMarkov T hT
-      (fun i => x.1 i / Real.sqrt 2)
-      (fun _ _ hij => div_lt_div_of_pos_right (x.2 hij)
+      (fun i => x.val i / Real.sqrt 2)
+      (fun _ _ hij => div_lt_div_of_pos_right (x.property hij)
         (Real.sqrt_pos.2 (by norm_num)))).isProbabilityMeasure y'
   infer_instance
 
@@ -234,12 +234,12 @@ theorem measurable_varianceTwoBridgeLaw_endpoints {n : ℕ} (T : ℝ≥0)
   have hS : Measurable S :=
     .of_eval fun i => (measurable_const_smul (Real.sqrt 2)).comp (measurable_pi_apply i)
   let scale : {x : Fin n → ℝ // StrictMono x} → {x : Fin n → ℝ // StrictMono x} :=
-    fun x => ⟨fun i => x.1 i / Real.sqrt 2,
-      fun _ _ hij => div_lt_div_of_pos_right (x.2 hij) (Real.sqrt_pos.2 (by norm_num))⟩
+    fun x => ⟨fun i => x.val i / Real.sqrt 2,
+      fun _ _ hij => div_lt_div_of_pos_right (x.property hij) (Real.sqrt_pos.2 (by norm_num))⟩
   have hscale : Measurable scale := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun i => ((measurable_pi_apply i).comp
-      measurable_subtype_coe).div_const _
+      measurable_subtypeVal).div_const _
   -- Normalize before rescaling, using the shared spatial pushforward identity.
   have hm := (Measure.measurable_map S hS).comp
     ((measurable_orderedBrownianBridgeKernel_endpoints T hT).comp
@@ -260,7 +260,7 @@ def componentEndpoint {n ℓ m : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (rows : Fin m → Fin n)
     (hrows : StrictAnti rows) (r : Fin (ℓ + 1)) (x : LegalFiber δ a) :
     {z : Fin m → ℝ // StrictMono z} :=
-  ⟨fun i => x.1 (rows i) r, fun _ _ hij => x.2.2 r (hrows hij)⟩
+  ⟨fun i => x.val (rows i) r, fun _ _ hij => x.property.2 r (hrows hij)⟩
 
 /-- Component endpoint vectors are measurable on each adjacency fiber, by
 `measurable_pi_apply` (DOV Definition D:bridge-rep). -/
@@ -272,7 +272,7 @@ theorem measurable_componentEndpoint {n ℓ m : ℕ} {δ : ℝ}
   apply Measurable.subtype_mk
   apply Measurable.of_eval
   intro i
-  exact (measurable_pi_apply r).comp ((measurable_pi_apply (rows i)).comp measurable_subtype_coe)
+  exact (measurable_pi_apply r).comp ((measurable_pi_apply (rows i)).comp measurable_subtypeVal)
 
 
 /-- The rows connected to a vertex in its cell, for a fixed adjacency matrix
@@ -354,11 +354,11 @@ actual observation graph, by `Walk` (DOV Definition D:bridge-graph). -/
 theorem mem_componentRows_iff_walk {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (v : Vertex n ℓ)
     (x : LegalFiber δ a) (i : Fin n) :
-    i ∈ componentRows a v ↔ Walk δ x.1 v (i, v.2) := by
+    i ∈ componentRows a v ↔ Walk δ x.val v (i, v.2) := by
   -- Replace the fixed adjacency matrix by the adjacency of the observation.
   classical
   simp only [componentRows, Finset.mem_filter, Finset.mem_univ, true_and, Walk]
-  rw [x.2.1]
+  rw [x.property.1]
 
 
 /-- A component is labelled by its least row in its cell, in the finite graph
@@ -395,10 +395,10 @@ noncomputable def componentProductLaw {n ℓ : ℕ} {δ : ℝ}
     (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     Measure (∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)) := by
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)) := by
   classical
   exact Measure.pi (fun v => varianceTwoBridgeLaw T hT
-    (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2)
+    (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2)
 
 /-- The product component law is measurable on a fixed adjacency fiber, by
 `measurable_componentVarianceTwoBridgeLaw` and `Measure.pi_pi`
@@ -410,12 +410,12 @@ theorem measurable_componentProductLaw {n ℓ : ℕ} {δ : ℝ}
   classical
   -- Every component law is a probability law, and its endpoints are measurable.
   let μ := fun (v : ComponentLabel a) (x : LegalFiber δ a) =>
-    varianceTwoBridgeLaw T hT (componentEndpointPair a v.1 x).1
-      (componentEndpointPair a v.1 x).2
+    varianceTwoBridgeLaw T hT (componentEndpointPair a v.val x).1
+      (componentEndpointPair a v.val x).2
   have : ∀ v x, IsProbabilityMeasure (μ v x) := fun v x =>
     varianceTwoBridgeLaw_isProbability T hT _ _
   exact measurable_finite_probability_product μ
-    (fun v => measurable_componentVarianceTwoBridgeLaw T hT a v.1)
+    (fun v => measurable_componentVarianceTwoBridgeLaw T hT a v.val)
 
 
 /-- Every component sample has its prescribed endpoints and remains ordered,
@@ -424,34 +424,34 @@ using `ae_orderedBrownianBridgeKernel` and positive spatial scaling
 theorem ae_varianceTwoBridgeLaw {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (x y : {z : Fin n → ℝ // StrictMono z}) :
     ∀ᵐ X ∂varianceTwoBridgeLaw T hT x y,
-      (∀ i, X i ⟨0, le_rfl, hT.le⟩ = x.1 i) ∧
-      (∀ i, X i ⟨T, T.2, le_rfl⟩ = y.1 i) ∧
+      (∀ i, X i ⟨0, le_rfl, hT.le⟩ = x.val i) ∧
+      (∀ i, X i ⟨T, T.val_nonneg, le_rfl⟩ = y.val i) ∧
       (∀ u, StrictMono (fun i => X i u)) := by
   let s : ℝ := Real.sqrt 2
   have hs : 0 < s := Real.sqrt_pos.2 (by norm_num)
   let x' : {z : Fin n → ℝ // StrictMono z} :=
-    ⟨fun i => x.1 i / s, fun _ _ hij => div_lt_div_of_pos_right (x.2 hij) hs⟩
+    ⟨fun i => x.val i / s, fun _ _ hij => div_lt_div_of_pos_right (x.property hij) hs⟩
   let y' : {z : Fin n → ℝ // StrictMono z} :=
-    ⟨fun i => y.1 i / s, fun _ _ hij => div_lt_div_of_pos_right (y.2 hij) hs⟩
+    ⟨fun i => y.val i / s, fun _ _ hij => div_lt_div_of_pos_right (y.property hij) hs⟩
   let S := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) => fun i => s • X i
   have hS : Measurable S := .of_eval fun i =>
     (measurable_const_smul s).comp (measurable_pi_apply i)
   -- The shared spatial pushforward identity transports the kernel support.
   have heq : varianceTwoBridgeLaw T hT x y =
-      (orderedBrownianBridgeKernel T hT x'.1 y').map S := by
+      (orderedBrownianBridgeKernel T hT x'.val y').map S := by
     simpa [s, x', y', S] using
       varianceTwoBridgeLaw_eq_map_orderedBrownianBridgeKernel T hT x y
   rw [heq]
   -- The unit-variance endpoints and ordering transport through positive scaling.
   apply (ae_map_iff hS.aemeasurable ?_).2
-  · filter_upwards [ae_orderedBrownianBridgeKernel T hT x'.1 y'] with X hX
+  · filter_upwards [ae_orderedBrownianBridgeKernel T hT x'.val y'] with X hX
     refine ⟨?_, ?_, ?_⟩
     · intro i
-      change s * X i _ = x.1 i
+      change s * X i _ = x.val i
       rw [hX.1 i]
       exact mul_div_cancel₀ _ (ne_of_gt hs)
     · intro i
-      change s * X i _ = y.1 i
+      change s * X i _ = y.val i
       rw [hX.2.1 i]
       exact mul_div_cancel₀ _ (ne_of_gt hs)
     · intro u i j hij
@@ -471,12 +471,12 @@ theorem ae_componentProductLaw_endpoints {n ℓ : ℕ} {δ : ℝ}
     (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     ∀ᵐ X ∂componentProductLaw T hT a x, ∀ v : ComponentLabel a,
-      (∀ i, X v i ⟨0, le_rfl, hT.le⟩ = (componentEndpointPair a v.1 x).1.1 i) ∧
-      (∀ i, X v i ⟨T, T.2, le_rfl⟩ = (componentEndpointPair a v.1 x).2.1 i) ∧
+      (∀ i, X v i ⟨0, le_rfl, hT.le⟩ = (componentEndpointPair a v.val x).1.val i) ∧
+      (∀ i, X v i ⟨T, T.val_nonneg, le_rfl⟩ = (componentEndpointPair a v.val x).2.val i) ∧
       (∀ u, StrictMono (fun i => X v i u)) := by
   classical
   let μ := fun v : ComponentLabel a => varianceTwoBridgeLaw T hT
-    (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+    (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   have : ∀ v, IsProbabilityMeasure (μ v) := fun v =>
     varianceTwoBridgeLaw_isProbability T hT _ _
   -- Coordinate projection transfers each component's almost-sure endpoint event.
@@ -494,11 +494,11 @@ theorem componentProductLaw_marginal {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (v : ComponentLabel a) :
     (componentProductLaw T hT a x).map (fun X => X v) =
-      varianceTwoBridgeLaw T hT (componentEndpointPair a v.1 x).1
-        (componentEndpointPair a v.1 x).2 := by
+      varianceTwoBridgeLaw T hT (componentEndpointPair a v.val x).1
+        (componentEndpointPair a v.val x).2 := by
   classical
   let μ := fun v : ComponentLabel a => varianceTwoBridgeLaw T hT
-    (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+    (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   have : ∀ v, IsProbabilityMeasure (μ v) := fun v =>
     varianceTwoBridgeLaw_isProbability T hT _ _
   -- Projecting a finite product of probability measures recovers its factor.

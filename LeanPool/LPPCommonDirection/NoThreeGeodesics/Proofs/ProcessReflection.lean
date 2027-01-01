@@ -42,31 +42,31 @@ abbrev reflectedDirection (ξ : Direction) : Direction :=
 
 /-- Reflection twice returns the direction, as used in Theorem 3.5(f). -/
 @[simp] theorem reflectedDirection_involutive (ξ : Direction) :
-    reflectedDirection (reflectedDirection ξ) = ξ := Subtype.ext (Prod.swap_swap ξ.1)
+    reflectedDirection (reflectedDirection ξ) = ξ := Subtype.ext (Prod.swap_swap ξ.val)
 
 private theorem reflectedDirection_lt (ξ η : Direction) :
-    (reflectedDirection ξ).1.1 < (reflectedDirection η).1.1 ↔ η.1.1 < ξ.1.1 := by
-  change ξ.1.2 < η.1.2 ↔ η.1.1 < ξ.1.1
-  exact_mod_cast (show (ξ.1.2 : ℝ) < (η.1.2 : ℝ) ↔
-    (η.1.1 : ℝ) < (ξ.1.1 : ℝ) by
-      constructor <;> intro h <;> linarith only [ξ.2.2.2, η.2.2.2, h])
+    (reflectedDirection ξ).val.1 < (reflectedDirection η).val.1 ↔ η.val.1 < ξ.val.1 := by
+  change ξ.val.2 < η.val.2 ↔ η.val.1 < ξ.val.1
+  exact_mod_cast (show (ξ.val.2 : ℝ) < (η.val.2 : ℝ) ↔
+    (η.val.1 : ℝ) < (ξ.val.1 : ℝ) by
+      constructor <;> intro h <;> linarith only [ξ.property.2.2, η.property.2.2, h])
 
 private theorem directionTilt_reflectedDirection
     (μ : Measure ℝ) [IsProbabilityMeasure μ] (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) (ξ : Direction) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) (ξ : Direction) :
     directionTilt g (reflectedDirection ξ) = (directionTilt g ξ).swap := by
-  let h := GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ false
-  have hSupport : SupportsAt g.1 ξ h.1 :=
-    (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.1 hShape ξ).1
+  let h := GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ false
+  have hSupport : SupportsAt g.val ξ h.val :=
+    (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.val hShape ξ).1
   have hSym :=
-    (expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g.1
+    (expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g.val
       (GeodesicGeometry.expected_rate_shape_of_shape_function
-        μ hmoment g.1 hShape)).1
+        μ hmoment g.val hShape)).1
   -- Reflect the supporting plane and its contact point.
-  have hReflected : SupportsAt g.1 (reflectedDirection ξ) h.1.swap := by
+  have hReflected : SupportsAt g.val (reflectedDirection ξ) h.val.swap := by
     simpa only [hSym] using
-      (Moments.supportsAt_swap_iff g.1 ξ h.1).mpr hSupport
-  let hR : SupportTilt g.1 := ⟨h.1.swap, reflectedDirection ξ, hReflected⟩
+      (Moments.supportsAt_swap_iff g.val ξ h.val).mpr hSupport
+  let hR : SupportTilt g.val := ⟨h.val.swap, reflectedDirection ξ, hReflected⟩
   have hValue := support_tilt_eq_directionTilt g hShape.2.2.1 hShape.2.1
     (reflectedDirection ξ) hR hReflected
   exact hValue.symm.trans (congrArg Prod.swap
@@ -77,7 +77,7 @@ Reflection carries a gradient face to the reflected gradient face (`eq:face`, Th
 -/
 theorem gFace_reflectedDirection
     (μ : Measure ℝ) [IsProbabilityMeasure μ] (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) (ξ η : Direction) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) (ξ η : Direction) :
     reflectedDirection η ∈ gFace g (reflectedDirection ξ) ↔ η ∈ gFace g ξ := by
   change shapeGradient g (reflectedDirection η) = shapeGradient g (reflectedDirection ξ) ↔
     shapeGradient g η = shapeGradient g ξ
@@ -90,7 +90,7 @@ theorem gFace_reflectedDirection
 /-- Reflecting a face-directed ray reflects its face (Theorem 3.5(f)). -/
 theorem is_face_directed_reflection
     (μ : Measure ℝ) [IsProbabilityMeasure μ] (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (π : ℕ → Lattice) (hπ : IsFaceDirected g ξ π) :
     IsFaceDirected g (reflectedDirection ξ) (fun n => (π n).swap) := by
   intro η hη
@@ -99,7 +99,7 @@ theorem is_face_directed_reflection
   have hOriginal := hη.continuousAt_comp hSwap.continuousAt
   simp only [Function.comp_def, Prod.swap] at hOriginal
   obtain ⟨q, ⟨ζ, hζ, rfl⟩, hq⟩ := hπ η.swap hOriginal
-  refine ⟨(reflectedDirection ζ).1,
+  refine ⟨(reflectedDirection ζ).val,
     ⟨reflectedDirection ζ, (gFace_reflectedDirection μ hmoment g hShape ξ ζ).mpr hζ, rfl⟩,
     ?_⟩
   exact congrArg Prod.swap hq
@@ -107,18 +107,18 @@ theorem is_face_directed_reflection
 private theorem exists_process_sided_limits_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ C : Set WeightEnvironment, MeasurableSet C ∧ weightLaw μ C = 1 ∧ C ⊆ P.event ∧
       ∀ ω ∈ C, ∀ (ξ : Direction) (x y : Lattice),
         Tendsto (fun ζ => P.plus ζ ω x y)
-          (nhdsWithin ξ {ζ : Direction | ζ.1.1 < ξ.1.1}) (𝓝 (P.minus ξ ω x y)) ∧
+          (nhdsWithin ξ {ζ : Direction | ζ.val.1 < ξ.val.1}) (𝓝 (P.minus ξ ω x y)) ∧
         Tendsto (fun ζ => P.plus ζ ω x y)
-          (nhdsWithin ξ {ζ : Direction | ξ.1.1 < ζ.1.1}) (𝓝 (P.plus ξ ω x y)) := by
+          (nhdsWithin ξ {ζ : Direction | ξ.val.1 < ζ.val.1}) (𝓝 (P.plus ξ ω x y)) := by
   rcases P.canonical.1 with ⟨hAgreement, _, _, _, _, hLimits⟩
   obtain ⟨ι, hι, C, hCMeas, hCFull, hLeft, hRight⟩ :=
     GeodesicGeometry.exists_canonical_directional_limits_event μ hμ hmoment
-      g.1 hShape P.minusTiltField P.plusTiltField hAgreement hLimits
+      g.val hShape P.minusTiltField P.plusTiltField hAgreement hLimits
   have hIndex (ξ : Direction) (sign : Bool) : ι ξ sign = P.tilt ξ := by
     apply Subtype.ext
     exact (hι ξ sign).trans
@@ -147,7 +147,7 @@ at random jump directions (Theorem 3.5(c) and (f)).
 theorem exists_process_reflection_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧
@@ -218,11 +218,11 @@ theorem exists_process_reflection_event
     obtain ⟨i, hiSide, hiLim⟩ :=
       GeodesicGeometry.exists_dense_directions_from_left D hDense (left ξ)
     have hLeftApproach : Tendsto (fun n => D (i n)) atTop
-        (nhdsWithin (left ξ) {ζ : Direction | ζ.1.1 < (left ξ).1.1}) :=
+        (nhdsWithin (left ξ) {ζ : Direction | ζ.val.1 < (left ξ).val.1}) :=
       tendsto_nhdsWithin_iff.mpr ⟨hiLim, Eventually.of_forall hiSide⟩
     have hRightApproach : Tendsto (fun n => reflectedDirection (D (i n))) atTop
         (nhdsWithin (reflectedDirection (left ξ))
-          {ζ : Direction | (reflectedDirection (left ξ)).1.1 < ζ.1.1}) := by
+          {ζ : Direction | (reflectedDirection (left ξ)).val.1 < ζ.val.1}) := by
       refine tendsto_nhdsWithin_iff.mpr
         ⟨Moments.continuous_swapInteriorDirection.continuousAt.tendsto.comp hiLim, ?_⟩
       exact Eventually.of_forall fun n => (reflectedDirection_lt _ _).mpr (hiSide n)

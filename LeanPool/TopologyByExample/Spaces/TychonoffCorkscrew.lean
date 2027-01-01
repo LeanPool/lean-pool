@@ -29,8 +29,8 @@ open DoubleJones DeletedTychonoffPlank
 def gluing : DoubleJones.Data DeletedTychonoffPlank where
   H := {y | y.val.2 = ∞}
   K := {y | y.val.1 = ∞}
-  closedH := isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
-  closedK := isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+  closedH := isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
+  closedK := isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   disjoint := disjoint_left.mpr fun y hH hK ↦ y.property (Prod.ext hK hH)
 
 /-- The double-ended Tychonoff corkscrew. -/
@@ -46,7 +46,7 @@ theorem closedEmbedding_chart (n : ℤ) : IsClosedEmbedding (gluing.chart n) :=
 theorem closedEmbedding_rightEdge : IsClosedEmbedding (fun k : ℕ ↦ gluing.chart 0 (mkNat ∞ k)) := by
   let v (k : ℕ) := mkNat ∞ k
   have hv : IsEmbedding v := IsEmbedding.of_comp (continuous_of_discreteTopology (f := v))
-    (continuous_snd.comp continuous_subtype_val) (isOpenEmbedding_coe (X := ℕ)).isEmbedding
+    (continuous_snd.comp continuous_subtypeVal) (isOpenEmbedding_coe (X := ℕ)).isEmbedding
   have hr : range v = gluing.K := by
     ext p
     change (∃ k : ℕ, mkNat ∞ k = p) ↔ p.val.1 = ∞

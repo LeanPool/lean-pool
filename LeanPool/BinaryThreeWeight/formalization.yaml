@@ -1,0 +1,253 @@
+version: v0.4
+project:
+  name: Length-48 binary codes, affine classes of nine-bit cubic signs and six-dimensional sections
+  description: For binary linear codes of length 48 with nonzero weights in {20,24,28}, the maximum
+    dimension is eight. An example realizes all three weights. Zero and repeated columns are allowed.
+    For doubly even binary linear codes of length 48 containing the all-one word and having minimum
+    distance at least 20, the maximum dimension is nine. Neither bound needs a nonidentity coordinate
+    automorphism. On nine bits, signs of sum −184 with quadratic multiplicative first differences
+    form four classes under invertible affine changes of input. For such a sign g, the Boolean function
+    (1 + g)/2 has weight 164. The number of Walsh coefficients of absolute value eight distinguishes
+    the four representatives. Every such sign has a six-dimensional section of sum −36. At each
+    marked direction one can choose three parallel sections whose sums satisfy one of two profiles
+    up to permutation.
+    For a coordinate permutation, let s count moved positions and let m be the size of the
+    fixed subcode of a length-48 binary linear code C with nonzero weights in {20,24,28}. Then
+    m(s − 8) ≤ 2304. If the permutation preserves C, then 40(|C| − m) ≤ s|C|. The upper bound uses
+    a mean estimate for signs on finite abelian groups.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+  - 05B25
+sources:
+- title: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28
+  type: paper
+  relationship: formalizes
+  note: The preprint used finite searches. This formal development replaces them by kernel-checked
+    proofs.
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/d77c51783cea07aff075c14ab306bf93992fb470/preprint/codes48-v1.pdf
+  location: Theorem 1, abstract and self-complementary corollary
+- title: A kernel-checked sharp dimension bound at length 48
+  type: other
+  relationship: other
+  note: Companion mathematical account of this formal development.
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/c9429aca36a52c8e3c62ca522e60eac742603e55/LEAN48.md
+- title: On strongly walk regular graphs, triple sum sets and their codes
+  type: paper
+  relationship: background
+  note: Table 1 lists the projective length-48 dimension-nine case.
+  id: https://doi.org/10.1007/s10623-022-01118-z
+  location: Table 1
+- title: A sharp bound for doubly even self-complementary binary codes of length 48
+  type: other
+  relationship: other
+  note: Companion mathematical account of this formal development.
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/aaff8608232cf3344543c0606c5120ba8c73a06b/SELF48.md
+- title: A sharp bound for doubly even self-complementary binary codes of length 48
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1564bbd9686c0a7440ae3596ec4eedbd840dfe96/results/selfsharp48
+  relationship: adapts
+  authors:
+  - Ranbaixin
+  note: The length-48 corollary uses the previously proved bound of eight.
+- title: Prior Lean development for Four affine classes of cubic signs with 164 positive values
+    in nine variables
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/f2d92f751eff32636fd6ee32ed39d996ef1da53a
+  authors:
+  - Ranbaixin
+  note: Earlier Lean development cited by the independent nine-variable comparison package.
+- title: Four affine classes of cubic signs with 164 positive values in nine variables
+  type: other
+  relationship: adapts
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48/ExactFour.lean
+  location: exact_classification, lines 43–54
+  note: The independent type is in ExactChallenge.lean at the same commit. ChartMap.lean and Match0.lean
+    through Match5.lean supply the affine witnesses. Invariant.lean proves invariance of the Walsh
+    count. The representative data come from NormalForm.lean.
+- title: Dimension and column geometry of binary codes of length 48 with weights 20, 24 and 28
+  type: paper
+  id: https://aixiv.online/pdf/2612.10197v2
+  authors:
+  - Xiao Yichen
+  relationship: other
+  location: Theorems 1 and 8, Corollary 2 and Table 1
+  note: Corollary 2 concerns doubly even codes of length 48 containing the all-one word and having
+    minimum distance at least 20. Weight counts positive values via (1 + g) / 2. The first row is
+    given before centering. It is affinely equivalent to catalogue entry zero. The entries agree
+    after a change of input coordinates.
+- title: Six-dimensional sections of cubic signs of sum −184
+  type: other
+  relationship: adapts
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/eb1a92e5d3e83e8ee8245fb05d8d3264d148740d/results/twist48
+  location: TwistChallenge.lean, lines 88–111
+  note: The independent statements use the SliceStatement namespace. The matching proofs in TwistFrame,
+    TwistTriple and TwistBias are also in the four-class development. They are reused here without
+    a second implementation.
+- title: Earlier six-dimensional section comparison
+  type: other
+  relationship: adapts
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/ffb20a1c2cfb8a62c14d3cd50e3ac0f2dba4f6c7/results/twist48
+  note: The later comparison clarifies the descriptions and reproduction checks.
+- title: Motion and the fixed code of a binary three-weight code
+  type: other
+  relationship: adapts
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean
+  location: Lines 13–144
+  note: The accompanying MOTION.md gives both counting inequalities for a code-preserving
+    permutation. The Lean statement of the upper bound allows any coordinate permutation.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical arguments, Lean proofs, verification, finite certificates, tests
+      and documentation. Adaptation to Lean Pool, including comparison statements for the
+      self-complementary bound, four section and sign results and three results from Motion.lean.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Auxiliary mathematical and statement reviews during the project. No model opinion
+      is a premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The review status describes the original work. For the classification and section results,
+    separate Codex sessions checked the source statements, the relationship between the two classifications,
+    Walsh invariants, four additional signatures, six-dimensional sections and numerical profiles.
+    The original reviews and comparison records do not certify this combined port. No human peer
+    review or priority claim is made.
+fidelity:
+  divergences: The first sharp bound has the scope of the preprint. Its proof classifies only actual
+    spectra. The self-complementary corollary concerns length-48 binary linear codes that contain
+    the all-one word and whose nonzero weights are divisible by four and at least 20. Neither bound
+    needs a nonidentity coordinate automorphism. The transfer lemmas support the length-48 application.
+    Only that application is a separate comparison target. Conditional reductions at lengths 40
+    and 64 are omitted. The affine classification covers all signs on nine bits of sum −184 with
+    quadratic multiplicative first differences. It requires no spectral bound, code realization
+    or prescribed value at zero. Only the input changes, by x ↦ e (x + a) with e invertible and
+    binary linear. The catalogue index is unique. No uniqueness of e or a is asserted. The weight
+    translation via (1 + g)/2 is explanatory. The Lean statements use signs throughout the classification
+    and section results. For profiles_at, a marked direction is nonzero with autocorrelation 256
+    and derivative radical of size 128. The two profiles are necessary alternatives without a claim
+    that both occur. Quadratic and cubic here refer to upper bounds on binary degree.
+    In cubic_minimum the hypotheses are instead explicit conditions on a sign on any finite
+    abelian group. The group need not have exponent two. The two motion inequalities require
+    neither a dimension hypothesis nor full support. Only the lower bound requires preservation.
+    The dimension-nine specialization of the source is omitted since the dimension bound in this
+    project excludes that case.
+status:
+  main_results:
+  - declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_columns
+    file: LeanPool/BinaryThreeWeight/Arbitrary.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.arbitrary_dimension_bound
+    file: LeanPool/BinaryThreeWeight/Arbitrary.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_three
+    file: LeanPool/BinaryThreeWeight/Arbitrary.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.maximum_self_complementary_arbitrary
+    file: LeanPool/BinaryThreeWeight/SelfSharp.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Unrestricted.Four.exact_classification
+    file: LeanPool/BinaryThreeWeight/CubicClasses/ExactFour.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Unrestricted.Twist.six_split
+    file: LeanPool/BinaryThreeWeight/CubicClasses/TwistFrame.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Unrestricted.Twist.profiles_at
+    file: LeanPool/BinaryThreeWeight/CubicClasses/TwistFrame.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Unrestricted.Twist.triples
+    file: LeanPool/BinaryThreeWeight/CubicClasses/TwistTriple.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Unrestricted.Twist.bias
+    file: LeanPool/BinaryThreeWeight/CubicClasses/TwistBias.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.Bias.cubic_minimum
+    file: LeanPool/BinaryThreeWeight/Motion.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.fixed_motion_upper
+    file: LeanPool/BinaryThreeWeight/Motion.lean
+    sorry_count: 0
+  - declaration: LeanPool.BinaryThreeWeight.fixed_motion_lower
+    file: LeanPool/BinaryThreeWeight/Motion.lean
+    sorry_count: 0
+  notes: The original four packages report separate checks on Lean 4.35.0. The motion comparator
+    in the source repository targets only the omitted dimension-nine specialization. This port
+    targets Lean 4.36.0 and pairs twelve exercises with existing proofs. Challenge.lean alone
+    contains exercise placeholders. The paired files use library definitions.
+related_formalizations:
+- name: Palomar registration of twist48
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000214&version=1
+  relationship: other
+  note: Covers only the source at commit eb1a92e5d3e83e8ee8245fb05d8d3264d148740d.
+- name: Ranbaixin/three-weight-code-involutions
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
+  relationship: adapts
+  note: The original length-48 development is MIT licensed and pinned at commit 07725e890628d3189b0e930a7cffec02674656d8.
+- name: A sharp bound for doubly even self-complementary binary codes of length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1564bbd9686c0a7440ae3596ec4eedbd840dfe96/results/selfsharp48
+  relationship: adapts
+  note: The MIT source at 1564bbd9686c0a7440ae3596ec4eedbd840dfe96 reuses the three-weight proof.
+    The additional files supply the weight complement calculation, dimension transfer and length-48
+    application.
+- name: Four affine classes in nine variables
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48
+  relationship: adapts
+  note: MIT source package at commit 20f65804df4f29a3df11abf5afcaf6beea2726ee. Its proof shares
+    39 modules with the length-48 project.
+- name: Palomar entry for the arbitrary-column dimension bound
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000080&version=1
+  relationship: other
+  note: Registration of the original three weight-restricted code results.
+- name: Palomar entry for the doubly even self-complementary bound
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000026&version=1
+  relationship: other
+  note: Registration of the independent selfsharp48 package.
+- name: Palomar entry for the four affine classes
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000025&version=1
+  relationship: other
+  note: Registration of the original single classification theorem.
+- name: Earlier Lean classification of the four affine classes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/f2d92f751eff32636fd6ee32ed39d996ef1da53a
+  relationship: adapts
+  note: Earlier Lean source identified by the exact48 and twist48 packages.
+- name: Six-dimensional sections and the two profiles
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/eb1a92e5d3e83e8ee8245fb05d8d3264d148740d/results/twist48
+  relationship: adapts
+  note: Original MIT comparison of four statements whose proofs are already present in the four-class
+    development.
+- name: Earlier six-dimensional section comparison
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/ffb20a1c2cfb8a62c14d3cd50e3ac0f2dba4f6c7/results/twist48
+  relationship: adapts
+  note: Earlier version of the same comparison project.
+- name: Coordinate motion and the fixed subcode
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean
+  relationship: adapts
+  note: Original MIT proofs of the sign estimate and the two counting inequalities. The port reuses
+    the existing fixed subcode, character sums and multiplicative differences in this project.

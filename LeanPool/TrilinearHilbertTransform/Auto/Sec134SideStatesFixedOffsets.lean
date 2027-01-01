@@ -421,10 +421,10 @@ theorem frozenEval_eq_comps (b : ℤ) (J : ℤ × ℤ) (c : Ms.Md → ℂ) :
   set! U := ancAt Gd J (b - 4 * S.K)
   set! C := Ms.blockComps S hA b J
   set! emb : Ms.alive U ↪ Ms.Md := ⟨Subtype.val, Subtype.val_injective⟩
-  have h1 : Ms.frozenEval S b J c = ∑ x : Ms.alive U, c x.1 • Ms.cellMode J x.1 := by
+  have h1 : Ms.frozenEval S b J c = ∑ x : Ms.alive U, c x.val • Ms.cellMode J x.val := by
     unfold frozenEval
     exact (Finset.sum_coe_sort (Ms.alive U) (fun m => c m • Ms.cellMode J m)).symm
-  rw [h1, C.sum_classes 0 (fun x : Ms.alive U => c x.1 • Ms.cellMode J x.1)]
+  rw [h1, C.sum_classes 0 (fun x : Ms.alive U => c x.val • Ms.cellMode J x.val)]
   unfold allComps
   have himg : (Finset.univ.image fun x : Ms.alive U => (C.E 0 x).map emb) =
       (Finset.univ.image (C.E 0)).image (Finset.map emb) := by
@@ -1354,7 +1354,7 @@ colored with `M` colors such that intervals of one color are disjoint, the bound
 theorem basic_variation_overlap_G0 (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (r t : ι' → ℕ)
@@ -1390,14 +1390,15 @@ theorem basic_variation_overlap_G0 (l : Fin 4) (s : List (CatCol bf.Vtx))
   rw [Fintype.sum_prod_type, Finset.sum_comm]
   refine sum_le_of_coloring col (fun i => ∑ G, F (G, i)) fun cl => ?_
   have hb := fp.basic_variation_G0 (ι' := {i // col i = cl}) l s hT htag d mb hanc hne grp hgrp
-    k j hPH ls (fun i => r i.1) (fun i => t i.1) (fun i => hrt i.1)
-    (fun i i' hii' => hdis i.1 i'.1 (fun h => hii' (Subtype.ext h)) (i.2.trans i'.2.symm))
-    (fun i => htd i.1) (fun G i => Ec G i.1) (fun G i => hEc G i.1) (fun G i => hcert G i.1)
+    k j hPH ls (fun i => r i.val) (fun i => t i.val) (fun i => hrt i.val)
+    (fun i i' hii' => hdis i.val i'.val (fun h => hii' (Subtype.ext h))
+        (i.property.trans i'.property.symm))
+    (fun i => htd i.val) (fun G i => Ec G i.val) (fun G i => hEc G i.val) (fun G i => hcert G i.val)
     hroot hτ hτ1 hHed hN hτN c hc hk hDm hDb hn
   calc ∑ i ∈ Finset.univ.filter (fun i => col i = cl), ∑ G, F (G, i)
-      = ∑ i : {i // col i = cl}, ∑ G, F (G, i.1) :=
+      = ∑ i : {i // col i = cl}, ∑ G, F (G, i.val) :=
         Finset.sum_subtype _ (fun i => by simp) (fun i => ∑ G, F (G, i))
-    _ = ∑ q : ι × {i // col i = cl}, F (q.1, q.2.1) := by
+    _ = ∑ q : ι × {i // col i = cl}, F (q.1, q.2.val) := by
         rw [Finset.sum_comm, Fintype.sum_prod_type]
     _ ≤ _ := hb
 
@@ -1411,7 +1412,7 @@ colored modulo `5K`; the first `4K` depths use the one-time projection estimate.
 theorem rolling_budget (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) {K : ℕ} (hK : 1 ≤ K)
@@ -1485,29 +1486,30 @@ theorem rolling_budget (l : Fin 4) (s : List (CatCol bf.Vtx))
       (5 * K : ℕ) * (G0 * (4 * dyadicGridLength A.G A.R.1)) := by
     set! ι' := {t // t ∈ Sd.filter fun t => 4 * K ≤ t}
     have hK5 : 0 < 5 * K := by omega
-    have hrt : ∀ i : ι', K * (i.1 / K) - 4 * K ≤ i.1 := fun i =>
+    have hrt : ∀ i : ι', K * (i.val / K) - 4 * K ≤ i.val := fun i =>
       le_trans (Nat.sub_le _ _) (Nat.mul_div_le _ _)
     have hz : ∀ (i : ι') G, fp.frozenZ l s mb (grp G) j ls
-        (A.R.1 + ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K) =
-          fp.basicOut l s mb (grp G) j ls (A.R.1 + ((K * (i.1 / K) - 4 * K : ℕ) : ℤ)) := by
+        (A.R.1 + ((K * (i.val / K) : ℕ) : ℤ) - 4 * K) =
+          fp.basicOut l s mb (grp G) j ls (A.R.1 + ((K * (i.val / K) - 4 * K : ℕ) : ℤ)) := by
       intro i G
-      have h4 : 4 * K ≤ i.1 := (Finset.mem_filter.mp i.2).2
-      have h1 : 4 * K ≤ K * (i.1 / K) := by
-        have := Nat.mul_le_mul_left K (Nat.le_div_iff_mul_le hK |>.mpr (by linarith : 4 * K ≤ i.1))
+      have h4 : 4 * K ≤ i.val := (Finset.mem_filter.mp i.property).2
+      have h1 : 4 * K ≤ K * (i.val / K) := by
+        have := Nat.mul_le_mul_left K
+          (Nat.le_div_iff_mul_le hK |>.mpr (by linarith : 4 * K ≤ i.val))
         linarith
-      have h2 : (((K * (i.1 / K) - 4 * K : ℕ) : ℤ)) = ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K := by
+      have h2 : (((K * (i.val / K) - 4 * K : ℕ) : ℤ)) = ((K * (i.val / K) : ℕ) : ℤ) - 4 * K := by
         push_cast [h1]; ring
-      have hlt : ¬ A.R.1 + ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K < A.R.1 := by
+      have hlt : ¬ A.R.1 + ((K * (i.val / K) : ℕ) : ℤ) - 4 * K < A.R.1 := by
         push_cast at h2 ⊢; omega
       simp only [frozenZ, hlt, ite_false, h2]
       congr 1; ring
-    have hdis : ∀ i i' : ι', i ≠ i' → (⟨i.1 % (5 * K), Nat.mod_lt _ hK5⟩ : Fin (5 * K)) =
-        ⟨i'.1 % (5 * K), Nat.mod_lt _ hK5⟩ →
-        Disjoint (Finset.Ioc (K * (i.1 / K) - 4 * K) i.1)
-          (Finset.Ioc (K * (i'.1 / K) - 4 * K) i'.1) := by
+    have hdis : ∀ i i' : ι', i ≠ i' → (⟨i.val % (5 * K), Nat.mod_lt _ hK5⟩ : Fin (5 * K)) =
+        ⟨i'.val % (5 * K), Nat.mod_lt _ hK5⟩ →
+        Disjoint (Finset.Ioc (K * (i.val / K) - 4 * K) i.val)
+          (Finset.Ioc (K * (i'.val / K) - 4 * K) i'.val) := by
       intro i i' hne hcol
-      have hm : i.1 % (5 * K) = i'.1 % (5 * K) := congrArg Fin.val hcol
-      have hne' : i.1 ≠ i'.1 := fun h => hne (Subtype.ext h)
+      have hm : i.val % (5 * K) = i'.val % (5 * K) := congrArg Fin.val hcol
+      have hne' : i.val ≠ i'.val := fun h => hne (Subtype.ext h)
       have key : ∀ a b : ℕ, a < b → a % (5 * K) = b % (5 * K) → a ≤ K * (b / K) - 4 * K := by
         intro a b hab hab'
         have h1 : a + 5 * K ≤ b := by
@@ -1532,16 +1534,17 @@ theorem rolling_budget (l : Fin 4) (s : List (CatCol bf.Vtx))
       · have := key _ _ h hm.symm
         omega
     have hb := fp.basic_variation_overlap_G0 (ι' := ι') l s hT htag d mb hanc hne grp hgrp k j hPH
-      ls (fun i => K * (i.1 / K) - 4 * K) (fun i => i.1) hrt
-      (fun i => ⟨i.1 % (5 * K), Nat.mod_lt _ hK5⟩) hdis
-      (fun i => hSd i.1 (Finset.mem_filter.mp i.2).1) (fun G i => Ec G i.1)
-      (fun G i => hEc G i.1) (fun G i => hcert G i.1) hroot hτ hτ1 hHed hN hτN c hc hk hDm hDb hn
-    calc ∑ t ∈ Sd.filter (fun t => 4 * K ≤ t), F t = ∑ i : ι', F i.1 :=
+      ls (fun i => K * (i.val / K) - 4 * K) (fun i => i.val) hrt
+      (fun i => ⟨i.val % (5 * K), Nat.mod_lt _ hK5⟩) hdis
+      (fun i => hSd i.val (Finset.mem_filter.mp i.property).1) (fun G i => Ec G i.val)
+      (fun G i => hEc G i.val) (fun G i => hcert G i.val) hroot hτ hτ1 hHed hN hτN c hc
+        hk hDm hDb hn
+    calc ∑ t ∈ Sd.filter (fun t => 4 * K ≤ t), F t = ∑ i : ι', F i.val :=
           (Finset.sum_coe_sort _ F).symm
-      _ = ∑ q : ι × ι', ‖columnL2Restriction (⋃ I ∈ Ec q.1 q.2.1, dyadicGridCell A.G I.1 I.2)
+      _ = ∑ q : ι × ι', ‖columnL2Restriction (⋃ I ∈ Ec q.1 q.2.val, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          (fp.basicOut l s mb (grp q.1) j ls (A.R.1 + q.2.1) -
-            fp.basicOut l s mb (grp q.1) j ls (A.R.1 + ((K * (q.2.1 / K) - 4 * K : ℕ) : ℤ)))‖ ^
+          (fp.basicOut l s mb (grp q.1) j ls (A.R.1 + q.2.val) -
+            fp.basicOut l s mb (grp q.1) j ls (A.R.1 + ((K * (q.2.val / K) - 4 * K : ℕ) : ℤ)))‖ ^
             2 := by
           rw [Fintype.sum_prod_type_right]
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun G _ => ?_
@@ -1564,7 +1567,7 @@ modulo `5` (`eq:variation` per color), and at most four block starts lie in the 
 theorem rolling_budget_blocks (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) {K : ℕ} (hK : 1 ≤ K)
@@ -1646,32 +1649,33 @@ theorem rolling_budget_blocks (l : Fin 4) (s : List (CatCol bf.Vtx))
       (5 : ℕ) * (G0 * (4 * dyadicGridLength A.G A.R.1)) := by
     set! ι' := {t // t ∈ Sd.filter fun t => 4 * K ≤ t}
     have hK5 : 0 < 5 * K := by omega
-    have hrt : ∀ i : ι', K * (i.1 / K) - 4 * K ≤ i.1 := fun i =>
+    have hrt : ∀ i : ι', K * (i.val / K) - 4 * K ≤ i.val := fun i =>
       le_trans (Nat.sub_le _ _) (Nat.mul_div_le _ _)
     have hz : ∀ (i : ι') G, fp.frozenZ l s mb (grp G) j ls
-        (A.R.1 + ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K) =
-          fp.basicOut l s mb (grp G) j ls (A.R.1 + ((K * (i.1 / K) - 4 * K : ℕ) : ℤ)) := by
+        (A.R.1 + ((K * (i.val / K) : ℕ) : ℤ) - 4 * K) =
+          fp.basicOut l s mb (grp G) j ls (A.R.1 + ((K * (i.val / K) - 4 * K : ℕ) : ℤ)) := by
       intro i G
-      have h4 : 4 * K ≤ i.1 := (Finset.mem_filter.mp i.2).2
-      have h1 : 4 * K ≤ K * (i.1 / K) := by
-        have := Nat.mul_le_mul_left K (Nat.le_div_iff_mul_le hK |>.mpr (by linarith : 4 * K ≤ i.1))
+      have h4 : 4 * K ≤ i.val := (Finset.mem_filter.mp i.property).2
+      have h1 : 4 * K ≤ K * (i.val / K) := by
+        have := Nat.mul_le_mul_left K
+          (Nat.le_div_iff_mul_le hK |>.mpr (by linarith : 4 * K ≤ i.val))
         linarith
-      have h2 : (((K * (i.1 / K) - 4 * K : ℕ) : ℤ)) = ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K := by
+      have h2 : (((K * (i.val / K) - 4 * K : ℕ) : ℤ)) = ((K * (i.val / K) : ℕ) : ℤ) - 4 * K := by
         push_cast [h1]; ring
-      have hlt : ¬ A.R.1 + ((K * (i.1 / K) : ℕ) : ℤ) - 4 * K < A.R.1 := by
+      have hlt : ¬ A.R.1 + ((K * (i.val / K) : ℕ) : ℤ) - 4 * K < A.R.1 := by
         push_cast at h2 ⊢; omega
       simp only [frozenZ, hlt, ite_false, h2]
       congr 1; ring
-    have hdis : ∀ i i' : ι', i ≠ i' → (⟨(i.1 / K) % 5, Nat.mod_lt _ (by norm_num)⟩ : Fin 5) =
-        ⟨(i'.1 / K) % 5, Nat.mod_lt _ (by norm_num)⟩ →
-        Disjoint (Finset.Ioc (K * (i.1 / K) - 4 * K) i.1)
-          (Finset.Ioc (K * (i'.1 / K) - 4 * K) i'.1) := by
+    have hdis : ∀ i i' : ι', i ≠ i' → (⟨(i.val / K) % 5, Nat.mod_lt _ (by norm_num)⟩ : Fin 5) =
+        ⟨(i'.val / K) % 5, Nat.mod_lt _ (by norm_num)⟩ →
+        Disjoint (Finset.Ioc (K * (i.val / K) - 4 * K) i.val)
+          (Finset.Ioc (K * (i'.val / K) - 4 * K) i'.val) := by
       intro i i' hne hcol
-      have hm : (i.1 / K) % 5 = (i'.1 / K) % 5 := congrArg Fin.val hcol
-      obtain ⟨a, ha⟩ := hSdK i.1 (Finset.mem_filter.mp i.2).1
-      obtain ⟨b, hb⟩ := hSdK i'.1 (Finset.mem_filter.mp i'.2).1
-      have hia : i.1 / K = a := by rw [ha]; exact Nat.mul_div_cancel_left a hK
-      have hib : i'.1 / K = b := by rw [hb]; exact Nat.mul_div_cancel_left b hK
+      have hm : (i.val / K) % 5 = (i'.val / K) % 5 := congrArg Fin.val hcol
+      obtain ⟨a, ha⟩ := hSdK i.val (Finset.mem_filter.mp i.property).1
+      obtain ⟨b, hb⟩ := hSdK i'.val (Finset.mem_filter.mp i'.property).1
+      have hia : i.val / K = a := by rw [ha]; exact Nat.mul_div_cancel_left a hK
+      have hib : i'.val / K = b := by rw [hb]; exact Nat.mul_div_cancel_left b hK
       rw [hia, hib] at hm
       have hab : a ≠ b := fun h => hne (Subtype.ext (by rw [ha, hb, h]))
       have key : ∀ x y : ℕ, x < y → x % 5 = y % 5 → x + 5 ≤ y := by
@@ -1689,16 +1693,17 @@ theorem rolling_budget_blocks (l : Fin 4) (s : List (CatCol bf.Vtx))
         have : K * b + 5 * K ≤ K * a := by nlinarith only [h5]
         omega
     have hb := fp.basic_variation_overlap_G0 (ι' := ι') l s hT htag d mb hanc hne grp hgrp k j hPH
-      ls (fun i => K * (i.1 / K) - 4 * K) (fun i => i.1) hrt
-      (fun i => ⟨(i.1 / K) % 5, Nat.mod_lt _ (by norm_num)⟩) hdis
-      (fun i => hSd i.1 (Finset.mem_filter.mp i.2).1) (fun G i => Ec G i.1)
-      (fun G i => hEc G i.1) (fun G i => hcert G i.1) hroot hτ hτ1 hHed hN hτN c hc hk hDm hDb hn
-    calc ∑ t ∈ Sd.filter (fun t => 4 * K ≤ t), F t = ∑ i : ι', F i.1 :=
+      ls (fun i => K * (i.val / K) - 4 * K) (fun i => i.val) hrt
+      (fun i => ⟨(i.val / K) % 5, Nat.mod_lt _ (by norm_num)⟩) hdis
+      (fun i => hSd i.val (Finset.mem_filter.mp i.property).1) (fun G i => Ec G i.val)
+      (fun G i => hEc G i.val) (fun G i => hcert G i.val) hroot hτ hτ1 hHed hN hτN c hc
+        hk hDm hDb hn
+    calc ∑ t ∈ Sd.filter (fun t => 4 * K ≤ t), F t = ∑ i : ι', F i.val :=
           (Finset.sum_coe_sort _ F).symm
-      _ = ∑ q : ι × ι', ‖columnL2Restriction (⋃ I ∈ Ec q.1 q.2.1, dyadicGridCell A.G I.1 I.2)
+      _ = ∑ q : ι × ι', ‖columnL2Restriction (⋃ I ∈ Ec q.1 q.2.val, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          (fp.basicOut l s mb (grp q.1) j ls (A.R.1 + q.2.1) -
-            fp.basicOut l s mb (grp q.1) j ls (A.R.1 + ((K * (q.2.1 / K) - 4 * K : ℕ) : ℤ)))‖ ^
+          (fp.basicOut l s mb (grp q.1) j ls (A.R.1 + q.2.val) -
+            fp.basicOut l s mb (grp q.1) j ls (A.R.1 + ((K * (q.2.val / K) - 4 * K : ℕ) : ℤ)))‖ ^
             2 := by
           rw [Fintype.sum_prod_type_right]
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun G _ => ?_
@@ -1723,7 +1728,7 @@ at most `K` times (`sum_block_le`); `eq:linear-energy` then bounds the second su
 theorem sideState_budget (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (S : ModeSchedule)
@@ -1803,7 +1808,7 @@ by `rolling_budget_blocks` (bounded overlap of the intervals `[u_b, b]`) and eac
 theorem sideState_budget_blocks (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (S : ModeSchedule)

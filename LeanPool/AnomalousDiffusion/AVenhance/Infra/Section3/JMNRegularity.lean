@@ -25,9 +25,9 @@ open AVenhance
 /-- One odd-index matrix term used to establish regularity of the moment sum. -/
 def JMNRegularity.jMNSummand' {β : ℝ} (I : Ingredients β) (m n : ℕ)
     (k : {k : ℤ // Odd k}) (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  (I.zetaMK m k.1 t * iteratedDeriv n (I.zetaMK m k.1) t) •
-    ((if k.1 % 4 = 1 then !![0, 0; 0, 1] else 0) +
-      (if k.1 % 4 = 3 then !![1, 0; 0, 0] else 0) :
+  (I.zetaMK m k.val t * iteratedDeriv n (I.zetaMK m k.val) t) •
+    ((if k.val % 4 = 1 then !![0, 0; 0, 1] else 0) +
+      (if k.val % 4 = 3 then !![1, 0; 0, 0] else 0) :
         Matrix (Fin 2) (Fin 2) ℝ)
 
 theorem JMNRegularity.zetaMK_index_abs_bound {β : ℝ} (I : Ingredients β)
@@ -89,29 +89,29 @@ theorem JMNRegularity.jMNSummand_eq_finite_sum {β : ℝ} (I : Ingredients β)
   apply tsum_eq_sum
   intro k hk
   have hnot : k ∉ JMNRegularity.oddIndicesIcc N := hk
-  have hnotval : (k.1 : ℤ) ∉ Finset.Icc (-(N : ℤ)) (N : ℤ) := by
+  have hnotval : (k.val : ℤ) ∉ Finset.Icc (-(N : ℤ)) (N : ℤ) := by
     intro hmem
     apply hnot
     apply (Set.Finite.mem_toFinset _).2
     exact Set.mem_Icc.mpr (Finset.mem_Icc.mp hmem)
-  have hzero : I.zetaMK m k.1 t = 0 := by
+  have hzero : I.zetaMK m k.val t = 0 := by
     by_contra hne
-    have hb := JMNRegularity.zetaMK_index_abs_bound I t₀ t k.1 ht hne
-    have hb' : |(k.1 : ℝ)| < (N : ℝ) := by linarith
-    have hcast' : -(N : ℤ) < k.1 ∧ k.1 < N := by
+    have hb := JMNRegularity.zetaMK_index_abs_bound I t₀ t k.val ht hne
+    have hb' : |(k.val : ℝ)| < (N : ℝ) := by linarith
+    have hcast' : -(N : ℤ) < k.val ∧ k.val < N := by
       exact_mod_cast (abs_lt.mp hb')
-    have hcast : -(N : ℤ) ≤ k.1 ∧ k.1 ≤ N := by omega
+    have hcast : -(N : ℤ) ≤ k.val ∧ k.val ≤ N := by omega
     exact hnotval (Finset.mem_Icc.mpr hcast)
   simp [JMNRegularity.jMNSummand', hzero]
 
 theorem JMNRegularity.jMNSummand_continuous {β : ℝ} (I : Ingredients β)
     (m n : ℕ) (k : {k : ℤ // Odd k}) :
     Continuous (fun t => JMNRegularity.jMNSummand' I m n k t) := by
-  have hzeta : ContDiff ℝ (⊤ : ℕ∞) (I.zetaMK m k.1) := by
+  have hzeta : ContDiff ℝ (⊤ : ℕ∞) (I.zetaMK m k.val) := by
     unfold Ingredients.zetaMK scaledCutoff
     exact I.zeta_smooth.comp (by fun_prop)
-  have hzetaC : Continuous (I.zetaMK m k.1) := hzeta.continuous
-  have hderivC : Continuous (iteratedDeriv n (I.zetaMK m k.1)) :=
+  have hzetaC : Continuous (I.zetaMK m k.val) := hzeta.continuous
+  have hderivC : Continuous (iteratedDeriv n (I.zetaMK m k.val)) :=
     hzeta.continuous_iteratedDeriv n (by simp)
   exact ((hzetaC.mul hderivC).smul continuous_const)
 

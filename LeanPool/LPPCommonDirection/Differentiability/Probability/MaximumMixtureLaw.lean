@@ -167,6 +167,10 @@ theorem maximum_resampling_map_absolutelyContinuous (μ : Measure ℝ)
 
 /-- The squared maximum-mixture density has the bound
 `integral_maximum_mixture_density_sq_le`. -/
-alias integral_maximum_resampling_density_sq_le := integral_maximum_mixture_density_sq_le
+theorem integral_maximum_resampling_density_sq_le (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    {δ : ℝ} (hδ : δ ∈ Icc (0 : ℝ) 1) :
+    (∫ t, (1 - δ + δ * (μ.real (Iic t) + μ.real (Iio t))) ^ 2 ∂μ) ≤
+      Real.exp (3 * δ ^ 2) :=
+  integral_maximum_mixture_density_sq_le μ hδ
 
 end LPPDifferentiability

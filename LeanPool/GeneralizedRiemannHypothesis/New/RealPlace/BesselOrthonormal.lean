@@ -26,7 +26,7 @@ lemma BesselSystem.orthonormal {𝔰 b f} (B : BesselSystem 𝔰 b f) i j :
   have measurableAction : MeasurableSMul₂ (↥(besselU : Subgroup 𝔰.G₁)) 𝔰.G₁ :=
     ⟨by
       change Measurable (fun x : ↥(besselU : Subgroup 𝔰.G₁) × 𝔰.G₁ ↦ (x.1 : 𝔰.G₁) * x.2)
-      exact (measurable_subtype_coe.comp measurable_fst).mul measurable_snd⟩
+      exact (measurable_subtypeVal.comp measurable_fst).mul measurable_snd⟩
   let W : 𝔰.G₁ → EuclideanSpace ℂ B.I := B.W .full
   have hW : IsBesselFunction B.rep W := B.tail.isBesselFunction .full
   have integrable : Integrable W besselQuotMeasure := B.tail.integrable
@@ -40,7 +40,7 @@ lemma BesselSystem.orthonormal {𝔰 b f} (B : BesselSystem 𝔰 b f) i j :
     have invariant (u : ↥(besselU : Subgroup 𝔰.G₁)) (y : 𝔰.G₁) :
         W (u • y) i * conj (W (u • y) j) = W y i * conj (W y j) := by
       change W ((u : 𝔰.G₁) * y) i * conj (W ((u : 𝔰.G₁) * y) j) = _
-      rw [hW.map_U u u.2 y]
+      rw [hW.map_U u u.property y]
       simp only [PiLp.smul_apply, smul_eq_mul, map_mul]
       let z := wave (simpleRootSum (u : 𝔰.G₁))
       have hz : z * conj z = 1 := by simp [z, mul_conj']
@@ -57,8 +57,8 @@ lemma BesselSystem.orthonormal {𝔰 b f} (B : BesselSystem 𝔰 b f) i j :
       invariant (by exact Continuous.measurable (by fun_prop))).integral_eq
   let M : Matrix B.I B.I ℂ :=
     Matrix.of fun i j ↦ ∫ y, W y i * conj (W y j) ∂besselQuotMeasure
-  have commute (s : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) : Commute M (B.rep s).1 := by
-    let R : Matrix B.I B.I ℂ := (B.rep s).1
+  have commute (s : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) : Commute M (B.rep s).val := by
+    let R : Matrix B.I B.I ℂ := (B.rep s).val
     refine ((commute_unitary_iff_star_right_conjugate (SetLike.coe_mem (B.rep s))).2
       (Matrix.ext fun i j ↦ ?_)).symm
     have expand (y : 𝔰.G₁) :

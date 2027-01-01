@@ -157,26 +157,7 @@ theorem exists_zeroVelocity_normalEquiv
   let k : ContMDiffMap 𝓘(ℝ, ℝ × A) 𝓘(ℝ, ℝ × B) (ℝ × P) (ℝ × Q) ∞ :=
     ⟨fun z ↦ CN.symm (g (CM z)), CN.symm.contMDiff.comp (g.contMDiff.comp CM.contMDiff)⟩
   -- The full tangent map retains the derivative of the original time coordinate.
-  have htimeDer (p : ℝ × M) (v : ℝ × E) :
-      (mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × F) β p v).1 = v.1 := by
-    have hfst : ContMDiff 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) ∞ (@Prod.fst ℝ N) := by
-      simpa only [modelWithCornersSelf_prod] using
-        (contMDiff_fst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞
-          (@Prod.fst ℝ N))
-    have h := mfderiv_comp p (hfst.mdifferentiable (by simp) (β p))
-      (β.contMDiff.mdifferentiable (by simp) p)
-    have heq : (@Prod.fst ℝ N) ∘ β = @Prod.fst ℝ M := funext htime
-    rw [heq] at h
-    have hdM : mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) (@Prod.fst ℝ M) p =
-        ContinuousLinearMap.fst ℝ ℝ E := by
-      simpa only [modelWithCornersSelf_prod] using!
-        (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E)) (x := p))
-    have hdN : mfderiv 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) (@Prod.fst ℝ N) (β p) =
-        ContinuousLinearMap.fst ℝ ℝ F := by
-      simpa only [modelWithCornersSelf_prod] using!
-        (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, F)) (x := β p))
-    rw [hdM, hdN] at h
-    exact (congrArg (fun L ↦ L v) h).symm
+  have htimeDer := mfderiv_parameter_fst β htime
   have hkTime (z : ℝ × P) : (k z).1 = z.1 := htimeDer _ _
   have hkZero (p : P) : k (0, p) = (0, H p) := by
     change CN.symm (g (i p)) = (0, H p)
@@ -190,25 +171,8 @@ theorem exists_zeroVelocity_normalEquiv
     CN.mfderivToContinuousLinearEquiv (by simp) (0, H p)
   let dg (p : P) : G →L[ℝ] K := mfderiv 𝓘(ℝ, G) 𝓘(ℝ, K) g (i p)
   let dj (p : P) : B →L[ℝ] K := mfderiv 𝓘(ℝ, B) 𝓘(ℝ, K) j (H p)
-  have hLtime (p : P) (u : ℝ × A) : (L p u).1 = u.1 := by
-    have hfst : ContMDiff 𝓘(ℝ, ℝ × B) 𝓘(ℝ, ℝ) ∞ (@Prod.fst ℝ Q) := by
-      simpa only [modelWithCornersSelf_prod] using
-        (contMDiff_fst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, B)) 𝓘(ℝ, ℝ) ∞
-          (@Prod.fst ℝ Q))
-    have h := mfderiv_comp (0, p) (hfst.mdifferentiable (by simp) (k (0, p)))
-      (k.contMDiff.mdifferentiable (by simp) (0, p))
-    have heq : (@Prod.fst ℝ Q) ∘ k = @Prod.fst ℝ P := funext hkTime
-    rw [heq] at h
-    have hdP : mfderiv 𝓘(ℝ, ℝ × A) 𝓘(ℝ, ℝ) (@Prod.fst ℝ P) (0, p) =
-        ContinuousLinearMap.fst ℝ ℝ A := by
-      simpa only [modelWithCornersSelf_prod] using!
-        (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, A)) (x := ((0 : ℝ), p)))
-    have hdQ : mfderiv 𝓘(ℝ, ℝ × B) 𝓘(ℝ, ℝ) (@Prod.fst ℝ Q) (k (0, p)) =
-        ContinuousLinearMap.fst ℝ ℝ B := by
-      simpa only [modelWithCornersSelf_prod] using!
-        (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, B)) (x := k (0, p)))
-    rw [hdP, hdQ] at h
-    exact (congrArg (fun T ↦ T u) h).symm
+  have hLtime (p : P) (u : ℝ × A) : (L p u).1 = u.1 :=
+    mfderiv_parameter_fst k hkTime (0, p) u
   -- Differentiate the same zero-velocity slice square, in the explicit native coordinates.
   have hLvertical (p : P) (u : A) : L p (0, u) = (0, dH p u) := by
     let s : ContMDiffMap 𝓘(ℝ, A) 𝓘(ℝ, ℝ × A) P (ℝ × P) ∞ :=

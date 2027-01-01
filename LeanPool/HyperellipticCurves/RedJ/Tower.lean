@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Curve.HypBaseChangeEmult
 public import LeanPool.HyperellipticCurves.RedJ.DVRExtensionResidue
@@ -316,14 +317,15 @@ theorem exists_finset_maxPowDividing {I : Ideal (HypRing F g)} (hI : I ≠ 0) :
     ∃ s : Finset (IsDedekindDomain.HeightOneSpectrum (HypRing F g)),
       (∏ v ∈ s, v.maxPowDividing I = I) ∧ (∀ v ∈ s, v.maxPowDividing I ≠ 0) ∧
         (∀ v ∈ s, I ≤ v.asIdeal) := by
-  have hfin := Ideal.hasFiniteMulSupport hI
+  have hfin := Ideal.hasFiniteMulSupport I
   refine ⟨hfin.toFinset, ?_, fun v _ ↦ ?_, fun v hv ↦ ?_⟩
   · rw [← finprod_eq_prod _ hfin, Ideal.finprod_heightOneSpectrum_factorization hI]
   · rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, Ne, Submodule.zero_eq_bot]
     exact pow_ne_zero _ v.ne_bot
   · replace hv := Function.mem_mulSupport.mp ((Set.Finite.mem_toFinset hfin).mp hv)
     have hc : (Associates.mk v.asIdeal).count (Associates.mk I).factors ≠ 0 := fun h0 ↦ hv (by
-      rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, h0, pow_zero])
+      rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing,
+        ← Ideal.count_associates_factors_eq_multiplicity, h0, pow_zero])
     exact Ideal.dvd_iff_le.mp ((Associates.count_ne_zero_iff_dvd hI v.irreducible).mp hc)
 
 end Factorization
@@ -480,9 +482,18 @@ theorem redIdealBar_mul [Fact (Odd (f.map (algebraMap O K)).natDegree)]
     {I J : Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L)))}
     (hI : I ≠ 0) (hJ : J ≠ 0) :
     redIdealBar f L (I * J) = redIdealBar f L I * redIdealBar f L J := by
-  rw [redIdealBar, redIdealBar, redIdealBar, Ideal.map_mul, redIdeal_mul, Ideal.map_mul]
-  · exact map_baseChangeTo_ne_zero _ _ hI
-  · exact map_baseChangeTo_ne_zero _ _ hJ
+  let toClosure := toClosureIndex f L
+  let fromResidue := fromClosureResidue f L
+  let reduceIdeal := redIdeal (K := L) (f.map (algebraMap O (integralClosure O L)))
+  have mapNonzeroI : I.map toClosure ≠ 0 := map_baseChangeTo_ne_zero _ _ hI
+  have mapNonzeroJ : J.map toClosure ≠ 0 := map_baseChangeTo_ne_zero _ _ hJ
+  change (reduceIdeal ((I * J).map toClosure)).map fromResidue =
+    (reduceIdeal (I.map toClosure)).map fromResidue *
+      (reduceIdeal (J.map toClosure)).map fromResidue
+  exact (congrArg (fun ideal ↦ (reduceIdeal ideal).map fromResidue)
+    (Ideal.map_mul toClosure I J)).trans
+      ((congrArg (Ideal.map fromResidue) (redIdeal_mul (K := L) mapNonzeroI mapNonzeroJ)).trans
+        (Ideal.map_mul fromResidue _ _))
 
 /-- **Reduction of a point class is the class of the reduced point**, over the tower: the
 reduction of the maximal ideal of an integral point of the curve over `L` is the maximal
@@ -534,7 +545,7 @@ theorem redIdealBar_pointIdeal_of_not_isIntegral
       ≤ 1 := by
     intro hle
     obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hle
-    exact hx (ht ▸ (t.2 : IsIntegral O (t : L)))
+    exact hx (ht ▸ (t.property : IsIntegral O (t : L)))
   rw [redIdealBar, h1, redIdeal_pointIdeal_of_redPoint_eq_infinity hxy'
     (redPoint_eq_infinity_of_lt hxy' (not_le.mp hvx)), Ideal.map_top]
 

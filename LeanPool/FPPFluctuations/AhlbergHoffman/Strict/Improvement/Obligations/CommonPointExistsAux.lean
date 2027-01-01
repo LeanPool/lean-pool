@@ -28,7 +28,7 @@ theorem continuous_walk (p : ParametrizedWalk) : Continuous (walkPoint p) := by
   apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp
   apply continuous_pi
   intro i
-  exact (Roads.continuous_interpolateSequence (fun k => toPlane (p.1.1 k) i))
+  exact (Roads.continuous_interpolateSequence (fun k => toPlane (p.val.1 k) i))
 
 theorem coord_continuous (g : RoadGeometry f) (i : Fin 2) :
     Continuous (fun x => abCoord g x i) := by

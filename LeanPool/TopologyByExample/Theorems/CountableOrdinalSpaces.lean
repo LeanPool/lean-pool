@@ -75,7 +75,7 @@ theorem isOpen_Iic (b : Set.Iio α) : IsOpen (Iic b) := by
     ext x
     simp [Subtype.coe_le_coe, Order.lt_add_one_iff]
   rw [this]
-  exact isOpen_Iio.preimage continuous_subtype_val
+  exact isOpen_Iio.preimage continuous_subtypeVal
 
 /-- In the ordinal space `[0, α)`, every closed initial segment `[0, β]` is compact. -/
 theorem isCompact_Iic (b : Set.Iio α) : IsCompact (Iic b) := by
@@ -130,7 +130,7 @@ of ordinals has a greatest element `m`, and `m + 1` is still below `α`. -/
 theorem not_compactSpace (h : IsSuccLimit α) : ¬CompactSpace (Set.Iio α) := fun hc ↦ by
   have hK : IsCompact (Set.Iio α) := by
     rw [← Subtype.range_coe (s := Set.Iio α), ← image_univ]
-    exact isCompact_univ.image continuous_subtype_val
+    exact isCompact_univ.image continuous_subtypeVal
   obtain ⟨m, hm, hmax⟩ := hK.exists_isGreatest ⟨0, h.bot_lt⟩
   exact (Order.lt_succ m).not_ge (hmax (h.succ_lt hm))
 

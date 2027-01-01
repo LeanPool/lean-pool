@@ -596,20 +596,15 @@ coordinate normalization; no identity residual is introduced. -/
 theorem exists_printOrderRoundedReference_harmonic_normalized_affine_candidate_error_decay
     (d : ℕ) [NeZero d] (geom : RoundedGenerationAnalyticGeometry d)
     (theta : ℝ) (htheta : 0 < theta) :
-    ∃ N : ℕ, 0 < N ∧
-      ∀ (abar : Mat d) (hS : (symmPart abar).PosDef) (k : ℤ)
+    ∃ N : ℕ, 0 < N ∧ ∀ (abar : Mat d) (hS : (symmPart abar).PosDef) (k : ℤ)
         (u : H1Function (openCubeSet (originCube d k))),
-        IsWeakSolutionOn
-            (constantCoeffField (geom.referenceMatrix abar hS))
+        IsWeakSolutionOn (constantCoeffField (geom.referenceMatrix abar hS))
             (openCubeSet (originCube d k)) u.grad →
-          ∀ (c : ℝ) (e : Vec d), ∃ c' e',
-            normalizedAffineCandidateError
+          ∀ (c : ℝ) (e : Vec d), ∃ c' e', normalizedAffineCandidateError
                 (originCube d (k - (N : ℤ))) u.toFun c' e' ≤
-              theta * normalizedAffineCandidateError
-                (originCube d k) u.toFun c e := by
+              theta * normalizedAffineCandidateError (originCube d k) u.toFun c e := by
   obtain ⟨depth, C₀, hC₀, hidentity⟩ :=
-    CubeCalderonZygmund.exists_identityHarmonic_affineErrorDecay_atIntegerRate
-      d 1 (by norm_num)
+    CubeCalderonZygmund.exists_identityHarmonic_affineErrorDecay_atIntegerRate d 1 (by norm_num)
   let G : ℕ := d + 2
   let K : ℝ := roundedAffineNormFactor d
   let P : ℝ := (3 : ℝ) ^ G * K
@@ -621,8 +616,7 @@ theorem exists_printOrderRoundedReference_harmonic_normalized_affine_candidate_e
     dsimp [B]
     nlinarith only [hC₀, sq_nonneg P]
   have heps : 0 < theta / B := div_pos htheta hB
-  obtain ⟨t, ht⟩ :=
-    exists_pow_lt_of_lt_one heps (by norm_num : (1 : ℝ) / 3 < 1)
+  obtain ⟨t, ht⟩ := exists_pow_lt_of_lt_one heps (by norm_num : (1 : ℝ) / 3 < 1)
   let M : ℕ := depth + 2 * t + 2
   let N : ℕ := M + 2 * G
   have hN : 0 < N := by dsimp [N, M]; omega
@@ -632,10 +626,8 @@ theorem exists_printOrderRoundedReference_harmonic_normalized_affine_candidate_e
       linarith only
     have hpow : 0 ≤ ((1 : ℝ) / 3) ^ t := by positivity
     calc
-      P * (C₀ * ((1 : ℝ) / 3) ^ t * P) =
-          (C₀ * P ^ 2) * ((1 : ℝ) / 3) ^ t := by ring
-      _ ≤ B * ((1 : ℝ) / 3) ^ t :=
-        mul_le_mul_of_nonneg_right hCB hpow
+      P * (C₀ * ((1 : ℝ) / 3) ^ t * P) = (C₀ * P ^ 2) * ((1 : ℝ) / 3) ^ t := by ring
+      _ ≤ B * ((1 : ℝ) / 3) ^ t := mul_le_mul_of_nonneg_right hCB hpow
       _ ≤ B * (theta / B) := (mul_lt_mul_of_pos_left ht hB).le
       _ = theta := by field_simp [hB.ne']
   refine ⟨N, hN, ?_⟩
@@ -660,9 +652,7 @@ theorem exists_printOrderRoundedReference_harmonic_normalized_affine_candidate_e
       hvweak.restrict (isOpen_openCubeSet _) hPV
   obtain ⟨c', e', hdecay⟩ := hidentity t kp vP hvPweak c (matVecMul S e)
   have hMform : depth + 2 * 1 * t + 2 = M := by dsimp [M]
-  have hdecay' :
-      normalizedAffineCandidateError
-          (originCube d (kp - (M : ℤ))) vP.toFun c' e' ≤
+  have hdecay' : normalizedAffineCandidateError (originCube d (kp - (M : ℤ))) vP.toFun c' e' ≤
         C₀ * ((1 : ℝ) / 3) ^ t *
           normalizedAffineCandidateError
             (originCube d kp) vP.toFun c (matVecMul S e) := by

@@ -67,12 +67,12 @@ theorem finiteSupport_dvd_iff_coe_dvd (p q : FiniteSupportRing (K := K)) :
       rw [HahnSeries.degree_eq_zero]
       exact ⟨hpHahn,
         (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-          (p : Series K)).mp p.2⟩
+          (p : Series K)).mp p.property⟩
     have hqDegree : (q : K⟦ℝ⟧).degree = 0 := by
       rw [HahnSeries.degree_eq_zero]
       exact ⟨hqHahn,
         (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-          (q : Series K)).mp q.2⟩
+          (q : Series K)).mp q.property⟩
     have hcDegree : (c : K⟦ℝ⟧).degree = 0 := by
       have h := HahnSeries.Nonpositive.degree_mul (q : Series K) c
       rw [← hc, hpDegree, hqDegree, zero_add] at h

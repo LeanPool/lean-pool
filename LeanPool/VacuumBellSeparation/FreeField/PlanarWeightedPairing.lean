@@ -28,7 +28,7 @@ theorem real_inner_spatialSchwartz_toL2 (f g : SpatialSchwartz) :
     ⟪f.toLp 2, g.toLp 2⟫_ℝ = ∫ x, ⟪f x, g x⟫_ℝ := by
   rw [L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [f.coeFn_toLp 2, g.coeFn_toLp 2] with x hf hg
+  filter_upwards [f.coeFn_toLp two_ne_zero, g.coeFn_toLp two_ne_zero] with x hf hg
   rw [hf, hg]
 
 /-- Planar slope Schwartz defined as `SchwartzMap.smulLeftCLM ℂ (fun x => (planarEnergySlope a x₀ R

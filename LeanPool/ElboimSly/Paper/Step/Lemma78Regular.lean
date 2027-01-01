@@ -44,7 +44,7 @@ theorem stepEventsFiniteW_of_isRegPath {f : ℝ≥0 → Fin d → ℤ} (hf : IsR
   · intro y hy
     simp only [Finset.mem_image] at hy
     obtain ⟨r, -, rfl⟩ := hy
-    exact r.2
+    exact r.val_nonneg
   · refine ⟨(M' : ℝ), ?_, by rw [hM'r]; linarith [le_max_left M 0]⟩
     simp [hEset]
   · intro e he s hes hsM hno

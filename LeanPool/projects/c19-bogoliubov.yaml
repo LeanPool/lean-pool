@@ -1,0 +1,55 @@
+slug: c19-bogoliubov
+title: Live density modes and Bogoliubov dispersion on a cubic lattice
+summary: >-
+  Two live density-visible acoustic modes exist on one polarized background. An independent
+  joint near-threshold scaling gives the full Bogoliubov dispersion for fixed resolved axis wave
+  numbers. Each frequency comes from a centered multiplier of the two-field action.
+branch: mathematical physics
+entry_module: LeanPool.C19Bogoliubov
+authors:
+- G. D. Partin
+source:
+  title: LeanBogoliubovDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBogoliubovDerivation/tree/4c2e176f9f5b3abbddf19385f974ada5744729bd
+  github_repo: gpartin/LeanBogoliubovDerivation
+  commit: 4c2e176f9f5b3abbddf19385f974ada5744729bd
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the investigation and set the scope.
+  Codex wrote the Lean implementation and downstream port.
+main_declarations:
+- C19Bogoliubov.two_matter_sound_speeds
+- C19Bogoliubov.critical_density_unique
+- C19Bogoliubov.bogoliubov_coefficients_positive
+- C19Bogoliubov.bogoliubov_live_limit
+main_results:
+- declaration: C19Bogoliubov.two_matter_sound_speeds
+  informal: >-
+    One occupied preparation supports two live density-visible acoustic branches with disjoint
+    limiting phase-speed intervals.
+- declaration: C19Bogoliubov.critical_density_unique
+  informal: >-
+    If a background is admissible, its homogeneous radial restoring determinant vanishes exactly
+    at `criticalDensity 0`. The lemma `critical_background` separately proves that this density is
+    admissible.
+- declaration: C19Bogoliubov.bogoliubov_coefficients_positive
+  informal: >-
+    The derived quadratic and quartic coefficients are both strictly positive.
+- declaration: C19Bogoliubov.bogoliubov_live_limit
+  informal: >-
+    For each fixed positive resolved axis wave number, exact live first variations in the joint
+    near-threshold scaling have principal-phase squared frequencies converging to the Bogoliubov
+    curve.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55

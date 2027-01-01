@@ -58,7 +58,7 @@ theorem fieldChecks_toCon (E : (Fin N → ZMod 2) →ₗ[ZMod 2] (shoupBinField 
   simp only [fieldChecks, List.map_ofFn]
   apply congrArg List.ofFn
   funext s
-  simp only [Function.comp_apply, toCon_eq_ofFn, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [Function.comp_apply, toCon_eq_ofFn, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, LinearMap.coe_proj, Function.eval, bit_coord]
 
 theorem toBits_zero : (shoupBinField k hk).toBits 0 = List.replicate k false := by
@@ -70,7 +70,7 @@ theorem toBits_zero : (shoupBinField k hk).toBits 0 = List.replicate k false := 
 theorem bitVec_unitBits (p : Fin N) : bitVec N (BinaryLinear.unitBits N p) = unitV p := by
   funext l
   simp only [bitVec, BinaryLinear.unitBits, List.getD_eq_getElem?_getD, List.getElem?_map,
-    List.getElem?_range l.2, Option.map_some, Option.getD_some, unitV]
+    List.getElem?_range l.isLt, Option.map_some, Option.getD_some, unitV]
   by_cases h : (l : ℕ) = p
   · simp [h, Fin.ext_iff, ofBool]
   · have : ¬p = l := fun e => h (by rw [e])

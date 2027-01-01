@@ -76,7 +76,7 @@ lemma eventually_localCongruence_subset {s} : s ∈ nhds 1 → ∀ᶠ m in .atTo
 
 /-- Lifting the exponent in GL_n(E_w): if the natural number q lies in the prime 𝔭 of w and g ≡
 1 mod 𝔭, then g^(q^k) ≡ 1 mod 𝔭^(k+1). -/
-lemma pow_pow_mem_localCongruence {q : ℕ} (hq : ↑q ∈ w.1) (h : g ∈ localCongruence n w 0) k :
+lemma pow_pow_mem_localCongruence {q : ℕ} (hq : ↑q ∈ w.asIdeal) (h : g ∈ localCongruence n w 0) k :
     g ^ q ^ k ∈ localCongruence n w k := by
   induction k with
   | zero => simpa using h
@@ -106,7 +106,7 @@ def residueOrZero (x : LocField w) : ResField w := if h : v x ≤ 1 then residue
 `residueOrZero` of the matrix z. -/
 abbrev residueKer (z : Matrix m n (LocField w)) := (z.map residueOrZero).mulVecLin.ker
 
-lemma residueOrZero_coe y : residueOrZero y.1 = residue (LocInt w) y := dite_eq_left y.2
+lemma residueOrZero_coe y : residueOrZero y.val = residue (LocInt w) y := dite_eq_left y.property
 
 @[simp] lemma residueOrZero_eq_zero {x : LocField w} : residueOrZero x = 0 ↔ v x ≠ 1 := by
   fun_cases residueOrZero x
@@ -128,7 +128,8 @@ lemma map_residueOrZero_mul {y : Matrix n n (LocField w)} (hz : ∀ i j, v (z i 
       (residueOrZero_coe ⟨z a k, hz a k⟩).symm (residueOrZero_coe ⟨y k b, hy k b⟩).symm
 
 lemma card_sub_rank {k} [Field k] (x : Matrix m n k) : Fintype.card n - x.rank = finrank k
-  x.mulVecLin.ker := by grind [finrank_pi, rank, x.mulVecLin.finrank_range_add_finrank_ker]
+  x.mulVecLin.ker := by
+  grind [finrank_pi, finrank_range_mulVecLin, x.mulVecLin.finrank_range_add_finrank_ker]
 
 /-- Over a field with q elements, the subgroup H of GL_n of matrices whose i-th column vanishes
 off the diagonal (the stabiliser of a line) satisfies qⁿ = [GL_n : H](q − 1) + 1. -/
@@ -141,10 +142,10 @@ lemma index_stabilizer_line {F} [Field F] [Finite F] i {H : Subgroup (GL n F)} (
 /-- For a uniformiser ϖ of E_w and a set s of indices, the diagonal matrix with ϖ on s and 1
 elsewhere lies in the double coset `basicDoubleCoset` with j = #s, and the kernel of its reduction
 has dimension #s. -/
-lemma diagGL_mem_basicDoubleCoset (h : v ϖ.1 =
+lemma diagGL_mem_basicDoubleCoset (h : v ϖ.val =
   exp (-1)) s : let d := diagGL (if · ∈ s then ϖ else 1)
   d ∈ basicDoubleCoset n w #s ∧ finrank (ResField w)
-    (residueKer d.1) = #s := by simp +decide [basicDoubleCoset, -coe_units_inv, ← map_inv,
+    (residueKer d.val) = #s := by simp +decide [basicDoubleCoset, -coe_units_inv, ← map_inv,
   diagonal_apply, apply_ite, ↓← card_sub_rank, *, ite_apply, rank_diagonal, ← card_compl]
 
 include hg
@@ -157,20 +158,20 @@ lemma mul_mul_mem_basicDoubleCoset {k k'} (hk : k ∈ Kw ..) (hk' : k' ∈ Kw ..
 /-- For g in the double coset of diag(ϖ 1_j, 1) in GL_n(E_w) and a matrix z over E_w with n
 columns, z g⁻¹ is integral if and only if z is integral and the kernel of g mod w lies in
 that of z mod w. -/
-lemma v_mul_inv_le_one_iff : (∀ i j, v ((z * g⁻¹.1) i j) ≤ 1) ↔ (∀ i j, v (z i j) ≤ 1) ∧
-  residueKer g.1 ≤ residueKer z
-  := have c : ∀ i j, v (((uniformizer w).1 • g⁻¹.1) i j) ≤ 1 := by simpa [field] using hg.2.1
+lemma v_mul_inv_le_one_iff : (∀ i j, v ((z * g⁻¹.val) i j) ≤ 1) ↔ (∀ i j, v (z i j) ≤ 1) ∧
+  residueKer g.val ≤ residueKer z
+  := have c : ∀ i j, v (((uniformizer w).val • g⁻¹.val) i j) ≤ 1 := by simpa [field] using hg.2.1
   ⟨fun h ↦ by obtain := v_matrix_mul_le h hg.1, map_residueOrZero_mul h hg.1; aesop_cat, fun ⟨hz,
     h⟩ i j ↦ by simpa using v_uniformizer_inv_mul_le_one_iff.2 ((v_matrix_mul_le hz c ..).lt_of_ne
     (residueOrZero_eq_zero.1 (congr($(map_residueOrZero_mul hz c) i j).trans congr($(h
     (congr($(map_residueOrZero_mul hg.1 c)ᵀ j).symm.trans (by aesop))) _))))⟩
 
-lemma mul_inv_mem_Kw_iff (hg' : g' ∈ basicDoubleCoset n w i) : g * g'⁻¹ ∈ Kw .. ↔ residueKer g.1 =
-  residueKer g'.1 := by erw [mem_intGL, (v_mul_inv_le_one_iff hg').and
+lemma mul_inv_mem_Kw_iff (hg' : g' ∈ basicDoubleCoset n w i) : g * g'⁻¹ ∈ Kw .. ↔ residueKer g.val =
+  residueKer g'.val := by erw [mem_intGL, (v_mul_inv_le_one_iff hg').and
   (v_mul_inv_le_one_iff hg)]; simp_all [basicDoubleCoset, ge_antisymm_iff]
 
-lemma exists_residueKer_mul_eq (h : finrank (ResField w) (residueKer g.1) =
-  finrank (ResField w) U) : ∃ k ∈ basicDoubleCoset n w j, residueKer k.1 = U ∧
+lemma exists_residueKer_mul_eq (h : finrank (ResField w) (residueKer g.val) =
+  finrank (ResField w) U) : ∃ k ∈ basicDoubleCoset n w j, residueKer k.val = U ∧
   k⁻¹ * g ∈ Kw .. := have ⟨e, he⟩ := U.exists_linearEquiv_restrict_eq (.ofFinrankEq U _ h.symm)
   have ⟨⟨l, m⟩, hl⟩ :=
     GeneralLinearGroup.toLin.surjective.comp reduceGL_surjective (.ofLinearEquiv e)
@@ -185,9 +186,9 @@ def basicCosetRep := (((exists_subset_card_eq (U.finrank_le.trans_eq (finrank_pi
   ▸ diagGL_mem_basicDoubleCoset (v_uniformizer w) _).elim (exists_residueKer_mul_eq U)).choose
 
 omit hg in lemma basicCosetRep_spec : basicCosetRep U ∈ basicDoubleCoset n w
-  (finrank (ResField w) U) ∧ residueKer (basicCosetRep U).1 = U := by grind [basicCosetRep]
+  (finrank (ResField w) U) ∧ residueKer (basicCosetRep U).val = U := by grind [basicCosetRep]
 
-lemma finrank_residueKer : finrank (ResField w) (residueKer g.1) = j :=
+lemma finrank_residueKer : finrank (ResField w) (residueKer g.val) = j :=
   (basicCosetRep_spec _).elim fun h ↦ by
   erw [← mul_inv_mem_Kw_iff h hg, mem_intGL_iff_det]; simp_all [basicDoubleCoset, inv_mul_eq_one₀]
 
@@ -223,7 +224,7 @@ include hv
 lemma heckeFun_basicDoubleCoset_inv : heckeFun π (Kw ..) ((basicDoubleCoset n w j).indicator 1 ·⁻¹)
   v = ∑ U with finrank (ResField w) (SubmoduleElem U) = j, π (basicCosetRep U)⁻¹
   v := by rw [(heckeFun_eq_sum (by simp) hv _ (r := basicCosetRep⁻¹) (inv_surjective.forall.2 fun g
-  _ ↦ ⟨residueKer g.1, _⟩)).2, sum_congr rfl] <;> simp [QuotientGroup.eq,
+  _ ↦ ⟨residueKer g.val, _⟩)).2, sum_congr rfl] <;> simp [QuotientGroup.eq,
   indicator, InjOn] <;> grind [finrank_residueKer, basicCosetRep, mul_inv_mem_Kw_iff]
 
 /-- For v fixed by GL_n(O_w) in a representation π of GL_n(E_w), the j-th Hecke operator sends v
@@ -242,7 +243,7 @@ lemma heckeGL_eq_sum : heckeGL π j v = ∑ U with finrank (ResField w) (Submodu
 /-- Let ϖ be a uniformiser of E_w, n = i + j, and v fixed by GL_n(O_w). Acting on v by the
 indicator of the inverse of the double coset of T_i and then by the scalar matrix ϖ gives
 T_j v. -/
-lemma heckeGL_dual (h : Valued.v ϖ.1 = exp (-1)) (e : Fintype.card n = i + j) : π (.scalar n ϖ)
+lemma heckeGL_dual (h : Valued.v ϖ.val = exp (-1)) (e : Fintype.card n = i + j) : π (.scalar n ϖ)
     (heckeFun π (Kw ..) ((basicDoubleCoset n w i).indicator 1 ·⁻¹) v) = heckeGL π j v := by
   erw [eq_comm, ← π.inv_apply_eq_iff, ← (apply_heckeFun (by simp) (by simp) hv _).2]
   simp [indicator, basicDoubleCoset, -coe_units_inv, ← map_inv, *]; simp [field]; ac_rfl

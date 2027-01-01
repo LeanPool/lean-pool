@@ -42,17 +42,17 @@ theorem regularisedBesselLinearLocalMap_physical
     (t : RegularizedMildTimeInterval T) :
     regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ) (by positivity)
       (regularisedBesselLinearLocalMap ρ ε hε k b T hT g B hB hg v t) =
-    heatSemigroup t.1 t.2.1
+    heatSemigroup t.val t.property.1
       (regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
         (by positivity) b) -
       ∫ τ in (0 : ℝ)..T,
-        if h : 0 < τ ∧ τ < t.1 then
+        if h : 0 < τ ∧ τ < t.val then
           stokesL2Operator h.1
             (regularisedTensorPhysicalMap ρ ε hε
-              (g (regularizedMildTimeClamp T hT (t.1 - τ)))
+              (g (regularizedMildTimeClamp T hT (t.val - τ)))
               (regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
                 (by positivity)
-                (v (regularizedMildTimeClamp T hT (t.1 - τ)))))
+                (v (regularizedMildTimeClamp T hT (t.val - τ)))))
         else 0 := by
   let E := regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ) (by positivity)
   let F := regularisedBesselLinearTensorPath ρ ε hε k T hT g v
@@ -66,21 +66,21 @@ theorem regularisedBesselLinearLocalMap_physical
       (mul_nonneg (regularisedBesselTensorMap_norm_le ρ ε hε k).1 hB)
       (norm_nonneg v)
   rw [regularisedBesselLinearLocalMap_apply]
-  change E (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
-    ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.1 τ) = _
+  change E (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
+    ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.val τ) = _
   rw [map_sub, regularisedBesselSobolevToL2CLM_apply,
     regularisedBesselHeat_realization,
     ← regularisedBesselSobolevToL2CLM_apply,
     regularisedBesselShiftedStokesIntegral_physical
-      k F hFcont _ hFbound hC T t.1 hT]
+      k F hFcont _ hFbound hC T t.val hT]
   congr 1
   apply intervalIntegral.integral_congr
   intro τ _
-  by_cases h : 0 < τ ∧ τ < t.1
+  by_cases h : 0 < τ ∧ τ < t.val
   · simp only [dite_eq_left h]
     exact congrArg (stokesL2Operator h.1)
       (regularisedBesselLinearTensorPath_physical
-        ρ ε hε k T hT g v (t.1 - τ))
+        ρ ε hε k T hT g v (t.val - τ))
   · simp only [dite_eq_right h]
 
 end CKN.Leray

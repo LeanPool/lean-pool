@@ -507,18 +507,20 @@ theorem exists_disc_chain (hYne : Y.Nonempty) :
   have : LocallyCompactSpace Y := hYo.locallyCompactSpace
   let E : CompactExhaustion Y := default
   let T := {D : Set S // D ⊆ Y ∧ IsClosedDisc D}
-  have hnext : ∀ (n : ℕ) (D : T), ∃ D' : T, D.1 ⊆ discInt D'.1 ∧
-      ((↑) '' E n : Set S) ⊆ discInt D'.1 := by
+  have hnext : ∀ (n : ℕ) (D : T), ∃ D' : T, D.val ⊆ discInt D'.val ∧
+      ((↑) '' E n : Set S) ⊆ discInt D'.val := by
     intro n D
-    have hcomp : IsCompact (((↑) '' E n : Set S) ∪ D.1) :=
-      ((E.isCompact n).image continuous_subtype_val).union D.2.2.isCompact
+    have hcomp : IsCompact (((↑) '' E n : Set S) ∪ D.val) :=
+      ((E.isCompact n).image continuous_subtypeVal).union D.property.2.isCompact
     obtain ⟨D', h1, h2, -, h4⟩ := exists_disc_compact hint hYo hYc H hns hcomp
-      (union_subset (by rintro _ ⟨x, -, rfl⟩; exact x.2) D.2.1) D.2.1 D.2.2
+      (union_subset (by rintro _ ⟨x, -, rfl⟩; exact x.property) D.property.1)
+      D.property.1 D.property.2
     exact ⟨⟨D', h1, h2⟩, subset_union_right.trans h4, subset_union_left.trans h4⟩
   choose next hnext1 hnext2 using hnext
   let seq : ℕ → T := fun n => Nat.rec ⟨g '' closedBall 0 1,
     (image_subset_iff.mpr fun z hz => c.gm (hb hz)).trans hUY, hd₀⟩ next n
-  refine ⟨fun n => (seq n).1, fun n => (seq n).2.1, fun n => (seq n).2.2, fun n => hnext1 n _, ?_⟩
+  refine ⟨fun n => (seq n).val, fun n => (seq n).property.1, fun n => (seq n).property.2,
+      fun n => hnext1 n _, ?_⟩
   intro x hx
   obtain ⟨n, hn⟩ := E.exists_mem ⟨x, hx⟩
   exact mem_iUnion.mpr ⟨n + 1, hnext2 n _ ⟨_, hn, rfl⟩⟩
@@ -536,10 +538,10 @@ theorem exists_homeomorph_of_chain [T2Space S] (hman : ∀ x : S, IsManifoldPoin
   obtain ⟨h₀, g₀, c₀⟩ := (hD 0).exists_isChart
   let T : ℕ → Type u := fun n => {ψ : S → ℂ // ContinuousOn ψ (D n) ∧ InjOn ψ (D n) ∧
     closedBall 0 ((n : ℝ) - 1) ⊆ ψ '' D n}
-  have hnext : ∀ (n : ℕ) (ψ : T n), ∃ ψ' : T (n + 1), EqOn ψ'.1 ψ.1 (D n) := by
+  have hnext : ∀ (n : ℕ) (ψ : T n), ∃ ψ' : T (n + 1), EqOn ψ'.val ψ.val (D n) := by
     intro n ψ
     obtain ⟨ψ', h1, h2, h3, h4⟩ := exists_extension_step (hD n) (hD (n + 1)) hman (hsub n)
-      ψ.2.1 ψ.2.2.1 (n : ℝ)
+      ψ.property.1 ψ.property.2.1 (n : ℝ)
     refine ⟨⟨ψ', h1, h2, ?_⟩, h3⟩
     push_cast
     simpa using h4
@@ -550,10 +552,10 @@ theorem exists_homeomorph_of_chain [T2Space S] (hman : ∀ x : S, IsManifoldPoin
     rw [closedBall_eq_empty.mpr (by norm_num)]
     exact empty_subset _
   let seq : (n : ℕ) → T n := fun n => Nat.rec ⟨h₀, h0⟩ next n
-  let ψ : ℕ → S → ℂ := fun n => (seq n).1
-  have hψc : ∀ n, ContinuousOn (ψ n) (D n) := fun n => (seq n).2.1
-  have hψi : ∀ n, InjOn (ψ n) (D n) := fun n => (seq n).2.2.1
-  have hψb : ∀ n : ℕ, closedBall 0 ((n : ℝ) - 1) ⊆ ψ n '' D n := fun n => (seq n).2.2.2
+  let ψ : ℕ → S → ℂ := fun n => (seq n).val
+  have hψc : ∀ n, ContinuousOn (ψ n) (D n) := fun n => (seq n).property.1
+  have hψi : ∀ n, InjOn (ψ n) (D n) := fun n => (seq n).property.2.1
+  have hψb : ∀ n : ℕ, closedBall 0 ((n : ℝ) - 1) ⊆ ψ n '' D n := fun n => (seq n).property.2.2
   have hψs : ∀ n, EqOn (ψ (n + 1)) (ψ n) (D n) := fun n => hnext n _
   have hDs : ∀ n, D n ⊆ D (n + 1) := fun n => (hsub n).trans (discInt_subset _)
   have hDm : Monotone D := monotone_nat_of_le_succ hDs
@@ -574,16 +576,16 @@ theorem exists_homeomorph_of_chain [T2Space S] (hman : ∀ x : S, IsManifoldPoin
       exact ⟨n, fun _ => discInt_subset _ hn⟩
     · exact ⟨0, fun h => absurd h hx⟩
   choose idx hidx using hidx
-  let Ψ : Y → ℂ := fun x => ψ (idx x.1) x.1
-  have hΨ : ∀ (x : Y) n, x.1 ∈ D n → Ψ x = ψ n x.1 := by
+  let Ψ : Y → ℂ := fun x => ψ (idx x.val) x.val
+  have hΨ : ∀ (x : Y) n, x.val ∈ D n → Ψ x = ψ n x.val := by
     intro x n hn
-    have h1 := hψm (le_max_left n (idx x.1)) hn
-    have h2 := hψm (le_max_right n (idx x.1)) (hidx x.1 x.2)
+    have h1 := hψm (le_max_left n (idx x.val)) hn
+    have h2 := hψm (le_max_right n (idx x.val)) (hidx x.val x.property)
     exact h2.symm.trans h1
   have hinj : Function.Injective Ψ := by
     intro x y he
-    have hx := hDm (le_max_left (idx x.1) (idx y.1)) (hidx x.1 x.2)
-    have hy := hDm (le_max_right (idx x.1) (idx y.1)) (hidx y.1 y.2)
+    have hx := hDm (le_max_left (idx x.val) (idx y.val)) (hidx x.val x.property)
+    have hy := hDm (le_max_right (idx x.val) (idx y.val)) (hidx y.val y.property)
     rw [hΨ x _ hx, hΨ y _ hy] at he
     exact Subtype.ext (hψi _ hx hy he)
   have hball : ∀ w : ℂ, ∃ n : ℕ, ‖w‖ < (n : ℝ) - 1 := fun w => by
@@ -597,16 +599,16 @@ theorem exists_homeomorph_of_chain [T2Space S] (hman : ∀ x : S, IsManifoldPoin
   have hcont : Continuous Ψ := by
     rw [continuous_iff_continuousAt]
     intro x
-    have hx : x.1 ∈ ⋃ n, discInt (D n) := hY ▸ x.2
+    have hx : x.val ∈ ⋃ n, discInt (D n) := hY ▸ x.property
     obtain ⟨n, hn⟩ := mem_iUnion.mp hx
     have hopen := (hD n).isOpen_discInt hman
-    have h1 : ContinuousAt (ψ n) x.1 :=
+    have h1 : ContinuousAt (ψ n) x.val :=
       (hψc n).continuousAt (mem_of_superset (hopen.mem_nhds hn)
         (discInt_subset _ : discInt (D n) ⊆ D n))
-    have h2 : ContinuousAt (fun z : Y => ψ n z.1) x := h1.comp continuous_subtype_val.continuousAt
+    have h2 : ContinuousAt (fun z : Y => ψ n z.val) x := h1.comp continuous_subtypeVal.continuousAt
     refine h2.congr ?_
     have h3 : Subtype.val ⁻¹' discInt (D n) ∈ 𝓝 x :=
-      (hopen.preimage continuous_subtype_val).mem_nhds hn
+      (hopen.preimage continuous_subtypeVal).mem_nhds hn
     filter_upwards [h3] with z hz
     exact (hΨ z n (discInt_subset _ hz)).symm
   let e : Y ≃ ℂ := Equiv.ofBijective Ψ ⟨hinj, hsurj⟩
@@ -624,7 +626,7 @@ theorem exists_homeomorph_of_chain [T2Space S] (hman : ∀ x : S, IsManifoldPoin
     refine (IsInducing.subtypeVal.continuousAt_iff).mpr (h1.congr ?_)
     filter_upwards [hw] with z hz
     obtain ⟨x, hx, rfl⟩ := hballn hz
-    change ι (ψ n x) = (e.symm (ψ n x)).1
+    change ι (ψ n x) = (e.symm (ψ n x)).val
     have h2 : e.symm (ψ n x) = ⟨x, hYD n hx⟩ := by
       rw [Equiv.symm_apply_eq]
       exact (hΨ ⟨x, hYD n hx⟩ n hx).symm

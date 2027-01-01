@@ -65,8 +65,7 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_vertical_halfPlane_resamp
     {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {π : Lattice → Environment → (ℕ → Lattice)}
     (hSystem : IsShiftCovariantCoalescingGeodesicSystem μ π) :
-    ∀ᵐ p : Environment × Environment ∂
-      (((environmentLaw μ).prod (environmentLaw μ)).map
+    ∀ᵐ p : Environment × Environment ∂ (((environmentLaw μ).prod (environmentLaw μ)).map
         (fun q : Environment × Environment =>
           (q.1, fun z : Lattice => if 0 ≤ z.1 then q.1 z else q.2 z))),
       π 0 p.1 = π 0 p.2 := by
@@ -78,10 +77,8 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_vertical_halfPlane_resamp
   let C : Environment × Environment → Environment × Environment :=
     fun q => (q.1, fun z => if 0 ≤ z.1 then q.1 z else q.2 z)
   let Q : Measure (Environment × Environment) := input.map C
-  let T : Environment × Environment → Environment × Environment :=
-    fun p =>
-      (fun z => p.1 (((0 : ℤ), (1 : ℤ)) + z),
-       fun z => p.2 (((0 : ℤ), (1 : ℤ)) + z))
+  let T : Environment × Environment → Environment × Environment := fun p =>
+      (fun z => p.1 (((0 : ℤ), (1 : ℤ)) + z), fun z => p.2 (((0 : ℤ), (1 : ℤ)) + z))
   let ray (ω : Environment) (u : Lattice) : ℕ → Lattice := π u ω
   change ∀ᵐ p ∂Q, ray p.1 (0, 0) = ray p.2 (0, 0)
   -- Both correlated outputs have the original iid marginal law.
@@ -96,16 +93,13 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_vertical_halfPlane_resamp
     change ((P.prod P).map C).map Prod.snd = P
     exact environmentLaw_vertical_halfPlane_coupling_snd μ
   -- The original assumptions hold simultaneously at all signed roots.
-  have hOriginal : ∀ᵐ ω ∂P,
-      (∀ u : Lattice, IsLocallyRightmostGeodesic ω u (ray ω u)) ∧
+  have hOriginal : ∀ᵐ ω ∂P, (∀ u : Lattice, IsLocallyRightmostGeodesic ω u (ray ω u)) ∧
       (∀ u v : Lattice, pathsCoalesce u v (ray ω u) (ray ω v)) ∧
       (∀ u : Lattice,
         ray ω u = (fun n : ℕ => ray (environmentTranslationEquiv u ω) 0 n + u)) := by
-    have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice,
-        IsLocallyRightmostGeodesic ω u (ray ω u) :=
+    have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice, IsLocallyRightmostGeodesic ω u (ray ω u) :=
       ae_all_iff.mpr (fun u => hGeo u)
-    have hCoalAll : ∀ᵐ ω ∂P, ∀ u v : Lattice,
-        pathsCoalesce u v (ray ω u) (ray ω v) :=
+    have hCoalAll : ∀ᵐ ω ∂P, ∀ u v : Lattice, pathsCoalesce u v (ray ω u) (ray ω v) :=
       ae_all_iff.mpr (fun u => ae_all_iff.mpr (fun v => hCoal u v))
     have hShiftAll : ∀ᵐ ω ∂P, ∀ u : Lattice,
         ray ω u = (fun n : ℕ => ray (environmentTranslationEquiv u ω) 0 n + u) :=
@@ -118,11 +112,9 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_vertical_halfPlane_resamp
   have hUpperAE : ∀ᵐ p ∂Q, ∀ z : Lattice, 0 ≤ z.1 → p.1 z = p.2 z :=
     ae_agreement_of_map input hC (fun z => 0 ≤ z.1) (fun q z hz => by simp [C, hz])
   let A : Set (Environment × Environment) :=
-    {p | pathSoutheastLE (ray p.1 (0, 0)) (ray p.2 (0, 0)) ∧
-      ray p.1 (0, 0) ≠ ray p.2 (0, 0)}
+    {p | pathSoutheastLE (ray p.1 (0, 0)) (ray p.2 (0, 0)) ∧ ray p.1 (0, 0) ≠ ray p.2 (0, 0)}
   let A' : Set (Environment × Environment) :=
-    {p | pathSoutheastLE (ray p.2 (0, 0)) (ray p.1 (0, 0)) ∧
-      ray p.2 (0, 0) ≠ ray p.1 (0, 0)}
+    {p | pathSoutheastLE (ray p.2 (0, 0)) (ray p.1 (0, 0)) ∧ ray p.2 (0, 0) ≠ ray p.1 (0, 0)}
   have hComparable : ∀ᵐ p ∂Q,
       pathSoutheastLE (ray p.1 (0, 0)) (ray p.2 (0, 0)) ∨
         pathSoutheastLE (ray p.2 (0, 0)) (ray p.1 (0, 0)) := by
@@ -250,12 +242,8 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_vertical_halfPlane_resamp
       exact ⟨hReverseOrderTransport ell hellA.1,
         (hDifferentTransport ell hellA.2.symm).symm⟩
     -- The vertical cone transfers the second output's actual rays into the first.
-    have hGeoFirst (u : Lattice) :
-        IsLocallyRightmostGeodesic p.1 u (ray p.1 u) :=
-      hfirst.1 u
-    have hGeoSecond (u : Lattice) :
-        IsLocallyRightmostGeodesic p.2 u (ray p.2 u) :=
-      hsecond.1 u
+    have hGeoFirst (u : Lattice) : IsLocallyRightmostGeodesic p.1 u (ray p.1 u) := hfirst.1 u
+    have hGeoSecond (u : Lattice) : IsLocallyRightmostGeodesic p.2 u (ray p.2 u) := hsecond.1 u
     have hGeoTransferred (n : ℕ) :
         IsLocallyRightmostGeodesic p.1 ((0 : ℤ), (n : ℤ))
           (ray p.2 ((0 : ℤ), (n : ℤ))) := by

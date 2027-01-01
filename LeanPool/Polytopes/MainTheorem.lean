@@ -238,7 +238,7 @@ lemma ExtremePointsofHpolytope {H_ : Set (Halfspace E)} (hH_ : H_.Finite) :
     rw [← hinterx, Set.subset_sInter_iff]
     rintro HiS ⟨ Hi_, hHi_, rfl ⟩
     simp only
-    have hfxα : Hi_.f.1 x = Hi_.α := by
+    have hfxα : Hi_.f.val x = Hi_.α := by
       have : x ∈ ({x} : Set E) := rfl
       rw [← hinterx, Set.mem_sInter] at this
       specialize this (frontier <| SetLike.coe Hi_) ⟨ Hi_, hHi_, rfl ⟩
@@ -265,26 +265,26 @@ lemma ExtremePointsofHpolytope {H_ : Set (Halfspace E)} (hH_ : H_.Finite) :
     · -- If Hi_.f x1 < Hi_.α, then Hi_.f x2 > Hi_.α
       rw [openSegment_eq_image', Set.mem_image] at hx
       rcases hx with ⟨ t, ht, rfl ⟩
-      rw [Hi_.f.1.map_add, Hi_.f.1.map_smul] at hfxα
-      have : Hi_.f.1 x1 + t • Hi_.f.1 (x2 - x1) + (1-t) • Hi_.f.1 (x2 - x1) > Hi_.α := by
+      rw [Hi_.f.val.map_add, Hi_.f.val.map_smul] at hfxα
+      have : Hi_.f.val x1 + t • Hi_.f.val (x2 - x1) + (1-t) • Hi_.f.val (x2 - x1) > Hi_.α := by
         rw [hfxα, gt_iff_lt]
         exact lt_add_of_le_of_pos (by linarith) <|
           (smul_pos_iff_of_pos_left (by linarith [ht.2])).mpr <|
           (smul_pos_iff_of_pos_left ht.1).mp <| pos_of_lt_add_right <| hfxα.symm ▸ hlt
       rw [add_assoc, ← add_smul, add_sub, add_comm t 1, add_sub_cancel_right, one_smul,
-        ← Hi_.f.1.map_add, add_comm, sub_add_cancel] at this
+        ← Hi_.f.val.map_add, add_comm, sub_add_cancel] at this
       linarith
     · -- If Hi_.f x2 < Hi_.α, then Hi_.f x1 > Hi_.α
       rw [openSegment_symm, openSegment_eq_image', Set.mem_image] at hx
       rcases hx with ⟨ t, ht, rfl ⟩
-      rw [Hi_.f.1.map_add, Hi_.f.1.map_smul] at hfxα
-      have : Hi_.f.1 x2 + t • Hi_.f.1 (x1 - x2) + (1-t) • Hi_.f.1 (x1 - x2) > Hi_.α := by
+      rw [Hi_.f.val.map_add, Hi_.f.val.map_smul] at hfxα
+      have : Hi_.f.val x2 + t • Hi_.f.val (x1 - x2) + (1-t) • Hi_.f.val (x1 - x2) > Hi_.α := by
         rw [hfxα, gt_iff_lt]
         exact lt_add_of_le_of_pos (by linarith) <|
           (smul_pos_iff_of_pos_left (by linarith [ht.2])).mpr <|
           (smul_pos_iff_of_pos_left ht.1).mp <| pos_of_lt_add_right <| hfxα.symm ▸ hlt
       rw [add_assoc, ← add_smul, add_sub, add_comm t 1, add_sub_cancel_right, one_smul,
-        ← Hi_.f.1.map_add, add_comm, sub_add_cancel] at this
+        ← Hi_.f.val.map_add, add_comm, sub_add_cancel] at this
       linarith
 
 
@@ -464,7 +464,7 @@ lemma Vpolytope_of_Vpolytope_inter_cutSpace_fin {S : Set E} (hS : S.Finite)
 omit [CompleteSpace E] [FiniteDimensional ℝ E] in
 lemma InDown_eq_DownIn {p : AffineSubspace ℝ P} [Nonempty { x // x ∈ p }] {S : Set P} (x : p) :
   (AffineIsometryEquiv.VSubconst ℝ x) '' ((@Subtype.val P (fun x => x ∈ p)) ⁻¹' S) =
-  (@Subtype.val E fun x => x ∈ p.direction) ⁻¹' (S -ᵥ ({x.1} : Set P)) := by
+  (@Subtype.val E fun x => x ∈ p.direction) ⁻¹' (S -ᵥ ({x.val} : Set P)) := by
   ext y
   simp only [AffineIsometryEquiv.coe_VSubconst, Set.vsub_singleton, Set.mem_image, Set.mem_preimage,
     Set.mem_image, Subtype.exists, exists_and_left]
@@ -472,8 +472,8 @@ lemma InDown_eq_DownIn {p : AffineSubspace ℝ P} [Nonempty { x // x ∈ p }] {S
   · rintro ⟨ v, hvmemS, ⟨ hvmemp, rfl ⟩ ⟩
     simp_all
   · rintro ⟨ v, hvmemS, h ⟩
-    have := y.2
-    rw [← h, AffineSubspace.vsub_right_mem_direction_iff_mem x.2] at this
+    have := y.property
+    rw [← h, AffineSubspace.vsub_right_mem_direction_iff_mem x.property] at this
     exact ⟨ v, hvmemS, this, Subtype.val_injective ((AffineSubspace.coe_vsub _ _ x) ▸ h) ⟩
 
 
@@ -552,7 +552,7 @@ theorem MainTheoremOfPolytopes [Nontrivial E] :
       refine ⟨ H_', hH_', ?_ ⟩
       rw [Hpolytope_translation, hH_'12, hH_'2Span, Hpolytope, ← Set.Nonempty.sInter_inter_comm,
         Set.image_image, Set.image_image,
-        @Set.image_congr' _ _ _ _ (H_''1) (Halfspace.val_eq' SpanS.direction),
+        Set.image_congr (s := H_''1) fun H_ _ => Halfspace.val_eq' SpanS.direction H_,
         ← Set.image_image, Set.sInter_image, ← Set.Nonempty.image_sInter ?_ (Subtype.val_injective)]
       · change Subtype.val '' Hpolytope hH''1 + {s} = Vpolytope hS
         rw [hHV, Vpolytope, hS'eq]

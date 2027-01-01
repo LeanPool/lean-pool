@@ -36,11 +36,11 @@ theorem seededNonsplitTraceWeilBoundAssumption_of_bivariateAffineHasseWeilBound
   intro p _ hpTwo t ht ht0 s d e hd he hirreducible
   have hDescendedIrreducible :=
     seededNonsplitDescendedPolynomial_absolutelyIrreducible_of_splitCover
-      p s.1 d e hd he hirreducible
+      p s.val d e hd he hirreducible
   have hAffine := hgeneral (ZMod p)
-    (seededNonsplitDescendedPolynomial p s.1 d e)
+    (seededNonsplitDescendedPolynomial p s.val d e)
     (2 * d) (2 * e) (by omega) (by omega)
-    (seededNonsplitDescendedPolynomial_hasBidegreeAtMost p s.1 d e)
+    (seededNonsplitDescendedPolynomial_hasBidegreeAtMost p s.val d e)
     hDescendedIrreducible
   have hCardNat :=
     existingConicSeedNonsplitTraceCurveSolutions_card_eq_affine_add_identityBoundary
@@ -49,7 +49,7 @@ theorem seededNonsplitTraceWeilBoundAssumption_of_bivariateAffineHasseWeilBound
     (quadraticFiberProductUnit p t ht ht0) s d e he
   let affineCard :=
     (BGS.External.affinePlaneCurveZeros (ZMod p)
-      (seededNonsplitDescendedPolynomial p s.1 d e)).card
+      (seededNonsplitDescendedPolynomial p s.val d e)).card
   let boundaryCard :=
     (seededNonsplitIdentityBoundarySolutions p
       (quadraticFiberProductUnit p t ht ht0) s d e).card

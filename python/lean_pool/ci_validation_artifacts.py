@@ -16,7 +16,13 @@ from lean_pool.ci_artifacts import github_json
 
 LOGGER = logging.getLogger(__name__)
 ARTIFACT = "lean-validation-receipts"
+DIRECTORY = Path(".lake/validation-cache/v1")
+PASSES = "passes.json"
+# `challenges.py` keeps the challenge pairs' passes apart from the others.
+PAIR_PASSES = "challenges/passes.json"
 MAXIMUM_BYTES = 32 * 1024 * 1024
+# A dispatched run repairs main after a failed push run, and saves the same results.
+MAIN_EVENTS = {"push", "workflow_dispatch"}
 
 
 def receipts(data: bytes) -> dict:
@@ -65,16 +71,16 @@ def source_runs(
                 if run is not None:
                     result.append((run, True))
     if not has_cache:
-        query = urlencode(
-            {"event": "push", "branch": "main", "status": "success", "per_page": 5}
-        )
+        query = urlencode({"branch": "main", "status": "success", "per_page": 20})
         runs = github_json(
             f"repos/{repository}/actions/workflows/lean_action_ci.yml/runs?{query}"
         )["workflow_runs"]
         result.extend(
             (run["id"], False)
             for run in sorted(runs, key=lambda run: run["id"], reverse=True)
-            if run.get("conclusion") == "success" and run.get("head_branch") == "main"
+            if run.get("conclusion") == "success"
+            and run.get("head_branch") == "main"
+            and run.get("event") in MAIN_EVENTS
         )
     return result
 
@@ -93,8 +99,8 @@ def successful_queue_run(repository: str, head: str) -> int | None:
     return latest["id"] if latest and latest.get("conclusion") == "success" else None
 
 
-def download_receipts(repository: str, run: int) -> dict | None:
-    """Read one bounded JSON member; never extract artifact paths into the checkout."""
+def download_receipt_files(repository: str, run: int) -> dict[str, dict] | None:
+    """Read bounded JSON members; never extract artifact paths into the checkout."""
     artifacts = github_json(
         f"repos/{repository}/actions/runs/{run}/artifacts?per_page=100"
     )["artifacts"]
@@ -114,43 +120,74 @@ def download_receipts(repository: str, run: int) -> dict | None:
                 timeout=60,
             )
         with zipfile.ZipFile(archive) as wrapper:
-            if wrapper.namelist() != ["passes.json"]:
+            # A run that did not check the pairs saves no file for them.
+            if sorted(wrapper.namelist()) not in ([PASSES], [PAIR_PASSES, PASSES]):
                 raise ValueError("unexpected validation artifact members")
-            if wrapper.getinfo("passes.json").file_size > MAXIMUM_BYTES:
+            if any(item.file_size > MAXIMUM_BYTES for item in wrapper.infolist()):
                 raise ValueError("validation artifact too large")
-            return receipts(wrapper.read("passes.json"))
+            return {name: receipts(wrapper.read(name)) for name in wrapper.namelist()}
+
+
+def download_receipts(repository: str, run: int) -> dict | None:
+    """Read a run's lint and quality passes; None if it saved none."""
+    files = download_receipt_files(repository, run)
+    return None if files is None else files[PASSES]
+
+
+def saved_receipts(path: Path) -> dict:
+    """Read a receipts file of this checkout; a missing or broken one is empty."""
+    try:
+        return receipts(path.read_bytes())
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def merge_recovered(destination: Path, recovered: dict, prefer: bool) -> None:
+    """Add a run's receipts to a file, replacing those it has only if preferred."""
+    current = saved_receipts(destination)
+    combined = (current | recovered) if prefer else (recovered | current)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(".tmp")
+    temporary.write_text(json.dumps({"version": 1, "receipts": combined}) + "\n")
+    temporary.replace(destination)
 
 
 def restore_receipts(
     root: Path, repository: str, event: str, head: str, *, previous_run: int = 0
 ) -> bool:
-    """Missing artifacts leave normal validation intact; reuse never marks a pass."""
-    destination = root / ".lake/validation-cache/v1/passes.json"
-    try:
-        current = receipts(destination.read_bytes())
-    except (OSError, ValueError, AttributeError):
-        current = {}
+    """Missing artifacts leave normal validation intact; reuse never marks a pass.
+
+    The lint and quality results and those of the challenge pairs are separate
+    files, and a run may have saved only the first. So this reads one run after
+    another until this checkout has both.
+    """
+
+    def complete() -> bool:
+        return all(
+            saved_receipts(root / DIRECTORY / name) for name in (PASSES, PAIR_PASSES)
+        )
+
+    restored = False
     candidates = (
         [(previous_run, True)]
         if previous_run
-        else source_runs(repository, event, head, bool(current))
+        else source_runs(repository, event, head, complete())
     )
     for run, prefer in candidates:
         try:
-            recovered = download_receipts(repository, run)
-            if recovered is None:
+            files = download_receipt_files(repository, run)
+            if files is None:
                 continue
-            combined = (current | recovered) if prefer else (recovered | current)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            temporary = destination.with_suffix(".tmp")
-            temporary.write_text(
-                json.dumps({"version": 1, "receipts": combined}) + "\n"
-            )
-            temporary.replace(destination)
+            for name, recovered in files.items():
+                merge_recovered(root / DIRECTORY / name, recovered, prefer)
             LOGGER.info(
-                "Recovered %d saved check results from run %s", len(recovered), run
+                "Recovered %d saved check results from run %s",
+                sum(map(len, files.values())),
+                run,
             )
-            return True
+            restored = True
+            if complete():
+                break
         except (
             OSError,
             ValueError,
@@ -161,7 +198,7 @@ def restore_receipts(
             LOGGER.exception(
                 "Could not read receipts from %s; regular checks remain", run
             )
-    return False
+    return restored
 
 
 def main() -> None:

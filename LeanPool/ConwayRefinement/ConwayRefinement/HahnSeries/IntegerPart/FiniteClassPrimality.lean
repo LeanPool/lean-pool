@@ -214,7 +214,7 @@ private theorem isPrimal_addSubgroup_of_ambient_finiteClasses
       ext x
       constructor
       · rintro ⟨p, rfl⟩
-        exact p.2
+        exact p.property
       · exact fun hx ↦ ⟨⟨x, hx⟩, rfl⟩
     rw [hrange]
     exact hP
@@ -232,11 +232,11 @@ theorem isPrimal_restrictDomain_tailSubmodule_of_ambient_finiteClasses
     (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z)
     (hxclasses : ArchimedeanClass.mk '' (x : HahnSeries G R).support ⊆ T₀ ∪ T₁) :
     let P := FiniteArchimedeanClass.tailSubmodule ℚ
-      {c : FiniteArchimedeanClass G | c.1 ∈ T₀}
+      {c : FiniteArchimedeanClass G | c.val ∈ T₀}
     IsPrimal (restrictDomain P.toAddSubgroup.subtype P.toAddSubgroup.subtype_injective
       (fun _ _ ↦ ⟨fun h ↦ h, fun h ↦ h⟩) Z x) := by
   let P := FiniteArchimedeanClass.tailSubmodule ℚ
-    {c : FiniteArchimedeanClass G | c.1 ∈ T₀}
+    {c : FiniteArchimedeanClass G | c.val ∈ T₀}
   apply isPrimal_addSubgroup_of_ambient_finiteClasses Z hfinite P.toAddSubgroup
     (inferInstance : P.toAddSubgroup.IsConvex).ordConnected
   have hfinite' :=
@@ -267,14 +267,14 @@ theorem isPrimal_coeff_zero_convexQuotientSplitRingEquiv_of_ambient_finiteClasse
     (hT₀gt : ∀ a ∈ T₀, ∃ b ∈ T₀, a < b) (hT₁ : T₁.Finite)
     (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z)
     (hxclasses : ArchimedeanClass.mk '' (x : HahnSeries G R).support ⊆ T₀ ∪ T₁) :
-    let T : Set (FiniteArchimedeanClass G) := {c | c.1 ∈ T₀}
+    let T : Set (FiniteArchimedeanClass G) := {c | c.val ∈ T₀}
     let P := FiniteArchimedeanClass.tailSubmodule ℚ T
     let S := cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z
     let E := cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
       (R := R) (κ := κ) P Z
     IsPrimal (⟨(E x : (CardSuppLTField (G := P) (R := R) (κ := κ))⟦
       G ⧸ P⟧).coeff 0,
-      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp (E x).2).2⟩ : S) := by
+      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp (E x).property).2⟩ : S) := by
   dsimp only
   rw [CardSuppLTTruncationIntegerPart.coeff_zero_convexQuotientSplitRingEquiv]
   exact isPrimal_restrictDomain_tailSubmodule_of_ambient_finiteClasses

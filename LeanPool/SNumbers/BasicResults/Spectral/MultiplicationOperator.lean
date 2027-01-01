@@ -60,10 +60,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 `L²` function `g` is again in `L²` (Hölder's inequality with exponents
 `⊤, 2, 2`). -/
 theorem memLp_mul_left {f : α → 𝕜} (hf : MemLp f ⊤ μ) (g : Lp 𝕜 2 μ) :
-    MemLp (f • ⇑g) 2 μ :=
-  lt_of_le_of_lt
-      (eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm_of_pos 2 (by norm_num))
-      (ENNReal.mul_lt_top hf (Lp.memLp g))
+    MemLp (f • ⇑g) 2 μ := by
+  apply (memLp_iff_eLpNorm_of_pos (by norm_num : 0 < (2 : ℝ≥0∞))).2
+  exact lt_of_le_of_lt
+    (eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm_of_pos 2 (by norm_num))
+    (ENNReal.mul_lt_top hf.eLpNorm_lt_top (Lp.memLp g).eLpNorm_lt_top)
 
 /-- The **multiplication operator** `M_f : L²(μ) →L[𝕜] L²(μ)`, `g ↦ f • g`,
 for an essentially bounded measurable scalar function `f` (`hf : MemLp f ⊤ μ`). -/
@@ -93,7 +94,8 @@ noncomputable def mulL2 (f : α → 𝕜) (hf : MemLp f ⊤ μ) : Lp 𝕜 2 μ �
       rw [Lp.norm_def, eLpNorm_congr_ae (MemLp.coeFn_toLp (memLp_mul_left hf g))]
       calc (eLpNorm (f • ⇑g) 2 μ).toReal
           ≤ (eLpNorm f ⊤ μ * eLpNorm (⇑g) 2 μ).toReal :=
-            ENNReal.toReal_mono (ENNReal.mul_lt_top hf (Lp.memLp g)).ne
+            ENNReal.toReal_mono
+              (ENNReal.mul_lt_top hf.eLpNorm_lt_top (Lp.memLp g).eLpNorm_lt_top).ne
               (eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm_of_pos 2 (by norm_num))
         _ = (eLpNorm f ⊤ μ).toReal * (eLpNorm (⇑g) 2 μ).toReal := ENNReal.toReal_mul
         _ = (eLpNorm f ⊤ μ).toReal * ‖g‖ := by rw [← Lp.norm_def])

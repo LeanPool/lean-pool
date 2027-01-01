@@ -34,14 +34,14 @@ theorem jointFourFieldKernelOperator_pairing {μ : ℝ} (hμ : 0 < μ)
     inner ℝ (u : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))
       (jointFourFieldKernelOperator hμ (ball (c 0) 1 ∪ ball (c 1) 1) K
         (v : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))) =
-      (∫ x : JointKernelSpace, (u.1.1.1 x.fst : ℂ) * (v.1.1.1 x.snd : ℂ) * F x).re := by
-  have hu : Function.support u.1.1.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
-    ((subset_tsupport _).trans u.2.1).trans
+      (∫ x : JointKernelSpace, (u.val.1.val x.fst : ℂ) * (v.val.1.val x.snd : ℂ) * F x).re := by
+  have hu : Function.support u.val.1.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
+    ((subset_tsupport _).trans u.property.1).trans
       (union_subset_union ball_subset_closedBall ball_subset_closedBall)
-  have hv : Function.support v.1.1.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
-    ((subset_tsupport _).trans v.2.1).trans
+  have hv : Function.support v.val.1.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
+    ((subset_tsupport _).trans v.property.1).trans
       (union_subset_union ball_subset_closedBall ball_subset_closedBall)
-  rw [(jointKernel_four_integrals c K F hF u.1.1 v.1.1 hu hv).2]
+  rw [(jointKernel_four_integrals c K F hF u.val.1 v.val.1 hu hv).2]
   simp only [jointFourFieldKernelOperator, sum_apply, inner_sum,
     jointFieldKernelOperator_pairing, Complex.re_sum]
 
@@ -55,14 +55,14 @@ theorem jointFourMomentumKernelOperator_pairing {μ : ℝ} (hμ : 0 < μ)
     inner ℝ (u : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))
       (jointFourMomentumKernelOperator hμ (c 0) (c 1) K
         (v : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))) =
-      (∫ x : JointKernelSpace, (u.1.2.1 x.fst : ℂ) * (v.1.2.1 x.snd : ℂ) * F x).re := by
-  have hu : Function.support u.1.2.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
-    ((subset_tsupport _).trans u.2.2).trans
+      (∫ x : JointKernelSpace, (u.val.2.val x.fst : ℂ) * (v.val.2.val x.snd : ℂ) * F x).re := by
+  have hu : Function.support u.val.2.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
+    ((subset_tsupport _).trans u.property.2).trans
       (union_subset_union ball_subset_closedBall ball_subset_closedBall)
-  have hv : Function.support v.1.2.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
-    ((subset_tsupport _).trans v.2.2).trans
+  have hv : Function.support v.val.2.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1 :=
+    ((subset_tsupport _).trans v.property.2).trans
       (union_subset_union ball_subset_closedBall ball_subset_closedBall)
-  rw [(jointKernel_four_integrals c K F hF u.1.2 v.1.2 hu hv).2]
+  rw [(jointKernel_four_integrals c K F hF u.val.2 v.val.2 hu hv).2]
   simp only [jointFourMomentumKernelOperator, sum_apply, inner_sum,
     jointMomentumKernelOperator_pairing, Complex.re_sum]
 
@@ -84,7 +84,8 @@ theorem exists_jointLocalFieldKernelOperator {μ M : ℝ} (hμ : 0 < μ) (hM : 0
       ∀ u v : SourceTestSpace hμ (ball (c 0) 1 ∪ ball (c 1) 1),
         inner ℝ (u : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))
           (A (v : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))) =
-            (∫ x : JointKernelSpace, (u.1.1.1 x.fst : ℂ) * (v.1.1.1 x.snd : ℂ) * F x).re := by
+            (∫ x : JointKernelSpace,
+              (u.val.1.val x.fst : ℂ) * (v.val.1.val x.snd : ℂ) * F x).re := by
   let K := fun i j => cutOffJointLocalKernel (c i) (c j) (H i j) (O i j)
     (hO i j) (hbox i j) (hH i j)
   refine ⟨jointFourFieldKernelOperator hμ _ K,
@@ -110,7 +111,8 @@ theorem exists_jointLocalMomentumKernelOperator {μ M : ℝ} (hμ : 0 < μ) (hM 
       ∀ u v : SourceTestSpace hμ (ball (c 0) 1 ∪ ball (c 1) 1),
         inner ℝ (u : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))
           (A (v : SourceHilbert hμ (ball (c 0) 1 ∪ ball (c 1) 1))) =
-            (∫ x : JointKernelSpace, (u.1.2.1 x.fst : ℂ) * (v.1.2.1 x.snd : ℂ) * F x).re := by
+            (∫ x : JointKernelSpace,
+              (u.val.2.val x.fst : ℂ) * (v.val.2.val x.snd : ℂ) * F x).re := by
   let K := fun i j => cutOffJointLocalKernel (c i) (c j) (H i j) (O i j)
     (hO i j) (hbox i j) (hH i j)
   refine ⟨jointFourMomentumKernelOperator hμ (c 0) (c 1) K,

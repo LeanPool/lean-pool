@@ -33,7 +33,7 @@ f(r_q) when that sum is finite, such that each left invertible y has y·r_q prim
 exactly one q, and y·r_q⁻¹ primitive for exactly one q. -/
 lemma exists_common_coset_reps : ∃ (ℓ : (_ → ℂ) →ₗ[ℂ] ℂ) (r : GL b F ⧸ intGL b O → GL b F), (∀ t f,
   (∀ q, f (r q) ≠ 0 → q ∈ t) → ℓ f = ∑ q ∈ t, f (r q)) ∧ ∀ y : Matrix n b F, HasLeftInv y → (∃! q,
-  IsPrimitiveMatrix O (y * (r q).1)) ∧ ∃! q, IsPrimitiveMatrix O (y * (r q).1⁻¹) :=
+  IsPrimitiveMatrix O (y * (r q).val)) ∧ ∃! q, IsPrimitiveMatrix O (y * (r q).val⁻¹) :=
   match Classical.skolem.1
   (exists_invTransposeGL_inv_eq valPair ·.out),
   lcoeFun.dualMap_surjective_of_injective DFunLike.coe_injective (lsum ℂ 1)
@@ -46,7 +46,7 @@ lemma exists_common_coset_reps : ∃ (ℓ : (_ → ℂ) →ₗ[ℂ] ℂ) (r : GL
 /-- The functional Ψ ↦ ℓ(g ↦ χ(det g)Ψ(yg)), with ℓ chosen from `exists_common_coset_reps`: the sum
 of χ(det r_q)Ψ(y·r_q) over the representatives r_q whenever finitely many terms are non-zero. -/
 def localSection :=
-  (@exists_common_coset_reps F _ b n).choose ∘ₗ .mulLeft ℂ (χ ·.1.det) ∘ₗ .funLeft ℂ ℂ (y * ·.1)
+  (@exists_common_coset_reps F _ b n).choose ∘ₗ .mulLeft ℂ (χ ·.val.det) ∘ₗ .funLeft ℂ ℂ (y * ·.val)
 
 /-- Pairs of Schwartz–Bruhat functions Φ on surjective, Ψ on injective matrices whose
 χ(det)-averages over GL_a(F), GL_b(F) satisfy ΦCheck(x_k) = χ(det k)ΨCheck(y_k) for all k in
@@ -54,22 +54,24 @@ GL_n(F), x_k the rows of k⁻¹ indexed by a, y_k the columns of k indexed by b.
 def matchingPairs :=
   .prod (schwartzBruhat {x | HasLeftInv xᵀ}) (schwartzBruhat {y | HasLeftInv y}) ⊓
   (LinearMap.pi fun k ↦ (localSection χ (invLastRows e k)ᵀ ∘ₗ .funLeft ℂ ℂ transpose).coprod
-  (-(χ k.1.det • localSection χ (firstCols e k)))).ker
+  (-(χ k.val.det • localSection χ (firstCols e k)))).ker
 
 omit [Fintype a] [Fintype b] in
-lemma mul_firstCols (g k : GL n F) : g.1 * firstCols e k = firstCols e (g * k) := rfl
+lemma mul_firstCols (g k : GL n F) : g.val * firstCols e k = firstCols e (g * k) := rfl
 
 lemma matchingPairs.translate_mem {p} (h : p ∈ matchingPairs χ e) (g : GL n F) :
-  (χ g.1.det • (p.1 <| · * g.1), (p.2 <| g⁻¹.1 * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
-  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.2) fun _ ↦ .imp' (· * g.1ᵀ) (by simp
-  [← transpose_mul])), schwartzBruhat.comp h.1.2 (g.1 * ·) fun _ ↦ .imp' (· * g.2) (by simp)⟩, by
+  (χ g.val.det • (p.1 <| · * g.val), (p.2 <| g⁻¹.val * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
+  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.inv) fun _ ↦ .imp' (· * g.valᵀ) (by simp
+  [← transpose_mul])),
+    schwartzBruhat.comp h.1.2 (g.val * ·) fun _ ↦ .imp' (· * g.inv) (by simp)⟩, by
   simpa [↓funext_iff, mul_add, localSection, Pi.mul_def, ← mul_firstCols, ← mul_assoc, ← map_mul,
     ← det_mul] using! congr(χ g.det • $(h.2) ∘ (g⁻¹ * ·))⟩
 
 /-- For left invertible y there is g in GL_b(F) with yg primitive such that `localSection` χ y Ψ =
 χ(det g)Ψ(yg) for every Ψ supported on primitive matrices. -/
-lemma localSection_of_primitive (hy : HasLeftInv y) : ∃ g : GL b F, IsPrimitiveMatrix O (y * g.1) ∧
-  ∀ Ψ, (∀ x, Ψ x ≠ 0 → IsPrimitiveMatrix O x) → localSection χ y Ψ = χ g.1.det * Ψ (y * g.1) :=
+lemma localSection_of_primitive (hy : HasLeftInv y) : ∃ g : GL b F,
+    IsPrimitiveMatrix O (y * g.val) ∧
+  ∀ Ψ, (∀ x, Ψ x ≠ 0 → IsPrimitiveMatrix O x) → localSection χ y Ψ = χ g.val.det * Ψ (y * g.val) :=
   exists_common_coset_reps.choose_spec.elim fun _ ⟨S,
   R⟩ ↦ (R y hy).1.imp' _ fun p ↦ .imp_right (by intros; erw [S {p}] <;> aesop)
 
@@ -87,7 +89,7 @@ lemma TameLocalChar.isClopen_primitive [Finite a] (_ : TameLocalChar χ) (e : b 
 Schwartz–Bruhat Φ supported on surjective matrices. Then some linear T has T(Ψ) = Λ(Φ) for
 all pairs (Φ,Ψ) in `matchingPairs`. -/
 lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ →ₗ[ℂ] X → ℂ) (hΛ :
-  ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat {x | HasLeftInv xᵀ}, χ g.1.det • Λ (Φ <| g.1 * ·) = Λ Φ) :
+  ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat {x | HasLeftInv xᵀ}, χ g.val.det • Λ (Φ <| g.val * ·) = Λ Φ) :
     ∃ T : _ →ₗ[ℂ] _, ∀ p ∈ matchingPairs χ e, T p.2 = Λ p.1 := by
   choose! k _ K using
     (exists_invLastRows_iff_transpose e (x := ·).2 ∘ ((@valPair F _).exists_firstCols_iff _).2)
@@ -97,12 +99,14 @@ lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ �
   choose r S R using (@exists_common_coset_reps F _ a n).choose_spec
   have o q : _ ∈ schwartzBruhat _ :=
     ⟨(LocallyConstant.indicator ⟨_, m.1⟩ ((hχ.isClopen_primitive _ e).preimage
-    (f := (·ᵀ * (r q).2)) (by fun_prop))).2, m.2.imp (·.mono (by simp)) (.trans (by simp))⟩
+    (f := (·ᵀ * (r q).inv)) (by fun_prop))).isLocallyConstant,
+    m.2.imp (·.mono (by simp)) (.trans (by
+    simp))⟩
   choose! _ p _ U using (R _ ∘ @m.2.2 ·)
   let ⟨t, ht⟩ := ((m.1 {0}).isClosed_compl.closure_eq.subst m.2.1).elim_finite_subcover _
     (o · |>.1 {0}ᶜ) fun _ ↦ by simp; tauto
   have cover (x : Matrix a n F) (nonzero : pair.1 x ≠ 0) :
-      ∃ q ∈ t, IsPrimitiveMatrix O (xᵀ * (r q).1⁻¹) := by
+      ∃ q ∈ t, IsPrimitiveMatrix O (xᵀ * (r q).val⁻¹) := by
     have covered := ht (by simpa using nonzero : x ∈ (pair.1 ⁻¹' {0})ᶜ)
     simpa [LocallyConstant.indicator_apply, nonzero, ← coe_units_inv] using covered
   convert congr(∑ q ∈ t, $(hΛ (transposeGL (r q)) _ (o q))) <;> simp only [← map_smul, ← map_sum,
@@ -111,7 +115,7 @@ lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ �
       val_transposeGL, det_transpose, Units.inv_eq_val_inv, coe_units_inv, Set.preimage_ofPred_eq,
       LocallyConstant.toFun_eq_coe, LocallyConstant.indicator_apply, LocallyConstant.coe_mk,
       Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Set.indicator, Set.mem_ofPred_eq]
-  · have translate (q : GL a F ⧸ intGL a O) : (((r q).1ᵀ * x)ᵀ * (r q).1⁻¹) = xᵀ := by
+  · have translate (q : GL a F ⧸ intGL a O) : (((r q).valᵀ * x)ᵀ * (r q).val⁻¹) = xᵀ := by
       rw [transpose_mul, transpose_transpose, Matrix.mul_assoc, ← coe_units_inv,
         ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
     simp only [translate]
@@ -122,8 +126,8 @@ lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ �
           LinearMap.funLeft_apply, transpose_mul, transpose_transpose, ne_eq, mul_eq_zero,
           not_or, and_imp]
       intro q _ nonzero
-      obtain ⟨q', member, witness⟩ := cover ((r q).1ᵀ * x) nonzero
-      have original : IsPrimitiveMatrix O (((r q).1ᵀ * x)ᵀ * (r q).1⁻¹) :=
+      obtain ⟨q', member, witness⟩ := cover ((r q).valᵀ * x) nonzero
+      have original : IsPrimitiveMatrix O (((r q).valᵀ * x)ᵀ * (r q).val⁻¹) :=
         (translate q).symm ▸ primitive
       have same := (U _ nonzero q original).trans (U _ nonzero q' witness).symm
       exact same ▸ member

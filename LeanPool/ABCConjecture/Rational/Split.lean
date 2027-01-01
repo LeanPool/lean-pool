@@ -12,6 +12,7 @@ import LeanPool.ABCConjecture.Split.Encode
 import LeanPool.ABCConjecture.Split.Pairing
 import LeanPool.ABCConjecture.Witt.JetInverse
 import LeanPool.ABCConjecture.Residual.HassePower
+import Mathlib.FieldTheory.Finite.Basic
 
 /-! # Split for Rational -/
 

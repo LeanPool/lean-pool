@@ -82,7 +82,7 @@ noncomputable instance instFintype : Fintype (ForestIndex V) := by
     fun _ => Classical.propDecidable _
   let e : ForestIndex V ≃ {S : Finset (Edge V) // (edgeGraph S).IsAcyclic} :=
     { toFun := fun F => ⟨F.edges, F.acyclic⟩
-      invFun := fun S => ⟨S.1, S.2⟩
+      invFun := fun S => ⟨S.val, S.property⟩
       left_inv := by intro F; cases F; rfl
       right_inv := by intro S; cases S; rfl }
   exact Fintype.ofEquiv _ e.symm
@@ -200,7 +200,7 @@ theorem edgeSetGraph_reachable_iff_exists_isSimplePath
   classical
   constructor
   · rintro ⟨w⟩
-    exact ⟨_, BKAR.EdgePath.Walk.toEdgePath_isSimplePath_of_isPath w.toPath.2⟩
+    exact ⟨_, BKAR.EdgePath.Walk.toEdgePath_isSimplePath_of_isPath w.toPath.property⟩
   · rintro ⟨γ, hγ⟩
     rcases hγ.1.exists_walk with ⟨p, _⟩
     exact ⟨p⟩

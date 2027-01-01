@@ -168,7 +168,7 @@ lemma cnt_exists_ne_zero_mem {K : Set (Fin 2 → ℝ)} {x : Fin 2 → ℝ} (hx :
 lemma cnt_interior_eq_empty_of_dot_eq_zero {K : Set (Fin 2 → ℝ)} {w : Fin 2 → ℝ} (hw : w ≠ 0)
     (h : ∀ u ∈ K, w ⬝ᵥ u = 0) : interior K = ∅ := by
   by_contra hne
-  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 hne
+  obtain ⟨x, hx⟩ := ne_empty_iff_nonempty.1 hne
   obtain ⟨δ, hδ, h1, -⟩ := cnt_exists_add_sub_smul_mem hx w
   have e1 := h _ h1
   rw [dotProduct_add, h x (interior_subset hx), dotProduct_smul, smul_eq_mul, zero_add] at e1
@@ -247,7 +247,7 @@ lemma cnt_ang_perp_preimage (K : Set (Fin 2 → ℝ)) : cntAng (cntPerp ⁻¹' K
     ext x
     simp [cnt_norm_perp]
   have hdet : LinearMap.det cntPerp = 1 := by
-    rw [cntPerp, LinearMap.det_toLin', Matrix.det_fin_two_of]
+    rw [cntPerp, Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_fin_two_of]
     norm_num
   rw [show cntPerp ⁻¹' K ∩ ball 0 1 = cntPerp ⁻¹' (K ∩ ball 0 1) by rw [preimage_inter, hb],
     Measure.addHaar_preimage_linearMap volume (by rw [hdet]; norm_num), hdet]

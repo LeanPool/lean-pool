@@ -111,7 +111,7 @@ theorem length_le_index {G K : Subgroup (Perm (Fin n))} {reps : List PermData}
     reps.length ≤ Nat.card G / Nat.card K := by
   rw [Nat.le_div_iff_mul_le Nat.card_pos]
   let f : Fin reps.length × K → G := fun p =>
-    ⟨(reps.get p.1).denote n * p.2, mul_mem (hv _ (List.get_mem _ _)).2 (hK p.2.2)⟩
+    ⟨(reps.get p.1).denote n * p.2, mul_mem (hv _ (List.get_mem _ _)).2 (hK p.2.property)⟩
   have hf : Function.Injective f := by
     rintro ⟨i, κ⟩ ⟨j, κ'⟩ h
     simp only [f, Subtype.mk.injEq] at h
@@ -120,12 +120,12 @@ theorem length_le_index {G K : Subgroup (Perm (Fin n))} {reps : List PermData}
           (κ : Perm (Fin n)) * (κ' : Perm (Fin n))⁻¹ := by
         rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, h, mul_inv_cancel_right]
       rw [e]
-      exact mul_mem κ.2 (inv_mem κ'.2)
+      exact mul_mem κ.property (inv_mem κ'.property)
     have hij' : i = j := by
       by_contra hne
       rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hlt
-      · exact List.pairwise_iff_getElem.1 hd i j i.2 j.2 hlt hij
-      · have := List.pairwise_iff_getElem.1 hd j i j.2 i.2 hlt
+      · exact List.pairwise_iff_getElem.1 hd i j i.isLt j.isLt hlt hij
+      · have := List.pairwise_iff_getElem.1 hd j i j.isLt i.isLt hlt
         refine this ?_
         have := inv_mem hij
         simpa using this
@@ -307,8 +307,8 @@ theorem cosetRepsModel_spec (hgs : GensData.AllValid n gs) (hks : GensData.AllVa
     intro i j hij
     by_contra hne
     rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hlt
-    · exact List.pairwise_iff_getElem.1 hI.distinct i j i.2 j.2 hlt hij
-    · refine List.pairwise_iff_getElem.1 hI.distinct j i j.2 i.2 hlt ?_
+    · exact List.pairwise_iff_getElem.1 hI.distinct i j i.isLt j.isLt hlt hij
+    · refine List.pairwise_iff_getElem.1 hI.distinct j i j.isLt i.isLt hlt ?_
       simpa using inv_mem hij
 
 end Search

@@ -254,19 +254,19 @@ abbrev FundamentalGroupVanKampen.TwoOpenCover.OverlapGroup {X : Type*} [Topologi
 
 private def FundamentalGroupVanKampen.TwoOpenCover.overlapToU {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : C(D.overlap, D.U) :=
-  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def FundamentalGroupVanKampen.TwoOpenCover.overlapToV {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : C(D.overlap, D.V) :=
-  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def FundamentalGroupVanKampen.TwoOpenCover.inclusionU {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : C(D.U, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def FundamentalGroupVanKampen.TwoOpenCover.inclusionV {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : C(D.V, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def FundamentalGroupVanKampen.TwoOpenCover.overlapHomU {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : D.OverlapGroup →* D.UGroup :=
@@ -320,7 +320,7 @@ private theorem FundamentalGroupVanKampen.pathIn_apply {X : Type*} [TopologicalS
 @[simp]
 private theorem FundamentalGroupVanKampen.pathIn_map {X : Type*} [TopologicalSpace X] {S : Set X}
     {x y : X} (p : Path x y) (hx : x ∈ S) (hy : y ∈ S) (hp : ∀ t, p t ∈ S) :
-    (pathIn p hx hy hp).map continuous_subtype_val = p := by
+    (pathIn p hx hy hp).map continuous_subtypeVal = p := by
   ext t
   rfl
 
@@ -432,12 +432,12 @@ private theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [Topo
       FundamentalGroupVanKampen.pathIn l (D.base_mem_chart i) (D.base_mem_chart i) hl
     have hmap :
       FundamentalGroup.fromPath ((Path.Homotopic.Quotient.mk l').map
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(D.chart i, X))) =
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(D.chart i, X))) =
         TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p) := by
       change
-        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (l'.map continuous_subtype_val)) =
+        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (l'.map continuous_subtypeVal)) =
           TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.mk p)
-      rw [show l'.map continuous_subtype_val = l from
+      rw [show l'.map continuous_subtypeVal = l from
           FundamentalGroupVanKampen.pathIn_map _ _ _ _]
       rfl
     cases i with

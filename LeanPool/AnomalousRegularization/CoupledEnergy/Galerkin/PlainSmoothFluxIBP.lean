@@ -348,7 +348,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem plainODE_projected_test_spatial_equation (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     {a b : ℝ} (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hv : ∀ s ∈ Icc a b, Continuous (v s))
     (hA : ∀ s ∈ Icc a b, ∀ i i' d, Continuous (A i i' d s))

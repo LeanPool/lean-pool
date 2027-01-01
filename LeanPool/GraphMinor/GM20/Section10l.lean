@@ -69,7 +69,7 @@ theorem GradedSurface.finite_gradings (X : GradedSurface) (p : ℕ) : (X.grading
   obtain ⟨-, hfin, -⟩ := cuff_statement.{0} X.S X.isSurface
   have : Finite (cuffs X.S) := hfin
   refine Set.Finite.image _ ?_
-  let f : (Set X.S → ℕ) → (cuffs X.S → Fin (p + 1)) := fun ρ Θ ↦ Fin.ofNat (p + 1) (ρ Θ.1)
+  let f : (Set X.S → ℕ) → (cuffs X.S → Fin (p + 1)) := fun ρ Θ ↦ Fin.ofNat (p + 1) (ρ Θ.val)
   refine Set.Finite.of_finite_image (f := f) (Set.toFinite _) ?_
   intro ρ hρ ρ' hρ' h
   funext Θ

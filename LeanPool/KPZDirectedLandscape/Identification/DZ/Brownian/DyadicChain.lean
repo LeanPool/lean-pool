@@ -51,7 +51,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
   obtain ⟨hγ, hρ, hstep⟩ := hstep
   set τ : ℝ≥0 := S.sup id with hτ_def
   have hτle : τ ≤ T := le_trans (le_mul_of_one_le_left zero_le (by norm_num)) hτT
-  have hτ0 : (0 : ℝ) ≤ τ := τ.2
+  have hτ0 : (0 : ℝ) ≤ τ := τ.val_nonneg
   have hT0 : (0 : ℝ) < T := by exact_mod_cast hT
   have hsT : 0 < √(T : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hT)
   -- The past and the increment.
@@ -97,7 +97,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     rw [hU, hW]
     exact h.symm
   -- Law of the increment.
-  have hWlaw : P.map W = gaussianReal 0 (nndist T τ) := (hB.hasLaw_sub T τ).map_eq
+  have hWlaw : P.map W = gaussianReal 0 (nnDist T τ) := (hB.hasLaw_sub T τ).map_eq
   -- Rewrite the integrand through `(U, W)`.
   have hLHS : ∫⁻ ω, (chainInd θ B T ω * ∏ t ∈ S, chainInd θ B t ω) *
       ENNReal.ofReal (1 + γ * exp (B T ω / √(T : ℝ))) ∂P = ∫⁻ ω, H (U ω, W ω) ∂P := by
@@ -120,12 +120,12 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     nlinarith
   set σ2 : ℝ≥0 := ⟨1 - r ^ 2, by nlinarith⟩ with hσ2_def
   have hσ2 : (σ2 : ℝ) = 1 - r ^ 2 := rfl
-  have hgauss : gaussianReal 0 (nndist T τ) =
+  have hgauss : gaussianReal 0 (nnDist T τ) =
       (gaussianReal 0 σ2).map (fun w => √(T : ℝ) * w) := by
     rw [gaussianReal_map_const_mul, mul_zero]
     congr 1
     ext
-    simp only [NNReal.coe_mul, NNReal.coe_mk, hσ2, hrsq, coe_nndist, NNReal.dist_eq,
+    simp only [NNReal.coe_mul, NNReal.coe_mk, hσ2, hrsq, coe_nnDist, NNReal.dist_eq,
       abs_of_nonneg (sub_nonneg.2 (show (τ : ℝ) ≤ T by exact_mod_cast hτle)),
       sq_sqrt (show (0 : ℝ) ≤ T by positivity)]
     field_simp
@@ -140,7 +140,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
       rw [← h0]
       exact hω
     · exact ae_of_all _ fun _ => Or.inl h0
-  calc ∫⁻ u, ∫⁻ x, H (u, x) ∂(gaussianReal 0 (nndist T τ)) ∂P.map U
+  calc ∫⁻ u, ∫⁻ x, H (u, x) ∂(gaussianReal 0 (nnDist T τ)) ∂P.map U
       ≤ ∫⁻ u, u.1 * ENNReal.ofReal (ρ * (1 + γ * exp (u.2 / √(τ : ℝ)))) ∂P.map U := by
         refine lintegral_mono_ae (hae.mono fun u hu => ?_)
         rw [hgauss, lintegral_map (f := fun x => H (u, x)) (hHm.comp measurable_prodMk_left)

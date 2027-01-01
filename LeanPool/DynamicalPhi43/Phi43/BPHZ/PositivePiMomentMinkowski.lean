@@ -62,7 +62,7 @@ theorem lintegral_mul_pow_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     simp only [Pi.mul_apply, e1, e2, e3] at h
     calc (∫⁻ x, a x * b x ∂μ) ^ q
         ≤ ((∫⁻ x, a x ∂μ) ^ (1 / p) * (∫⁻ x, a x * b x ^ q ∂μ) ^ (1 / (q : ℝ))) ^ q :=
-          pow_le_pow_left' h q
+          pow_le_pow_left h q
       _ = (∫⁻ x, a x ∂μ) ^ (q - 1) * ∫⁻ x, a x * b x ^ q ∂μ := by
           rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul,
             ← ENNReal.rpow_mul, ← ENNReal.rpow_natCast, one_div, one_div,
@@ -86,7 +86,7 @@ theorem lintegral_enorm_integral_mul_pow_le {Ω Y : Type*} [MeasurableSpace Ω] 
   have step : ∀ ω, ‖∫ y, k y * F ω y ∂μ‖ₑ ^ q ≤
       (∫⁻ y, ‖k y‖ₑ ∂μ) ^ (q - 1) * ∫⁻ y, ‖k y‖ₑ * ‖F ω y‖ₑ ^ q ∂μ := by
     intro ω
-    refine (pow_le_pow_left' ((eNorm_integral_le_lintegral_eNorm (fun y => k y * F ω y)).trans
+    refine (pow_le_pow_left ((eNorm_integral_le_lintegral_eNorm (fun y => k y * F ω y)).trans
       (le_of_eq (lintegral_congr fun y => eNorm_mul _ _))) q).trans ?_
     exact lintegral_mul_pow_le (a := fun y => ‖k y‖ₑ) (b := fun y => ‖F ω y‖ₑ)
       hk.eNorm.aemeasurable (hFy ω).eNorm.aemeasurable hq
@@ -129,7 +129,7 @@ theorem lintegral_enorm_integral_mul_pow_le_of_bound {Ω Y : Type*} [MeasurableS
   calc (∫⁻ y, ‖k y‖ₑ ∂μ) ^ (q - 1) * ∫⁻ y, ‖k y‖ₑ * ∫⁻ ω, ‖F ω y‖ₑ ^ q ∂P ∂μ
       ≤ ENNReal.ofReal M₀ ^ (q - 1) * ENNReal.ofReal Mq := by
         rw [e1]
-        exact mul_le_mul (pow_le_pow_left' (ENNReal.ofReal_le_ofReal hM₀) _) e2 zero_le zero_le
+        exact mul_le_mul (pow_le_pow_left (ENNReal.ofReal_le_ofReal hM₀) _) e2 zero_le zero_le
     _ = ENNReal.ofReal (M₀ ^ (q - 1) * Mq) := by
         rw [ENNReal.ofReal_mul (pow_nonneg h0 _), ENNReal.ofReal_pow h0]
 

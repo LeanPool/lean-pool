@@ -111,7 +111,7 @@ private theorem typB_midpoint_bounds (L : ℕ) (hL : 0 < L) (e : Edge 1) :
       (edgeMidpoint e).1 ≤ ((layerOf L e : ℝ) + 1) * L := by
   obtain ⟨edge, he⟩ := e
   induction edge using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hadj : (latticeGraph 1).Adj u v := he
     have hc : u.1 ≤ min u.1 v.1 + 1 ∧ v.1 ≤ min u.1 v.1 + 1 := by
       rcases CurvatureVariance.Infra.FPP.latticeGraph_adj.mp hadj with rfl | rfl | ⟨_,

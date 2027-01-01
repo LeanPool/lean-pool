@@ -1,0 +1,52 @@
+slug: gdd28
+title: Fifty-one group-divisible designs of type 2^t 8^s with blocks of size four
+summary: >-
+  Constructs index-one group-divisible designs of block size four in all 51
+  types left open by Abel, Britz, Bunjamin and Combe for groups of sizes
+  two and eight. The Lean development proves a general soundness theorem
+  for its checker on up to 256 vertices and checks all 51 block lists.
+branch: combinatorial design theory
+entry_module: LeanPool.Gdd28
+authors:
+  - Christopher Nelson
+source:
+  title: Complete existence spectra for six families of group divisible designs and uniform 4-frames
+  authors:
+    - Christopher Nelson
+  url: https://hexagonmath.org/2612.08592v1
+  github_repo: cbnnexus/gdd-block-size-four-2-8-lean
+  commit: 44e5113c76e1033f7d163684d70063157799488e
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000195&version=1
+  announcement_date: '2026-12-24'
+  prior_work:
+    title: Group divisible designs with block size 4 where the group sizes are congruent to 2 mod 3
+    authors:
+      - R. J. R. Abel
+      - T. Britz
+      - Y. A. Bunjamin
+      - D. Combe
+    doi: 10.1016/j.disc.2021.112740
+license: MIT
+status: verified
+provenance: AI
+provenance_note: >-
+  Christopher Nelson (Multipass AI, LLC) maintains the upstream project.
+  AI models found the designs and wrote, adapted and audited the Lean code.
+main_declarations:
+  - Gdd28.exists_all_fifty_one
+  - Gdd28.certify
+main_results:
+  - declaration: Gdd28.exists_all_fifty_one
+    informal: >-
+      An index-one group-divisible design exists for each of the 51 pairs
+      (t, s) left open by the 2022 classification of type 2^t 8^s.
+  - declaration: Gdd28.certify
+    informal: >-
+      For t groups of size two and s groups of size eight on at most 256 points,
+      an accepted list of quadruples gives an index-one group-divisible design.
+tags:
+  - combinatorial-designs
+  - finite-certificates
+  - group-divisible-designs
+msc:
+  - '05B05'

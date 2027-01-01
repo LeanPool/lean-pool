@@ -1,0 +1,58 @@
+slug: independent-domination-extremal
+title: A sharp bound for independent domination after deleting maximum-degree vertices
+summary: >-
+  For finite simple graphs whose maximum-degree vertices form an independent
+  set M with α(G−M) = 2, the independent domination number is at most
+  2 + 3n/128. Connected examples attain equality exactly at the positive
+  multiples of 384. The first order with independent domination number
+  above two in this class is 45. The order-45 witness was previously known.
+branch: graph theory
+entry_module: LeanPool.IndependentDominationExtremal
+authors:
+- Ran Baixin
+source:
+  title: A sharp bound for independent domination after deleting maximum-degree vertices
+  url: https://github.com/Ranbaixin/independent-domination-extremal/tree/dfbc8ee169ab9a63dde2703e1d07599f165ab631
+  github_repo: Ranbaixin/independent-domination-extremal
+  commit: dfbc8ee169ab9a63dde2703e1d07599f165ab631
+  provenance_url: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- MaxInd.upperBound
+- MaxInd.attainment
+- MaxInd.exactOrders
+- MaxInd.belowFortyFive
+- MaxInd.firstExample
+- MaxInd.atFortyFive
+main_results:
+- declaration: MaxInd.upperBound
+  informal: "For every finite simple graph of order n whose maximum-degree vertices form an independent set M with α(G−M) = 2, the independent domination number satisfies 128 i(G) ≤ 256 + 3n."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.upperBound)
+- declaration: MaxInd.attainment
+  informal: "For each positive t, a connected simple graph with independent maximum-degree set M and α(G−M) = 2 has order 384t and independent domination number 9t + 2."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.attainment)
+- declaration: MaxInd.exactOrders
+  informal: "For a positive order n, a connected simple graph with independent maximum-degree set M and α(G−M) = 2 can attain 128 i(G) = 256 + 3n if and only if 384 divides n."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.exactOrders)
+- declaration: MaxInd.belowFortyFive
+  informal: "At order at most 44, every simple graph with independent maximum-degree set M and α(G−M) = 2 has an independent dominating set of size at most two."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.belowFortyFive)
+- declaration: MaxInd.firstExample
+  informal: "The known two-clique construction yields a connected graph of order 45 with independent maximum-degree set M and α(G−M) = 2, with independent domination number three."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.firstExample)
+- declaration: MaxInd.atFortyFive
+  informal: "For a simple graph of order 45 with independent maximum-degree set M and α(G−M) = 2, if i(G) ≥ 3 then |M| = 9 and the maximum degree is 24."
+  source_ref: https://github.com/Ranbaixin/independent-domination-extremal/blob/dfbc8ee169ab9a63dde2703e1d07599f165ab631/Solution.lean (MaxInd.atFortyFive)
+tags:
+- independent-domination
+- maximum-degree
+- extremal-graph-theory
+msc:
+- 05C69
+- 05C35

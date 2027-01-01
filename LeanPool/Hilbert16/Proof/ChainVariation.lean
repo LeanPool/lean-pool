@@ -134,6 +134,112 @@ private theorem powerFlow_hasDerivAt_zero (h : ℕ) (c : ℝ) (y : ℝ → ℝ) 
     rw [Real.rpow_eq_pow, Real.rpow_neg hy.le, Real.rpow_natCast]
     field_simp
 
+private theorem legalPrefix_near_compact (h P : ℕ) (γ : ℕ → ℝ)
+    (F : ℕ → OpenPartialHomeomorph ℝ ℝ) {U : Set ℝ} (hU : U ⊆ Set.Ioi 0)
+    (hsource : ∀ i ≤ P, (F i).source = U) (htarget : ∀ i ≤ P, (F i).target ⊆ Set.Ioi 0)
+    (hbase : ∀ i ≤ P, ∀ z ∈ U, interleavedPrefix h γ F 0 z i = F i z) :
+    ∀ J : Set ℝ, IsCompact J → J ⊆ U →
+      ∃ ε : ℝ, 0 < ε ∧ ∃ W : Set ℝ, IsOpen W ∧ J ⊆ W ∧ W ⊆ U ∧
+        ∀ u : ℝ, |u| < ε → ∀ z ∈ W, LegalPrefix h γ F u z P :=
+  open Filter in
+  by
+    classical
+    have hUopen : IsOpen U := hsource 0 (Nat.zero_le P) ▸ (F 0).open_source
+    have hmem (i : ℕ) (hi : i ≤ P) {z : ℝ} (hz : z ∈ U) : z ∈ (F i).source := by
+      rwa [hsource i hi]
+    have himage (i : ℕ) (hi : i ≤ P) {z : ℝ} (hz : z ∈ U) : F i z ∈ (F i).target :=
+      (F i).map_source (hmem i hi hz)
+    have hpos (i : ℕ) (hi : i ≤ P) {z : ℝ} (hz : z ∈ U) : 0 < F i z :=
+      htarget i hi (himage i hi hz)
+    -- Joint continuity gives local legality; compactness provides one common parameter radius.
+    have hfc (c : ℝ) : Continuous (fun q : ℝ × ℝ ↦ powerFlow h c q.1 q.2) := by
+      unfold powerFlow radicand
+      exact ((continuous_snd.pow (h + 1)).add
+        (continuous_const.mul continuous_fst)).rpow_const (fun _ ↦ Or.inr (by positivity))
+    have hlocal : ∀ i ≤ P, ∀ z ∈ U,
+        ContinuousAt (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 i) (0, z) ∧
+        ∀ᶠ q : ℝ × ℝ in nhds (0, z), LegalPrefix h γ F q.1 q.2 i := by
+      intro i hi z hz
+      have hzu : ∀ᶠ q : ℝ × ℝ in nhds (0, z), q.2 ∈ U :=
+        continuousAt_snd (hUopen.mem_nhds hz)
+      induction i with
+      | zero =>
+        have hc : ContinuousAt
+            (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 0) (0, z) :=
+          (hfc (γ 0)).continuousAt
+        refine ⟨hc, ?_⟩
+        have htar : ∀ᶠ q : ℝ × ℝ in nhds (0, z),
+            interleavedPrefix h γ F q.1 q.2 0 ∈ (F 0).target :=
+          hc (by change (F 0).target ∈ nhds (interleavedPrefix h γ F 0 z 0)
+                 rw [hbase 0 (Nat.zero_le P) z hz];
+                 exact (F 0).open_target.mem_nhds (himage 0 (Nat.zero_le P) hz))
+        have hrc : Continuous (fun q : ℝ × ℝ ↦ radicand h (γ 0) q.1 q.2) :=
+          (continuous_snd.pow _).add (continuous_const.mul continuous_fst)
+        have hr : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < radicand h (γ 0) q.1 q.2 :=
+          hrc.continuousAt (isOpen_Ioi.mem_nhds (by
+            simpa [radicand] using pow_pos (hU hz) (h + 1)))
+        filter_upwards [hzu, htar, hr] with q hq ht hrq
+        exact ⟨hmem 0 (Nat.zero_le P) hq, hU hq, hrq, ht⟩
+      | succ i ih =>
+        have hi' : i ≤ P := by omega
+        obtain ⟨hc, hl⟩ := ih hi'
+        let x := fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 i
+        let y := fun q : ℝ × ℝ ↦ F (i + 1) ((F i).symm (x q))
+        have hx : x (0, z) = F i z := hbase i hi' z hz
+        have hix : (F i).symm (x (0, z)) = z := by
+          rw [hx, (F i).left_inv (hmem i hi' hz)]
+        have hy : y (0, z) = F (i + 1) z := by dsimp [y]; rw [hix]
+        have hci : ContinuousAt (fun q : ℝ × ℝ ↦ (F i).symm (x q)) (0, z) :=
+          (show ContinuousAt (fun x ↦ (F i).symm x) (x (0, z)) by
+            rw [hx]
+            exact (F i).continuousOn_symm.continuousAt
+              ((F i).open_target.mem_nhds (himage i hi' hz))).comp hc
+        have hcy : ContinuousAt y (0, z) := by
+          have hout : ContinuousAt (fun t ↦ F (i + 1) t)
+              ((fun q : ℝ × ℝ ↦ (F i).symm (x q)) (0, z)) := by
+            change ContinuousAt (fun t ↦ F (i + 1) t) ((F i).symm (x (0, z)))
+            rw [hix]
+            exact (F (i + 1)).continuousOn.continuousAt
+              ((F (i + 1)).open_source.mem_nhds (hmem (i + 1) hi hz))
+          exact ContinuousAt.comp (f := fun q : ℝ × ℝ ↦ (F i).symm (x q)) hout hci
+        have hcn : ContinuousAt
+            (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 (i + 1)) (0, z) :=
+          (hfc (γ (i + 1))).continuousAt.comp (continuousAt_fst.prodMk hcy)
+        refine ⟨hcn, ?_⟩
+        have hxt : ∀ᶠ q : ℝ × ℝ in nhds (0, z), x q ∈ (F i).target :=
+          hc (by change (F i).target ∈ nhds (x (0, z))
+                 rw [hx]; exact (F i).open_target.mem_nhds (himage i hi' hz))
+        have hsrc : ∀ᶠ q : ℝ × ℝ in nhds (0, z), (F i).symm (x q) ∈ (F (i + 1)).source :=
+          hci (by change (F (i + 1)).source ∈ nhds ((F i).symm (x (0, z)))
+                  rw [hix]; exact (F (i + 1)).open_source.mem_nhds (hmem (i + 1) hi hz))
+        have hyp : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < y q :=
+          hcy (isOpen_Ioi.mem_nhds (by rw [hy]; exact hpos (i + 1) hi hz))
+        have hrc : ContinuousAt
+            (fun q : ℝ × ℝ ↦ radicand h (γ (i + 1)) q.1 (y q)) (0, z) :=
+          (hcy.pow _).add (continuousAt_const.mul continuousAt_fst)
+        have hr : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < radicand h (γ (i + 1)) q.1 (y q) :=
+          hrc (isOpen_Ioi.mem_nhds (by
+            simpa [radicand, hy] using pow_pos (hpos (i + 1) hi hz) (h + 1)))
+        have htar : ∀ᶠ q : ℝ × ℝ in nhds (0, z),
+            interleavedPrefix h γ F q.1 q.2 (i + 1) ∈ (F (i + 1)).target :=
+          hcn (by change (F (i + 1)).target ∈ nhds (interleavedPrefix h γ F 0 z (i + 1))
+                  rw [hbase (i + 1) hi z hz];
+                  exact (F (i + 1)).open_target.mem_nhds (himage (i + 1) hi hz))
+        filter_upwards [hl, hxt, hsrc, hyp, hr, htar] with q hlq hxtq hsrcq hypq hrq htarq
+        exact ⟨hlq, hxtq, hsrcq, hypq, hrq, htarq⟩
+    intro J hJ hJU
+    have hall : {q : ℝ × ℝ | LegalPrefix h γ F q.1 q.2 P} ∈ (nhds (0 : ℝ)) ×ˢ nhdsSet J :=
+      hJ.mem_prod_nhdsSet_of_forall (fun z hz ↦ by
+        rw [← nhds_prod_eq]; exact (hlocal P le_rfl z (hJU hz)).2)
+    obtain ⟨D, hD, E, hE, hDE⟩ := Filter.mem_prod_iff.mp hall
+    obtain ⟨ε, hε, hεD⟩ := Metric.mem_nhds_iff.mp hD
+    obtain ⟨W, hWo, hJW, hWE⟩ := mem_nhdsSet_iff_exists.mp hE
+    refine ⟨ε, hε, W ∩ U, hWo.inter hUopen,
+      (fun z hz ↦ ⟨hJW hz, hJU hz⟩), Set.inter_subset_right, ?_⟩
+    intro u hu z hz
+    apply hDE (a := (u, z))
+    exact ⟨hεD (by simpa [Real.dist_eq] using hu), hWE hz.1⟩
+
 /-- Exact first variation, local legality, and preservation of simple zeros.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §3.3, lines 357–368;
@@ -264,7 +370,8 @@ theorem chain_variation (h P : ℕ) (hh : 1 ≤ h) (γ : ℕ → ℝ)
       exact heq.deriv_eq.trans (deriv_id z)
     -- The explicit power formula suffices; no word-realization theorem is needed.
     have hfzero (c y : ℝ) (hy : 0 < y) : powerFlow h c 0 y = y := by
-      simpa [powerFlow, radicand] using Real.pow_rpow_inv_natCast hy.le (Nat.succ_ne_zero h)
+      have hp : 0 < h + 1 := (lt_of_lt_of_le Nat.zero_lt_one hh).trans (Nat.lt_succ_self h)
+      simpa [powerFlow, radicand] using Real.pow_rpow_inv_natCast hy.le hp.ne'
     have hfderiv := powerFlow_hasDerivAt_zero h
     have hbase : ∀ i ≤ P, ∀ z ∈ U, interleavedPrefix h γ F 0 z i = F i z := by
       intro i hi z hz
@@ -337,94 +444,7 @@ theorem chain_variation (h P : ℕ) (hh : 1 ≤ h) (γ : ℕ → ℝ)
         (hrd.mul (hdd i hip)) (fun z hz ↦ mul_ne_zero (hrpos hz).ne' (hne i hip hz))
     have hVc : ContDiffOn ℝ 1 V U := (hAc.mul hQc).congr hfactor
     have hzeros := zeros_of_nonvanishing_factor hUopen hfactor (fun _ hz ↦ hAne hz) hAc hQc
-    have hlegal : ∀ J : Set ℝ, IsCompact J → J ⊆ U →
-        ∃ ε : ℝ, 0 < ε ∧ ∃ W : Set ℝ, IsOpen W ∧ J ⊆ W ∧ W ⊆ U ∧
-          ∀ u : ℝ, |u| < ε → ∀ z ∈ W, LegalPrefix h γ F u z P := by
-      -- Joint continuity gives local legality; compactness provides one common parameter radius.
-      have hfc (c : ℝ) : Continuous (fun q : ℝ × ℝ ↦ powerFlow h c q.1 q.2) := by
-        unfold powerFlow radicand
-        exact ((continuous_snd.pow (h + 1)).add
-          (continuous_const.mul continuous_fst)).rpow_const (fun _ ↦ Or.inr (by positivity))
-      have hlocal : ∀ i ≤ P, ∀ z ∈ U,
-          ContinuousAt (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 i) (0, z) ∧
-          ∀ᶠ q : ℝ × ℝ in nhds (0, z), LegalPrefix h γ F q.1 q.2 i := by
-        intro i hi z hz
-        have hzu : ∀ᶠ q : ℝ × ℝ in nhds (0, z), q.2 ∈ U :=
-          continuousAt_snd (hUopen.mem_nhds hz)
-        induction i with
-        | zero =>
-          have hc : ContinuousAt
-              (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 0) (0, z) :=
-            (hfc (γ 0)).continuousAt
-          refine ⟨hc, ?_⟩
-          have htar : ∀ᶠ q : ℝ × ℝ in nhds (0, z),
-              interleavedPrefix h γ F q.1 q.2 0 ∈ (F 0).target :=
-            hc (by change (F 0).target ∈ nhds (interleavedPrefix h γ F 0 z 0)
-                   rw [hbase 0 (Nat.zero_le P) z hz];
-                   exact (F 0).open_target.mem_nhds (himage 0 (Nat.zero_le P) hz))
-          have hrc : Continuous (fun q : ℝ × ℝ ↦ radicand h (γ 0) q.1 q.2) :=
-            (continuous_snd.pow _).add (continuous_const.mul continuous_fst)
-          have hr : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < radicand h (γ 0) q.1 q.2 :=
-            hrc.continuousAt (isOpen_Ioi.mem_nhds (by
-              simpa [radicand] using pow_pos (hU hz) (h + 1)))
-          filter_upwards [hzu, htar, hr] with q hq ht hrq
-          exact ⟨hmem 0 (Nat.zero_le P) hq, hU hq, hrq, ht⟩
-        | succ i ih =>
-          have hi' : i ≤ P := by omega
-          obtain ⟨hc, hl⟩ := ih hi'
-          let x := fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 i
-          let y := fun q : ℝ × ℝ ↦ F (i + 1) ((F i).symm (x q))
-          have hx : x (0, z) = F i z := hbase i hi' z hz
-          have hix : (F i).symm (x (0, z)) = z := by
-            rw [hx, (F i).left_inv (hmem i hi' hz)]
-          have hy : y (0, z) = F (i + 1) z := by dsimp [y]; rw [hix]
-          have hci : ContinuousAt (fun q : ℝ × ℝ ↦ (F i).symm (x q)) (0, z) :=
-            (show ContinuousAt (fun x ↦ (F i).symm x) (x (0, z)) by
-              rw [hx]; exact (hid i hi' hz).continuousAt).comp hc
-          have hcy : ContinuousAt y (0, z) := by
-            have hout : ContinuousAt (fun t ↦ F (i + 1) t)
-                ((fun q : ℝ × ℝ ↦ (F i).symm (x q)) (0, z)) := by
-              change ContinuousAt (fun t ↦ F (i + 1) t) ((F i).symm (x (0, z)))
-              rw [hix]
-              exact (hfd (i + 1) hi hz).continuousAt
-            exact ContinuousAt.comp (f := fun q : ℝ × ℝ ↦ (F i).symm (x q)) hout hci
-          have hcn : ContinuousAt
-              (fun q : ℝ × ℝ ↦ interleavedPrefix h γ F q.1 q.2 (i + 1)) (0, z) :=
-            (hfc (γ (i + 1))).continuousAt.comp (continuousAt_fst.prodMk hcy)
-          refine ⟨hcn, ?_⟩
-          have hxt : ∀ᶠ q : ℝ × ℝ in nhds (0, z), x q ∈ (F i).target :=
-            hc (by change (F i).target ∈ nhds (x (0, z))
-                   rw [hx]; exact (F i).open_target.mem_nhds (himage i hi' hz))
-          have hsrc : ∀ᶠ q : ℝ × ℝ in nhds (0, z), (F i).symm (x q) ∈ (F (i + 1)).source :=
-            hci (by change (F (i + 1)).source ∈ nhds ((F i).symm (x (0, z)))
-                    rw [hix]; exact (F (i + 1)).open_source.mem_nhds (hmem (i + 1) hi hz))
-          have hyp : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < y q :=
-            hcy (isOpen_Ioi.mem_nhds (by rw [hy]; exact hpos (i + 1) hi hz))
-          have hrc : ContinuousAt
-              (fun q : ℝ × ℝ ↦ radicand h (γ (i + 1)) q.1 (y q)) (0, z) :=
-            (hcy.pow _).add (continuousAt_const.mul continuousAt_fst)
-          have hr : ∀ᶠ q : ℝ × ℝ in nhds (0, z), 0 < radicand h (γ (i + 1)) q.1 (y q) :=
-            hrc (isOpen_Ioi.mem_nhds (by
-              simpa [radicand, hy] using pow_pos (hpos (i + 1) hi hz) (h + 1)))
-          have htar : ∀ᶠ q : ℝ × ℝ in nhds (0, z),
-              interleavedPrefix h γ F q.1 q.2 (i + 1) ∈ (F (i + 1)).target :=
-            hcn (by change (F (i + 1)).target ∈ nhds (interleavedPrefix h γ F 0 z (i + 1))
-                    rw [hbase (i + 1) hi z hz];
-                    exact (F (i + 1)).open_target.mem_nhds (himage (i + 1) hi hz))
-          filter_upwards [hl, hxt, hsrc, hyp, hr, htar] with q hlq hxtq hsrcq hypq hrq htarq
-          exact ⟨hlq, hxtq, hsrcq, hypq, hrq, htarq⟩
-      intro J hJ hJU
-      have hall : {q : ℝ × ℝ | LegalPrefix h γ F q.1 q.2 P} ∈ (nhds (0 : ℝ)) ×ˢ nhdsSet J :=
-        hJ.mem_prod_nhdsSet_of_forall (fun z hz ↦ by
-          rw [← nhds_prod_eq]; exact (hlocal P le_rfl z (hJU hz)).2)
-      obtain ⟨D, hD, E, hE, hDE⟩ := Filter.mem_prod_iff.mp hall
-      obtain ⟨ε, hε, hεD⟩ := Metric.mem_nhds_iff.mp hD
-      obtain ⟨W, hWo, hJW, hWE⟩ := mem_nhdsSet_iff_exists.mp hE
-      refine ⟨ε, hε, W ∩ U, hWo.inter hUopen,
-        (fun z hz ↦ ⟨hJW hz, hJU hz⟩), Set.inter_subset_right, ?_⟩
-      intro u hu z hz
-      apply hDE (a := (u, z))
-      exact ⟨hεD (by simpa [Real.dist_eq] using hu), hWE hz.1⟩
+    have hlegal := legalPrefix_near_compact h P γ F hU hsource htarget hbase
     exact ⟨hlegal, hbase P le_rfl, hvariation P le_rfl, hfactor, hVc, hQc, hzeros,
       (fun z hz ↦ ⟨hne P le_rfl hz, hAne hz⟩), (fun z hz hk ↦ mul_pos hk (hrpos hz))⟩
 

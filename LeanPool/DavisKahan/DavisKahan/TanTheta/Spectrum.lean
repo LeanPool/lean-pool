@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Fable 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.TanTheta.Vector
@@ -82,7 +84,7 @@ theorem formBounds_of_compress_spectrum_subset_Icc
     have hmem := hspec hy
     rw [Set.mem_Icc] at hmem
     rw [← hyz, Set.mem_Icc]
-    constructor <;> [linarith [hmem.1]; linarith [hmem.2]]
+    exact ⟨by linarith only [hmem.1], by linarith only [hmem.2]⟩
   have hM₁norm : ‖M₁‖ ≤ (β - α) / 2 :=
     (TauCeti.IsSelfAdjoint.norm_le_iff_spectrum_subset_Icc
       (A := ↥W →L[ℂ] ↥W) hM₁sa he0).mpr hM₁spec
@@ -285,15 +287,9 @@ theorem tanTheta_spectrum_oneSided
   have hcap : ∀ y ∈ spectrum ℝ (compressOperator Vᗮ T),
       y ≤ max ‖compressOperator Vᗮ T‖ (α₀ + δ) := by
     intro y hy
-    have hone : ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
-    have habs : ‖y‖ ≤ ‖compressOperator Vᗮ T‖ * ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖ :=
-      spectrum.norm_le_norm_mul_of_mem hy
+    have habs := spectrum.norm_le_norm_of_mem hy
     rw [Real.norm_eq_abs] at habs
-    refine le_max_of_le_left ((le_abs_self y).trans (habs.trans ?_))
-    calc ‖compressOperator Vᗮ T‖ * ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖
-        ≤ ‖compressOperator Vᗮ T‖ * 1 :=
-          mul_le_mul_of_nonneg_left hone (norm_nonneg _)
-      _ = ‖compressOperator Vᗮ T‖ := mul_one _
+    exact le_max_of_le_left ((le_abs_self y).trans habs)
   refine tanTheta_spectrum hT hVinv (α := α₀ + δ)
     (β := max ‖compressOperator Vᗮ T‖ (α₀ + δ))
     (le_max_right _ _) hδ hρ0

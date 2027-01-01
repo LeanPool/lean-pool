@@ -36,9 +36,9 @@ variable [Zero R]
 theorem supportOrderType_restrictDomain_le (f : G ↪o H) (x : R⟦H⟧) :
     (restrictDomain f x).supportOrderType ≤ x.supportOrderType := by
   let e : ↑(restrictDomain f x).support → ↑x.support := fun g ↦
-    ⟨f g.1, by
+    ⟨f g.val, by
       rw [mem_support]
-      have hg := (mem_support (restrictDomain f x) g.1).mp g.2
+      have hg := (mem_support (restrictDomain f x) g.val).mp g.property
       rw [restrictDomain_coeff] at hg
       exact hg⟩
   have he : StrictMono e := by

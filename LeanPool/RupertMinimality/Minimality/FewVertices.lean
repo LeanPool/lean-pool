@@ -244,9 +244,9 @@ theorem isRupert_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
   rw [← hS₁] at hX1
   rw [← hS₂] at hX2
   have hsub₁ : S₁ ⊆ V' := fun x hx => by
-    obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hx; exact y.2
+    obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hx; exact y.property
   have hsub₂ : S₂ ⊆ V' := fun x hx => by
-    obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hx; exact y.2
+    obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hx; exact y.property
   have hunion : S₁ ∪ S₂ = V' := by
     apply le_antisymm (Finset.union_subset hsub₁ hsub₂)
     intro x hx

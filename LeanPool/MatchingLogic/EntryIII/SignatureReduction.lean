@@ -93,8 +93,8 @@ abbrev extendSignature [DecidableEq S.Sym] (F : Finset S.Sym)
 /-- On a retained symbol, pointwise application is unchanged by extension. -/
 theorem app_extendSignature [DecidableEq S.Sym] (F : Finset S.Sym)
     (M : Model (S.restrict F)) (sigma : (S.restrict F).Sym)
-    (A : Fin (S.arity sigma.1) → Set M.carrier) :
-    (M.extendSignature F).app sigma.1 A = M.app sigma A := by
+    (A : Fin (S.arity sigma.val) → Set M.carrier) :
+    (M.extendSignature F).app sigma.val A = M.app sigma A := by
   rcases sigma with ⟨sigma, hmem⟩
   ext u
   simp only [Model.app, extendSignature]
@@ -116,7 +116,7 @@ theorem denote_extendSignature_liftSignature [DecidableEq S.Sym]
   | var x => rfl
   | bot => rfl
   | app sigma args ih =>
-      change (M.extendSignature F).app sigma.1
+      change (M.extendSignature F).app sigma.val
           (fun i => (M.extendSignature F).denote rho ((args i).liftSignature F)) =
         M.app sigma (fun i => M.denote rho (args i))
       rw [M.app_extendSignature F sigma]

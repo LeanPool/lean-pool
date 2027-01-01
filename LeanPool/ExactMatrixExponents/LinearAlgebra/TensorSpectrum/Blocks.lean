@@ -49,6 +49,22 @@ def blockMatrix (A : X' → X → K) (D : U' → U → K) :
     (u : U) (v : V) (w : W) :
     blockSum T S (.inr u) (.inr v) (.inr w) = S u v w := rfl
 
+private theorem restrict_nested [Fintype X] [Fintype Y] [Fintype Z]
+    (A : X' → X → K) (B : Y' → Y → K) (C : Z' → Z → K) (T : Tensor K X Y Z)
+    (x : X') (y : Y') (z : Z') :
+    Tensor.restrict A B C T x y z = ∑ i, A x i * ∑ j, B y j * ∑ l, C z l * T i j l := by
+  simp only [Tensor.restrict, Finset.mul_sum, mul_assoc]
+
+private theorem sum_block_inl [Fintype X] [Fintype U]
+    (A : X' → X → K) (D : U' → U → K) (x : X') (f : X ⊕ U → K) :
+    (∑ i, blockMatrix A D (.inl x) i * f i) = ∑ i, A x i * f (.inl i) := by
+  simp only [Fintype.sum_sum_type, blockMatrix, zero_mul, Finset.sum_const_zero, add_zero]
+
+private theorem sum_block_inr [Fintype X] [Fintype U]
+    (A : X' → X → K) (D : U' → U → K) (x : U') (f : X ⊕ U → K) :
+    (∑ i, blockMatrix A D (.inr x) i * f i) = ∑ i, D x i * f (.inr i) := by
+  simp only [Fintype.sum_sum_type, blockMatrix, zero_mul, Finset.sum_const_zero, zero_add]
+
 /-- Independent restrictions on the two summands combine into one restriction
 on their full direct sum, including every vanishing cross coefficient. -/
 theorem restrict_blockSum
@@ -60,7 +76,8 @@ theorem restrict_blockSum
       (blockSum T S) = blockSum (Tensor.restrict A B C T) (Tensor.restrict D E F S) := by
   funext x y z
   rcases x with x | u <;> rcases y with y | v <;> rcases z with z | w <;>
-    simp [Tensor.restrict, blockSum, blockMatrix, Fintype.sum_sum_type]
+    simp only [restrict_nested, sum_block_inl, sum_block_inr, blockSum,
+      mul_zero, Finset.sum_const_zero]
 
 /-- Relabel the coordinates of each summand independently. -/
 theorem pullback_blockSum (T : Tensor K X Y Z) (S : Tensor K U V W)

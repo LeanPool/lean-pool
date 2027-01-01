@@ -41,7 +41,7 @@ open Yamabe.Cohomology.AlexanderSpanier
 variable {Z P : Type} [TopologicalSpace Z]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-abbrev restrict (π : C(Z, P)) (M : Set Z) : C(M, P) := ⟨_, π.continuous.comp continuous_subtype_val⟩
+abbrev restrict (π : C(Z, P)) (M : Set Z) : C(M, P) := ⟨_, π.continuous.comp continuous_subtypeVal⟩
 
 omit [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
 /-- Neighborhoods of a clean slice. -/
@@ -62,7 +62,7 @@ lemma upper {π : C(Z, P)} {M : Set Z} {p : P} (hπ : IsProperMap π) (hM : IsOp
     rw [IsEmbedding.subtypeVal.isCompact_iff, him]
     exact hπ.isCompact_preimage isCompact_singleton
   · intro U hU h
-    have him := hM.isOpenMap_subtype_val _ (hU.preimage hq)
+    have him := hM.isOpenMap_subtypeVal _ (hU.preimage hq)
     refine (nearby hπ him ?_).mono ?_
     · intro x hx
       exact ⟨⟨x, hp hx⟩, h ⟨_, hx, rfl⟩, rfl⟩
@@ -80,7 +80,7 @@ def TraceVanish {M : Set Z} {d : ℤ} (t : TraceAtlas d M) (P : Type)
   ∀ b : cochainComplex Z, (cochainComplex Z).HasDegree (Module.finrank ℝ P - 1) b →
     IsCompact (supp b) →
     supp ((cochainComplex Z).d b) ⊆ M →
-    t.trace (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex Z).d b)) = 0
+    t.trace (cochainComplex.pull ⟨Subtype.val, continuous_subtypeVal⟩ ((cochainComplex Z).d b)) = 0
 
 /-- The pullback of the point class is a coboundary on the total space, so on
 restricting to M, trace vanishes. -/
@@ -97,7 +97,7 @@ lemma trace_zero {π : C(Z, P)} {M : Set Z} {d : ℤ} (t : TraceAtlas d M)
   have hd' : (cochainComplex Z).d ((cochainComplex Z).p (Module.finrank ℝ P - 1) b)
     = cochainComplex.pull π (thom o p) := by
     rw [← (cochainComplex Z).pd, hd, h0, sub_zero, ((is_thom ..).A_pull π).eq]
-  change t.trace (cochainComplex.pull (π.comp ⟨Subtype.val, continuous_subtype_val⟩) _) = _
+  change t.trace (cochainComplex.pull (π.comp ⟨Subtype.val, continuous_subtypeVal⟩) _) = _
   rw [cochainComplex.pull_comp, ← hd']
   apply hVan _ ((cochainComplex Z).hasDegree_p ..)
   · have hc : IsCompact (segment ℝ p e) := by
@@ -235,7 +235,7 @@ public theorem count_eq_zero_of_trace_vanish
       (cochainComplex (S.SolutionSpace s)).HasDegree (h.state s o).n b → IsCompact (supp b) →
       supp ((cochainComplex (S.SolutionSpace s)).d b) ⊆ {z | z.k = 0 ∧ z.reg} →
       ∀ hg, ((h.state s o).atlas 0 hg).trace
-        (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex
+        (cochainComplex.pull ⟨Subtype.val, continuous_subtypeVal⟩ ((cochainComplex
           (S.SolutionSpace s)).d b)) = 0) :
     (S.layer 0).count = 0 := by
   let π : C(S.SolutionSpace s, s.parameters) := ⟨SolutionSpace.p, continuous_p⟩
@@ -261,7 +261,7 @@ public theorem count_eq_zero_of_trace_vanish
       · exact fun z hz => ⟨⟨z, hz.1⟩, hz.2, rfl⟩
       · rintro _ ⟨z, hz, rfl⟩; exact ⟨z.property, hz⟩
     rw [hset]
-    exact hop.isOpenMap_subtype_val _ (h.regOpen s 0)
+    exact hop.isOpenMap_subtypeVal _ (h.regOpen s 0)
   let q (z : M) := (S.pq s 0 z).2
   have hrK : (S.layer 0).roots 0 = K π q 0 := by
     apply Subset.antisymm

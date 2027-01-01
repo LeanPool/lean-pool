@@ -27,7 +27,7 @@ private noncomputable abbrev bridgeChord {a b : ℝ} (h : a < b) (x y : ℝ) :
   brownianBridgePath h x y (ContinuousMap.const NNReal 0)
 
 private theorem bridgeChord_apply {a b : ℝ} (h : a < b) (x y : ℝ) (u : Icc a b) :
-    bridgeChord h x y u = x + (u.1 - a) / (b - a) * (y - x) := by
+    bridgeChord h x y u = x + (u.val - a) / (b - a) * (y - x) := by
   simp only [bridgeChord, brownianBridgePath, ContinuousMap.coe_mk, ContinuousMap.const,
     mul_zero, sub_zero, zero_add]
 
@@ -71,7 +71,7 @@ private theorem map_splitBridgeCells {c D : ℝ} (hc : 0 < c) (hcD : c < D) (x y
 
 private def shiftTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d) :
     C(Icc a b, Icc c d) :=
-  ⟨fun u => ⟨e + u.1, ha ▸ add_le_add le_rfl u.2.1, hb ▸ add_le_add le_rfl u.2.2⟩,
+  ⟨fun u => ⟨e + u.val, ha ▸ add_le_add le_rfl u.property.1, hb ▸ add_le_add le_rfl u.property.2⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 
 private def shiftBridgeTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d)
@@ -101,7 +101,7 @@ private theorem map_shiftBridgeTime {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     ext u
     have hu : affineIntervalTime 1 e u = shiftTime e ha hb u := by
       apply Subtype.ext
-      change e + (1 : NNReal) * u.1 = e + u.1
+      change e + (1 : NNReal) * u.val = e + u.val
       rw [NNReal.coe_one, one_mul]
     simp only [affineBridgeRescale, ContinuousMap.coe_mk, NNReal.coe_one, Real.sqrt_one,
       inv_one, one_mul, zero_mul, add_zero]
@@ -113,14 +113,14 @@ private theorem shiftTime_bridgeChord {a b c d : ℝ} (hab : a < b) (hcd : c < d
     (e : ℝ) (ha : e + a = c) (hb : e + b = d) (x y : ℝ) (u : Icc a b) :
     bridgeChord hcd x y (shiftTime e ha hb u) = bridgeChord hab x y u := by
   simp only [bridgeChord_apply]
-  change x + (e + u.1 - c) / (d - c) * (y - x) = _
-  have htime : e + u.1 - c = u.1 - a := by rw [← ha]; ring
+  change x + (e + u.val - c) / (d - c) * (y - x) = _
+  have htime : e + u.val - c = u.val - a := by rw [← ha]; ring
   have hlength : d - c = b - a := by rw [← ha, ← hb]; ring
   rw [htime, hlength]
 
 private theorem bridgeChord_add_restriction {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     (hac : a ≤ c) (hdb : d ≤ b) (x y l r : ℝ) (u : Icc c d) :
-    bridgeChord hab x y ⟨u.1, hac.trans u.2.1, u.2.2.trans hdb⟩ +
+    bridgeChord hab x y ⟨u.val, hac.trans u.property.1, u.property.2.trans hdb⟩ +
         bridgeChord hcd l r u =
       bridgeChord hcd
         (bridgeChord hab x y ⟨c, hac, hcd.le.trans hdb⟩ + l)
@@ -227,8 +227,8 @@ theorem ch_brownian_bridge_three_cell_joint_law
   -- The elapsed suffix is the original path with the first suffix chord removed.
   let Q := fun p => elapsed (first p).2.2
   have hEval (p : C(Icc (0 : ℝ) T, ℝ)) (u : Icc (0 : ℝ) (T - s))
-      (v : Icc s T) (huv : s + u.1 = v.1) :
-      Q p u = p ⟨v.1, hs.le.trans v.2.1, v.2.2⟩ - chord s T hsT (p cs) y v := by
+      (v : Icc s T) (huv : s + u.val = v.val) :
+      Q p u = p ⟨v.val, hs.le.trans v.property.1, v.property.2⟩ - chord s T hsT (p cs) y v := by
     let j := shiftTime s (add_zero s) (show s + (T - s) = T by ring)
     have hv : j u = v := Subtype.ext huv
     change (first p).2.2 (j u) = _
@@ -248,11 +248,12 @@ theorem ch_brownian_bridge_three_cell_joint_law
       mid (second (Q p)).1 = cut s t hs.le htT.le p - chord s t hst (p cs) (p ct) := by
     ext u
     let j := shiftTime (-s) (neg_add_cancel s) (show -s + t = t - s by ring)
-    let eu : Icc (0 : ℝ) (T - s) := ⟨(j u).1, (j u).2.1, (j u).2.2.trans hδD.le⟩
-    let pu : Icc s T := ⟨u.1, u.2.1, u.2.2.trans htT.le⟩
+    let eu : Icc (0 : ℝ) (T - s) := ⟨(j u).val, (j u).property.1, (j u).property.2.trans hδD.le⟩
+    let pu : Icc s T := ⟨u.val, u.property.1, u.property.2.trans htT.le⟩
     change Q p eu - bridgeChord hδ 0 (Q p c) (j u) =
-      p ⟨u.1, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ - bridgeChord hst (p cs) (p ct) u
-    rw [hEval p eu pu (by change s + (-s + u.1) = u.1; ring), hInnovation,
+      p ⟨u.val, hs.le.trans u.property.1,
+          u.property.2.trans htT.le⟩ - bridgeChord hst (p cs) (p ct) u
+    rw [hEval p eu pu (by change s + (-s + u.val) = u.val; ring), hInnovation,
       shiftTime_bridgeChord hst hδ]
     have hChord := bridgeChord_add_restriction hsT hst le_rfl htT.le (p cs) y 0 (n p) u
     rw [brownianBridgePath_start hsT _ _ _ rfl, add_zero] at hChord
@@ -265,11 +266,11 @@ theorem ch_brownian_bridge_three_cell_joint_law
     ext u
     let j := shiftTime (-s) (show -s + t = t - s by ring) (show -s + T = T - s by ring)
     let eu : Icc (0 : ℝ) (T - s) :=
-      ⟨(j u).1, hδ.le.trans (j u).2.1, (j u).2.2⟩
-    let pu : Icc s T := ⟨u.1, hst.le.trans u.2.1, u.2.2⟩
+      ⟨(j u).val, hδ.le.trans (j u).property.1, (j u).property.2⟩
+    let pu : Icc s T := ⟨u.val, hst.le.trans u.property.1, u.property.2⟩
     change Q p eu - bridgeChord hδD (Q p c) 0 (j u) =
-      p ⟨u.1, (hs.trans hst).le.trans u.2.1, u.2.2⟩ - bridgeChord htT (p ct) y u
-    rw [hEval p eu pu (by change s + (-s + u.1) = u.1; ring), hInnovation,
+      p ⟨u.val, (hs.trans hst).le.trans u.property.1, u.property.2⟩ - bridgeChord htT (p ct) y u
+    rw [hEval p eu pu (by change s + (-s + u.val) = u.val; ring), hInnovation,
       shiftTime_bridgeChord htT hδD]
     have hChord := bridgeChord_add_restriction hsT htT hst.le le_rfl (p cs) y (n p) 0 u
     rw [brownianBridgePath_end hsT _ _ _, add_zero] at hChord

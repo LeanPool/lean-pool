@@ -102,11 +102,11 @@ def sequenceCodeEquiv : ContinuumIndex ≃ InjectiveSequences :=
 
 /-- The sequence represented by a code. -/
 def codedSequence (a : ContinuumIndex) : ℕ → ContinuumFreeGroup :=
-  (sequenceCodeEquiv a).1
+  (sequenceCodeEquiv a).val
 
 theorem codedSequence_injective (a : ContinuumIndex) :
     Function.Injective (codedSequence a) :=
-  (sequenceCodeEquiv a).2
+  (sequenceCodeEquiv a).property
 
 /-! ## Countable supports have strict upper bounds -/
 

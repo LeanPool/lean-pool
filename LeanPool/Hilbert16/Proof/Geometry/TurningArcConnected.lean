@@ -84,6 +84,24 @@ private theorem height_factor_positive_below (s : ℕ) (hs : 2 ≤ s)
   exact mul_pos_of_neg_of_neg (sub_neg.mpr (hy.trans_le h0))
     (sub_neg.mpr (hy.trans_le h1))
 
+private theorem inverse_graph_eq_of_B_zero (s : ℕ)
+    (hm : StrictMonoOn (H s) (Ici bottomLevel)) (hH1 : 1 ≤ H s 1)
+    (inv : ℝ → ℝ) (hinvbound : ∀ u, inv u ∈ Icc bottomLevel 1)
+    (hinveq : ∀ u ∈ Icc (H s bottomLevel) (H s 1), H s (inv u) = u)
+    (p : ℝ × ℝ) (hy : bottomLevel < p.2) (hb : B s p = 0) :
+    (p.1, inv (1 - q s p.1)) = p := by
+  have hu : 1 - q s p.1 ∈ Icc (H s bottomLevel) (H s 1) := by
+    have ht := hm self_mem_Ici hy.le hy
+    have hq : 0 ≤ q s p.1 := sq_nonneg _
+    change q s p.1 + H s p.2 - 1 = 0 at hb
+    constructor <;> linarith
+  apply Prod.ext
+  · rfl
+  apply hm.injOn (hinvbound _).1 hy.le
+  rw [hinveq _ hu]
+  change q s p.1 + H s p.2 - 1 = 0 at hb
+  linarith
+
 /-- Each explicit extreme - band arc is preconnected and lies on the boundary away
 from the vertices. This assertion does not assume or assert maximality.
 
@@ -136,7 +154,7 @@ theorem turningArc_preconnected_boundary (s : ℕ) (hs : 2 ≤ s) :
   let g : ℝ → ℝ × ℝ := fun x ↦ (x, inv (1 - q s x))
   have hqcont : Continuous (q s) := by unfold q f; fun_prop
   have hinvcont : Continuous inv :=
-    continuous_subtype_val.comp (eH.symm.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (eH.symm.continuous.comp continuous_projIcc)
   have hgcont : Continuous g := continuous_id.prodMk
     (hinvcont.comp (continuous_const.sub hqcont))
   have hinvbound (u : ℝ) : inv u ∈ Icc bottomLevel 1 := (eH.symm _).property
@@ -144,18 +162,8 @@ theorem turningArc_preconnected_boundary (s : ℕ) (hs : 2 ≤ s) :
     have h := hinv (projIcc _ _ h01 u)
     simpa only [inv, coe_projIcc, min_eq_right hu.2, max_eq_right hu.1] using h
   have hBgraph (p : ℝ × ℝ) (hy : bottomLevel < p.2) (hb : B s p = 0) :
-      g p.1 = p := by
-    have hu : 1 - q s p.1 ∈ Icc (H s bottomLevel) (H s 1) := by
-      have ht := hm self_mem_Ici hy.le hy
-      have hq : 0 ≤ q s p.1 := sq_nonneg _
-      change q s p.1 + H s p.2 - 1 = 0 at hb
-      constructor <;> linarith
-    apply Prod.ext
-    · rfl
-    apply hm.injOn (hinvbound _).1 hy.le
-    rw [hinveq _ hu]
-    change q s p.1 + H s p.2 - 1 = 0 at hb
-    linarith
+      g p.1 = p :=
+    inverse_graph_eq_of_B_zero s hm (by linarith) inv hinvbound hinveq p hy hb
   have hHlevel (j : Fin (2 * s)) : H s (level s j) = (level s j)^2 := by
     simp only [H, R_at_level, mul_zero, add_zero]
   have hlevel0 (j : Fin (2 * s)) : bottomLevel < level s j := by

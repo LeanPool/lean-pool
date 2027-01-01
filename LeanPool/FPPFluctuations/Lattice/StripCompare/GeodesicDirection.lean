@@ -66,13 +66,13 @@ private theorem stripCompare_passageTime_eq_add {ω : Config 1} {x y : Vertex 1}
 /-- If the free passage-time test holds for every pair on a minimizing walk, all displacements
 from its start of length at least the cutoff have direction within `ε` of the total displacement. -/
 theorem exists_stripCompare_geodesic_direction (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {α : ℝ}
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {α : ℝ}
     (hα : 0 < α) (hα₁ : α ≤ 1) (hC1 : IsC1HolderOnCircle μ α)
     {K ε : ℝ} (hK : 0 < K) (hε : 0 < ε) :
     ∃ R₀ : ℝ, 1 ≤ R₀ ∧ ∀ (R : ℝ), R₀ ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1}, point y - point x ≠ 0 →
       ∀ (p : (latticeGraph 1).Walk x y), walkCost ω p = passageTime ω x y →
-        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ z ∈ p.support, R ≤ ‖point z - point x‖ →
           ‖(‖point z - point x‖ : ℝ)⁻¹ • (point z - point x) -
@@ -92,7 +92,7 @@ theorem exists_stripCompare_geodesic_direction (μ : PtNorm 1)
       norm_sub_rev]
     exact (norm_point_sub_point_of_adj (p.adj_getVert_succ hi)).le
   have hdef (i j : ℕ) (hij : i ≤ j) (_hj : j ≤ p.length) :
-      μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤
+      μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤
         3 * K * (max R (‖v i‖ + ‖v j‖)) ^ (3 / 4 : ℝ) := by
     let W := (max R (‖v i‖ + ‖v j‖)) ^ (3 / 4 : ℝ)
     have hbound {s : ℝ} (hs : s ≤ ‖v i‖ + ‖v j‖) : K * (max R s) ^ (3 / 4 : ℝ) ≤ K * W :=
@@ -110,7 +110,7 @@ theorem exists_stripCompare_geodesic_direction (μ : PtNorm 1)
     have hT : (passageTime ω x (p.getVert i) : ℝ) + passageTime ω (p.getVert i) (p.getVert j) =
         passageTime ω x (p.getVert j) := by
       exact_mod_cast stripCompare_passageTime_eq_add p hp hij
-    change μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤ 3 * K * W
+    change μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤ 3 * K * W
     linarith only [(abs_le.mp h1).1, (abs_le.mp h2').1, (abs_le.mp h3).2, hT]
   have hd := htrack v p.length R hR₁ (hvN ▸ hxy) hstep hdef i hi hzR
   rw [hvN] at hd

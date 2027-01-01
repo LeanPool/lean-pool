@@ -239,8 +239,10 @@ theorem lintegral_exp_sup_prelim_of_trialScale_of_cells (m M : ℝ)
   have hpoint (ω : X.Ω) (x : Icc x₀ (x₀ + 1)) (y : Icc y₀ (y₀ + 1)) :
       |prelimReal X L A ω u v ((x : ℝ), (y : ℝ)) - kin (v - u) x y| ≤
         P.sup' hP (fun p => D p ω) / A + 1 := by
-    have hx : (x : ℝ) - x₀ ∈ Icc (0 : ℝ) 1 := ⟨by linarith [x.2.1], by linarith [x.2.2]⟩
-    have hy : (y : ℝ) - y₀ ∈ Icc (0 : ℝ) 1 := ⟨by linarith [y.2.1], by linarith [y.2.2]⟩
+    have hx : (x : ℝ) - x₀ ∈ Icc (0 : ℝ) 1 := ⟨by linarith [x.property.1],
+        by linarith [x.property.2]⟩
+    have hy : (y : ℝ) - y₀ ∈ Icc (0 : ℝ) 1 := ⟨by linarith [y.property.1],
+        by linarith [y.property.2]⟩
     obtain ⟨i, hi, hxi⟩ := hcover _ hx
     obtain ⟨j, hj, hyj⟩ := hcover _ hy
     have hxy : |(y : ℝ) - (x : ℝ)| ≤ H := by

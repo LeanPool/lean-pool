@@ -251,9 +251,9 @@ theorem theorem_5_1_claim_1 [Fintype ι] {G : Hypergraph α β}
 /-- In an induced subgraph `T.induce S`, the degree of any `x : S` is at most `T.degree x.1`. -/
 theorem degree_induce_le [Fintype ι] (T : SimpleGraph ι) (S : Set ι) [Fintype S]
     [DecidableRel (T.induce S).Adj] [DecidableRel T.Adj] (x : S) :
-    (T.induce S).degree x ≤ T.degree x.1 := by
+    (T.induce S).degree x ≤ T.degree x.val := by
   rw [← ncard_neighborSet, ← ncard_neighborSet]
-  have hsub : Subtype.val '' (T.induce S).neighborSet x ⊆ T.neighborSet x.1 := by
+  have hsub : Subtype.val '' (T.induce S).neighborSet x ⊆ T.neighborSet x.val := by
     rintro _ ⟨y, hy, rfl⟩
     exact hy
   rw [← Set.ncard_image_of_injective _ Subtype.val_injective]
@@ -261,7 +261,7 @@ theorem degree_induce_le [Fintype ι] (T : SimpleGraph ι) (S : Set ι) [Fintype
 
 /-- If `x.1` is a leaf of `T`, then `x` is a leaf of `T.induce S`. -/
 theorem isLeaf_induce_of_isLeaf [Fintype ι] {T : SimpleGraph ι} {S : Set ι} [Fintype S]
-    {x : S} (hx : IsLeaf T x.1) : IsLeaf (T.induce S) x := by
+    {x : S} (hx : IsLeaf T x.val) : IsLeaf (T.induce S) x := by
   classical
   exact (degree_induce_le T S x).trans hx
 
@@ -278,7 +278,7 @@ theorem isTree_induce_compl_singleton [Fintype ι] {T : SimpleGraph ι} (hT : T.
 theorem onTreePath_of_induce_compl_singleton {T : SimpleGraph ι} (hT : T.IsTree) {t₀ : ι}
     (hconn : (T.induce {t₀}ᶜ).Connected) {a b c : ({t₀}ᶜ : Set ι)}
     (hp : OnTreePath (T.induce {t₀}ᶜ) a b c) :
-    OnTreePath T a.1 b.1 c.1 := by
+    OnTreePath T a.val b.val c.val := by
   obtain ⟨q, hq⟩ := hconn.exists_isPath a b
   have hq_map : (q.map (induceHom T {t₀}ᶜ)).IsPath :=
     hq.map Subtype.val_injective
@@ -334,7 +334,7 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
         have hdeg1 : T₀.degree t₀ = 1 := le_antisymm ht₀_leaf hdeg_pos
         let S : Set ι₀ := {t₀}ᶜ
         let T₁ := T₀.induce S
-        let τ₁ : S → Hypergraph α β := fun x ↦ τ₀ x.1
+        let τ₁ : S → Hypergraph α β := fun x ↦ τ₀ x.val
         have hT₁_tree : T₁.IsTree := isTree_induce_compl_singleton h₀.isTree hdeg1
         have hc1' : ∀ e ∈ G.edgeSet, ∃ t ∈ leafSet T₁, τ₁ t = edgeHypergraph G e := by
           intro e heG
@@ -348,12 +348,12 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
             exact hmem
           exact ⟨⟨t, ht_ne⟩, isLeaf_induce_of_isLeaf ht_leaf, hτ_t⟩
         have h₁ : IsTreeDecomposition G T₁ τ₁ := by
-          refine ⟨hT₁_tree, fun x ↦ h₀.le x.1, ?_, ?_, ?_⟩
+          refine ⟨hT₁_tree, fun x ↦ h₀.le x.val, ?_, ?_, ?_⟩
           · ext x
             · simp only [Hypergraph.biUnion, Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion]
               constructor
               · rintro ⟨a, hx⟩
-                exact (h₀.le a.1).vertexSet_subset hx
+                exact (h₀.le a.val).vertexSet_subset hx
               · intro hxG
                 obtain ⟨e, hinc⟩ := hno_iso x hxG
                 obtain ⟨t, _, hτ_t⟩ := hc1' e (G.edge_mem_of_inc hinc)
@@ -363,7 +363,7 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
             · simp only [Hypergraph.biUnion, Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion]
               constructor
               · rintro ⟨a, hx⟩
-                exact (h₀.le a.1).edgeSet_subset hx
+                exact (h₀.le a.val).edgeSet_subset hx
               · intro heG
                 obtain ⟨t, _, hτ_t⟩ := hc1' x heG
                 refine ⟨t, ?_⟩
@@ -372,7 +372,7 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
             · simp only [Hypergraph.biUnion, Finset.mem_univ, true_and]
               constructor
               · rintro ⟨a, hinc⟩
-                exact inc_of_le (h₀.le a.1) hinc
+                exact inc_of_le (h₀.le a.val) hinc
               · intro hincG
                 obtain ⟨t, _, hτ_t⟩ := hc1' x (G.edge_mem_of_inc hincG)
                 refine ⟨t, ?_⟩
@@ -386,7 +386,7 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
           have : Nonempty S := h₁.nonempty
           rw [treeDecompWidthPlusOne_le_iff]
           intro x
-          exact ncard_vertexSet_le_treeDecompWidthPlusOne τ₀ x.1
+          exact ncard_vertexSet_le_treeDecompWidthPlusOne τ₀ x.val
         have hlt : Fintype.card S < n := by
           rw [← hcard]
           exact Fintype.card_lt_of_injective_of_notMem Subtype.val Subtype.val_injective

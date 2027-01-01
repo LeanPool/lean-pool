@@ -34,8 +34,8 @@ noncomputable instance (k : ℤ) (m T q : ℕ) : Fintype (CorTubeRecord k m T q)
   classical
   haveI := (corBox_finite k 0 m).fintype
   let f (t : {t : Fin q → ℕ // (∑ i, t i) ≤ T}) (i : Fin q) : Fin (T + 1) :=
-    ⟨t.1 i, Nat.lt_succ_of_le ((Finset.single_le_sum (fun j _ => Nat.zero_le (t.1 j))
-      (Finset.mem_univ i)).trans t.2)⟩
+    ⟨t.val i, Nat.lt_succ_of_le ((Finset.single_le_sum (fun j _ => Nat.zero_le (t.val j))
+      (Finset.mem_univ i)).trans t.property)⟩
   letI := Fintype.ofInjective f (fun a b h => Subtype.ext (funext fun i =>
     congrArg (fun g : Fin q → Fin (T + 1) => (g i).val) h))
   unfold CorTubeRecord
@@ -65,9 +65,9 @@ private theorem corTube_sum_div_le {q T m : ℕ} (hm : 0 < m)
 private def corTube_record_code (k : ℤ) {m T q : ℕ} (hm : 0 < m)
     (a : CorTubeRecord k m T q) :
     (Fin q → corBox k 0 m) × (Fin q → Fin m) × Finset (Fin (T / m + q)) :=
-  (a.1, fun i => ⟨a.2.1 i % m, Nat.mod_lt _ hm⟩,
+  (a.1, fun i => ⟨a.2.val i % m, Nat.mod_lt _ hm⟩,
     Finset.image (intSparseDividers
-      ⟨fun i => a.2.1 i / m, corTube_sum_div_le hm a.2.1 a.2.2⟩) Finset.univ)
+      ⟨fun i => a.2.val i / m, corTube_sum_div_le hm a.2.val a.2.property⟩) Finset.univ)
 
 private theorem corTube_record_code_injective (k : ℤ) {m T q : ℕ} (hm : 0 < m) :
     Function.Injective (corTube_record_code k (T := T) (q := q) hm) := by
@@ -80,12 +80,12 @@ private theorem corTube_record_code_injective (k : ℤ) {m T q : ℕ} (hm : 0 < 
   apply Prod.ext hdisp
   apply Subtype.ext
   funext i
-  have he := congrArg (fun w : {a : Fin q → ℕ // (∑ i, a i) ≤ T / m} => w.1 i) hdiv
-  change a.2.1 i / m = b.2.1 i / m at he
-  have hh : a.2.1 i % m = b.2.1 i % m := hmod i
-  calc a.2.1 i = a.2.1 i % m + m * (a.2.1 i / m) := (Nat.mod_add_div _ _).symm
-    _ = b.2.1 i % m + m * (b.2.1 i / m) := by rw [he, hh]
-    _ = b.2.1 i := Nat.mod_add_div _ _
+  have he := congrArg (fun w : {a : Fin q → ℕ // (∑ i, a i) ≤ T / m} => w.val i) hdiv
+  change a.2.val i / m = b.2.val i / m at he
+  have hh : a.2.val i % m = b.2.val i % m := hmod i
+  calc a.2.val i = a.2.val i % m + m * (a.2.val i / m) := (Nat.mod_add_div _ _).symm
+    _ = b.2.val i % m + m * (b.2.val i / m) := by rw [he, hh]
+    _ = b.2.val i := Nat.mod_add_div _ _
 
 /-- Divide each cost by the box radius. The remainders give at most `m^q` choices and the
 quotients are a weak composition with a budget of `T/m`. -/

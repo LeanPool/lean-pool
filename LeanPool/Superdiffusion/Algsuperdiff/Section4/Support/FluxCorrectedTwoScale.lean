@@ -98,13 +98,13 @@ side condition enters the statement. -/
 noncomputable def fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d)
     (m n : ℤ) (s : {s : ℝ // 0 < s}) : Cutoff.CutoffSample d → ℝ≥0∞ :=
   fun omega => ⨆ L : {L : ℤ // m ≤ L},
-    ENNReal.ofReal (fluxCorrectedTwoScaleErrorRepresentative M L.1 m n s omega)
+    ENNReal.ofReal (fluxCorrectedTwoScaleErrorRepresentative M L.val m n s omega)
 
 theorem measurable_fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d)
     {m n : ℤ} (hnm : n ≤ m) (s : {s : ℝ // 0 < s}) :
     Measurable (fluxCorrectedTwoScaleErrorObservableSup M m n s) :=
   Measurable.iSup fun L =>
-    (measurable_fluxCorrectedTwoScaleErrorRepresentative M L.1 hnm s).ennreal_ofReal
+    (measurable_fluxCorrectedTwoScaleErrorRepresentative M L.val hnm s).ennreal_ofReal
 
 theorem le_fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d) (m n : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {L : ℤ} (hL : m ≤ L) :
@@ -112,7 +112,7 @@ theorem le_fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d) (m n : ℤ)
       fluxCorrectedTwoScaleErrorObservableSup M m n s omega :=
   le_iSup
     (fun L : {L : ℤ // m ≤ L} =>
-      ENNReal.ofReal (fluxCorrectedTwoScaleErrorRepresentative M L.1 m n s omega)) ⟨L, hL⟩
+      ENNReal.ofReal (fluxCorrectedTwoScaleErrorRepresentative M L.val m n s omega)) ⟨L, hL⟩
 
 end
 end Algsuperdiff.Section4.Support

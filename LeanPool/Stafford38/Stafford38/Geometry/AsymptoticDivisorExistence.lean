@@ -105,7 +105,7 @@ def coordinateZeroLocalMap
       have hy0 : (y : Polynomial k) = 0 := by
         apply transcendental_iff_injective.mp hx
         simpa using hy
-      exact y.2 (hy0 ▸ (coordinateZeroPrime k).zero_mem)
+      exact y.property (hy0 ▸ (coordinateZeroPrime k).zero_mem)
 
 @[simp]
 theorem coordinateZeroLocalMap_algebraMap_X

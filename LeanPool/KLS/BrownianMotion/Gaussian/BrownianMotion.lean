@@ -6,6 +6,8 @@ Authors: Rémy Degenne
 -- Lean Pool port: project-qualified imports and Lean Pool style.
 -- Modified 2026-10-31 by the KLS formalization project: Lean/Mathlib v4.35.0 replacements
 -- of deprecated names (identifier-only); see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: `IsPreBrownianReal.exists_continuous_modification` is renamed
+-- `exists_holder_modification`, so that it no longer clashes with Tau Ceti's lemma of that name.
 module
 
 public import LeanPool.KLS.BrownianMotion.Auxiliary.HasLaw
@@ -53,20 +55,20 @@ lemma ofFin_mem (i : Fin #I) : I.ofFin i ∈ I := I.mem_sort (· ≤ ·) |>.1 <|
 /-- Given a finite set `I : Finset T`, and `t : I`,
 `I.toFin t` returns the position of `t` in `I`. -/
 noncomputable def toFin (i : I) : Fin #I :=
-  haveI : NeZero #I := ⟨Nonempty.card_ne_zero ⟨i.1, i.2⟩⟩
-  Fin.ofNat #I ((I.sort (· ≤ ·)).idxOf i.1)
+  haveI : NeZero #I := ⟨Nonempty.card_ne_zero ⟨i.val, i.property⟩⟩
+  Fin.ofNat #I ((I.sort (· ≤ ·)).idxOf i.val)
 
 @[simp]
-lemma ofFin_toFin (i : I) : I.ofFin (I.toFin i) = i.1 := by
+lemma ofFin_toFin (i : I) : I.ofFin (I.toFin i) = i.val := by
   rw [toFin, ofFin]
-  nth_rw 2 [← (I.sort (· ≤ ·)).idxOf_get (a := i.1)]
+  nth_rw 2 [← (I.sort (· ≤ ·)).idxOf_get (a := i.val)]
   · congr
     ext
     simp only [Fin.ofNat_eq_cast, Fin.val_cast, Fin.val_natCast]
     rw [Nat.mod_eq_of_lt]
     rw [← I.length_sort (· ≤ ·)]
-    exact List.idxOf_lt_length_of_mem <| I.mem_sort (· ≤ ·) |>.2 i.2
-  exact List.idxOf_lt_length_of_mem <| I.mem_sort (· ≤ ·) |>.2 i.2
+    exact List.idxOf_lt_length_of_mem <| I.mem_sort (· ≤ ·) |>.2 i.property
+  exact List.idxOf_lt_length_of_mem <| I.mem_sort (· ≤ ·) |>.2 i.property
 
 @[simp]
 lemma toFin_ofFin (i : Fin #I) : I.toFin ⟨I.ofFin i, ofFin_mem I i⟩ = i := by
@@ -213,12 +215,12 @@ lemma IsPreBrownianReal.isAEKolmogorovProcess {n : ℕ} (hn : 0 < n) (h : IsPreB
   simp_rw [← fun x ↦ ENNReal.ofReal_pow (abs_nonneg x)]
   rw [← ofReal_integral_eq_lintegral_ofReal]
   · simp_rw [pow_two_mul_abs]
-    rw [← centralMoment_of_integral_id_eq_zero _ (by simp), ← NNReal.sq_sqrt (nndist _ _),
+    rw [← centralMoment_of_integral_id_eq_zero _ (by simp), ← NNReal.sq_sqrt (nnDist _ _),
     centralMoment_fun_two_mul_gaussianReal, ENNReal.ofReal_mul (by positivity), mul_comm]
     norm_cast
     congr
     rw [pow_mul, NNReal.sq_sqrt]
-    simp only [val_eq_coe, NNReal.coe_pow, coe_nndist, dist_nonneg, ENNReal.ofReal_pow]
+    simp only [val_eq_coe, NNReal.coe_pow, coe_nnDist, dist_nonneg, ENNReal.ofReal_pow]
     congr
   · simp_rw [← Real.norm_eq_abs]
     apply MemLp.integrable_norm_pow'
@@ -227,7 +229,7 @@ lemma IsPreBrownianReal.isAEKolmogorovProcess {n : ℕ} (hn : 0 < n) (h : IsPreB
 
 /-- If `X` is a pre-Brownian process then there exists a modification of `X` which is measurable
 and locally β-Hölder for `0 < β < 1/2` (and thus continuous). See `IsPreBrownianReal.mk`. -/
-lemma IsPreBrownianReal.exists_continuous_modification (h : IsPreBrownianReal X P) :
+lemma IsPreBrownianReal.exists_holder_modification (h : IsPreBrownianReal X P) :
     ∃ Y : ℝ≥0 → Ω → ℝ, (∀ t, Measurable (Y t)) ∧ (∀ t, Y t =ᵐ[P] X t)
       ∧ ∀ ω t (β : ℝ≥0) (_ : 0 < β) (_ : β < ⨆ n, (((n + 2 : ℕ) : ℝ) - 1) / (2 * (n + 2 : ℕ))),
         ∃ U ∈ 𝓝 t, ∃ C, HolderOnWith C β (Y · ω) U :=
@@ -238,12 +240,12 @@ lemma IsPreBrownianReal.exists_continuous_modification (h : IsPreBrownianReal X 
 
 /-- If `h : IsPreBrownianReal X P`, then `h.mk X` is a continuous modification of `X`. -/
 protected noncomputable def IsPreBrownianReal.mk (X) (h : IsPreBrownianReal X P) : ℝ≥0 → Ω → ℝ :=
-  h.exists_continuous_modification.choose
+  h.exists_holder_modification.choose
 
 lemma IsPreBrownianReal.memHolder_mk (h : IsPreBrownianReal X P) (ω : Ω) (t : ℝ≥0) (β : ℝ≥0)
     (hβ_pos : 0 < β) (hβ_lt : β < 2⁻¹) :
     ∃ U ∈ 𝓝 t, ∃ C, HolderOnWith C β (h.mk X · ω) U := by
-  convert h.exists_continuous_modification.choose_spec.2.2 ω t β hβ_pos ?_
+  convert h.exists_holder_modification.choose_spec.2.2 ω t β hβ_pos ?_
   · rfl
   suffices ⨆ n, (((n + 2 : ℕ) : ℝ) - 1) / (2 * (n + 2 : ℕ)) = 2⁻¹ by rw [this]; norm_cast
   refine iSup_eq_of_forall_le_of_tendsto (F := Filter.atTop) (fun n ↦ ?_) ?_
@@ -266,11 +268,11 @@ lemma IsPreBrownianReal.memHolder_mk (h : IsPreBrownianReal X P) (ω : Ω) (t : 
 @[fun_prop]
 lemma IsPreBrownianReal.measurable_mk (h : IsPreBrownianReal X P) (t : ℝ≥0) :
     Measurable (h.mk X t) :=
-  h.exists_continuous_modification.choose_spec.1 t
+  h.exists_holder_modification.choose_spec.1 t
 
 lemma IsPreBrownianReal.mk_ae_eq (h : IsPreBrownianReal X P) (t : ℝ≥0) :
     h.mk X t =ᵐ[P] X t :=
-  h.exists_continuous_modification.choose_spec.2.1 t
+  h.exists_holder_modification.choose_spec.2.1 t
 
 lemma IsPreBrownianReal.continuous_mk (h : IsPreBrownianReal X P) (ω : Ω) :
     Continuous (h.mk X · ω) := by
@@ -304,7 +306,7 @@ lemma IsPreBrownianReal.isFilteredPreBrownian (h : IsPreBrownianReal X P)
 
 lemma IsPreBrownianReal.isMartingale (X : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     [IsProbabilityMeasure P] [hX : IsFilteredPreBrownian X 𝓕 P] : Martingale X 𝓕 P := by
-  refine ⟨hX.stronglyAdapted, fun s t hst => ?_⟩
+  refine ⟨hX.stronglyAdapted, fun {s t} hst => ?_⟩
   have hM := fun t ↦ ((hX.stronglyAdapted t).mono (𝓕.le t)).measurable
   have h_no_cond : P[X t - X s | 𝓕 s] =ᵐ[P] fun _ ↦ P[X t - X s] := by
     refine condExp_indep_eq ?_ (𝓕.le s) ?_ (hX.indep s t hst)
@@ -411,7 +413,7 @@ theorem IsBrownianReal.indep_zero (h : IsBrownianReal X P) (hX : ∀ t, Measurab
   have hm3 : m3 ≤ m1 := by
     apply iInf₂_le_of_le 1 (by simp)
     rw [natural_eq_comap]
-    exact comap_le_comap (fun x t ↦ x t.1) (by fun_prop) (by ext; simp)
+    exact comap_le_comap (fun x t ↦ x t.val) (by fun_prop) (by ext; simp)
   have hm3' := hm3.trans hm1
   -- Because `X` is continuous, `X t ⟶ X 0` as `t → 0⁺`, thus
   -- the random variable `X 0` is actually measurable with respect to `m2`, so `m1 ≤ m2`.
@@ -459,11 +461,11 @@ theorem IsBrownianReal.indep_zero (h : IsBrownianReal X P) (hX : ∀ t, Measurab
       apply iInf₂_le_of_le ε hε1
       rw [natural_eq_comap]
     simp only [Set.ofPred_subset_ofPred, ← measurableSpace_le_iff]
-    apply comap_le_comap (fun x t ↦ x (t.1 - ε)) (by fun_prop)
+    apply comap_le_comap (fun x t ↦ x (t.val - ε)) (by fun_prop)
     ext ω t
     simp only [Function.comp_apply, sub_left_inj]
     rw [add_tsub_cancel_of_le]
-    exact hε2.trans (I.min'_le t.1 t.2)
+    exact hε2.trans (I.min'_le t.val t.property)
   -- Because `f` is continuous and `X t ⟶ 0` almost surely as `t → 0`,
   -- we deduce that almost surely `f (fun t ↦ X t - X ε) ⟶ f (fun t ↦ X t)` as `t → 0`.
   have lol : ∀ᵐ ω ∂P, Tendsto (fun ε ↦ f (fun t ↦ X t ω - X ε ω)) (𝓝[>] 0)
@@ -486,7 +488,7 @@ theorem IsBrownianReal.indep_zero (h : IsBrownianReal X P) (hX : ∀ t, Measurab
   -- as `ε → 0⁺`, and we can conclude by uniqueness of the limit.
   refine tendsto_nhds_unique h1 ?_
   refine Tendsto.congr' (f₁ := fun ε ↦ P.real A * ∫ ω, f (fun t ↦ X t ω - X ε ω) ∂P) ?_ ?_
-  · apply eventually_nhdsGT (Set.mem_Ioi.mp (I.min' hI).2)
+  · apply eventually_nhdsGT (Set.mem_Ioi.mp (I.min' hI).property)
     rintro ε ⟨h1, h2⟩
     exact (key ε h1 h2).symm
   refine Filter.Tendsto.const_mul (b := P.real A) ?_
@@ -525,7 +527,7 @@ lemma hasLaw_preBrownian_eval (t : ℝ≥0) :
   isPreBrownianReal_preBrownian.hasLaw_eval t
 
 lemma hasLaw_preBrownian_sub (s t : ℝ≥0) :
-    HasLaw (preBrownian s - preBrownian t) (gaussianReal 0 (nndist s t)) gaussianLimit :=
+    HasLaw (preBrownian s - preBrownian t) (gaussianReal 0 (nnDist s t)) gaussianLimit :=
   isPreBrownianReal_preBrownian.hasLaw_sub s t
 
 lemma isKolmogorovProcess_preBrownian {n : ℕ} (hn : 0 < n) :
@@ -548,12 +550,12 @@ lemma isKolmogorovProcess_preBrownian {n : ℕ} (hn : 0 < n) :
   simp_rw [← fun x ↦ ENNReal.ofReal_pow (abs_nonneg x)]
   rw [← ofReal_integral_eq_lintegral_ofReal]
   · simp_rw [pow_two_mul_abs]
-    rw [← centralMoment_of_integral_id_eq_zero _ (by simp), ← NNReal.sq_sqrt (nndist _ _),
+    rw [← centralMoment_of_integral_id_eq_zero _ (by simp), ← NNReal.sq_sqrt (nnDist _ _),
     centralMoment_fun_two_mul_gaussianReal, ENNReal.ofReal_mul (by positivity), mul_comm]
     norm_cast
     congr
     rw [pow_mul, NNReal.sq_sqrt, ← ENNReal.ofReal_pow dist_nonneg]
-    simp only [NNReal.coe_pow, coe_nndist, dist_nonneg, ENNReal.ofReal_pow]
+    simp only [NNReal.coe_pow, coe_nnDist, dist_nonneg, ENNReal.ofReal_pow]
   · simp_rw [← Real.norm_eq_abs]
     apply MemLp.integrable_norm_pow'
     exact IsGaussian.memLp_id _ _ (ENNReal.natCast_ne_top (2 * n))
@@ -599,7 +601,7 @@ lemma hasLaw_brownian_eval {t : ℝ≥0} :
   isBrownianReal_brownian.hasLaw_eval t
 
 lemma hasLaw_brownian_sub {s t : ℝ≥0} :
-    HasLaw (brownian s - brownian t) (gaussianReal 0 (nndist s t)) gaussianLimit :=
+    HasLaw (brownian s - brownian t) (gaussianReal 0 (nnDist s t)) gaussianLimit :=
   isBrownianReal_brownian.hasLaw_sub s t
 
 lemma measurable_brownian_uncurry : Measurable brownian.uncurry :=
@@ -787,7 +789,7 @@ end ContinuousMap.MeasurableSpace
 
 /-- The measurable equivalence between the subtype of continuous functions and continuous maps. -/
 def MeasurableEquiv.continuousMap : {f : ℝ≥0 → ℝ // Continuous f} ≃ᵐ C(ℝ≥0, ℝ) where
-  toFun := fun f ↦ ContinuousMap.mk f.1 f.2
+  toFun := fun f ↦ ContinuousMap.mk f.val f.property
   invFun := fun f ↦ ⟨f, f.continuous⟩
   left_inv f := rfl
   right_inv f := rfl
@@ -798,7 +800,7 @@ def MeasurableEquiv.continuousMap : {f : ℝ≥0 → ℝ // Continuous f} ≃ᵐ
     simp only [ContinuousMap.coe_mk]
     revert x
     rw [← measurable_pi_iff]
-    exact measurable_subtype_coe
+    exact measurable_subtypeVal
   measurable_invFun := by
     simp only [Equiv.coe_fn_symm_mk]
     refine Measurable.subtype_mk ?_

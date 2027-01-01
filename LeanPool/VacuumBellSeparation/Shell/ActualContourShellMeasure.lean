@@ -29,16 +29,16 @@ theorem isClosed_complexShell (t : ℝ) : IsClosed (complexShell t) := by
 
 theorem complexShellMeasure_le_of_lintegral {t : ℝ} {μ ν : Measure (complexShell t)}
     (h : ∀ F : ComplexSpacetime → ℝ≥0∞, Measurable F →
-      (∫⁻ z, F z.1 ∂μ) ≤ ∫⁻ z, F z.1 ∂ν) : μ ≤ ν := by
+      (∫⁻ z, F z.val ∂μ) ≤ ∫⁻ z, F z.val ∂ν) : μ ≤ ν := by
   classical
   apply Measure.le_iff.mpr
   intro s hs
   have him : MeasurableSet (Subtype.val '' s : Set ComplexSpacetime) :=
-    (MeasurableEmbedding.subtype_coe (isClosed_complexShell
+    (MeasurableEmbedding.subtypeVal (isClosed_complexShell
       t).measurableSet).measurableSet_image' hs
   let F : ComplexSpacetime → ℝ≥0∞ := (Subtype.val '' s).indicator (fun _ => 1)
   have hF : Measurable F := measurable_const.indicator him
-  have he : (fun z : complexShell t => F z.1) = s.indicator (fun _ => 1) := by
+  have he : (fun z : complexShell t => F z.val) = s.indicator (fun _ => 1) := by
     funext z
     simp only [F, Set.indicator_apply, Subtype.coe_injective.mem_set_image]
   have hb := h F hF
@@ -66,14 +66,14 @@ noncomputable def contourMixtureShellMeasure (t : ℝ) (D : Fin N → Controlled
 
 theorem contourMixtureShellMeasure_lintegral (t : ℝ) (D : Fin N → ControlledContourPatch θ)
     {F : ComplexSpacetime → ℝ≥0∞} (hF : Measurable F) :
-    (∫⁻ z, F z.1 ∂contourMixtureShellMeasure t D) =
+    (∫⁻ z, F z.val ∂contourMixtureShellMeasure t D) =
       ∫⁻ y, contourMixtureCutoffWeight t D F y
         ∂(contourMixtureProbability D).prod (oneParticleMeasure t) := by
   rw [contourMixtureShellMeasure]
-  rw [lintegral_map (f := fun z : complexShell t => F z.1)
+  rw [lintegral_map (f := fun z : complexShell t => F z.val)
     (μ := ((contourMixtureProbability D).prod (oneParticleMeasure t)).restrict
       {y | dispersion t y.2 ≤ 32 / Real.sin θ})
-    (hF.comp measurable_subtype_coe) (continuous_contourMixtureShellPoint t D).measurable]
+    (hF.comp measurable_subtypeVal) (continuous_contourMixtureShellPoint t D).measurable]
   have hs : MeasurableSet {y : (Fin N × (Fin 6 → ℝ)) × EuclideanSpace ℝ (Fin 3) |
       dispersion t y.2 ≤ 32 / Real.sin θ} :=
     (isClosed_le ((continuous_dispersion t).comp continuous_snd) continuous_const).measurableSet
@@ -85,7 +85,7 @@ theorem contourMixture_uniform_measure_bound [NeZero N]
     (D : Fin N → ControlledContourPatch θ) :
     ∃ k : ℝ≥0∞, 0 < k ∧ k < ∞ ∧ ∀ t : ℝ,
       k • (inducedRegularShellVolume t).restrict
-        {z : complexShell t | (t, z.1) ∈ contourMixtureNeighborhood D} ≤
+        {z : complexShell t | (t, z.val) ∈ contourMixtureNeighborhood D} ≤
           contourMixtureShellMeasure t D := by
   obtain ⟨k, hk, hkt, hb⟩ := contourMixture_uniform_integral_bound D
   refine ⟨k, hk, hkt, fun t => complexShellMeasure_le_of_lintegral ?_⟩
@@ -126,7 +126,7 @@ theorem normalizedTarget_uniform_contour_domination {θ : ℝ} (hθ : 0 < Real.s
       normalizedTarget ⊆ contourMixtureNeighborhood D ∧
       ∃ k : ℝ≥0∞, 0 < k ∧ k < ∞ ∧ ∀ t : ℝ,
         k • (inducedRegularShellVolume t).restrict
-          {z : complexShell t | (t, z.1) ∈ contourMixtureNeighborhood D} ≤
+          {z : complexShell t | (t, z.val) ∈ contourMixtureNeighborhood D} ≤
             contourMixtureShellMeasure t D := by
   obtain ⟨N, hN, D, hcover⟩ := normalizedTarget_finite_contourPatches hθ
   let _ : NeZero N := ⟨hN.ne'⟩

@@ -121,7 +121,7 @@ theorem omegaBounded (s : Set DeletedOrdinalSquare) (hs : s.Countable) : IsCompa
   obtain ⟨a, ha⟩ := exists_strip_of_countable hs
   have hK := IsInducing.subtypeVal.isCompact_preimage' (isCompact_strip a) (strip_subset_range a)
   exact hK.of_isClosed_subset isClosed_closure
-    (closure_minimal ha ((isClosed_strip a).preimage continuous_subtype_val))
+    (closure_minimal ha ((isClosed_strip a).preimage continuous_subtypeVal))
 
 /-- The deleted ordinal square is countably compact. -/
 instance : CountablyCompactSpace DeletedOrdinalSquare :=
@@ -141,7 +141,7 @@ theorem corner_mem_closure :
 theorem not_compactSpace : ¬CompactSpace DeletedOrdinalSquare := by
   intro h
   have hclosed : IsClosed (range (Subtype.val : DeletedOrdinalSquare → Compactification)) :=
-    (isCompact_range continuous_subtype_val).isClosed
+    (isCompact_range continuous_subtypeVal).isClosed
   obtain ⟨p, hp⟩ := hclosed.closure_eq ▸ corner_mem_closure
   exact p.property hp
 

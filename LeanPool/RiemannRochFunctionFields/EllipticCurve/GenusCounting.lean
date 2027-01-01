@@ -70,7 +70,8 @@ lemma yCoord_order_at_infinity :
     have h := placeValuation_eq_exp_neg_principalDivisor k K
       (Additive.ofMul (Units.mk0 x (XK_ne_zero k K))) (Sum.inr w)
     rw [principalDivisorA_XK_at_infinite k K w] at h
-    have he : ramIdxInfty k K w.asIdeal = 2 := infinity_ramificationIdx_eq_two W K w
+    have he : ramIdxInfty k K w.asIdeal = 2 :=
+      (ramIdxInfty_eq_ramificationIdx k K w).trans (infinity_ramificationIdx_eq_two W K w)
     rw [he] at h
     simpa [V, x] using h
   have hconst (a : k) : V (algebraMap k K a) ≤ 1 :=
@@ -127,7 +128,7 @@ lemma yCoord_order_at_infinity :
       refine (V.map_add _ _).trans (max_le ?_ ?_)
       · refine (V.map_add _ _).trans (max_le ?_ ?_)
         · rw [map_pow]
-          exact (pow_le_pow_left' hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
+          exact (pow_le_pow_left hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
         · rw [map_mul, map_mul, hvx]
           calc
             V (algebraMap k K W.a₁) * WithZero.exp 2 * V y
@@ -212,7 +213,7 @@ lemma polarDivisor_XK_eq_two_infinity :
     subst v
     rw [polarDivisor_XK_at_infinite]
     have he : ramIdxInfty k K (infinityHeightOne (k := k) K).asIdeal = 2 :=
-      infinity_ramificationIdx_eq_two W K _
+      (ramIdxInfty_eq_ramificationIdx k K _).trans (infinity_ramificationIdx_eq_two W K _)
     rw [he]
     simp [infinityDivisor, infinityPlace]
 
@@ -286,7 +287,8 @@ lemma valuation_aeval_XK (p : k[X]) (hp : p ≠ 0) :
     rw [show infinityPlace K = Sum.inr (infinityHeightOne (k := k) K) from rfl,
       principalDivisorA_XK_at_infinite,
       show ramIdxInfty k K (infinityHeightOne (k := k) K).asIdeal = 2 by
-        exact infinity_ramificationIdx_eq_two W K _] at h
+        exact (ramIdxInfty_eq_ramificationIdx k K _).trans
+          (infinity_ramificationIdx_eq_two W K _)] at h
     change placeValuation k K (Sum.inr (infinityHeightOne (k := k) K)) (XK k K) =
       WithZero.exp (-(-((2 : ℕ) : ℤ))) at h
     norm_num at h
@@ -477,12 +479,12 @@ lemma ell_nsmul_infinity_ge_add (r a b : ℕ)
         convert hx using 1
         ext v
         rw [polarDivisor_XK_eq_two_infinity W K]
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         ring
       have hle : ((j : ℕ) * 2) • infinityDivisor (k := k) K ≤
           r • infinityDivisor (k := k) K := by
         intro v
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by simpa [mul_comm] using ha j))
           (hDnn v)
       simpa [f, g, basis] using
@@ -496,12 +498,12 @@ lemma ell_nsmul_infinity_ge_add (r a b : ℕ)
         ext v
         rw [polarDivisor_XK_eq_two_infinity W K,
           polarDivisor_yCoord_eq_three_infinity W K]
-        simp only [Finsupp.nsmul_apply, Finsupp.add_apply]
+        simp only [smul_apply, add_apply]
         ring
       have hle : ((j : ℕ) * 2 + 3) • infinityDivisor (k := k) K ≤
           r • infinityDivisor (k := k) K := by
         intro v
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by simpa [mul_comm] using hb j))
           (hDnn v)
       simpa [f, g, basis, mul_comm] using

@@ -1,0 +1,217 @@
+version: v0.4
+project:
+  name: State bounds for comparing factors of automatic sequences
+  description: A comparator reads two starting positions and a common factor length in parallel, most
+    significant digits first. We give a general upper bound for automatic sequences and lower bounds
+    from explicit generators. With a growing radix, one fixed row and l permuted rows of width t can
+    force at least (t!)^l comparator states. For the indicator of multiples of k^s in base k ≥ 2,
+    the minimum generator size is s + 1 and the exact comparator minimum grows quartically in s. For
+    the indicator of multiples of p ≥ 3 in base k ≥ 2, the counts of zero-length and late residuals
+    sum to the comparator minimum exactly when p ≤ k + 1.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68Q45
+  - 68R15
+sources:
+- title: Complexity of Linear Subsequences of k-Automatic Sequences
+  type: other
+  id: https://arxiv.org/abs/2512.10017v5
+  relationship: adapts
+  note: Section 6, Open Problem 3 motivates the comparison of two factors. The synchronized input
+    allows leading zeros and is read most significant digit first. The exact counts concern a family
+    of markers. The general optimum is outside the scope of these results.
+  authors:
+  - Delaram Moradi
+  - Narad Rampersad
+  - Jeffrey Shallit
+- title: Finite automata and unary languages
+  authors:
+  - Marek Chrobak
+  type: article
+  id: https://www.sciencedirect.com/science/article/pii/0304397586901428
+  relationship: background
+  note: Theoretical Computer Science 47 (1986), 149-158. The use of simultaneous cycles is related
+    to unary automata lower bounds. Here a whole factor tests branches of one deterministic generator.
+- title: Landau's function for one million billions
+  authors:
+  - Marc Deléglise
+  - Jean-Louis Nicolas
+  - Paul Zimmermann
+  type: other
+  id: https://arxiv.org/abs/0803.2160
+  relationship: background
+  note: Section 1.1 describes the maximum order using cycle lengths and a prime-power budget. The
+    cost reduction is proved in Lean here.
+- title: Self-Verifying Predicates in Büchi Arithmetic
+  type: other
+  id: https://arxiv.org/abs/2507.19717
+  authors:
+  - Mazen Khodier
+  - Luke Schaeffer
+  - Jeffrey Shallit
+  relationship: background
+  note: Section 4 concerns output-sensitive construction. We count comparator states in terms of generator
+    states, with no algorithmic running-time claim.
+- title: Minimal DFA for testing divisibility
+  authors:
+  - Boris Alexeev
+  type: article
+  id: https://arxiv.org/abs/cs/0309052
+  relationship: independently-proves
+  note: Theorem 1 specializes to s + 1 states for divisibility by the radix power k^s. A direct argument
+    proves this single-track special case. The three-track comparator counts concern factor equality.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical arguments, Lean formalization, source comparison, proof checks and
+      integration.
+  notes: OpenAI Codex helped develop the arguments, wrote most of the Lean proofs, checked the source
+    statements and adapted the modules to Lean Pool. DeepSeek Flash and MiMo assisted earlier work
+    on the wider project. No model output serves as a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Separate Codex sessions reviewed the source statements and their validation records. Those
+    checks concern their original versions. The combined port requires its own validation. No external
+    peer review is claimed.
+fidelity:
+  divergences: The generator has one track and total transitions. The comparator reads three tracks
+    of equal width, allowing leading zeros and the empty word. An undefined transition rejects permanently.
+    Permutation orders use least common multiples. The transversal constructions have binary output
+    and a radix that depends on the partition count. The palette permits unused colors. The partitions
+    and palette statements take the original decision procedure for equality of rows as an explicit
+    argument. The quantified domain is unchanged. For markers at multiples of a radix power, the exact
+    formula uses six times the minimum over the integers. The quartic estimate and the boundary correction
+    use natural subtraction. Boundary counts range over queried factor lengths, independently of the
+    input width. The full-period residuals are included in the late layer.
+status:
+  notes: The 21 comparison targets come from seven MIT-licensed source snapshots. Shared modules appear
+    once. Only the exercise file Challenge.lean contains proof holes. Each registration covers the
+    specific source version it names. The completion theorem concerns any word periodic from zero
+    with a positive period. Residual counts concern indicators of multiples. For p > k + 1 the boundary
+    theorems give a lower bound. A separate formula gives the exact minimum for every radix power
+    k^s, including s = 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FactorBound.factor_upper
+    sorry_count: 0
+  - declaration: FactorBound.factorial_lower
+    sorry_count: 0
+  - declaration: FactorBound.binary_lower
+    sorry_count: 0
+  - declaration: FactorBound.Unanimity.lcm_lower
+    sorry_count: 0
+  - declaration: FactorBound.Unanimity.phase_lower
+    sorry_count: 0
+  - declaration: FactorBound.above_landau
+    sorry_count: 0
+  - declaration: FactorBound.Many.partitions
+    sorry_count: 0
+  - declaration: FactorBound.Many.rows
+    sorry_count: 0
+  - declaration: FactorBound.many_factorials
+    sorry_count: 0
+  - declaration: FactorBound.Many.palette
+    sorry_count: 0
+  - declaration: FactorBound.PowerTests.generator_minimum
+    sorry_count: 0
+  - declaration: FactorBound.PowerTests.quartic
+    sorry_count: 0
+  - declaration: FactorBound.PowerTests.upper
+    sorry_count: 0
+  - declaration: FactorBound.Live.totalize
+    sorry_count: 0
+  - declaration: MarkerExact.lower
+    sorry_count: 0
+  - declaration: MarkerExact.attain
+    sorry_count: 0
+  - declaration: MarkerWindows.zero_size
+    sorry_count: 0
+  - declaration: MarkerWindows.full_size
+    sorry_count: 0
+  - declaration: MarkerWindows.late_size
+    sorry_count: 0
+  - declaration: MarkerWindows.lower
+    sorry_count: 0
+  - declaration: MarkerWindows.tight
+    sorry_count: 0
+related_formalizations:
+- name: A partition bound for factor equality in automatic sequences
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d2c9dfe7c0ddcf791a863e443396fc201974911c/results/factor-profile
+  relationship: adapts
+  note: The partition bound supplies the shared query and generator definitions.
+- name: Palomar registration of factor-profile
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000034&version=1
+  relationship: other
+  note: This record covers only the original version at commit d2c9dfe7c0ddcf791a863e443396fc201974911c.
+- name: Lower bounds for comparing factors of automatic sequences
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower
+  relationship: adapts
+  note: The factorial and binary constructions supply the partial-transition semantics and a module
+    also present in the fixed-base source.
+- name: Palomar registration of factor-lower
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000162&version=1
+  relationship: other
+  note: This record covers only the original version at commit a1b3b43518e3854410e6395f62e6b143078d0b93.
+- name: Fixed-base factor comparison beyond the maximum order of a permutation
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order
+  relationship: adapts
+  note: The project card points to this primary snapshot. It supplies the two cycle bounds and the
+    simultaneous bound. The earlier two sources are separate commits.
+- name: Palomar registration of factor-order
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000163&version=1
+  relationship: other
+  note: This record covers only the original version at commit 54d9b85026a03c31fe3311bbf34faae5fda00fd1.
+- name: Transversal partitions force large factor-equality automata
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette
+  relationship: adapts
+  note: The four transversal partition bounds reuse the input semantics, permutation enumeration and
+    partial-comparator lemmas of the earlier factorial construction.
+- name: Earlier periodic marker formalization
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1095bb7069a5397af4f0d13ea0367c65e123e176/results/power-marker
+  relationship: builds-on
+  note: The exact and boundary snapshots credit this earlier marker project. Their six shared modules
+    agree with those in the revised power-marker snapshot used below.
+- name: Quartic state complexity of factor equality for periodic markers
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1/results/power-marker
+  relationship: adapts
+  note: This revision supplies the four power-marker and completion theorems. FactorialInput reuses
+    the earlier lower-bound model. The other shared modules supply marker tests, avoidance, padded
+    suffixes, completion and realization.
+- name: Palomar registration of power-marker
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000150&version=1
+  relationship: other
+  note: Covers only the source at commit 96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1.
+- name: Exact state counts for factor equality in a periodic sequence
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/e06be6d88465821465c95f816ecce19289cd8513/results/marker-exact
+  relationship: adapts
+  note: The exact count uses the six shared modules and supplies the finite graph, transfer certificates
+    and both directions of the exact minimum for power periods.
+- name: Palomar registration of marker-exact
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000177&version=1
+  relationship: other
+  note: This record covers only the original version at commit e06be6d88465821465c95f816ecce19289cd8513.
+- name: When boundary layers determine the cost of factor equality for periodic markers
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a3d2bb79866b1608be26adcc9d057c3e555aa4d4/results/marker-widths
+  relationship: adapts
+  note: This source extends the marker comparison to arbitrary periods p ≥ 3. It uses the six shared
+    modules and adapts the suffix argument of the exact-count source to count the boundary layers.
+- name: Binary comparison for the indicator of multiples of an odd period
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000210&version=1
+  relationship: other
+  note: The earlier quadratic bound concerns odd periods at least three in base two. The arbitrary-period
+    estimate here covers that comparison bound. The separate residue generator and its interface remain
+    in the linked development.

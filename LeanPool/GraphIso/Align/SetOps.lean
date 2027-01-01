@@ -57,7 +57,7 @@ theorem so_col (l : List ℕ) (u : Fin m) :
 theorem so_blk (l : List ℕ) (u : Fin m) :
     (decPart m (setPart m l)).blk u = if u ∈ setOf m l then setOf m l else (setOf m l)ᶜ := by
   change setOf m (Array.getD _ u.val []) = _
-  have hu : u.val < m := u.2
+  have hu : u.val < m := u.isLt
   simp only [setPart, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
     List.getElem?_range hu, Option.map_some, Option.getD_some, mem_setOf]
   split_ifs with h

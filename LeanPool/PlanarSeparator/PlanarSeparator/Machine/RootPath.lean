@@ -101,7 +101,7 @@ theorem uOf_exec (fr : ℕ → ℕ) (hfr : ∀ q < m, 1 ≤ fr q ∧ fr q ≤ m)
       ∃ c' k, Exec P W uOf c c' k ∧ c'.nreg 80 = uN tl rv fr y ∧ k ≤ 14 := by
     unfold uOf
     refine spec_seq ?_
-    exec_block
+    exec_known_block
     config_simp
     rw [a3, hy'] at *
     by_cases h0 : y % 3 = 0
@@ -109,7 +109,7 @@ theorem uOf_exec (fr : ℕ → ℕ) (hfr : ∀ q < m, 1 ≤ fr q ∧ fr q ≤ m)
       have r1 : P.data.getD (y / 3 + y / 3 + y / 3 + c.nreg 107) 0 = tl (y / 3) := by
         rw [a7, show y / 3 + y / 3 + y / 3 + (2 * n + 3) = 2 * n + 3 + 3 * (y / 3) by omega]
         exact hIn.tl_eq _ hq
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1]); omega)
       refine ⟨by config_simp; rw [r1]; simp [uN, h0], by omega⟩
     · refine spec_ifLtN_false (by config_simp; rw [a1]; omega) ?_
@@ -124,7 +124,7 @@ theorem uOf_exec (fr : ℕ → ℕ) (hfr : ∀ q < m, 1 ≤ fr q ∧ fr q ≤ m)
           rw [a7, show rv (y / 3) + rv (y / 3) + rv (y / 3) + (2 * n + 3) =
             2 * n + 3 + 3 * rv (y / 3) by omega]
           exact hIn.tl_eq _ hrv
-        exec_block
+        exec_known_block
         all_goals try (config_simp; (try simp only [r1, r2]); omega)
         refine ⟨by config_simp; rw [r1, r2]; simp [uN, h1], by omega⟩
       · refine spec_ifLtN_false (by config_simp; rw [a2]; omega) ?_
@@ -134,7 +134,7 @@ theorem uOf_exec (fr : ℕ → ℕ) (hfr : ∀ q < m, 1 ≤ fr q ∧ fr q ≤ m)
           rw [a7, a1, show fr (y / 3) - 1 + (fr (y / 3) - 1) + (fr (y / 3) - 1) + (2 * n + 3) =
             2 * n + 3 + 3 * (fr (y / 3) - 1) by omega]
           exact hIn.tl_eq _ (by omega)
-        exec_block
+        exec_known_block
         all_goals try (config_simp; (try simp only [r1, r2]); omega)
         refine ⟨by config_simp; rw [r1, r2]; simp [uN, h0, h1], by omega⟩
   have hun : uN tl rv fr y < n := by
@@ -187,7 +187,7 @@ theorem walkUp_exec (pr L : ℕ → ℕ)
       if (∃ k' < k, f^[k'] u₀ = x) then 1 else c.nmem (13 * m + 4 * n + x))
   have e₁ : ∃ c₁ k₁, Exec P W (block [.addN 69 112 80, .loadN 82 69]) c c₁ k₁ ∧
       I 0 c₁ ∧ k₁ = 2 := by
-    exec_block
+    exec_known_block
     · rw [a12, hu0]; omega
     exact ⟨⟨‹_›, rfl, fun r hr => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega,
@@ -228,7 +228,7 @@ theorem walkUp_exec (pr L : ℕ → ℕ)
         have g107 : c'.nreg 107 = 2 * n + 3 := by rw [g 107 (by omega), a7]
         have g101 : c'.nreg 101 = 1 := by rw [g 101 (by omega), a1]
         unfold wStep
-        exec_block
+        exec_known_block
         all_goals try (config_simp; (try simp only [r1, r2, r3, r4]); omega)
         rw [r1] at *
         rw [r2] at *
@@ -261,7 +261,7 @@ theorem walkUp_exec (pr L : ℕ → ℕ)
   obtain ⟨c₃, k₃, e₃, hfin⟩ : ∃ c₃ k₃, Exec P W (block [.addN 69 116 80, .storeN 69 101]) c₂ c₃ k₃ ∧
       (c₃.output = c₂.output ∧ (∀ r, 100 ≤ r → c₃.nreg r = c₂.nreg r) ∧
         c₃.nmem = upd c₂.nmem (13 * m + 4 * n + f^[L u₀] u₀) 1 ∧ k₃ = 2) := by
-    exec_block
+    exec_known_block
     · rw [hr₂ 116 (by omega), a16, h80]; omega
     refine ⟨rfl, fun r hr => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega,
@@ -318,7 +318,7 @@ theorem xMark_exec (c : Config) (hc : WordsBounded W c) (hL : Lay n m c)
       rw [show rv (c.nreg 128 / 3) + rv (c.nreg 128 / 3) + rv (c.nreg 128 / 3) + (2 * n + 3) =
         2 * n + 3 + 3 * rv (c.nreg 128 / 3) by omega]
       exact hIn.tl_eq _ hrv
-    exec_block
+    exec_known_block
     all_goals config_simp
     all_goals simp only [a1, a3, a7, a16]
     all_goals try simp only [r1, r2, r3]

@@ -68,11 +68,11 @@ protected theorem smul_mem (c : ℝ) {x : X} (hx : x ∈ Y) :
 
 /-- A vector sublattice inherits supremum from its ambient vector lattice. -/
 instance instSupCoe : Max Y where
-  max x y := ⟨x ⊔ y, Y.sup_mem x.2 y.2⟩
+  max x y := ⟨x ⊔ y, Y.sup_mem x.property y.property⟩
 
 /-- A vector sublattice inherits infimum from its ambient vector lattice. -/
 instance instInfCoe : Min Y where
-  min x y := ⟨x ⊓ y, Y.inf_mem x.2 y.2⟩
+  min x y := ⟨x ⊓ y, Y.inf_mem x.property y.property⟩
 
 /-- Suprema in a vector sublattice are computed in the ambient vector lattice. -/
 @[simp, norm_cast]
@@ -158,6 +158,18 @@ theorem inclusion_apply {Y Z : VectorSublattice X} (h : Y ≤ Z) (y : Y) :
 theorem inclusion_injective {Y Z : VectorSublattice X} (h : Y ≤ Z) :
     Function.Injective (inclusion h) :=
   Set.inclusion_injective h
+
+/-- When a lattice homomorphism's range contains a set, it contains the generated sublattice. -/
+theorem generated_subset_range {Y : Type*} [AddCommGroup Y] [Lattice Y]
+    [IsOrderedAddMonoid Y] [VectorLattice Y] {s : Set X}
+    (T : VecLatHom Y X) (h : s ⊆ Set.range T) :
+    (generated s : Set X) ⊆ Set.range T := by
+  let range : VectorSublattice X :=
+    { toSubmodule := T.toLinearMap.range
+      sup_mem' := by
+        rintro _ _ ⟨u, rfl⟩ ⟨v, rfl⟩
+        exact ⟨u ⊔ v, T.map_sup' u v⟩ }
+  exact generated_le (Y := range) h
 
 end VectorSublattice
 

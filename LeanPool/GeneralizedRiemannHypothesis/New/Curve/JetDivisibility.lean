@@ -39,7 +39,7 @@ lemma exists_null_coupling_frames {p : ℕ} [Fact p.Prime] {Φ n} [Fintype Φ] [
   Matrix (Fin h) (Fin h) _, ‖θ‖ ^ ∑ e ∈ S, ∑ σ, couplingCount p κ N
   ev σ (pr e σ) e ≤ ∏ j : Σ _, Fin N, ‖(M j.1 j.2).det‖ ^ κ j.1 j.2 ∧ ∀ {R} [CommRing R] [CharP R p]
   (g : _ →+* R), g θ = 0 → ∀ (j : S) σ {h} i {h'} i', ¬(h = 1 ∧ (σ ∈ ev ∨ h' = 1 ∧ pr j σ ∈ ev)) → g
-  (∑ a, (M σ h i ⬝ᵥ (Y σ a ·)) ^ p ^ j.1 * M (pr j σ) h' i' ⬝ᵥ (Y (pr j σ) a ·)) = 0 := by
+  (∑ a, (M σ h i ⬝ᵥ (Y σ a ·)) ^ p ^ j.val * M (pr j σ) h' i' ⬝ᵥ (Y (pr j σ) a ·)) = 0 := by
   delta couplingCount; extract_lets t r D
   choose ρ hρ using (@IsAIC.exists_pow_eq (valRingCp p) _ (.of_isIntegrallyClosedIn ℂ_[p]) <| p ^ ·)
   let A h e σ b s := (h = 1 → cond b σ (pr e σ) ∉ ev ∧ s = b) ∧ (ite (s ∧ h ≠ 1)
@@ -59,7 +59,7 @@ lemma exists_null_coupling_frames {p : ℕ} [Fact p.Prime] {Φ n} [Fintype Φ] [
     split_ifs <;> simp [*, A, ite_and, Fintype.sum_sigma] <;> simp +zetaDelta [sum_range,
       sum_div, ← sum_add_distrib] <;> grind [Nat.cast_eq_one]
   · have D h b i o (_ : A h j σ b o.isSome) :=
-      congr(g ($(hA (cond b σ (pr j σ)) h i) (j, σ, b, o) ^ p ^ ite b j.1 0)).symm
+      congr(g ($(hA (cond b σ (pr j σ)) h i) (j, σ, b, o) ^ p ^ ite b j.val 0)).symm
     simp only [↓Option.forall, Option.isSome_none, cond_eq_ite, ite_mul, sum_ite_irrel,
       diagonal_one',
       Finset.sum_apply, Pi.smul_apply, Option.elim_none, smul_eq_mul, mul_ite, @mul_sum n,
@@ -101,19 +101,19 @@ private lemma schurJet_substitution {p : ℕ} [Fact p.Prime] {Φ n n' : Type}
       fun (τ, b, a) o ↦
       ite (o.2 = (τ, b)) (p ^ g τ o.1.1 b * M τ _ o.1.2 ⬝ᵥ (y ⟨⟨τ, a⟩, ·⟩)) 0
     (∏ τ, ∏ h : Fin N, ∏ j, (valRingCp p).subtype (M τ h)ᵀ.det *
-      ∏ b, ϖ * p ^ g τ h ((i' τ).1 h j b)) •
+      ∏ b, ϖ * p ^ g τ h ((i' τ).val h j b)) •
         eval (C ∘ algebraMap ↥(valuation (K := ℂ_[p])).valuationSubring (ℂ_[p]) ∘ y)
           (rowSubst (fun τ ↦ of fun b a ↦ X (τ, b, a))
             (nablaBasis (MvPolynomial (Φ × n' × n) ℂ_[p]) (fun _ ↦ n') κ i')) =
     linSubst (of (ϖ * z · ·)) (∏ τ, ∏ h : Fin N, ∏ j, (of fun b i ↦
-      X (⟨h, i⟩, τ, (i' τ).1 h j b)).det) := by
+      X (⟨h, i⟩, τ, (i' τ).val h j b)).det) := by
   intro N z
   simp only [nablaBasis, tableauPoly, minor, map_prod, AlgHom.map_det, RingHom.map_det, N,
     smul_eq_C_mul, ← prod_mul_distrib, map_mul, mul_rotate (det _), ← det_mul_column, ← det_mul]
   congr!
   ext
   simp [z, linSubst, sum_prod_type, smul_eq_C_mul, mul_sum, rowSubst, sum_mul, entrywise,
-    @sum_comm n, apply_ite, mul_assoc, mul_comm (X _), mul_left_comm (C (M ..).1)]
+    @sum_comm n, apply_ite, mul_assoc, mul_comm (X _), mul_left_comm (C (M ..).val)]
 
 /-- Divisibility of Schur jets. Let κ fit, with B boxes, |ϖ| = p^{−ρ}, |θ| = p^ω, and let the
 charges g be nonzero at one end of each coupling exempted by the even places ev. If
@@ -124,9 +124,10 @@ its row.
 Divisibility of matrix jets at non-split primes. -/
 lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype n] [Fintype n']
     {κ} (hκ : FitsRanks n n' κ) {pr S ρ ω ϖ θ Θ ev} (hϖ : ‖ϖ‖ = p ^ (-ρ))
-    (hπ : ‖(θ : valRingCp p).1‖ = p ^ ω) (g : Φ → ℕ → _ → ℕ) (hg : ∀ e ∈ S, ∀ σ h b,
+    (hπ : ‖(θ : valRingCp p).val‖ = p ^ ω) (g : Φ → ℕ → _ → ℕ) (hg : ∀ e ∈ S, ∀ σ h b,
     σ ∈ ev ∨ h = 1 ∧ pr e σ ∈ ev → g σ 1 b ≠ 0 ∨ g (pr e σ) h b ≠ 0) {i'} {i : WeylIndex n κ} :
-  let N := card n'; let B := boxes κ N; let m := ∑ τ, ∑ h : Fin N, ∑ j, ∑ b, g τ h ((i' τ).1 h j b)
+  let N := card n'; let B := boxes κ N
+      let m := ∑ τ, ∑ h : Fin N, ∑ j, ∑ b, g τ h ((i' τ).val h j b)
       IsIntegralOnNullCone pr S ϖ θ B Θ → ‖schurJet κ Θ i' i‖ ≤ p ^ (m - ((1 / (p - 1) - ρ) * B + ω
         * ∑ e ∈ S, ∑ σ, couplingCount p κ N ev σ (pr e σ) e - card Φ * N ^ 3 * (p.log B + 1))) := by
   intro N B m hV; let L := ((jet _).flip Θ).toAddMonoidHom
@@ -145,7 +146,7 @@ lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype 
       flip id (hA (φ.comp _) h0 ⟨j, hj⟩ o.2.1 o.1.2 q.1.2) (by simp [apply_ite, CharP.cast_eq_zero,
       z, NeZero.ne, zero_pow_eq, sum_prod_type, Prod.ext_iff, ↓mul_comm (_ ^ _)]; grind +splitImp)
   have hc : _ * (‖ϖ‖ ^ B * (↑p)⁻¹ ^ m) ≤ ‖∏ τ, ∏ h : Fin N, ∏ j, (valRingCp p).subtype
-    (M τ h)ᵀ.det * ∏ b, ϖ * p ^ g τ h ((i' τ).1 h j b)‖ := (mul_le_mul_of_nonneg_right hM
+    (M τ h)ᵀ.det * ∏ b, ϖ * p ^ g τ h ((i' τ).val h j b)‖ := (mul_le_mul_of_nonneg_right hM
     (by positivity)).trans (by simp [B, m, Fintype.prod_sigma, norm_p_eq_inv, ← pow_mul])
   erw [(by simp [eval, eval₂, Finsupp.sum_mapRange_index, L, map_finsuppSum, C_eq_smul_one,
     mul_comm] : ∀ y f, eval y (AddMonoidAlgebra.map L f) = L (eval (C ∘ y) f)),
@@ -173,7 +174,7 @@ lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype 
     AddSubgroupClass.coe_norm, inv_pow, one_div, ge_iff_le,
     norm_natCast_eq_inv_pow_padicValNat (Nat.factorial_ne_zero _)]
   grw +useKAbstract [coefficientBound, card_le_univ, card_prod, Fintype.card_sigma,
-    sum_le_card_nsmul _ _ N (fun a _ ↦ by simpa only [Fintype.card_fin] using a.2.le)]
+    sum_le_card_nsmul _ _ N (fun a _ ↦ by simpa only [Fintype.card_fin] using a.isLt.le)]
   have basePositive : (0 : ℝ) < p := by exact_mod_cast this.pos
   have baseOne : (1 : ℝ) ≤ p := by exact_mod_cast this.le
   have count : (#(univ : Finset (Fin N)) • N * Fintype.card (Φ × n') : ℕ) = card Φ * N ^ 3 := by

@@ -25,14 +25,14 @@ local notation "𝓤" => C(Set.Icc (0 : ℝ) 1, ℝ)
 /-- A free bridge of a positive duration, parametrized by the unit interval.
 Source: KM-OUTLINE-INT, §2, upper dyadic approximation in Rise. -/
 noncomputable def unitBridgeSample (L : {l : ℝ // 0 < l}) (x y : ℝ) (w : 𝓦) : 𝓤 :=
-  ⟨fun u => w (NNReal.mk (L.1 * u.1) (mul_nonneg L.2.le u.2.1)) -
-      u.1 * w (NNReal.mk L.1 L.2.le) + x + u.1 * (y - x), by
+  ⟨fun u => w (NNReal.mk (L.val * u.val) (mul_nonneg L.property.le u.property.1)) -
+      u.val * w (NNReal.mk L.val L.property.le) + x + u.val * (y - x), by
     have ht : Continuous (fun u : Set.Icc (0 : ℝ) 1 =>
-        NNReal.mk (L.1 * u.1) (mul_nonneg L.2.le u.2.1)) :=
-      (continuous_const.mul continuous_subtype_val).subtype_mk _
+        NNReal.mk (L.val * u.val) (mul_nonneg L.property.le u.property.1)) :=
+      (continuous_const.mul continuous_subtypeVal).nnRealMk _
     exact (((w.continuous.comp ht).sub
-      (continuous_subtype_val.mul continuous_const)).add continuous_const).add
-        (continuous_subtype_val.mul continuous_const)⟩
+      (continuous_subtypeVal.mul continuous_const)).add continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)⟩
 
 /-- Unit-interval bridge sampling is jointly continuous in the positive
 duration, endpoints and reference path.
@@ -42,29 +42,29 @@ theorem continuous_unitBridgeSample :
       unitBridgeSample q.1.1 q.1.2.1 q.1.2.2 q.2) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : (({l : ℝ // 0 < l} × (ℝ × ℝ)) × 𝓦) × Set.Icc (0 : ℝ) 1 =>
-    q.1.2 (NNReal.mk (q.1.1.1.1 * q.2.1) (mul_nonneg q.1.1.1.2.le q.2.2.1)) -
-      q.2.1 * q.1.2 (NNReal.mk q.1.1.1.1 q.1.1.1.2.le) +
-        q.1.1.2.1 + q.2.1 * (q.1.1.2.2 - q.1.1.2.1))
+    q.1.2 (NNReal.mk (q.1.1.1.val * q.2.val) (mul_nonneg q.1.1.1.property.le q.2.property.1)) -
+      q.2.val * q.1.2 (NNReal.mk q.1.1.1.val q.1.1.1.property.le) +
+        q.1.1.2.1 + q.2.val * (q.1.1.2.2 - q.1.1.2.1))
   have ht : Continuous (fun q : (({l : ℝ // 0 < l} × (ℝ × ℝ)) × 𝓦) × Set.Icc (0 : ℝ) 1 =>
-      NNReal.mk (q.1.1.1.1 * q.2.1) (mul_nonneg q.1.1.1.2.le q.2.2.1)) := by
-    apply Continuous.subtype_mk
+      NNReal.mk (q.1.1.1.val * q.2.val) (mul_nonneg q.1.1.1.property.le q.2.property.1)) := by
+    apply Continuous.nnRealMk
     fun_prop
   have hL : Continuous (fun q : (({l : ℝ // 0 < l} × (ℝ × ℝ)) × 𝓦) × Set.Icc (0 : ℝ) 1 =>
-      NNReal.mk q.1.1.1.1 q.1.1.1.2.le) := by
-    apply Continuous.subtype_mk
+      NNReal.mk q.1.1.1.val q.1.1.1.property.le) := by
+    apply Continuous.nnRealMk
     fun_prop
   exact (((Continuous.eval continuous_fst.snd ht).sub
-    (continuous_snd.subtype_val.mul (Continuous.eval continuous_fst.snd hL))).add
+    (continuous_snd.subtypeVal.mul (Continuous.eval continuous_fst.snd hL))).add
       continuous_fst.fst.snd.fst).add
-        (continuous_snd.subtype_val.mul
+        (continuous_snd.subtypeVal.mul
           (continuous_fst.fst.snd.snd.sub continuous_fst.fst.snd.fst))
 
 /-- The increasing affine parametrization of a nondegenerate interval.
 Source: KM-OUTLINE-INT, §2, upper dyadic approximation in Rise. -/
 def bridgeUnitTime {a b : ℝ} (h : a < b) : C(Set.Icc (0 : ℝ) 1, Set.Icc a b) :=
-  ⟨fun u => ⟨a + (b - a) * u.1,
-      le_add_of_nonneg_right (mul_nonneg (sub_pos.mpr h).le u.2.1), by
-        have hu := mul_le_mul_of_nonneg_left u.2.2 (sub_pos.mpr h).le
+  ⟨fun u => ⟨a + (b - a) * u.val,
+      le_add_of_nonneg_right (mul_nonneg (sub_pos.mpr h).le u.property.1), by
+        have hu := mul_le_mul_of_nonneg_left u.property.2 (sub_pos.mpr h).le
         linarith only [hu]⟩, by fun_prop⟩
 
 /-- Parametrize a bridge interval by the unit interval.
@@ -89,19 +89,19 @@ theorem bridgeTimeChange_brownianBridgePath {a b : ℝ} (h : a < b)
     bridgeTimeChange h (brownianBridgePath h x y w) =
       unitBridgeSample ⟨b - a, sub_pos.mpr h⟩ x y w := by
   ext u
-  have hlower : a ≤ a + (b - a) * u.1 :=
-    le_add_of_nonneg_right (mul_nonneg (sub_pos.mpr h).le u.2.1)
-  have ht : (⟨a + (b - a) * u.1 - a, sub_nonneg.mpr hlower⟩ : ℝ≥0) =
-      NNReal.mk ((b - a) * u.1) (mul_nonneg (sub_pos.mpr h).le u.2.1) := by
-    apply Subtype.ext
-    change a + (b - a) * u.1 - a = (b - a) * u.1
+  have hlower : a ≤ a + (b - a) * u.val :=
+    le_add_of_nonneg_right (mul_nonneg (sub_pos.mpr h).le u.property.1)
+  have ht : (⟨a + (b - a) * u.val - a, sub_nonneg.mpr hlower⟩ : ℝ≥0) =
+      NNReal.mk ((b - a) * u.val) (mul_nonneg (sub_pos.mpr h).le u.property.1) := by
+    apply NNReal.eq
+    change a + (b - a) * u.val - a = (b - a) * u.val
     ring
-  have hratio : (a + (b - a) * u.1 - a) / (b - a) = u.1 := by
+  have hratio : (a + (b - a) * u.val - a) / (b - a) = u.val := by
     field_simp [(sub_pos.mpr h).ne']
     ring
-  change w ⟨a + (b - a) * u.1 - a, sub_nonneg.mpr hlower⟩ -
-      (a + (b - a) * u.1 - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
-        x + (a + (b - a) * u.1 - a) / (b - a) * (y - x) = _
+  change w ⟨a + (b - a) * u.val - a, sub_nonneg.mpr hlower⟩ -
+      (a + (b - a) * u.val - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
+        x + (a + (b - a) * u.val - a) / (b - a) * (y - x) = _
   rw [ht, hratio]
   rfl
 

@@ -16,6 +16,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.Tactic.NormNum.RealSqrt -- shake: keep
 
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-! # Quantum parallel repetition, part 01 -/
 
@@ -357,8 +358,7 @@ theorem quadraticExpectation_sub_le
   have h_expand :
       ⟪z, W z⟫_ℂ - ⟪w, W w⟫_ℂ =
         ⟪z - w, W z⟫_ℂ + ⟪w, W (z - w)⟫_ℂ := by
-    simp only [CStarModule.inner_sub_left, map_sub W, CStarModule.inner_sub_right,
-      sub_add_sub_cancel]
+    simp only [inner_sub_left, map_sub W, inner_sub_right, sub_add_sub_cancel]
   have hz := norm_le_of_operator_contraction W hW z
   have hdiff := norm_le_of_operator_contraction W hW (z - w)
   unfold quadraticExpectation
@@ -1151,6 +1151,13 @@ def strategyEventLaw (G : Game X Y A B) (S : Strategy G) :
             rw [S.outcomeProbability_normalized x y]
       _ = 1 := by
             simpa only [mul_one] using G.weight_normalized
+
+theorem strategyEventLaw_weight (G : Game X Y A B) (S : Strategy G)
+    (ω : StrategyOutcome X Y A B) :
+    (strategyEventLaw G S).weight ω =
+      G.questionWeight ω.1 ω.2.1 *
+        S.outcomeProbability ω.1 ω.2.1 ω.2.2.1 ω.2.2.2 :=
+  rfl
 
 private def strategyWinEvent (G : Game X Y A B) :
     Finset (StrategyOutcome X Y A B) :=
@@ -2769,6 +2776,13 @@ def fullHistoryRemaining (n : ℕ)
     (D L : Finset (Fin n)) : Finset (Fin n) :=
   (Finset.univ \ D) \ L
 
+theorem mem_fullHistoryRemaining
+    {n : ℕ} {D L : Finset (Fin n)} {i : Fin n}
+    (hiD : i ∉ D) (hiL : i ∉ L) :
+    i ∈ fullHistoryRemaining n D L := by
+  simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
+    and_self, hiL]
+
 /-- A partial transcript split into conditioned, revealed, and remaining coordinates. -/
 @[ext (iff := false)] structure FullSubsetHistory
     (X Y : Type*)
@@ -2794,9 +2808,7 @@ def fullHistoryAliceQuestion
     Fin n → X := fun i =>
   if hiD : i ∈ D then h.aliceConditioned ⟨i, hiD⟩
   else if hiL : i ∈ L then h.aliceRevealed ⟨i, hiL⟩
-  else hidden ⟨i, by
-    simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
-      and_self, hiL]⟩
+  else hidden ⟨i, mem_fullHistoryRemaining hiD hiL⟩
 
 /-- The full history bob question construction used in the quantum parallel-repetition argument. -/
 def fullHistoryBobQuestion
@@ -2807,9 +2819,7 @@ def fullHistoryBobQuestion
     Fin n → Y := fun i =>
   if hiD : i ∈ D then h.bobConditioned ⟨i, hiD⟩
   else if hiL : i ∈ L then hidden ⟨i, hiL⟩
-  else h.bobRemaining ⟨i, by
-    simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
-      and_self, hiL]⟩
+  else h.bobRemaining ⟨i, mem_fullHistoryRemaining hiD hiL⟩
 
 private def fullHistoryQuestionEquiv
     {X Y : Type*}
@@ -7088,7 +7098,6 @@ theorem exists_proofSchmidtDecomposition
     ((EuclideanSpace.basisFun (Fin d) ℂ) a)).ofLp b) = _ at hcoord
   rw [Matrix.ofLp_toLpLin] at hcoord
   rw [EuclideanSpace.basisFun_apply, PiLp.ofLp_single] at hcoord
-  rw [Matrix.toLin'_apply] at hcoord
   rw [Matrix.mulVec_single_one, Matrix.col_apply] at hcoord
   simpa [C, EuclideanSpace.basisFun_apply,
     EuclideanSpace.inner_single_right,

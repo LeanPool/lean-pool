@@ -58,7 +58,7 @@ theorem partDatumL2_ae {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V) {f :
     ⇑(partDatumL2 hV hf hfD) =ᵐ[volumeMeasureOn V] f := by
   have hcoe : ⇑(partDatumL2 hV hf hfD) =ᵐ[volumeMeasureOn V]
       domainExtension (f ∘ Subtype.val) :=
-    boundedMeasurableToScalarL2_coeFn hV (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+    boundedMeasurableToScalarL2_coeFn hV (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
   filter_upwards [hcoe, ae_restrict_mem hV.isOpen.measurableSet] with x hx hxmem
   rw [hx, domainExtension_of_mem hxmem]
   rfl

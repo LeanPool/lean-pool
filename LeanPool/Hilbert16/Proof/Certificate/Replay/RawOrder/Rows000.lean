@@ -17,28 +17,36 @@ public import Mathlib.Tactic.FinCases
 
 namespace Hilbert16.Certificate
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Raw endpoint bounds for one consecutive block of the witness table. -/
 public theorem valid_brackets_000 : CheckedSpan RawBracketValid 0 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawBracketValid <;> decide +kernel
+  fin_cases index <;> unfold RawBracketValid
+  all_goals
+    as_aux_lemma => exact rawBracketValid_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Raw endpoint bounds for one consecutive block of the witness table. -/
 public theorem valid_brackets_008 : CheckedSpan RawBracketValid 8 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawBracketValid <;> decide +kernel
+  fin_cases index <;> unfold RawBracketValid
+  all_goals
+    as_aux_lemma => exact rawBracketValid_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Raw endpoint bounds for one consecutive block of the witness table. -/
 public theorem valid_brackets_016 : CheckedSpan RawBracketValid 16 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawBracketValid <;> decide +kernel
+  fin_cases index <;> unfold RawBracketValid
+  all_goals
+    as_aux_lemma => exact rawBracketValid_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Raw endpoint bounds for one consecutive block of the witness table. -/
 public theorem valid_brackets_024 : CheckedSpan RawBracketValid 24 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawBracketValid <;> decide +kernel
+  fin_cases index <;> unfold RawBracketValid
+  all_goals
+    as_aux_lemma => exact rawBracketValid_at _
 
 end Hilbert16.Certificate

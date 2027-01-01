@@ -213,7 +213,7 @@ theorem integrable_psi (hPF : IsIIDWeights P F) (π : RoadPair P g n) (L : ℕ) 
     obtain ⟨-, c1⟩ := BlockWalkIntegrableAux.node_clocks π L φ _ x hv
     have h1 := abs_le.mp c1
     have hI : ⌊(copyWalk π (wall g n φ (selectedEnd π L φ m x)) (completionWorld π L .primary
-      x)).1.2
+      x)).val.2
         (wT : ℝ)⌋ ∈ IT (selectedEnd π L φ m x) := by
       refine Finset.mem_Icc.mpr ⟨Int.floor_mono ?_, Int.floor_mono ?_⟩
       · linarith only [h1.1, hr6]

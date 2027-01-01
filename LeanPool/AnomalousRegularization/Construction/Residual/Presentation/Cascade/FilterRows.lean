@@ -96,7 +96,8 @@ abbrev diagonalLetter (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) →
     (fSeqStart F) (fSeqEnd F) Lsc (ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m))
 
 /-- The explicit positive-grade letter of the reconstruction window. -/
-abbrev positiveGradeLetter (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)) :=
+abbrev positiveGradeLetter (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps)
+  (fun v => hr v.val.root)) :=
   ceLetter (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k))
     (ocEll D.q D.Λ F.m (D.κ F.m) ^ 2) (fRho F)
@@ -115,7 +116,7 @@ structure PulseModel (kc : ℕ) (p : PulseInput F law kc) where
   /-- The transfer constant in the actual mean representation. -/
   C₁ : ℝ
   /-- The pulse mean coefficients indexed by depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)
   /-- The scalar reading of the diagonal cell means indexed by derivative words. -/
   Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ
   pulse : ∀ k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F),
@@ -175,8 +176,10 @@ theorem pulseModel_of_input
     simp only [fNc]
     omega
   obtain ⟨C₂, hC₂, hletters⟩ := exists_pulseLetters F.N p.K p.L p.L Dm F.depth p.CG p.Cw p.Cj
+  have : Nonempty (ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)) :=
+    ⟨fun _ _ _ _ _ _ _ _ _ => 0⟩
   choose! Lb hLb using fun k (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F)) =>
-    hletters (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+    hletters (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
       (fLiftData F k) (F.G.mass law) (fSeqStart F k) (fSeqEnd F k)
       (ocEpsilon D.q D.Λ F.m) (D.κ F.m) (D.κ (F.m - 1)) (fRho F)
       (ocEpsilon D.q D.Λ (F.m - 1)) (ocEll D.q D.Λ F.m (D.κ F.m))
@@ -196,7 +199,7 @@ theorem pulseModel_of_input
   have hreg : (((fNc F kc : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ (((p.K + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by
     exact_mod_cast p.order
   obtain ⟨Lsc, -, hscC, hread, hAM⟩ := hmeans (ι := CompIn F.G.comps)
-    (h := fun v => hr v.1.root)
+    (h := fun v => hr v.val.root)
     (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k)) F.tp (F.tp + fTobs F)
     (ocEll D.q D.Λ F.m (D.κ F.m) ^ 2) (fRho F)
@@ -317,11 +320,11 @@ theorem positive_mean_budget (kc : ℕ) (p : PulseInput F law kc)
       ((∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (ocEpsilon D.q D.Λ (F.m - 1)) (fNc F kc)
           F.tp (F.tp + fTobs F) ((positiveGradeLetter F m.Lb r v u d)) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) ((positiveGradeLetter F m.Lb
           r v u d)) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (C *
         (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj F.G.actualFamily) (physicalEdge F
@@ -374,7 +377,7 @@ theorem diagonal_mean_budget (kc : ℕ) (p : PulseInput F law kc)
     (hfamily : ∃ T, FrameReconFamilyBody F 0 T reconCpart) :
     ∃ C : ℝ, ∑ d : Finset.Icc 2 (F.N + Dm),
       coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (diagonalLetter F m.Lsc d) *
-        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹ ≤ ENNReal.ofReal C := by
+        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹ ≤ ENNReal.ofReal C := by
   classical
   have hΛ1 : 1 ≤ D.Λ := by omega
   have hℓ : 0 < ocEll D.q D.Λ F.m (D.κ F.m) :=
@@ -432,7 +435,7 @@ theorem diagonal_mean_budget (kc : ℕ) (p : PulseInput F law kc)
         (hi.trans p.order) s hs Y
       simp only [pow_zero, Matrix.one_apply_eq, mul_one, Nat.sub_self, zero_add] at hb
       have hraw := CycleComparison.Diagonal.norm_iteratedFDeriv_smul_add_const_le i
-        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (hr v.1.root)) B 0
+        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (hr v.val.root)) B 0
         (ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m)
           (ocEll D.q D.Λ F.m (D.κ F.m) ^ 2 * s) l (α 0)) g.B_pos.le
         (((m.pulse k hk).smooth 0 (Nat.zero_le _) 2 le_rfl g.D_ge 2 α l v v s hs).of_le (hreg i
@@ -575,7 +578,7 @@ def FilterFD (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (G' : GenStage
     (hadm : ∀ v u (γ : G'.fam.Γ v u), (G'.kernelOf P seedK freshK v u γ).IsAdmissible Γk L)
     (hwpos : ∀ v u (γ : G'.fam.Γ v u), 0 < (G'.kernelOf P seedK freshK v u γ).width)
     (hwq : ∀ v u (γ : G'.fam.Γ v u), (G'.kernelOf P seedK freshK v u γ).width ≤ q * ρ) :
-    FDData (CompIn G'.comps) (fun v => hr v.1.root) G'.fam.Γ where
+    FDData (CompIn G'.comps) (fun v => hr v.val.root) G'.fam.Γ where
   φ₀ := φ₀
   hφ := hφ
   hd := hd
@@ -595,7 +598,7 @@ def FilterFD (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (G' : GenStage
   q := q
   hq0 := hq0
   hq1 := hq1
-  B := fun i j α d => G'.physCoeff i j α d.1
+  B := fun i j α d => G'.physCoeff i j α d.val
   hB_meas := fun i j α d => (hreg i j α d).1
   hB_smooth := fun i j α d => (hreg i j α d).2.1
   hB_per := fun i j α d => (hreg i j α d).2.2.1
@@ -637,19 +640,19 @@ open scoped Classical in
 /-- **The root flux defect as a masked sum over all the identities of the successor**, on the zero
 extension of the representative. -/
 theorem rootFluxDefect_eq (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) :
     rootFluxDefect P seedK freshK φ₀ G G' aZ v' t x =
-      ∑ j : CompIn G'.comps, ∑ α : G'.fam.Γ v' j, if j.1 ∈ G.comps then
+      ∑ j : CompIn G'.comps, ∑ α : G'.fam.Γ v' j, if j.val ∈ G.comps then
         ∑ d : ↥(Finset.Icc 2 Dm),
-          G'.physCoeff v' j α d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          G'.physCoeff v' j α d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => extAZ G G' aZ j t y -
               (G'.kernelOf P seedK freshK v' j α).applyClassical φ₀ t (extAZ G G' aZ j t) y) x)
       else 0 := by
   unfold rootFluxDefect
   refine Finset.sum_congr rfl fun u _ => ?_
-  by_cases hu : u.1 ∈ G.comps
-  · have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.1, hu⟩ :=
+  by_cases hu : u.val ∈ G.comps
+  · have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.val, hu⟩ :=
       funext fun y => by simp only [extAZ, hu, ↓reduceDIte]
     simp only [hu, ↓reduceDIte, ↓reduceIte, he]
   · simp only [hu, ↓reduceDIte, ↓reduceIte, Finset.sum_const_zero]
@@ -660,7 +663,7 @@ theorem rootFlux_hasFluxBound' [∀ r, Nontrivial (hr r)] (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ : Integrable φ₀)
     (hd : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hnn : ∀ z, 0 ≤ φ₀ z) (hm : ∫ z, φ₀ z = 1)
     (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (t₀ t₁ ρ ν : ℝ) (hρ : 0 < ρ) (hν : 0 < ν) (ht01 : t₀ ≤ t₁) (k : ℕ) (hD : 2 ≤ Dm) (L : ℕ)
     (Γk : ℝ) (hΓk : 0 ≤ Γk) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (π : CompIn G'.comps → ℝ) (hπ : ∀ i, 0 < π i) (hreg : CoeffReg G' t₀ t₁ ρ k)
@@ -668,30 +671,30 @@ theorem rootFlux_hasFluxBound' [∀ r, Nontrivial (hr r)] (P : ProvParams)
     (hwpos : ∀ v u (γ : G'.fam.Γ v u), 0 < (G'.kernelOf P seedK freshK v u γ).width)
     (hwq : ∀ v u (γ : G'.fam.Γ v u), (G'.kernelOf P seedK freshK v u γ).width ≤ q * ρ)
     (θ : ℝ) (hθ : 0 ≤ θ)
-    (hS : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm t₀ t₁
+    (hS : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
       (fun _ => 1) (fun v u γ => (G'.kernelOf P seedK freshK v u γ).width)
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-      (filtCoeff G' (fun _ u _ => u.1 ∈ G.comps))))
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
+      (filtCoeff G' (fun _ u _ => u.val ∈ G.comps))))
     {K : ℕ} (hK : k + (Dm - 2) + L ≤ K)
-    (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.1.root))
+    (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root))
     (hcl : ∀ j, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (V j t) (extAZ G G' aZ j t) (K + 1))
     (hmeas : ∀ j, AEStronglyMeasurable (V j) (volume.restrict (Set.Icc t₀ t₁)))
-    (hint : Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root)
+    (hint : Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ π (fun j => (V j t).val)) (volume.restrict (Set.Icc t₀ t₁)))
     {E : ℝ} (hE : Real.sqrt (ν * ∫ s in Set.Icc t₀ t₁,
-      massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root) (K := fun _ => K) ρ π
+      massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root) (K := fun _ => K) ρ π
         (fun j => (V j s).val)) ≤ E) :
     HasFluxBound k (Set.Icc t₀ t₁) ν ρ π
       (fun v t x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x)
       (q ^ L * FilterMc φ₀ L k Dm Γk * θ * E) := by
   have h1 := fdFilt_hasFluxBound (FilterFD P seedK freshK G' φ₀ hφ hd hnn hm hs t₀ t₁ ρ hρ k
-    hD L Γk hΓk q hq0 hq1 hreg hadm hwpos hwq) (fun _ u _ => u.1 ∈ G.comps) ht01 π hπ ν hν
+    hD L Γk hΓk q hq0 hq1 hreg hadm hwpos hwq) (fun _ u _ => u.val ∈ G.comps) ht01 π hπ ν hν
     (fun _ => 1) (fun _ _ => one_pos) θ hθ hS hK V (extAZ G G' aZ) hcl hmeas hint hE
   rw [FilterFD_Mconst] at h1
   refine hasFluxBound_congr (fun v t x => ?_) h1
   rw [rootFluxDefect_eq P seedK freshK φ₀ G G' aZ v t x]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun α _ => ?_
-  by_cases hj : j.1 ∈ G.comps
+  by_cases hj : j.val ∈ G.comps
   · simp only [hj, ↓reduceIte]
     rfl
   · simp only [hj, ↓reduceIte]

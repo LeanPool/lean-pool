@@ -47,7 +47,7 @@ theorem infra_10_4_section (K : AbstractElementaryClass.{u})
       _ = Model.card D.M0 := by simp [Model.card]
       _ = D.lam0 := D.card_eq
   have hfin : #(F ∪ {x} : Set M.carrier) ≤ ℵ₀ :=
-    le_of_lt (Set.Finite.lt_aleph0 (hF.union (Set.finite_singleton x)))
+    le_of_lt (Set.Finite.mk_lt_aleph0 (hF.union (Set.finite_singleton x)))
   have hcovle : #covered ≤ D.lam0 := by
     refine (Cardinal.mk_union_le _ _).trans ?_
     exact Cardinal.add_le_of_le hinf hrange (hfin.trans hinf)

@@ -43,7 +43,7 @@ instance vnaWOTBall.instTopologicalSpace (M : VonNeumannAlgebra H) (R : ℝ) :
 neither used nor asserted. -/
 def vnaWOTBallElement {M : VonNeumannAlgebra H} {R : ℝ}
     (T : vnaWOTBall M R) : M.toStarSubalgebra :=
-  ⟨T.1.toCLM, T.2.1⟩
+  ⟨T.val.toCLM, T.property.1⟩
 
 /-- Literal finite original-H coefficient representation; n=0 includes zero. -/
 def IsFiniteVectorCoefficient (M : VonNeumannAlgebra H)
@@ -58,7 +58,7 @@ theorem continuous_vnaWOTBall_eval_of_finite_coefficients
     Continuous (fun T : vnaWOTBall M R => f (vnaWOTBallElement T)) := by
   obtain ⟨n, x, y, c, he⟩ := hf
   have heq : (fun T : vnaWOTBall M R => f (vnaWOTBallElement T)) =
-      fun T => ∑ i, c i * inner ℂ (x i) (T.1 (y i)) := by
+      fun T => ∑ i, c i * inner ℂ (x i) (T.val (y i)) := by
     funext T
     exact he (vnaWOTBallElement T)
   rw [heq]
@@ -66,7 +66,7 @@ theorem continuous_vnaWOTBall_eval_of_finite_coefficients
   intro i _
   apply continuous_const.mul
   exact (ContinuousLinearMapWOT.continuous_iff.mp
-    (continuous_subtype_val : Continuous (fun T : vnaWOTBall M R => T.1))) (y i) (x i)
+    (continuous_subtypeVal : Continuous (fun T : vnaWOTBall M R => T.val))) (y i) (x i)
 
 /-- Uniform control comes from the FULL continuous-dual norm. There is no
 operator-norm continuity assumption on the WOT ball itself. -/
@@ -86,7 +86,7 @@ theorem continuous_vnaWOTBall_eval_of_norm_approximation
       _ = ‖(f - g) (vnaWOTBallElement T)‖ := by
         rw [dist_eq_norm, sub_apply]
       _ ≤ ‖f - g‖ * ‖vnaWOTBallElement T‖ := (f - g).le_opNorm _
-      _ ≤ δ * R := mul_le_mul hfg.le T.2.2 (norm_nonneg _) hδ.le
+      _ ≤ δ * R := mul_le_mul hfg.le T.property.2 (norm_nonneg _) hδ.le
   have he := (Metric.continuous_iff'.mp hg) T₀ (ε / 2) (half_pos hε)
   filter_upwards [he] with T hT
   have h1 := hb T

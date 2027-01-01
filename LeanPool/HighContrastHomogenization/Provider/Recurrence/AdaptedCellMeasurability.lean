@@ -59,7 +59,7 @@ theorem isSymmetricBlockMat_annealedBlock (P : Measure (CoeffSpace d))
   intro α β
   rw [blockMatEntry_annealedBlock, blockMatEntry_annealedBlock]
   exact integral_congr_ae (Filter.Eventually.of_forall fun a =>
-    isSymmetricBlockMat_coarseBlockMatrix U (⇑a.1) α β)
+    isSymmetricBlockMat_coarseBlockMatrix U (⇑a.val) α β)
 
 /-- **The adapted mean `E_r^q` is symmetric**, with no hypothesis. -/
 theorem isSymmetricBlockMat_adaptedMean (P : Measure (CoeffSpace d)) (q : Mat d)

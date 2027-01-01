@@ -11,6 +11,7 @@ public import LeanPool.ABCConjecture.Count.Pull
 import LeanPool.ABCConjecture.Witt.WeightsCoeffL
 import LeanPool.BealConjecture.ABC.Witt.Basic
 import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.Algebra.CharP.Algebra
 
 /-!
 # A coefficient-extraction transform

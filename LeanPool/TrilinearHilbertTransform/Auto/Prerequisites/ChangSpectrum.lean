@@ -12,9 +12,11 @@ Mathlib interfaces have been updated; original authorship is retained above. -/
 public import Mathlib.Algebra.Order.Star.Rat
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Combinatorics.Additive.Randomisation
 public import Mathlib.Combinatorics.Pigeonhole
 public import Mathlib.RingTheory.Etale.Weakly

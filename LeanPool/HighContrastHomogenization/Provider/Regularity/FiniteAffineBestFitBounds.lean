@@ -129,48 +129,28 @@ theorem exists_scalarIdentityFiniteAffineBestFitInductionConstants
     (d : ℕ) [NeZero d] (s : ℝ) (hs : 0 < s) (hs_lt : s < 1 / 2) :
     ∃ C c : ℝ, 1 ≤ C ∧ c ∈ Set.Ioc (0 : ℝ) ((2 * C)⁻¹) ∧
       ∀ (a : Book.Ch02.TriadicCoeffFamily d) (delta : ℝ) (n m : ℤ),
-        n < m → delta ∈ Set.Ioc (0 : ℝ) c →
-          ScalarIdentityGoodMaxOnInterval a s delta n m →
+        n < m → delta ∈ Set.Ioc (0 : ℝ) c → ScalarIdentityGoodMaxOnInterval a s delta n m →
           ∀ (k : ℤ) (hk : k ∈ Finset.Icc n m) (b : Vec d),
-            finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤
-                C * delta * euclideanNorm
-                  (finiteAffineBestFitSlope a k m
-                    (Finset.mem_Icc.mp hk).2 b) ∧
-              (∀ hkm : k < m,
-                euclideanNorm
-                    (finiteAffineBestFitSlope a (k + 1) m (by omega) b -
-                      finiteAffineBestFitSlope a k m
-                        (Finset.mem_Icc.mp hk).2 b) ≤
-                  C * delta * euclideanNorm
-                    (finiteAffineBestFitSlope a k m
+            finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤ C * delta * euclideanNorm
+                  (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ∧
+              (∀ hkm : k < m, euclideanNorm (finiteAffineBestFitSlope a (k + 1) m (by omega) b -
+                      finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ≤
+                  C * delta * euclideanNorm (finiteAffineBestFitSlope a k m
                       (Finset.mem_Icc.mp hk).2 b)) ∧
-              (∀ (j : ℤ) (hj : j ∈ Finset.Icc n m), j ≤ k →
-                (1 - C * delta) ^ Int.toNat (k - j) *
-                    euclideanNorm
-                      (finiteAffineBestFitSlope a j m
-                        (Finset.mem_Icc.mp hj).2 b) ≤
-                  euclideanNorm
-                    (finiteAffineBestFitSlope a k m
-                      (Finset.mem_Icc.mp hk).2 b) ∧
-                euclideanNorm
-                    (finiteAffineBestFitSlope a k m
-                      (Finset.mem_Icc.mp hk).2 b) ≤
-                  (1 + C * delta) ^ Int.toNat (k - j) *
-                    euclideanNorm
-                      (finiteAffineBestFitSlope a j m
-                        (Finset.mem_Icc.mp hj).2 b)) ∧
-              (k = m →
-                euclideanNorm
-                    (finiteAffineBestFitSlope a m m (le_refl m) b - b) ≤
+              (∀ (j : ℤ) (hj : j ∈ Finset.Icc n m), j ≤ k → (1 - C * delta) ^ Int.toNat (k - j) *
+                    euclideanNorm (finiteAffineBestFitSlope a j m (Finset.mem_Icc.mp hj).2 b) ≤
+                  euclideanNorm (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ∧
+                euclideanNorm (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ≤
+                  (1 + C * delta) ^ Int.toNat (k - j) * euclideanNorm
+                      (finiteAffineBestFitSlope a j m (Finset.mem_Icc.mp hj).2 b)) ∧
+              (k = m → euclideanNorm (finiteAffineBestFitSlope a m m (le_refl m) b - b) ≤
                   C * delta * euclideanNorm b) := by
   obtain ⟨C₀, c₀, hC₀, hc₀, herror⟩ :=
     exists_scalarIdentityFiniteAffineBestFitErrorInductionConstants d s hs hs_lt
   obtain ⟨Ca, hCa, hadj⟩ := exists_finiteAffineBestFitAdjacentSlopeConstant d
-  obtain ⟨Ct, hCt, hterminal⟩ :=
-    exists_finiteAffineBestFitTerminalSlopeConstant d s hs hs_lt
+  obtain ⟨Ct, hCt, hterminal⟩ := exists_finiteAffineBestFitTerminalSlopeConstant d s hs hs_lt
   let C : ℝ := 1 + C₀ + 2 * Ca * C₀ + Ct
-  let c : ℝ := min (1 / 2 : ℝ)
-    (min c₀ (min ((2 * C)⁻¹) ((4 * Ca * C₀)⁻¹)))
+  let c : ℝ := min (1 / 2 : ℝ) (min c₀ (min ((2 * C)⁻¹) ((4 * Ca * C₀)⁻¹)))
   have hC : 1 ≤ C := by
     dsimp [C]
     have hCaC : 0 ≤ 2 * Ca * C₀ := by positivity
@@ -183,8 +163,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitInductionConstants
       (inv_pos.mpr (mul_pos (by norm_num) hCpos)) (inv_pos.mpr hcapos)))
   have hcC : c ≤ (2 * C)⁻¹ := by
     dsimp [c]
-    exact (min_le_right _ _).trans
-      ((min_le_right _ _).trans (min_le_left _ _))
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hC₀C : C₀ ≤ C := by
     dsimp [C]
     have hnonneg : 0 ≤ 2 * Ca * C₀ := by positivity
@@ -204,27 +183,22 @@ theorem exists_scalarIdentityFiniteAffineBestFitInductionConstants
   have hdelta_one : delta ≤ 1 := by
     exact hdelta.2.trans ((min_le_left _ _).trans (by norm_num))
   have hxsmall : Ca * C₀ * delta ≤ 1 / 4 := by
-    have hd : delta ≤ (4 * Ca * C₀)⁻¹ :=
-      hdelta.2.trans ((min_le_right _ _).trans
+    have hd : delta ≤ (4 * Ca * C₀)⁻¹ := hdelta.2.trans ((min_le_right _ _).trans
         ((min_le_right _ _).trans (min_le_right _ _)))
     simpa only [mul_assoc, inv_eq_one_div] using product_le_inverse_of_inverse_cap
       (mul_pos hCa (lt_of_lt_of_le zero_lt_one hC₀)) (by norm_num : (0 : ℝ) < 4)
       (by simpa only [mul_assoc] using hd)
   have hCdelta : C * delta ≤ 1 / 2 := by
-    have hd : delta ≤ (2 * C)⁻¹ :=
-      hdelta.2.trans ((min_le_right _ _).trans
+    have hd : delta ≤ (2 * C)⁻¹ := hdelta.2.trans ((min_le_right _ _).trans
         ((min_le_right _ _).trans (min_le_left _ _)))
     simpa only [inv_eq_one_div] using product_le_inverse_of_inverse_cap
       hCpos (by norm_num : (0 : ℝ) < 2) hd
   have hE₀ := herror a delta n m hnm hdelta₀ hgood k hk b
-  have hE : finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤
-      C * delta * euclideanNorm
+  have hE : finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤ C * delta * euclideanNorm
         (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) := by
-    exact hE₀.trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right hC₀C hdelta_nonneg)
+    exact hE₀.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC₀C hdelta_nonneg)
       (euclideanNorm_nonneg _))
-  have hadjacent : ∀ hkm : k < m,
-      euclideanNorm
+  have hadjacent : ∀ hkm : k < m, euclideanNorm
           (finiteAffineBestFitSlope a (k + 1) m (by omega) b -
             finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ≤
         C * delta * euclideanNorm
@@ -277,9 +251,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitInductionConstants
     let p : ℤ → ℝ := fun r ↦ if hr : r ∈ Finset.Icc n m then
       euclideanNorm
         (finiteAffineBestFitSlope a r m (Finset.mem_Icc.mp hr).2 b) else 0
-    have hlocal : ∀ r : ℤ, j ≤ r → r < k →
-        ∀ hrm : r ≤ m, ∀ hr1m : r + 1 ≤ m,
-          euclideanNorm
+    have hlocal : ∀ r : ℤ, j ≤ r → r < k → ∀ hrm : r ≤ m, ∀ hr1m : r + 1 ≤ m, euclideanNorm
             (finiteAffineBestFitSlope a (r + 1) m hr1m b -
               finiteAffineBestFitSlope a r m hrm b) ≤
           C * delta * euclideanNorm

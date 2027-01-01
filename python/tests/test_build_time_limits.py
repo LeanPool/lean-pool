@@ -1437,7 +1437,8 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
     workflow = yaml.safe_load(
         (root / ".github/workflows/lean_action_ci.yml").read_text()
     )
-    for name in ("build", "shard", "finalize", "rebase"):
+    for name in ("projects", "build", "shard", "finalize", "rebase"):
+        names_modules = name in {"projects", "shard"}
         steps = workflow["jobs"][name]["steps"]
         indices = [
             index
@@ -1447,9 +1448,9 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
         assert len(indices) == 1
         index = indices[0]
         script = steps[index]["run"]
-        # A shard also builds the linter plugin under the watchdog
-        # (test_linter_plugin_build.py).
-        watches = 2 if name == "shard" else 1
+        # A build of named modules also builds the linter plugin under the
+        # watchdog (test_linter_plugin_build.py).
+        watches = 2 if names_modules else 1
         for command, count in (("prepare", 1), ("watch", watches), ("check", 1)):
             assert script.count(f"lean_pool.build_time_limits {command}") == count
         assert script.index("build_time_limits prepare") < script.index(
@@ -1458,6 +1459,13 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
         assert script.index("build_time_limits watch") < script.index(
             "build_time_limits check"
         )
+        # The gate's receipts come first; other modules get a plain time. A time
+        # that cannot be kept only costs balance, so it fails no build.
+        assert script.count("lean_pool.build_times record") == 1
+        assert script.index("build_time_limits check") < script.index(
+            "build_times record"
+        )
+        assert '|| echo "::warning::' in script[script.index("build_times record") :]
         # ``prepare`` and ``check`` need the base; ``watch`` takes it when known.
         assert script.count('--base "$time_base"') == 2 + watches
         assert (
@@ -1471,11 +1479,13 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
         assert 'time_base=""' in script
         if name != "rebase":
             assert any("-m lean_pool.ci_pr_build" in s.get("run", "") for s in steps)
-        if name == "shard":
+        if names_modules:
+            # The plan lists a shard's modules, which may be part of a project.
             assert (
-                'git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/"'
-                in script
-            )
+                '"$RUNNER_TEMP/shard-modules/$SHARD.txt"'
+                if name == "shard"
+                else 'git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/"'
+            ) in script
             assert script.count("--modules $modules") == 2
             assert "lake build $modules" in script
         else:

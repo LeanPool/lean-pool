@@ -126,17 +126,17 @@ theorem fullBlockFinsetAverage_sharp_sub_parentSharp_le_averageQuadratic
   classical
   let e : Fin Z.card ≃ ↥Z :=
     (Fintype.equivFinOfCardEq (Fintype.card_coe Z)).symm
-  let B : Fin Z.card → FullBlockMat d := fun i ↦ A (e i).1
+  let B : Fin Z.card → FullBlockMat d := fun i ↦ A (e i).val
   let : NeZero Z.card := ⟨Finset.card_ne_zero.mpr hZ⟩
   have hsum (f : ι → FullBlockMat d) :
-      ∑ i : Fin Z.card, f (e i).1 = ∑ i ∈ Z, f i := by
+      ∑ i : Fin Z.card, f (e i).val = ∑ i ∈ Z, f i := by
     calc
-      ∑ i : Fin Z.card, f (e i).1 = ∑ i : ↥Z, f i.1 :=
-        e.sum_comp (fun i : ↥Z ↦ f i.1)
-      _ = Z.attach.sum (fun i ↦ f i.1) := by
+      ∑ i : Fin Z.card, f (e i).val = ∑ i : ↥Z, f i.val :=
+        e.sum_comp (fun i : ↥Z ↦ f i.val)
+      _ = Z.attach.sum (fun i ↦ f i.val) := by
         rw [Finset.attach_eq_univ]
       _ = ∑ i ∈ Z, f i := Finset.sum_attach Z f
-  have hB : ∀ i, (B i).PosDef := fun i ↦ hA (e i).1 (e i).2
+  have hB : ∀ i, (B i).PosDef := fun i ↦ hA (e i).val (e i).property
   have hleB : P ≤ fullBlockArithmeticMean B := by
     simpa only [fullBlockArithmeticMean, B, hsum] using hle
   have hmain := fullBlockArithmeticMean_sharp_sub_parentSharp_le_averageQuadratic

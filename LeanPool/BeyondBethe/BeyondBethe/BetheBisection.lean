@@ -110,7 +110,7 @@ def initialBetheBisectionState {m : ℕ}
     (p : ℕ) (δ mix r : ℚ) :
     (initialBetheBisectionState τ A p δ mix r).low =
       betheNegativeObjectiveLower m := by
-  rw [initialBetheBisectionState]
+  dsimp only [initialBetheBisectionState]
   split <;> rfl
 
 @[simp] theorem initialBetheBisectionState_high {m : ℕ}
@@ -118,7 +118,7 @@ def initialBetheBisectionState {m : ℕ}
     (p : ℕ) (δ mix r : ℚ) :
     (initialBetheBisectionState τ A p δ mix r).high =
       betheBisectionInitialHigh A mix r := by
-  rw [initialBetheBisectionState]
+  dsimp only [initialBetheBisectionState]
   split <;> rfl
 
 /-- A stored witness is certified by an actual accepted run at the state's
@@ -136,7 +136,7 @@ theorem initialBetheBisectionState_witnessValid {m : ℕ}
     BetheBisectionWitnessValid τ A p δ r
       (initialBetheBisectionState τ A p δ mix r) := by
   intro q hq
-  rw [initialBetheBisectionState] at hq ⊢
+  dsimp only [initialBetheBisectionState] at hq ⊢
   split at hq <;> rename_i hrun
   · cases hq
     exact ⟨hrun, runBetheThresholdFeasibility_acceptsOnly
@@ -150,7 +150,7 @@ theorem betheBisectionStep_witnessValid {m : ℕ}
     BetheBisectionWitnessValid τ A p δ r
       (betheBisectionStep τ A p δ r s) := by
   intro q hq
-  rw [betheBisectionStep] at hq ⊢
+  dsimp only [betheBisectionStep] at hq ⊢
   split at hq <;> rename_i hrun
   · cases hq
     exact ⟨hrun, runBetheThresholdFeasibility_acceptsOnly
@@ -176,7 +176,7 @@ theorem betheBisectionStep_width {m : ℕ}
     (betheBisectionStep τ A p δ r s).high -
         (betheBisectionStep τ A p δ r s).low =
       (s.high - s.low) / 2 := by
-  rw [betheBisectionStep]
+  dsimp only [betheBisectionStep]
   split <;> ring
 
 theorem runBetheBisection_width {m : ℕ}
@@ -204,7 +204,7 @@ theorem betheBisectionStep_low_le_cutoff {m : ℕ}
     {s : BetheBisectionState (m * m + 1)}
     (hlow : (s.low : ℝ) ≤ cutoff) :
     ((betheBisectionStep τ A p δ r s).low : ℚ) ≤ cutoff := by
-  rw [betheBisectionStep]
+  dsimp only [betheBisectionStep]
   split <;> rename_i hrun
   · exact hlow
   · exact (hbelow _ _ hrun).le
@@ -235,7 +235,7 @@ theorem runBetheBisection_preserves_some {m : ℕ}
   | succ N ih =>
       rw [runBetheBisection]
       apply ih
-      rw [betheBisectionStep]
+      dsimp only [betheBisectionStep]
       split
       · rename_i q hrun
         exact ⟨q, rfl⟩
@@ -275,7 +275,8 @@ theorem initialBetheBisectionState_has_witness_of_optimizer
     hm hτ0 hτ1 hApos hAupper hX hmax hmix0 hmix1 hδ hr
       hspike hfloor hthreshold p
   refine ⟨q, ?_⟩
-  rw [initialBetheBisectionState, hrun]
+  dsimp only [initialBetheBisectionState]
+  rw [hrun]
 
 /-- Complete semantic guarantee of executable bisection: it returns a
 rational interior doubly stochastic matrix whose regularized objective gap

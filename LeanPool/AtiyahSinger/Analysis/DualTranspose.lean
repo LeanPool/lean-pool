@@ -343,6 +343,49 @@ private theorem localized_bilinearTranspose_apply_in_frame
   intro α _
   rw [(hgerm.iteratedFDeriv ℝ j.val).eq_of_nhds]
 
+omit [T2Space M] [SecondCountableTopology M] [CompactSpace M]
+  [MeasurableSpace M] [BorelSpace M] smoothE in
+private theorem tsupport_localized_supportedSection
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (A : BundleChartCutoff (r := r) E c) (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    {K : Set M} (hK : IsClosed (c '' K))
+    (u : supportedSmoothSections (n := n) (r := r) E K) :
+    tsupport (A.localize hc u.val) ⊆ c '' K := by
+  classical
+  apply closure_minimal ?_ hK
+  intro t ht
+  have hcutoff := A.tsupport_localizedFunction_subset u.val (subset_tsupport _ ht)
+  let := A.frame_mem_atlas
+  obtain ⟨htt, hte⟩ := A.support_subset hcutoff
+  refine ⟨c.symm t, ?_, c.right_inv htt⟩
+  by_contra htk
+  apply ht
+  change (if t ∈ c.target then (A.cutoff t : ℂ) •
+    (A.frame ⟨c.symm t, u.val.val (c.symm t)⟩).2 else 0) = 0
+  rw [ite_eq_left htt, u.property _ htk, ← A.frame.continuousLinearMapAt_apply_of_mem ℂ hte,
+    map_zero, smul_zero]
+
+omit [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem notMem_image_of_symm_notMem
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {K : Set M}
+    (hK : K ⊆ c.source) {t : EuclideanSpace ℝ (Fin n)} (ht : c.symm t ∉ K) : t ∉ c '' K := by
+  rintro ⟨y, hy, rfl⟩
+  apply ht
+  rwa [c.left_inv (hK hy)]
+
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M]
+  [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] smoothE smoothF in
+private theorem apply_supportedSection_eq_zero
+    {K : Set M} (hK : IsClosed K)
+    (u : supportedSmoothSections (n := n) (r := r) E K) (y : M) (hy : y ∉ K) :
+    (P.toLinearMap u.val).val y = 0 := by
+  have hgerm : ∀ᶠ t in 𝓝 y, u.val.val t = (0 : E t) := by
+    filter_upwards [hK.isOpen_compl.mem_nhds hy] with t ht
+    exact u.property t ht
+  simpa using P.apply_eq_of_eventually_eq u.val 0 y hgerm
+
 -- Localize and extend actual sections; the cutoff is one on the smaller chart domain.
 omit [SecondCountableTopology M] [CompactSpace M] smoothF in
 private theorem exists_local_bilinearTranspose
@@ -427,25 +470,8 @@ private theorem exists_local_bilinearTranspose
     have hKU : K ⊆ U := hKV.trans Set.inter_subset_left
     have hKsource : K ⊆ c.source := hKU.trans hUsource
     have hKc : IsCompact (c '' K) := hK.image_of_continuousOn (c.continuousOn.mono hKsource)
-    have hPu (y : M) (hy : y ∉ K) : (P.toLinearMap u.val).val y = 0 := by
-      have hgerm : ∀ᶠ t in 𝓝 y, u.val.val t = (0 : E t) := by
-        filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hy] with t ht
-        exact u.property t ht
-      simpa using P.apply_eq_of_eventually_eq u.val 0 y hgerm
-    have hasupp : tsupport a ⊆ c '' K := by
-      apply closure_minimal ?_ hKc.isClosed
-      intro t ht
-      have htb : t ∈ tsupport b := A.tsupport_localizedFunction_subset u.val
-        (subset_tsupport _ ht)
-      have htt := (hUe (hb htb)).1
-      have hte := (hUe (hb htb)).2
-      refine ⟨c.symm t, ?_, c.right_inv htt⟩
-      by_contra htk
-      apply ht
-      change (if t ∈ c.target then (b t : ℂ) •
-        (e ⟨c.symm t, u.val.val (c.symm t)⟩).2 else 0) = 0
-      rw [ite_eq_left htt, u.property _ htk, ← e.continuousLinearMapAt_apply_of_mem ℂ hte,
-        map_zero, smul_zero]
+    have hPu := apply_supportedSection_eq_zero P hK.isClosed u
+    have hasupp : tsupport a ⊆ c '' K := tsupport_localized_supportedSection A hc hKc.isClosed u
     have ha (t : T) (ht : t ∈ c '' U) : a t = sectionInChart E c e u.val.val t := by
       obtain ⟨y, hy, rfl⟩ := ht
       have hyc := hUsource hy

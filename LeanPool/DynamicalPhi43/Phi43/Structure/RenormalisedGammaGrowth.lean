@@ -323,6 +323,41 @@ private theorem renormalisedGamma_cPsiGrad_global_growth
             (1 + parabolicNorm x) ^ r) * (1 + parabolicNorm y) ^ r := by ring
         _ = _ := by rw [← pow_add, show r + r = 2 * r by omega]
 
+private theorem renormalisedGamma_cPsiGrad_growth
+    (N : ℕ) (κ : Kappa) (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
+    (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
+      ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q)
+    (C : RenormalisationConstants) (hαGrad : 0 ≤ homogeneity κ .iPsi - 1) :
+    let D := hairerCanonicalData (κ := κ) N noise
+    ∃ BG' : ℝ, 0 ≤ BG' ∧ ∃ r s : ℕ, ∀ i x y,
+      |(D.renormalisedExtensionGammaParameter C y x).cPsiGrad i| ≤
+        BG' * (1 + parabolicNorm x) ^ r * (1 + parabolicNorm (y - x)) ^ s *
+          parabolicNorm (y - x) ^ (homogeneity κ .iPsi - 1) := by
+  intro D
+  have hgradLocal : ∃ BL : ℝ, 0 ≤ BL ∧ ∃ r : ℕ, ∀ i x y,
+      parabolicNorm (y - x) ≤ 1 →
+        |(D.renormalisedExtensionGammaParameter C y x).cPsiGrad i| ≤
+          BL * (1 + parabolicNorm x) ^ r *
+            parabolicNorm (y - x) ^ (homogeneity κ .iPsi - 1) := by
+    obtain ⟨B, hB, r, h⟩ := canonicalGamma_cPsiGrad_growth N κ noise Cg q hg
+    refine ⟨B, hB, r, ?_⟩
+    intro i x y hxy
+    rw [renormalisedGamma_cPsiGrad_eq_canonical]
+    exact h i x y hxy
+  have hgradGlobal := renormalisedGamma_cPsiGrad_global_growth N κ noise Cg q hg C
+  obtain ⟨BL, hBL, rL, hL⟩ := hgradLocal
+  obtain ⟨BG0, hBG0, rG0, sG0, hG0⟩ := hgradGlobal
+  refine ⟨BL + BG0, add_nonneg hBL hBG0, rL + rG0 + sG0, sG0, ?_⟩
+  intro i x y
+  apply combine_local_global_bound_fixed (F := fun x y =>
+    (D.renormalisedExtensionGammaParameter C y x).cPsiGrad i)
+    (α := homogeneity κ .iPsi - 1) (Bl := BL) (Bg := BG0)
+    (rl := rL) (rg := rG0) (sg := sG0) hαGrad hBL hBG0
+  · intro x y hxy
+    simpa only [pow_zero, one_mul, pow_one, mul_one] using hL i x y hxy
+  · intro x y
+    exact hG0 i x y
+
 private theorem renormalisedGamma_primitive_growth
     (N : ℕ) (κ : Kappa) (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
@@ -350,16 +385,16 @@ private theorem renormalisedGamma_primitive_growth
   let D := hairerCanonicalData (κ := κ) N noise
   have hαPsi : 0 ≤ homogeneity κ .iPsi := by
     simp only [homogeneity]
-    linarith [κ.2.1, κ.2.2]
+    linarith [κ.property.1, κ.property.2]
   have hαGrad : 0 ≤ homogeneity κ .iPsi - 1 := by
     simp only [homogeneity]
-    linarith [κ.2.1, κ.2.2]
+    linarith [κ.property.1, κ.property.2]
   have hαSq : 0 ≤ homogeneity κ .iPsiSq := by
     simp only [homogeneity]
-    linarith [κ.2.1, κ.2.2]
+    linarith [κ.property.1, κ.property.2]
   have hαCube : 0 ≤ homogeneity κ .iPsiCube := by
     simp only [homogeneity]
-    linarith [κ.2.1, κ.2.2]
+    linarith [κ.property.1, κ.property.2]
   obtain ⟨BLp, hBLp, rLp, hLp⟩ := canonicalGamma_cPsi_growth N κ noise Cg q hg
   obtain ⟨BG, hBG, rG, sG, hG⟩ :=
     canonicalPi_global_polynomial_envelope N κ noise Cg q hg
@@ -375,41 +410,15 @@ private theorem renormalisedGamma_primitive_growth
       rw [renormalisedGamma_cPsi_eq_canonical]
       rw [canonicalGamma_cPsi_eq_iPsi]
       simpa only [D] using hG .iPsi x y
-  have hgradLocal : ∃ BL : ℝ, 0 ≤ BL ∧ ∃ r : ℕ, ∀ i x y,
-      parabolicNorm (y - x) ≤ 1 →
-        |(D.renormalisedExtensionGammaParameter C y x).cPsiGrad i| ≤
-          BL * (1 + parabolicNorm x) ^ r *
-            parabolicNorm (y - x) ^ (homogeneity κ .iPsi - 1) := by
-    obtain ⟨B, hB, r, h⟩ := canonicalGamma_cPsiGrad_growth N κ noise Cg q hg
-    refine ⟨B, hB, r, ?_⟩
-    intro i x y hxy
-    rw [renormalisedGamma_cPsiGrad_eq_canonical]
-    exact h i x y hxy
-  have hgradGlobal := renormalisedGamma_cPsiGrad_global_growth N κ noise Cg q hg C
-  have hgrad : ∃ BG' : ℝ, 0 ≤ BG' ∧ ∃ r s : ℕ, ∀ i x y,
-      |(D.renormalisedExtensionGammaParameter C y x).cPsiGrad i| ≤
-        BG' * (1 + parabolicNorm x) ^ r * (1 + parabolicNorm (y - x)) ^ s *
-          parabolicNorm (y - x) ^ (homogeneity κ .iPsi - 1) := by
-    obtain ⟨BL, hBL, rL, hL⟩ := hgradLocal
-    obtain ⟨BG0, hBG0, rG0, sG0, hG0⟩ := hgradGlobal
-    refine ⟨BL + BG0, add_nonneg hBL hBG0, rL + rG0 + sG0, sG0, ?_⟩
-    intro i x y
-    apply combine_local_global_bound_fixed (F := fun x y =>
-      (D.renormalisedExtensionGammaParameter C y x).cPsiGrad i)
-      (α := homogeneity κ .iPsi - 1) (Bl := BL) (Bg := BG0)
-      (rl := rL) (rg := rG0) (sg := sG0) hαGrad hBL hBG0
-    · intro x y hxy
-      simpa only [pow_zero, one_mul, pow_one, mul_one] using hL i x y hxy
-    · intro x y
-      exact hG0 i x y
+  have hgrad := renormalisedGamma_cPsiGrad_growth N κ noise Cg q hg C hαGrad
   have hpositive : 0 < homogeneity κ .iPsiSq ∧ 0 < homogeneity κ .iPsiCube := by
-    constructor <;> simp only [homogeneity] <;> linarith [κ.2.1, κ.2.2]
+    constructor <;> simp only [homogeneity] <;> linarith [κ.property.1, κ.property.2]
   have hcutSq : homogeneity κ .iPsiSq < gamma κ := by
     simp only [homogeneity, gamma]
-    linarith [κ.2.1]
+    linarith [κ.property.1]
   have hcutCube : homogeneity κ .iPsiCube < gamma κ := by
     simp only [homogeneity, gamma]
-    linarith [κ.2.1]
+    linarith [κ.property.1]
   obtain ⟨BIncSq, hBIncSq, rIncSq, hIncSq⟩ :=
     canonicalPi_positive_increment_envelope N κ noise Cg q hg
   obtain ⟨BIncCube, hBIncCube, rIncCube, hIncCube⟩ :=
@@ -423,7 +432,7 @@ private theorem renormalisedGamma_primitive_growth
     have hh := hIncSq .iPsiSq hpositive.1 x y hxy
     have hα1 : homogeneity κ .iPsiSq ≤ 1 := by
       simp only [homogeneity]
-      linarith [κ.2.1]
+      linarith [κ.property.1]
     have hd : parabolicNorm (y - x) ≤
         parabolicNorm (y - x) ^ homogeneity κ .iPsiSq := by
       simpa only [Real.rpow_one] using
@@ -439,7 +448,7 @@ private theorem renormalisedGamma_primitive_growth
     have hh := hIncCube .iPsiCube hpositive.2 x y hxy
     have hα1 : homogeneity κ .iPsiCube ≤ 1 := by
       simp only [homogeneity]
-      linarith [κ.2.1]
+      linarith [κ.property.1]
     have hd : parabolicNorm (y - x) ≤
         parabolicNorm (y - x) ^ homogeneity κ .iPsiCube := by
       simpa only [Real.rpow_one] using

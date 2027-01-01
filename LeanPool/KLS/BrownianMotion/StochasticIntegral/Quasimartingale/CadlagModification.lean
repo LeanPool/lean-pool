@@ -9,9 +9,10 @@ Authors: Kexing Ying, Rohit Manokaran, Rémy Degenne
 
 -- Modified 2026-10-31 by the KLS formalization project: Lean/Mathlib v4.35.0 adaptations
 -- (deprecated names; four proof bodies for the new MemLp/eLpNorm API); see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: drop the import of the removed copy of
+-- `TendstoInMeasure.add`, which Tau Ceti provides.
 module
 
-public import LeanPool.KLS.BrownianMotion.Auxiliary.ConvergenceInMeasure
 public import LeanPool.KLS.BrownianMotion.Auxiliary.Jensen
 public import LeanPool.KLS.BrownianMotion.Auxiliary.LeftLimWithin
 public import LeanPool.KLS.BrownianMotion.Continuity.LimitModification
@@ -91,7 +92,7 @@ private lemma MeasureTheory.uniformIntegrable_of_dominated
     (hX : ∀ i, ∃ j, ∀ᵐ ω ∂μ, ‖X i ω‖ ≤ ‖Y j ω‖) :
     UniformIntegrable X p μ := by
   refine ⟨?_, ?_⟩
-  · apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hY.1
+  · apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hY.unifIntegrable
     · intro ε
       exact zero_le
     · intro ε
@@ -122,9 +123,9 @@ lemma MeasureTheory.UniformIntegrable.tendsto_setIntegral [IsFiniteMeasure μ]
     {f : ℕ → Ω → E} {g : Ω → E} (hUI : UniformIntegrable f 1 μ)
     (hfg : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atTop (𝓝 (g ω))) (A : Set Ω) :
     Tendsto (fun n ↦ ∫ ω in A, f n ω ∂μ) atTop (𝓝 (∫ ω in A, g ω ∂μ)) := by
-  have hg : MemLp g 1 μ := hUI.memLp_of_ae_tendsto hfg
+  have hg : MemLp g 1 μ := hUI.memLp_of_ae_tendsto hfg one_ne_zero
   refine tendsto_setIntegral_of_L1' g
-    (.of_forall fun n ↦ memLp_one_iff_integrable.1 (hUI.memLp n)) ?_ A
+    (.of_forall fun n ↦ memLp_one_iff_integrable.1 (hUI.memLp one_ne_zero n)) ?_ A
   exact tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top hUI.aestronglyMeasurable hg
     hUI.unifIntegrable hfg
 
@@ -244,8 +245,8 @@ lemma measurableSet_altSet (hX : IsRealQuasimartingale 𝓕 X μ)
     simp only [altSet, Set.mem_ofPred_eq, Set.mem_iUnion, Fintype.mem_piFinset, exists_prop]
     constructor
     · rintro ⟨c, hc1, hc2, hc3, hc4⟩
-      exact ⟨fun i ↦ c (i : ℕ), fun i ↦ hc2 (i : ℕ) i.2,
-        fun i h ↦ hc1 (i : ℕ) h, fun i ↦ hc3 (i : ℕ) i.2, fun i ↦ hc4 (i : ℕ) i.2⟩
+      exact ⟨fun i ↦ c (i : ℕ), fun i ↦ hc2 (i : ℕ) i.isLt,
+        fun i h ↦ hc1 (i : ℕ) h, fun i ↦ hc3 (i : ℕ) i.isLt, fun i ↦ hc4 (i : ℕ) i.isLt⟩
     · rintro ⟨g, hgF, hg1, hg3, hg4⟩
       refine ⟨fun k ↦ if h : k < 2 * m then g ⟨k, h⟩ else ⊥, by grind, by grind, ?_, ?_⟩
       · intro i hi
@@ -1178,7 +1179,7 @@ theorem _root_.MeasureTheory.Martingale.rightContModifOf_ae_eq [NormedSpace ℝ 
   -- the sequence `X (w n)` is uniformly integrable, hence converges in `L¹`
   have hUI : UniformIntegrable (fun n ↦ X (w n)) 1 μ := by
     rw [uniformIntegrable_congr_ae (g := fun n ↦ μ[X u | 𝓕 (w n)])
-      fun n ↦ (hX.2 (w n) u (hwu n)).symm]
+      fun n ↦ (hX.condExp_ae_eq (hwu n)).symm]
     exact (hX.integrable u).uniformIntegrable_condExp' fun n ↦ 𝓕.le (w n)
   have hY_int : Integrable (rightContModifOf R X t) μ := hUI.integrable_of_ae_tendsto h_tendsto
   -- `rightContModifOf R X t` and `X t` are `𝓕 t`-measurable, with the same integrals on `𝓕 t`
@@ -1479,7 +1480,7 @@ lemma _root_.MeasureTheory.Martingale.integral_eq [SigmaFiniteFiltration μ 𝓕
   · exact (this hX j i (by grind)).symm
   conv_rhs => rw [← integral_condExp (𝓕.le i)]
   refine integral_congr_ae ?_
-  filter_upwards [hX.2 i j hij] with _ heq using heq.symm
+  filter_upwards [hX.condExp_ae_eq hij] with _ heq using heq.symm
 
 section Modification
 
@@ -1527,7 +1528,7 @@ theorem _root_.MeasureTheory.Submartingale.rightContModifReal_ae_eq [𝓕.IsRigh
   set Y := rightContModifReal X t
   -- `Y` is integrable, by Fatou's lemma
   have hY_int : Integrable Y μ := by
-    refine memLp_one_iff_integrable.1 ?_
+    refine memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_)
     refine (Lp.eLpNorm_lim_le_liminf_eLpNorm
       (fun n ↦ (hX.integrable (w n)).aestronglyMeasurable) Y
       (measurable_rightContModifReal hXq t).aestronglyMeasurable h_tendsto).trans_lt ?_
@@ -1544,7 +1545,7 @@ theorem _root_.MeasureTheory.Submartingale.rightContModifReal_ae_eq [𝓕.IsRigh
   have hZ_UI (c : ℝ) : UniformIntegrable (fun n ω ↦ X (w n) ω ⊔ c) 1 μ :=
     uniformIntegrable_of_le_condExp (fun n ↦ 𝓕.le (w n)) ((hZ c).integrable u)
       (fun n ↦ ((hZ c).integrable (w n)).aestronglyMeasurable)
-      (fun n ↦ .of_forall fun ω ↦ le_sup_right) (fun n ↦ (hZ c).2.1 (w n) u (hwu n))
+      (fun n ↦ .of_forall fun ω ↦ le_sup_right) (fun n ↦ (hZ c).condExp_ae_ge (hwu n))
   have hZ_lim (c : ℝ) (A : Set Ω) : Tendsto (fun n ↦ ∫ ω in A, X (w n) ω ⊔ c ∂μ) atTop
       (𝓝 (∫ ω in A, Y ω ⊔ c ∂μ)) := by
     refine (hZ_UI c).tendsto_setIntegral ?_ A

@@ -270,7 +270,7 @@ theorem J1_equiv_polydisk_diskPointDiff_weierstrass (hf : f.Monic) (hdeg : 0 < f
           * aj (f.map (algebraMap O (FractionRing O))) (algebraMap O (FractionRing O) ω)
             (algebraMap O (FractionRing O) (-(0 : O))),
           MonoidHom.mem_ker.mpr
-            (redJ_diskPointDiff_eq_one_weierstrass hf hdeg hω hωu hz₀)⟩).1
+            (redJ_diskPointDiff_eq_one_weierstrass hf hdeg hω hωu hz₀)⟩).val
       = fun j ↦ PSeries.eval z₀ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j) := by
   suffices h : reductionKernelEquivPolydisk hu rfl hv hw hbez hf hdeg hfdeg hsq _
       = ⟨fun j ↦ PSeries.eval z₀ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j), hζ⟩ from

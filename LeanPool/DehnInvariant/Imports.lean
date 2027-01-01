@@ -18,6 +18,7 @@ public import LeanPool.DehnInvariant.HilbertThirdProblem
 public import LeanPool.DehnInvariant.Isometry
 public import LeanPool.DehnInvariant.LocalAngle
 public import LeanPool.DehnInvariant.PlaneCut
+public import LeanPool.DehnInvariant.PolyhedralUnion
 public import LeanPool.DehnInvariant.Polytope
 public import LeanPool.DehnInvariant.PolytopeConversion
 public import LeanPool.DehnInvariant.RationalAngles

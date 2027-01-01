@@ -41,6 +41,7 @@ public import LeanPool.PDL.Interpolation.Uniformity
 public import LeanPool.PDL.KeepRight
 public import LeanPool.PDL.Local.AllLocalTab
 public import LeanPool.PDL.Local.Path
+public import LeanPool.PDL.Local.RuleFoundations
 public import LeanPool.PDL.Local.Rules
 public import LeanPool.PDL.Local.Soundness
 public import LeanPool.PDL.Local.Tableau

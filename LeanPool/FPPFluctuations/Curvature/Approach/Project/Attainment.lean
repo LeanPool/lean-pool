@@ -73,7 +73,7 @@ private theorem project_finite_supported_paths {R : Set (Vertex 1)} (hR : R.Fini
     (show Function.Injective (Walk.support : (latticeGraph 1).Walk u v → _) from
       fun _ _ => Walk.ext_support).injOn).subset ?_
   intro p hp
-  let l : List R := p.support.attach.map fun z => ⟨z.1, hp.2 z.1 z.2⟩
+  let l : List R := p.support.attach.map fun z => ⟨z.val, hp.2 z.val z.property⟩
   have hl : l.map Subtype.val = p.support := by
     rw [List.map_map]
     exact List.attach_map_subtype_val _

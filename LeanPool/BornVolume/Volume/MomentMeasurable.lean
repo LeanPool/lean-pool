@@ -38,11 +38,11 @@ theorem momentMap_measurable (i : Fin N) :
       = fun w : { v : EuclideanSpace ℂ (Fin N) // v ≠ 0 } =>
           ‖(w : EuclideanSpace ℂ (Fin N)) i‖ ^ 2 / ‖(w : EuclideanSpace ℂ (Fin N))‖ ^ 2 := by
     funext w
-    change momentMap (Projectivization.mk ℂ (w : EuclideanSpace ℂ (Fin N)) w.2) i = _
+    change momentMap (Projectivization.mk ℂ (w : EuclideanSpace ℂ (Fin N)) w.property) i = _
     rw [momentMap_mk]
   rw [hcomp]
   refine Measurable.div ?_ ?_
-  · exact ((((EuclideanSpace.proj i).continuous).comp continuous_subtype_val).norm.pow 2).measurable
-  · exact ((continuous_subtype_val.norm).pow 2).measurable
+  · exact (((EuclideanSpace.proj i).continuous.comp continuous_subtypeVal).norm.pow 2).measurable
+  · exact (continuous_subtypeVal.norm.pow 2).measurable
 
 end BornVolume

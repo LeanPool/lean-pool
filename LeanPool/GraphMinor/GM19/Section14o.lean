@@ -33,9 +33,10 @@ namespace TangleDatum.WheelFrame
 
 variable (fr : WheelFrame D W)
 
-theorem spoke_support_congr {i : ℕ} {v : bdVerts D W} (h : fr.R.vert i = v.1) {x : Shat} (hx : x ∈
+theorem spoke_support_congr {i : ℕ} {v : bdVerts D W} (h : fr.R.vert i = v.val) {x : Shat} (hx : x ∈
   (fr.sp.K v).support) : x ∈ (fr.R.spoke fr.sp i).support := by
-  have key : ∀ (y z : bdVerts D W), y.1 = z.1 → x ∈ (fr.sp.K z).support → x ∈ (fr.sp.K y).support
+  have key : ∀ (y z : bdVerts D W), y.val = z.val → x ∈ (fr.sp.K z).support →
+      x ∈ (fr.sp.K y).support
     := by
     rintro ⟨y, hy⟩ ⟨z, hz⟩ e h'
     obtain rfl : y = z := e
@@ -67,11 +68,11 @@ theorem exists_levV_lt {i : ℕ} {y : Shat} (hy : y ∈ (fr.R.spoke fr.sp i).sup
 /-- The sectors with rim position below `k` cover `W` off the hub and the spokes. -/
 theorem cover_lt {x : Shat} (hx : x ∈ W) (hxA : x ∉ fr.sp.A) : ∃ i < fr.R.k, x ∈ (fr.sec i).Δ := by
   obtain ⟨r, hr⟩ := SpokeSystem.cover fr.hW fr.sp fr.hbdS fr.hin (ι := {i : ℕ // i < fr.R.k})
-    (fun i ↦ fr.R.reg i.1) (fun i ↦ (fr.sec i.1).toSectorAt)
+    (fun i ↦ fr.R.reg i.val) (fun i ↦ (fr.sec i.val).toSectorAt)
     (fun r hr ↦ by
       obtain ⟨i, hi, rfl⟩ := fr.R.exists_reg r hr
       exact ⟨⟨i, hi⟩, rfl⟩) hx hxA
-  exact ⟨r.1, r.2, hr⟩
+  exact ⟨r.val, r.property, hr⟩
 
 theorem emb_notMem_discInt {A : Arm D.Γ} {Δ X : Set Shat} (h : IsDiscArm fr A Δ X) {v : S}
   (hv : v ∈ A.compl.vertexSet) : cap.emb v ∉ discInt Δ := by
@@ -102,7 +103,7 @@ theorem mem_cases {x : Shat} (hV : x ∈ D.P.Γ.hatV cap) (hxW : x ∈ W) (hoff 
         have hb : x ∉ discBd (D.ins fr.H) := fun h' ↦ hn (hi.2.2.2.1 ▸ h')
         exact hoff _ (.inr ⟨hc, rfl⟩) _ _ (fr.hubArm_disc hc) ⟨hh, hb⟩
     · obtain ⟨v, hv⟩ := mem_iUnion.mp hu
-      obtain ⟨i, -, hi⟩ := fr.R.exists_vert v.1 v.2
+      obtain ⟨i, -, hi⟩ := fr.R.exists_vert v.val v.property
       exact hspoke (fr.spoke_support_congr hi.symm (support_of_mem_U _ hv hG))
   · obtain ⟨i, hi, hx⟩ := fr.cover_lt hxW hxA
     have hb : x ∈ discBd (fr.sec i).Δ := by

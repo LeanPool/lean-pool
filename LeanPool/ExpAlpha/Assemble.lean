@@ -38,7 +38,7 @@ theorem classInj_CmG (b : 𝔅 → K) (hb : Function.Injective b) (c : Fin n →
   · have hv : (fun i => v (i, w0)) = 0 := by
       apply hc
       intro β
-      have h1 := congrFun hCv (⟨b β + (w0 : K), hΩ _ w0.2 β⟩ : Γ)
+      have h1 := congrFun hCv (⟨b β + (w0 : K), hΩ _ w0.property β⟩ : Γ)
       simp only [Matrix.mulVec, dotProduct, Pi.zero_apply] at h1
       rw [Fintype.sum_prod_type] at h1
       refine Eq.trans ?_ h1

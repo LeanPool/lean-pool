@@ -79,11 +79,11 @@ theorem norm_nemytskii_sub_le (G : C(ℝ × Torus3 × E, E)) {L : ℝ≥0} {s : 
     (hL : ∀ x, LipschitzWith L fun v => G (s, x, v)) (v w : C(Torus3, E)) :
     ‖nemytskii G s v - nemytskii G s w‖ ≤ L * ‖v - w‖ := by
   refine (ContinuousMap.norm_le _ (by positivity)).2 fun x => ?_
-  rw [ContinuousMap.sub_apply, nemytskii_apply, nemytskii_apply, ← dist_eq_norm]
+  rw [sub_apply, nemytskii_apply, nemytskii_apply, ← dist_eq_norm]
   calc dist (G (s, x, v x)) (G (s, x, w x)) ≤ L * dist (v x) (w x) := (hL x).dist_le_mul _ _
     _ ≤ L * ‖v - w‖ := by
         gcongr
-        rw [dist_eq_norm, ← ContinuousMap.sub_apply]
+        rw [dist_eq_norm, ← sub_apply]
         exact ContinuousMap.norm_coe_le_norm _ x
 
 end Nemytskii
@@ -106,7 +106,7 @@ theorem IsMildSolution.eqOn {G : C(ℝ × Torus3 × E, E)} {u₀ : C(Torus3, E)}
       ((continuous_const.mul hφ).intervalIntegrable 0 t) fun s hs => ?_
     exact norm_nemytskii_sub_le G (hL s ⟨hs.1, hs.2.trans ht.2⟩) _ _
   intro t ht
-  have := le_zero_of_le_integral hφ L.2 key t ht
+  have := le_zero_of_le_integral hφ L.val_nonneg key t ht
   exact sub_eq_zero.1 (norm_le_zero_iff.1 this)
 
 /-! ### Existence by a weighted contraction -/
@@ -130,7 +130,7 @@ noncomputable def weightedPicard (w : C(Icc (0 : ℝ) T, C(Torus3, E))) : C(Icc 
     duhamel (fun s => nemytskii G s (weightedExtend hT lam w s)) t)
   continuous_toFun := by
     refine Continuous.comp (g := fun t : ℝ => exp (-(lam * t)) • (heatOp t u₀ +
-      duhamel (fun s => nemytskii G s (weightedExtend hT lam w s)) t)) ?_ continuous_subtype_val
+      duhamel (fun s => nemytskii G s (weightedExtend hT lam w s)) t)) ?_ continuous_subtypeVal
     exact ((continuous_const.mul continuous_id).neg.rexp).smul
       ((continuous_heatOp_left u₀).add (continuous_duhamel
         (continuous_nemytskii_comp G (continuous_weightedExtend hT lam w))))
@@ -151,18 +151,18 @@ theorem dist_weightedPicard_le {L : ℝ≥0} (hL : ∀ s ∈ Icc 0 T, ∀ x, Lip
     (hlam : 0 < lam) (w w' : C(Icc (0 : ℝ) T, C(Torus3, E))) :
     dist (weightedPicard G u₀ hT lam w) (weightedPicard G u₀ hT lam w') ≤
       (L / lam) * dist w w' := by
-  have hD : 0 ≤ (L / lam) * dist w w' := mul_nonneg (div_nonneg L.2 hlam.le) dist_nonneg
+  have hD : 0 ≤ (L / lam) * dist w w' := mul_nonneg (div_nonneg L.val_nonneg hlam.le) dist_nonneg
   refine (ContinuousMap.dist_le hD).2 fun t => ?_
   have hc := continuous_nemytskii_comp G (continuous_weightedExtend hT lam w)
   have hc' := continuous_nemytskii_comp G (continuous_weightedExtend hT lam w')
-  have ht0 : (0 : ℝ) ≤ t := t.2.1
+  have ht0 : (0 : ℝ) ≤ t := t.property.1
   simp only [weightedPicard, ContinuousMap.coe_mk, dist_eq_norm]
   rw [← smul_sub, add_sub_add_left_eq_sub, ← duhamel_sub hc hc', norm_smul,
     Real.norm_of_nonneg (exp_pos _).le]
   have hpt : ∀ s ∈ Icc (0 : ℝ) t, ‖nemytskii G s (weightedExtend hT lam w s) -
       nemytskii G s (weightedExtend hT lam w' s)‖ ≤ L * dist w w' * exp (lam * s) := by
     intro s hs
-    have hsT : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans t.2.2⟩
+    have hsT : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans t.property.2⟩
     refine (norm_nemytskii_sub_le G (hL s hsT) _ _).trans ?_
     rw [weightedExtend, weightedExtend, ← smul_sub, norm_smul, Real.norm_of_nonneg (exp_pos _).le,
       ← dist_eq_norm, mul_comm (exp _), ← mul_assoc]
@@ -200,7 +200,7 @@ theorem exists_isMildSolution [CompleteSpace E] (G : C(ℝ × Torus3 × E, E)) (
   have hlam : 0 < lam := by positivity
   have hK : (L : ℝ) / lam ≤ 1 / 2 := by
     rw [div_le_iff₀ hlam]
-    linarith [L.2]
+    linarith [L.val_nonneg]
   have hcontr : ContractingWith (1 / 2 : ℝ≥0) (weightedPicard G u₀ hT lam) := by
     refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, ?_⟩
     refine LipschitzWith.of_dist_le_mul fun w w' => ?_

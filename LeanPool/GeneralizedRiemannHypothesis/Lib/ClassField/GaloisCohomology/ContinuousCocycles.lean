@@ -59,19 +59,20 @@ variable {ρ}
 /-- For a continuous homomorphism φ: H → G and linear u: M → N with uρ(φg) = ρ'(g)u, the
 additive map f ↦ u∘f∘φ from continuous 1-cocycles of ρ to those of ρ'. -/
 abbrev pairMapZ1 : Z1 ρ →+ Z1 ρ' where
-  toFun f := ⟨u ∘ f.1 ∘ φ, by
-    rcases f.2 with ⟨continuous, cocycle⟩
+  toFun f := ⟨u ∘ f.val ∘ φ, by
+    rcases f.property with ⟨continuous, cocycle⟩
     refine ⟨continuous_of_discreteTopology.comp (continuous.comp φ.continuous), ?_⟩
     intro g g'
-    change u (f.1 (φ (g * g'))) = u (f.1 (φ g)) + ρ' g (u (f.1 (φ g')))
+    change u (f.val (φ (g * g'))) = u (f.val (φ g)) + ρ' g (u (f.val (φ g')))
     rw [map_mul, cocycle, map_add, h]⟩
   map_zero' := Subtype.ext (funext fun g ↦ u.map_zero)
   map_add' f g := Subtype.ext (funext fun k ↦ u.map_add _ _)
 
 /-- The linear map H²(G,M) → H²(H,N) induced by a compatible pair: continuous φ: H → G and
 continuous φ-equivariant linear u: M → N. -/
-def pairMapH2 : H2 ρ →ₗ[R] H2 ρ' := mapQ _ _ ⟨⟨fun f ↦ ⟨(u <| f.1 <| ·.map φ φ), f.2.imp (by
-  fun_prop) (by aesop)⟩, by bound⟩, by bound⟩ fun f ⟨c, _, _⟩ ↦ ⟨u ∘ c ∘ φ, by fun_prop, by aesop⟩
+def pairMapH2 : H2 ρ →ₗ[R] H2 ρ' := mapQ _ _ ⟨⟨fun f ↦ ⟨(u <| f.val <| ·.map φ φ), f.property.imp
+  (by fun_prop) (by aesop)⟩, by bound⟩, by bound⟩ fun f ⟨c, _, _⟩ ↦
+  ⟨u ∘ c ∘ φ, by fun_prop, by aesop⟩
 
 variable (R) in
 /-- The R-linear representation of a monoid G on M obtained from a homomorphism χ : G → S into a

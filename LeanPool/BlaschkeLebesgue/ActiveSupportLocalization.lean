@@ -36,8 +36,8 @@ theorem isMaxOn_inner_of_eventually_mem {K S : Set E} {x u : E}
     (hmax : IsMaxOn (fun y ↦ ⟪u, y⟫_ℝ) K x)
     (hnear : ∀ᶠ y in 𝓝 x, y ∈ S → y ∈ K) :
     IsMaxOn (fun y ↦ ⟪u, y⟫_ℝ) S x := by
-  apply IsMaxOn.of_isLocalMaxOn_of_concaveOn hx
-    (h_conc := (innerSL ℝ u).toLinearMap.concaveOn hS)
+  refine IsMaxOn.of_isLocalMaxOn_of_concaveOn hx ?_
+    ((innerSL ℝ u).toLinearMap.concaveOn hS)
   filter_upwards [hnear.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin]
     with y hy hyS
   exact hmax (hy hyS)

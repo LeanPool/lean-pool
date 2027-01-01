@@ -32,7 +32,7 @@ variable {w : ℕ}
 
 /-- `b'` is a (branching) child of the branching node `b`. -/
 def GBranch.IsChildOf {w : ℕ} {tree : Fin w → TTree} (b' b : GBranch tree) : Prop :=
-  b'.1.1 = b.1.1 ∧ ∃ i : Fin 3, b'.1.2 = b.1.2 ++ [i]
+  b'.val.1 = b.val.1 ∧ ∃ i : Fin 3, b'.val.2 = b.val.2 ++ [i]
 
 end Kernels
 end WaveTurbulence

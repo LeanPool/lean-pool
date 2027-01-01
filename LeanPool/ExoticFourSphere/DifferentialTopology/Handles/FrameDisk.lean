@@ -33,7 +33,7 @@ lemma exists_twisted_disk_thickening
    frameTransition g w ∘ (Subtype.val : unitCircle → ℂ))
      (C := fun _ => 1) isOpen_quarterTurnArc quarterTurnArc_nonempty
     (continuous_iff_continuousAt.mpr fun x => (m x).continuousAt.comp
-      continuous_subtype_val.continuousAt)
+      continuous_subtypeVal.continuousAt)
     continuous_const (fun x => (e _ x.prop).invert (p _ (circle_mem_closedDisk x))) (fun _ =>
       iso_one _)
  let v := g ∘ rotateNormal a

@@ -73,7 +73,7 @@ theorem transitionHistorySplit_IicProdIoc {α : Type*} (t : ℕ)
   apply Prod.ext
   · funext i
     simp [transitionHistorySplit, Preorder.frestrictLe₂_apply,
-      _root_.IicProdIoc, Finset.mem_Iic.mp i.2]
+      _root_.IicProdIoc, Finset.mem_Iic.mp i.property]
   · simp [transitionHistorySplit, transitionHistoryNext, transitionIocNext,
       _root_.IicProdIoc]
 

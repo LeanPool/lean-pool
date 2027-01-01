@@ -76,12 +76,12 @@ noncomputable instance : CompleteSpace (H1CoerciveHilbertSpace (U := U)) := by
 /-- The scalar `L²(U)` value component of a point in the coercive Hilbert
 graph. -/
 abbrev value (z : H1CoerciveHilbertSpace (U := U)) : ScalarL2 U :=
-  z.1.fst
+  z.val.fst
 
 /-- The Hilbert-vector `L²(U)` gradient component of a point in the coercive
 Hilbert graph. -/
 abbrev gradient (z : H1CoerciveHilbertSpace (U := U)) : HilbertVectorL2 U :=
-  z.1.snd
+  z.val.snd
 
 /-- The scalar-value projection from the coercive Hilbert graph. -/
 @[expose]
@@ -186,10 +186,10 @@ Hilbert graph. -/
 noncomputable def toH1MeanZeroFunction
     (z : H1CoerciveHilbertSpace (U := U)) : H1MeanZeroFunction U := by
   let zp : ScalarL2 U × HilbertVectorL2 U :=
-    (h1CoerciveHilbertAmbientEquiv (U := U)) z.1
+    (h1CoerciveHilbertAmbientEquiv (U := U)) z.val
   have hzp :
       zp ∈ h1MeanZeroGraphClosedSubmodule (U := U) := by
-    exact (ClosedSubmodule.mem_comap).1 z.2
+    exact (ClosedSubmodule.mem_comap).1 z.property
   let hzGraph :
       zp ∈ h1GraphClosedSubmodule (U := U) :=
     (mem_h1MeanZeroGraphClosedSubmodule_iff (U := U) zp).mp hzp |>.1
@@ -267,10 +267,10 @@ theorem norm_le_max_constant_one_mul_norm_gradient
       ‖z‖ = Real.sqrt (a ^ 2 + b ^ 2) := by
     calc
       ‖z‖ = ‖(z : H1CoerciveHilbertAmbient (U := U))‖ := by rfl
-      _ = Real.sqrt (‖z.1.fst‖ ^ 2 + ‖z.1.snd‖ ^ 2) := by
-            exact WithLp.prod_norm_eq_of_L2 (x := z.1)
+      _ = Real.sqrt (‖z.val.fst‖ ^ 2 + ‖z.val.snd‖ ^ 2) := by
+            exact WithLp.prod_norm_eq_of_L2 (x := z.val)
       _ = Real.sqrt (a ^ 2 + b ^ 2) := by
-            rw [show a = ‖z.1.fst‖ by rfl, show b = ‖z.1.snd‖ by rfl]
+            rw [show a = ‖z.val.fst‖ by rfl, show b = ‖z.val.snd‖ by rfl]
   have hsqrt_le : Real.sqrt (a ^ 2 + b ^ 2) ≤ a + b := by
     refine Real.sqrt_le_iff.mpr ?_
     constructor

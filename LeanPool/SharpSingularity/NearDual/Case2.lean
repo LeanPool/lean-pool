@@ -37,13 +37,13 @@ variable {n : ℕ}
 /-- The `R × Sp` submatrix modulo `p`. -/
 def subRS (A : Matrix (Fin n) (Fin n) ℤ) (R Sp : Finset (Fin n)) (p : ℕ) :
     Matrix R Sp (ZMod p) :=
-  Matrix.of fun i j => ((A i.1 j.1 : ℤ) : ZMod p)
+  Matrix.of fun i j => ((A i.val j.val : ℤ) : ZMod p)
 
 theorem mulVec_eq_subRS {A : Matrix (Fin n) (Fin n) ℤ} {R Sp : Finset (Fin n)} {p : ℕ}
     (x : Fin n → ZMod p) (hx : ∀ j, j ∉ Sp → x j = 0) (i : R) :
-    (A.map (Int.cast : ℤ → ZMod p) *ᵥ x) i.1 = (subRS A R Sp p *ᵥ fun j => x j.1) i := by
+    (A.map (Int.cast : ℤ → ZMod p) *ᵥ x) i.val = (subRS A R Sp p *ᵥ fun j => x j.val) i := by
   simp only [mulVec, dotProduct, map_apply, subRS, of_apply]
-  rw [sum_coe_sort Sp (fun j => ((A i.1 j : ℤ) : ZMod p) * x j)]
+  rw [sum_coe_sort Sp (fun j => ((A i.val j : ℤ) : ZMod p) * x j)]
   exact (sum_subset (subset_univ Sp) fun j _ hj => by rw [hx j hj, mul_zero]).symm
 
 /-- The vectors supported in `Sp` killed by the rows `R`, as a kernel. -/
@@ -55,26 +55,26 @@ theorem card_kerRows_eq (A : Matrix (Fin n) (Fin n) ℤ) (R Sp : Finset (Fin n))
   classical
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   refine Nat.card_congr
-    { toFun := fun x => ⟨fun j => x.1 j.1, ?_⟩
-      invFun := fun y => ⟨fun i => if h : i ∈ Sp then y.1 ⟨i, h⟩ else 0, ?_⟩
+    { toFun := fun x => ⟨fun j => x.val j.val, ?_⟩
+      invFun := fun y => ⟨fun i => if h : i ∈ Sp then y.val ⟨i, h⟩ else 0, ?_⟩
       left_inv := fun x => ?_
       right_inv := fun y => ?_ }
   · rw [LinearMap.mem_ker, mulVecLin_apply]
     ext i
-    rw [← mulVec_eq_subRS _ x.2.1 i]
-    exact x.2.2 i.1 i.2
-  · have hs : ∀ i, i ∉ Sp → (fun i => if h : i ∈ Sp then y.1 ⟨i, h⟩ else 0) i = 0 :=
+    rw [← mulVec_eq_subRS _ x.property.1 i]
+    exact x.property.2 i.val i.property
+  · have hs : ∀ i, i ∉ Sp → (fun i => if h : i ∈ Sp then y.val ⟨i, h⟩ else 0) i = 0 :=
       fun i hi => by simp [hi]
     refine ⟨hs, fun i hi => ?_⟩
     rw [mulVec_eq_subRS (R := R) _ hs ⟨i, hi⟩]
-    have := y.2
+    have := y.property
     rw [LinearMap.mem_ker, mulVecLin_apply] at this
     have h2 := congrFun this ⟨i, hi⟩
     simpa using h2
   · ext i
     by_cases h : i ∈ Sp
     · simp [h]
-    · simp [h, x.2.1 i h]
+    · simp [h, x.property.1 i h]
   · ext j
     simp
 
@@ -86,8 +86,7 @@ theorem card_kerRows_eq_pow (A : Matrix (Fin n) (Fin n) ℤ) (R Sp : Finset (Fin
   rw [card_kerRows_eq, Module.natCard_eq_pow_finrank (K := ZMod p), Nat.card_zmod]
   congr 1
   have h := LinearMap.finrank_range_add_finrank_ker (subRS A R Sp p).mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe] at h
-  unfold Matrix.rank
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe, Matrix.finrank_range_mulVecLin] at h
   omega
 
 /-- The columns of `Sp` met by the rows `R` number at most `3 rank`. -/
@@ -98,7 +97,7 @@ theorem card_covered_le_rank {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 A)
   obtain ⟨b, hb, hsp⟩ := exists_row_basis (subRS A R Sp p)
   rw [← hb]
   have hcov : (Sp.filter fun j => ∃ i ∈ R, A i j ≠ 0) ⊆
-      b.biUnion fun i => univ.filter fun j => A i.1 j ≠ 0 := by
+      b.biUnion fun i => univ.filter fun j => A i.val j ≠ 0 := by
     intro j hj
     obtain ⟨hjS, i0, hi0R, hi0⟩ := mem_filter.mp hj
     by_contra hno
@@ -113,9 +112,9 @@ theorem card_covered_le_rank {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 A)
     change (A i0 j : ZMod p) = 0 at this
     exact hA.cast_ne_zero hp3 hi0 this
   calc (Sp.filter fun j => ∃ i ∈ R, A i j ≠ 0).card
-      ≤ (b.biUnion fun i => univ.filter fun j => A i.1 j ≠ 0).card := card_le_card hcov
-    _ ≤ ∑ i ∈ b, (univ.filter fun j => A i.1 j ≠ 0).card := card_biUnion_le
-    _ ≤ ∑ _i ∈ b, 3 := sum_le_sum fun i _ => hA.card_row_support i.1
+      ≤ (b.biUnion fun i => univ.filter fun j => A i.val j ≠ 0).card := card_le_card hcov
+    _ ≤ ∑ i ∈ b, (univ.filter fun j => A i.val j ≠ 0).card := card_biUnion_le
+    _ ≤ ∑ _i ∈ b, 3 := sum_le_sum fun i _ => hA.card_row_support i.val
     _ = 3 * b.card := by rw [sum_const, smul_eq_mul, mul_comm]
 
 /-- Incidences of the rows `R` into `Sp` are at most three per covered column. -/

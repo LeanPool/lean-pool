@@ -68,11 +68,11 @@ instance (K : ChainComplex (ChainComplex C ℕ) ℕ) :
     HomologicalComplex₂.HasTotal K (.down ℕ) := by
   intro n
   let f (pq : ((down ℕ).π (down ℕ) (down ℕ) ⁻¹' {n})) : Fin (n + 1) × Fin (n + 1) :=
-    ⟨⟨pq.1.1, by
-      have := pq.2
+    ⟨⟨pq.val.1, by
+      have := pq.property
       simp only [Set.mem_preimage, π_def, Set.mem_singleton_iff] at this
-      lia⟩, ⟨pq.1.2, by
-      have := pq.2
+      lia⟩, ⟨pq.val.2, by
+      have := pq.property
       simp only [Set.mem_preimage, π_def, Set.mem_singleton_iff] at this
       lia⟩⟩
   have := Finite.of_injective f (fun _ _ ↦ by grind)
@@ -103,11 +103,11 @@ The Alexander-Whitney and shuffle maps are built from the standard front and bac
 
 /-- Front face inclusion `[p] ⟶ [p+q]`: the unique monotone map sending `i ↦ i`. -/
 def ιFront (p q : ℕ) : (⦋p⦌ : SimplexCategory) ⟶ ⦋p + q⦌ :=
-  SimplexCategory.mkHom ⟨fun i => ⟨i.1, by omega⟩, fun _ _ h => h⟩
+  SimplexCategory.mkHom ⟨fun i => ⟨i.val, by omega⟩, fun _ _ h => h⟩
 
 /-- Back face inclusion `[q] ⟶ [p+q]`: the unique monotone map sending `j ↦ p + j`. -/
 def ιBack (p q : ℕ) : (⦋q⦌ : SimplexCategory) ⟶ ⦋p + q⦌ :=
-  SimplexCategory.mkHom ⟨fun j => ⟨p + j.1, by omega⟩, fun _ _ h => Nat.add_le_add_left h _⟩
+  SimplexCategory.mkHom ⟨fun j => ⟨p + j.val, by omega⟩, fun _ _ h => Nat.add_le_add_left h _⟩
 
 private lemma val_ιFront_apply (p q : ℕ) (i : Fin ((⦋p⦌ : SimplexCategory).len + 1)) :
     ((ιFront p q).toOrderHom i : ℕ) = i := rfl
@@ -356,7 +356,7 @@ private lemma sum_bij_front {α : Type*} [AddCommMonoid α] {j : ℕ} (x : Fin (
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       omega⟩)
     (fun y _ => (⟨↑(↑y : Fin (j + 2)), by
-      have := (Finset.mem_filter.mp y.2).2
+      have := (Finset.mem_filter.mp y.property).2
       omega⟩ : Fin (↑x + 1)))
     ?_ ?_ ?_ ?_ ?_
   · intros; exact Finset.mem_univ _
@@ -380,7 +380,7 @@ private lemma sum_bij_back {α : Type*} [AddCommMonoid α] {j : ℕ} (x : Fin (j
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       omega⟩)
     (fun y _ => (⟨↑(↑y : Fin (j + 2)) - (↑x + 1), by
-      have h1 := (Finset.mem_filter.mp y.2).2
+      have h1 := (Finset.mem_filter.mp y.property).2
       have h2 := (↑y : Fin (j + 2)).isLt
       omega⟩ : Fin (j - ↑x + 1)))
     ?_ ?_ ?_ ?_ ?_
@@ -389,7 +389,7 @@ private lemma sum_bij_back {α : Type*} [AddCommMonoid α] {j : ℕ} (x : Fin (j
   · intros; apply Fin.ext; simp
   · intro y hy
     apply Subtype.ext; apply Fin.ext
-    have hgt := (Finset.mem_filter.mp y.2).2
+    have hgt := (Finset.mem_filter.mp y.property).2
     simp at hgt ⊢
     omega
   · intros; simpa using hfg _
@@ -552,12 +552,14 @@ noncomputable def alexanderWhitney (X : BisimplicialObject C) :
       congr 1
       simp only [Category.assoc]
       rw [awComponent_top_face_eq_bottom_face]
-      generalize hq : j + 1 - ↑x = q at *
-      have hq' : j - ↑x + 1 = q := by omega
-      subst hq'
-      simp only [eqToHom_trans_assoc]
-      congr 1
-      simp only [eqToHom_refl, Category.id_comp]
+      have move_cast {a b : ℕ} (h : a = b) :
+          X.awComponent ↑x a ≫ eqToHom (congrArg (fun n => X _⦋↑x⦌ _⦋n⦌) h) =
+            eqToHom (congrArg (fun n => X _⦋↑x + n⦌ _⦋↑x + n⦌) h) ≫ X.awComponent ↑x b := by
+        subst b
+        simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
+      have hq : j + 1 - ↑x = j - ↑x + 1 := by omega
+      slice_rhs 2 3 => rw [move_cast hq]
+      simp only [Category.assoc, eqToHom_trans_assoc]
 /-! ### Shuffle map
 
 The shuffle map `F₁(X) ⟶ F₂(X)` is defined on each bidegree `(p, q)` by the signed sum over
@@ -565,11 +567,11 @@ The shuffle map `F₁(X) ⟶ F₂(X)` is defined on each bidegree `(p, q)` by th
 
 /-- First projection of a shuffle as a `SimplexCategory` morphism `⦋p+q⦌ ⟶ ⦋p⦌`. -/
 def shuffleFstHom {p q : ℕ} (μ : Shuffle p q) : (⦋p + q⦌ : SimplexCategory) ⟶ ⦋p⦌ :=
-  SimplexCategory.Hom.mk (OrderHom.fst.comp μ.1)
+  SimplexCategory.Hom.mk (OrderHom.fst.comp μ.val)
 
 /-- Second projection of a shuffle as a `SimplexCategory` morphism `⦋p+q⦌ ⟶ ⦋q⦌`. -/
 def shuffleSndHom {p q : ℕ} (μ : Shuffle p q) : (⦋p + q⦌ : SimplexCategory) ⟶ ⦋q⦌ :=
-  SimplexCategory.Hom.mk (OrderHom.snd.comp μ.1)
+  SimplexCategory.Hom.mk (OrderHom.snd.comp μ.val)
 
 /-- The `(p, q)` component of the shuffle map. -/
 noncomputable def ezComponent (X : BisimplicialObject C) (p q : ℕ) :
@@ -601,7 +603,7 @@ lemma fstHom_insertLeftStep_comp_δ {p q n : ℕ}
   simp only at hi
   have hface := Shuffle.insertLeftStep_face ν j ⟨i, by omega⟩
   suffices harg : ∀ (a b : Fin ((p + 1) + q + 1)), a.val = b.val →
-      (ν.insertLeftStep j).1 a = (ν.insertLeftStep j).1 b from
+      (ν.insertLeftStep j).val a = (ν.insertLeftStep j).val b from
     congrArg (fun x => (x.1 : ℕ)) ((harg _ _ (by
       dsimp [SimplexCategory.δ, Fin.succAboveOrderEmb, SimplexCategory.comp_toOrderHom,
         SimplexCategory.eqToHom_toOrderHom, Fin.castOrderIso]
@@ -626,7 +628,7 @@ private lemma sndHom_insertLeftStep_comp_δ {p q n : ℕ}
   simp only at hi
   have hface := Shuffle.insertLeftStep_face ν j ⟨i, by omega⟩
   suffices harg : ∀ (a b : Fin ((p + 1) + q + 1)), a.val = b.val →
-      (ν.insertLeftStep j).1 a = (ν.insertLeftStep j).1 b from
+      (ν.insertLeftStep j).val a = (ν.insertLeftStep j).val b from
     congrArg (fun x => (x.2 : ℕ)) ((harg _ _ (by
       dsimp [SimplexCategory.δ, Fin.succAboveOrderEmb, SimplexCategory.comp_toOrderHom,
         SimplexCategory.eqToHom_toOrderHom, Fin.castOrderIso]
@@ -651,7 +653,7 @@ private lemma fstHom_insertRightStep_comp_δ {p q n : ℕ}
   simp only at hi
   have hface := Shuffle.insertRightStep_face ν k ⟨i, by omega⟩
   suffices harg : ∀ (a b : Fin (p + (q + 1) + 1)), a.val = b.val →
-      (ν.insertRightStep k).1 a = (ν.insertRightStep k).1 b from
+      (ν.insertRightStep k).val a = (ν.insertRightStep k).val b from
     congrArg (fun x => (x.1 : ℕ)) ((harg _ _ (by
       dsimp [SimplexCategory.δ, Fin.succAboveOrderEmb, SimplexCategory.comp_toOrderHom,
         SimplexCategory.eqToHom_toOrderHom, Fin.castOrderIso]
@@ -676,7 +678,7 @@ lemma sndHom_insertRightStep_comp_δ {p q n : ℕ}
   simp only at hi
   have hface := Shuffle.insertRightStep_face ν k ⟨i, by omega⟩
   suffices harg : ∀ (a b : Fin (p + (q + 1) + 1)), a.val = b.val →
-      (ν.insertRightStep k).1 a = (ν.insertRightStep k).1 b from
+      (ν.insertRightStep k).val a = (ν.insertRightStep k).val b from
     congrArg (fun x => (x.2 : ℕ)) ((harg _ _ (by
       dsimp [SimplexCategory.δ, Fin.succAboveOrderEmb, SimplexCategory.comp_toOrderHom,
         SimplexCategory.eqToHom_toOrderHom, Fin.castOrderIso]
@@ -787,10 +789,10 @@ private lemma ezComponent_boundary_left (X : BisimplicialObject C) (p' q j : ℕ
       · apply heq_of_eq; apply Fin.ext
         simp only [Shuffle.insertLeftIndex, Fin.val_cast]
         have hfst : ∀ (r₁ : Fin (p' + 0 + 1)),
-            ((default : Shuffle p' 0).1 r₁).1.val = r₁.val := by
+            ((default : Shuffle p' 0).val r₁).1.val = r₁.val := by
           intro r₁
           have hcs := Shuffle.coordSum_eq (default : Shuffle p' 0) r₁
-          have hsnd := Fin.eq_zero ((default : Shuffle p' 0).1 r₁).2
+          have hsnd := Fin.eq_zero ((default : Shuffle p' 0).val r₁).2
           simp [hsnd] at hcs; omega
         simp_rw [hfst]
         exact Fin.card_filter_val_lt.trans (by omega)
@@ -899,10 +901,10 @@ private lemma ezComponent_boundary_right (X : BisimplicialObject C) (p q' j : �
       · apply heq_of_eq; apply Fin.ext
         simp only [Shuffle.insertRightIndex, Fin.val_cast]
         have hsnd : ∀ (r₁ : Fin (0 + q' + 1)),
-            ((default : Shuffle 0 q').1 r₁).2.val = r₁.val := by
+            ((default : Shuffle 0 q').val r₁).2.val = r₁.val := by
           intro r₁
           have hcs := Shuffle.coordSum_eq (default : Shuffle 0 q') r₁
-          have hfst := Fin.eq_zero ((default : Shuffle 0 q').1 r₁).1
+          have hfst := Fin.eq_zero ((default : Shuffle 0 q').val r₁).1
           simp only [Fin.ext_iff, Fin.val_zero] at hfst
           omega
         simp_rw [hsnd]
@@ -1119,8 +1121,8 @@ private lemma ezComponent_boundary_aux (X : BisimplicialObject C) (p q j : ℕ)
         set idx₀ : Fin (p + 0) := ⟨min r.val (p + 0 - 1), by omega⟩
         have hcs1 := Shuffle.coordSum_eq μ idx₀.castSucc
         have hcs2 := Shuffle.coordSum_eq μ idx₀.succ
-        have hs1 := Fin.eq_zero (μ.1 idx₀.castSucc).2
-        have hs2 := Fin.eq_zero (μ.1 idx₀.succ).2
+        have hs1 := Fin.eq_zero (μ.val idx₀.castSucc).2
+        have hs2 := Fin.eq_zero (μ.val idx₀.succ).2
         simp only [Fin.ext_iff, Fin.val_zero] at hs1 hs2
         simp only [Fin.val_succ, Fin.val_castSucc] at hcs1 hcs2
         omega

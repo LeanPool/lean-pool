@@ -108,7 +108,7 @@ theorem cellDrift_window_measurable {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν : ℝ) (yc : Vec 2) (a b : ℝ) :
     Measurable (fun p : Set.Icc a b × Vec 2 => ocCellDrift α q Λ ζ m ν yc p.1 p.2) := by
   have hmap : Measurable (fun p : Set.Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   have hv : Measurable (fun p : ℝ × Vec 2 => ocCellDrift α q Λ ζ m ν yc p.1 p.2) :=
     (cellDrift_joint_contDiff (α := α) (q := q) (m := m) hΛ hζ ν yc).continuous.measurable
   change Measurable ((fun p : ℝ × Vec 2 => ocCellDrift α q Λ ζ m ν yc p.1 p.2) ∘

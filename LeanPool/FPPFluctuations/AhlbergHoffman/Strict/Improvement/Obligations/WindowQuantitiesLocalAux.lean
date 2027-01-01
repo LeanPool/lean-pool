@@ -150,8 +150,8 @@ end Walks
 /-- The occurrences whose level lies in `[lo, hi]` lie in the window of cuts `[cut (lo - 1), last
 (hi + 2))`.
 -/
-theorem occurrence_mem_window (p : ParametrizedWalk) {lo hi u : ℝ} (hlo : lo ≤ p.1.2 u) (hhi :
-  p.1.2 u ≤ hi) :
+theorem occurrence_mem_window (p : ParametrizedWalk) {lo hi u : ℝ} (hlo : lo ≤ p.val.2 u) (hhi :
+  p.val.2 u ≤ hi) :
     cutParameter p (lo - 1) ≤ u ∧ u < lastParameter p (hi + 1 + 1) := by
   refine ⟨(cutParameter_le_iff p _ _).mpr (by linarith), ?_⟩
   by_contra hcon
@@ -166,12 +166,12 @@ theorem gaugeAt_eq (π : RoadPair P g n) (c : RoadCopy Λ) {lo hi : ℝ} {R : Se
     (hR : ∀ i : ℤ, ⌊lo⌋ ≤ i → i ≤ ⌊hi⌋ + 1 → gaugeWindow g n c i ⊆ R) (x y : World π.U Λ) {κ : ℤ}
     (hκ : WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1 (mergeWorld R x y).1
       (lo - 1) (hi + 1 + 1) κ)
-    {u : ℝ} (hlo : lo ≤ (copyWalk π c x).1.2 u) (hhi : (copyWalk π c x).1.2 u ≤ hi) :
+    {u : ℝ} (hlo : lo ≤ (copyWalk π c x).val.2 u) (hhi : (copyWalk π c x).val.2 u ≤ hi) :
     gaugeAt π c (mergeWorld R x y) (u + κ) = gaugeAt π c x u := by
   obtain ⟨hu1, hu2⟩ := occurrence_mem_window (copyWalk π c x) hlo hhi
-  have hclock : (copyWalk π c (mergeWorld R x y)).1.2 (u + κ) = (copyWalk π c x).1.2 u :=
+  have hclock : (copyWalk π c (mergeWorld R x y)).val.2 (u + κ) = (copyWalk π c x).val.2 u :=
     hκ.clock u ⟨hu1, hu2.le⟩
-  set t := (copyWalk π c x).1.2 u with ht
+  set t := (copyWalk π c x).val.2 u with ht
   have hfl : (⌊t⌋ : ℝ) ≤ t := Int.floor_le t
   have hfl' : t - 1 < (⌊t⌋ : ℝ) := Int.sub_one_lt_floor t
   have hi1 : ⌊lo⌋ ≤ ⌊t⌋ := Int.floor_mono hlo

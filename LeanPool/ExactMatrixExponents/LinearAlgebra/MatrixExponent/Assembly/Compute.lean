@@ -268,6 +268,13 @@ theorem par {g : C.obj → D.obj} {v : C.obj → F} (h : Action F u L A B f w m)
   simpa only [Action, Prod.ext_iff, Prod.map_fst, Prod.map_snd, ite_and, mul_ite, mul_zero] using hh
 
 open scoped Classical in
+/-- Running an unweighted action in parallel leaves the original weight on the first input. -/
+theorem par_unweighted_right {g : C.obj → D.obj}
+    (h : Action F u L A B f w m) (k : Action F u L C D g (fun _ => 1) n) :
+    Action F u L (.pair A C) (.pair B D) (Prod.map f g) (fun x => w x.1) (m + n) := by
+  simpa only [mul_one] using h.par k
+
+open scoped Classical in
 theorem pre {g : C.obj → A.obj} (h : Action F u L A B f w m) (k : Map F u L C A g n) :
     Action F u L C B (f ∘ g) (w ∘ g) (n + m) := k.then_kernel h
 
@@ -353,6 +360,18 @@ theorem comp (h : Computes F u L A B x y w m) (k : Computes F u L B C y z v n) :
     hg', mul_ite, mul_zero]
 
 open scoped Classical in
+/-- Composing an unweighted computation before a weighted one keeps the second weight. -/
+theorem comp_unweighted_left (h : Computes F u L A B x y (fun _ => 1) m)
+    (k : Computes F u L B C y z v n) : Computes F u L A C x z v (m + n) := by
+  simpa only [one_mul] using h.comp k
+
+open scoped Classical in
+/-- Composing a weighted computation before an unweighted one keeps the first weight. -/
+theorem comp_unweighted_right (h : Computes F u L A B x y w m)
+    (k : Computes F u L B C y z (fun _ => 1) n) : Computes F u L A C x z w (m + n) := by
+  simpa only [mul_one] using h.comp k
+
+open scoped Classical in
 theorem par {q : I → D.obj} (h : Computes F u L A B x y w m) (k : Computes F u L C D z q v n) :
     Computes F u L (.pair A C) (.pair B D) (fun i => (x i, z i)) (fun i => (y i, q i))
       (fun i => w i * v i) (m + n) := by
@@ -361,6 +380,14 @@ theorem par {q : I → D.obj} (h : Computes F u L A B x y w m) (k : Computes F u
   refine ⟨_, hf.par hg, fun i t => ?_⟩
   simp only [he, hg', ite_mul, zero_mul]
   simp only [Prod.ext_iff, ite_and, mul_ite, mul_zero]
+
+open scoped Classical in
+/-- Running an unweighted computation in parallel keeps the second computation's weight. -/
+theorem par_unweighted_left {q : I → D.obj} (h : Computes F u L A B x y (fun _ => 1) m)
+    (k : Computes F u L C D z q v n) :
+    Computes F u L (.pair A C) (.pair B D) (fun i => (x i, z i)) (fun i => (y i, q i)) v
+      (m + n) := by
+  simpa only [one_mul] using h.par k
 
 open scoped Classical in
 theorem of_action {f : A.obj → B.obj} {p : A.obj → F} (h : Action F u L A B f p m)
@@ -383,6 +410,13 @@ theorem pair (hu : 3 ≤ u) (h : Computes F u L A B x y w m) (k : Computes F u L
   have cp := of_map (L := L) (x := x) (Map.circuit hu c) (fun _ => rfl)
   have hh := cp.comp (h.par k)
   simpa only [one_mul, ← mul_assoc, show 4 * 5 = 20 by decide] using hh
+
+open scoped Classical in
+/-- Pairing with an unweighted first computation keeps the second computation's weight. -/
+theorem pair_unweighted_left (hu : 3 ≤ u) (h : Computes F u L A B x y (fun _ => 1) m)
+    (k : Computes F u L A C x z v n) :
+    Computes F u L A (.pair B C) x (fun i => (y i, z i)) v (20 * A.width + (m + n)) := by
+  simpa only [one_mul] using h.pair hu k
 
 end Computes
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly

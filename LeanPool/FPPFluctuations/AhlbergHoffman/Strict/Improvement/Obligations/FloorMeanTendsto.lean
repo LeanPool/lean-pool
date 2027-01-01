@@ -53,7 +53,7 @@ theorem floorMean_tendsto
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (x : Plane) :
     Tendsto (fun k : ℕ+ =>
         ((k : ℕ) : ℝ)⁻¹ * (meanPassage P (latticeFloor (((k : ℕ) : ℝ) • x))).toReal)
-      atTop (𝓝 (μ.1 x)) := by
+      atTop (𝓝 (μ.val x)) := by
   exact FloorMeanAux.floorMean_tendsto_of_moment hPF
     (MI.integrable_weight_of_moment hp hMoment) hμ x
 

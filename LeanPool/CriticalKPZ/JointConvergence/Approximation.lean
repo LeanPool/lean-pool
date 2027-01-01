@@ -126,7 +126,7 @@ theorem tendstoInDistribution_of_approx {k : ℕ} {Ω' Ω : Type*} [MeasurableSp
           (∫ z, F z ∂P.map (Yl j)) = ∫ ω, F (Yl j ω) ∂P :=
         integral_map (hY j).aemeasurable_limit
           (hF.continuous.measurable.aestronglyMeasurable)
-      simpa only [ProbabilityMeasure.coe_mk, hmapN, hmapLim] using hmap
+      simpa only [Measure.coe_toProbabilityMeasure, hmapN, hmapLim] using hmap
     have hfirst : ∀ᶠ N in atTop,
         |(∫ ω, F (X N ω) ∂(μ N)) - (∫ ω, F (Y j N ω) ∂(μ N))| ≤ (K : ℝ) * η := by
       filter_upwards [hj.2] with N hN
@@ -162,7 +162,7 @@ theorem tendstoInDistribution_of_approx {k : ℕ} {Ω' Ω : Type*} [MeasurableSp
     integral_map (hXm N) (hF.continuous.measurable.aestronglyMeasurable)
   have hmapLim : (∫ z, F z ∂P.map L) = ∫ ω, F (L ω) ∂P :=
     integral_map hLm (hF.continuous.measurable.aestronglyMeasurable)
-  simpa only [ProbabilityMeasure.coe_mk, hmapX, hmapLim] using htest
+  simpa only [Measure.coe_toProbabilityMeasure, hmapX, hmapLim] using htest
 
 end Critical2DKPZ.JointConvergence
 

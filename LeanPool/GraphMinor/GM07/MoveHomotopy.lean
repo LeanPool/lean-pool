@@ -64,31 +64,31 @@ theorem isHomotopic_of_chart [T2Space S] {K : ℂ → S} {Z : Set ℂ} (hZ : IsC
     {a b : S} (p q : Path a b) (hq : ∀ u, q u = α (p u)) : p.Homotopic q := by
   classical
   have hcom : CompactSpace Z := isCompact_iff_compactSpace.mp hZ
-  let e0 : Z → K '' Z := fun z => ⟨K z.1, mem_image_of_mem K z.2⟩
+  let e0 : Z → K '' Z := fun z => ⟨K z.val, mem_image_of_mem K z.property⟩
   have he0c : Continuous e0 := (hc.domRestrict).subtype_mk _
-  have he0b : Function.Bijective e0 := ⟨fun x y h => Subtype.ext (hi x.2 y.2
+  have he0b : Function.Bijective e0 := ⟨fun x y h => Subtype.ext (hi x.property y.property
     (congrArg Subtype.val h)), fun ⟨w, z, hz, hw⟩ => ⟨⟨z, hz⟩, Subtype.ext hw⟩⟩
   let e : Z ≃ₜ K '' Z := (Equiv.ofBijective e0 he0b).toHomeomorphOfIsInducing
     (he0c.isClosedEmbedding he0b.1).isInducing
-  let ρ : S → ℂ := fun x => if h : x ∈ K '' Z then (e.symm ⟨x, h⟩).1 else 0
+  let ρ : S → ℂ := fun x => if h : x ∈ K '' Z then (e.symm ⟨x, h⟩).val else 0
   have hρc : ContinuousOn ρ (K '' Z) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have : (K '' Z).domRestrict ρ = fun x => (e.symm x).1 := by
+    have : (K '' Z).domRestrict ρ = fun x => (e.symm x).val := by
       ext z
-      change ρ z.1 = (e.symm z).1
-      exact dite_eq_left z.2
+      change ρ z.val = (e.symm z).val
+      exact dite_eq_left z.property
     rw [this]
     fun_prop
   have hρZ : ∀ x ∈ K '' Z, ρ x ∈ Z := fun x hx => by
     simp only [ρ, dite_eq_left hx]
-    exact (e.symm ⟨x, hx⟩).2
+    exact (e.symm ⟨x, hx⟩).property
   have hKρ : ∀ x ∈ K '' Z, K (ρ x) = x := fun x hx => by
     simp only [ρ, dite_eq_left hx]
     exact congrArg Subtype.val (e.apply_symm_apply ⟨x, hx⟩)
   have hZc : IsClosed (K '' Z) := (hZ.image_of_continuousOn hc).isClosed
-  let line : unitInterval → ℂ → ℂ → ℂ := fun t z w => (1 - t.1 : ℝ) • z + (t.1 : ℝ) • w
+  let line : unitInterval → ℂ → ℂ → ℂ := fun t z w => (1 - t.val : ℝ) • z + (t.val : ℝ) • w
   have hline : ∀ t, ∀ z ∈ Z, ∀ w ∈ Z, line t z w ∈ Z := fun t z hz w hw =>
-    hconv hz hw (by linarith [t.2.2]) t.2.1 (by ring)
+    hconv hz hw (by linarith [t.property.2]) t.property.1 (by ring)
   let F : unitInterval × unitInterval → S := fun w => if p w.2 ∈ K '' Z then K (line w.1 (ρ
     (p w.2)) (ρ (α (p w.2)))) else p w.2
   let A : Set unitInterval := p ⁻¹' (K '' Z)
@@ -105,8 +105,9 @@ theorem isHomotopic_of_chart [T2Space S] {K : ℂ → S} {Z : Set ℂ} (hZ : IsC
       (p w.2)))) (univ ×ˢ A) := by
       simp only [line]
       exact (((by fun_prop : Continuous fun w : unitInterval × unitInterval =>
-        (1 - w.1.1 : ℝ)).continuousOn).smul h1).add ((by fun_prop : Continuous fun w : unitInterval
-          × unitInterval => (w.1.1 : ℝ)).continuousOn.smul h2)
+        (1 - w.1.val : ℝ)).continuousOn).smul h1).add
+            ((by fun_prop : Continuous fun w : unitInterval
+          × unitInterval => (w.1.val : ℝ)).continuousOn.smul h2)
     refine (hc.comp h3 fun w hw => hline _ _ (hρZ _ hw.2) _ (hρZ _ (hin _ hw.2))).congr fun w hw
       => ?_
     exact ite_eq_left hw.2
@@ -408,8 +409,8 @@ theorem exists_line_slide (hS : IsSurface S) {A : unitInterval → S} (hA : IsAr
       rw [hα, ← hj', he]
       exact hRN w' hw' (hle.trans hre)
     · exact .inl (hout z hzR)
-  · have h1 : θ t ∈ Icc a b := ⟨hθm.monotone (show (0 : unitInterval) ≤ t from t.2.1),
-      (hθm.monotone (show t ≤ 1 from t.2.2)).trans hmb.le⟩
+  · have h1 : θ t ∈ Icc a b := ⟨hθm.monotone (show (0 : unitInterval) ≤ t from t.property.1),
+      (hθm.monotone (show t ≤ 1 from t.property.2)).trans hmb.le⟩
     have h2 : j (α (A t)) = K ((ψ (θ t) : ℝ) : ℂ) := by
       rw [hα, ← hKA, he2 _ h1]
     have h3 : ψ (θ t) ∈ Icc a x := by
@@ -417,7 +418,7 @@ theorem exists_line_slide (hS : IsSurface S) {A : unitInterval → S} (hA : IsAr
       · rw [← hψa]
         exact hψm.monotone h1.1
       · rw [← hψx]
-        exact hψm.monotone (hθm.monotone (show t ≤ 1 from t.2.2))
+        exact hψm.monotone (hθm.monotone (show t ≤ 1 from t.property.2))
     refine (hNj _).mp ?_
     rw [h2]
     refine hRN _ ⟨⟨?_, ?_⟩, ?_⟩ ?_

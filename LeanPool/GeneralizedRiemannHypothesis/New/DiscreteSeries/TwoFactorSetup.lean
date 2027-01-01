@@ -36,14 +36,14 @@ def HCParam.phase (x : Matrix n n ℂ × Matrix m m ℂ) :=
 and Λ strictly decreasing within [−3B, −B]. -/
 structure IsSteep where
   sign_inl x : ε (e (.inl x)) = 1
-  sign_inr i : ε (e (.inr i)) = (-1) ^ i.1
+  sign_inr i : ε (e (.inr i)) = (-1) ^ i.val
   weight_eq_zero x : l.lowestKType (e (.inl x)) = 0
   weight_strictAnti : StrictAnti fun i ↦ l.lowestKType (e (.inr i))
   weight_mem i : (l.lowestKType (e (.inr i)) : ℝ) ∈ Icc (-3 * B) (-B)
 
 /-- For a homomorphism j : S → U(diag ε) × U(diag η) and s in S, the pair of matrices (g − 1, g'
 − 1), where j(s) = (g, g'). -/
-abbrev subOnePair s := ((j s).1.1.1 - 1, (j s).2.1.1 - 1)
+abbrev subOnePair s := ((j s).1.val.val - 1, (j s).2.val.val - 1)
 
 /-- For parameters l = 2λ, k = 2λ', j(s) = (g, g') and any function φ on S, the function θ(s) =
 ψ_λ(g) conj(ψ_λ'(g')) e^{−φ(s)}. -/
@@ -65,18 +65,19 @@ structure IsTwoFactor extends IsSteep l B e where
 attribute [local simp] diagonal_apply phase Matrix.mul_apply
 
 lemma exists_unitary_sub_one_eq_inclMatrix {Y : Type} [Finite Y] (e : X ⊕ Y ≃ n) (h : ∀ x,
-  ε (e (.inl x)) = 1) (k : uᴴ * u = 1) : ∃ s : USign ε, s.1.1 - 1 =
+  ε (e (.inl x)) = 1) (k : uᴴ * u = 1) : ∃ s : USign ε, s.val.val - 1 =
   inclMatrix ℂ (e ∘ .inl) * (u - 1) * (inclMatrix ℂ (e ∘ .inl))ᴴ := by
   let := Fintype.ofFinite Y
   exact ⟨U.of IsHermInvolution.isUnit _
     (by simp_all [← ext_iff, inclMatrix, signMatrix, reindex_equiv e]), add_sub_cancel_left ..⟩
 
 private lemma two_mul_re_sub_one_apply (g : USign ε) (i : n) :
-    2 * ((g.1.1 - 1) i i).re =
-      2 * ∑ j : n, ‖(g.1.1 - blockDiagPart ε g) i j‖ ^ 2 - ∑ j : n, ‖(g.1.1 - 1) i j‖ ^ 2 := by
-  have h_form : g.1.1 * (signMatrix ε * g.1.1ᴴ * signMatrix ε) = 1 := by
-    rw [← U.inv_mat, mul_nonsing_inv _ g.1.det_ne_zero.isUnit]
-  generalize g.1.1 = A at h_form ⊢
+    2 * ((g.val.val - 1) i i).re =
+      2 * ∑ j : n, ‖(g.val.val - blockDiagPart ε g) i j‖ ^ 2 - ∑ j : n,
+          ‖(g.val.val - 1) i j‖ ^ 2 := by
+  have h_form : g.val.val * (signMatrix ε * g.val.valᴴ * signMatrix ε) = 1 := by
+    rw [← U.inv_mat, mul_nonsing_inv _ g.val.det_ne_zero.isUnit]
+  generalize g.val.val = A at h_form ⊢
   have h_signed : ∑ j : n, (‖A i j‖ ^ 2 - 2 * ‖(A - blockDiagPart ε A) i j‖ ^ 2) = 1 := by
     have h_entry : (A * (signMatrix ε * Aᴴ * signMatrix ε)) i i = 1 := by
       rw [h_form, Matrix.one_apply_eq]
@@ -98,10 +99,10 @@ private lemma two_mul_re_sub_one_apply (g : USign ε) (i : n) :
   linarith
 
 lemma norm_sq_add_re_trace_le (g : USign ε) (a C : ℝ) (v w : n → ℤ) (h : ∀ i j, a * v i ^ 2 ≤ w i ∧
-    (ε i ≠ ε j → w i ≤ C)) : a * ‖intDiagonal v * (g.1.1 - 1)‖ ^ 2 + 2 *
-  (intDiagonal w * (g.1.1 - 1)).trace.re ≤ 2 * C * ‖g.1.1 - blockDiagPart ε g‖ ^ 2 := by
-  set x : Matrix n n ℂ := g.1.1 - 1
-  set y : Matrix n n ℂ := g.1.1 - blockDiagPart ε g with hy
+    (ε i ≠ ε j → w i ≤ C)) : a * ‖intDiagonal v * (g.val.val - 1)‖ ^ 2 + 2 *
+  (intDiagonal w * (g.val.val - 1)).trace.re ≤ 2 * C * ‖g.val.val - blockDiagPart ε g‖ ^ 2 := by
+  set x : Matrix n n ℂ := g.val.val - 1
+  set y : Matrix n n ℂ := g.val.val - blockDiagPart ε g with hy
   have h_row (i : n) : 2 * (x i i).re = 2 * ∑ j : n, ‖y i j‖ ^ 2 - ∑ j : n, ‖x i j‖ ^ 2 :=
     two_mul_re_sub_one_apply g i
   have h_trace : 2 * (intDiagonal w * x).trace.re =
@@ -126,10 +127,10 @@ lemma norm_sq_add_re_trace_le (g : USign ε) (a C : ℝ) (v w : n → ℤ) (h : 
 `ε : n → ℤˣ`. Then `‖g - 1‖² = 2 ‖y‖² - 2 re tr (g - 1)` in Frobenius norms, where
 `y = g.1.1 - blockDiagPart ε g` keeps the entries `g i j` with `ε i ≠ ε j` and is zero elsewhere. -/
 lemma norm_sub_one_sq (g : USign ε) :
-    ‖g.1.1 - 1‖ ^ 2 =
-      2 * ‖g.1.1 - blockDiagPart ε g‖ ^ 2 - 2 * (g.1.1 - 1).trace.re := by
-  set x : Matrix n n ℂ := g.1.1 - 1
-  set y : Matrix n n ℂ := g.1.1 - blockDiagPart ε g
+    ‖g.val.val - 1‖ ^ 2 =
+      2 * ‖g.val.val - blockDiagPart ε g‖ ^ 2 - 2 * (g.val.val - 1).trace.re := by
+  set x : Matrix n n ℂ := g.val.val - 1
+  set y : Matrix n n ℂ := g.val.val - blockDiagPart ε g
   have h_row (i : n) : ∑ j : n, ‖x i j‖ ^ 2 = 2 * ∑ j : n, ‖y i j‖ ^ 2 - 2 * (x i i).re := by
     linarith [two_mul_re_sub_one_apply g i]
   calc ‖x‖ ^ 2 = ∑ i : n, ∑ j : n, ‖x i j‖ ^ 2 := frobenius_norm_sq_eq_sum
@@ -175,21 +176,23 @@ lemma IsTwoFactor.phase_logOneAdd (H :
 open MatMul
 
 lemma dsCoeff_mul_eq_of_zero_weight_block {σ} (z : ∀ x : X, ε (σ x) = 1 ∧ l.lowestKType (σ x) = 0)
-  {k g t : USign ε} (hk : k.1.1 - 1 = inclMatrix ℂ σ * (u * (inclMatrix ℂ σ)ᴴ)) (e : t = k * g) :
-  intDiagonal l.lowestKType * (k.1.1 - 1) = 0 ∧ l.dsCoeff t =
-  l.dsCoeff g ∧ ‖t.1.1 - 1‖ ^ 2 + 2 * (t.1.1 - 1).trace.re ≤ 2 * ‖g.1.1 - blockDiagPart ε g‖ ^ 2 :=
-  have F i j : i ∉ range σ ∨ j ∉ range σ → k.1 i j = ite (i = j) 1 0 := by
+  {k g t : USign ε} (hk : k.val.val - 1 = inclMatrix ℂ σ * (u * (inclMatrix ℂ σ)ᴴ)) (e : t = k *
+      g) :
+  intDiagonal l.lowestKType * (k.val.val - 1) = 0 ∧ l.dsCoeff t =
+  l.dsCoeff g ∧ ‖t.val.val - 1‖ ^ 2 + 2 * (t.val.val - 1).trace.re ≤ 2 *
+      ‖g.val.val - blockDiagPart ε g‖ ^ 2 :=
+  have F i j : i ∉ range σ ∨ j ∉ range σ → k.val i j = ite (i = j) 1 0 := by
     simp_all [or_imp, sub_eq_iff_eq_add, inclMatrix, eq_comm]
   have M x : weightMinors l.lowestKType (k * x) = weightMinors l.lowestKType x :=
     finprod_congr fun t ↦ by rw [principalMinor_mul (by grind), principalMinor_eq_det,
-    (?_ : 1 - _ = ite (t ≤ 0) k.1.1 1)] <;> split <;> simp [field, ← ext_iff] <;> grind
+    (?_ : 1 - _ = ite (t ≤ 0) k.val.val 1)] <;> split <;> simp [field, ← ext_iff] <;> grind
   have c : ↑k ∈ blockDiagAlg ε := by grind [mem_blockDiagAlg]
   ⟨ext (by simp; grind), by
     simpa [*, ← frobenius_norm_mul_of_unitary (U_one_mem_unitaryGroup ⟨_, mem_maxCompactU.2 c⟩).1
       (g - _), dsCoeff, flenstedJensen] using norm_sq_add_re_trace_le t 1 1 1 1⟩
 
 lemma norm_dsCoeff_pow_four_le {h} [hg : l.HasLargeGap h] (g : USign ε) : ‖l.dsCoeff g‖ ^ 4 ≤
-  (1 + ‖g.1.1 - blockDiagPart ε g‖ ^ 2)⁻¹ ^ h := by
+  (1 + ‖g.val.val - blockDiagPart ε g‖ ^ 2)⁻¹ ^ h := by
   have b (X : Matrix n n ℂ) (H := X.posSemidef_conjTranspose_mul_self) (e := H.eigenvalues_nonneg) :
       1 + ‖X‖ ^ 2 ≤ ‖(Xᴴ * X).charpoly.eval (-1)‖ := by
     rw [← ofReal_re (_ ^ 2), ← trace_star_mul_self_eq_norm_sq]; simpa [H.1.charpoly_eq,
@@ -202,13 +205,14 @@ lemma norm_dsCoeff_pow_four_le {h} [hg : l.HasLargeGap h] (g : USign ε) : ‖l.
     det_neg, (le_div_iff₀ _).2 (norm_dsCoeff_sq_mul_det_pow_le_one hg (by bound) g)] <;> simp [sq,
     mul_pow, ↓map_neg]
   linear_combination (norm := (simp [blockDiagPart_eq, IsHermInvolution.mul_self,
-    IsHermInvolution.isHermitian.eq]; module)) congr(blockDiagPart ε ($(g.2) * signMatrix ε))
+    IsHermInvolution.isHermitian.eq]; module)) congr(blockDiagPart ε ($(g.property) * signMatrix ε))
 
 /-- Assume `IsTwoFactor`, B ≥ 1, 0 < r ≤ 1/100. If j(s) = (g, g') has ‖g−a_g‖²+‖g'−a_{g'}‖² ≤ r²
 (Frobenius, a the block diagonal part), some t has θ(t) = θ(s), θ = `HCParam.laplaceIntegrand`, with
 both components of j(t)−1 of norm ≤ 10r. -/
 lemma IsTwoFactor.exists_near_one (H : IsTwoFactor l k j τ B e φ) r (hB : 1 ≤ B) (e0 : 0 < r) (he :
-  r ≤ 100⁻¹) s (h : ‖(j s).1.1.1 - blockDiagPart ε (j s).1‖ ^ 2 + ‖(j s).2.1.1 - blockDiagPart η
+  r ≤ 100⁻¹) s (h : ‖(j s).1.val.val - blockDiagPart ε (j s).1‖ ^ 2 +
+  ‖(j s).2.val.val - blockDiagPart η
   (j s).2‖ ^ 2 ≤ r ^ 2) : ∃ t, l.laplaceIntegrand k j φ s =
   l.laplaceIntegrand k j φ t ∧ ‖(subOnePair j t).1‖ ≤ 10 * r ∧ ‖(subOnePair j t).2‖ ≤ 10 * r := by
   let χ i : ℤ := (e.symm i).elim 0 1
@@ -238,11 +242,11 @@ lemma IsTwoFactor.exists_near_one (H : IsTwoFactor l k j τ B e φ) r (hB : 1 �
   have cBound : ‖c‖ ^ 2 ≤ 6 * r ^ 2 := by
     have firstBound : B * ‖c‖ ^ 2 -
         2 * (intDiagonal l.lowestKType * (subOnePair j s).1).trace.re ≤
-          2 * (3 * B) * ‖(j s).1.1.1 - blockDiagPart ε (j s).1‖ ^ 2 := by
+          2 * (3 * B) * ‖(j s).1.val.val - blockDiagPart ε (j s).1‖ ^ 2 := by
       rw [diagonalNeg, Matrix.neg_mul, Matrix.trace_neg, Complex.neg_re] at firstTrace
       simpa only [c, Qeq.2.1, sub_eq_add_neg, mul_neg] using firstTrace
     have secondBound : 2 * (intDiagonal k.lowestKType * (subOnePair j s).2).trace.re ≤
-        2 * (3 * B) * ‖(j s).2.1.1 - blockDiagPart η (j s).2‖ ^ 2 := by simpa using secondTrace
+        2 * (3 * B) * ‖(j s).2.val.val - blockDiagPart η (j s).2‖ ^ 2 := by simpa using secondTrace
     have positiveB : 0 < B := zero_lt_one.trans_le hB
     have scaled := mul_le_mul_of_nonneg_left h (show 0 ≤ 6 * B by positivity)
     exact le_of_mul_le_mul_left (a := B)
@@ -262,7 +266,7 @@ lemma IsTwoFactor.exists_near_one (H : IsTwoFactor l k j τ B e φ) r (hB : 1 �
   have a := mem_unitaryGroup_iff (A := 1 + Nᴴ * Q).2 (by
     linear_combination (norm := (simp [star, N, c, *, IsHermInvolution.isHermitian.eq,
       ← (signMatrix ε).mul_assoc Q]; module)) congr(Qᴴ * Wᴴ *
-      $((j s).1.2) * W * Q - (signMatrix ε * $f * Q)ᴴ * N - Nᴴ * signMatrix ε * $f * Q))
+      $((j s).1.property) * W * Q - (signMatrix ε * $f * Q)ᴴ * N - Nᴴ * signMatrix ε * $f * Q))
   obtain ⟨s₀, s₀Eq⟩ := H.exists_diagonal _ a
   have h₁ : (subOnePair j s₀).1 = Q * ((1 + Nᴴ * Q - 1) * Qᴴ) := by
     simpa only [Q, Matrix.mul_assoc] using congrArg Prod.fst s₀Eq

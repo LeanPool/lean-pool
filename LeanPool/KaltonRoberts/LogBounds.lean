@@ -253,11 +253,11 @@ theorem log_lower_921_1250 : (-763597/2500000 : ℝ) ≤ Real.log (921/1250) := 
   -- We'll use the exponential property to simplify the expression. Note that $e^{763597 / 2500000}
   -- = \left(e^{1 / 2500000}\right)^{763597}$.
   suffices h_exp : (Real.exp (1 / 2500000)) ^ 763597 ≥ 1250 / 921 by
-    rw [ ← Real.exp_nat_mul ] at *; norm_num at *; linarith;
+    rw [ ← Real.exp_natCast_mul ] at *; norm_num at *; linarith;
   -- We'll use the exponential property to simplify the expression. Note that
   -- $(e^{1/2500000})^{763597} = e^{763597/2500000}$.
   suffices h_exp : Real.exp (763597 / 2500000) ≥ 1250 / 921 by
-    exact h_exp.trans_eq ( by rw [ ← Real.exp_nat_mul ]; ring_nf );
+    exact h_exp.trans_eq ( by rw [ ← Real.exp_natCast_mul ]; ring_nf );
   rw [ Real.exp_eq_exp_ℝ ];
   rw [ NormedSpace.exp_eq_tsum_div ];
   exact le_trans ( by norm_num ) ( Summable.sum_le_tsum ( Finset.range 10 ) ( fun _ _ => by

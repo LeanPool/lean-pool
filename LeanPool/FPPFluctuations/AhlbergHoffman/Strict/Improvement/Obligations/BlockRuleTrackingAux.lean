@@ -76,7 +76,7 @@ theorem exists_index_of_succ_le (E : ℤ → ℤ) (hE : ∀ m, E m + 1 ≤ E (m 
 /-- On a piece, the position of the concatenation is the position of the piece. -/
 theorem walkPoint_eq_pos (p : ParametrizedWalk) (W : AnyWalk) (N : ℤ) (u : ℝ)
     (h0 : (N : ℝ) ≤ u) (h1 : u < (N : ℝ) + (W.length : ℝ))
-    (hv : ∀ i : ℕ, i ≤ W.length → p.1.1 (N + (i : ℤ)) = W.2.2.getVert i) :
+    (hv : ∀ i : ℕ, i ≤ W.length → p.val.1 (N + (i : ℤ)) = W.2.2.getVert i) :
     walkPoint p u = W.pos (u - N) := by
   have hy0 : 0 ≤ u - (N : ℝ) := sub_nonneg.2 h0
   have hy1 : u - (N : ℝ) < (W.length : ℝ) := by linarith
@@ -88,10 +88,10 @@ theorem walkPoint_eq_pos (p : ParametrizedWalk) (W : AnyWalk) (N : ℤ) (u : ℝ
     rw [hfl]
     push_cast
     ring
-  have e1 : p.1.1 ⌊u⌋ = W.2.2.getVert ⌊u - (N : ℝ)⌋₊ := by
+  have e1 : p.val.1 ⌊u⌋ = W.2.2.getVert ⌊u - (N : ℝ)⌋₊ := by
     rw [hfl]
     exact hv _ hj.le
-  have e2 : p.1.1 (⌊u⌋ + 1) = W.2.2.getVert (⌊u - (N : ℝ)⌋₊ + 1) := by
+  have e2 : p.val.1 (⌊u⌋ + 1) = W.2.2.getVert (⌊u - (N : ℝ)⌋₊ + 1) := by
     rw [hfl, show N + ((⌊u - (N : ℝ)⌋₊ : ℕ) : ℤ) + 1 = N + ((⌊u - (N : ℝ)⌋₊ + 1 : ℕ) : ℤ) by
       push_cast
       ring]
@@ -106,13 +106,14 @@ theorem tracking_of_blocks (g : RoadGeometry f) (n D : ℕ+) (p : ParametrizedWa
     (idx : ℤ → ℤ) (W : ℤ → AnyWalk) (θ : ℤ → ℝ → ℝ) (R : ℝ)
     (hlen : ∀ m, 1 ≤ (W m).length)
     (hidx : ∀ m, idx (m + 1) = idx m + ((W m).length : ℤ))
-    (hvert : ∀ (m : ℤ) (i : ℕ), i ≤ (W m).length → p.1.1 (idx m + (i : ℤ) + k) = (W m).2.2.getVert
+    (hvert : ∀ (m : ℤ) (i : ℕ), i ≤ (W m).length → p.val.1 (idx m + (i : ℤ) + k) = (W m).2.2.getVert
     i)
     (hclock : ∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-      p.1.2 (((idx m + k : ℤ) : ℝ) + y) = θ m y / (D : ℝ))
+      p.val.2 (((idx m + k : ℤ) : ℝ) + y) = θ m y / (D : ℝ))
     (htrack : ∀ (m : ℤ), ∀ y ∈ Icc (0 : ℝ) ((W m).length : ℝ),
       ‖g.frame ((1 / (n : ℝ)) • (W m).pos y - θ m y • Improvement.directionA g)‖ ≤ R) (u : ℝ) :
-    ‖g.frame ((1 / ((D * n : ℕ+) : ℝ)) • walkPoint p u - p.1.2 u • Improvement.directionA g)‖ ≤ R /
+    ‖g.frame ((1 / ((D * n : ℕ+) : ℝ)) • walkPoint p u - p.val.2 u • Improvement.directionA g)‖ ≤
+        R /
     (D : ℝ) := by
   obtain ⟨m, hm0, hm1⟩ := exists_index_of_succ_le (fun m => idx m + k)
     (fun m => by rw [hidx m]; have := hlen m; omega) ⌊u⌋
@@ -125,7 +126,7 @@ theorem tracking_of_blocks (g : RoadGeometry f) (n D : ℕ+) (p : ParametrizedWa
   have hpt := walkPoint_eq_pos p (W m) (idx m + k) u hu0 hu1 (fun i hi => by
     rw [show idx m + k + (i : ℤ) = idx m + (i : ℤ) + k by ring]
     exact hvert m i hi)
-  have hclk : p.1.2 u = θ m (u - ((idx m + k : ℤ) : ℝ)) / (D : ℝ) := by
+  have hclk : p.val.2 u = θ m (u - ((idx m + k : ℤ) : ℝ)) / (D : ℝ) := by
     have h := hclock m (u - ((idx m + k : ℤ) : ℝ)) (by linarith) (by linarith)
     rwa [add_sub_cancel] at h
   rw [hpt, hclk]

@@ -112,7 +112,7 @@ theorem hasPotentialZeroTraceClosureRealization_of_convexDomain
     exact this
   rcases hFinRange with ⟨z, hz⟩
   -- Step 3: Upgrade `z : H10GraphClosedSpace U` to an honest `H¹₀` function.
-  rcases exists_h10Function_of_mem_h10GraphClosedSubmodule (U := U) hU z.2
+  rcases exists_h10Function_of_mem_h10GraphClosedSubmodule (U := U) hU z.property
     with ⟨u, hu_val, hu_grad⟩
   -- Step 4: Transport back to `VectorL2 U` and identify `u.toH1Function.grad` with `F`.
   have hgrad_eq :

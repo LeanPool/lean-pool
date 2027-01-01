@@ -86,7 +86,7 @@ theorem ouProcess_integral_sq (hB : IsPreBrownianReal B μ) {k : ℝ} (hk : 0 < 
   rw [integral_sq_of_hasLaw_gaussianReal hlaw, Real.coe_toNNReal _
     (vasicekSDEVariance_nonneg s (half_pos hk) (NNReal.coe_nonneg t))]
   have he : Real.exp (-(k / 2 * (t : ℝ))) ^ 2 = Real.exp (-(k * (t : ℝ))) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     ring_nf
   simp only [vasicekSDEMean, vasicekSDEVariance, zero_mul, add_zero, mul_pow, he]
   field_simp

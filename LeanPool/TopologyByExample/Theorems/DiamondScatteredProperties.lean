@@ -271,7 +271,7 @@ theorem exists_closed_tail (D : DiamondData) {F : Set (SpaceOf D)} (hF : IsClose
     have hDK_dense : ∀ t ∈ K, ∀ ε > 0, ∃ s ∈ DK, dist s t < ε := by
       intro t ht ε hε
       have hopen : IsOpen (Subtype.val ⁻¹' Metric.ball t ε : Set K) :=
-        Metric.isOpen_ball.preimage continuous_subtype_val
+        Metric.isOpen_ball.preimage continuous_subtypeVal
       have hne : (Subtype.val ⁻¹' Metric.ball t ε : Set K).Nonempty :=
         ⟨⟨t, ht⟩, Metric.mem_ball_self hε⟩
       obtain ⟨x, hxBall, hxDK⟩ := hDKd.inter_open_nonempty _ hopen hne
@@ -287,7 +287,7 @@ theorem exists_closed_tail (D : DiamondData) {F : Set (SpaceOf D)} (hF : IsClose
       have hUo : IsOpen U := by
         have : U = Subtype.val ⁻¹' Metric.ball (qn.1 : ℝ) (1 / (qn.2 + 1 : ℝ)) := rfl
         rw [this]
-        exact Metric.isOpen_ball.preimage continuous_subtype_val
+        exact Metric.isOpen_ball.preimage continuous_subtypeVal
       obtain ⟨_, hpU, p, ⟨hpF, hpNot⟩, rfl⟩ := mem_closure_iff.1 htCl U hUo htDist
       exact ⟨p, ⟨hpF, hpU⟩, not_lt.1 hpNot⟩
     let stepFn (α : OmegaOne) (qn : ℚ × ℕ) : OmegaOne :=

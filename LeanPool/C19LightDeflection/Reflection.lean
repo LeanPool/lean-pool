@@ -124,12 +124,12 @@ theorem planeFeed (a : Launch) (e : ℝ) (n : ℕ) (i j : CubicSite) :
     feed (beam a e) n 0 i j = 2*a.amp^2*Real.sin (Wave.phaseStep direction e)*
       Real.sin (waveAngle e (n+1) i - waveAngle e (n+1) j) := by
   have w : W (beam a e (n+1)) j = 0 := by
-    funext k; fin_cases k <;> simp [W,wedge,beam,Wave.history,c3Zero,
+    funext k; fin_cases k <;> simp [wedge,beam,Wave.history,c3Zero,
       LeanDirac.c3Zero]
   have z : feed (beam a e) n 0 i j =
       dotR ((beam a e (n+1)).chi j 0) ((beam a e (n+2)).chi i 0) -
       dotR ((beam a e (n+1)).chi j 0) ((beam a e n).chi i 0) := by
-    simp [feed,pullC,pullP,w,adj,dc,dotR,mul_sub]
+    simp [feed,pullC,pullP,w,adj_formula,dc,dotR,mul_sub]
   have eq (m : ℕ) (p : CubicSite) : (beam a e m).chi p 0 =
       Wave.carrier (mode a) (waveAngle e m p) 0 := rfl
   have t : waveAngle e (n+1) j - waveAngle e (n+2) i =
@@ -251,7 +251,7 @@ theorem invertedNeighbor (c : ℤ) (i : CubicSite) (d : C19Neighbor) :
 theorem invertedLap (c : ℤ) (f : CubicSite → C3) (i : CubicSite) :
     lap (f ∘ invertAt c) i = lap f (invertAt c i) := by
   funext k
-  unfold lap scalarC19Laplacian
+  unfold lap Stage1.InfiniteDynamics.lap scalarC19Laplacian
   apply Fintype.sum_equiv revPerm
   intro d
   simp only [Function.comp_apply,show revPerm d = c19Reverse d by rfl,weightBack,
@@ -265,6 +265,7 @@ theorem reversedFree (c : ℤ) {q : History} (h : Stage1.FreelyEvolves Wave.tick
     have hw (i) : lap (W (inversion c y)) i = lap (W y) (invertAt c i) :=
       invertedLap c (W y) i
     have hc (i) : lap (inversion c y).chi i = lap y.chi (invertAt c i) := invertedLap _ _ _
+    rw [advance_formula, advance_formula]
     apply congrArg₂ (fun p r => (⟨p,r⟩ : Q)) <;> funext i
     · rw [hw]; rfl
     · rw [hw,hc]; rfl
@@ -380,7 +381,8 @@ theorem preservePair (q : History) (j : CubicSite) (s : ℝ) :
     halfLink (releaseWave q (tandem j) (depth j) s) 0 j 14 = initialPair q j (back j) := by
   have h : depth (back j) ≤ depth j := by rw [retreat]; omega
   rw [halfLink,show c19Weight 14 = 1 by norm_num [c19Weight, LeanDirac.c19Weight],one_mul]
-  simp [initialPair,← show back j = nb j 14 by rfl,releaseWave,cross,evolve,join,h,
+  simp [initialPair,← show back j = nb j 14 by rfl,releaseWave,cross,
+    Stage1.InfiniteDynamics.evolve,join,h,
     truncateWave,tandem]
 
 theorem invertedPair (q : History) (c : ℤ) (i l : CubicSite) :
@@ -426,21 +428,24 @@ theorem tipInput (q : History) {A : Patch} {j : CubicSite} (h : isolated A j) (s
     Starting (releaseWave q A (depth j) s) j s ((q 1).chi j 0) := by
   refine ⟨free _ _ _,?_,?_,?_,?_⟩
   · intro i hi
-    simp [same,releaseWave,cross,evolve,join,not_le.mpr hi]
+    simp [same,releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,not_le.mpr hi]
   · intro i hi
-    simp [same,releaseWave,cross,evolve,join,not_le.mpr hi]
+    simp [same,releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,not_le.mpr hi]
   · funext i
     by_cases hi : depth i ≤ depth j
-    · funext k; fin_cases k <;> simp [W,wedge,releaseWave,cross,evolve,join,truncateWave,hi]
-    · simpa [W,releaseWave,cross,evolve,join,hi] using axialArea (gravityAxial s 1 i)
+    · funext k; fin_cases k <;> simp [wedge,releaseWave,cross,
+      Stage1.InfiniteDynamics.evolve,join,truncateWave,hi]
+    · simpa [W, Stage1.InfiniteDynamics.W,releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,
+      hi] using axialArea (gravityAxial s 1 i)
   · intro i hi
     by_cases ij : i = j
     · subst i
-      simp [releaseWave,cross,evolve,join,truncateWave,h.1]
+      simp [releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,truncateWave,h.1]
     · have na : i ∉ A := fun h' => by have := h.2 i h' ij; omega
       by_cases l : depth i ≤ depth j
-      · simp [releaseWave,cross,evolve,join,l,truncateWave,na,ij,vacuum]
-      · simpa [releaseWave,cross,evolve,join,l,ij] using (gravityAxial s 1 i).1
+      · simp [releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,l,truncateWave,na,ij,vacuum]
+      · simpa [releaseWave,cross,Stage1.InfiniteDynamics.evolve,join,l,
+        ij] using (gravityAxial s 1 i).1
 
 variable {q r : History} {j : CubicSite} {s : ℝ} {u : ℂ}
 
@@ -695,7 +700,7 @@ variable {q : History} {j : CubicSite} {s : ℝ} {u : ℂ}
 
 theorem polarQuiet {x y : Q} {i : CubicSite} (a : axial x i) (b : axial y i) :
     polarization x y i = 0 := by
-  simp [polarization,linkPair,dotR,pullC,pullP,adj,axialArea a,a.1,b.1,b.2.2.1]
+  simp [polarization,linkPair,dotR,pullC,pullP,adj_formula,axialArea a,a.1,b.1,b.2.2.1]
 
 theorem initialBalance (t : Starting q j s u) (hb : Bath (Stage2.history s)) :
     2 * balanceMoment q (lateral j) (screen j) 2 = moment q (lateral j) (screen j) 2 := by

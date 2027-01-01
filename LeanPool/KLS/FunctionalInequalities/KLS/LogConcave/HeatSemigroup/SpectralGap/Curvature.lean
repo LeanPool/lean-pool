@@ -128,12 +128,12 @@ for every `y ∈ D(A)`. -/
 theorem mul_norm_closedWeightedOperator_sq_le {ρ : ℝ}
     (hH : ∀ x v, ρ * ‖v‖ ^ 2 ≤ bilinearIteratedFDerivTwo ℝ U x v v)
     (F : (adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)).domain) :
-    ρ * ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi ⟨F, F.2.2⟩‖ ^ 2 ≤
+    ρ * ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi ⟨F, F.property.2⟩‖ ^ 2 ≤
       ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) F‖ ^ 2 := by
   let T := hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
   have hinner
       (x : (adjointComp T).domain) :
-      ‖T ⟨x, x.2.2⟩‖ ^ 2 = ⟪adjointComp T x, x⟫_ℝ := by
+      ‖T ⟨x, x.property.2⟩‖ ^ 2 = ⟪adjointComp T x, x⟫_ℝ := by
     symm
     exact inner_adjointComp_self_eq m (ContinuousLinearMap.id ℝ V) hν hi x
   obtain ⟨fn, hfn, hfnc, h1, h2⟩ :=
@@ -192,10 +192,10 @@ theorem mul_norm_closedWeightedOperator_sq_le {ρ : ℝ}
         ‖adjointComp T F‖ ^ 2 :=
     le_of_tendsto_of_tendsto' hleft hright hle
   change
-    ρ * ‖T ⟨F, F.2.2⟩‖ ^ 2 ≤
+    ρ * ‖T ⟨F, F.property.2⟩‖ ^ 2 ≤
       ‖adjointComp T F‖ ^ 2
   calc
-    ρ * ‖T ⟨F, F.2.2⟩‖ ^ 2 =
+    ρ * ‖T ⟨F, F.property.2⟩‖ ^ 2 =
         ρ * ⟪adjointComp T F,
           ((F : (adjointComp T).domain) :
             Lp ℝ 2 (ν : Measure V))⟫_ℝ := by
@@ -224,7 +224,7 @@ theorem center_mem_closedWeightedOperator_domain
   have hsub :
       (u : Lp ℝ 2 (ν : Measure V)) -
           L2.const ν (L2.mean ν (u : Lp ℝ 2 (ν : Measure V))) ∈ T.domain :=
-    T.domain.sub_mem u.2 hconst
+    T.domain.sub_mem u.property hconst
   simpa [T, L2.center] using hsub
 
 /-- Centering does not change the closed gradient: `Tbar (center u) = Tbar u`. -/
@@ -300,7 +300,7 @@ theorem norm_center_sq_sub_le {ρ : ℝ} (hρ : 0 < ρ)
       center_mem_closedWeightedOperator_domain m hν hi u⟩
   have hcurv :
       ∀ y : (adjointComp T).domain,
-        ρ * ‖T ⟨y, y.2.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2 := by
+        ρ * ‖T ⟨y, y.property.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2 := by
     intro y
     exact mul_norm_closedWeightedOperator_sq_le m hν hi hνU hU hH y
   have hkey :=
@@ -338,15 +338,15 @@ theorem literatureConstant_le_of_gap (C : NNReal)
     Poincare.L2Energy.holds_iff]
   let T := hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
   intro f
-  have hfT : f.1 ∈ T.domain := by
+  have hfT : f.val ∈ T.domain := by
     by_contra h
     have htop :
-        Energy.PreEnergy.normSqEnergy T f.1 = ⊤ :=
+        Energy.PreEnergy.normSqEnergy T f.val = ⊤ :=
       Energy.PreEnergy.normSqEnergy_of_notMem T h
-    exact f.2 htop
-  let u : T.domain := ⟨f.1, hfT⟩
+    exact f.property htop
+  let u : T.domain := ⟨f.val, hfT⟩
   have hvalue :
-      Energy.PreEnergy.normSqEnergy T f.1 =
+      Energy.PreEnergy.normSqEnergy T f.val =
         ((‖T u‖₊ ^ 2 : NNReal) : ENNReal) := by
     simpa [u] using
       (Energy.PreEnergy.normSqEnergy_of_mem T u)
@@ -359,7 +359,7 @@ theorem literatureConstant_le_of_gap (C : NNReal)
           (Energy.PreEnergy.normSqEnergy T).toFun f :=
         Energy.Functional.coe_finiteValue
           (Energy.PreEnergy.normSqEnergy T) f
-      _ = Energy.PreEnergy.normSqEnergy T f.1 := rfl
+      _ = Energy.PreEnergy.normSqEnergy T f.val := rfl
       _ = ((‖T u‖₊ ^ 2 : NNReal) : ENNReal) := hvalue
   have hgap' :
       ‖L2.center ν (u : Lp ℝ 2 (ν : Measure V))‖₊ ^ 2 ≤

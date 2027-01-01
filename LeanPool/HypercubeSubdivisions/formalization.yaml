@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Average-degree lower bounds for hypercube subdivisions
+  description: Answers Problem D of Kim, Liu, Tang, Wang, Yang, and Yang in the negative. For every dimension
+    d ≥ 4, a finite simple graph of average degree at least (15/32768) d 2^d contains no subdivision of
+    the d-dimensional hypercube. The proof counts the edges that cannot be subdivided when the host has
+    few vertices and uses a finite binomially weighted existence argument.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C83
+  - 05C80
+sources:
+- title: Linear extremal average degree for hypercube subdivisions
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942/blob/b9cca5ea1419c2274c53809298b726655faafc18/RESEARCH_NOTE.pdf
+- title: Extremal density for subdivisions with length or sparsity constraints
+  relationship: background
+  id: https://arxiv.org/abs/2401.15403v2
+  location: Section 1.3, Problem D
+related_formalizations:
+- name: linh-math-proofs/kim-liu-2401-15403-pfdba8942
+  id: https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942/tree/b9cca5ea1419c2274c53809298b726655faafc18
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KimLiu2401.exists_hypercube_witness
+  - declaration: KimLiu2401.no_sublinear_threshold
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+review:
+  status: 'Lean Pool: verified'
+  notes: Upstream comparator endpoint registered at https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000091&version=1.

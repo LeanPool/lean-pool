@@ -230,7 +230,7 @@ theorem c3l_dom_eq (hV : ∀ v ∈ V, v < M) (hnd : V.Nodup) (W : Array ℕ)
       rw [hwj] at hj
       rw [hC, ← hsetCl, mem_setOf] at hw
       refine List.mem_map.2 ⟨_, hw, ?_⟩
-      rw [← hj, lkE_val, List.getD_eq_getElem _ _ w.2]
+      rw [← hj, lkE_val, List.getD_eq_getElem _ _ w.isLt]
       rfl
   · rw [Perm.one_apply] at hu' hv'
     simp only [Function.Embedding.trans_apply] at hu' hv'

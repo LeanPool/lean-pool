@@ -89,20 +89,20 @@ endpoint of each traversed edge lies strictly below the terminal level.
 -/
 
 /-- Finitely many lattice edges have an endpoint in the cone. -/
-theorem finite_coneEdges (x : Vertex 1) (n : ℕ) : {e : Edge 1 | e.1 ∈ coneEdges x n}.Finite := by
+theorem finite_coneEdges (x : Vertex 1) (n : ℕ) : {e : Edge 1 | e.val ∈ coneEdges x n}.Finite := by
   have h : (⋃ z ∈ (orientedCone x n : Set (Vertex 1)),
       (latticeGraph 1).incidenceSet z).Finite :=
     (orientedCone x n).finite_toSet.biUnion fun z _ => ((latticeGraph 1).incidenceSet z).toFinite
   refine (h.preimage Subtype.val_injective.injOn).subset ?_
   intro e he
   obtain ⟨z, hz, hcone⟩ := he
-  exact Set.mem_biUnion (x := z) hcone ⟨e.2, hz⟩
+  exact Set.mem_biUnion (x := z) hcone ⟨e.property, hz⟩
 
 /-- Configurations agreeing on the cone edges have the same oriented arm event. -/
 theorem dependsOn_orientedArm (x : Vertex 1) (n : ℕ) :
-    DependsOn (· ∈ orientedArm x n) {e : Edge 1 | e.1 ∈ coneEdges x n} := by
+    DependsOn (· ∈ orientedArm x n) {e : Edge 1 | e.val ∈ coneEdges x n} := by
   have transport (ω ω' : Edge 1 → Bool)
-      (h : ∀ e : Edge 1, e.1 ∈ coneEdges x n → ω e = ω' e)
+      (h : ∀ e : Edge 1, e.val ∈ coneEdges x n → ω e = ω' e)
       (hω : ω ∈ orientedArm x n) : ω' ∈ orientedArm x n := by
     obtain ⟨y, hy, γ, hγ, ho⟩ := hω
     refine ⟨y, hy, γ, hγ, fun d hd => ⟨Set.mem_univ _, ?_⟩⟩

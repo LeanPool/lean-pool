@@ -857,7 +857,7 @@ theorem card_nTorsion_odd_fibers [W.IsElliptic] {n : ℕ} (hodd : Odd n)
     obtain ⟨g, hg⟩ := exists_prime_addOrderOf_dvd_card' 2 hdvd
     have hcoe : addOrderOf (g : W.toAffine⟮K⟯) = 2 :=
       (AddSubgroup.addOrderOf_coe g).trans hg
-    have hgn : n • (g : W.toAffine⟮K⟯) = 0 := g.2
+    have hgn : n • (g : W.toAffine⟮K⟯) = 0 := g.property
     have hdvdn : addOrderOf (g : W.toAffine⟮K⟯) ∣ n :=
       addOrderOf_dvd_of_nsmul_eq_zero hgn
     rw [hcoe] at hdvdn
@@ -1094,7 +1094,7 @@ theorem card_nTorsion_two [W.IsElliptic] (h2 : (2 : K) ≠ 0) :
       equation_iff_nonsingular.mp (hEq x ((hroot_iff x).mp (Multiset.mem_toFinset.mp hx)))
   set T : Finset (W.toAffine⟮K⟯) :=
     insert 0 ((E.twoTorsionPolynomial.roots.toFinset.attach).image
-      fun p => Point.some p.1 (yy p.1) (hns p.1 p.2)) with hT
+      fun p => Point.some p.val (yy p.val) (hns p.val p.property)) with hT
   have hsetEq : ((nTorsion W (K := K) 2 : AddSubgroup (W.toAffine⟮K⟯)) :
       Set (W.toAffine⟮K⟯)) = ↑T := by
     ext P
@@ -1123,7 +1123,7 @@ theorem card_nTorsion_two [W.IsElliptic] (h2 : (2 : K) ≠ 0) :
   rw [hcount, hsetEq, Set.ncard_coe_finset]
   have h0T : (0 : W.toAffine⟮K⟯) ∉
       (E.twoTorsionPolynomial.roots.toFinset.attach).image
-        (fun p => Point.some p.1 (yy p.1) (hns p.1 p.2)) := by
+        (fun p => Point.some p.val (yy p.val) (hns p.val p.property)) := by
     simp only [Finset.mem_image]
     rintro ⟨p, -, hp⟩
     exact Point.some_ne_zero _ hp
@@ -1174,13 +1174,13 @@ theorem card_nTorsion_prime_pow [W.IsElliptic] {p : ℕ} (hp : p.Prime)
         Σ Q : nTorsion W (K := K) p,
           {P : W.toAffine⟮K⟯ // p ^ k • P = (Q : W.toAffine⟮K⟯)} := by
       refine ⟨fun P => ⟨⟨p ^ k • (P : W.toAffine⟮K⟯), ?_⟩, ⟨(P : W.toAffine⟮K⟯), rfl⟩⟩,
-        fun x => ⟨x.2.1, ?_⟩, fun P => ?_, fun x => ?_⟩
+        fun x => ⟨x.2.val, ?_⟩, fun P => ?_, fun x => ?_⟩
       · change p • (p ^ k • (P : W.toAffine⟮K⟯)) = 0
         rw [smul_smul, ← pow_succ']
-        exact P.2
-      · change p ^ (k + 1) • (x.2.1 : W.toAffine⟮K⟯) = 0
-        rw [pow_succ', ← smul_smul, x.2.2]
-        exact x.1.2
+        exact P.property
+      · change p ^ (k + 1) • (x.2.val : W.toAffine⟮K⟯) = 0
+        rw [pow_succ', ← smul_smul, x.2.property]
+        exact x.1.property
       · exact Subtype.ext rfl
       · obtain ⟨⟨Qv, hQ⟩, ⟨P, hP⟩⟩ := x
         dsimp only at hP
@@ -1215,7 +1215,7 @@ theorem card_nTorsion_mul_of_coprime {m n : ℕ} (hmn : Nat.Coprime m n) :
       fun P => ?_, fun x => ?_⟩
     · change m • (((n : ℤ) * b) • (P : W.toAffine⟮K⟯)) = 0
       have hP : ((m : ℤ) * (n : ℤ)) • (P : W.toAffine⟮K⟯) = 0 := by
-        have h := P.2
+        have h := P.property
         change _ = _
         rw [show (m : ℤ) * (n : ℤ) = ((m * n : ℕ) : ℤ) by push_cast; ring,
           natCast_zsmul]
@@ -1225,7 +1225,7 @@ theorem card_nTorsion_mul_of_coprime {m n : ℕ} (hmn : Nat.Coprime m n) :
         ← smul_smul, hP, smul_zero]
     · change n • (((m : ℤ) * a) • (P : W.toAffine⟮K⟯)) = 0
       have hP : ((m : ℤ) * (n : ℤ)) • (P : W.toAffine⟮K⟯) = 0 := by
-        have h := P.2
+        have h := P.property
         rw [show (m : ℤ) * (n : ℤ) = ((m * n : ℕ) : ℤ) by push_cast; ring,
           natCast_zsmul]
         exact h
@@ -1233,8 +1233,8 @@ theorem card_nTorsion_mul_of_coprime {m n : ℕ} (hmn : Nat.Coprime m n) :
         show (n : ℤ) * ((m : ℤ) * a) = a * ((m : ℤ) * (n : ℤ)) by ring,
         ← smul_smul, hP, smul_zero]
     · change (m * n) • ((x.1 : W.toAffine⟮K⟯) + (x.2 : W.toAffine⟮K⟯)) = 0
-      have hx1 : m • (x.1 : W.toAffine⟮K⟯) = 0 := x.1.2
-      have hx2 : n • (x.2 : W.toAffine⟮K⟯) = 0 := x.2.2
+      have hx1 : m • (x.1 : W.toAffine⟮K⟯) = 0 := x.1.property
+      have hx2 : n • (x.2 : W.toAffine⟮K⟯) = 0 := x.2.property
       rw [smul_add]
       have h1 : (m * n) • (x.1 : W.toAffine⟮K⟯) = 0 := by
         rw [mul_comm, ← smul_smul, hx1, smul_zero]
@@ -1246,9 +1246,9 @@ theorem card_nTorsion_mul_of_coprime {m n : ℕ} (hmn : Nat.Coprime m n) :
         (P : W.toAffine⟮K⟯)
       rw [← add_zsmul, show (n : ℤ) * b + (m : ℤ) * a = 1 by linarith [hBez], one_zsmul]
     · have hm1 : (m : ℤ) • (x.1 : W.toAffine⟮K⟯) = 0 := by
-        rw [natCast_zsmul]; exact x.1.2
+        rw [natCast_zsmul]; exact x.1.property
       have hn2 : (n : ℤ) • (x.2 : W.toAffine⟮K⟯) = 0 := by
-        rw [natCast_zsmul]; exact x.2.2
+        rw [natCast_zsmul]; exact x.2.property
       refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
       · change ((n : ℤ) * b) • ((x.1 : W.toAffine⟮K⟯) + (x.2 : W.toAffine⟮K⟯)) =
           (x.1 : W.toAffine⟮K⟯)

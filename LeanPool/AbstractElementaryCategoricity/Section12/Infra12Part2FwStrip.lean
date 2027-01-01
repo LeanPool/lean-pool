@@ -45,7 +45,7 @@ theorem infra_12_2_fw_strip {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : Se
     (μ : Cardinal.{u}) (hμ : aleph0 ≤ μ) (hd : d.HasTopOnlyTile htop μ)
     (P : Set (d.Vertex Finset.univ)) (hP : #P < μ) :
     ∃ V : Set (d.Vertex Finset.univ), V.OrdConnected ∧ #V = μ ∧ Disjoint V P ∧
-      ∀ p ∈ V, d.tileOf p.1 = some (topSlot σ htop) := by
+      ∀ p ∈ V, d.tileOf p.val = some (topSlot σ htop) := by
   classical
   obtain ⟨H, _, _, hty, ⟨φ⟩⟩ := hd
   -- the µ consecutive intervals of order type µ: H ≃ A ×ₗ A with A of order type µ (aec.tex 4770)
@@ -104,7 +104,7 @@ theorem infra_12_2_fw_strip {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : Se
     · exact ⟨z, rfl⟩
   have hbetween : ∀ x y (r : d.Vertex Finset.univ), g x ≤ r → r ≤ g y → ∃ z, r = g z := by
     intro x y r hxr hry
-    obtain ⟨z, hz⟩ := hbet x y r.1 hxr hry
+    obtain ⟨z, hz⟩ := hbet x y r.val hxr hry
     exact ⟨z, Subtype.ext hz⟩
   -- fewer than µ intervals are hit by the given positions
   let hit : Set A := k '' (g ⁻¹' P)
@@ -145,7 +145,7 @@ theorem infra_12_2_fw_strip {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : Se
       · change k _ = a
         simp [k]
       · intro b b' hbb
-        have := congrArg (fun x : B => (ofLex (θ (ofLex (φ x.1)).1)).2) hbb
+        have := congrArg (fun x : B => (ofLex (θ (ofLex (φ x.val)).1)).2) hbb
         simpa using this
   · rw [Set.disjoint_left]
     rintro _ ⟨x, hx, rfl⟩ hxP

@@ -33,10 +33,7 @@ def lap (G : C19Lattice S) (f : S → ℂ) (x : S) : ℂ :=
 theorem parts (G : C19Lattice S) (f g : S → ℂ) :
     (∑ e, (c19Bond G e).weight * dotC (jump f (c19Bond G e)) (jump g (c19Bond G e))) =
       ∑ x, -dotC (lap G f x) (g x) := by
-  let rev : C19Edge S ≃ C19Edge S :=
-    Function.Involutive.toPerm (reverseC19Edge G) (by
-      rintro ⟨x,n⟩
-      simp [reverseC19Edge, G.neighbor_reverse, c19_reverse_involutive])
+  let rev := c19EdgeReverseEquiv G
   let term := fun e : C19Edge S =>
     c19Weight e.2 * dotC (f e.1 - f (G.neighbor e.1 e.2)) (g e.1)
   have split (e : C19Edge S) :

@@ -59,12 +59,10 @@ theorem pull_bijective (p : C(E, X)) (s : C(X, E))
     (h' : (s.comp p).Homotopic (.id E)) : Bijective (H.pull p) :=
   ⟨pull_injective p s h,fun b => ⟨H.pull s b,by rw [← H.pull_comp,H.pull_homotopic h',H.pull_id]⟩⟩
 
-theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull (e : C(E,X))) := by
-  apply pull_bijective _ (e.symm : C(X, E))
-  · rw [show ContinuousMap.comp (e : C(E,X)) e.symm = .id X from
-      ContinuousMap.ext fun _ => e.apply_symm_apply _]
-  · rw [show ContinuousMap.comp (e.symm : C(X,E)) e = .id E from
-      ContinuousMap.ext fun _ => e.symm_apply_apply _]
+theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull e.toContinuousMap) := by
+  apply pull_bijective _ e.symm.toContinuousMap
+  · rw [e.toContinuousMap_comp_symm]
+  · rw [e.symm_comp_toContinuousMap]
 
 theorem VanishesAbove.pull {d} (h : VanishesAbove X d) (p : C(E, X)) (hp : Surjective (H.pull p)) :
     VanishesAbove E d := by
@@ -78,7 +76,7 @@ theorem VanishesAbove.homeo {d} (h : VanishesAbove X d) (e : E ≃ₜ X) : Vanis
 theorem PolynomialGenerator.homeo (h : PolynomialGenerator X) (e : E ≃ₜ X) :
     PolynomialGenerator E := by
   obtain ⟨u,hu,hu'⟩ := h
-  let p : C(E,X) := e
+  let p : C(E,X) := e.toContinuousMap
   obtain ⟨hi,hs⟩ : Bijective (H.pull p) := pull_homeo e
   have refl {n a} (h : (cochainComplex E).ClassHasDegree n (H.pull p a))
     : (cochainComplex X).ClassHasDegree n a :=
@@ -247,11 +245,11 @@ abbrev baseSet (U : Opens (DiscreteCopy X)) : Set X := piece (.id X) U
 
 /-- The incl continuous map of type `C(piece p V,piece p U)`. -/
 def incl (e : V ≤ U) : C(piece p V,piece p U) :=
-  ⟨fun x => ⟨x,e x.property⟩,continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x,e x.property⟩,continuous_subtypeVal.subtype_mk _⟩
 
 /-- The restrict continuous map of type `C(piece p U,baseSet U)`. -/
 def restrict (U : Opens (DiscreteCopy X)) : C(piece p U,baseSet U) :=
-  ⟨fun x => ⟨p x,x.property⟩,(p.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨p x,x.property⟩,(p.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 theorem restrict_surjective (hp : Surjective p) (U) : Surjective (restrict p U) := by
   rintro ⟨x,hx⟩
@@ -264,7 +262,7 @@ def topHomeo : (piece p ⊤) ≃ₜ E where
   invFun y := ⟨y,trivial⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
   continuous_invFun := continuous_id.subtype_mk _
 
 /-- The relative cochain blocks over the discrete copy of the base. -/

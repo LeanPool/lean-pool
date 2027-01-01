@@ -476,7 +476,7 @@ theorem LocalRule.stays_in_FL {X B}
     rcases Y_in_B with ⟨res, res_in, def_Y⟩
     subst def_Y
     simp only [Sequent.subseteqFL, Sequent.L_eq, Sequent.O_eq, Olf.L_none, Finset.union_empty,
-      Finset.empty_subset, Sequent.R_eq, Olf.R_none, Finset.union_idempotent, Finset.FL_nil,
+      Finset.empty_subset, Sequent.R_eq, Olf.R_none, Finset.union_self, Finset.FL_nil,
       Std.le_refl, and_self, and_true]
     apply OneSidedLocalRule.stays_in_FL orule _ res_in
   case oneSidedR precond ress orule B_def =>
@@ -485,7 +485,7 @@ theorem LocalRule.stays_in_FL {X B}
     rcases Y_in_B with ⟨res, res_in, def_Y⟩
     subst def_Y
     simp only [Sequent.subseteqFL, Sequent.L_eq, Sequent.O_eq, Olf.L_none,
-      Finset.union_idempotent, Finset.FL_nil, Std.le_refl, Sequent.R_eq, Olf.R_none,
+      Finset.union_self, Finset.FL_nil, Std.le_refl, Sequent.R_eq, Olf.R_none,
       Finset.union_empty, Finset.empty_subset, and_true, true_and]
     apply OneSidedLocalRule.stays_in_FL orule _ res_in
   case LRnegL =>

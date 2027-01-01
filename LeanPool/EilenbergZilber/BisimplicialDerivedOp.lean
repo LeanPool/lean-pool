@@ -493,11 +493,11 @@ lemma prime_comp_D0_of_frontal {s q : ℕ} (M : DerivedOp s q) (hM : M.Frontal) 
   | zero => simp [DerivedOp.prime, DerivedOp.comp]
   | single_add l c f hlf hc ih =>
     have hl := hM l (by
-      rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_eq_same,
+      rw [Finsupp.mem_support_iff, add_apply, Finsupp.single_eq_same,
         Finsupp.notMem_support_iff.mp hlf, add_zero]
       exact hc)
     have hf : DerivedOp.Frontal f := fun l' hl' => hM l' (by
-      rw [Finsupp.mem_support_iff, Finsupp.add_apply,
+      rw [Finsupp.mem_support_iff, add_apply,
         Finsupp.single_eq_of_ne (by rintro rfl; exact hlf hl'), zero_add,
         ← Finsupp.mem_support_iff]
       exact hl')
@@ -1224,10 +1224,10 @@ lemma ezComponent_inner_degeneracy_comp_PInfty (X : BisimplicialObject C)
           = (SimplexCategory.Hom.toOrderHom (shuffleSndHom μ ≫ SimplexCategory.σ i)) a.succ := by
     simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply,
       shuffleSndHom, SimplexCategory.Hom.toOrderHom_mk, OrderHom.snd_coe]
-    have e1 : (μ.1 a.castSucc).2 = i.castSucc := Fin.ext (by rw [Fin.val_castSucc]; omega)
-    have e2 : (μ.1 a.succ).2 = i.succ := Fin.ext (by rw [Fin.val_succ]; omega)
-    change (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.1 a.castSucc).2
-        = (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.1 a.succ).2
+    have e1 : (μ.val a.castSucc).2 = i.castSucc := Fin.ext (by rw [Fin.val_castSucc]; omega)
+    have e2 : (μ.val a.succ).2 = i.succ := Fin.ext (by rw [Fin.val_succ]; omega)
+    change (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.val a.castSucc).2
+        = (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.val a.succ).2
     rw [e1, e2]
     change i.predAbove i.castSucc = i.predAbove i.succ
     rw [Fin.predAbove_castSucc_self, Fin.predAbove_succ_self]
@@ -1259,10 +1259,10 @@ lemma ezComponent_outer_degeneracy_comp_PInfty (X : BisimplicialObject C)
           = (SimplexCategory.Hom.toOrderHom (shuffleFstHom μ ≫ SimplexCategory.σ i)) b.succ := by
     simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply,
       shuffleFstHom, SimplexCategory.Hom.toOrderHom_mk, OrderHom.fst_coe]
-    have e1 : (μ.1 b.castSucc).1 = i.castSucc := Fin.ext (by rw [Fin.val_castSucc]; omega)
-    have e2 : (μ.1 b.succ).1 = i.succ := Fin.ext (by rw [Fin.val_succ]; omega)
-    change (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.1 b.castSucc).1
-        = (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.1 b.succ).1
+    have e1 : (μ.val b.castSucc).1 = i.castSucc := Fin.ext (by rw [Fin.val_castSucc]; omega)
+    have e2 : (μ.val b.succ).1 = i.succ := Fin.ext (by rw [Fin.val_succ]; omega)
+    change (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.val b.castSucc).1
+        = (SimplexCategory.Hom.toOrderHom (SimplexCategory.σ i)) (μ.val b.succ).1
     rw [e1, e2]
     change i.predAbove i.castSucc = i.predAbove i.succ
     rw [Fin.predAbove_castSucc_self, Fin.predAbove_succ_self]

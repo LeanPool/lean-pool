@@ -274,7 +274,7 @@ theorem exists_class_sub_trivial (a : ComplexKZero X) :
   change ∃ p : IdempotentMatrix C(X, ℂ), ∃ n : ℕ,
     (QuotientAddGroup.mk' (kZeroRelations C(X, ℂ))) z =
       kZeroClass (fun x ↦ p.fiber x) - kZeroClass (Bundle.Trivial X (Fin n → ℂ))
-  induction z using FreeAbelianGroup.induction_on with
+  induction z using FreeAddCommGroup.induction_on with
   | zero =>
     refine ⟨IdempotentMatrix.identity C(X, ℂ) 0, 0, ?_⟩
     simp only [map_zero, kZeroClass_image, kZeroClass_trivial, sub_self]

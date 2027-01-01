@@ -76,7 +76,7 @@ theorem ginibreDrivenMaximalValue_eq_segment {n : ℕ} {α : ℝ} {N : ℝ → C
   rw [dite_eq_left ht]
   let h := ginibreDrivenMaximalLifetime_exists_segment t ht
   have hs := Classical.choose_spec (Classical.choose_spec h)
-  exact hs.2.eqOn hX ⟨t.property, by exact_mod_cast (le_min hs.1.le htT)⟩
+  exact hs.2.eqOn hX ⟨t.val_nonneg, by exact_mod_cast (le_min hs.1.le htT)⟩
 
 theorem ginibreDrivenMaximalPath_eq_segment {n : ℕ} {α : ℝ} {N : ℝ → Configuration n}
     {z : Configuration n} {T : ℝ≥0} {X : ℝ → Configuration n}
@@ -101,7 +101,7 @@ theorem ginibreDrivenMaximalPath_segment {n : ℕ} {α : ℝ} {N : ℝ → Confi
     ⟨hX.1.mono hXU, hX.2.1, fun t ht => hX.2.2 t (hXU ht)⟩
   have he := ginibreDrivenMaximalPath_eq_segment hXR hT
   have hcont := hXR.1.congr (fun t ht => he ht)
-  have hzero := he ⟨le_rfl, T.property⟩
+  have hzero := he ⟨le_rfl, T.val_nonneg⟩
   refine ⟨hcont, hzero.trans hXR.2.1, ?_⟩
   intro t ht
   have hx := hXR.2.2 t ht

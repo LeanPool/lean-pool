@@ -38,7 +38,7 @@ private theorem powerSeries_linearIndependent_map
     change (∑ x, c x • PowerSeries.coeff n (v x)) = 0 at h
     simpa only [map_sum, PowerSeries.coeff_smul, map_zero] using h
   have hrank : A.rank = Fintype.card ι := by
-    rw [Matrix.rank_eq_finrank_span_cols]
+    rw [← Matrix.finrank_span_range_col]
     exact (linearIndependent_iff_card_eq_finrank_span.mp hcols).symm
   obtain ⟨a, c, _, _, hdet⟩ :=
     Matrix.exists_det_submatrix_ne_zero_of_le_rank A (Fintype.card ι) hrank.ge
@@ -53,8 +53,7 @@ private theorem powerSeries_linearIndependent_map
   have hker : B.mulVecLin.ker = ⊥ := by
     apply Submodule.finrank_eq_zero.mp
     have h := B.mulVecLin.finrank_range_add_finrank_ker
-    rw [Module.finrank_pi] at h
-    change B.rank + Module.finrank L B.mulVecLin.ker = Fintype.card ι at h
+    rw [Matrix.finrank_range_mulVecLin, Module.finrank_pi] at h
     omega
   rw [Fintype.linearIndependent_iff]
   intro w hw i
@@ -75,8 +74,9 @@ theorem powerSeries_linearIndependent_map_of_linearIndependent
     (v : ι → PowerSeries K) (hv : LinearIndependent K v) :
     LinearIndependent L (fun i => PowerSeries.map (algebraMap K L) (v i)) := by
   classical
-  rw [linearIndependent_iff_finset_linearIndependent]
+  rw [linearIndependent_iff_linearIndepOn_finset]
   intro s
+  change LinearIndependent L (fun i : s => PowerSeries.map (algebraMap K L) (v i))
   exact powerSeries_linearIndependent_map (v ∘ (Subtype.val : s → ι))
     (hv.comp _ Subtype.val_injective)
 

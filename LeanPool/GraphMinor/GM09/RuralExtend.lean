@@ -40,7 +40,7 @@ theorem closure_inter_V_of_isLink {G : Graph α β} (Γ : GraphDrawing G Euclide
   have hw : w ∈ V(G) := hl.right_mem
   have hlink := (Γ.iso.isLink_iff ⟨f, he⟩ ⟨u, hu⟩ ⟨w, hw⟩).mp hl
   rw [graphDrawingEdgeSet_eq Γ he]
-  refine ⟨(Γ.iso.edgeEquiv ⟨f, he⟩).2, ?_⟩
+  refine ⟨(Γ.iso.edgeEquiv ⟨f, he⟩).property, ?_⟩
   rw [← vertexEquiv_eq_vertexPt Γ ⟨u, hu⟩, ← vertexEquiv_eq_vertexPt Γ ⟨w, hw⟩]
   exact hlink.2.2.2
 
@@ -72,7 +72,7 @@ theorem isRural_add_edge {N N' : Neighborhood α β} (P : Presentation N) (hΩ :
   have hHle : H ≤ N'.G := Graph.restrict_le.trans (N'.G.induce_le (pair_subset huV hwV))
   have hlH : H.IsLink e u w := ⟨rfl, hl, Or.inl rfl, Or.inr rfl⟩
   have hH : ∃ ΓH : GraphDrawing H EuclideanPlane, ΓH.drawing.U = C ∧
-      ∀ x : V(H), (ΓH.iso.vertexEquiv x).1 = ν x.1 := by
+      ∀ x : V(H), (ΓH.iso.vertexEquiv x).val = ν x.val := by
     rcases hC with ⟨hne, hK⟩ | ⟨rfl, hF, hm⟩
     · have hνne : ν u ≠ ν w := fun h => hne (vertexPt_injOn Γ (hV ▸ huV) (hV ▸ hwV) h)
       exact GraphDrawing.of_single_edge hVH hEH hlH hνne hK
@@ -153,7 +153,7 @@ private theorem clean_inter {N : Neighborhood α β} (P : Presentation N)
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx
     rw [graphDrawingVertexSet_eq_singleton P.Γ (hY hv)] at hxv
     rw [hxv]
-    exact (P.Γ.iso.vertexEquiv ⟨v, hY hv⟩).2
+    exact (P.Γ.iso.vertexEquiv ⟨v, hY hv⟩).property
   rintro x ⟨hxU, h | h⟩
   · exact key _ N.bar_subset x (hc₁ ▸ ⟨hxU, h⟩)
   · exact key _ N.bar₀_subset x (hc₃ ⟨hxU, h⟩)
@@ -198,15 +198,15 @@ theorem IsRural.add_loop {N N' : Neighborhood α β} (hr : N.IsRural) (hΩ : N'.
     · have hno : ∀ e' ∈ P.Γ.drawing.E, vertexPt P.Γ v ∉ closure e' := by
         intro e' he' hae
         let g := P.Γ.iso.edgeEquiv.symm ⟨e', he'⟩
-        have hge : graphDrawingEdgeSet P.Γ g.1 = e' := by
-          rw [graphDrawingEdgeSet_eq P.Γ g.2]
+        have hge : graphDrawingEdgeSet P.Γ g.val = e' := by
+          rw [graphDrawingEdgeSet_eq P.Γ g.property]
           simp [g]
-        obtain ⟨x, y, hg⟩ := N.G.exists_isLink_of_mem_edgeSet g.2
+        obtain ⟨x, y, hg⟩ := N.G.exists_isLink_of_mem_edgeSet g.property
         obtain ⟨-, hcap⟩ := closure_inter_V_of_isLink P.Γ hg
         rw [hge] at hcap
         have hmem : vertexPt P.Γ v ∈ ({vertexPt P.Γ x, vertexPt P.Γ y} : Set EuclideanPlane) :=
           hcap ▸ ⟨hae, by rw [← vertexEquiv_eq_vertexPt P.Γ ⟨v, hvV⟩]; exact
-            (P.Γ.iso.vertexEquiv _).2⟩
+            (P.Γ.iso.vertexEquiv _).property⟩
         rcases hmem with h | h
         · obtain rfl := vertexPt_injOn P.Γ hvV hg.left_mem h
           exact hex ⟨_, _, hg⟩
@@ -271,7 +271,7 @@ theorem IsRural.add_boundary_edge {N N' : Neighborhood α β} (hr : N.IsRural) (
       rw [vertexSet_eq_vertexPt P.Γ (N.bar_subset hz)] at m₂
       rw [vertexSet_eq_vertexPt P.Γ huG] at m₃
       have := hsnd t₁ t₂ t₃ h₁₂ h₂₃ h₃₁ m₁ m₃
-      rw [show (φ (Circle.exp t₂)).1 = vertexPt P.Γ z from m₂] at this
+      rw [show (φ (Circle.exp t₂)).val = vertexPt P.Γ z from m₂] at this
       exact disjoint_left.mp hd h this
     · exact h
 
@@ -283,11 +283,11 @@ theorem exists_angles_with_gap {S : Type*} [TopologicalSpace S] {C : Set S} (φ 
     (hmem : ∀ w ∈ Ω.bar \ {v}, ν w ∈ C)
     (hag : ∀ v₁ v₂ v₃ : α, Ω.IsClockwise3 v₁ v₂ v₃ → v₁ ≠ v → v₂ ≠ v → v₃ ≠ v →
       ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₁ + 2 * Real.pi ∧
-        (φ (Circle.exp t₁)).1 = ν v₁ ∧ (φ (Circle.exp t₂)).1 = ν v₂ ∧
-        (φ (Circle.exp t₃)).1 = ν v₃) :
+        (φ (Circle.exp t₁)).val = ν v₁ ∧ (φ (Circle.exp t₂)).val = ν v₂ ∧
+        (φ (Circle.exp t₃)).val = ν v₃) :
     ∃ (L : List α) (θ : α → ℝ), Ω.IsOrbitList L ∧ IsValidAngle L θ ∧
-      (∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (θ w))).1 = ν w) ∧
-      ∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (θ v))).1 ≠ ν w := by
+      (∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (θ w))).val = ν w) ∧
+      ∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (θ v))).val ≠ ν w := by
   classical
   have hpi := Real.pi_pos
   obtain ⟨L, hL, hL0⟩ := Ω.exists_isOrbitList_starting_at hv
@@ -319,15 +319,15 @@ theorem exists_angles_with_gap {S : Type*} [TopologicalSpace S] {C : Set S} (φ 
   let w₀ := L[1]'h1
   have hw₀ : w₀ ∈ Ω.bar \ {v} := ⟨hbar 1 h1, hne0 1 h1 one_pos⟩
   let pt' : α → Circle := fun w => if h : ν w ∈ C then φ.symm ⟨ν w, h⟩ else 1
-  have hpt' : ∀ w ∈ Ω.bar \ {v}, (φ (pt' w)).1 = ν w := by
+  have hpt' : ∀ w ∈ Ω.bar \ {v}, (φ (pt' w)).val = ν w := by
     intro w hw
     simp only [pt', hmem w hw, ↓reduceDIte, Homeomorph.apply_symm_apply]
   obtain ⟨t₀, -, ht₀⟩ := exists_mem_Ico_circleExp 0 (pt' w₀)
   choose s hsI hse using fun w => exists_mem_Ico_circleExp t₀ (pt' w)
-  have hsv : ∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (s w))).1 = ν w := fun w hw => by
+  have hsv : ∀ w ∈ Ω.bar \ {v}, (φ (Circle.exp (s w))).val = ν w := fun w hw => by
     rw [hse w, hpt' w hw]
   have huniq : ∀ w ∈ Ω.bar \ {v}, ∀ t ∈ Ico t₀ (t₀ + 2 * Real.pi),
-      (φ (Circle.exp t)).1 = ν w → t = s w := by
+      (φ (Circle.exp t)).val = ν w → t = s w := by
     intro w hw t ht h
     refine eq_of_circleExp_eq ht (hsI w) ?_
     apply φ.injective
@@ -438,8 +438,8 @@ theorem IsRural.add_boundary_vertex {N N' : Neighborhood α β} (hr : N.IsRural)
       rw [hset₀ hm₂] at m₂
       rw [hset₀ hm₃] at m₃
       exact ⟨t₁, t₂, t₃, a, b, c, m₁, m₂, m₃⟩)
-  let x : EuclideanPlane := (φ (Circle.exp (θ v))).1
-  have hxb : x ∈ subBd P.Δ := (φ _).2
+  let x : EuclideanPlane := (φ (Circle.exp (θ v))).val
+  have hxb : x ∈ subBd P.Δ := (φ _).property
   have hnot : ∀ y ∈ ⋃ w ∈ N.Ω.bar, graphDrawingVertexSet P.Γ w, y ≠ x := by
     rintro y hy rfl
     obtain ⟨w, hw, hyw⟩ := mem_iUnion₂.mp hy
@@ -474,7 +474,7 @@ theorem IsRural.add_boundary_vertex {N N' : Neighborhood α β} (hr : N.IsRural)
     (by rw [hV, hVH, union_comm, ← insert_eq])
     (by rw [hEH, hE, union_empty]) (by rw [hEH]; exact disjoint_bot_right)
     hinj Γ ΓH
-    (fun w => by rw [hνo w.1 (hne w.1 w.2)]; exact vertexEquiv_eq_vertexPt Γ w) hνH (by
+    (fun w => by rw [hνo w.val (hne w.val w.property)]; exact vertexEquiv_eq_vertexPt Γ w) hνH (by
       rw [hUH']
       rintro _ ⟨hu, rfl⟩
       exact (hxU hu).elim)

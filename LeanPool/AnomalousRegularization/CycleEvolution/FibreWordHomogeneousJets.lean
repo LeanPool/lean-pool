@@ -1054,7 +1054,8 @@ theorem fibreWord_homogeneous_jets
           ENNReal.ofReal (fibreWordGateJetConstant Cw K * Real.sqrt S ^ (α.1 + α.2) *
             (1 + Real.sqrt S * fibreNorm ξ)) * cellL2Norm h₀ := by
   have hsb := hsa.trans hab
-  have hh : MemLp h₀ 2 (volume.restrict AVenhance.unitCube) := hh₀
+  have hh : MemLp h₀ 2 (volume.restrict AVenhance.unitCube) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hh₀
   let u := hh.toLp h₀
   let d := cellHomogeneousEnergyDatum s₀ b u
   let J := fibreCoefficientRawJetFamily hsb η Cw hη0 hη hCw G hG hv hw V hb d

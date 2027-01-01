@@ -57,8 +57,8 @@ private theorem scales_reciprocal_displacement {t v : ℝ} (ht : 0 < t) (hv : 0 
 
 /-- Subtracting the transported support from `g(v)` on the positive half-line. -/
 private theorem scales_reciprocal_remainder (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {t v : ℝ} (ht : 0 < t) (hv : 0 < v) (b : ℝ) :
     slopeCost μ v - slopeCost μ t⁻¹ - (slopeCost μ t - b * t) * (v - t⁻¹) =
       v * (slopeCost μ (t + (v⁻¹ - t)) - slopeCost μ t - b * (v⁻¹ - t)) := by
@@ -80,8 +80,8 @@ private theorem scales_inv_mem {K t : ℝ} (hK : 0 < K) (ht : t ∈ Icc (1 / K) 
       _ ≤ K * t := mul_le_mul_of_nonneg_left ht.1 hK.le
 
 private theorem scales_secondDiff_small (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {K t u : ℝ} (hK : 1 ≤ K) (ht : t ∈ Icc (1 / K) K) (hu : 0 < u)
     (hu' : u ≤ 1 / (2 * K)) :
     (1 / (2 * K)) * secondDiff μ t ((1 / (K * (K + 1))) * u) ≤ secondDiff μ t⁻¹ u := by
@@ -134,17 +134,17 @@ private theorem scales_secondDiff_small (μ : PtNorm 1)
   linarith only [hplus, hminus]
 
 private theorem scales_secondDiff_inv (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {K : ℝ} (hK : 1 ≤ K) :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ t ∈ Icc (1 / K) K, ∀ u : ℝ, 0 < u →
       c₂ * secondDiff μ t (c₁ * u) ≤ secondDiff μ t⁻¹ u := by
   have hK₀ := zero_lt_one.trans_le hK
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 < M := by
     refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
     intro h
-    have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+    have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
     change (1 : ℝ) = 0 at hz
     exact one_ne_zero hz
   let G := slopeCost μ 0 + K * M
@@ -260,8 +260,8 @@ private theorem scales_envelopeB_le (μ : PtNorm 1) {ρ A s t t' C : ℝ} (hρ :
 
 /-- (u:change), second half (pl:815–817, 828–830): `R_A(s,t) ≍ R_A(s,1/t)` and the same for
 `B_A`, for `1/K ≤ |t| ≤ K`. The symmetries are the planar ones (FOUND exports them). -/
-theorem envelopeB_reciprocal (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) {ρ : ℝ} (hρ : 0 < ρ) (K : ℝ) :
+theorem envelopeB_reciprocal (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) {ρ : ℝ} (hρ : 0 < ρ) (K : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 1 / K ≤ |t| → |t| ≤ K → ∀ A s : ℝ, 0 < A → 1 ≤ s →
       scaleRA μ A s t ≤ C * scaleRA μ A s (1 / t) ∧
       scaleRA μ A s (1 / t) ≤ C * scaleRA μ A s t ∧

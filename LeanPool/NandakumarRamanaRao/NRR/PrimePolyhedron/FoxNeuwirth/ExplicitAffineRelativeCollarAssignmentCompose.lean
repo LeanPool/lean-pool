@@ -296,25 +296,25 @@ theorem combinedAssignment_lowerFixed
     (hseam : SeamCompatible C D (vectorValue hp C a) (vectorValue hp D b))
     (G : Realization p → Fin p → Real)
     (hleft : ∀ s : C.VertexSlot,
-      (C.slotPoint s).time.1 = 0 →
+      (C.slotPoint s).time.val = 0 →
         vectorValue hp C a (sampleVertex hp C s) = G (C.slotPoint s).spatial) :
     ∀ s : (combinedCells C D).VertexSlot,
-      ((combinedCells C D).slotPoint s).time.1 = 0 →
+      ((combinedCells C D).slotPoint s).time.val = 0 →
         vectorValue hp (combinedCells C D) (combinedAssignment C D a b hseam)
             (sampleVertex hp (combinedCells C D) s) =
           G ((combinedCells C D).slotPoint s).spatial := by
   rintro ⟨q, i⟩ htime
   cases q with
   | inl q =>
-      have hcomponent : (C.vertex q i).time.1 = 0 := by
-        change (C.vertex q i).time.1 / 2 = 0 at htime
+      have hcomponent : (C.vertex q i).time.val = 0 := by
+        change (C.vertex q i).time.val / 2 = 0 at htime
         linarith
       change vectorValue hp C a (sampleVertex hp C (q, i)) =
         G (C.slotPoint (q, i)).spatial
       exact hleft (q, i) hcomponent
   | inr q =>
-      have hnonneg := (D.vertex q i).time.2.1
-      change (1 + (D.vertex q i).time.1) / 2 = 0 at htime
+      have hnonneg := (D.vertex q i).time.property.1
+      change (1 + (D.vertex q i).time.val) / 2 = 0 at htime
       exfalso
       linarith
 
@@ -325,23 +325,23 @@ theorem combinedAssignment_upperFixed
     (hseam : SeamCompatible C D (vectorValue hp C a) (vectorValue hp D b))
     (G : Realization p → Fin p → Real)
     (hright : ∀ s : D.VertexSlot,
-      (D.slotPoint s).time.1 = 1 →
+      (D.slotPoint s).time.val = 1 →
         vectorValue hp D b (sampleVertex hp D s) = G (D.slotPoint s).spatial) :
     ∀ s : (combinedCells C D).VertexSlot,
-      ((combinedCells C D).slotPoint s).time.1 = 1 →
+      ((combinedCells C D).slotPoint s).time.val = 1 →
         vectorValue hp (combinedCells C D) (combinedAssignment C D a b hseam)
             (sampleVertex hp (combinedCells C D) s) =
           G ((combinedCells C D).slotPoint s).spatial := by
   rintro ⟨q, i⟩ htime
   cases q with
   | inl q =>
-      have hle := (C.vertex q i).time.2.2
-      change (C.vertex q i).time.1 / 2 = 1 at htime
+      have hle := (C.vertex q i).time.property.2
+      change (C.vertex q i).time.val / 2 = 1 at htime
       exfalso
       linarith
   | inr q =>
-      have hcomponent : (D.vertex q i).time.1 = 1 := by
-        change (1 + (D.vertex q i).time.1) / 2 = 1 at htime
+      have hcomponent : (D.vertex q i).time.val = 1 := by
+        change (1 + (D.vertex q i).time.val) / 2 = 1 at htime
         linarith
       change vectorValue hp D b (sampleVertex hp D (q, i)) =
         G (D.slotPoint (q, i)).spatial
@@ -363,11 +363,11 @@ theorem combinedAssignment_horizontalVertexFixed
     (hseam : SeamCompatible EC.cells ED.cells
       (vectorValue hp EC.cells a) (vectorValue hp ED.cells b))
     (hlower : ∀ s : EC.cells.VertexSlot,
-      (EC.cells.slotPoint s).time.1 = 0 →
+      (EC.cells.slotPoint s).time.val = 0 →
         vectorValue hp EC.cells a (sampleVertex hp EC.cells s) =
           A₀.toRegularApproximation.map (EC.cells.slotPoint s).spatial)
     (hupper : ∀ s : ED.cells.VertexSlot,
-      (ED.cells.slotPoint s).time.1 = 1 →
+      (ED.cells.slotPoint s).time.val = 1 →
         vectorValue hp ED.cells b (sampleVertex hp ED.cells s) =
           A₁.toRegularApproximation.map (ED.cells.slotPoint s).spatial) :
     HorizontalVertexFixed hp A₀ A₁ (endpointIdentifiedCollar EC ED)
@@ -376,27 +376,27 @@ theorem combinedAssignment_horizontalVertexFixed
   · rintro ⟨q, i⟩ htime
     cases q with
     | inl q =>
-        have hcomponent : (EC.cells.vertex q i).time.1 = 0 := by
-          change (EC.cells.vertex q i).time.1 / 2 = 0 at htime
+        have hcomponent : (EC.cells.vertex q i).time.val = 0 := by
+          change (EC.cells.vertex q i).time.val / 2 = 0 at htime
           linarith
         change vectorValue hp EC.cells a (sampleVertex hp EC.cells (q, i)) =
           A₀.toRegularApproximation.map (EC.cells.slotPoint (q, i)).spatial
         exact hlower (q, i) hcomponent
     | inr q =>
-        have hnonneg := (ED.cells.vertex q i).time.2.1
-        change (1 + (ED.cells.vertex q i).time.1) / 2 = 0 at htime
+        have hnonneg := (ED.cells.vertex q i).time.property.1
+        change (1 + (ED.cells.vertex q i).time.val) / 2 = 0 at htime
         exfalso
         linarith
   · rintro ⟨q, i⟩ htime
     cases q with
     | inl q =>
-        have hle := (EC.cells.vertex q i).time.2.2
-        change (EC.cells.vertex q i).time.1 / 2 = 1 at htime
+        have hle := (EC.cells.vertex q i).time.property.2
+        change (EC.cells.vertex q i).time.val / 2 = 1 at htime
         exfalso
         linarith
     | inr q =>
-        have hcomponent : (ED.cells.vertex q i).time.1 = 1 := by
-          change (1 + (ED.cells.vertex q i).time.1) / 2 = 1 at htime
+        have hcomponent : (ED.cells.vertex q i).time.val = 1 := by
+          change (1 + (ED.cells.vertex q i).time.val) / 2 = 1 at htime
           linarith
         change vectorValue hp ED.cells b (sampleVertex hp ED.cells (q, i)) =
           A₁.toRegularApproximation.map (ED.cells.slotPoint (q, i)).spatial

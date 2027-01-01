@@ -41,7 +41,7 @@ def TIntegerPartRingHom (c : FiniteArchimedeanClass G) (Z : Subring R) :
   toFun x := ⟨T (K := K) c (x : Nonpositive G R), by
     rw [mem_truncationIntegerPart]
     rw [coeff_T_of_mem c (x : Nonpositive G R) (zero_mem _)]
-    exact (mem_truncationIntegerPart (R := R) (Γ := G)).mp x.2⟩
+    exact (mem_truncationIntegerPart (R := R) (Γ := G)).mp x.property⟩
   map_one' := Subtype.ext (map_one (T (K := K) c))
   map_mul' x y := Subtype.ext ((T (K := K) c).map_mul
     (x : Nonpositive G R) (y : Nonpositive G R))
@@ -93,7 +93,7 @@ theorem dvd_iff_dvd_TIntegerPart_of_fixed (c : FiniteArchimedeanClass G)
     let q' : truncationIntegerPart G Z := ⟨q, by
       rw [mem_truncationIntegerPart]
       rw [← coeff_T_of_mem (K := K) c q (zero_mem _), hqTFixed]
-      exact (mem_truncationIntegerPart (R := R) (Γ := G)).mp qT.2⟩
+      exact (mem_truncationIntegerPart (R := R) (Γ := G)).mp qT.property⟩
     refine ⟨q', ?_⟩
     apply Subtype.ext
     exact hq
@@ -159,11 +159,11 @@ theorem isPrimal_leadingFixedIntegerPartElement_iff (Z : Subring R)
       rw [hz, mul_zero]
     refine ⟨(b₁ : truncationIntegerPart G Z), (b₂ : truncationIntegerPart G Z), ?_, ?_, ?_⟩
     · refine (dvd_iff_dvd_TIntegerPart_of_fixed (K := K) (R := R) sigma Z b₁ hb₁Ne
-        ((mem_fixedIntegerPartSubring_iff sigma Z _).mp b₁.2) x).mpr ?_
+        ((mem_fixedIntegerPartSubring_iff sigma Z _).mp b₁.property) x).mpr ?_
       exact map_dvd
         (fixedIntegerPartSubring (K := K) (G := G) (R := R) sigma Z).subtype h₁
     · refine (dvd_iff_dvd_TIntegerPart_of_fixed (K := K) (R := R) sigma Z b₂ hb₂Ne
-        ((mem_fixedIntegerPartSubring_iff sigma Z _).mp b₂.2) y).mpr ?_
+        ((mem_fixedIntegerPartSubring_iff sigma Z _).mp b₂.property) y).mpr ?_
       exact map_dvd
         (fixedIntegerPartSubring (K := K) (G := G) (R := R) sigma Z).subtype h₂
     · exact hprodSource
@@ -203,7 +203,7 @@ theorem isPrimal_leadingFixedIntegerPartElement_iff (Z : Subring R)
           rw [← show (x : Nonpositive G R) =
             (b₁ : Nonpositive G R) * (h₁.choose : Nonpositive G R) by
               exact congrArg Subtype.val h₁.choose_spec]
-        _ = (x : Nonpositive G R) := (mem_fixedIntegerPartSubring_iff sigma Z _).mp x.2
+        _ = (x : Nonpositive G R) := (mem_fixedIntegerPartSubring_iff sigma Z _).mp x.property
         _ = (b₁ : Nonpositive G R) * (h₁.choose : Nonpositive G R) :=
           congrArg Subtype.val h₁.choose_spec
     have hq₂Mem : T (K := K) sigma (h₂.choose : Nonpositive G R) = h₂.choose := by
@@ -219,7 +219,7 @@ theorem isPrimal_leadingFixedIntegerPartElement_iff (Z : Subring R)
           rw [← show (y : Nonpositive G R) =
             (b₂ : Nonpositive G R) * (h₂.choose : Nonpositive G R) by
               exact congrArg Subtype.val h₂.choose_spec]
-        _ = (y : Nonpositive G R) := (mem_fixedIntegerPartSubring_iff sigma Z _).mp y.2
+        _ = (y : Nonpositive G R) := (mem_fixedIntegerPartSubring_iff sigma Z _).mp y.property
         _ = (b₂ : Nonpositive G R) * (h₂.choose : Nonpositive G R) :=
           congrArg Subtype.val h₂.choose_spec
     refine ⟨⟨b₁, (mem_fixedIntegerPartSubring_iff sigma Z _).mpr hb₁Mem⟩,

@@ -176,12 +176,12 @@ def piSphereHomeomorphEuclSphere (k : ℕ) :
       continuous_toFun := by
         have h1 : Continuous (fun v : Metric.sphere (0 : Fin (k + 1) → ℝ) 1 ↦
             WithLp.toLp 2 v.val) :=
-          (PiLp.continuous_toLp 2 _).comp continuous_subtype_val
+          (PiLp.continuous_toLp 2 _).comp continuous_subtypeVal
         exact Continuous.subtype_mk
           ((h1.norm.inv₀ fun v ↦ norm_ne_zero_iff.mpr (hpi_ne v)).smul h1) _
       continuous_invFun := by
         have h1 : Continuous (fun w : EuclSphere k ↦ (WithLp.ofLp w.val : Fin (k + 1) → ℝ)) :=
-          (PiLp.continuous_ofLp 2 _).comp continuous_subtype_val
+          (PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal
         exact Continuous.subtype_mk
           ((h1.norm.inv₀ fun w ↦ norm_ne_zero_iff.mpr (heucl_ne w)).smul h1) _ }
 
@@ -209,13 +209,13 @@ def puncturedBallHomotopyEquivSphere (k : ℕ) :
   let toFun : C(P, S) :=
     ⟨fun v ↦ ⟨‖v.val.val‖⁻¹ • v.val.val, hto_mem v⟩,
       Continuous.subtype_mk
-        (((continuous_subtype_val.comp continuous_subtype_val).norm.inv₀
+        (((continuous_subtypeVal.comp continuous_subtypeVal).norm.inv₀
           fun v ↦ norm_ne_zero_iff.mpr v.property).smul
-          (continuous_subtype_val.comp continuous_subtype_val)) _⟩
+          (continuous_subtypeVal.comp continuous_subtypeVal)) _⟩
   let invFun : C(S, P) :=
     ⟨fun w ↦ ⟨⟨(1 / 2 : ℝ) • w.val, hinv_ball w⟩, hinv_ne w⟩,
       Continuous.subtype_mk (Continuous.subtype_mk
-        ((continuous_const (y := (1 / 2 : ℝ))).smul continuous_subtype_val) _) _⟩
+        ((continuous_const (y := (1 / 2 : ℝ))).smul continuous_subtypeVal) _) _⟩
   have hright : toFun.comp invFun = ContinuousMap.id S := by
     ext w i
     have hw : ‖w.val‖ = 1 := mem_sphere_zero_iff_norm.mp w.property
@@ -253,16 +253,16 @@ def puncturedBallHomotopyEquivSphere (k : ℕ) :
     · exact p.2.property h2
   have hscale_cont : Continuous scale := by
     have ht : Continuous (fun p : unitInterval × P ↦ (p.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hv : Continuous (fun p : unitInterval × P ↦ ‖p.2.val.val‖⁻¹) :=
-      ((continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)).norm).inv₀
+      ((continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)).norm).inv₀
         fun p ↦ norm_ne_zero_iff.mpr p.2.property
     exact (((continuous_const.sub ht).mul continuous_const).mul hv).add ht
   let HL : ContinuousMap.Homotopy (invFun.comp toFun) (ContinuousMap.id P) :=
     { toFun := fun p ↦ ⟨⟨scale p • p.2.val.val, hscale_ball p⟩, hscale_ne p⟩
       continuous_toFun := Continuous.subtype_mk (Continuous.subtype_mk
         (hscale_cont.smul
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)))
         _) _
       map_zero_left := fun v ↦ by
         apply Subtype.ext; apply Subtype.ext
@@ -294,8 +294,8 @@ theorem ball_fin_contractibleSpace (d : ℕ) :
     left_inv := ⟨{
       toFun := fun p ↦ ⟨(p.1 : ℝ) • p.2.val, hmem p⟩
       continuous_toFun := Continuous.subtype_mk
-        ((continuous_subtype_val.comp continuous_fst).smul
-          (continuous_subtype_val.comp continuous_snd)) _
+        ((continuous_subtypeVal.comp continuous_fst).smul
+          (continuous_subtypeVal.comp continuous_snd)) _
       map_zero_left := fun v ↦ by apply Subtype.ext; simp [z]
       map_one_left := fun v ↦ by apply Subtype.ext; simp }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩⟩
@@ -385,9 +385,9 @@ def CellAttach.interHomeomorphPuncturedBall {Y : Type u} [TopologicalSpace Y] {A
     apply Subtype.ext
     exact ca.eBall.symm_apply_apply v.val
   continuous_toFun := Continuous.subtype_mk
-    (ca.eBall.symm.continuous.comp (continuous_subtype_val.subtype_mk fun y ↦ y.property.2)) _
+    (ca.eBall.symm.continuous.comp (continuous_subtypeVal.subtype_mk fun y ↦ y.property.2)) _
   continuous_invFun := Continuous.subtype_mk
-    (continuous_subtype_val.comp (ca.eBall.continuous.comp continuous_subtype_val)) _
+    (continuous_subtypeVal.comp (ca.eBall.continuous.comp continuous_subtypeVal)) _
 
 /-- Radial push on nonzero vectors in `closedBall (0 : Fin (k + 1) → ℝ) 1` towards the sphere. -/
 def radialPush {k : ℕ} (p : unitInterval × (Fin (k + 1) → ℝ)) : Fin (k + 1) → ℝ :=
@@ -521,8 +521,8 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
   let O_half : Set Y := Subtype.val '' (ca.eBall '' {v | ‖v.val‖ < (1 / 2 : ℝ)})
   have hO_open : IsOpen O_half := by
     have h1 : IsOpen ({v : Metric.ball (0 : Fin (k + 1) → ℝ) 1 | ‖v.val‖ < (1 / 2 : ℝ)}) :=
-      isOpen_lt continuous_subtype_val.norm continuous_const
-    exact ca.isClosed_A.isOpen_compl.isOpenMap_subtype_val _ (ca.eBall.isOpenMap _ h1)
+      isOpen_lt continuous_subtypeVal.norm continuous_const
+    exact ca.isClosed_A.isOpen_compl.isOpenMap_subtypeVal _ (ca.eBall.isOpenMap _ h1)
   let K : Set Y := O_halfᶜ
   have hK_sub_U : K ⊆ U := fun y hyK hc ↦ hyK <| by
     have h0 : (⟨0, Metric.mem_ball_self zero_lt_one⟩ : Metric.ball (0 : Fin (k + 1) → ℝ) 1) ∈
@@ -545,7 +545,7 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
     have hAnn_compact : CompactSpace Ann := by
       have hcl : IsClosed {v : Metric.closedBall (0 : Fin (k + 1) → ℝ) 1 |
           (1 / 2 : ℝ) ≤ ‖v.val‖} :=
-        isClosed_le continuous_const continuous_subtype_val.norm
+        isClosed_le continuous_const continuous_subtypeVal.norm
       exact isCompact_iff_compactSpace.mp hcl.isCompact
     have hA_sub_K : A ⊆ K := fun a ha hO ↦ by
       rcases hO with ⟨y, _, rfl⟩
@@ -603,11 +603,11 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
         have heqA : H_K ∘ inclA = fun p : unitInterval × A ↦ p.2.val := by
           ext ⟨t, a⟩; simp [H_K, inclA, CellAttach.puncturedDeformationFun, a.property]
         rw [heqA]
-        exact continuous_subtype_val.comp continuous_snd
+        exact continuous_subtypeVal.comp continuous_snd
       have hclA : IsClosed ((H_K ∘ inclA) ⁻¹' F) := hFc.preimage hA_cont
       have hinclA_emb : Topology.IsClosedEmbedding inclA := by
         have hA_in_K : IsClosed ((Subtype.val : ↥K → Y) ⁻¹' A) :=
-          ca.isClosed_A.preimage continuous_subtype_val
+          ca.isClosed_A.preimage continuous_subtypeVal
         have hEmb : Topology.IsClosedEmbedding (fun a : A ↦
             (⟨a.val, hA_sub_K a.property⟩ : ↥K)) := by
           have hInd : Topology.IsInducing (fun a : A ↦
@@ -643,9 +643,9 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
           exact ca.puncturedDeformationFun_φ t v.val (hne v)
         rw [heqB]
         have ht_c : Continuous (fun p : unitInterval × Ann ↦ (p.1 : ℝ)) :=
-          continuous_subtype_val.comp continuous_fst
+          continuous_subtypeVal.comp continuous_fst
         have hv_c : Continuous (fun p : unitInterval × Ann ↦ p.2.val.val) :=
-          continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+          continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
         have hρ_c : Continuous (fun p : unitInterval × Ann ↦ radialPush (p.1, p.2.val.val)) :=
           ((continuous_const.sub ht_c).add
             (ht_c.div hv_c.norm fun p ↦ norm_ne_zero_iff.mpr (hne p.2))).smul hv_c
@@ -653,7 +653,7 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
       have hclB : IsClosed ((H_K ∘ inclB) ⁻¹' F) := hFc.preimage hB_cont
       have hinclB_cont : Continuous inclB :=
         continuous_fst.prodMk
-          ((ca.φ.continuous.comp (continuous_subtype_val.comp continuous_snd)).subtype_mk _)
+          ((ca.φ.continuous.comp (continuous_subtypeVal.comp continuous_snd)).subtype_mk _)
       exact (hclB.isCompact.image hinclB_cont).isClosed
   rw [continuousOn_iff_continuous_domRestrict]
   let ι : (Set.univ ×ˢ U₂ : Set (unitInterval × (U : Set Y))) → unitInterval × ↥K :=
@@ -661,8 +661,8 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
   have heq : (Set.univ ×ˢ U₂).domRestrict ca.puncturedDeformationFun = H_K ∘ ι := by
     ext ⟨⟨t, u⟩, _, hu⟩; rfl
   rw [heq]
-  exact hH_K_cont.comp ((continuous_fst.comp continuous_subtype_val).prodMk
-    ((continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).subtype_mk _))
+  exact hH_K_cont.comp ((continuous_fst.comp continuous_subtypeVal).prodMk
+    ((continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)).subtype_mk _))
 
 /-- Strong deformation retraction of `U = {ca.center}ᶜ` onto `A` inside a compact Hausdorff
 cell attachment `ca : CellAttach Y A (k + 1)`.
@@ -695,11 +695,11 @@ def CellAttach.puncturedStrongDeformationRetract {Y : Type u} [TopologicalSpace 
         isCompact_univ
       have hcont : Continuous (fun v : Metric.closedBall (0 : Fin (k + 1) → ℝ) (1 / 2) ↦
           ca.φ ⟨v.val, Metric.closedBall_subset_closedBall (by norm_num) v.property⟩) :=
-        ca.φ.continuous.comp (continuous_subtype_val.subtype_mk _)
+        ca.φ.continuous.comp (continuous_subtypeVal.subtype_mk _)
       exact (hcmp.image hcont).isClosed
     let U₂ : Set (U : Set Y) := {u | u.val ∈ B_halfᶜ}
-    have hU₁_open : IsOpen U₁ := ca.isClosed_A.isOpen_compl.preimage continuous_subtype_val
-    have hU₂_open : IsOpen U₂ := hB_half_closed.isOpen_compl.preimage continuous_subtype_val
+    have hU₁_open : IsOpen U₁ := ca.isClosed_A.isOpen_compl.preimage continuous_subtypeVal
+    have hU₂_open : IsOpen U₂ := hB_half_closed.isOpen_compl.preimage continuous_subtypeVal
     have hUcov : U₁ ∪ U₂ = Set.univ := by
       ext u
       simp only [Set.mem_union, U₁, U₂, Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_univ,
@@ -732,14 +732,14 @@ def CellAttach.puncturedStrongDeformationRetract {Y : Type u} [TopologicalSpace 
       rw [heq]
       have hv_cont : Continuous (fun p : (Set.univ ×ˢ U₁ : Set (unitInterval × (U : Set Y))) ↦
           (ca.eBall.symm ⟨p.val.2.val, p.property.2⟩).val) :=
-        continuous_subtype_val.comp (ca.eBall.symm.continuous.comp
-          ((continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).subtype_mk _))
+        continuous_subtypeVal.comp (ca.eBall.symm.continuous.comp
+          ((continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)).subtype_mk _))
       have hv_ne : ∀ p : (Set.univ ×ˢ U₁ : Set (unitInterval × (U : Set Y))),
           (ca.eBall.symm ⟨p.val.2.val, p.property.2⟩).val ≠ 0 :=
         fun p ↦ ca.eBall_symm_ne_zero p.val.2 p.property.2
       have ht_cont : Continuous (fun p : (Set.univ ×ˢ U₁ : Set (unitInterval × (U : Set Y))) ↦
           (p.val.1 : ℝ)) :=
-        continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
+        continuous_subtypeVal.comp (continuous_fst.comp continuous_subtypeVal)
       have hρ_cont : Continuous (fun p : (Set.univ ×ˢ U₁ : Set (unitInterval × (U : Set Y))) ↦
           radialPush (p.val.1, (ca.eBall.symm ⟨p.val.2.val, p.property.2⟩).val)) :=
         ((continuous_const.sub ht_cont).add
@@ -787,11 +787,11 @@ def CellAttach.puncturedHomotopyEquiv {Y : Type u} [TopologicalSpace Y] [T2Space
   let ⟨H, h0, h1, hfix⟩ := ca.puncturedStrongDeformationRetract
   let toFun : C(({ca.center}ᶜ : Set Y), A) :=
     ⟨fun u ↦ ⟨(H (1, u)).val, h1 u⟩,
-      (continuous_subtype_val.comp (H.continuous.comp
+      (continuous_subtypeVal.comp (H.continuous.comp
         (continuous_const.prodMk continuous_id))).subtype_mk h1⟩
   let invFun : C(A, ({ca.center}ᶜ : Set Y)) :=
     ⟨fun a ↦ ⟨a.val, fun hc ↦ ca.center_mem_compl (hc ▸ a.property)⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
   { toFun := toFun
     invFun := invFun
     left_inv := ⟨{
@@ -870,7 +870,7 @@ theorem cw_peel_cell {X : Type u} [TopologicalSpace X] [T2Space X]
     rw [← Topology.RelCWComplex.closure_openCell_eq_closedCell]
     exact hSclosed.closure_subset_iff.mpr fun x hx ↦ Set.mem_biUnion hc₀S hx
   let A : Set US := (Subtype.val : US → X) ⁻¹' US'
-  have hAc : IsClosed A := hS'closed.preimage continuous_subtype_val
+  have hAc : IsClosed A := hS'closed.preimage continuous_subtypeVal
   have hcompl_eq : ∀ x : US, x ∈ Aᶜ ↔ x.val ∈ cwOpenCell c₀.1 c₀.2 := by
     intro ⟨x, hxUS⟩
     simp only [A, Set.mem_compl_iff, Set.mem_preimage, US', Set.mem_iUnion, exists_prop]
@@ -912,7 +912,7 @@ theorem cw_peel_cell {X : Type u} [TopologicalSpace X] [T2Space X]
         have hmaps : Set.MapsTo (fun y : (Aᶜ : Set US) ↦ y.val.val) Set.univ
             (hCW.map c₀.1 c₀.2).target := fun y _ ↦ htgt ▸ (hcompl_eq y.val).mp y.property
         exact ((hCW.continuousOn_symm c₀.1 c₀.2).comp_continuous
-          (continuous_subtype_val.comp continuous_subtype_val) (fun y ↦ hmaps trivial)).subtype_mk
+          (continuous_subtypeVal.comp continuous_subtypeVal) (fun y ↦ hmaps trivial)).subtype_mk
           (fun y ↦ by
             rw [← hsrc]
             exact (hCW.map c₀.1 c₀.2).map_target (htgt ▸ (hcompl_eq y.val).mp y.property)) }
@@ -971,9 +971,9 @@ def subcomplexSubtypeHomeomorph {X : Type u} [TopologicalSpace X] {US' US : Set 
   invFun b := ⟨⟨b.val, hsub b.property⟩, b.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.subtype_mk (fun b : US' ↦ hsub b.property)).subtype_mk _
+    (continuous_subtypeVal.subtype_mk (fun b : US' ↦ hsub b.property)).subtype_mk _
 
 end CellAttachment
 
@@ -1378,7 +1378,7 @@ theorem singularHomology_zero_torsionFree {X : Type u} [TopologicalSpace X]
     rw [← map_nsmul, ← map_nsmul, hkx, map_zero, map_zero]
   ext p
   have hp := congrArg (fun f : Q →₀ ℤ ↦ f p) h0
-  simp only [Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply] at hp
+  simp only [FunLike.coe_smul, Pi.smul_apply, FunLike.coe_zero, Pi.zero_apply] at hp
   have hkZ : (k : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hk
   exact (mul_eq_zero.mp (by simpa [nsmul_eq_mul] using hp)).resolve_left hkZ
 
@@ -1775,8 +1775,8 @@ private def pathSubinterval {Y : Type u} [TopologicalSpace Y] {x y : Y} (γ : Pa
     · nlinarith [t.property.1, t.property.2, a.property.1, b.property.1]
     · nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩
   continuous_toFun := γ.continuous.comp <| Continuous.subtype_mk
-    (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)) _
+    (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)) _
   source' := by congr 1; apply Subtype.ext; simp
   target' := by congr 1; apply Subtype.ext; simp
 
@@ -1800,26 +1800,26 @@ private theorem pathSubinterval_trans_homotopic {Y : Type u} [TopologicalSpace Y
     constructor <;> nlinarith [a.property.1, a.property.2, c.property.1, c.property.2]
   have hf₀_cont : Continuous f₀ := by
     have h2t : Continuous (fun t : unitInterval ↦ 2 * (t : ℝ)) :=
-      continuous_const.mul continuous_subtype_val
+      continuous_const.mul continuous_subtypeVal
     have h2t1 : Continuous (fun t : unitInterval ↦ 2 * (t : ℝ) - 1) :=
       h2t.sub continuous_const
     refine Continuous.if_le
       (((continuous_const.sub h2t).mul continuous_const).add (h2t.mul continuous_const))
       (((continuous_const.sub h2t1).mul continuous_const).add (h2t1.mul continuous_const))
-      continuous_subtype_val continuous_const
+      continuous_subtypeVal continuous_const
       fun t ht ↦ by simp only [ht]; ring
   have hf₁_cont : Continuous f₁ :=
-    ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)
   let g : unitInterval × unitInterval → unitInterval := fun p ↦
     ⟨(1 - (p.1 : ℝ)) * f₀ p.2 + (p.1 : ℝ) * f₁ p.2, by
       have h0 := hf₀_mem p.2
       have h1 := hf₁_mem p.2
       constructor <;> nlinarith [p.1.property.1, p.1.property.2, h0.1, h0.2, h1.1, h1.2]⟩
   have hg_cont : Continuous g := Continuous.subtype_mk
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
       (hf₀_cont.comp continuous_snd)).add
-      ((continuous_subtype_val.comp continuous_fst).mul (hf₁_cont.comp continuous_snd))) _
+      ((continuous_subtypeVal.comp continuous_fst).mul (hf₁_cont.comp continuous_snd))) _
   refine ⟨{
     toFun := fun p ↦ γ (g p)
     continuous_toFun := γ.continuous.comp hg_cont
@@ -1958,7 +1958,7 @@ every loop in `Y` with `PathClassIn U` lies in the range of `FundamentalGroup.ma
 private theorem mem_range_map_incl_of_pathClassIn {Y : Type u} [TopologicalSpace Y] {U : Set Y}
     {u₀ : U} {p : Path.Homotopic.Quotient u₀.val u₀.val} (hp : PathClassIn U p) :
     (End.of p : FundamentalGroup Y u₀.val) ∈
-      (FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ u₀).range := by
+      (FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ u₀).range := by
   rcases hp with ⟨α, hα, rfl⟩
   let αU : Path u₀ u₀ :=
     { toFun := fun t ↦ ⟨α t, hα t⟩
@@ -1979,7 +1979,7 @@ private theorem cellAttach_punctured_fg_pi1 {Y : Type u} [TopologicalSpace Y] [T
   let ⟨H, h0, h1, hfix⟩ := ca.puncturedStrongDeformationRetract
   let incl : C(A, ({ca.center}ᶜ : Set Y)) :=
     ⟨fun a ↦ ⟨a.val, fun hc ↦ ca.center_mem_compl (hc ▸ a.property)⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
   have hA_image_fg : ∀ a : A, Group.FG (FundamentalGroup ({ca.center}ᶜ : Set Y) (incl a)) := by
     intro a
     have : Group.FG (FundamentalGroup A a) := hA a
@@ -1989,7 +1989,7 @@ private theorem cellAttach_punctured_fg_pi1 {Y : Type u} [TopologicalSpace Y] [T
     let γA : Path a a :=
       { toFun := fun t ↦ ⟨(H (1, γ t)).val, h1 (γ t)⟩
         continuous_toFun :=
-          (continuous_subtype_val.comp
+          (continuous_subtypeVal.comp
             (H.continuous.comp (continuous_const.prodMk γ.continuous))).subtype_mk _
         source' := Subtype.ext (by
           change (H (1, γ 0)).val = a.val
@@ -2037,7 +2037,7 @@ private theorem cellAttach_fg_pi1_zero {Y : Type u} [TopologicalSpace Y] [T2Spac
   by_cases hyA : y ∈ A
   · have : Group.FG (FundamentalGroup A ⟨y, hyA⟩) := hA ⟨y, hyA⟩
     refine Group.fg_of_surjective
-      (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ ⟨y, hyA⟩) ?_
+      (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ ⟨y, hyA⟩) ?_
     rintro ⟨p⟩
     refine Quotient.inductionOn p fun γ ↦ ?_
     have hγA : ∀ t, γ t ∈ A := fun t ↦ by
@@ -2117,16 +2117,16 @@ private theorem cellAttach_fg_pi1_ge_two {Y : Type u} [TopologicalSpace Y] [T2Sp
           Subtype.ext α.source, Subtype.ext α.target⟩
       let βV : Path (⟨a, haV⟩ : (V : Set Y)) ⟨b, hbV⟩ :=
         ⟨⟨fun t ↦ ⟨(βUV t).val, (βUV t).property.2⟩,
-          (continuous_subtype_val.comp βUV.continuous).subtype_mk _⟩,
+          (continuous_subtypeVal.comp βUV.continuous).subtype_mk _⟩,
           Subtype.ext (congrArg (fun p : (U ∩ V : Set Y) ↦ p.val) βUV.source),
           Subtype.ext (congrArg (fun p : (U ∩ V : Set Y) ↦ p.val) βUV.target)⟩
       obtain ⟨Hv⟩ := SimplyConnectedSpace.paths_homotopic αV βV
-      let βY : Path a b := βUV.map continuous_subtype_val
+      let βY : Path a b := βUV.map continuous_subtypeVal
       refine ⟨βY, fun t ↦ (βUV t).property.1, ?_⟩
       apply Quotient.sound
       let Hαβ : Path.Homotopy α βY :=
         { toFun := fun q ↦ (Hv q).val
-          continuous_toFun := continuous_subtype_val.comp Hv.continuous
+          continuous_toFun := continuous_subtypeVal.comp Hv.continuous
           map_zero_left := fun t ↦ congrArg Subtype.val (Hv.map_zero_left t)
           map_one_left := fun t ↦ congrArg Subtype.val (Hv.map_one_left t)
           prop' := fun s t ht ↦ congrArg Subtype.val (Hv.prop' s t ht) }
@@ -2135,7 +2135,7 @@ private theorem cellAttach_fg_pi1_ge_two {Y : Type u} [TopologicalSpace Y] [T2Sp
   have hFG_in_U : ∀ u : (U : Set Y), Group.FG (FundamentalGroup Y u.val) := fun u ↦ by
     have := hU_fg u
     refine Group.fg_of_surjective
-      (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ u) ?_
+      (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ u) ?_
     rintro ⟨p⟩
     have hf := isUVFactored_of_openCover hU hV hUV p
     have hG := goodU_of_isUVFactored hUV hf u.property u.property
@@ -2148,7 +2148,7 @@ private theorem cellAttach_fg_pi1_ge_two {Y : Type u} [TopologicalSpace Y] [T2Sp
       exact this.resolve_left hyU
     let p₀ : (U ∩ V : Set Y) := Classical.arbitrary _
     obtain ⟨γV⟩ := PathConnectedSpace.joined (⟨y, hyV⟩ : (V : Set Y)) ⟨p₀.val, p₀.property.2⟩
-    let γY : Path y p₀.val := γV.map continuous_subtype_val
+    let γY : Path y p₀.val := γV.map continuous_subtypeVal
     have : Group.FG (FundamentalGroup Y p₀.val) := hFG_in_U ⟨p₀.val, p₀.property.1⟩
     let e := (FundamentalGroup.fundamentalGroupMulEquivOfPath γY).symm
     exact Group.fg_of_surjective (f := e.toMonoidHom) e.surjective
@@ -2172,7 +2172,7 @@ private theorem fg_pi1_one_same_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
         p = (q₁.trans (Path.Homotopic.Quotient.symm
           (⟦τ⟧ : Path.Homotopic.Quotient aNeg.val aPos.val))).trans q₂)) :
     Group.FG (FundamentalGroup Y aNeg.val) := by
-  let inclU : C((U : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inclU : C((U : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let uNeg : (U : Set Y) := ⟨aNeg.val, aNeg.property.1⟩
   let qτ : Path.Homotopic.Quotient aNeg.val aPos.val := ⟦τ⟧
   have : Group.FG (FundamentalGroup (U : Set Y) uNeg) := hU_fg_neg
@@ -2299,7 +2299,7 @@ private theorem fg_pi1_one_diff_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
         p = (q₁.trans (Path.Homotopic.Quotient.symm
           (⟦τ⟧ : Path.Homotopic.Quotient aNeg.val aPos.val))).trans q₂)) :
     Group.FG (FundamentalGroup Y aNeg.val) := by
-  let inclU : C((U : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inclU : C((U : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let uNeg : (U : Set Y) := ⟨aNeg.val, aNeg.property.1⟩
   let uPos : (U : Set Y) := ⟨aPos.val, aPos.property.1⟩
   let qτ : Path.Homotopic.Quotient aNeg.val aPos.val := ⟦τ⟧
@@ -2485,8 +2485,8 @@ private theorem puncturedBall1_join_side
         · exact ne_of_gt (hconv_gt (show 0 < v0 from h1) (show 0 < s from h2)) h0⟩
   have hline_cont : Continuous line :=
     Continuous.subtype_mk (Continuous.subtype_mk (continuous_pi fun _ ↦
-      ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)) _) _
+      ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)) _) _
   exact ⟨{
     toFun := line
     continuous_toFun := hline_cont
@@ -2539,15 +2539,15 @@ private theorem cellAttach_fg_pi1_one {Y : Type u} [TopologicalSpace Y] [T2Space
       ∃ γ : Path x.val aNeg.val, ∀ t, γ t ∈ U ∩ V := fun x hx ↦ by
     obtain ⟨γB⟩ := puncturedBall1_join_side (eInt x) negV (Or.inl ⟨hx, by norm_num [negV]⟩)
     let γUV : Path x aNeg := (γB.map eInt.symm.continuous).cast (eInt.symm_apply_apply x).symm rfl
-    exact ⟨γUV.map continuous_subtype_val, fun t ↦ (γUV t).property⟩
+    exact ⟨γUV.map continuous_subtypeVal, fun t ↦ (γUV t).property⟩
   have hJoinPos : ∀ x : (U ∩ V : Set Y), 0 < (eInt x).val.val 0 →
       ∃ γ : Path x.val aPos.val, ∀ t, γ t ∈ U ∩ V := fun x hx ↦ by
     obtain ⟨γB⟩ := puncturedBall1_join_side (eInt x) posV (Or.inr ⟨hx, by norm_num [posV]⟩)
     let γUV : Path x aPos := (γB.map eInt.symm.continuous).cast (eInt.symm_apply_apply x).symm rfl
-    exact ⟨γUV.map continuous_subtype_val, fun t ↦ (γUV t).property⟩
+    exact ⟨γUV.map continuous_subtypeVal, fun t ↦ (γUV t).property⟩
   obtain ⟨τV⟩ := PathConnectedSpace.joined
     (⟨aNeg.val, aNeg.property.2⟩ : (V : Set Y)) ⟨aPos.val, aPos.property.2⟩
-  let τ : Path aNeg.val aPos.val := τV.map continuous_subtype_val
+  let τ : Path aNeg.val aPos.val := τV.map continuous_subtypeVal
   have hτV : ∀ t, τ t ∈ V := fun t ↦ (τV t).property
   have hV_uniq : ∀ {x z : Y} (p q : Path.Homotopic.Quotient x z),
       PathClassIn V p → PathClassIn V q → p = q := by
@@ -2562,7 +2562,7 @@ private theorem cellAttach_fg_pi1_one {Y : Type u} [TopologicalSpace Y] [T2Space
     apply Quotient.sound
     exact ⟨{
       toFun := fun q ↦ (Hv q).val
-      continuous_toFun := continuous_subtype_val.comp Hv.continuous
+      continuous_toFun := continuous_subtypeVal.comp Hv.continuous
       map_zero_left := fun t ↦ congrArg Subtype.val (Hv.map_zero_left t)
       map_one_left := fun t ↦ congrArg Subtype.val (Hv.map_one_left t)
       prop' := fun s t ht ↦ congrArg Subtype.val (Hv.prop' s t ht) }⟩
@@ -2665,7 +2665,7 @@ private theorem cellAttach_fg_pi1_one {Y : Type u} [TopologicalSpace Y] [T2Space
             exact ⟨hz, pathClassIn_trans hp1 hp2⟩
         have := hU_fg ⟨y, hyU⟩
         refine Group.fg_of_surjective
-          (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ ⟨y, hyU⟩) ?_
+          (f := FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ ⟨y, hyU⟩) ?_
         rintro ⟨p⟩
         have hf := isUVFactored_of_openCover hU hV hUV p
         have hG := goodU_of_isUVFactored hUV hf hyU hyU
@@ -2675,7 +2675,7 @@ private theorem cellAttach_fg_pi1_one {Y : Type u} [TopologicalSpace Y] [T2Space
       have : y ∈ U ∪ V := by rw [hUV]; trivial
       exact this.resolve_left hyU
     obtain ⟨γV⟩ := PathConnectedSpace.joined (⟨y, hyV⟩ : (V : Set Y)) ⟨aNeg.val, aNeg.property.2⟩
-    let γY : Path y aNeg.val := γV.map continuous_subtype_val
+    let γY : Path y aNeg.val := γV.map continuous_subtypeVal
     have := hFG_aNeg
     let e := (FundamentalGroup.fundamentalGroupMulEquivOfPath γY).symm
     exact Group.fg_of_surjective (f := e.toMonoidHom) e.surjective
@@ -2781,17 +2781,17 @@ def closedBallHepRetraction (d : ℕ) :
       have h2 : 2 - (p.2 : ℝ) ≤ (m p)⁻¹ * (2 - (p.2 : ℝ)) := by nlinarith
       linarith [p.2.property.2]
   have hm_cont : Continuous m :=
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).div_const 2).max
-      (continuous_subtype_val.comp continuous_fst).norm)
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).div_const 2).max
+      (continuous_subtypeVal.comp continuous_fst).norm)
   let r : C(Metric.closedBall (0 : Fin d → ℝ) 1 × unitInterval,
             Metric.closedBall (0 : Fin d → ℝ) 1 × unitInterval) :=
     ⟨fun p ↦ (⟨(m p)⁻¹ • p.1.val, hv_mem p⟩, ⟨2 - (m p)⁻¹ * (2 - (p.2 : ℝ)), ht_mem p⟩),
       (Continuous.subtype_mk
         ((hm_cont.inv₀ fun p ↦ (hm_pos p).ne').smul
-          (continuous_subtype_val.comp continuous_fst)) _).prodMk
+          (continuous_subtypeVal.comp continuous_fst)) _).prodMk
       (Continuous.subtype_mk
         (continuous_const.sub ((hm_cont.inv₀ fun p ↦ (hm_pos p).ne').mul
-          (continuous_const.sub (continuous_subtype_val.comp continuous_snd)))) _)⟩
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)))) _)⟩
   refine ⟨r, ?_, ?_, ?_⟩
   · intro p
     by_cases hle : ‖p.1.val‖ ≤ (2 - (p.2 : ℝ)) / 2
@@ -2856,7 +2856,7 @@ def cellAttachHepRetraction {Y : Type u} [TopologicalSpace Y] [T2Space Y]
             fun p ↦ (p.2.val, p.1) := by
           ext ⟨t, a⟩ <;> simp [ρfun, swap, a.property]
         rw [heq]
-        exact (continuous_subtype_val.comp continuous_snd).prodMk continuous_fst
+        exact (continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst
       · have heq : (fun p : unitInterval × Metric.closedBall (0 : Fin d → ℝ) 1 ↦
             (ρfun ∘ swap) (p.1, ca.φ p.2)) =
             fun p ↦ (ca.φ (r_d (p.2, p.1)).1, (r_d (p.2, p.1)).2) := by
@@ -2943,9 +2943,9 @@ def cellAttachHepRetraction {Y : Type u} [TopologicalSpace Y] [T2Space Y]
       have hRA_c : Continuous (fun p : (B₁ : Set (Y × unitInterval)) ↦
           RA (⟨p.val.1, p.property.1⟩, p.val.2)) :=
         RA.continuous.comp
-          (((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-            (continuous_snd.comp continuous_subtype_val))
-      exact (continuous_subtype_val.comp (continuous_fst.comp hRA_c)).prodMk
+          (((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+            (continuous_snd.comp continuous_subtypeVal))
+      exact (continuous_subtypeVal.comp (continuous_fst.comp hRA_c)).prodMk
         (continuous_snd.comp hRA_c)
   have hρ_maps : Set.MapsTo ρfun Set.univ (B₀ ∪ B₁) := fun p _ ↦ by
     rcases hρ_img p with h0 | hA

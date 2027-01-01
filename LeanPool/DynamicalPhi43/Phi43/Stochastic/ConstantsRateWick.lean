@@ -113,13 +113,13 @@ theorem constantsRate_wick (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ 
     exact Real.rpow_le_rpow_of_exponent_ge hε0 hε1 (by norm_num)
   -- memberships
   have hGε : MemLp (mollifiedKernel ρ ε) (ENNReal.ofReal (3 / 2)) :=
-    memLp_iff.mpr (lt_of_le_of_lt (hUG ε hε0 hε1)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (hUG ε hε0 hε1)
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hGmem.eLpNorm_lt_top))
   have hKε : MemLp (hairerMollifiedKernel N ρ ε) (ENNReal.ofReal (3 / 2)) :=
-    memLp_iff.mpr (lt_of_le_of_lt (hUK ε hε0 hε1)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (hUK ε hε0 hε1)
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hKmem.eLpNorm_lt_top))
   have hRε : MemLp (wickComparisonR N ρ ε) (ENNReal.ofReal 3) :=
-    memLp_iff.mpr (lt_of_le_of_lt (hUR ε hε0 hε1)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (hUR ε hε0 hε1)
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hRmem.eLpNorm_lt_top))
   set Pε : SpaceTime → ℝ := fun z => mollifiedKernel ρ ε z + hairerMollifiedKernel N ρ ε z
     with hPε

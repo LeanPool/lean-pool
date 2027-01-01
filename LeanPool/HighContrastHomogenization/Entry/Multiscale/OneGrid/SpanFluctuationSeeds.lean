@@ -411,47 +411,28 @@ private theorem weighted_span_interval_sum_bound (γ : ℝ) (hγ : γ < 1)
 
 /-- `e.fixed.geometry.new.fluctuations` (`p.fixed.geometry.one.grid.propagation`): the span-`2Q`
 recurrence, the additivity splittings, and the induction in `s` over the new generations. -/
-theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
-    (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧
-      ∃ C : ℝ, 0 < C ∧
-        ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
-          (S : CoeffSpace d → ℝ),
-          IsProbabilityMeasure P →
-          IsStationaryLaw P →
-          IsUnitRangeLaw P →
-          CoarseEllipticityDagger P γ E Ψ K S →
-          ∀ (h : ℕ), 2 * bigQ d γ ≤ h →
-            ∀ L : ℤ, 1 ≤ L →
-              ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar →
-                ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-                  ∀ (metric : Mat d), metric.PosDef →
-                    ∀ n m : ℤ, (jStar : ℤ) ≤ n → n + (h : ℤ) ≤ m →
-                      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m ≤ 1 →
-                        ∑ s ∈ Finset.Icc (m + 1) (m + L),
-                            (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + L : ℤ) : ℝ) - (s : ℝ))) *
-                                Real.exp ((bigQ d γ : ℝ) *
-                                  detIncrement P (Geometry.explicitRoundedGrid jStar metric) s
-                                    (m + L)) *
-                              ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-                                  (normalizedFluctuationSelf P
-                                    (Geometry.explicitRoundedGrid jStar metric) s a) ^ bigQ d γ ∂P ≤
-                          C * (L : ℝ) *
-                            (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                              Real.exp ((bigQ d γ : ℝ) *
-                                detIncrement P (Geometry.explicitRoundedGrid jStar metric)
-                                  m (m + L)) - 1) := by
+theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) : ∃
+    Csrc : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ →
+    ℝ) (K : ℝ) (S : CoeffSpace d → ℝ), IsProbabilityMeasure P → IsStationaryLaw P → IsUnitRangeLaw
+    P → CoarseEllipticityDagger P γ E Ψ K S → ∀ (h : ℕ), 2 * bigQ d γ ≤ h → ∀ L : ℤ, 1 ≤ L → ∀
+    (jStar : ℕ), 2 * d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀ (metric : Mat
+    d), metric.PosDef → ∀ n m : ℤ, (jStar : ℤ) ≤ n → n + (h : ℤ) ≤ m → profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m ≤ 1 → ∑ s ∈ Finset.Icc (m + 1) (m + L),
+    (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + L : ℤ) : ℝ) - (s : ℝ))) * Real.exp ((bigQ d γ : ℝ) *
+    detIncrement P (Geometry.explicitRoundedGrid jStar metric) s (m + L)) * ∫ a, absSchattenNorm
+    (bigQ d γ : ℝ) (normalizedFluctuationSelf P (Geometry.explicitRoundedGrid jStar metric) s a) ^
+    bigQ d γ ∂P ≤ C * (L : ℝ) * (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m
+    + Real.exp ((bigQ d γ : ℝ) * detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m +
+    L)) - 1) := by
   obtain ⟨Csrc, hCsrc, hpow⟩ := parent_child_powered d hd γ hγ
   obtain ⟨Cs, hCs, hseed⟩ := moment_seed_le_profile d hd γ hγ
   obtain ⟨Ce, hCe, hexp⟩ := exp_logDetLoss_sub_one_le_profile d hd γ hγ
   have hcoef := span_coefficient_le d hd γ hγ
   have hB0 : (0 : ℝ) ≤ (2 : ℝ) ^ (2 * bigQ d γ - 1) *
       (1 + (d : ℝ) ^ (1 - ((bigQ d γ : ℝ))⁻¹)) ^ bigQ d γ := by positivity
-  refine ⟨Csrc, hCsrc,
-    Cs / 8 + ((2 : ℝ) ^ (2 * bigQ d γ - 1) *
+  refine ⟨Csrc, hCsrc, Cs / 8 + ((2 : ℝ) ^ (2 * bigQ d γ - 1) *
         (1 + (d : ℝ) ^ (1 - ((bigQ d γ : ℝ))⁻¹)) ^ bigQ d γ) * (Ce + 1) +
-      8 * ((2 : ℝ) ^ (2 * bigQ d γ - 1) *
-        (1 + (d : ℝ) ^ (1 - ((bigQ d γ : ℝ))⁻¹)) ^ bigQ d γ),
+      8 * ((2 : ℝ) ^ (2 * bigQ d γ - 1) * (1 + (d : ℝ) ^ (1 - ((bigQ d γ : ℝ))⁻¹)) ^ bigQ d γ),
     by linarith only [hCs, hB0, mul_nonneg hB0 (by linarith only [hCe] : (0:ℝ) ≤ Ce + 1)], ?_⟩
   set Bc : ℝ := (2 : ℝ) ^ (2 * bigQ d γ - 1) *
       (1 + (d : ℝ) ^ (1 - ((bigQ d γ : ℝ))⁻¹)) ^ bigQ d γ with hBcdef
@@ -471,9 +452,8 @@ theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
   have hhistory := span_history_nonnegative d γ P q jStar n hmean0
   have hpen := (Annealed.adaptedMean_order_consequences d hd P γ E Ψ K S hstat hdag
     jStar hjStar metric hmetric n m hn hnm0).2.2.2.2.2
-  have hmomP : ∀ j : ℤ, 0 ≤ ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-      (normalizedFluctuationSelf P q j a) ^ bigQ d γ ∂P :=
-    fun j => integral_nonneg fun _ => (bigQ_even d γ).pow_nonneg _
+  have hmomP : ∀ j : ℤ, 0 ≤ ∫ a, absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf P q j
+    a) ^ bigQ d γ ∂P := fun j => integral_nonneg fun _ => (bigQ_even d γ).pow_nonneg _
   have hprof0 : 0 ≤ profile P γ q jStar n m :=
     span_profile_nonnegative d γ P q jStar n m hhistory hpen
       (meanHistory_nonneg d hd γ hγ P E Ψ K S hP hstat hunit hdag
@@ -518,8 +498,7 @@ theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
           (normalizedFluctuationSelf P q r a) ^ bigQ d γ ∂P with hMrdef
       set Er : ℝ := Real.exp ((bigQ d γ : ℝ) * detIncrement P q r (m + L)) with hErdef
       set Cf : ℝ := (2 : ℝ) ^ (bigQ d γ - 1) * ((3 : ℝ) ^ d * (bigQ d γ : ℝ)) ^ bigQ d γ *
-          (3 : ℝ) ^ (-((bigQ d γ : ℝ) * (d : ℝ) / 2) *
-            ((2 * (bigQ d γ : ℤ) : ℤ) : ℝ)) with hCfdef
+          (3 : ℝ) ^ (-((bigQ d γ : ℝ) * (d : ℝ) / 2) * ((2 * (bigQ d γ : ℤ) : ℤ) : ℝ)) with hCfdef
       clear_value Es Ms Ers Mr Er Cf
       have hpow_inst : Ms ≤ Cf * Ers * Mr + Bc * (Ers - 1) := by
         rw [hMsdef, hCfdef, hErsdef, hMrdef]
@@ -539,8 +518,7 @@ theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
       have hlogDs : 0 ≤ detIncrement P q s (m + L) :=
         Annealed.logDetLoss_nonneg d hd P γ E Ψ K S hstat hdag jStar hjStar metric hmetric
           s (m + L) hjs hs2
-      have hexps1 : 1 ≤ Es := by
-        rw [hEsdef]; exact Real.one_le_exp (mul_nonneg hQR hlogDs)
+      have hexps1 : 1 ≤ Es := by rw [hEsdef]; exact Real.one_le_exp (mul_nonneg hQR hlogDs)
       have hexp_sub_le : Es * (Ers - 1) ≤ Er - 1 := by
         have heq : Es * (Ers - 1) = Es * Ers - Es := by ring
         rw [heq, hexp_comb]
@@ -603,8 +581,7 @@ theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
         have hQΔle : (bigQ d γ : ℝ) * detIncrement P q r (m + L) ≤
             (bigQ d γ : ℝ) * detIncrement P q m (m + L) :=
           mul_le_mul_of_nonneg_left hΔle hQR
-        have hErlex : Er ≤ Real.exp x := by
-          rw [hErdef, hxdef]; exact Real.exp_le_exp.mpr hQΔle
+        have hErlex : Er ≤ Real.exp x := by rw [hErdef, hxdef]; exact Real.exp_le_exp.mpr hQΔle
         have hErm1 : Er - 1 ≤ R := by rw [hRdef]; linarith only [hprof0, hErlex]
         have hcaseB_bound : (1 / 8) * (Er * Mr) + Bc * (Er - 1) ≤ C * R := by
           have h1 : (1 / 8) * (Er * Mr) ≤ (1 / 8) * (C * R) :=
@@ -618,11 +595,9 @@ theorem new_fluctuations_span_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
             linarith only [hCs.le, hB0, mul_nonneg hB0 (by linarith only [hCe] : (0:ℝ) ≤ Ce + 1)]
           linarith only [h1, h2, hCbound]
         linarith only [hcommon, hcaseB_bound]
-  have hbound := weighted_span_interval_sum_bound γ hγ.2 m L hL
-    (fun s => Real.exp ((bigQ d γ : ℝ) * detIncrement P q s (m + L)) *
-      ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-        (normalizedFluctuationSelf P q s a) ^ bigQ d γ ∂P) (C * R)
-    (fun s => mul_nonneg (Real.exp_nonneg _) (hmomP s)) (by
+  have hbound := weighted_span_interval_sum_bound γ hγ.2 m L hL (fun s => Real.exp ((bigQ d γ : ℝ)
+    * detIncrement P q s (m + L)) * ∫ a, absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf
+    P q s a) ^ bigQ d γ ∂P) (C * R) (fun s => mul_nonneg (Real.exp_nonneg _) (hmomP s)) (by
       intro s hs
       have hs' := Finset.mem_Icc.mp hs
       have htoNat : (L.toNat : ℤ) = L := Int.toNat_of_nonneg (by omega)

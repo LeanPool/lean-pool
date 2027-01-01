@@ -41,7 +41,7 @@ theorem norm_bilinearInvFourierInner_le_volume
           (6 * (1 + C + ∫ u : ℝ, |deriv χ u|))) := by
   let ψ : ↥(ℝ ∙ ℓ)ᗮ → ℂ := fun w => unitPhase 1 ⟪η, (w : Mom d)⟫_ℝ
   have hψc : Continuous ψ :=
-    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtype_val)
+    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtypeVal)
   have hψ : ∀ w, ‖ψ w‖ ≤ 1 := fun w => (norm_unitPhase 1 _).le
   have hsi := integrable_localizedSlice hL.continuous hs hℓ hψc hψ
   have hsl := lipschitzWith_localizedSlice hR hL hs hb hℓ hψc hψ

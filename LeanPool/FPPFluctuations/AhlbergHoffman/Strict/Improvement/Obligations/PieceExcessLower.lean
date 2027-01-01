@@ -50,7 +50,7 @@ namespace AhlbergHoffman.Strict.Improvement
 -/
 theorem pieceExcessLower (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (K : ℕ) (hK : 1 ≤
   K) (CK : ℕ)
-    (hCK : 3 * K ≤ CK) (C₁ : Set Plane) (hC₁ : ∀ z : Plane, z ≠ 0 → μ.1 z = f.h z → z ∈ interior
+    (hCK : 3 * K ≤ CK) (C₁ : Set Plane) (hC₁ : ∀ z : Plane, z ≠ 0 → μ.val z = f.h z → z ∈ interior
       C₁) :
     ∃ (c_s C_K : ℝ) (N₀ : ℕ+), 0 < c_s ∧ 0 ≤ C_K ∧ ∀ n : ℕ+, N₀ ≤ n → ∀ ω : Config,
       ∀ {s₀ s₁ : ℤ × ℤ} (γ : grid.Walk s₀ s₁) (i j : ℕ), i < j → j < γ.support.length →
@@ -95,11 +95,11 @@ theorem pieceExcessLower (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f)
         exact hhi
       have hg := hgap _ hzlo hzhi hbad
       have hh := PieceExcessLowerAux.half_gap_le (f := f) n ((1 / (n : ℝ)) • z)
-      have hraw : (d / 2) * (n : ℝ) ≤ μ.1 z - tilt n * f.h z := by
+      have hraw : (d / 2) * (n : ℝ) ≤ μ.val z - tilt n * f.h z := by
         rw [PieceExcessLowerAux.norm_unscale n z, PieceExcessLowerAux.form_unscale n z]
         have hp : (0 : ℝ) ≤ n := by positivity
         have he := mul_le_mul_of_nonneg_right (show d / 2 ≤
-          μ.1 ((1 / (n : ℝ)) • z) - tilt n * f.h ((1 / (n : ℝ)) • z) by
+          μ.val ((1 / (n : ℝ)) • z) - tilt n * f.h ((1 / (n : ℝ)) • z) by
             linarith only [hg, hh]) hp
         nlinarith only [he]
       have herr := hN n hn

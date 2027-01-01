@@ -64,11 +64,11 @@ theorem mk_le_mk (x y : GameCode.{u}) (hx : x.IsNumeric) (hy : y.IsNumeric) :
 
 /-- The class values represented by a set of numeric game codes. -/
 def codeValues (s : Set GameCode.{u}) (hs : ∀ x ∈ s, x.IsNumeric) : Set Surreal.{u} :=
-  Set.range fun x : s ↦ mk x.1 (hs x.1 x.2)
+  Set.range fun x : s ↦ mk x.val (hs x.val x.property)
 
 instance (s : Set GameCode.{u}) (hs : ∀ x ∈ s, x.IsNumeric) [Small.{u} s] :
     Small.{u} (codeValues s hs) :=
-  inferInstanceAs (Small.{u} (Set.range fun x : s ↦ mk x.1 (hs x.1 x.2)))
+  inferInstanceAs (Small.{u} (Set.range fun x : s ↦ mk x.val (hs x.val x.property)))
 
 @[simp]
 theorem mem_codeValues {s : Set GameCode.{u}} {hs : ∀ x ∈ s, x.IsNumeric}

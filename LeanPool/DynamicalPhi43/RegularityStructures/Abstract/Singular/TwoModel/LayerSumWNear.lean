@@ -48,13 +48,13 @@ theorem layerSettingW_modelSum_near (h₁ : M₁.IsPolyCompatible P) (h₂ : M�
   hT := S₁.hT
   hdeg s hs := by
     rcases s with i | j
-    · exact S₁.hdeg i.1 hs
+    · exact S₁.hdeg i.val hs
     · exact S₁.hdeg j hs
   hfT z s hs := by
     rcases s with i | j
-    · have hi : γ ≤ 𝒯.deg i.1 := hs
+    · have hi : γ ≤ 𝒯.deg i.val := hs
       change lam * restrictNP P (f₁ z) i = 0
-      rw [restrictNP_apply, S₁.hfT z i.1 hi, mul_zero]
+      rw [restrictNP_apply, S₁.hfT z i.val hi, mul_zero]
     · have hj : γ ≤ 𝒯.deg j := hs
       change f₁ z j - f₂ z j = 0
       rw [S₁.hfT z j hj, S₂.hfT z j hj, sub_zero]
@@ -66,10 +66,10 @@ theorem layerSettingW_modelSum_near (h₁ : M₁.IsPolyCompatible P) (h₂ : M�
     rcases s with i | j <;> simp [pairVec]
   hα z s hs := by
     rcases s with i | j
-    · have h1 : f₁ z i.1 ≠ 0 := fun h0 => hs (by
+    · have h1 : f₁ z i.val ≠ 0 := fun h0 => hs (by
         change lam * restrictNP P (f₁ z) i = 0
         rw [restrictNP_apply, h0, mul_zero])
-      exact S₁.hα z i.1 h1
+      exact S₁.hα z i.val h1
     · by_cases h1 : f₁ z j = 0
       · have h2 : f₂ z j ≠ 0 := fun h0 => hs (by
           change f₁ z j - f₂ z j = 0

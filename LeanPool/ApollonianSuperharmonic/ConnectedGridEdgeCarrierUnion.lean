@@ -36,7 +36,7 @@ theorem ConnectedGridEdgeCarrierUnion
       e = {a, b} ∧ FourNeighborAdjacent a b)
     (hsupport : X = {x | ∃ e ∈ E, x ∈ e})
     (hconnected : (SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E).Connected) :
+      ({a.val, b.val} : Finset GaussianInt) ∈ E).Connected) :
     IsConnected (⋃ e ∈ E, GridEdgeCarrier e) := by
 -- BODY
   classical
@@ -73,32 +73,32 @@ theorem ConnectedGridEdgeCarrierUnion
   let R : (Finset GaussianInt) → (Finset GaussianInt) → Prop :=
     fun e f => (GridEdgeCarrier e ∩ GridEdgeCarrier f).Nonempty ∧ e ∈ E
   have liftPath : ∀ {x y : X}, Relation.ReflTransGen
-      ((SimpleGraph.fromRel (fun a b : X => ({a.1, b.1} : Finset GaussianInt) ∈ E)).Adj) x y →
-      ∀ e ∈ E, x.1 ∈ e → ∀ f ∈ E, y.1 ∈ f →
+      ((SimpleGraph.fromRel (fun a b : X => ({a.val, b.val} : Finset GaussianInt) ∈ E)).Adj) x y →
+      ∀ e ∈ E, x.val ∈ e → ∀ f ∈ E, y.val ∈ f →
         Relation.ReflTransGen R e f := by
     intro x y hpath
     induction hpath with
     | refl =>
         intro e he hxe f hf hyf
-        exact Relation.ReflTransGen.single ⟨⟨GaussianRealPoint x.1,
-          carrierPoint e he x.1 hxe, carrierPoint f hf x.1 hyf⟩, he⟩
+        exact Relation.ReflTransGen.single ⟨⟨GaussianRealPoint x.val,
+          carrierPoint e he x.val hxe, carrierPoint f hf x.val hyf⟩, he⟩
     | @tail z w hprev hadj ih =>
         intro e he hxe f hf hyf
         rcases (SimpleGraph.fromRel_adj _ _ _).mp hadj with ⟨hne, hrel | hrel⟩
-        · let g : Finset GaussianInt := {z.1, w.1}
+        · let g : Finset GaussianInt := {z.val, w.val}
           have hg : g ∈ E := by simpa [g] using hrel
-          have hgz : z.1 ∈ g := by simp [g]
-          have hgw : w.1 ∈ g := by simp [g]
+          have hgz : z.val ∈ g := by simp [g]
+          have hgw : w.val ∈ g := by simp [g]
           have hmid := ih e he hxe g hg hgz
-          exact hmid.tail ⟨⟨GaussianRealPoint w.1,
-            carrierPoint g hg w.1 hgw, carrierPoint f hf w.1 hyf⟩, hg⟩
-        · let g : Finset GaussianInt := {z.1, w.1}
+          exact hmid.tail ⟨⟨GaussianRealPoint w.val,
+            carrierPoint g hg w.val hgw, carrierPoint f hf w.val hyf⟩, hg⟩
+        · let g : Finset GaussianInt := {z.val, w.val}
           have hg : g ∈ E := by simpa [g, Finset.pair_comm] using hrel
-          have hgz : z.1 ∈ g := by simp [g]
-          have hgw : w.1 ∈ g := by simp [g]
+          have hgz : z.val ∈ g := by simp [g]
+          have hgw : w.val ∈ g := by simp [g]
           have hmid := ih e he hxe g hg hgz
-          exact hmid.tail ⟨⟨GaussianRealPoint w.1,
-            carrierPoint g hg w.1 hgw, carrierPoint f hf w.1 hyf⟩, hg⟩
+          exact hmid.tail ⟨⟨GaussianRealPoint w.val,
+            carrierPoint g hg w.val hgw, carrierPoint f hf w.val hyf⟩, hg⟩
   have hEsub : ∀ e ∈ E, IsConnected (GridEdgeCarrier e) := carrierConnected
   have hEne : E.Nonempty := hEnonempty
   have hR : ∀ e ∈ E, ∀ f ∈ E, Relation.ReflTransGen R e f := by
@@ -108,7 +108,7 @@ theorem ConnectedGridEdgeCarrierUnion
     have haX : a ∈ X := by rw [hsupport]; exact ⟨e, he, by rw [hab]; simp⟩
     have hcX : c ∈ X := by rw [hsupport]; exact ⟨f, hf, by rw [hcd]; simp⟩
     have hreach : (SimpleGraph.fromRel (fun u v : X =>
-        ({u.1, v.1} : Finset GaussianInt) ∈ E)).Reachable
+        ({u.val, v.val} : Finset GaussianInt) ∈ E)).Reachable
         ⟨a, haX⟩ ⟨c, hcX⟩ := hconnected ⟨a, haX⟩ ⟨c, hcX⟩
     have hrt := (SimpleGraph.reachable_iff_reflTransGen _ _).mp hreach
     exact liftPath hrt e he (by rw [hab]; simp) f hf (by rw [hcd]; simp)

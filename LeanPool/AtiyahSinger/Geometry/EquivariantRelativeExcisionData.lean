@@ -115,7 +115,7 @@ private theorem exists_action_on_relative_bundle
   have hρUs : ρU.IsSmooth (M := U) (n := n) (r := F.rank) IG :=
     EquivariantStructure.IsSmooth.of_iso IG σ ρU hσ e he (by
       intro g x v
-      simpa only [Iso.toHom, LinearEquiv.coe_coe, he₀] using hρU g x v)
+      simpa only [Iso.toHom, LinearEquiv.coe_toLinearMap, he₀] using hρU g x v)
   have hbs : IsSmoothBundleMap (M := W) (n := n) (r := s) (q := F.rank)
       (E := Bundle.Trivial W Model) (F := ((q : W → M) *ᵖ F.Fiber))
       (fun x ↦ ((b x).symm).toLinearMap) :=

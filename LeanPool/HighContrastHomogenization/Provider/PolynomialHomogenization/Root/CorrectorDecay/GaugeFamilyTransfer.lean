@@ -81,11 +81,11 @@ theorem exactGaugeCoeff_ae
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1) :
+          ⇑(normalizedCenteredCoeff a abar hS).val) :
     (aRef.coeffOn Q).toCoeffField =ᵐ[volume]
       fun y ↦
         (matSqrt (symmPart abar))⁻¹ *
-          ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+          ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
             skewPart abar) *
           matTranspose (matSqrt (symmPart abar))⁻¹ := by
   let q : Mat d := Selection.normalizedRoot (symmPart abar)
@@ -100,7 +100,7 @@ theorem exactGaugeCoeff_ae
   rw [affineCoefficient_apply]
   simpa only [q] using normalizedRoot_centered_conjugation
     (abar := abar)
-    (A := (a.1 (matVecMul q y) : Mat d) - skewPart abar) hS
+    (A := (a.val (matVecMul q y) : Mat d) - skewPart abar) hS
 
 /-- Homogeneity of the canonical joint limit cancels the projective scalar
 in the physical-gradient pullback. -/
@@ -174,7 +174,7 @@ theorem physicalFlux_pullback_ae
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1)
+          ⇑(normalizedCenteredCoeff a abar hS).val)
     (hCauchy : FiniteAffineCorrectionLocalCauchy aRef)
     (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d)
     (e : Vec d)
@@ -188,7 +188,7 @@ theorem physicalFlux_pullback_ae
               e)).globalGradientRepresentative y) :
     (fun y ↦ matVecMul (matSqrt (symmPart abar))⁻¹
       (matVecMul
-          ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+          ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
             skewPart abar)
           (e + gradPhi e a
             (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) -
@@ -207,17 +207,17 @@ theorem physicalFlux_pullback_ae
     (matVecMul (Selection.normalizedRoot (symmPart abar)) y)
   have hbank := matSqrt_inv_skewCentered_flux_difference_eq
     (abar := abar)
-    (A := (a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d))
+    (A := (a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d))
     hS F e
   calc
     matVecMul (matSqrt (symmPart abar))⁻¹
           (matVecMul
-              ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+              ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
                 skewPart abar) F -
             matVecMul (symmPart abar) e) =
         matVecMul
             ((matSqrt (symmPart abar))⁻¹ *
-              ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+              ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
                 skewPart abar) *
               matTranspose (matSqrt (symmPart abar))⁻¹)
             (matVecMul (matSqrt (symmPart abar)) F) -

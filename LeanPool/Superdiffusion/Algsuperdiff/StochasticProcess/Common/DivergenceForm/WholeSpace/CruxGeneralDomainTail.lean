@@ -72,7 +72,7 @@ theorem penalizedCubeResolventH10_ae_eq
       A.analyticPenalizedCubeResolvent hV n mu f hf hfD m := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hfD y)
   let z := A.penalizedCubeResolventH10 hV n mu hf hfD m
   have hvalue : z.toH1Function.toScalarL2 =
@@ -96,11 +96,11 @@ theorem boundedMeasurableToScalarL2_wholeSpaceCube_ae_eq
     (hfD : ∀ x, |f x| ≤ D) (m : ℕ) :
     (boundedMeasurableToScalarL2
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) : Vec d → ℝ) =ᵐ[
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) : Vec d → ℝ) =ᵐ[
         volumeMeasureOn (wholeSpaceCube d m)] f := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
     ae_restrict_mem hU.isOpen.measurableSet] with y hy hyU
   rw [hy, domainExtension_of_mem hyU]
   rfl

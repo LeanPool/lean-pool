@@ -211,7 +211,7 @@ theorem measurable_futureMin (t : ℝ) : Measurable (fun f : {f : C(ℝ, ℝ) //
   have hm : Measurable (fun f : {f : C(ℝ, ℝ) // FutureAdmissible f} =>
       sInf ((fun q : {q : ℚ // t < (q : ℝ)} => f.val q.val) '' univ)) :=
     Measurable.sInf (Set.to_countable univ) (fun q _ =>
-      (ContinuousMap.measurable_eval (q.val : ℝ)).comp measurable_subtype_coe)
+      (ContinuousMap.measurable_eval (q.val : ℝ)).comp measurable_subtypeVal)
   simpa only [← futureMin_eq_rational_sInf] using hm
 
 /-- The centered scalar transform of Biane–Bougerol–O’Connell (5.5), §5.4 is
@@ -223,8 +223,8 @@ theorem measurable_futurePitmanPath : Measurable futurePitmanPath := by
   change Measurable (fun f : {f : C(ℝ, ℝ) // FutureAdmissible f} =>
     2 * futureMin f t - f.val t - 2 * futureMin f 0 + f.val 0)
   exact (((measurable_const.mul (measurable_futureMin t)).sub
-    ((ContinuousMap.measurable_eval t).comp measurable_subtype_coe)).sub
+    ((ContinuousMap.measurable_eval t).comp measurable_subtypeVal)).sub
     (measurable_const.mul (measurable_futureMin 0))).add
-      ((ContinuousMap.measurable_eval 0).comp measurable_subtype_coe)
+      ((ContinuousMap.measurable_eval 0).comp measurable_subtypeVal)
 
 end PathLaws.DL

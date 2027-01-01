@@ -122,7 +122,8 @@ def Subclass.role : Subclass → Role
 
 @[simp] theorem role_eq_x_iff (c : Subclass) :
     c.role = Role.x ↔ c = .tp ∨ c = .tm ∨ c = .s := by
-  cases c <;> simp [Subclass.role]
+  unfold Subclass.role
+  split <;> decide
 
 @[simp] theorem role_eq_anchor_iff (c : Subclass) :
     c.role = Role.anchor ↔ c = .z ∨ c = .y := by
@@ -165,7 +166,8 @@ def patternSubclass : Pattern → Role → Subclass
 
 @[simp] theorem patternSubclass_role (p : Pattern) (r : Role) :
     (patternSubclass p r).role = r := by
-  cases p <;> cases r <;> rfl
+  unfold patternSubclass
+  split <;> rfl
 
 theorem patternSubclass_injective (p : Pattern) :
     Function.Injective (patternSubclass p) := by
@@ -451,9 +453,9 @@ theorem sum_primaryScore_eq_zero_iff_coefficients (t : Fin 5 → Subclass) :
 
 theorem pattern_primaryCoeff_sum (p : Pattern) (j : Fin 10) :
     (∑ r : Role, primaryCoeff j (patternSubclass p r)) = 0 := by
-  cases p <;> fin_cases j <;>
-    norm_num [Role.sum_univ, patternSubclass, primaryCoeff, subclassIndicator,
-      Subclass.role]
+  rw [Role.sum_univ]
+  -- Each pattern and coefficient now gives an equality of closed integers.
+  cases p <;> fin_cases j <;> decide
 
 private theorem sum_role_subclassIndicator (v : Role → Subclass)
     (hrole : ∀ r, (v r).role = r) (c : Subclass) :

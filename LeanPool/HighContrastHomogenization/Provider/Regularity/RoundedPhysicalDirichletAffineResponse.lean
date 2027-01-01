@@ -195,10 +195,10 @@ theorem exists_roundedPhysicalDirichletAffineResponse [NeZero d]
           (baseRoundedGrid (symmPart abar))⁻¹
           w.toH1Function.gradToHilbertVectorL2 ∧
       ∀ s : FractionalOrder,
-        hsNormSq (roundedPhysicalCube abar m) s.1
+        hsNormSq (roundedPhysicalCube abar m) s.val
             wPhysical.toH1Function.grad ≤
-          roundedPhysicalGradientHsLoss abar s.1 *
-            hsNormSq (openCubeSet (originCube d m)) s.1
+          roundedPhysicalGradientHsLoss abar s.val *
+            hsNormSq (openCubeSet (originCube d m)) s.val
               w.toH1Function.grad := by
   let q : Mat d := baseRoundedGrid (symmPart abar)
   let U : Set (Vec d) := openCubeSet (originCube d m)
@@ -286,10 +286,10 @@ theorem exists_roundedPhysicalDirichletAffineResponse [NeZero d]
         w.toH1Function.gradToHilbertVectorL2 :=
     hquotient'
   have hHs (s : FractionalOrder) :
-      hsNormSq V s.1 wPhysical.toH1Function.grad ≤
-        roundedPhysicalGradientHsLoss abar s.1 *
-          hsNormSq U s.1 w.toH1Function.grad := by
-    have hsNonneg : 0 ≤ (d : ℝ) + 2 * s.1 :=
+      hsNormSq V s.val wPhysical.toH1Function.grad ≤
+        roundedPhysicalGradientHsLoss abar s.val *
+          hsNormSq U s.val w.toH1Function.grad := by
+    have hsNonneg : 0 ≤ (d : ℝ) + 2 * s.val :=
       add_nonneg (Nat.cast_nonneg d)
         (mul_nonneg (by norm_num) (FractionalOrder.pos s).le)
     have hdomain := hsNormSq_matImage_le_opNorm hq hU
@@ -303,19 +303,19 @@ theorem exists_roundedPhysicalDirichletAffineResponse [NeZero d]
       rw [hwPhysicalGrad']
       simp only [matVecMul_mul, Matrix.nonsing_inv_mul q hq, matVecMul_one]
     rw [hcomposed] at hdomain
-    have hvalue := hsNormSq_matVecMul_le q⁻¹ U s.1
+    have hvalue := hsNormSq_matVecMul_le q⁻¹ U s.val
       w.toH1Function.grad
     calc
-      hsNormSq V s.1 wPhysical.toH1Function.grad ≤
-          ENNReal.ofReal (hsAffineFactor q s.1 ‖q⁻¹‖) *
-            hsNormSq U s.1
+      hsNormSq V s.val wPhysical.toH1Function.grad ≤
+          ENNReal.ofReal (hsAffineFactor q s.val ‖q⁻¹‖) *
+            hsNormSq U s.val
               (fun y ↦ matVecMul q⁻¹ (w.toH1Function.grad y)) := hdomain
-      _ ≤ ENNReal.ofReal (hsAffineFactor q s.1 ‖q⁻¹‖) *
+      _ ≤ ENNReal.ofReal (hsAffineFactor q s.val ‖q⁻¹‖) *
           (ENNReal.ofReal (‖q⁻¹‖ ^ 2) *
-            hsNormSq U s.1 w.toH1Function.grad) := by
+            hsNormSq U s.val w.toH1Function.grad) := by
         exact mul_le_mul_right hvalue _
-      _ = roundedPhysicalGradientHsLoss abar s.1 *
-          hsNormSq U s.1 w.toH1Function.grad := by
+      _ = roundedPhysicalGradientHsLoss abar s.val *
+          hsNormSq U s.val w.toH1Function.grad := by
         simp only [roundedPhysicalGradientHsLoss, q]
         ac_rfl
   refine ⟨wPhysical, ?_, hwPhysicalGrad', hweakPhysical, ?_, ?_⟩

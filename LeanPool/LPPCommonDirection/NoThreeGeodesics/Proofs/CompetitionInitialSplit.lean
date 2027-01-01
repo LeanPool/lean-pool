@@ -40,10 +40,10 @@ private theorem face_right_lt_of_singleton
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (ξ c : Direction) (hFace : 𝒰[g, c] = {c})
-    (hξc : ξ.1.1 < c.1.1) :
-    (right ξ).1.1 < c.1.1 := by
+    (hξc : ξ.val.1 < c.val.1) :
+    (right ξ).val.1 < c.val.1 := by
   by_contra hnot
   have hBounds := (hInterval ξ ξ).mp (show ξ ∈ 𝒰[g, ξ] by rfl)
   have hcInFace : c ∈ 𝒰[g, ξ] :=
@@ -55,17 +55,17 @@ private theorem face_right_lt_of_singleton
   have hEq : ξ = c := by
     rw [hFace] at hξInC
     simpa only [Set.mem_singleton_iff] using hξInC
-  have hCoord : ξ.1.1 = c.1.1 := congrArg (fun d : Direction => d.1.1) hEq
+  have hCoord : ξ.val.1 = c.val.1 := congrArg (fun d : Direction => d.val.1) hEq
   exact (ne_of_lt hξc) hCoord
 
 private theorem face_left_gt_of_singleton
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (ξ c : Direction) (hFace : 𝒰[g, c] = {c})
-    (hξc : c.1.1 < ξ.1.1) :
-    c.1.1 < (left ξ).1.1 := by
+    (hξc : c.val.1 < ξ.val.1) :
+    c.val.1 < (left ξ).val.1 := by
   by_contra hnot
   have hBounds := (hInterval ξ ξ).mp (show ξ ∈ 𝒰[g, ξ] by rfl)
   have hcInFace : c ∈ 𝒰[g, ξ] :=
@@ -77,7 +77,7 @@ private theorem face_left_gt_of_singleton
   have hEq : ξ = c := by
     rw [hFace] at hξInC
     simpa only [Set.mem_singleton_iff] using hξInC
-  have hCoord : ξ.1.1 = c.1.1 := congrArg (fun d : Direction => d.1.1) hEq
+  have hCoord : ξ.val.1 = c.val.1 := congrArg (fun d : Direction => d.val.1) hEq
   exact (ne_of_gt hξc) hCoord
 
 section ThresholdGeometry
@@ -86,7 +86,7 @@ variable (μ : Measure ℝ) [IsProbabilityMeasure μ]
 variable (hμ : NotAPointMass μ)
 variable (hneg : HasNegativePartMomentAbove μ 2)
 variable (hpos : HasPositivePartMomentAbove μ 4)
-variable (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+variable (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
 variable (P : DirectionIndexedBusemannProcess μ g)
 variable (ω : WeightEnvironment)
 
@@ -114,33 +114,33 @@ private theorem threshold_direction_gives_split
   · simpa only [selectedCocycleGeodesic] using hMinusFirst
 
 private theorem no_split_direction_below_threshold
-    (hShapeCtx : IsShapeFunction μ g.1)
+    (hShapeCtx : IsShapeFunction μ g.val)
     (hωCtx : ω ∈ P.event)
     (hUniqueCtx : ∀ (u : Lattice) (d : ℕ × ℕ),
       Function.Injective (fun p : Path u d => pathWeight ω p))
     (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (c ξ : Direction) (y : Lattice)
     (hSelected : ∀ ζ, selectedCocycleGeodesic (branchField P ζ false ω) false y ∈
       faceDirectedGeodesics ω g ζ y)
     (hFace : 𝒰[g, c] = {c})
-    (hBelow : ∀ (ζ : Direction) (plus : Bool), ζ.1.1 < c.1.1 →
+    (hBelow : ∀ (ζ : Direction) (plus : Bool), ζ.val.1 < c.val.1 →
       branchField P ζ plus ω (y + e₁) (y + e₂) < 0)
-    (hξc : ξ.1.1 < c.1.1)
+    (hξc : ξ.val.1 < c.val.1)
     (hSplit : HasInitialSplit ω g ξ y) : False := by
   -- A singleton face leaves a strict gap, so choose a differentiable barrier face inside it.
   have hRightLt := face_right_lt_of_singleton g left right hInterval ξ c hFace hξc
-  have hcLeOne : (c.1.1 : ℝ) ≤ 1 := by
-    have hsum := c.2.2.2
-    have hpos : 0 ≤ (c.1.2 : ℝ) := by positivity
+  have hcLeOne : (c.val.1 : ℝ) ≤ 1 := by
+    have hsum := c.property.2.2
+    have hpos : 0 ≤ (c.val.2 : ℝ) := by positivity
     linarith
   obtain ⟨ζ, hζ, _hDiff⟩ :=
-    LPP.Busemann.exists_differentiable_direction_between g.1
-      hShapeCtx.2.2.1 hShapeCtx.2.1 (right ξ).1.1 c.1.1
+    LPP.Busemann.exists_differentiable_direction_between g.val
+      hShapeCtx.2.2.1 hShapeCtx.2.1 (right ξ).val.1 c.val.1
       (by positivity) hcLeOne (by exact_mod_cast hRightLt)
-  have hζc : ζ.1.1 < c.1.1 := by exact_mod_cast hζ.2
+  have hζc : ζ.val.1 < c.val.1 := by exact_mod_cast hζ.2
   have hGap := (exterior_face_separation g left right
     (fun η => Set.ext (hInterval η))
     (fun η => (hInterval η η).mp rfl) ξ ζ).2 (by exact_mod_cast hζ.1)
@@ -168,33 +168,33 @@ private theorem no_split_direction_below_threshold
   omega
 
 private theorem no_split_direction_above_threshold
-    (hShapeCtx : IsShapeFunction μ g.1)
+    (hShapeCtx : IsShapeFunction μ g.val)
     (hωCtx : ω ∈ P.event)
     (hUniqueCtx : ∀ (u : Lattice) (d : ℕ × ℕ),
       Function.Injective (fun p : Path u d => pathWeight ω p))
     (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (c ξ : Direction) (y : Lattice)
     (hSelected : ∀ ζ, selectedCocycleGeodesic (branchField P ζ true ω) true y ∈
       faceDirectedGeodesics ω g ζ y)
     (hFace : 𝒰[g, c] = {c})
-    (hAbove : ∀ (ζ : Direction) (plus : Bool), c.1.1 < ζ.1.1 →
+    (hAbove : ∀ (ζ : Direction) (plus : Bool), c.val.1 < ζ.val.1 →
       0 < branchField P ζ plus ω (y + e₁) (y + e₂))
-    (hcξ : c.1.1 < ξ.1.1)
+    (hcξ : c.val.1 < ξ.val.1)
     (hSplit : HasInitialSplit ω g ξ y) : False := by
   -- Above the singleton face, a barrier and the symmetric crossing argument apply.
   have hLeftGt := face_left_gt_of_singleton g left right hInterval ξ c hFace hcξ
-  have hcNonneg : (c.1.1 : ℝ) ≥ 0 := by positivity
+  have hcNonneg : (c.val.1 : ℝ) ≥ 0 := by positivity
   obtain ⟨ζ, hζ, _hDiff⟩ :=
-    LPP.Busemann.exists_differentiable_direction_between g.1
-      hShapeCtx.2.2.1 hShapeCtx.2.1 c.1.1 (left ξ).1.1
+    LPP.Busemann.exists_differentiable_direction_between g.val
+      hShapeCtx.2.2.1 hShapeCtx.2.1 c.val.1 (left ξ).val.1
       hcNonneg (by
-        have hsum := (left ξ).2.2.2
-        have hpos : 0 ≤ ((left ξ).1.2 : ℝ) := by positivity
+        have hsum := (left ξ).property.2.2
+        have hpos : 0 ≤ ((left ξ).val.2 : ℝ) := by positivity
         linarith) (by exact_mod_cast hLeftGt)
-  have hcζ : c.1.1 < ζ.1.1 := by exact_mod_cast hζ.1
+  have hcζ : c.val.1 < ζ.val.1 := by exact_mod_cast hζ.1
   have hGap := (exterior_face_separation g left right
     (fun η => Set.ext (hInterval η))
     (fun η => (hInterval η η).mp rfl) ξ ζ).1 (by exact_mod_cast hζ.2)
@@ -223,22 +223,22 @@ private theorem no_split_direction_above_threshold
   omega
 
 private theorem threshold_split_characterization
-    (hShapeCtx : IsShapeFunction μ g.1)
+    (hShapeCtx : IsShapeFunction μ g.val)
     (hωCtx : ω ∈ P.event)
     (hUniqueCtx : ∀ (u : Lattice) (d : ℕ × ℕ),
       Function.Injective (fun p : Path u d => pathWeight ω p))
     (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (c : Direction) (y : Lattice)
     (hSelected : ∀ ζ tieEast,
       selectedCocycleGeodesic (branchField P ζ tieEast ω) tieEast y ∈
         faceDirectedGeodesics ω g ζ y)
     (hFace : 𝒰[g, c] = {c})
-    (hBelow : ∀ (ζ : Direction) (plus : Bool), ζ.1.1 < c.1.1 →
+    (hBelow : ∀ (ζ : Direction) (plus : Bool), ζ.val.1 < c.val.1 →
       branchField P ζ plus ω (y + e₁) (y + e₂) < 0)
-    (hAbove : ∀ (ζ : Direction) (plus : Bool), c.1.1 < ζ.1.1 →
+    (hAbove : ∀ (ζ : Direction) (plus : Bool), c.val.1 < ζ.val.1 →
       0 < branchField P ζ plus ω (y + e₁) (y + e₂))
     (hMinus : P.minus c ω (y + e₁) (y + e₂) ≤ 0)
     (hPlus : 0 ≤ P.plus c ω (y + e₁) (y + e₂)) :
@@ -248,15 +248,15 @@ private theorem threshold_split_characterization
   intro ξ
   constructor
   · intro hSplit
-    by_cases hξc : ξ.1.1 < c.1.1
+    by_cases hξc : ξ.val.1 < c.val.1
     · exact False.elim (no_split_direction_below_threshold μ g P ω hShapeCtx
         hωCtx hUniqueCtx left right hInterval
         c ξ y (fun ζ => hSelected ζ false) hFace hBelow hξc hSplit)
-    · by_cases hcξ : c.1.1 < ξ.1.1
+    · by_cases hcξ : c.val.1 < ξ.val.1
       · exact False.elim (no_split_direction_above_threshold μ g P ω hShapeCtx
           hωCtx hUniqueCtx left right hInterval
           c ξ y (fun ζ => hSelected ζ true) hFace hAbove hcξ hSplit)
-      · have hCoord : ξ.1.1 = c.1.1 :=
+      · have hCoord : ξ.val.1 = c.val.1 :=
           le_antisymm (le_of_not_gt hcξ) (le_of_not_gt hξc)
         have hEq : ξ = c := interiorDirection_eq_of_first_coordinate (by exact_mod_cast hCoord)
         exact hEq
@@ -270,13 +270,13 @@ end ThresholdGeometry
 theorem exists_competition_initial_split_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment, MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
       ∀ ω ∈ E, ∀ (y : Lattice) (c : Direction),
-      𝒰[g, c] = {c} → (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < c.1.1 →
-        branchField P ζ plus ω (y + e₁) (y + e₂) < 0) → (∀ (ζ : Direction) (plus : Bool), c.1.1 <
-          ζ.1.1 →
+      𝒰[g, c] = {c} → (∀ (ζ : Direction) (plus : Bool), ζ.val.1 < c.val.1 →
+        branchField P ζ plus ω (y + e₁) (y + e₂) < 0) → (∀ (ζ : Direction) (plus : Bool), c.val.1 <
+          ζ.val.1 →
         0 < branchField P ζ plus ω (y + e₁) (y + e₂)) →
       P.minus c ω (y + e₁) (y + e₂) ≤ 0 →
       0 ≤ P.plus c ω (y + e₁) (y + e₂) →
@@ -308,7 +308,7 @@ theorem exists_competition_initial_split_event
     Proof.gFace_interval_and_separation μ hμ hneg hpos g hShape
   have hIntervalSimple (ξ η : Direction) :
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
     rw [(hInterval ξ).2.1]
     rfl
   -- Apply the split characterization directly to the threshold.

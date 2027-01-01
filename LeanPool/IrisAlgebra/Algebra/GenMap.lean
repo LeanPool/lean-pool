@@ -486,7 +486,8 @@ instance instURFunctorContractiveGenMapOF (F : (∀ (α : Type _) (β : Type _),
     URFunctorContractive (GenMapOF F) where
   map_contractive.1 h x γ := by
     next n x' y' =>
-    have Heqv := @(URFunctorContractive.map_contractive (F := OptionOF F)).1 _ x' y' h (x.car γ)
+    have Heqv := @(URFunctorContractive.map_contractive (F := OptionOF F)).distLater_dist _ x' y' h
+        (x.car γ)
     simp only [Function.uncurry, URFunctor.map, Option.map] at Heqv ⊢
     cases hc : x.car γ <;> simp only [Dist, Option.Forall₂]
     rw [hc] at Heqv

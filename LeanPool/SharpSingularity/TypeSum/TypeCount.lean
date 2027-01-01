@@ -132,7 +132,7 @@ theorem card_excessMs (S : Finset Λ) (c : Λ → ℕ) (h1 : ∀ a ∈ S, 1 ≤ 
   have : S.card = ∑ _a : S, 1 := by simp
   rw [this, ← sum_add_distrib]
   refine sum_congr rfl fun a _ => ?_
-  have := h1 a a.2
+  have := h1 a a.property
   omega
 
 /-- Count vectors with support exactly `S`. -/
@@ -254,7 +254,7 @@ theorem factorial_ge_pow_div_exp (k : ℕ) : ((k : ℝ) / Real.exp 1) ^ k ≤ k.
   have h := Real.pow_div_factorial_le_exp (x := (k : ℝ)) (by positivity) k
   have hf : (0 : ℝ) < k.factorial := by exact_mod_cast k.factorial_pos
   rw [div_le_iff₀ hf] at h
-  rw [div_pow, ← Real.exp_nat_mul, mul_one, div_le_iff₀ (Real.exp_pos _)]
+  rw [div_pow, ← Real.exp_natCast_mul, mul_one, div_le_iff₀ (Real.exp_pos _)]
   rw [mul_comm]
   exact h
 
@@ -263,7 +263,7 @@ theorem types_bound_le_exp (M N k : ℕ) (hk : 1 ≤ k) :
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have hpos : 0 < ((k : ℝ) / Real.exp 1) ^ k := by positivity
   have he : Real.exp 2 = Real.exp 1 ^ 2 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   calc ((M : ℝ) * N) ^ k / ((k.factorial : ℝ) ^ 2)
       ≤ ((M : ℝ) * N) ^ k / ((((k : ℝ) / Real.exp 1) ^ k) ^ 2) :=
         div_le_div_of_nonneg_left (by positivity) (by positivity)

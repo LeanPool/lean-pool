@@ -8,6 +8,7 @@ module
 public import LeanPool.C182DirectionalRank.U22V.OscillatoryLaguerreKernel
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-! Identification of the Taylor coefficients of the rational kernel with the
@@ -187,8 +188,10 @@ private theorem affine_coeff (A B : ℂ) (hA : A ≠ 0) (n : ℕ) :
   · subst B
     cases n <;> simp [iteratedDeriv_const]
   have hf := (Complex.one_div_sub_hasFPowerSeriesOnBall_zero (div_ne_zero hA hB)).hasFPowerSeriesAt
+  have ha : AnalyticAt ℂ (fun x : ℂ => 1 / (A / B - x)) 0 := hf.analyticAt
+  have ht := ha.hasFPowerSeriesAt
   have he := FormalMultilinearSeries.ofScalars_series_injective ℂ ℂ
-    (hf.analyticAt.hasFPowerSeriesAt.eq_formalMultilinearSeries hf)
+    (HasFPowerSeriesAt.eq_formalMultilinearSeries ht hf)
   have hg := congrFun he n
   change iteratedDeriv n (fun x : ℂ => 1/(A/B-x)) 0 / (n.factorial:ℂ) =
     ((A/B)^(n+1))⁻¹ at hg

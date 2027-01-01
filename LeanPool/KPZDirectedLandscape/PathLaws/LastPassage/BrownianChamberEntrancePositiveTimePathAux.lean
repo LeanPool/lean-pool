@@ -26,8 +26,9 @@ def brownianChamberEntranceGlobalRestrict {n : ℕ} (a q : ℝ≥0) (ha : 0 < a)
     (X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (q : ℝ), ℝ) :=
   fun i => (X i).comp ⟨fun t =>
-    ⟨⟨(a : ℝ) + t.1, add_nonneg a.2 t.2.1⟩,
-      by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) < a by exact_mod_cast ha) t.2.1)⟩,
+    ⟨⟨(a : ℝ) + t.val, add_nonneg a.val_nonneg t.property.1⟩,
+      by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) <
+           a by exact_mod_cast ha) t.property.1)⟩,
     by fun_prop⟩
 
 /-- The relative-clock restriction is measurable, by
@@ -41,8 +42,9 @@ theorem measurable_brownianChamberEntranceGlobalRestrict {n : ℕ}
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
   change Measurable (fun X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) =>
-    X i ⟨⟨(a : ℝ) + t.1, add_nonneg a.2 t.2.1⟩,
-      by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) < a by exact_mod_cast ha) t.2.1)⟩)
+    X i ⟨⟨(a : ℝ) + t.val, add_nonneg a.val_nonneg t.property.1⟩,
+      by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) <
+           a by exact_mod_cast ha) t.property.1)⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- Restriction of an entrance window after a lower cut and an upper cut,
@@ -89,35 +91,33 @@ theorem brownianChamberEntranceGlobalRestrict_cut {n : ℕ} (a s q r : ℝ≥0)
     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
   apply congrArg (X i)
   apply Subtype.ext
-  apply Subtype.ext
-  simp only [NNReal.coe_add]
-  ring
+  exact NNReal.eq (add_assoc (a : ℝ) (s : ℝ) t.val).symm
 
 /-- The compact-cover windows for the positive-time gluing construction
 in DOV SS:brownian. -/
 def brownianChamberEntranceCover (k : ℕ) : Set {t : ℝ≥0 // 0 < t} :=
-  {t | (1 : ℝ) / (k + 1) ≤ (t.1 : ℝ) ∧ (t.1 : ℝ) ≤ (k + 1 : ℝ)}
+  {t | (1 : ℝ) / (k + 1) ≤ (t.val : ℝ) ∧ (t.val : ℝ) ≤ (k + 1 : ℝ)}
 
 /-- The relative interiors of the windows `brownianChamberEntranceCover` cover
 all positive times, as required by `PathLaws.glue` (DOV SS:brownian). -/
 theorem brownianChamberEntranceCover_interior_cover :
     ∀ t : {t : ℝ≥0 // 0 < t}, ∃ k, t ∈ interior (brownianChamberEntranceCover k) := by
   intro t
-  have ht : (0 : ℝ) < t.1 := by exact_mod_cast t.2
+  have ht : (0 : ℝ) < t.val := by exact_mod_cast t.property
   obtain ⟨m, hm⟩ := exists_nat_one_div_lt ht
-  obtain ⟨n, hn⟩ := exists_nat_gt (t.1 : ℝ)
+  obtain ⟨n, hn⟩ := exists_nat_gt (t.val : ℝ)
   let k := max m n
   have hmk : (m : ℝ) + 1 ≤ (k : ℝ) + 1 := by
     exact_mod_cast Nat.add_le_add_right (le_max_left m n) 1
   have hnk : (n : ℝ) ≤ (k : ℝ) := by exact_mod_cast le_max_right m n
-  have hlower : (1 : ℝ) / (k + 1) < (t.1 : ℝ) := by
+  have hlower : (1 : ℝ) / (k + 1) < (t.val : ℝ) := by
     have hdenom : (0 : ℝ) < (m : ℝ) + 1 := by positivity
     exact lt_of_le_of_lt (one_div_le_one_div_of_le hdenom hmk) hm
-  have hupper : (t.1 : ℝ) < (k + 1 : ℝ) := by
+  have hupper : (t.val : ℝ) < (k + 1 : ℝ) := by
     linarith
   -- The preimage of this open real interval is an open relative neighborhood.
-  let f : {t : ℝ≥0 // 0 < t} → ℝ := fun t => t.1
-  have hf : Continuous f := NNReal.continuous_coe.comp continuous_subtype_val
+  let f : {t : ℝ≥0 // 0 < t} → ℝ := fun t => t.val
+  have hf : Continuous f := NNReal.continuous_coe.comp continuous_subtypeVal
   let U := f ⁻¹' Set.Ioo ((1 : ℝ) / (k + 1)) (k + 1 : ℝ)
   have hU : IsOpen U := isOpen_Ioo.preimage hf
   refine ⟨k, mem_interior_iff_mem_nhds.mpr ?_⟩
@@ -129,7 +129,7 @@ theorem brownianChamberEntranceCover_interior_cover :
 image as a compact real interval (DOV SS:brownian). -/
 theorem isCompact_brownianChamberEntranceCover (k : ℕ) :
     IsCompact (brownianChamberEntranceCover k) := by
-  let f : {t : ℝ≥0 // 0 < t} → ℝ := fun t => t.1
+  let f : {t : ℝ≥0 // 0 < t} → ℝ := fun t => t.val
   have hf : Topology.IsEmbedding f := NNReal.isEmbedding_coe.comp Topology.IsEmbedding.subtypeVal
   apply hf.isCompact_iff.mpr
   have hpos : (0 : ℝ) < 1 / (k + 1) := by positivity
@@ -161,8 +161,8 @@ theorem brownianChamberEntranceCover_mono {k l : ℕ} (hkl : k ≤ l) :
 def brownianChamberEntranceCoverRestrict {n : ℕ} (k l : ℕ) (hkl : k ≤ l)
     (X : Fin n → C(brownianChamberEntranceCover l, ℝ)) :
     Fin n → C(brownianChamberEntranceCover k, ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨t.1, brownianChamberEntranceCover_mono hkl t.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+  fun i => (X i).comp ⟨fun t => ⟨t.val, brownianChamberEntranceCover_mono hkl t.property⟩,
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Restriction between cover windows is measurable, by
 `ContinuousMap.measurable_iff_eval`. -/
@@ -176,7 +176,7 @@ theorem measurable_brownianChamberEntranceCoverRestrict {n : ℕ} (k l : ℕ) (h
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
   change Measurable (fun X : Fin n → C(brownianChamberEntranceCover l, ℝ) =>
-    X i ⟨t.1, brownianChamberEntranceCover_mono hkl t.2⟩)
+    X i ⟨t.val, brownianChamberEntranceCover_mono hkl t.property⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- Nested cover restrictions compose, by `brownianChamberEntranceCoverRestrict`. -/
@@ -218,25 +218,25 @@ theorem exists_brownianChamberEntranceCoverGlue {n : ℕ} :
         brownianChamberEntranceCompatible ω} →
         (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)),
       Measurable H ∧ ∀ ω k i (t : brownianChamberEntranceCover k),
-        H ω i t.1 = ω.1 k i t := by
+        H ω i t.val = ω.val k i t := by
   classical
   let Ω := {ω : ∀ k : ℕ, Fin n → C(brownianChamberEntranceCover k, ℝ) //
     brownianChamberEntranceCompatible ω}
   let K := brownianChamberEntranceCover
   let : ∀ k, CompactSpace (K k) := fun k =>
     isCompact_iff_compactSpace.mp (isCompact_brownianChamberEntranceCover k)
-  have hcompat (ω : Ω) (i : Fin n) : Compatible K (fun k => ω.1 k i) := by
+  have hcompat (ω : Ω) (i : Fin n) : Compatible K (fun k => ω.val k i) := by
     -- The larger of two windows gives both values on their overlap.
     intro a b t ha hb
     rcases le_total a b with hab | hba
-    · have h := ω.2 a b hab
+    · have h := ω.property a b hab
       have hv := congrArg (fun z : Fin n → C(K a, ℝ) => z i ⟨t, ha⟩) h
       exact hv.symm
-    · have h := ω.2 b a hba
+    · have h := ω.property b a hba
       have hv := congrArg (fun z : Fin n → C(K b, ℝ) => z i ⟨t, hb⟩) h
       exact hv
   let rows : Ω → Fin n → {f : ∀ k, C(K k, ℝ) // Compatible K f} :=
-    fun ω i => ⟨fun k => ω.1 k i, hcompat ω i⟩
+    fun ω i => ⟨fun k => ω.val k i, hcompat ω i⟩
   let H : Ω → Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) :=
     fun ω i => glue K brownianChamberEntranceCover_interior_cover (rows ω i)
   refine ⟨H, ?_, ?_⟩
@@ -247,7 +247,7 @@ theorem exists_brownianChamberEntranceCoverGlue {n : ℕ} :
       apply Measurable.subtype_mk
       apply Measurable.of_eval
       intro k
-      exact (measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtype_coe)
+      exact (measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtypeVal)
     have hg : Measurable (glue K brownianChamberEntranceCover_interior_cover) := by
       convert measurable_glue K brownianChamberEntranceCover_interior_cover
         isCompact_brownianChamberEntranceCover using 1
@@ -286,14 +286,14 @@ noncomputable def brownianChamberEntranceCoverTranslate {n : ℕ} (k : ℕ)
     (X : Fin n → C(Set.Icc (0 : ℝ)
       ((brownianChamberEntranceCoverEnd k - brownianChamberEntranceCoverStart k : ℝ≥0) : ℝ), ℝ)) :
     Fin n → C(brownianChamberEntranceCover k, ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨(t.1.1 : ℝ) - brownianChamberEntranceCoverStart k,
+  fun i => (X i).comp ⟨fun t => ⟨(t.val.val : ℝ) - brownianChamberEntranceCoverStart k,
     by
       apply sub_nonneg.mpr
-      simpa [brownianChamberEntranceCoverStart] using t.2.1,
+      simpa [brownianChamberEntranceCoverStart] using t.property.1,
     by
       rw [NNReal.coe_sub (brownianChamberEntranceCoverStart_le_end k)]
       apply sub_le_sub_right
-      simpa [brownianChamberEntranceCoverEnd] using t.2.2⟩,
+      simpa [brownianChamberEntranceCoverEnd] using t.property.2⟩,
     by fun_prop⟩
 
 /-- The relative-to-cover translation is measurable, by
@@ -309,10 +309,10 @@ theorem measurable_brownianChamberEntranceCoverTranslate {n : ℕ} (k : ℕ) :
   intro t
   change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ)
       ((brownianChamberEntranceCoverEnd k - brownianChamberEntranceCoverStart k : ℝ≥0) : ℝ), ℝ) =>
-    X i ⟨(t.1.1 : ℝ) - brownianChamberEntranceCoverStart k,
-      by apply sub_nonneg.mpr; simpa [brownianChamberEntranceCoverStart] using t.2.1,
+    X i ⟨(t.val.val : ℝ) - brownianChamberEntranceCoverStart k,
+      by apply sub_nonneg.mpr; simpa [brownianChamberEntranceCoverStart] using t.property.1,
       by rw [NNReal.coe_sub (brownianChamberEntranceCoverStart_le_end k)];
-         apply sub_le_sub_right; simpa [brownianChamberEntranceCoverEnd] using t.2.2⟩)
+         apply sub_le_sub_right; simpa [brownianChamberEntranceCoverEnd] using t.property.2⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- The law on a cover window is the translated accepted entrance law
@@ -409,7 +409,7 @@ theorem brownianChamberEntranceCoverLaw_restrict (n k l : ℕ) (hkl : k ≤ l) :
       brownianChamberPathSuffix, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     apply congrArg (X i)
     apply Subtype.ext
-    change (t.1.1 : ℝ) - (a : ℝ) = (s : ℝ) + ((t.1.1 : ℝ) - (b : ℝ))
+    change (t.val.val : ℝ) - (a : ℝ) = (s : ℝ) + ((t.val.val : ℝ) - (b : ℝ))
     rw [show (s : ℝ) = (b : ℝ) - (a : ℝ) from NNReal.coe_sub hab]
     ring
   -- Push the accepted nested-window identity through translation to the cover.
@@ -425,9 +425,9 @@ theorem brownianChamberEntranceCoverLaw_restrict (n k l : ℕ) (hkl : k ≤ l) :
 `brownianChamberEntranceCoverRestrict`. -/
 def brownianChamberEntranceFiniteCovers {n : ℕ} (F : Finset ℕ)
     (X : Fin n → C(brownianChamberEntranceCover (F.sup id), ℝ)) :
-    ∀ k : F, Fin n → C(brownianChamberEntranceCover k.1, ℝ) :=
-  fun k => brownianChamberEntranceCoverRestrict k.1 (F.sup id)
-    (Finset.le_sup (f := id) k.2) X
+    ∀ k : F, Fin n → C(brownianChamberEntranceCover k.val, ℝ) :=
+  fun k => brownianChamberEntranceCoverRestrict k.val (F.sup id)
+    (Finset.le_sup (f := id) k.property) X
 
 /-- Finite cover restriction is measurable, by
 `measurable_brownianChamberEntranceCoverRestrict`. -/
@@ -435,13 +435,13 @@ theorem measurable_brownianChamberEntranceFiniteCovers {n : ℕ} (F : Finset ℕ
     Measurable (brownianChamberEntranceFiniteCovers (n := n) F) := by
   -- Each coordinate is a measurable restriction of the largest window.
   exact Measurable.of_eval fun k => measurable_brownianChamberEntranceCoverRestrict
-    k.1 (F.sup id) (Finset.le_sup (f := id) k.2)
+    k.val (F.sup id) (Finset.le_sup (f := id) k.property)
 
 /-- The joint law of finitely many covers is the image of the largest cover
 law, by `brownianChamberEntranceCoverLaw`. The empty family has its canonical
 probability law on the singleton empty product. -/
 noncomputable def brownianChamberEntranceFiniteCoverLaw (n : ℕ) (F : Finset ℕ) :
-    Measure (∀ k : F, Fin n → C(brownianChamberEntranceCover k.1, ℝ)) :=
+    Measure (∀ k : F, Fin n → C(brownianChamberEntranceCover k.val, ℝ)) :=
   (brownianChamberEntranceCoverLaw n (F.sup id)).map (brownianChamberEntranceFiniteCovers F)
 
 /-- The finite cover law is a probability measure, by
@@ -467,8 +467,8 @@ theorem brownianChamberEntranceFiniteCoverLaw_restrict (n : ℕ) (F G : Finset �
       brownianChamberEntranceFiniteCovers F = brownianChamberEntranceFiniteCovers G ∘
         brownianChamberEntranceCoverRestrict (G.sup id) (F.sup id) hmax := by
     funext X k
-    exact (brownianChamberEntranceCoverRestrict_comp k.1 (G.sup id) (F.sup id)
-      (Finset.le_sup (f := id) k.2) hmax X).symm
+    exact (brownianChamberEntranceCoverRestrict_comp k.val (G.sup id) (F.sup id)
+      (Finset.le_sup (f := id) k.property) hmax X).symm
   unfold brownianChamberEntranceFiniteCoverLaw
   rw [Measure.map_map (Finset.measurable_restrict₂
       (X := fun k => Fin n → C(brownianChamberEntranceCover k, ℝ)) hGF)
@@ -510,7 +510,7 @@ theorem brownianChamberEntranceCoverFamilyLaw_compatible_ae (n : ℕ)
     let ik : F := ⟨k, by simp [F]⟩
     let il : F := ⟨l, by simp [F]⟩
     let R := brownianChamberEntranceCoverRestrict (n := n) k l h
-    have hm : MeasurableSet {z : ∀ j : F, Fin n → C(brownianChamberEntranceCover j.1, ℝ) |
+    have hm : MeasurableSet {z : ∀ j : F, Fin n → C(brownianChamberEntranceCover j.val, ℝ) |
         R (z il) = z ik} := measurableSet_eq_fun
       ((measurable_brownianChamberEntranceCoverRestrict _ _ _).comp (measurable_pi_apply il))
       (measurable_pi_apply ik)
@@ -521,7 +521,7 @@ theorem brownianChamberEntranceCoverFamilyLaw_compatible_ae (n : ℕ)
       apply (ae_map_iff (measurable_brownianChamberEntranceFiniteCovers F).aemeasurable hm).2
       filter_upwards with X
       exact brownianChamberEntranceCoverRestrict_comp k l (F.sup id) h
-        (Finset.le_sup (f := id) il.2) X
+        (Finset.le_sup (f := id) il.property) X
     exact (ae_map_iff (Finset.measurable_restrict F).aemeasurable hm).1 ha
   -- Countably many pairwise agreements hold simultaneously.
   exact ae_all_iff.2 fun k => ae_all_iff.2 fun l => ae_all_iff.2 fun h => hp k l h

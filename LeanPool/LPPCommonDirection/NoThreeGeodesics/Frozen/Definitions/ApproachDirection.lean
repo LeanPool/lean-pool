@@ -32,6 +32,6 @@ namespace LPP.NoThreeGeodesics
 /-- Approach to a closed direction through `ri 𝒰`, used in `eq:axes`
 and Lemma A.1. Boundary directions are not added to the field's domain. -/
 def approachDirection (q : Quadrant) : Filter Direction :=
-  Filter.comap (fun ξ : Direction => ξ.1) (𝓝 q)
+  Filter.comap (fun ξ : Direction => ξ.val) (𝓝 q)
 
 end LPP.NoThreeGeodesics

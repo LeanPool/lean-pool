@@ -70,7 +70,7 @@ theorem eventually_wordFirstLetterSpatialIntegral_timeWindow_bound
     (χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hχR : ∀ p, χ p ≠ 0 → ‖p‖ ≤ R)
     (hχsep : ∀ p, χ p ≠ 0 → ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖)
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖)
     (Ψ : Configuration h → ℝ) (M : ℝ) (hM : 0 ≤ M) (hΨ : ∀ y, |Ψ y| ≤ M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ q ∈ wordInteriorTimeWindow τ ε,
       ∀ x : LatticeConfiguration h,

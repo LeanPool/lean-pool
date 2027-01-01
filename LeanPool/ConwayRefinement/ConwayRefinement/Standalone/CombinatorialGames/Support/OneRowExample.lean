@@ -136,7 +136,7 @@ def oneRowOz : Oz.OmnificInteger :=
       ⟨1, by simpa using normalForm_coeff_zero.symm⟩⟩⟩
 
 @[simp]
-theorem oneRowOz_val : oneRowOz.1 = normalForm := by
+theorem oneRowOz_val : oneRowOz.val = normalForm := by
   rfl
 
 end ConwayRefinement.Standalone.Oz.OneRowExample

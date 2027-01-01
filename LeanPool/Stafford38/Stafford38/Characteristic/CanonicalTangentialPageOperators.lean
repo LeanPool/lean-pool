@@ -121,6 +121,42 @@ private theorem rightMul_shift
   refine ⟨z * a, ?_, rfl⟩
   exact mul_mem_orderPiece k hz ha
 
+omit [Algebra ℚ k] in
+theorem coordinate_comp_rightMul
+    (n N : ℕ) (d : PresentedWeyl k (n + 1))
+    (a : PresentedWeyl k (n + 1))
+    (hax : a * presentedCoordinate k n = presentedCoordinate k n * a) :
+    (rightMulLinearMap k (CanonicalIdeal k n N d) (presentedCoordinate k n)).comp
+        (rightMulLinearMap k (CanonicalIdeal k n N d) a) =
+      (rightMulLinearMap k (CanonicalIdeal k n N d) a).comp
+        (rightMulLinearMap k (CanonicalIdeal k n N d) (presentedCoordinate k n)) :=
+  rightMul_commute k n N d a hax
+
+omit [Algebra ℚ k] in
+theorem rightMul_mem_canonicalOrderFiltration
+    (n N : ℕ) (d : PresentedWeyl k (n + 1))
+    (a : PresentedWeyl k (n + 1)) (e : ℕ) (ha : a ∈ orderPiece k (n + 1) e)
+    (p : ℤ) (q : FilteredRightQuotient k (CanonicalIdeal k n N d))
+    (hq : q ∈ canonicalOrderFiltration k (CanonicalIdeal k n N d) p) :
+    rightMulLinearMap k (CanonicalIdeal k n N d) a q ∈
+      canonicalOrderFiltration k (CanonicalIdeal k n N d) (p - (e : ℤ)) := by
+  by_cases hp : p ≤ 0
+  · exact rightMul_shift k n N d (a := a) ha hp hq
+  · rw [canonicalOrderFiltration_eq_bot_of_pos k _ (lt_of_not_ge hp)] at hq
+    subst q
+    rw [map_zero]
+    exact Submodule.zero_mem _
+
+omit [Algebra ℚ k] in
+theorem oldCoordinate_mem_orderPiece (n : ℕ) (i : Fin n) :
+    oldGenerator k n (.inl i) ∈ orderPiece k (n + 1) 0 := by
+  simpa using oldGenerator_mem_orderPiece k n (.inl i)
+
+omit [Algebra ℚ k] in
+theorem oldMomentum_mem_orderPiece (n : ℕ) (i : Fin n) :
+    oldGenerator k n (.inr i) ∈ orderPiece k (n + 1) 1 := by
+  simpa using oldGenerator_mem_orderPiece k n (.inr i)
+
 /-- Right multiplication by a symbol of bounded order, packaged as a filtered page operator. -/
 def tangentialPageOperator
     (n N : ℕ) (d : PresentedWeyl k (n + 1))
@@ -129,16 +165,8 @@ def tangentialPageOperator
     (hax : a * presentedCoordinate k n = presentedCoordinate k n * a) :
     PageOperator k n N d (e : ℤ) where
   g := rightMulLinearMap k (CanonicalIdeal k n N d) a
-  commute := by exact rightMul_commute k n N d a hax
-  shift := by
-    intro p q hq
-    by_cases hp : p ≤ 0
-    · exact rightMul_shift k n N d (a := a) ha hp hq
-    · change q ∈ canonicalOrderFiltration k (CanonicalIdeal k n N d) p at hq
-      rw [canonicalOrderFiltration_eq_bot_of_pos k _ (lt_of_not_ge hp)] at hq
-      subst q
-      rw [map_zero]
-      exact Submodule.zero_mem _
+  commute := coordinate_comp_rightMul k n N d a hax
+  shift := rightMul_mem_canonicalOrderFiltration k n N d a e ha
 
 /-- The degree-zero page operator induced by a tangential position generator. -/
 def tangentialCoordinatePageOperator
@@ -147,8 +175,8 @@ def tangentialCoordinatePageOperator
     PageOperator k n N d 0 := by
   exact tangentialPageOperator k n N d
     (oldGenerator k n (.inl i)) 0
-    (by simpa using oldGenerator_mem_orderPiece k n (.inl i))
-    (by exact (presentedCoordinate_commutes_oldGenerator k n (.inl i)).symm)
+    (oldCoordinate_mem_orderPiece k n i)
+    (presentedCoordinate_commutes_oldGenerator k n (.inl i)).symm
 
 /-- The degree-one page operator induced by a tangential momentum generator. -/
 def tangentialMomentumPageOperator
@@ -157,8 +185,8 @@ def tangentialMomentumPageOperator
     PageOperator k n N d 1 := by
   exact tangentialPageOperator k n N d
     (oldGenerator k n (.inr i)) 1
-    (by simpa using oldGenerator_mem_orderPiece k n (.inr i))
-    (by exact (presentedCoordinate_commutes_oldGenerator k n (.inr i)).symm)
+    (oldMomentum_mem_orderPiece k n i)
+    (presentedCoordinate_commutes_oldGenerator k n (.inr i)).symm
 
 
 /-- The order degree of a tangential generator: zero for positions and one for momenta. -/

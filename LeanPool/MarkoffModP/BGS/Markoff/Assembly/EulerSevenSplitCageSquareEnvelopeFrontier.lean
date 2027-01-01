@@ -54,7 +54,7 @@ theorem
       24 ^ 2 * squareEnvelope d * d ^ 2 < p ^ 2)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured
           (puncturedNormalizationEquiv (ZMod p) c)) z) :

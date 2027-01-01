@@ -74,12 +74,12 @@ def Expr.width (e : Expr n) (w : Fin n → ℤ) : ℕ :=
 /-- Optional triangular flags for reducing the required digit count. -/
 abbrev Hints (n : ℕ) := ℕ → Option (Fin n → ℤ)
 
-/-- The truncate for proof elaboration, given by `if k < i.1 then 0 else w i`. -/
+/-- The truncate for proof elaboration, given by `if k < i.val then 0 else w i`. -/
 def truncate (k : ℕ) (w : Fin n → ℤ) (i : Fin n) : ℤ :=
-  if k < i.1 then 0 else w i
+  if k < i.val then 0 else w i
 
-/-- The axis for proof elaboration, given by `if k = i.1 then 1 else 0`. -/
-def axis (k : ℕ) (i : Fin n) : ℤ := if k = i.1 then 1 else 0
+/-- The axis for proof elaboration, given by `if k = i.val then 1 else 0`. -/
+def axis (k : ℕ) (i : Fin n) : ℤ := if k = i.val then 1 else 0
 
 /-- Check whether k-th variable can be skipped via supplied linear flag.
 Indeed, a successful check certifies the k-th exponent is determined by
@@ -94,7 +94,7 @@ def Expr.skip (e : Expr n) (hs : Hints n) (k : ℕ) : Bool :=
 def Expr.weight (e : Expr n) (hs : Hints n) : ℕ → Fin n → ℕ :=
   Nat.rec (fun _ => 0) (fun k prev =>
     if e.skip hs k then prev else
-    fun i => (e.width (axis k) + 1) * prev i + (if k = i.1 then 1 else 0))
+    fun i => (e.width (axis k) + 1) * prev i + (if k = i.val then 1 else 0))
 
 /-- Kronecker substitution test. -/
 def Expr.test (e : Expr n) (hs : Hints n) : ℤ :=
@@ -135,12 +135,12 @@ private lemma dominated_nat (k : ℕ) : Dominated (n := n) k k := by
   split <;> simp
 
 private lemma Dominated.neg (h : Dominated p q) : Dominated (-p) q := by
-  intro d; simpa [coeff_neg] using h d
+  intro d; simpa only [AddMonoidAlgebra.coeff_neg, neg_apply, Int.natAbs_neg] using h d
 
 private lemma Dominated.add (h : Dominated p q) (h' : Dominated p' q') :
     Dominated (p + p') (q + q') := by
   intro d
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply]
   exact (Int.natAbs_add_le ..).trans (Nat.add_le_add (h d) (h' d))
 
 private lemma Dominated.mul (h : Dominated p q) (h' : Dominated p' q') :
@@ -330,7 +330,7 @@ private lemma injective (e : Expr n) (hs : Hints n) {a b : Fin n →₀ ℕ}
       have axisEq (i : Fin n) : k = i.val ↔ t = i := ⟨fun h => Fin.ext h,
         fun h => congrArg Fin.val h⟩
       have form (d : Fin n →₀ ℕ) :
-          linear (fun i => r * e.weight hs k i + if k = i.1 then 1 else 0) d =
+          linear (fun i => r * e.weight hs k i + if k = i.val then 1 else 0) d =
           r * linear (e.weight hs k) d + d t := by
         simp [linear, add_mul, mul_assoc, Finset.sum_add_distrib, axisEq, Finset.mul_sum]
       replace he := (form a).symm.trans (he.trans (form b))
@@ -355,7 +355,7 @@ private lemma zero_of_test (e : Expr n) (hs : Hints n) (h : e.test hs = 0) : pol
       Finset.prod_pow_eq_pow_sum] using h
   by_contra hne
   obtain ⟨a, ha, hmin⟩ := (poly e).support.exists_min_image (linear w)
-    (Finset.nonempty_iff_ne_empty.mpr fun he => hne (support_eq_empty.mp he))
+    (Finset.ne_empty_iff_nonempty.mp fun he => hne (support_eq_empty.mp he))
   have hd : B ^ (linear w a + 1) ∣ f a := by
     rw [← Finset.add_sum_erase _ f ha] at hc
     rw [eq_neg_of_add_eq_zero_left hc]

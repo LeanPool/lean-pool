@@ -86,8 +86,8 @@ theorem mem_zmultiples_of_map_eq {g g' : G} (hg : addOrderOf g = N) (hg' : addOr
 
 theorem map_injective : Function.Injective (map f hf) := by
   intro S T hST
-  obtain ⟨g, hg, hS⟩ := S.2
-  obtain ⟨g', hg', hT⟩ := T.2
+  obtain ⟨g, hg, hS⟩ := S.property
+  obtain ⟨g', hg', hT⟩ := T.property
   have hST' : (AddSubgroup.zmultiples g).map f = (AddSubgroup.zmultiples g').map f := by
     have := congrArg Subtype.val hST
     simpa [coe_map, hS, hT] using this

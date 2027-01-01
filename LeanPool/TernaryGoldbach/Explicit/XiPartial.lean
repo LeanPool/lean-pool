@@ -800,7 +800,7 @@ theorem MX_le (k : ℕ) : MX k ≤ (C3 + 14) + 2700 * Real.log (k + 23) ^ 2 := b
   have hℓ3 : 3 ≤ ℓ := by
     rw [hℓ, Real.le_log_iff_exp_le (by positivity)]
     have h1 := Real.exp_one_lt_d9
-    have h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     have h4 : Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 3
     rw [h3]; linarith [show (2.7182818286 : ℝ) ^ 3 ≤ 23 by norm_num]
   have hl2 : Real.log (2 * (k : ℝ) + 5) ≤ 1 + ℓ := by

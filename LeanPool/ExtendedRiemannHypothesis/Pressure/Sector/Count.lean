@@ -44,7 +44,7 @@ private theorem block_count (x : X →₀ ℕ) :
   refine ht.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
   rw [Finsupp.card_Iic, Finsupp.support_smul_eq hn.ne', Nat.cast_prod]
-  simp only [Nat.card_Iic, Finsupp.smul_apply, smul_eq_mul, mul_comm n, Nat.cast_add,
+  simp only [Nat.card_Iic, smul_apply, smul_eq_mul, mul_comm n, Nat.cast_add,
     Nat.cast_mul, Nat.cast_one]
   rw [log_prod (by intros; positivity)]
   simp only [div_eq_mul_inv, Finset.sum_mul]

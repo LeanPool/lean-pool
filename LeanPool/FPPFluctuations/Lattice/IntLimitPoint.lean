@@ -27,7 +27,7 @@ theorem int_limit_point_integrable_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_int_pair_tail : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
@@ -73,7 +73,7 @@ theorem int_limit_point_integrable_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (γ : ℝ)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
@@ -87,7 +87,7 @@ theorem int_limit_point_integrable_of_inputs
       h_int_strip_compare_on_window
       F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim
   intro y hy h
-  have hh : (h.1 : ℝ) = 1 := by norm_num [h]
+  have hh : (h.val : ℝ) = 1 := by norm_num [h]
   let A := C * (intTimeFactor 1 + Real.sqrt |y|)
   have hA : 0 < A := mul_pos hC
     (add_pos_of_pos_of_nonneg (by simp [intTimeFactor]) (Real.sqrt_nonneg _))
@@ -95,8 +95,8 @@ theorem int_limit_point_integrable_of_inputs
   · filter_upwards [hsupport h] with E hE z hz
     simpa only [sub_zero] using hE 0 y z hz
   · intro u hu
-    have hh' : |y| ≤ (h.1 : ℝ) := hh.symm ▸ hy
-    have hcut : (h.1 : ℝ) + C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |y|) =
+    have hh' : |y| ≤ (h.val : ℝ) := hh.symm ▸ hy
+    have hcut : (h.val : ℝ) + C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |y|) =
         1 + A * u ^ 2 := by rw [hh]; dsimp only [A]; ring
     simpa only [hcut] using htail h y hh' u hu
 

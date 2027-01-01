@@ -44,6 +44,34 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPoissonExpone
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHellingerDichotomy
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovStoppingUnbounded
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyVariationalUnbounded
+public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
+public import LeanPool.StochasticAnalysisToolkit.PoissonLocalDependence
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureBennett
+public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntensityExistence
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessDynkin
+public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
+public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
+public import LeanPool.StochasticAnalysisToolkit.StrictPast
+public import LeanPool.StochasticAnalysisToolkit.PredictableTime
+public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
+public import LeanPool.StochasticAnalysisToolkit.SupermartingaleConvergence
+public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
+public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
+public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
+public import LeanPool.StochasticAnalysisToolkit.OneJump
+public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
+public import LeanPool.StochasticAnalysisToolkit.Compensator
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessCompensatedIntegral
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessWatanabePoisson
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHawkesHalfLineGeneral
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyRate
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLevyItoJumps
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessClockInvertibility
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMoments
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessSuperposition
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -822,3 +850,384 @@ public theorem problem_isLUB_integral_sub_toReal_klDiv :
           v = ∫ ω, f ω ∂Q - (InformationTheory.klDiv Q P).toReal}
         (Real.log (∫ ω, Real.exp (f ω) ∂P)) :=
   _root_.InformationTheory.isLUB_integral_sub_toReal_klDiv
+
+public theorem problem_abs_steinSolution_succ_sub_le :
+    ∀ {r : ℝ≥0} (A : Set ℕ) (_hr : 0 < r) (m : ℕ),
+      |PoissonDeclumping.ChenStein.steinSolution r A (m + 2) -
+          PoissonDeclumping.ChenStein.steinSolution r A (m + 1)| ≤ (1 - Real.exp (-r)) / r :=
+  _root_.ProbabilityTheory.abs_steinSolution_succ_sub_le
+
+public theorem problem_abs_measureReal_sum_mem_sub_poissonMeasure_le :
+    ∀ {Ω ι : Type*} {_mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+      [Fintype ι] [DecidableEq ι] {X : ι → Ω → ℕ} (_hXm : ∀ i, Measurable (X i))
+      (_hX1 : ∀ i ω, X i ω ≤ 1) {N : ι → Finset ι} (_hN : ∀ i, i ∈ N i)
+      (_hind : ∀ i, IndepFun (X i) (∑ j ∈ (N i)ᶜ, X j) P) {r : ℝ≥0} (_hr : 0 < r)
+      (_hrX : (r : ℝ) = ∑ i, ∫ ω, (X i ω : ℝ) ∂P) (A : Set ℕ),
+      |P.real {ω | ∑ i, X i ω ∈ A} - (poissonMeasure r).real A| ≤
+        min 1 (1 / (r : ℝ)) *
+          (∑ i, ∑ j ∈ N i, (∫ ω, (X i ω : ℝ) ∂P) * ∫ ω, (X j ω : ℝ) ∂P +
+            ∑ i, ∑ j ∈ (N i).erase i, ∫ ω, (X i ω * X j ω : ℝ) ∂P) :=
+  _root_.ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+
+public theorem problem_cgf_sub_integral_le :
+    ∀ {X : Type*} [MeasurableSpace X] {F : Measure X → ℝ} {Ω : Type*} [MeasurableSpace Ω]
+      {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X} [IsFiniteMeasure Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (_hFm : Measurable F)
+      (_hF : ∀ ξ x, |F (ξ + Measure.dirac x) - F ξ| ≤ 1) {t : ℝ} (_ht : 0 ≤ t),
+      cgf (fun ω ↦ F (N ω) - ∫ ω', F (N ω') ∂P) P t ≤
+        (Λ Set.univ).toReal * (Real.exp t - t - 1) :=
+  _root_.ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+
+public theorem problem_tendstoUniformly_cdf_of_tendsto :
+    ∀ {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
+      [NullSingletonClass (μ : Measure ℝ)] (_h : Filter.Tendsto μs l (nhds μ)),
+      TendstoUniformly (fun i => cdf (μs i : Measure ℝ)) (cdf (μ : Measure ℝ)) l :=
+  _root_.MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
+
+public theorem problem_exists_hasPredictableIntensity :
+    ∀ {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] (ν : Measure E)
+      [IsFiniteMeasure ν] {y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0}
+      (_hy : ∀ n, Measurable (y n)) {ε C : ℝ≥0} (_hε : 0 < ε) (_hyε : ∀ n p, ε ≤ y n p)
+      (_hyC : ∀ n p, y n p ≤ C),
+      ∃ (P : Measure (ℕ → ℝ≥0∞ × E)) (𝓕 : Filtration ℝ≥0∞ inferInstance)
+        (T : ℕ → (ℕ → ℝ≥0∞ × E) → ℝ≥0∞) (Z : ℕ → (ℕ → ℝ≥0∞ × E) → E)
+        (lam : (ℝ≥0∞ × (ℕ → ℝ≥0∞ × E)) × E → ℝ≥0), IsProbabilityMeasure P ∧
+        (∀ τ, 0 ≤ τ → MarkedPointProcess.HasPredictableIntensity P 𝓕 (fun n => T (n + 1))
+          (fun n => Z (n + 1)) ν lam τ) ∧
+        (∀ ω, T 0 ω = 0) ∧ (∀ x, ε ≤ lam x ∧ lam x ≤ C) ∧
+        ∀ n ω t z, T n ω < t → t ≤ T (n + 1) ω →
+          lam ((t, ω), z) = y n (MarkedPointProcess.mppHist T Z n ω, (t, z)) :=
+  _root_.ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
+
+public theorem problem_integral_apply_path_of_ae_finite :
+    ∀ {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [NormedAddCommGroup V]
+      [NormedSpace ℝ V] [CompleteSpace V] [MeasurableSpace V] [BorelSpace V]
+      [SecondCountableTopology V] {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
+      {Z : ℕ → Ω → E} {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ)
+      {c : (ℝ≥0∞ × Ω) × E → V} (_hc : Measurable[MarkedPointProcess.predictableMark 𝓕] c)
+      {β : ℝ≥0∞ × Ω → V} (_hβ : Measurable[𝓕.predictable] β) [IsProbabilityMeasure P] [SFinite ν]
+      (_hτ : 0 ≤ τ)
+      (_hcount : ∀ᵐ ω ∂P, ∃ N : ℕ, ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N)
+      (_hcfin : ∫⁻ ω, ∫⁻ q, ‖c ((ENNReal.ofReal q.1, ω), q.2)‖ₑ *
+        lam ((ENNReal.ofReal q.1, ω), q.2) ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P ≠ ⊤)
+      (_hβfin : ∫⁻ ω, (∫⁻ s in Set.Ioc 0 τ, ‖β (ENNReal.ofReal s, ω)‖ₑ) ∂P ≠ ⊤) (x₀ : V)
+      {f : V → ℝ} {f' : V → V →L[ℝ] ℝ} (_hf : ∀ x, HasFDerivAt f (f' x) x) (_hf' : Continuous f')
+      {L : ℝ} (_hL : ∀ x, ‖f' x‖ ≤ L),
+      Integrable (fun ω => f (MarkedPointProcess.pathAt T Z c β x₀ τ ω)) P ∧
+      ∫ ω, f (MarkedPointProcess.pathAt T Z c β x₀ τ ω) ∂P = f x₀ +
+        (∫ ω, (∫ s in 0..τ, f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal s, ω))
+          (β (ENNReal.ofReal s, ω))) ∂P) +
+        ∫ ω, ∫ q, (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω) +
+              c ((ENNReal.ofReal q.1, ω), q.2)) -
+            f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
+              lam ((ENNReal.ofReal q.1, ω), q.2)
+          ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
+  MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
+
+public theorem problem_apply_eq_add_sum_jump_add_integral :
+    ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {f : V → ℝ}
+      {f' : V → V →L[ℝ] ℝ} {U : Set V} (_hU : IsOpen U) (_hf : ∀ x ∈ U, HasFDerivAt f (f' x) x)
+      (_hf' : ContinuousOn f' U) {b : ℝ → V} {τ : ℝ} (_hb : IntervalIntegrable b volume 0 τ)
+      (_h0τ : 0 ≤ τ) (x₀ : V) (t : ℕ → ℝ) (j : ℕ → V) (N : ℕ) (_ht0 : ∀ i < N, 0 ≤ t i)
+      (_htτ : ∀ i < N, t i ≤ τ) (_hmono : ∀ i k, i < k → k < N → t i < t k) {x : ℝ → V}
+      (_hx : ∀ s ∈ Set.Icc 0 τ, x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) +
+        ∫ r in 0..s, b r)
+      (_hxU : ∀ s ∈ Set.Icc 0 τ, x s ∈ U) (_hjU : ∀ i < N, x (t i) + j i ∈ U),
+      IntervalIntegrable (fun s => f' (x s) (b s)) volume 0 τ ∧
+      f (x₀ + ∑ i ∈ Finset.range N, j i + ∫ r in 0..τ, b r) =
+        f x₀ + ∑ i ∈ Finset.range N, (f (x (t i) + j i) - f (x (t i))) +
+          ∫ s in 0..τ, f' (x s) (b s) :=
+  _root_.MeasureTheory.apply_eq_add_sum_jump_add_integral
+
+public theorem problem_eLpNorm_martingale_sq_le :
+    ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
+      [SigmaFiniteFiltration μ ℱ] {M : ℕ → Ω → ℝ} (_hM : Martingale M ℱ μ) {p : ℝ} (_hp : 2 ≤ p)
+      (_hLp : ∀ n, MemLp (M n) (ENNReal.ofReal p) μ) (n : ℕ),
+      eLpNorm (M n) (ENNReal.ofReal p) μ ^ 2 ≤ eLpNorm (M 0) (ENNReal.ofReal p) μ ^ 2 +
+        ENNReal.ofReal (p - 1) *
+          ∑ i ∈ Finset.range n, eLpNorm (M (i + 1) - M i) (ENNReal.ofReal p) μ ^ 2 :=
+  _root_.ProbabilityTheory.eLpNorm_martingale_sq_le
+
+public theorem problem_strictPast_eq_iSup :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {σ : ℕ → Ω → WithTop ℝ≥0}
+      {τ : Ω → WithTop ℝ≥0} (h : TauCeti.IsAnnouncingSequence ℱ σ τ),
+      ℱ.strictPast τ = ⨆ n, (h.isStoppingTime n).measurableSpace :=
+  _root_.TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+
+public theorem problem_isPredictableTime_debut :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {P : Measure Ω} [SFinite P]
+      [𝓕.IsRightContinuous] [𝓕.IsComplete P] {A : Set (ℝ≥0 × Ω)}
+      (_hA : MeasurableSet[𝓕.predictable] A)
+      (_hgraph : ∀ᵐ ω ∂P, ∀ t : ℝ≥0, TauCeti.debut A ω = t → (t, ω) ∈ A),
+      MeasureTheory.IsPredictableTime 𝓕 (TauCeti.debut A) :=
+  _root_.MeasurableSet.isPredictableTime_debut
+
+public theorem problem_exists_ae_tendsto_of_isRightContinuous :
+    ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
+      {𝓕 : Filtration ℝ≥0 mΩ} {X : ℝ≥0 → Ω → ℝ} (_hX : Supermartingale X 𝓕 μ)
+      (_hbdd : BddAbove (Set.range fun t ↦ ∫ ω, (X t ω)⁻ ∂μ))
+      (_hrc : ∀ᵐ ω ∂μ, IsRightContinuous (X · ω)),
+      ∃ Y : Ω → ℝ, StronglyMeasurable[⨆ t, 𝓕 t] Y ∧ Integrable Y μ ∧
+        ∀ᵐ ω ∂μ, Filter.Tendsto (X · ω) Filter.atTop (nhds (Y ω)) :=
+  _root_.MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+
+public theorem problem_condExp_stoppedValueTerminal_ae_le_restrict_le :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
+      {𝓕 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → ℝ} {Y : Ω → ℝ} {σ τ : Ω → WithTop ℝ≥0}
+      (_hX : Supermartingale X 𝓕 μ) (_hprog : IsStronglyProgressive 𝓕 X)
+      (_hrc : ∀ᵐ ω ∂μ, IsRightContinuous (X · ω)) (_hXY : ∀ t, μ[Y | 𝓕 t] ≤ᵐ[μ] X t)
+      (hσ : IsStoppingTime 𝓕 σ) (_hτ : IsStoppingTime 𝓕 τ),
+      μ[stoppedValueTerminal X (𝓕.limitProcess X μ) τ | hσ.measurableSpace]
+        ≤ᵐ[μ.restrict {ω | σ ω ≤ τ ω}] stoppedValueTerminal X (𝓕.limitProcess X μ) σ :=
+  _root_.MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+
+public theorem problem_isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {μ : Measure Ω}
+      {X : ℝ≥0 → Ω → ℝ} [IsFiniteMeasure μ]
+      (_hloc : LocallyStopped (IsUniformlyIntegrableMartingale · 𝓕 μ) 𝓕 X μ)
+      (_hadp : StronglyAdapted 𝓕 X) (_hcadlag : ∀ ω, IsCadlag (X · ω)),
+      IsUniformlyIntegrableMartingale X 𝓕 μ ↔ UniformIntegrable
+        (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
+          stoppedValue X τ.val) 1 μ :=
+  _root_.MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+
+public theorem problem_isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℝ≥0 m}
+      {X : ℝ≥0 → Ω → ℝ} {ξ : Ω → ℝ} [IsFiniteMeasure μ] (_hadp : StronglyAdapted 𝓕 X)
+      (_hcadlag : ∀ ω, IsCadlag (X · ω))
+      (_hξ : ∀ᵐ ω ∂μ, Filter.Tendsto (X · ω) Filter.atTop (nhds (ξ ω))),
+      IsUniformlyIntegrableMartingale X 𝓕 μ ↔ ∀ τ, IsStoppingTime 𝓕 τ →
+        Integrable (stoppedValueTerminal X ξ τ) μ ∧
+          ∫ ω, stoppedValueTerminal X ξ τ ω ∂μ = ∫ ω, X 0 ω ∂μ :=
+  _root_.MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+
+public theorem problem_existsUnique_isIncreasingProcess_sub :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {A : ℝ≥0 → Ω → ℝ}
+      (_hA : IsFiniteVariationProcess ℱ A),
+      ∃! BC : (ℝ≥0 → Ω → ℝ) × (ℝ≥0 → Ω → ℝ),
+        IsIncreasingProcess ℱ BC.1 ∧ IsIncreasingProcess ℱ BC.2 ∧ A = BC.1 - BC.2 ∧
+          BC.1 + BC.2 = variationProcess A :=
+  _root_.MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+
+public theorem problem_isStronglyPredictable_variationProcess :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {A : ℝ≥0 → Ω → ℝ}
+      (_hA : IsStronglyPredictable ℱ A) (_hc : ∀ ω, IsRightContinuous (A · ω)),
+      IsStronglyPredictable ℱ (variationProcess A) :=
+  _root_.MeasureTheory.IsStronglyPredictable.variationProcess
+
+public theorem problem_isUniformlyIntegrableMartingale_indicator_le_iff :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {μ : Measure Ω}
+      {T : Ω → WithTop ℝ≥0} {Z : Ω → ℝ} [IsFiniteMeasure μ] (hT : IsStoppingTime 𝓕 T)
+      (_hZm : StronglyMeasurable[hT.measurableSpace] Z) (_hZ : Integrable Z μ),
+      IsUniformlyIntegrableMartingale
+          (fun t : ℝ≥0 ↦ {ω | T ω ≤ (t : WithTop ℝ≥0)}.indicator Z) 𝓕 μ ↔
+        ∀ᵐ ω ∂μ, 0 < T ω → T ω < ⊤ → μ[Z | 𝓕.strictPast T] ω = 0 :=
+  _root_.MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+
+public theorem problem_isStronglyPredictable_leftLim :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → ℝ}
+      (_hX : Adapted 𝓕 X) (_hc : ∀ ω, IsCadlag (X · ω)),
+      IsStronglyPredictable 𝓕 fun t ω ↦ Function.leftLim (X · ω) t :=
+  _root_.MeasureTheory.Adapted.isStronglyPredictable_leftLim
+
+public theorem problem_isCompensator_iff :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {P : Measure Ω}
+      {A B : ℝ≥0 → Ω → ℝ} [IsFiniteMeasure P] (_hA : IsIncreasingProcess ℱ A)
+      (_hAl : LocallyStopped (IsIntegrableIncreasingProcess ℱ · P) ℱ A P)
+      (_hB : IsIncreasingProcess ℱ B)
+      (_hBl : LocallyStopped (IsIntegrableIncreasingProcess ℱ · P) ℱ B P),
+      IsCompensator ℱ A B P ↔ IsStronglyPredictable ℱ B ∧ A 0 =ᵐ[P] B 0 ∧
+        LocallyStopped (IsUniformlyIntegrableMartingale · ℱ P) ℱ (A - B) P :=
+  MeasureTheory.isCompensator_iff
+
+public theorem problem_eLpNorm_compensatedL2Integral :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ℱ : Filtration ℝ≥0 mΩ} {ξ : Ω → Measure (ℝ≥0 × E)} {ν : Measure E}
+      {ψ : (ℝ≥0 × Ω) × E → ℝ≥0∞} [SigmaFinite ν] {H : (ℝ≥0 × Ω) × E → ℝ} [IsFiniteMeasure P]
+      (_h : MarkedPointProcess.HasRandomMeasureIntensity P ℱ ξ ν ψ)
+      (_hξ : MarkedPointProcess.IsAdaptedRandomMeasure P ℱ ξ)
+      (_hs : ∀ᵐ ω ∂P, MarkedPointProcess.IsTimeSimple (ξ ω))
+      (_hH : Measurable[ℱ.predictable.prod inferInstance] H)
+      (_hH2 : MemLp H 2 (MarkedPointProcess.compensatorMeasure P ν ψ)),
+      eLpNorm (MarkedPointProcess.compensatedL2Integral P ξ ν ψ H) 2 P =
+        eLpNorm H 2 (MarkedPointProcess.compensatorMeasure P ν ψ) :=
+  MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
+
+public theorem problem_isPoissonRandomMeasure :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ℱ : Filtration ℝ≥0 mΩ} {ξ : Ω → Measure (ℝ≥0 × E)} {ν : Measure E}
+      [IsProbabilityMeasure P] [SigmaFinite ν]
+      (_h : MarkedPointProcess.HasRandomMeasureIntensity P ℱ ξ ν 1) (_hξ : Measurable ξ)
+      (_hint : ∀ᵐ ω ∂P, (ξ ω).IsIntegerValued)
+      (_hsimple : ∀ᵐ ω ∂P, ∀ t : ℝ≥0, ξ ω ({t} ×ˢ Set.univ) ≤ 1),
+      TauCeti.Probability.IsPoissonRandomMeasure P ξ (TauCeti.nnvolume.prod ν) :=
+  MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
+
+public theorem problem_trim_iSup_mppLaw_hawkesFactor_mutuallySingular :
+    ∀ {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] {ν : Measure E}
+      [IsFiniteMeasure ν] {μ : E → ℝ≥0∞} {h : ℝ≥0∞ × E × E → ℝ≥0∞} (z₀ : E)
+      (_hμ : Measurable μ) (_hh : Measurable h) (_hμfin : ∫⁻ z, μ z ∂ν ≠ ⊤)
+      (_hμpos : ∫⁻ z, μ z ∂ν ≠ 0) {c : ℝ≥0∞} (_hc : c < 1)
+      (_hhc : ∀ z', ∫⁻ q, h (q.1, q.2, z') ∂(MarkedPointProcess.ennvolume.prod ν) ≤ c)
+      (_hμtop : ∀ z, μ z ≠ ⊤) (_hhtop : ∀ q, h q ≠ ⊤)
+      [∀ n, IsMarkovKernel (MarkedPointProcess.girsanovKernel
+        (MarkedPointProcess.poissonMPPKernel ν z₀ n) (MarkedPointProcess.hawkesFactor μ h n))]
+      (_hnot : ¬ ((∀ᵐ z ∂ν, μ z = 1) ∧
+        ∀ᵐ z' ∂ν, ∫⁻ q, h (q.1, q.2, z') ∂(MarkedPointProcess.ennvolume.prod ν) = 0)),
+      (MarkedPointProcess.mppLaw (fun n => MarkedPointProcess.girsanovKernel
+          (MarkedPointProcess.poissonMPPKernel ν z₀ n) (MarkedPointProcess.hawkesFactor μ h n))
+          (Measure.dirac (0, z₀))).trim
+          (iSup_le (MarkedPointProcess.mppFiltrationNNReal
+            (MarkedPointProcess.measurable_seqTime (E := E))
+            MarkedPointProcess.measurable_seqMark).le) ⟂ₘ
+        (MarkedPointProcess.mppLaw (MarkedPointProcess.poissonMPPKernel ν z₀)
+          (Measure.dirac (0, z₀))).trim
+          (iSup_le (MarkedPointProcess.mppFiltrationNNReal
+            (MarkedPointProcess.measurable_seqTime (E := E))
+            MarkedPointProcess.measurable_seqMark).le) :=
+  MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
+
+public theorem problem_iSup_mppIntensityEnergy_sub_eq_zero_iff :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ν : Measure E} {𝓕 𝓖 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {a b : (ℝ≥0∞ × Ω) × E → ℝ≥0} [IsFiniteMeasure P] [IsFiniteMeasure ν]
+      (_hG : ∀ τ : ℝ, MarkedPointProcess.HasPredictableIntensity P 𝓖 T Z ν a τ)
+      (_hF : ∀ τ : ℝ, MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν b τ) (_hle : 𝓕 ≤ 𝓖)
+      (_hfin : ∀ S : ℝ, MarkedPointProcess.mppIntensityEnergy P ν S a ≠ ⊤),
+      ⨆ S : ℝ, MarkedPointProcess.mppIntensityEnergy P ν S a -
+          MarkedPointProcess.mppIntensityEnergy P ν S b = 0 ↔
+        ∀ S : ℝ, a =ᵐ[MarkedPointProcess.mppHorizonMeasure P ν S] b :=
+  MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff
+
+public theorem problem_hasIndepIncrements_levyJumpProcess :
+    ∀ {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
+      {N : Ω → Measure (ℝ≥0 × EuclideanSpace ℝ ι)} {ν : Measure (EuclideanSpace ℝ ι)}
+      [SigmaFinite ν]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N (TauCeti.nnvolume.prod ν))
+      (_hν : MarkedPointProcess.IsLevyMeasure ν),
+      HasIndepIncrements (MarkedPointProcess.levyJumpProcess P N ν) P :=
+  MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
+
+public theorem problem_clockMarkInverse_clockMarkPath_of_mem :
+    ∀ {E : Type*} [MeasurableSpace E] {θ : (ℕ → ℝ≥0∞ × E) → ℝ≥0∞ ≃o ℝ≥0∞}
+      {g ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E}
+      (_hθ : ∀ t, Measurable[MarkedPointProcess.mppFiltration
+        (MarkedPointProcess.measurable_cutTime (E := E)) MarkedPointProcess.measurable_seqMark t]
+        fun ω => θ ω t)
+      (_hleft : ∀ n x (q : ℝ≥0∞ × E), ginv n (x, q.1, g n (x, q)) = q.2) (z₀ : E)
+      {ω : ℕ → ℝ≥0∞ × E} (_h1 : ω ∈ MarkedPointProcess.mppIncreasing MarkedPointProcess.seqTime)
+      (_h2 : MarkedPointProcess.seqTime 0 ω = 0),
+      MarkedPointProcess.clockMarkInverse θ ginv z₀ (MarkedPointProcess.clockMarkPath θ g ω) = ω :=
+  MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
+
+public theorem problem_sq_integral_norm_fourier_le :
+    ∀ {K K' : ℝ → ℂ} (_hd : ∀ x, HasDerivAt K (K' x) x) (_h1 : Integrable K) (_h2 : MemLp K 2)
+      (_h1' : Integrable K') (_h2' : MemLp K' 2),
+      Integrable (FourierTransform.fourier K) ∧
+        (∫ x, ‖FourierTransform.fourier K x‖) ^ 2 ≤ √(∫ x, ‖K x‖ ^ 2) * √(∫ x, ‖K' x‖ ^ 2) :=
+  _root_.MeasureTheory.sq_integral_norm_fourier_le
+
+public theorem problem_exists_symm_step_kernel_of_bounds :
+    ∀ {X : Type*} [MeasurableSpace X] {ρ : Measure X} [IsFiniteMeasure ρ]
+      (_hsmall : ∀ η : ℝ, 0 < η → ∃ (m : ℕ) (κ : X → Fin m), Measurable κ ∧
+        ∀ i, ρ.real (κ ⁻¹' {i}) ≤ η)
+      {f : X × X → ℝ} (_mf : Measurable f) (_hs : ∀ x y, f (x, y) = f (y, x)) {M : ℝ}
+      (_hM0 : 0 ≤ M) (_hM : ∀ p, |f p| ≤ M) {v : ℝ} (_hv : 0 < v)
+      (_h2 : ∫ p, f p ^ 2 ∂(ρ.prod ρ) = v) {r η : ℝ} (_hr0 : 0 ≤ r)
+      (_hr : ∀ᵐ x ∂ρ, ∫ y, f (x, y) ^ 2 ∂ρ ≤ r) (_hη : 0 < η)
+      (_hop : ∀ u : X → ℝ, Measurable u → (∃ B, ∀ x, |u x| ≤ B) →
+        ∫ x, (∫ y, f (x, y) * u y ∂ρ) ^ 2 ∂ρ ≤ η ^ 2 * ∫ x, u x ^ 2 ∂ρ) {δ : ℝ} (_hδ : 0 < δ)
+      {q : ℝ} (_hq : 1 < q),
+      ∃ (n : ℕ) (π : X → Fin n) (A : Fin n → Fin n → ℝ), Measurable π ∧
+        (∀ a b, A a b = A b a) ∧ (∀ a, A a a = 0) ∧ (∀ a b, |A a b| ≤ q * M) ∧
+        (∀ a, ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b ≤ q ^ 2 * r) ∧
+        (∀ ξ : Fin n → ℝ, ∑ a, MeasureTheory.cellWeight ρ π a *
+            (∑ b, A a b * (MeasureTheory.cellWeight ρ π b * ξ b)) ^ 2 ≤
+          q ^ 2 * η ^ 2 * ∑ a, MeasureTheory.cellWeight ρ π a * ξ a ^ 2) ∧
+        ∑ a, MeasureTheory.cellWeight ρ π a *
+          ∑ b, A a b ^ 2 * MeasureTheory.cellWeight ρ π b = v ∧
+        ∫ p, |f p - A (π p.1) (π p.2)| ∂(ρ.prod ρ) ≤ δ :=
+  _root_.MeasureTheory.exists_symm_step_kernel_of_bounds
+
+public theorem problem_marking :
+    ∀ {Ω E F : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [MeasurableSpace F]
+      {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} {τ : ℝ} [SFinite P] [SFinite ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) (ρ : Measure F)
+      [IsProbabilityMeasure ρ],
+      MarkedPointProcess.HasPredictableIntensity (P.prod (Measure.infinitePi fun _ : ℕ => ρ))
+        (MarkedPointProcess.markFiltration 𝓕 T) (fun n p => T n p.1)
+        (fun n p => (Z n p.1, p.2 n)) (ν.prod ρ) (fun x => lam ((x.1.1, x.1.2.1), x.2.1)) τ :=
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+
+public theorem problem_thin :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {ν : Measure E}
+      {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ} [SFinite P] [SFinite ν]
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) (K : ℝ≥0),
+      MarkedPointProcess.HasPredictableIntensity (P.prod MarkedPointProcess.thinLaw)
+        (MarkedPointProcess.markFiltration 𝓕 T) (MarkedPointProcess.thinTime T Z lam K)
+        (MarkedPointProcess.thinMark T Z lam K) ν
+        (fun x => min (lam ((x.1.1, x.1.2.1), x.2)) K) τ :=
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+
+public theorem problem_super :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {Ω' : Type*}
+      {mΩ' : MeasurableSpace Ω'} {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P]
+      [IsProbabilityMeasure P'] {𝓕 : Filtration ℝ≥0∞ mΩ} {𝓖 : Filtration ℝ≥0∞ mΩ'}
+      {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {T' : ℕ → Ω' → ℝ≥0∞} {Z' : ℕ → Ω' → E} {ν : Measure E}
+      [SFinite ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {lam' : (ℝ≥0∞ × Ω') × E → ℝ≥0} {τ : ℝ}
+      {D : Set (ℝ≥0∞ × E)} (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ)
+      (_H' : MarkedPointProcess.HasPredictableIntensity P' 𝓖 T' Z' ν lam' τ)
+      (_hN : ∀ᵐ ω ∂P, ∃ N : ℕ, ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N)
+      (_hN' : ∀ᵐ ω' ∂P', ∃ N : ℕ, ∀ n, T' n ω' ≤ ENNReal.ofReal τ ↔ n < N)
+      (_hD : MeasurableSet D),
+      MarkedPointProcess.HasPredictableIntensity (P.prod P')
+        (MarkedPointProcess.prodFiltration 𝓕 𝓖) (MarkedPointProcess.superTime T Z T' Z' D)
+        (MarkedPointProcess.superMark T Z T' Z' D) ν
+        (fun x => lam ((x.1.1, x.1.2.1), x.2) +
+          D.indicator (fun _ => lam' ((x.1.1, x.1.2.2), x.2)) (x.1.1, x.2)) τ :=
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+
+public theorem problem_lintegral_pointCount_pow_ne_top :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      [IsFiniteMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0}
+      (_hC : ∀ x, lam x ≤ C) (p : ℕ),
+      ∫⁻ ω, (1 + ∑' n, (if T n ω ≤ ENNReal.ofReal τ then 1 else 0)) ^ p ∂P ≠ ⊤ :=
+  ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+
+public theorem problem_integral_apply_path_of_growth :
+    ∀ {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {ν : Measure E} [IsFiniteMeasure ν] {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ) {C : ℝ≥0}
+      (_hC : ∀ x, lam x ≤ C) [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {c : (ℝ≥0∞ × Ω) × E → V} {β : ℝ≥0∞ × Ω → V} {c₀ b₀ : ℝ} [CompleteSpace V]
+      [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+      (_hc : Measurable[MarkedPointProcess.predictableMark 𝓕] c)
+      (_hβ : Measurable[𝓕.predictable] β) (_hc₀ : ∀ x, ‖c x‖ ≤ c₀) (_hb₀ : ∀ x, ‖β x‖ ≤ b₀)
+      (_hτ : 0 ≤ τ) (x₀ : V) {f : V → ℝ} {f' : V → V →L[ℝ] ℝ}
+      (_hf : ∀ x, HasFDerivAt f (f' x) x) (_hf' : Continuous f') {L : ℝ} {p : ℕ}
+      (_hL : ∀ x, ‖f' x‖ ≤ L * (1 + ‖x‖) ^ p),
+      Integrable (fun ω => f (MarkedPointProcess.pathAt T Z c β x₀ τ ω)) P ∧
+      Integrable (fun r : Ω × ℝ =>
+        f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2, r.1))
+          (β (ENNReal.ofReal r.2, r.1))) (P.prod (volume.restrict (Set.Ioc 0 τ))) ∧
+      Integrable (fun r : Ω × (ℝ × E) =>
+        (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2.1, r.1) +
+            c ((ENNReal.ofReal r.2.1, r.1), r.2.2)) -
+          f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal r.2.1, r.1))) *
+          lam ((ENNReal.ofReal r.2.1, r.1), r.2.2))
+        (P.prod ((volume.restrict (Set.Ioc 0 τ)).prod ν)) ∧
+      ∫ ω, f (MarkedPointProcess.pathAt T Z c β x₀ τ ω) ∂P = f x₀ +
+        (∫ ω, (∫ s in 0..τ, f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal s, ω))
+          (β (ENNReal.ofReal s, ω))) ∂P) +
+        ∫ ω, ∫ q, (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω) +
+              c ((ENNReal.ofReal q.1, ω), q.2)) -
+            f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
+              lam ((ENNReal.ofReal q.1, ω), q.2)
+          ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth

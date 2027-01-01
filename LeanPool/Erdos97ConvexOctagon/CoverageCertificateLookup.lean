@@ -38,6 +38,7 @@ theorem patternSummaryForOriginLookup_valid
     simp only [Array.getD, dite_eq_left hgroupIndex, Array.getInternal_eq_getElem,
       group]
   rw [patternSummaryForOriginLookup, hgroupGetD] at hlookup
+  dsimp only at hlookup
   by_cases hbucketIndex : origin % 8 < group.size
   · let bucket := group[origin % 8]'hbucketIndex
     have hbucket : bucket ∈ group.toList :=
@@ -66,6 +67,7 @@ theorem hardSummaryForOriginLookup_valid
     simp only [Array.getD, dite_eq_left hgroupIndex, Array.getInternal_eq_getElem,
       group]
   rw [hardSummaryForOriginLookup, hgroupGetD] at hlookup
+  dsimp only at hlookup
   by_cases hbucketIndex : origin % 8 < group.size
   · let bucket := group[origin % 8]'hbucketIndex
     have hbucket : bucket ∈ group.toList :=

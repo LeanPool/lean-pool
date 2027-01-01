@@ -89,12 +89,12 @@ theorem zFam_le_merge (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo hi : 
 
 theorem zFam_le_of_bounds (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo hi : RoadCopy Λ → ℝ)
     (x : World π.U Λ) (B : ℝ≥0∞)
-    (hC : ∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+    (hC : ∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
       ENNReal.ofReal |correctedCost π c x u u'| ≤ B)
     (hG : ∀ c ∈ S, ∀ d ∈ S, ∀ u u' : ℝ,
-      lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo d ≤ (copyWalk π d x).1.2 u' → (copyWalk π d x).1.2 u' ≤ hi d →
+      lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo d ≤ (copyWalk π d x).val.2 u' → (copyWalk π d x).val.2 u' ≤ hi d →
       walkPoint (copyWalk π c x) u = walkPoint (copyWalk π d x) u' →
       ENNReal.ofReal |gaugeAt π c x u - gaugeAt π d x u'| ≤ B) :
     ∀ i, zFam π S lo hi i x ≤ B := by
@@ -117,19 +117,19 @@ theorem zFam_le_of_bounds (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo h
 
 theorem bounds_of_zFam_le (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo hi : RoadCopy Λ → ℝ)
     (x : World π.U Λ) (B : ℝ≥0∞) (h : ∀ i, zFam π S lo hi i x ≤ B) :
-    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
       ENNReal.ofReal |correctedCost π c x u u'| ≤ B) ∧
     (∀ c ∈ S, ∀ d ∈ S, ∀ u u' : ℝ,
-      lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo d ≤ (copyWalk π d x).1.2 u' → (copyWalk π d x).1.2 u' ≤ hi d →
+      lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo d ≤ (copyWalk π d x).val.2 u' → (copyWalk π d x).val.2 u' ≤ hi d →
       walkPoint (copyWalk π c x) u = walkPoint (copyWalk π d x) u' →
       ENNReal.ofReal |gaugeAt π c x u - gaugeAt π d x u'| ≤ B) := by
   classical
   have hoff (c : RoadCopy Λ) (u : ℝ) : offset π c lo x (u - copyCut π c x (⌊lo c⌋ : ℝ)) = u :=
     add_sub_cancel _ _
-  have hw (c : RoadCopy Λ) (u : ℝ) (h1 : lo c ≤ (copyWalk π c x).1.2 u)
-      (h2 : (copyWalk π c x).1.2 u ≤ hi c) :
+  have hw (c : RoadCopy Λ) (u : ℝ) (h1 : lo c ≤ (copyWalk π c x).val.2 u)
+      (h2 : (copyWalk π c x).val.2 u ≤ hi c) :
       InWindow π c (lo c) (hi c) x (u - copyCut π c x (⌊lo c⌋ : ℝ)) := by
     simpa only [InWindow, lvl, add_sub_cancel] using And.intro h1 h2
   constructor

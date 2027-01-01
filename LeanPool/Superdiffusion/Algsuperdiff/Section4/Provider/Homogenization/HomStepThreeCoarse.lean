@@ -96,7 +96,7 @@ theorem pow_five_le_exp {t : ℝ} (ht : 0 ≤ t) : t ^ (5 : ℕ) ≤ 3125 * Real
   have hpow : (t / 5) ^ (5 : ℕ) ≤ (Real.exp (t / 5)) ^ (5 : ℕ) :=
     pow_le_pow_left₀ (by linarith only [ht]) hbase 5
   have hexp : (Real.exp (t / 5)) ^ (5 : ℕ) = Real.exp t := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [hexp] at hpow

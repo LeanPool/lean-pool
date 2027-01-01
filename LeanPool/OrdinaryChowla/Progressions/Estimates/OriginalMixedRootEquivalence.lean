@@ -277,7 +277,7 @@ theorem exists_mixed_diagonal_derivative_equivalence (s : ℕ) :
     simp only [Fintype.card_fun, mixedNonconstantCorner_card, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp p) ^ m := pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound m
-      _ = _ := (Real.exp_nat_mul p m).symm
+      _ = _ := (Real.exp_natCast_mul m p).symm
   refine ⟨(card_product_le_exp_two hdim hdim).trans (Real.exp_le_exp.mpr htwo),
     hdimNonconstant.trans (Real.exp_le_exp.mpr hnonconstant), ?_⟩
   intro a b
@@ -426,8 +426,8 @@ theorem exists_mixed_integration_root_equivalence (d : ℕ) :
       _ ≤ Real.exp (tensorPowerBudget n p) ^ (d + 3) :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) R.output_bound _
       _ = Real.exp ((d + 3 : ℝ) * tensorPowerBudget n p) := by
-        simpa only [Nat.cast_add, Nat.cast_ofNat] using (Real.exp_nat_mul (tensorPowerBudget n p)
-          (d + 3)).symm
+        simpa only [Nat.cast_add, Nat.cast_ofNat] using
+          (Real.exp_natCast_mul (d + 3) (tensorPowerBudget n p)).symm
       _ ≤ _ := Real.exp_le_exp.mpr hdimBound
   have hs : (∑ _ : MixedReplicatedIndex (d + 2), (1 : ℕ)) = d + 3 :=
     mixedReplicated_totalDegree (d + 1)

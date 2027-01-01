@@ -146,8 +146,8 @@ def SeededNonsplitTraceWeilBoundAssumption (coefficient : ℕ) : Prop :=
                     (algebraMap (quadraticFiniteField p)
                       (AlgebraicClosure (quadraticFiniteField p)))
                     (splitTraceCoverPolynomial
-                      (s.1 : quadraticFiniteField p)
-                      ((s.1 : quadraticFiniteField p) ^ p) e d)) →
+                      (s.val : quadraticFiniteField p)
+                      ((s.val : quadraticFiniteField p) ^ p) e d)) →
                 |((existingConicSeedNonsplitTraceCurveSolutions
                     p t ht ht0 s d e).card : ℝ) - (p : ℝ)| ≤
                   (coefficient : ℝ) * Real.sqrt (p : ℝ) * (d : ℝ) * (e : ℝ)
@@ -166,8 +166,8 @@ theorem existingConicSeedNonsplitTraceCurveSolutions_count_error_le_of_weilBound
           (algebraMap (quadraticFiniteField p)
             (AlgebraicClosure (quadraticFiniteField p)))
           (splitTraceCoverPolynomial
-            (s.1 : quadraticFiniteField p)
-            ((s.1 : quadraticFiniteField p) ^ p) e d))) :
+            (s.val : quadraticFiniteField p)
+            ((s.val : quadraticFiniteField p) ^ p) e d))) :
     |((existingConicSeedNonsplitTraceCurveSolutions
         p t ht ht0 s d e).card : ℝ) - (p : ℝ)| ≤
       (coefficient : ℝ) * Real.sqrt (p : ℝ) * (d : ℝ) * (e : ℝ) :=

@@ -40,7 +40,7 @@ private theorem memLp_two_of_lintegral_lt_top
     (hv : AEStronglyMeasurable v μ)
     (hlt : (∫⁻ z, ‖v z‖ₑ ^ (2 : ℝ) ∂μ) < ⊤) :
     MemLp v 2 μ := by
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hv]
   simp only [ENNReal.toReal_ofNat]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hlt.ne
@@ -102,8 +102,8 @@ private theorem memLp_ofReal_of_lintegral_lt_top
     (hf : AEStronglyMeasurable f μ)
     (hlt : (∫⁻ x, ‖f x‖ₑ ^ p ∂μ) < ⊤) :
     MemLp f (ENNReal.ofReal p) μ := by
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
-      (by simpa using hp) ENNReal.ofReal_ne_top hf,
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_ne_zero_iff.mpr hp),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top hf,
     ENNReal.toReal_ofReal hp.le]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hlt.ne
 
@@ -427,9 +427,8 @@ private theorem lerayHopf_component_tenThirds_lintegral_bound
     (volume.restrict (Ioo 0 T))
   let G : ℝ≥0∞ := ∫⁻ z in Q, ENNReal.ofReal (spatialGradientSq u Du z)
   let M : ℝ≥0∞ := B ^ (2 / 3 : ℝ) * G
-  have hSliceTop : B < ⊤ := by
-    rcases hLH with ⟨_, _, _, _, h, _, _, _, _, _, _, _⟩
-    exact h
+  have hSolution := hLH
+  obtain ⟨_, _, hQmeas, hDuSlabMeas, hSliceTop, _, _, _, _, _, _, _⟩ := hSolution
   let radius : ℕ → ℝ := fun n => (n : ℝ) + 1
   have hmainTendsto : Tendsto
       (fun n => ENNReal.ofReal ballTimeSobolevConstant *
@@ -437,15 +436,11 @@ private theorem lerayHopf_component_tenThirds_lintegral_bound
           B ^ (5 / 3 : ℝ) * volume (Ioo 0 T)))
       atTop (nhds (ENNReal.ofReal ballTimeSobolevConstant * M)) := by
     simpa [radius] using tenThirds_radius_bound_tendsto T B M hSliceTop
-  have hQmeas : AEStronglyMeasurable u μ := by
-    rcases hLH with ⟨_, _, h, _, _, _, _, _, _, _, _, _⟩
-    exact h
   have huComp : AEStronglyMeasurable (fun z : ParabolicPoint => u z i) μ := by
     exact (ContinuousLinearMap.proj (R := ℝ) i).continuous.comp_aestronglyMeasurable
       hQmeas
   let f : ParabolicPoint → ℝ≥0∞ := fun z => ‖u z i‖ₑ ^ (10 / 3 : ℝ)
-  have hf : AEMeasurable f μ := by
-    exact huComp.eNorm.pow_const (10 / 3 : ℝ)
+  have hf : AEMeasurable f μ := huComp.eNorm.pow_const (10 / 3 : ℝ)
   let S : ℕ → Set ParabolicPoint := fun n =>
     spaceTimeSet (vec3Ball 0 (radius n)) (Set.univ : Set ℝ)
   have hSmeas (n : ℕ) : MeasurableSet (S n) := by
@@ -495,10 +490,7 @@ private theorem lerayHopf_component_tenThirds_lintegral_bound
     let U := vec3Ball (0 : Vec3) (radius n)
     have hsub : spaceTimeSet U (Ioo 0 T) ⊆ Q :=
       Set.prod_mono (Set.subset_univ U) le_rfl
-    have hDuMeas : AEStronglyMeasurable Du
-        (volume.restrict (spaceTimeSet U (Ioo 0 T))) := by
-      rcases hLH with ⟨_, _, _, h, _, _, _, _, _, _, _, _⟩
-      exact h.mono_measure (Measure.restrict_mono hsub le_rfl)
+    have hDuMeas := hDuSlabMeas.mono_measure (Measure.restrict_mono hsub le_rfl)
     have hrowMeas : AEStronglyMeasurable (fun z : ParabolicPoint => Du z i)
         (volume.restrict (spaceTimeSet U (Ioo 0 T))) := by
       exact (ContinuousLinearMap.proj (R := ℝ) i).continuous.comp_aestronglyMeasurable

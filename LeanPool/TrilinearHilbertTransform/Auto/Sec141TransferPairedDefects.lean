@@ -514,7 +514,7 @@ theorem filterAvg_padFam {P : ℕ} (Q : Fin P → E →L[ℂ] E) (x : E) :
   congr 1
   rw [← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [padFam_succ Q p.2]
+  rw [padFam_succ Q p.isLt]
   rfl
 
 /-- Blueprint lines 2243-2252 with `transfer_chain` on a four-linear form: for a list of transfer
@@ -1068,7 +1068,7 @@ theorem far_helper_main {I : ℤ × ℤ} (hI : I ∈ A.cells) {a u o b : Fin 4} 
     (catu : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ catu, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) u R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ catu, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ e ∈ catu, bf.occAvail e.tag.2.val e.tag.1)
     (r : ℕ) (M : Fin fp.P → bf.Vtx → Prop) (hMm : ∀ i j : Fin fp.P, i ≤ j → ∀ x, M i x → M j x)
     (cata : List (CatCol bf.Vtx)) (rH : ℕ) (xa v : ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {β : ℝ}
     (hpass : ∀ k : Fin fp.P, CellPass (A.adm I hI) A.csrc A.Hsrc bf.vtag a (M k)
@@ -1427,11 +1427,11 @@ theorem far_term_main {I : ℤ × ℤ} (hI : I ∈ A.cells) {a u o b : Fin 4} (h
     (catu : List (CatCol bf.Vtx))
     (hTu : ∀ e ∈ catu, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) u R γ e.birth e.rank e.tag)
-    (htagu : ∀ e ∈ catu, bf.occAvail e.tag.2.1 e.tag.1)
+    (htagu : ∀ e ∈ catu, bf.occAvail e.tag.2.val e.tag.1)
     (cata : List (CatCol bf.Vtx))
     (hTa : ∀ e ∈ cata, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) a R γ e.birth e.rank e.tag)
-    (htaga : ∀ e ∈ cata, bf.occAvail e.tag.2.1 e.tag.1)
+    (htaga : ∀ e ∈ cata, bf.occAvail e.tag.2.val e.tag.1)
     (r rH : ℕ) (M : Fin fp.P → bf.Vtx → Prop)
     (hMm : ∀ i j : Fin fp.P, i ≤ j → ∀ x, M i x → M j x)
     (hMn : ∀ (k : Fin fp.P) (hk : (k : ℕ) + 1 < fp.P) (w y : bf.Vtx), M k w →
@@ -1860,7 +1860,7 @@ data with coefficient sum `C_o`. Then every far band pair of the step has form a
 theorem far_stepM (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     {I : ℤ × ℤ} (hI : I ∈ A.cells) {a u o b : Fin 4} (hua : u ≠ a) (huo : u ≠ o) (hub : u ≠ b)
     (hao : a ≠ o) (hab : a ≠ b) (hob : o ≠ b) (rH : ℕ)
     (f : ℕ × (Fin fp.P → bf.Vtx → Prop)) (hf : fp.FiltOK I f)
@@ -1932,7 +1932,7 @@ has a strictly lower-rank outer primal source"). -/
 theorem chainPair_farM (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     {I : ℤ × ℤ} (hI : I ∈ A.cells) {a b c d : Fin 4} (hca : c ≠ a) (hcd : c ≠ d) (hcb : c ≠ b)
     (hda : d ≠ a) (hdb : d ≠ b) (hab : a ≠ b) (rH : ℕ)
     (xs ys : List (ℕ × (Fin fp.P → bf.Vtx → Prop))) (yc yd : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
@@ -2163,7 +2163,7 @@ when the masked main labels number at most `N`. -/
 theorem srcDataM_filt (o : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) o R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (I : ℤ × ℤ)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (I : ℤ × ℤ)
     (g : ℕ × (Fin fp.P → bf.Vtx → Prop)) (hg : ∀ k x, g.2 k x → x ∈ bf.admT.X (bf.admAt I))
     (d₀ : bf.Vtx) (z : ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {S N Co : ℝ}
     (hz : ‖z‖ / Real.sqrt (dyadicGridLength A.G I.1) ≤ S)
@@ -2174,10 +2174,10 @@ theorem srcDataM_filt (o : Fin 4) (s : List (CatCol bf.Vtx))
   set F := mainLabelsM A.G fp.Mc (bf.origCols o) s I g.1 (fun y => ∃ p, g.2 p y) d₀
   obtain ⟨co, hval, hsum⟩ := bf.avg_expansion o s I g.1 fp.hP g.2 (fun y => ∃ p, g.2 p y)
     (fun p y h => ⟨p, h⟩) d₀ z
-  have hsrc := fun v : {v // v ∈ F} => bf.mainLabel_source o s hT htag I g.1 _ d₀ v.2
-  refine ⟨{v // v ∈ F}, Finset.univ, fun v => co v.1,
-    fun v => mainCol A.G fp.Mc (bf.origCols o) s I v.1,
-    fun v => labelTag (bf.origCols o) s I d₀ v.1, ?_, ?_, fun v _ => ?_, fun v _ => (hsrc v).2⟩
+  have hsrc := fun v : {v // v ∈ F} => bf.mainLabel_source o s hT htag I g.1 _ d₀ v.property
+  refine ⟨{v // v ∈ F}, Finset.univ, fun v => co v.val,
+    fun v => mainCol A.G fp.Mc (bf.origCols o) s I v.val,
+    fun v => labelTag (bf.origCols o) s I d₀ v.val, ?_, ?_, fun v _ => ?_, fun v _ => (hsrc v).2⟩
   · rw [fp.filtAvgM_apply, hval,
       Finset.sum_coe_sort F (fun v => co v • mainCol A.G fp.Mc (bf.origCols o) s I v)]
   · rw [Finset.sum_coe_sort F (fun v => ‖co v‖)]
@@ -2199,7 +2199,7 @@ available original columns) with coefficient sum at most `D √(2D) S`. -/
 theorem srcDataM_basic (o : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) o R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) {I : ℤ × ℤ} (hI : I ∈ A.cells)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) {I : ℤ × ℤ} (hI : I ∈ A.cells)
     (d₀ : bf.Vtx) {S Co : ℝ}
     (hz : ‖bf.basicIn fp.Mc o I‖ / Real.sqrt (dyadicGridLength A.G I.1) ≤ S)
     (hCo : A.colBudget * Real.sqrt (2 * A.colBudget) * S ≤ Co) :
@@ -2318,7 +2318,7 @@ theorem helper_stepPass (l : Fin 4) (s : List (CatCol bf.Vtx)) {I : ℤ × ℤ} 
             mainProj A.G fp.Mc (bf.origCols l) s I (fp.Lc + 5) (Mst i p)) (fun _ => false) k
             (base b₀)))
       (τH * cellNorm A.G I (base b₀)) := by
-  choose nm hnm using fun (i : Fin k) p => hMst i i.2 p
+  choose nm hnm using fun (i : Fin k) p => hMst i i.isLt p
   refine ResidPass.cellPass (A.adm I hI) ?_
   have key := avg_history_pass (A.adm I hI) (c₀ := A.csrc) (H := A.Hsrc) (tagOf := bf.vtag)
     (t := l) (M := fp.maskOf I Mt) fp.hP
@@ -2465,7 +2465,7 @@ transfer steps are at most `#steps (P + 1)² 8 τ₃ S_z² S_a S_b`. -/
 theorem leaf_farM (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     {I : ℤ × ℤ} (hI : I ∈ A.cells) {a b c d : Fin 4} (hca : c ≠ a) (hcd : c ≠ d) (hcb : c ≠ b)
     (hda : d ≠ a) (hdb : d ≠ b) (hab : a ≠ b) {τ : ℕ → ℝ}
     (hpass : ∀ l, (l = c ∨ l = d) → ∀ w : fp.TestName I Unit, fp.MainRk w →
@@ -2516,8 +2516,8 @@ theorem leaf_farM (cat : Fin 4 → List (CatCol bf.Vtx))
     intro j hj u hu f hf p
     simp only [slotFiltM, List.mem_cons, List.mem_map] at hf
     rcases hf with rfl | ⟨m, hm, rfl⟩
-    · exact fp.bmask_named I hv₀ hj (by have := p.2; omega)
-    · exact fp.cmask_named I (hu m hm).2 (by have := p.2; omega)
+    · exact fp.bmask_named I hv₀ hj (by have := p.isLt; omega)
+    · exact fp.cmask_named I (hu m hm).2 (by have := p.isLt; omega)
   have hpres : ∀ (j : ℕ) (u : List ℕ), ∀ f ∈ fp.slotFiltM G j I u, ∀ k x, f.2 k x →
       x ∈ bf.admT.X (bf.admAt I) := by
     intro j u f hf k x hx
@@ -2562,7 +2562,7 @@ theorem leaf_farM (cat : Fin 4 → List (CatCol bf.Vtx))
     rcases fp.slotFiltM_suffix_cons G j I u hf with ⟨rfl, rfl⟩ | ⟨k, hk, rfl, rfl⟩
     · refine ⟨fp.filtOK_ball I hv₀ hs₀ hj4, fun p => ?_⟩
       rw [fp.applyAll_cumM]
-      obtain ⟨Mt, hMt⟩ := fp.bmask_named I hv₀ hj4 (p := (p : ℕ) + 1) (by have := p.2; omega)
+      obtain ⟨Mt, hMt⟩ := fp.bmask_named I hv₀ hj4 (p := (p : ℕ) + 1) (by have := p.isLt; omega)
       have h := fp.chain_passR l (cat l) hI _ (hpass l hlcd) u hu' hul (R := fp.brank j)
         (by unfold brank; omega) (by unfold brank; omega) Mt
       rw [hMt] at h
@@ -2572,7 +2572,7 @@ theorem leaf_farM (cat : Fin 4 → List (CatCol bf.Vtx))
       refine ⟨fp.filtOK_cum I _, fun p => ?_⟩
       rw [fp.applyAll_cumM]
       obtain ⟨Mt, hMt⟩ := fp.cmask_named I (m := u.getD k 0) (p := (p : ℕ) + 1) (hu' _ hmem)
-        (by have := p.2; omega)
+        (by have := p.isLt; omega)
       have h := fp.chain_passR l (cat l) hI _ (hpass l hlcd) (u.drop (k + 1))
         (fun m hm => hu' m (List.mem_of_mem_drop hm))
         (by rw [List.length_drop]; omega) (R := fp.crank (u.getD k 0))
@@ -2880,7 +2880,7 @@ ball levels, histories within the main budget). -/
 theorem leaf_far_search (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     {I : ℤ × ℤ} (hI : I ∈ A.cells) {a b c d : Fin 4} (hca : c ≠ a) (hcd : c ≠ d) (hcb : c ≠ b)
     (hda : d ≠ a) (hdb : d ≠ b) (hab : a ≠ b) {τ : ℕ → ℝ}
     (hpass : ∀ l, (l = c ∨ l = d) → ∀ w : fp.TestName I Unit, fp.MainRk w →

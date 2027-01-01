@@ -463,7 +463,7 @@ theorem hasStride_good_move_neg_stride {p : Player} {g : GameForm} {n r : ℕ}
   | .succ r' =>
     have hg1_bound := hasStride_succ_support_neg h_r g1 (by rw [neg_neg]; exact hg1_mem)
     obtain ⟨k1, hk1_le, hk1_stride⟩ := hg1_bound
-    have h_ne : moves p g ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨g1, hg1_mem⟩
+    have h_ne : moves p g ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨g1, hg1_mem⟩
     have hD := hasStride_succ_exists_preserve_neg h_r (by rw [neg_neg]; exact h_ne)
     obtain ⟨g2, hg2_mem, hg2_stride⟩ := hD
     rw [neg_neg] at hg2_mem
@@ -630,7 +630,7 @@ theorem hasStride_add {p : Player} {g h : GameForm} {sL_g sL_h sR_g sR_h : ℕ}
     -- (iv)
     · intro h_ne
       rw [moves_add] at h_ne
-      rw [Set.nonempty_iff_ne_empty.symm] at h_ne
+      rw [Set.ne_empty_iff_nonempty] at h_ne
       simp only [Set.Nonempty, Set.mem_union, Set.mem_image] at h_ne
       obtain ⟨_, ⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩⟩ := h_ne
       · -- Opponent move from g
@@ -646,7 +646,7 @@ theorem hasStride_add {p : Player} {g h : GameForm} {sL_g sL_h sR_g sR_h : ℕ}
         · -- sL_g > 0: use preserve_neg on g
           have ⟨sL_g', hsL_g'⟩ : ∃ n, sL_g = n + 1 := ⟨sL_g - 1, by omega⟩
           subst hsL_g'
-          have h_ne_g : moves (-p) g ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨x, hx⟩
+          have h_ne_g : moves (-p) g ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨x, hx⟩
           have ⟨g', hg'_mem, hg'_s⟩ := hasStride_succ_exists_preserve_neg h_sL_g h_ne_g
           have ⟨mg', _, hmg'_s⟩ := hasStride_of_mem_moves h_sR_g hg'_mem
           have := hasStride_add hg'_s h_sL_h hmg'_s h_sR_h
@@ -664,7 +664,7 @@ theorem hasStride_add {p : Player} {g h : GameForm} {sL_g sL_h sR_g sR_h : ℕ}
         · -- sL_h > 0: use preserve_neg on h
           have ⟨sL_h', hsL_h'⟩ : ∃ n, sL_h = n + 1 := ⟨sL_h - 1, by omega⟩
           subst hsL_h'
-          have h_ne_h : moves (-p) h ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨x, hx⟩
+          have h_ne_h : moves (-p) h ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨x, hx⟩
           have ⟨h', hh'_mem, hh'_s⟩ := hasStride_succ_exists_preserve_neg h_sL_h h_ne_h
           have ⟨lh', _, hlh'_s⟩ := hasStride_of_mem_moves h_sR_h hh'_mem
           have := hasStride_add h_sL_g hh'_s h_sR_g hlh'_s

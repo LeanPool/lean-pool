@@ -159,7 +159,7 @@ theorem norm_G_tail (s : ℂ) (δ : ℝ) (hs0 : -1 ≤ s.re) (hs1 : s.re ≤ 1) 
     have h1' : u ^ 2 ≤ u0 ^ 2 * Real.exp (0.2 * (u - u0)) := by
       have hu0' : 0 ≤ u := by linarith
       have := pow_le_pow_left₀ hu0' h1 2
-      rw [mul_pow, ← Real.exp_nat_mul] at this
+      rw [mul_pow, ← Real.exp_natCast_mul] at this
       convert this using 3; push_cast; ring
     have h2 : -0.1065 * u ^ 2 ≤ -0.1065 * u0 ^ 2 + -2.13 * (u - u0) := by nlinarith
     have hEAeq : EA T0 δ = 0.588 * u0 ^ 2 * Real.exp (-0.1065 * u0 ^ 2) := by
@@ -558,7 +558,7 @@ theorem zero_sum_bound {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ
       have hτ := him u hu
       have hGt := norm_G_tail u δ (by linarith) hr2.le hT0 hτ.le
       have hB' : Real.exp (-0.1398 * (|u.im| - T0)) ≤ rhoB ^ idx u := by
-        unfold rhoB; rw [← Real.exp_nat_mul]
+        unfold rhoB; rw [← Real.exp_natCast_mul]
         apply Real.exp_le_exp.2
         nlinarith [hidxle u hu]
       have hA' : EA T0 δ * Real.exp (-1.93 * ((|u.im| - T0) / (π * |δ|))) ≤
@@ -566,7 +566,7 @@ theorem zero_sum_bound {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ
         by_cases hδ : δ = 0
         · unfold EA; simp [hδ]
         · refine mul_le_mul_of_nonneg_left ?_ (EA_nonneg T0 δ)
-          unfold rhoA; rw [← Real.exp_nat_mul]
+          unfold rhoA; rw [← Real.exp_natCast_mul]
           apply Real.exp_le_exp.2
           have hδ0 : 0 < |δ| := abs_pos.2 hδ
           have hP : 0 < π * |δ| := by positivity

@@ -44,7 +44,7 @@ private lemma exists_sharp_theta_lift {E n : Type} [Field E] [CMType E] [WeilDat
   let W := stdSpace E (Fin (card n + s))
   obtain ⟨⟨x, hx, hxIso, ρ, hρ⟩, ⟨B, o, h₂⟩, N, hN, h₃⟩ :=
     @exists_integral_isotropic_frame E n (Fin (card n + s)) _ _ _ _ _ (by simp; lia),
-    exists_inf_trivialOn_le H.2, exists_principalLevel_subset H.mem_nhds_one
+    exists_inf_trivialOn_le H.isOpen', exists_principalLevel_subset H.mem_nhds_one
   let z := (N : E)⁻¹ • idem (SetLike.coe B).conjClosure
   refine ⟨z, fun w hw ↦ ?_, ?_⟩
   · simp [z, smul_def, o w hw]
@@ -54,7 +54,7 @@ private lemma exists_sharp_theta_lift {E n : Type} [Field E] [CMType E] [WeilDat
       simp [← mul_assoc, *, (@idem_mul_mem_Ô _ _ _ A.conjClosure z).2 (by
       rintro _ (h | h) <;> simpa [← v_star_apply, z] using a.le_compl_left h)],
       fun g c ↦ .symm (ite_eq_iff'.2 ⟨(congrArg _ ·.1.2.symm), fun r ↦ ?_⟩), rfl, by tauto⟩
-    let D : Matrix n n (𝔸f E) := g⁻¹.1.1 - 1
+    let D : Matrix n n (𝔸f E) := g⁻¹.val.val - 1
     have e : (↑↑g : Matrix n n (𝔸f E))⁻¹ = D + 1 := by simp [D]
     erw [weilMatrixCoeff, pairWeil_apply, onHom_fin, omega_finHeisOp, omega_vacElem,
       ← dataInner_finHeisOp _ (-matToVec (z • x))]
@@ -137,16 +137,17 @@ lemma exists_theta_lift_heckePoly {E n : Type} [Field E] [CMType E] [WeilData E]
     {e c : NumberField.InfinitePlace E → ℤ} {s : ℕ}
     {b : AutChar E} (hb : b.HasWeight c 1) (hc : c ≤ e)
     (hκ : κ' = fun v h ↦ if h < card n then κ v h else if h = card n then (e v - c v).toNat else 0)
-    (f : AlgForm n κ e) (h₀ : f.1 ≠ 0) (hs : card n < s) :
+    (f : AlgForm n κ e) (h₀ : f.val ≠ 0) (hs : card n < s) :
     ∃ F ∈ (stdSpace E (Fin (card n + s))).forms (κ', 0), F ≠ 0 ∧ ∀ {w : FinPlace E},
-      f.1 ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n κ → ℂ)) w →
+      f.val ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n κ → ℂ)) w →
       F ∈ sphericalAt (rightRegular ℂ (Gf E (Fin (card n + s)))
         (WeylIndex (Fin (card n + s)) κ' → ℂ)) w ∧ ∀ {hw : star w ≠ w} {P : ℂ[X]},
-      HasHeckePolyAt f.1 w hw P → ∃ Q : ℂ[X], HasHeckePolyAt F w hw Q ∧
-        Q.scaleRoots (heckeCoeff (hb.toAlgebraic s s).1.1 ∅ w) =
-          P * ∏ l : Fin s, (X - C (heckeCoeff (hb.toAlgebraic (card n + s) (s - l)).1.1 ∅ w)) := by
+      HasHeckePolyAt f.val w hw P → ∃ Q : ℂ[X], HasHeckePolyAt F w hw Q ∧
+        Q.scaleRoots (heckeCoeff (hb.toAlgebraic s s).val.1 ∅ w) =
+          P * ∏ l : Fin s,
+              (X - C (heckeCoeff (hb.toAlgebraic (card n + s) (s - l)).val.1 ∅ w)) := by
   let W := stdSpace E (Fin (card n + s))
-  let H : OpenSubgroup _ := ⟨rightStab f.1, f.2.1⟩
+  let H : OpenSubgroup _ := ⟨rightStab f.val, f.property.1⟩
   obtain ⟨z, avoids, F, J, mass, L⟩ := exists_sharp_theta_lift hs hb H
   obtain ⟨⟨_, h⟩, g⟩ := Exists.intro _ (isHCParam_hcParameter n κ e),
     isHCParam_hcParameter (Fin (card n + s)) κ' 0
@@ -156,10 +157,10 @@ lemma exists_theta_lift_heckePoly {E n : Type} [Field E] [CMType E] [WeilData E]
   obtain ⟨A, y, rfl⟩ := (p.isArrow 1 b L.mem_finitePart).1, (toAlgForm (stdSpace ..) h).surjective f
   refine have Z z := h₀ (by simp [((rallis_inner_product_euler p (by simp; omega)).choose_spec.2 1 b
       L y fun _ ↦ (by simp [← ofAlgForm_toAlgForm h, algFormCoeff, ·.1 _])).1 (by aesop)]); ⟨_,
-      (toAlgForm _ g _).2, Z, fun {w}
+      (toAlgForm _ g _).property, Z, fun {w}
       W ↦ have K := L.vacuum_off {w} _ (Set.disjoint_singleton_right.mpr
         (avoids w (by simpa [funext_iff, LE.le, H] using W)));
-        ⟨fun k ↦ congr($(toAlgForm_formRep ..).1).symm.trans (by
+        ⟨fun k ↦ congr($(toAlgForm_formRep ..).val).symm.trans (by
     rw [A.formRep_formLift 1, pairWeil_eq_smul_of_projOn_eq _ K] <;> simp),
         fun ⟨_, r, e, u⟩ ↦ have G := (isSphericalWith_toAlgForm_iff ..).2 (isSphericalWith_formLift
           (card_fin _) (by simp [CharUnramifiedAt]) (hb.charUnramifiedAt rfl rfl) ‹_› K A
@@ -172,7 +173,7 @@ lemma exists_theta_lift_heckePoly {E n : Type} [Field E] [CMType E] [WeilData E]
       exact_mod_cast w.q_bounds.2.2.2
     exact_mod_cast (Real.sqrt_pos.2 positive).ne'
   rw [e, eval_mul, eval_heckePoly, ← mul_div_cancel₀ x, scaleRoots_eval_mul, (K.isMonicOfDegree
-    Z).1, eval_heckePoly, ← mul_assoc, ← mul_pow,
+    Z).natDegree_eq, eval_heckePoly, ← mul_assoc, ← mul_pow,
     ((smul_left_inj Z).1 ((isSphericalWith_of_heckeSplit G.1 a).2 _ ▸ G.2 _ :)).trans (mul_comm ..),
     eval_prod, card_fin, pow_add, ← Fin.prod_const s, trivialHecke, mul_mul_mul_comm,
     Finset.prod_range, ← Finset.prod_mul_distrib] <;> congr! 3 <;> simp only [

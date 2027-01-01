@@ -75,7 +75,7 @@ def limSubgroup : AddSubgroup (∀ m, G.obj (op m)) where
 
 /-- The map `lim G → lim G'` induced by a map of towers. -/
 def limMap (α : G ⟶ G') : limSubgroup G →+ limSubgroup G' where
-  toFun x := ⟨fun m => α.app (op m) (x.1 m), x.2.map α⟩
+  toFun x := ⟨fun m => α.app (op m) (x.val m), x.property.map α⟩
   map_zero' := by
     ext m
     exact map_zero _
@@ -235,10 +235,10 @@ noncomputable def towerLim (Z : ℕᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w}) : C ⥤ A
     (limMap (Functor.whiskerLeft Z ((evaluation C AddCommGrpCat.{w}).map f)))
   map_id K := by
     ext x m
-    exact ConcreteCategory.congr_hom ((Z.obj (op m)).map_id K) (x.1 m)
+    exact ConcreteCategory.congr_hom ((Z.obj (op m)).map_id K) (x.val m)
   map_comp f g := by
     ext x m
-    exact ConcreteCategory.congr_hom ((Z.obj (op m)).map_comp f g) (x.1 m)
+    exact ConcreteCategory.congr_hom ((Z.obj (op m)).map_comp f g) (x.val m)
 
 /-- The projections `towerLim Z ⟶ Z_m`. -/
 noncomputable def towerLimπ (Z : ℕᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w}) :
@@ -252,10 +252,10 @@ noncomputable def towerLimπ (Z : ℕᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w}) :
         rfl }
   naturality m m' g := by
     ext K x
-    exact (x.2.t_apply (leOfHom g.unop)).symm
+    exact (x.property.t_apply (leOfHom g.unop)).symm
 
 lemma towerLimπ_app_app_apply (Z : ℕᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w}) (m : ℕ) (K : C)
-    (x : (towerLim Z).obj K) : ((towerLimπ Z).app (op m)).app K x = x.1 m :=
+    (x : (towerLim Z).obj K) : ((towerLimπ Z).app (op m)).app K x = x.val m :=
   rfl
 
 /-- Levelwise exactness of a sequence of towers in `C ⥤ AddCommGrpCat`, objectwise. -/
@@ -286,9 +286,9 @@ theorem isProConstant_of_levelwiseExactFive {A₁ A₂ Z A₃ A₄ : ℕᵒᵖ �
   obtain ⟨U₃, u₃, k₃, N₃, b₃⟩ := h₃.exists_bounds
   obtain ⟨U₄, u₄, k₄, N₄, b₄⟩ := h₄.exists_bounds
   set k := max (max k₂ (N₁ k₂)) k₃ with hk
-  have hzero : ∀ K (x : (towerLim Z).obj K), x.1 k = 0 → x = 0 := fun K x hx =>
+  have hzero : ∀ K (x : (towerLim Z).obj K), x.val k = 0 → x = 0 := fun K x hx =>
     Subtype.ext (funext fun n => (hE K).eq_zero_of_isCompatible (b₁ K) (b₂ K) (b₃ K)
-      (by omega) (by omega) (by omega) x.2 hx n)
+      (by omega) (by omega) (by omega) x.property hx n)
   have hmono : ∀ m, k ≤ m → Mono ((towerLimπ Z).app (op m)) := by
     intro m hm
     rw [NatTrans.mono_iff_mono_app]
@@ -296,7 +296,7 @@ theorem isProConstant_of_levelwiseExactFive {A₁ A₂ Z A₃ A₄ : ℕᵒᵖ �
     rw [AddCommGrpCat.mono_iff_injective, injective_iff_map_eq_zero]
     intro x hx
     refine hzero K x ?_
-    rw [← x.2.t_apply hm]
+    rw [← x.property.t_apply hm]
     exact (congrArg _ hx).trans (map_zero _)
   refine ⟨towerLim Z, towerLimπ Z, isProIso_iff.2 ⟨k, hmono k le_rfl, fun m hm => ?_⟩⟩
   have := hmono m hm

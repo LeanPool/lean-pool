@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp spin uncertainty for cubical Dirac packets
+  description: Sharp spin uncertainty bounds for the cubical Dirac readout. On a periodic cubic
+    C19 lattice of positive side length, the two spatially averaged spin weights along a unit axis
+    sum to the V3.7 action phase pairing for a nonzero preparation on the quadratic mass-19
+    positive-frequency shell. Both eight-corner embeddings preserve the normalized readings.
+    An exact covariance identity gives bounds for pairs of unit axes, and both rest polarizations
+    attain the minimum three-axis variance sum of one half.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81P15
+  - 81R05
+sources:
+- title: LeanPauliDerivation
+  id: https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/LeanPauliDerivation
+  id: https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713
+  relationship: adapts
+  note: Local source revision 4c0db710ca5829745667ab531051e2e2903c5713.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Pauli.optimal_factor
+  - declaration: C19Pauli.corner_action
+  - declaration: C19Pauli.action_gap
+  - declaration: C19Pauli.action_uncertainty
+  - declaration: C19Pauli.corner_sum
+  - declaration: C19Pauli.action_sharp
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: The action comparison uses periodic totals for nonzero preparations on the quadratic
+    mass-19 positive-frequency shell of the cubic C19 lattice. Directional results use unit axes.

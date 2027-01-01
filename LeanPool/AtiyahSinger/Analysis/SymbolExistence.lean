@@ -151,7 +151,7 @@ private theorem exists_symbol_extension_of_isCompact
           rw [hy]
           exact congrFun (iteratedFDeriv_zero (𝕜 := ℝ) (n := j)) ξ
         rw [symbolDerivative, (heq.iteratedFDeriv ℝ i).eq_of_nhds]
-        simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+        simp only [iteratedFDeriv_fun_zero, norm_zero]
         exact mul_nonneg (Finset.sum_nonneg (fun k _ ↦ mul_nonneg
           (mul_nonneg (Nat.cast_nonneg _) (hB k)) (hC (i - k))))
           (Real.rpow_nonneg (by positivity) _)
@@ -606,7 +606,7 @@ theorem exists_symbol_expansion (U : Set (EuclideanSpace ℝ (Fin n))) (hU : IsO
   let : LocallyCompactSpace U := hU.locallyCompactSpace
   let e : CompactExhaustion U := CompactExhaustion.choice U
   let K : ℕ → Set X := fun k ↦ Subtype.val '' e k
-  have hK (k : ℕ) : IsCompact (K k) := (e.isCompact k).image continuous_subtype_val
+  have hK (k : ℕ) : IsCompact (K k) := (e.isCompact k).image continuous_subtypeVal
   have hKU (k : ℕ) : K k ⊆ U := by
     rintro x ⟨y, _, rfl⟩
     exact y.property
@@ -694,7 +694,7 @@ theorem exists_symbol_expansion (U : Set (EuclideanSpace ℝ (Fin n))) (hU : IsO
         filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hξ] with η hη
         exact hbzero k y η hη.le
       simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply] using (heq.iteratedFDeriv ℝ j).eq_of_nhds
-    simp only [symbolDerivative, hfreq, iteratedFDeriv_fun_zero, Pi.zero_apply]
+    simp only [symbolDerivative, hfreq, iteratedFDeriv_fun_zero]
   have hsmall (k i j : ℕ) (hi : i ≤ k + 1) (hj : j ≤ k + 1)
       (x : X) (hx : x ∈ K (k + 1)) (ξ : X) :
       ‖symbolDerivative (b (k + 1)) i j x ξ‖ ≤

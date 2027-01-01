@@ -60,7 +60,7 @@ theorem ScheideLargeHeightFullTrunk {V E : Type*}
     · exact ⟨N.beta, h, Or.inr rfl⟩
   have hdef : DefectiveColors G phi (TreeSequenceVertexSet T) = ∅ := by
     by_contra hnon
-    have hmem := Finset.nonempty_iff_ne_empty.mpr hnon
+    have hmem := Finset.ne_empty_iff_nonempty.mp hnon
     rcases hmem with ⟨delta, hdelta⟩
     have hfree : ∀ v : V, v ∈ TreeSequenceVertexSet T →
         ∃ gamma, gamma ∈ MissingColors G phi v ∧

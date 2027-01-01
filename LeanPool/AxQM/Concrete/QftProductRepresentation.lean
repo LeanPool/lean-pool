@@ -134,7 +134,7 @@ so column `j` of the QFT is the tensor product `⨂ₗ (|0⟩ + qftWirePhase n j
 computational basis: on wire `l` the amplitude carries the single-qubit phase `qftWirePhase n j l`
 raised to the output bit `kₗ` (a factor of `1` when `kₗ = 0`, and the phase itself when `kₗ = 1`).
 The bit-power form follows from the kernel factorisation `qftMatrix_apply_prod` by pulling the bit
-`kₗ` out of the exponent (`Complex.exp_nat_mul`). -/
+`kₗ` out of the exponent (`Complex.exp_natCast_mul`). -/
 theorem qftMatrix_apply_eq_prod_wirePhase (n : ℕ) (j : Fin (2 ^ n)) (kbits : Fin n → Fin 2) :
     qftMatrix (2 ^ n) (finFunctionFinEquiv kbits) j
       = (Real.sqrt (2 ^ n : ℕ) : ℂ)⁻¹ * ∏ l : Fin n, qftWirePhase n j l ^ (kbits l : ℕ) := by
@@ -142,7 +142,7 @@ theorem qftMatrix_apply_eq_prod_wirePhase (n : ℕ) (j : Fin (2 ^ n)) (kbits : F
   congr 1
   apply Finset.prod_congr rfl
   intro l _
-  rw [qftWirePhase, ← Complex.exp_nat_mul]
+  rw [qftWirePhase, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

@@ -217,7 +217,7 @@ theorem quadraticHilbertMaximalTruncation_stoppingGoodPart_le_cotlar
         (fun y ↦ ‖stoppingGoodPart f y‖ₑ) x := by
   apply iSup_le
   intro r
-  exact enorm_quadraticHilbertTrunc_stoppingGoodPart_le_cotlar hf hfi r.2 x
+  exact enorm_quadraticHilbertTrunc_stoppingGoodPart_le_cotlar hf hfi r.property x
 
 
 end QuadraticCarleson.HilbertRepresentativeBridge

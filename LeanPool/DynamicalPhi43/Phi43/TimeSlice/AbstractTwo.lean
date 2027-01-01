@@ -63,6 +63,14 @@ private theorem le_of_forall_pos_mul_add {d A L : ℝ} (hL : 0 ≤ L)
       _ = ε' := div_mul_cancel₀ _ hpos.ne'
   linarith
 
+private theorem weighted_kernel_constants_nonneg {CGam CPi n CI CΓ : ℝ}
+    (hn : 0 ≤ n) (hCI : 0 ≤ CI) :
+    0 ≤ (max 1 CGam * max CPi 1 + n * CI) * max 1 CΓ := by
+  have h1 : 0 ≤ max 1 CGam := zero_le_one.trans (le_max_left _ _)
+  have h2 : 0 ≤ max CPi 1 := zero_le_one.trans (le_max_right _ _)
+  have h3 : 0 ≤ max 1 CΓ := zero_le_one.trans (le_max_left _ _)
+  positivity
+
 /-- **One-coefficient difference bound for `𝒦₁ (U₁³) − 𝒦₂ (U₂³)`** (near-`1` `Γ`-hypotheses). -/
 theorem exists_abs_kernel_cube_sub_apply_le (P : 𝒯.GradedProduct) {V W : Submodule ℝ (ι → ℝ)}
     {α γ₀ η₀ η' η'' ζ : ℝ} {N N' : ℕ} {h r : ParabolicSpace → ℝ} (hp : KernelPair h r N)
@@ -170,9 +178,7 @@ theorem exists_abs_kernel_cube_sub_apply_le (P : 𝒯.GradedProduct) {V W : Subm
     mem_blockSpan_of_forall fun i hi => by
       rw [Model.SlabSpace.val_blockProj]
       exact blockProj_apply_of_notMem hi _
-  have hq : 0 ≤ P.truncMulConst ^ 2 * (1 + CΓ) ^ 4 := by
-    have := P.truncMulConst_nonneg
-    positivity
+  have hq : 0 ≤ P.truncMulConst ^ 2 * (1 + CΓ) ^ 4 := by positivity
   have hR1 : (1 : ℝ) ≤ R₀ + 1 := by linarith
   have hcube : ∀ (M' : Model 𝒯 parabolicSemigroup) (u : M'.SlabSpace timeZeroDist V γ₀ η₀
       (timeSlab T)), M'.GammaNearOn γ₀ CΓ (timeSlab T) → M'.GammaNearOn (γ₀ + α) CΓ (timeSlab T) →
@@ -194,12 +200,7 @@ theorem exists_abs_kernel_cube_sub_apply_le (P : 𝒯.GradedProduct) {V W : Subm
     exact_mod_cast Nat.le_add_left _ _
   have hn0 : (0 : ℝ) ≤ Fintype.card (TwoModel.NonPoly Ppoly ⊕ ι) :=
     (Nat.cast_nonneg _)
-  have hKc : 0 ≤ (max 1 CGam * max CPi 1 +
-      Fintype.card (TwoModel.NonPoly Ppoly ⊕ ι) * CI) * max 1 CΓ := by
-    have h1 : 0 ≤ max 1 CGam := zero_le_one.trans (le_max_left _ _)
-    have h2 : 0 ≤ max CPi 1 := zero_le_one.trans (le_max_right _ _)
-    have h3 : 0 ≤ max 1 CΓ := zero_le_one.trans (le_max_left _ _)
-    positivity
+  have hKc := weighted_kernel_constants_nonneg (CGam := CGam) (CPi := CPi) (CΓ := CΓ) hn0 hCI0
   have hw : 0 ≤ singularWeight timeZeroDist x ^ (min ζ η'' + 2 - 𝒯.deg i) :=
     Real.rpow_nonneg (Layer.singularWeight_nonneg x) _
   have main : ∀ ε : ℝ, 0 < ε →

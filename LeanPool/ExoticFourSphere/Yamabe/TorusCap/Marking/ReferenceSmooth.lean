@@ -98,7 +98,7 @@ theorem gauge_component_iff
   obtain ⟨p, cp, hp⟩ := lift F sF
   have p0 : p 0 = v := inj (funext fun x => (hp 0 x).trans (h0 x))
   have p1 : p 1 = 1 := inj (funext fun x => (hp 1 x).trans ((h1 x).trans (one x).symm))
-  exact ⟨⟨⟨_, cp.comp continuous_subtype_val⟩, p0, p1⟩⟩
+  exact ⟨⟨⟨_, cp.comp continuous_subtypeVal⟩, p0, p1⟩⟩
 
 /-- Same, for spin gauge group-valued gauges. -/
 theorem comb_component_iff

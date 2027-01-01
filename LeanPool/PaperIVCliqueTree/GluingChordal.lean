@@ -27,8 +27,8 @@ theorem IsChordal.induce_finset_subset {A S : Finset V}
     (hA : (G.induce (↑A : Set V)).IsChordal) (hSA : S ⊆ A) :
     (G.induce (↑S : Set V)).IsChordal := by
   let f : (↑S : Set V) ↪ (↑A : Set V) :=
-    ⟨fun x => ⟨x.1, hSA x.2⟩, fun x y h =>
-      Subtype.ext (congrArg (fun z : (↑A : Set V) => z.1) h)⟩
+    ⟨fun x => ⟨x.val, hSA x.property⟩, fun x y h =>
+      Subtype.ext (congrArg (fun z : (↑A : Set V) => z.val) h)⟩
   exact hA.comap f
 
 /-- A nonempty chordal induced vertex set contains a relative simplicial vertex. -/
@@ -37,7 +37,7 @@ theorem IsChordal.exists_relative_simplicial {S : Finset V}
     ∃ z ∈ S, ∀ a ∈ S, ∀ b ∈ S, G.Adj z a → G.Adj z b → a ≠ b → G.Adj a b := by
   let : Nonempty (↑S : Set V) := ⟨⟨hSne.choose, hSne.choose_spec⟩⟩
   obtain ⟨z, hz⟩ := hS.exists_isSimplicial
-  refine ⟨z.1, z.2, ?_⟩
+  refine ⟨z.val, z.property, ?_⟩
   intro a ha b hb hza hzb hab
   have ha' : (⟨a, ha⟩ : (↑S : Set V)) ∈ (G.induce (↑S : Set V)).neighborSet z := hza
   have hb' : (⟨b, hb⟩ : (↑S : Set V)) ∈ (G.induce (↑S : Set V)).neighborSet z := hzb
@@ -61,17 +61,17 @@ theorem exists_relative_simplicial
   · obtain ⟨u, huS, huB⟩ := Finset.not_subset.mp hSB
     have huA := (h.mem_left_or_right u).resolve_right huB
     have hSA := hA.induce_finset_subset (Finset.inter_subset_right (s₁ := S) (s₂ := A))
-    have hclique : (G.induce (↑(S ∩ A) : Set V)).IsClique {v | v.1 ∈ B} := by
+    have hclique : (G.induce (↑(S ∩ A) : Set V)).IsClique {v | v.val ∈ B} := by
       intro x hx y hy hxy
       exact h.overlap_isClique
-        (Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp x.2).2, hx⟩)
-        (Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp y.2).2, hy⟩)
+        (Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp x.property).2, hx⟩)
+        (Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp y.property).2, hy⟩)
         (fun heq => hxy (Subtype.ext heq))
     obtain ⟨z, hzB, hz⟩ := hSA.exists_isSimplicial_not_mem_clique hclique
       ⟨⟨u, Finset.mem_inter.mpr ⟨huS, huA⟩⟩, huB⟩
-    have hzS := (Finset.mem_inter.mp z.2).1
-    have hzA := (Finset.mem_inter.mp z.2).2
-    refine ⟨z.1, hzS, ?_⟩
+    have hzS := (Finset.mem_inter.mp z.property).1
+    have hzA := (Finset.mem_inter.mp z.property).2
+    refine ⟨z.val, hzS, ?_⟩
     intro a ha b hb hza hzb hab
     have haSA := Finset.mem_inter.mpr ⟨ha, h.neighbor_mem_left hzA hzB hza⟩
     have hbSA := Finset.mem_inter.mpr ⟨hb, h.neighbor_mem_left hzA hzB hzb⟩

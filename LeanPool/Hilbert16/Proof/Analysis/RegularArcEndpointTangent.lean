@@ -76,7 +76,7 @@ theorem regular_arc_endpoint_tangent
   have hpcont : Tendsto p l (𝓝 (⟨a, haI⟩ : Icc (0 : ℝ) 1)) :=
     (hg.domRestrict.isClosedEmbedding hgi.injective).tendsto_nhds_iff.mpr hgp
   have hplim : Tendsto (fun r ↦ (p r : ℝ)) l (𝓝 a) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hpcont
+    continuous_subtypeVal.continuousAt.tendsto.comp hpcont
   have hnorm {c : ℝ → E} {z : E} (hc : HasDerivAt c z a) (hz : z ≠ 0)
       {u : ℝ → ℝ} (hu : Tendsto u l (𝓝 a))
       (hui : ∀ᶠ r in l, u r ∈ Ioo (0 : ℝ) 1) :

@@ -176,9 +176,9 @@ lemma ext {s t : stdSimplex S X} (h : (s : X → S) = t) : s = t := by
   ext : 1
   assumption
 
-@[simp] lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := s.2.1 x
+@[simp] lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := And.left s.property x
 
-@[simp] lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := s.2.2
+@[simp] lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := And.right s.property
 
 @[simp] lemma add_eq_one (s : stdSimplex S (Fin 2)) : s 0 + s 1 = 1 := by
   simpa only [Fin.sum_univ_two] using sum_eq_one s
@@ -391,7 +391,7 @@ def edges (faces : Finset (Finset Vertex)) : Finset (Finset Vertex) :=
 
 /-- Two listed triangles are dual-adjacent when they share a two-vertex face. -/
 def FaceAdjacent (faces : Finset (Finset Vertex)) (f g : Face faces) : Prop :=
-  ∃ e : Finset Vertex, e.card = 2 ∧ e ⊆ f.1 ∧ e ⊆ g.1
+  ∃ e : Finset Vertex, e.card = 2 ∧ e ⊆ f.val ∧ e ⊆ g.val
 
 /-- Two listed triangles are adjacent at `v` when they share a two-vertex face containing `v`.
 
@@ -399,11 +399,11 @@ Unlike `FaceAdjacent`, this relation remembers the vertex star in which the adja
 occurs. -/
 def FaceAdjacentAtVertex (faces : Finset (Finset Vertex)) (v : Vertex)
     (f g : Face faces) : Prop :=
-  ∃ e : Finset Vertex, e.card = 2 ∧ v ∈ e ∧ e ⊆ f.1 ∧ e ⊆ g.1
+  ∃ e : Finset Vertex, e.card = 2 ∧ v ∈ e ∧ e ⊆ f.val ∧ e ⊆ g.val
 
 /-- Two listed triangles meet when their vertex sets have a common vertex. -/
 def FaceIntersects (faces : Finset (Finset Vertex)) (f g : Face faces) : Prop :=
-  (f.1 ∩ g.1).Nonempty
+  (f.val ∩ g.val).Nonempty
 
 omit [DecidableEq Vertex] in
 theorem faceAdjacent_symm {faces : Finset (Finset Vertex)} {f g : Face faces}
@@ -433,7 +433,7 @@ omit [DecidableEq Vertex] in
 /-- The left endpoint of a fixed-vertex adjacency step contains the fixed vertex. -/
 theorem mem_left_of_faceAdjacentAtVertex
     {faces : Finset (Finset Vertex)} {v : Vertex} {f g : Face faces}
-    (h : FaceAdjacentAtVertex faces v f g) : v ∈ f.1 := by
+    (h : FaceAdjacentAtVertex faces v f g) : v ∈ f.val := by
   rcases h with ⟨e, _hecard, hve, hef, _heg⟩
   exact hef hve
 
@@ -441,7 +441,7 @@ omit [DecidableEq Vertex] in
 /-- The right endpoint of a fixed-vertex adjacency step contains the fixed vertex. -/
 theorem mem_right_of_faceAdjacentAtVertex
     {faces : Finset (Finset Vertex)} {v : Vertex} {f g : Face faces}
-    (h : FaceAdjacentAtVertex faces v f g) : v ∈ g.1 := by
+    (h : FaceAdjacentAtVertex faces v f g) : v ∈ g.val := by
   rcases h with ⟨e, _hecard, hve, _hef, heg⟩
   exact heg hve
 
@@ -449,9 +449,9 @@ theorem mem_right_of_faceAdjacentAtVertex
 theorem card_inter_le_one_of_not_faceAdjacent
     {faces : Finset (Finset Vertex)} {f g : Face faces}
     (h : ¬ FaceAdjacent faces f g) :
-    (f.1 ∩ g.1).card ≤ 1 := by
+    (f.val ∩ g.val).card ≤ 1 := by
   by_contra hcard
-  have htwo : 2 ≤ (f.1 ∩ g.1).card := by omega
+  have htwo : 2 ≤ (f.val ∩ g.val).card := by omega
   obtain ⟨e, heSub, heCard⟩ := Finset.exists_subset_card_eq htwo
   apply h
   exact ⟨e, heCard, heSub.trans Finset.inter_subset_left,
@@ -489,9 +489,9 @@ omit [DecidableEq Vertex] in
 contains `v`. -/
 theorem mem_of_reflTransGen_faceAdjacentAtVertex
     {faces : Finset (Finset Vertex)} {v : Vertex} {f g : Face faces}
-    (hvf : v ∈ f.1)
+    (hvf : v ∈ f.val)
     (h : Relation.ReflTransGen (FaceAdjacentAtVertex faces v) f g) :
-    v ∈ g.1 := by
+    v ∈ g.val := by
   induction h with
   | refl => exact hvf
   | tail _h hstep _ih => exact mem_right_of_faceAdjacentAtVertex hstep
@@ -506,13 +506,13 @@ For a triangulated surface this is the local connectedness assertion carried by 
 vertex. This compatibility predicate does not require its intermediate faces to remain incident
 to that vertex; use `IsStrongVertexStarConnected` when that fixed-star invariant is needed. -/
 def IsVertexStarConnected (faces : Finset (Finset Vertex)) : Prop :=
-  ∀ (v : Vertex) (f g : Face faces), v ∈ f.1 → v ∈ g.1 →
+  ∀ (v : Vertex) (f g : Face faces), v ∈ f.val → v ∈ g.val →
     Relation.ReflTransGen (FaceAdjacent faces) f g
 
 /-- Every pair of triangles incident to one vertex can be joined by a chain whose every adjacency
 step shares an edge containing that same vertex. -/
 def IsStrongVertexStarConnected (faces : Finset (Finset Vertex)) : Prop :=
-  ∀ (v : Vertex) (f g : Face faces), v ∈ f.1 → v ∈ g.1 →
+  ∀ (v : Vertex) (f g : Face faces), v ∈ f.val → v ∈ g.val →
     Relation.ReflTransGen (FaceAdjacentAtVertex faces v) f g
 
 omit [DecidableEq Vertex] in
@@ -532,36 +532,36 @@ variable [Fintype Vertex]
 /-- Geometric simplexes intersect exactly when their combinatorial faces share a vertex. -/
 theorem geometricFace_inter_nonempty_iff
     {faces : Finset (Finset Vertex)} (f g : Face faces) :
-    (GeometricFace Vertex f.1 ∩ GeometricFace Vertex g.1).Nonempty ↔
+    (GeometricFace Vertex f.val ∩ GeometricFace Vertex g.val).Nonempty ↔
       FaceIntersects faces f g := by
   rw [GeometricFace.inter]
-  simpa [FaceIntersects] using GeometricFace.nonempty_iff (f.1 ∩ g.1)
+  simpa [FaceIntersects] using GeometricFace.nonempty_iff (f.val ∩ g.val)
 
 /-- Connectedness of a finite geometric realization connects all maximal faces through
 nonempty intersections. -/
 theorem isFaceIntersectionConnected_of_isPreconnected
     {faces : Finset (Finset Vertex)}
-    (hface : ∀ f : Face faces, f.1.Nonempty)
+    (hface : ∀ f : Face faces, f.val.Nonempty)
     (hpre : IsPreconnected (GeometricRealization Vertex faces)) :
     ∀ f g : Face faces,
       Relation.ReflTransGen (FaceIntersects faces) f g := by
   have hunion :
       GeometricRealization Vertex faces =
-        ⋃ f : Face faces, GeometricFace Vertex f.1 := by
+        ⋃ f : Face faces, GeometricFace Vertex f.val := by
     ext x
     simp [GeometricRealization, GeometricFace]
   have hpre' :
-      IsPreconnected (⋃ f : Face faces, GeometricFace Vertex f.1) := by
+      IsPreconnected (⋃ f : Face faces, GeometricFace Vertex f.val) := by
     rw [← hunion]
     exact hpre
   intro f g
   have hchain := hpre'.transGen_of_finite_iUnion
-    (fun f : Face faces ↦ GeometricFace.isClosed f.1) f g
-    ((GeometricFace.nonempty_iff f.1).2 (hface f))
-    ((GeometricFace.nonempty_iff g.1).2 (hface g))
+    (fun f : Face faces ↦ GeometricFace.isClosed f.val) f g
+    ((GeometricFace.nonempty_iff f.val).2 (hface f))
+    ((GeometricFace.nonempty_iff g.val).2 (hface g))
   exact (Relation.ReflTransGen.mono
     (r := fun a b : Face faces ↦
-      (GeometricFace Vertex a.1 ∩ GeometricFace Vertex b.1).Nonempty)
+      (GeometricFace Vertex a.val ∩ GeometricFace Vertex b.val).Nonempty)
     (p := FaceIntersects faces)
     (fun a b h ↦ (geometricFace_inter_nonempty_iff a b).mp h))
     f g hchain.to_reflTransGen
@@ -586,12 +586,12 @@ theorem IsVertexStarConnected.isDualConnected
 /-- Regard a face of a subfamily as a face of a larger family. -/
 def faceOfSubset {faces faces' : Finset (Finset Vertex)} (h : faces ⊆ faces') :
     Face faces → Face faces' :=
-  fun f => ⟨f.1, h f.2⟩
+  fun f => ⟨f.val, h f.property⟩
 
 omit [DecidableEq Vertex] in
 @[simp]
 theorem faceOfSubset_val {faces faces' : Finset (Finset Vertex)} (h : faces ⊆ faces')
-    (f : Face faces) : (faceOfSubset h f).1 = f.1 :=
+    (f : Face faces) : (faceOfSubset h f).val = f.val :=
   rfl
 
 omit [DecidableEq Vertex] in
@@ -620,31 +620,31 @@ theorem isDualConnected_union {left right : Finset (Finset Vertex)}
       (faceOfSubset Finset.subset_union_right fright)) :
     IsDualConnected (left ∪ right) := by
   intro f g
-  rcases Finset.mem_union.mp f.2 with hf | hf <;>
-    rcases Finset.mem_union.mp g.2 with hg | hg
-  · let f' : Face left := ⟨f.1, hf⟩
-    let g' : Face left := ⟨g.1, hg⟩
+  rcases Finset.mem_union.mp f.property with hf | hf <;>
+    rcases Finset.mem_union.mp g.property with hg | hg
+  · let f' : Face left := ⟨f.val, hf⟩
+    let g' : Face left := ⟨g.val, hg⟩
     have hpath := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_left (hleft f' g')
     simpa [f', g', faceOfSubset] using hpath
-  · let f' : Face left := ⟨f.1, hf⟩
-    let g' : Face right := ⟨g.1, hg⟩
+  · let f' : Face left := ⟨f.val, hf⟩
+    let g' : Face right := ⟨g.val, hg⟩
     have hfirst := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_left (hleft f' fleft)
     have hlast := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_right (hright fright g')
     have hpath := (hfirst.tail hcross).trans hlast
     simpa [f', g', faceOfSubset] using hpath
-  · let f' : Face right := ⟨f.1, hf⟩
-    let g' : Face left := ⟨g.1, hg⟩
+  · let f' : Face right := ⟨f.val, hf⟩
+    let g' : Face left := ⟨g.val, hg⟩
     have hfirst := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_right (hright f' fright)
     have hlast := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_left (hleft fleft g')
     have hpath := (hfirst.tail (faceAdjacent_symm hcross)).trans hlast
     simpa [f', g', faceOfSubset] using hpath
-  · let f' : Face right := ⟨f.1, hf⟩
-    let g' : Face right := ⟨g.1, hg⟩
+  · let f' : Face right := ⟨f.val, hf⟩
+    let g' : Face right := ⟨g.val, hg⟩
     have hpath := reflTransGen_faceAdjacent_faceOfSubset (faces' := left ∪ right)
       Finset.subset_union_right (hright f' g')
     simpa [f', g', faceOfSubset] using hpath
@@ -672,7 +672,7 @@ theorem isDualConnected_singleton (face : Finset Vertex) :
   intro f g
   have hfg : f = g := by
     apply Subtype.ext
-    exact (Finset.mem_singleton.mp f.2).trans (Finset.mem_singleton.mp g.2).symm
+    exact (Finset.mem_singleton.mp f.property).trans (Finset.mem_singleton.mp g.property).symm
   subst g
   exact Relation.ReflTransGen.refl
 
@@ -778,7 +778,7 @@ theorem t2Space : T2Space S :=
 /-- A triangulation of a nonempty space has at least one two-dimensional face. -/
 theorem faces_nonempty [Nonempty S] : T.faces.Nonempty := by
   let s : S := Classical.choice inferInstance
-  rcases (T.homeo.symm s).2.2 with ⟨t, ht, _⟩
+  rcases (T.homeo.symm s).property.2 with ⟨t, ht, _⟩
   exact ⟨t, ht⟩
 
 /-- On a connected realization, local edge-connectedness of every vertex star is enough to
@@ -791,12 +791,12 @@ theorem faces_isDualConnected_of_isVertexStarConnected [ConnectedSpace S]
   have hpre : IsPreconnected (GeometricRealization T.Vertex T.faces) := by
     simpa only [Subtype.range_val] using
       (isPreconnected_range
-        (continuous_subtype_val :
+        (continuous_induced_dom :
           Continuous (fun x : T.realization ↦ (x : T.Vertex → ℝ))))
   apply hstar.isDualConnected
   apply TriangleFamily.isFaceIntersectionConnected_of_isPreconnected _ hpre
   intro f
-  rw [← Finset.card_pos, T.faces_card f.1 f.2]
+  rw [← Finset.card_pos, T.faces_card f.val f.property]
   decide
 
 /-- On a connected realization, strong fixed-star connectivity also implies global dual
@@ -834,11 +834,11 @@ abbrev Edge : Type :=
 abbrev Triangle : Type :=
   {t : Finset T.Vertex // t ∈ T.faces}
 
-theorem edge_card (e : T.Edge) : e.1.card = 2 :=
-  T.card_of_mem_edges e.2
+theorem edge_card (e : T.Edge) : e.val.card = 2 :=
+  T.card_of_mem_edges e.property
 
-theorem triangle_card (t : T.Triangle) : t.1.card = 3 :=
-  T.faces_card t.1 t.2
+theorem triangle_card (t : T.Triangle) : t.val.card = 3 :=
+  T.faces_card t.val t.property
 
 /-- The chosen first endpoint of an edge. -/
 noncomputable def edgeSource (e : T.Edge) : T.Vertex :=
@@ -851,20 +851,20 @@ noncomputable def edgeTarget (e : T.Edge) : T.Vertex :=
 theorem edgeSource_ne_edgeTarget (e : T.Edge) : T.edgeSource e ≠ T.edgeTarget e :=
   (Finset.card_eq_two.mp (T.edge_card e)).choose_spec.choose_spec.1
 
-theorem edge_eq_pair (e : T.Edge) : e.1 = {T.edgeSource e, T.edgeTarget e} :=
+theorem edge_eq_pair (e : T.Edge) : e.val = {T.edgeSource e, T.edgeTarget e} :=
   (Finset.card_eq_two.mp (T.edge_card e)).choose_spec.choose_spec.2
 
-theorem edgeSource_mem (e : T.Edge) : T.edgeSource e ∈ e.1 := by
+theorem edgeSource_mem (e : T.Edge) : T.edgeSource e ∈ e.val := by
   rw [T.edge_eq_pair e]
   simp
 
-theorem edgeTarget_mem (e : T.Edge) : T.edgeTarget e ∈ e.1 := by
+theorem edgeTarget_mem (e : T.Edge) : T.edgeTarget e ∈ e.val := by
   rw [T.edge_eq_pair e]
   simp
 
 /-- An edge is a boundary edge when it lies in exactly one face. -/
 def IsBoundaryEdge (e : T.Edge) : Prop :=
-  (T.faces.filter fun t => e.1 ⊆ t).card = 1
+  (T.faces.filter fun t => e.val ⊆ t).card = 1
 
 end GeometricTriangulation
 

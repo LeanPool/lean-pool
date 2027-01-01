@@ -49,7 +49,7 @@ theorem one_le (hp : RationalPolynomialHeightLE p H) : 1 ≤ H :=
 
 theorem zero (hH : 1 ≤ H) : RationalPolynomialHeightLE (0 : MvPolynomial σ ℚ) H := by
   intro m
-  simpa only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+  simpa only [AddMonoidAlgebra.coeff_zero, zero_apply] using rationalHeightLE_zero hH
 
 theorem C {q : ℚ} (hq : RationalHeightLE q H) :
     RationalPolynomialHeightLE (MvPolynomial.C q : MvPolynomial σ ℚ) H := by

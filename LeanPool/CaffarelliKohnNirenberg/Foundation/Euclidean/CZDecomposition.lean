@@ -356,72 +356,72 @@ private theorem dyadicMaximal_volume_sum_le
     (D : Set DyadicIndex)
     (hDdisjoint : D.Pairwise (Function.onFun Disjoint dyadicCubeSet))
     (hDhigh : ∀ Q ∈ D, dyadicHigh F height Q) :
-    (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.1)) ≤
+    (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.val)) ≤
       dyadicL1Norm F / ENNReal.ofReal height := by
   have hheight0 : ENNReal.ofReal height ≠ 0 :=
     (ENNReal.ofReal_pos.mpr hheight).ne'
   have hheighttop : ENNReal.ofReal height ≠ ∞ := ENNReal.ofReal_ne_top
   have hcondition (Q : {Q // Q ∈ D}) :
-      ENNReal.ofReal height * volume (dyadicCubeSet Q.1) ≤
-        ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x| := by
-    have hI : IntegrableOn (fun x => |F x|) (dyadicCubeSet Q.1) volume :=
+      ENNReal.ofReal height * volume (dyadicCubeSet Q.val) ≤
+        ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x| := by
+    have hI : IntegrableOn (fun x => |F x|) (dyadicCubeSet Q.val) volume :=
       hF.norm.integrableOn
-    have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.1)]
+    have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.val)]
         (fun x => |F x|) := ae_of_all _ (fun x => abs_nonneg _)
-    have hnonnegavg : 0 ≤ dyadicAbsAverage F Q.1 := by
+    have hnonnegavg : 0 ≤ dyadicAbsAverage F Q.val := by
       exact average_nonneg_of_ae hnonneg
     have havg := ofReal_setAverage hI hnonneg
     have hlt : ENNReal.ofReal height ≤
-        ENNReal.ofReal (dyadicAbsAverage F Q.1) := by
-      exact (ENNReal.ofReal_le_ofReal_iff hnonnegavg).2 (hDhigh Q.1 Q.2).le
+        ENNReal.ofReal (dyadicAbsAverage F Q.val) := by
+      exact (ENNReal.ofReal_le_ofReal_iff hnonnegavg).2 (hDhigh Q.val Q.property).le
     change ENNReal.ofReal height ≤
-      ENNReal.ofReal (⨍ x in dyadicCubeSet Q.1, |F x|) at hlt
+      ENNReal.ofReal (⨍ x in dyadicCubeSet Q.val, |F x|) at hlt
     rw [havg] at hlt
-    have hvol0 : volume (dyadicCubeSet Q.1) ≠ 0 := by
-      change volume (dyadicCube Q.1.scale Q.1.corner) ≠ 0
+    have hvol0 : volume (dyadicCubeSet Q.val) ≠ 0 := by
+      change volume (dyadicCube Q.val.scale Q.val.corner) ≠ 0
       rw [volume_dyadicCube_eq_pow]
       positivity
-    have hvoltop : volume (dyadicCubeSet Q.1) ≠ ∞ := by
-      change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+    have hvoltop : volume (dyadicCubeSet Q.val) ≠ ∞ := by
+      change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
       rw [volume_dyadicCube_eq_pow]
       exact ENNReal.ofReal_ne_top
     exact (ENNReal.le_div_iff_mul_le (Or.inl hvol0) (Or.inl hvoltop)).mp hlt
   have hsum_integral :
       (∑' Q : {Q // Q ∈ D},
-        ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) ≤
+        ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) ≤
         dyadicL1Norm F := by
     calc
       (∑' Q : {Q // Q ∈ D},
-          ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) =
-          ∫⁻ x in ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.1,
+          ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) =
+          ∫⁻ x in ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.val,
             ENNReal.ofReal |F x| := by
         symm
         apply lintegral_iUnion
         · intro Q
-          exact dyadicCube_measurable Q.1.scale Q.1.corner
+          exact dyadicCube_measurable Q.val.scale Q.val.corner
         · intro Q R hQR
-          exact hDdisjoint Q.2 R.2 (Subtype.coe_ne_coe.mpr hQR)
+          exact hDdisjoint Q.property R.property (Subtype.coe_ne_coe.mpr hQR)
       _ ≤ dyadicL1Norm F := by
         dsimp [dyadicL1Norm]
         gcongr
         exact MeasureTheory.Measure.restrict_le_self
   apply (ENNReal.le_div_iff_mul_le (Or.inl hheight0) (Or.inl hheighttop)).2
   calc
-    (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.1)) *
+    (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.val)) *
         ENNReal.ofReal height =
       ∑' Q : {Q // Q ∈ D},
-        ENNReal.ofReal height * volume (dyadicCubeSet Q.1) := by
+        ENNReal.ofReal height * volume (dyadicCubeSet Q.val) := by
           calc
-            (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.1)) *
+            (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.val)) *
                 ENNReal.ofReal height =
               ENNReal.ofReal height *
-                (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.1)) := by
+                (∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.val)) := by
                   ac_rfl
             _ = ∑' Q : {Q // Q ∈ D},
-                ENNReal.ofReal height * volume (dyadicCubeSet Q.1) := by
+                ENNReal.ofReal height * volume (dyadicCubeSet Q.val) := by
                   rw [ENNReal.tsum_mul_left]
     _ ≤ ∑' Q : {Q // Q ∈ D},
-        ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x| :=
+        ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x| :=
       tsum_le_tsum (fun Q => hcondition Q)
     _ ≤ dyadicL1Norm F := hsum_integral
 
@@ -641,7 +641,7 @@ theorem dyadicMaximalCubes_spec
       (∀ Q ∈ D, height < dyadicAbsAverage F Q) ∧
       (∀ Q ∈ D, dyadicAbsAverage F Q ≤ 8 * height) ∧
       (∀ Q ∈ D, dyadicAbsAverage F (dyadicParent Q) ≤ height) ∧
-      ((∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.1)) ≤
+      ((∑' Q : {Q // Q ∈ D}, volume (dyadicCubeSet Q.val)) ≤
         dyadicL1Norm F / ENNReal.ofReal height) ∧
       (∀ᵐ x ∂volume,
         x ∉ ⋃ Q ∈ D, dyadicCubeSet Q → |F x| ≤ height) ∧
@@ -687,7 +687,7 @@ structure CZDecomposition (F : Vec3 → ℝ) (height : ℝ) where
   cube_average_le : ∀ Q ∈ cubes, dyadicAbsAverage F Q ≤ 8 * height
   parent_average_le : ∀ Q ∈ cubes, dyadicAbsAverage F (dyadicParent Q) ≤ height
   cube_volume_sum_le :
-    (∑' Q : {Q // Q ∈ cubes}, volume (dyadicCubeSet Q.1)) ≤
+    (∑' Q : {Q // Q ∈ cubes}, volume (dyadicCubeSet Q.val)) ≤
       dyadicL1Norm F / ENNReal.ofReal height
   off_cubes_le_ae : ∀ᵐ x ∂volume,
     x ∉ ⋃ Q ∈ cubes, dyadicCubeSet Q → |F x| ≤ height
@@ -699,7 +699,7 @@ structure CZDecomposition (F : Vec3 → ℝ) (height : ℝ) where
     ∫ x in dyadicCubeSet Q, dyadicBadPart F Q x = 0
   bad_part_l1_sum_le :
     (∑' Q : {Q // Q ∈ cubes},
-      ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |dyadicBadPart F Q.1 x|) ≤
+      ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |dyadicBadPart F Q.val x|) ≤
         2 * dyadicL1Norm F
 
 theorem dyadicGoodPart_eq_of_not_mem {F : Vec3 → ℝ} {D : Set DyadicIndex}

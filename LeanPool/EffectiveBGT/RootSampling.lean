@@ -44,7 +44,7 @@ theorem sample_mgf (f : J → ℝ) (n : ℕ) (mean : (uniform J).avg f = 0)
     simpa using pow_le_pow_left₀ (abs_nonneg _) (bd x) 2
   have m := Law.exp_bound f tp sm mean.le sq
   simp only [mul_zero, zero_add, mul_one] at m
-  simp only [mul_sum, exp_sum, exp_nat_mul]
+  simp only [mul_sum, exp_sum, exp_natCast_mul]
   rw [iid_product (fun x => exp (θ * f x))]
   exact pow_le_pow_left₀ ((uniform J).ge fun _ _ => (exp_pos _).le) m _
 

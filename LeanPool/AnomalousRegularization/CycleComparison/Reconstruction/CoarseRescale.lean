@@ -625,9 +625,9 @@ def quietSourceTerm (edge : ConstituentEdges D h) (η s : ℝ) (A : Vec 2 → �
 /-- `quietSourceTerm` at an order `2 ≤ d ≤ D`. -/
 theorem quietSourceTerm_coe (edge : ConstituentEdges D h) (η s : ℝ) (A : Vec 2 → ∀ i, h i)
     (d : Finset.Icc 2 D) (X z : Vec 2) :
-    quietSourceTerm edge η s A d.1 X z =
+    quietSourceTerm edge η s A d.val X z =
       Real.sqrt η • ∑ q : Fin 2, slowPartial q (slowSourceFluxOrder edge η s A d q) X z :=
-  dite_eq_left d.2
+  dite_eq_left d.property
 
 /-- `quietSourceTerm` vanishes outside the orders `2 ≤ n ≤ D`. -/
 theorem quietSourceTerm_of_notMem (edge : ConstituentEdges D h) (η s : ℝ)
@@ -665,7 +665,7 @@ theorem sourceOp_quiet_eq_poly (edge : ConstituentEdges D h) (η s : ℝ)
   have hF0 : ∀ (d : Finset.Icc 2 D) (q : Fin 2),
       fastPartial q (slowSourceFluxOrder edge η s A d q) X z = 0 := fun d q =>
     (slowSourceFluxOrder_fastIndep edge η s hquiet A d q).fastPartial q X z
-  have hcoe : ∑ d : Finset.Icc 2 D, ε ^ d.1 • quietSourceTerm edge η s A d.1 X z =
+  have hcoe : ∑ d : Finset.Icc 2 D, ε ^ d.val • quietSourceTerm edge η s A d.val X z =
       ∑ n ∈ Finset.Icc 2 D, ε ^ n • quietSourceTerm edge η s A n X z :=
     Finset.sum_coe_sort (Finset.Icc 2 D) (fun n => ε ^ n • quietSourceTerm edge η s A n X z)
   rw [sourceOp_independent_expand edge η ε s A hA hfast hslow X z,
@@ -887,7 +887,7 @@ theorem quiet_mean_one (F : ChartedFamily ι h D Pc Ctx) (ν e E : ℝ) (actual 
     {a : Vec 2 → ∀ i, h i} (ha : ContDiff ℝ (⊤ : ℕ∞) a) (v : ι)
     (hflux : ∀ x' (a₀ : Fin 2), ∑ i' : ι, ∑ d : admissibleOrders K D v i',
         edgeCoefficient F ν e E actual K v i' d t x'
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => a y i') x') a₀ =
       ∑ i₀ : Fin 2, chartInvJacobian ψ x' a₀ i₀ •
         labelEdgeFlux F ν e E p₀ (actual p₀) t (fun y => a (χ y)) v (ψ x') i₀)
@@ -896,7 +896,7 @@ theorem quiet_mean_one (F : ChartedFamily ι h D Pc Ctx) (ν e E : ℝ) (actual 
         liftMean Q Cc (fun _ => fun X => a (χ (ρs • X))) 1 n (c⁻¹ * t) (ρs⁻¹ • ψ x)) v =
       -∑ a₀ : Fin 2, fderiv ℝ (fun x' => ∑ i' : ι, ∑ d : admissibleOrders K D v i',
         edgeCoefficient F ν e E actual K v i' d t x'
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => a y i') x') a₀) x (basisVec a₀) := by
   have hsI : c⁻¹ * t ∈ Set.Icc t₀ t₁ := hS ht
   have hA : ContDiff ℝ (⊤ : ℕ∞) (fun X : Vec 2 => a (χ (ρs • X))) :=
@@ -987,7 +987,7 @@ theorem pulseMeanField_quiet_one (F : ChartedFamily ι h D Pc Ctx) (ν e E : ℝ
     (hd : ∀ y, (jacMatrix (chart t) y).det = 1) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t)) (v : ι)
     (hflux : ∀ x' (a₀ : Fin 2), ∑ i' : ι, ∑ d : admissibleOrders K D v i',
         edgeCoefficient F ν e E actual K v i' d t x'
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => a t y i') x') a₀ =
       ∑ i₀ : Fin 2, chartInvJacobian (label t) x' a₀ i₀ •
         labelEdgeFlux F ν e E p₀ (actual p₀) t (fun y => a t (chart t y)) v (label t x') i₀)
@@ -995,7 +995,7 @@ theorem pulseMeanField_quiet_one (F : ChartedFamily ι h D Pc Ctx) (ν e E : ℝ
     pulseMeanField c ρ εc N 1 Q Cc chart label a t x v =
       -∑ a₀ : Fin 2, fderiv ℝ (fun x' => ∑ i' : ι, ∑ d : admissibleOrders K D v i',
         edgeCoefficient F ν e E actual K v i' d t x'
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => a t y i') x') a₀) x (basisVec a₀) := by
   rw [pulseMeanField_eq_frame c ρ εc N 1 Q Cc chart label a hc x]
   exact quiet_mean_one P F ν e E actual K p₀ hQe hc he hν hρ hscale hlam hsc hDsZ hseq hH hS hq
@@ -1024,9 +1024,9 @@ theorem IsCoarseSetting.rescale {ι : Type*} [Fintype ι] [DecidableEq ι] {h : 
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (hcs : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)

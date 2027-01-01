@@ -96,10 +96,10 @@ end FiniteLpExponent
 @[expose]
 noncomputable def fractionalOrderHalf
     (s : FractionalOrder) : FractionalOrder :=
-  ⟨s.1 / 2, by constructor <;> nlinarith [s.2.1, s.2.2]⟩
+  ⟨s.val / 2, by constructor <;> nlinarith [s.property.1, s.property.2]⟩
 
 @[simp] theorem fractionalOrderHalf_value (s : FractionalOrder) :
-    (fractionalOrderHalf s).1 = s.1 / 2 := rfl
+    (fractionalOrderHalf s).val = s.val / 2 := rfl
 
 /-- A vector field with finite Euclidean `Lᵖ` seminorm for normalized cube measure. -/
 structure CubeEuclideanLpField {d : ℕ} (Q : TriadicCube d)

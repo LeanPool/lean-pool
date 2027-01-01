@@ -29,7 +29,7 @@ open CurvatureVariance
     (A δ : ℝ) (ω : Config 1) : Prop :=
   (∀ u ∈ stripCompareBox x r, ∀ v ∈ stripCompareBox x r,
     let d := squareTime 1 x (K * r + 1) n false ω u v
-    d < ⊤ ∧ d ≤ ENNReal.ofReal (A * r) ∧ |d.toReal - μ.1 (point v - point u)| ≤ A * δ * r) ∧
+    d < ⊤ ∧ d ≤ ENNReal.ofReal (A * r) ∧ |d.toReal - μ.val (point v - point u)| ≤ A * δ * r) ∧
   (∀ u ∈ stripCompareBox x r, ∀ v ∈ stripCompareBox x (K * r + 1),
     v ∉ stripCompareBox x (K * r) →
       ENNReal.ofReal (A * r) ≤ squareTime 1 x (K * r + 1) n false ω u v) ∧
@@ -41,7 +41,7 @@ open CurvatureVariance
         (walkCost ω p : ℝ) ≤ A * (‖point v - point u‖ + δ * r)) ∧
       (10 * δ * r ≤ n →
         squareTime 1 x (K * r + 1) n true ω u v ≤
-          ENNReal.ofReal (μ.1 (point v - point u) + A * δ * r)))
+          ENNReal.ofReal (μ.val (point v - point u) + A * δ * r)))
 
 /-- Logarithmic tolerance used by the dyadic regularity tests. -/
 @[expose] noncomputable def powDelta (a : ℝ) (r : ℕ) : ℝ :=

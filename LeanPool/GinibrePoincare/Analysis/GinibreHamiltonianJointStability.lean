@@ -80,7 +80,8 @@ theorem ginibreDrivenSegment_joint_stability_in_extension {n : ℕ} {α : ℝ}
       ‖N t-(M t+(w-z))‖ = ‖(z-w)+(N t-M t)‖ := by congr 1; abel
       _ ≤ ‖z-w‖+‖N t-M t‖ := norm_add_le _ _
       _ ≤ δ := hnoise t ht
-  exact drivenVolterra_lipschitz_stability_on g L hg z N (fun t => M t+(w-z)) X Y T δ T.property hδ
+  exact drivenVolterra_lipschitz_stability_on g L hg z N (fun t => M t+(w-z)) X Y T δ
+    T.val_nonneg hδ
     hX.1 hY.1 hXg hYg hnm
 
 end

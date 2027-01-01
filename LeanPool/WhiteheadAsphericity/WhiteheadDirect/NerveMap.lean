@@ -76,7 +76,7 @@ def map (h : ∀ j, V j ⊆ U (φ j)) : C(Nerve V,Nerve U) where
     refine continuous_finsetSum _ fun j _ => ?_
     by_cases hj : φ j = k
     · simp only [hj,ite_true]
-      exact (continuous_apply j).comp continuous_subtype_val
+      exact (continuous_apply j).comp continuous_subtypeVal
     · simp only [ite_eq_right hj]
       exact continuous_const
 

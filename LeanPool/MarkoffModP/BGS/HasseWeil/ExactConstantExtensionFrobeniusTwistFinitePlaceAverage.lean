@@ -68,9 +68,9 @@ theorem finitePlaceUnder_ratFunc_under
       (RatFuncFiniteIntegralClosure K L) :=
     IsScalarTower.of_algebraMap_eq fun x => by
       apply Subtype.ext
-      change algebraMap (RatFunc K) L x.1 =
-        algebraMap M L (algebraMap (RatFunc K) M x.1)
-      exact IsScalarTower.algebraMap_apply (RatFunc K) M L x.1
+      change algebraMap (RatFunc K) L x.val =
+        algebraMap M L (algebraMap (RatFunc K) M x.val)
+      exact IsScalarTower.algebraMap_apply (RatFunc K) M L x.val
   apply IsDedekindDomain.HeightOneSpectrum.ext
   exact Ideal.under_under Q.asIdeal
 
@@ -118,8 +118,7 @@ local instance finiteAverageRatFuncClosureConstantTower :
 /-- The chart-normalization equivalence over the polynomial base ring. -/
 noncomputable def ratFuncFiniteBasePolynomialAlgEquivChart :
     C[X] ≃ₐ[C[X]] RatFuncFiniteIntegralClosure C (RatFunc C) :=
-  { ratFuncFiniteBaseRingEquivChart C with
-    commutes' := fun r => by
+  AlgEquiv.ofCommutes (ratFuncFiniteBaseRingEquivChart C) fun r => by
       apply Subtype.ext
       change algebraMap (FunctionField.ringOfIntegers C (RatFunc C))
           (RatFunc C)
@@ -128,7 +127,7 @@ noncomputable def ratFuncFiniteBasePolynomialAlgEquivChart :
           (RatFunc C)
           (algebraMap C[X] (FunctionField.ringOfIntegers C (RatFunc C)) r)
       rw [ratFuncFiniteBaseRingEquivChart_algebraMap]
-      rfl }
+      rfl
 
 /-- The same equivalence over the constant field. -/
 noncomputable def ratFuncFiniteBaseAlgEquivChart :
@@ -405,7 +404,7 @@ theorem exactConstantExtensionFinitePlace_frobeniusFiber_fixedPoint_sum_of_under
         Set (S ≃ₐ[C] S)),
       Nat.card (MulAction.fixedBy
         (FinitePlaceUnderFiber C (RatFunc C)
-          (ExactConstantExtension C N S) P) g.1)) =
+          (ExactConstantExtension C N S) P) g.val)) =
       Nat.card (N ≃ₐ[RatFunc C] N) := by
   classical
   let T := ExactConstantExtension C N S
@@ -448,7 +447,7 @@ theorem exactConstantExtensionFrobeniusFiberEquiv_apply_val
     letI : Algebra (RatFunc C) (ExactConstantExtension C N S) :=
       exactConstantExtensionBaseAlgebra C (RatFunc C) N S
     ((exactConstantExtensionFrobeniusFiberEquiv
-        C (RatFunc C) N S hExact) g).1 =
+        C (RatFunc C) N S hExact) g).val =
       exactConstantExtensionFrobeniusTwist
         C (RatFunc C) N S g := by
   let : Field (ExactConstantExtension C N S) :=
@@ -487,11 +486,11 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_frobeniusTwist_eq_card_galois
     letI := finiteIntegralClosureGalAction C (RatFunc C)
       (ExactConstantExtension C N S)
     letI := finitePlaceUnderFiberGalAction C (RatFunc C)
-      (ExactConstantExtension C N S) P₀.1
+      (ExactConstantExtension C N S) P₀.val
     (∑ g : N ≃ₐ[RatFunc C] N,
       Nat.card (MulAction.fixedBy
         (FinitePlaceUnderFiber C (RatFunc C)
-          (ExactConstantExtension C N S) P₀.1)
+          (ExactConstantExtension C N S) P₀.val)
         (exactConstantExtensionFrobeniusTwist
           C (RatFunc C) N S g))) =
       Nat.card (N ≃ₐ[RatFunc C] N) := by
@@ -511,7 +510,7 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_frobeniusTwist_eq_card_galois
     exactConstantExtension_isGalois C (RatFunc C) N S hExact
   let P₀ := ratFuncRationalFinitePlaceEquivFiniteExtension C P
   let := finiteIntegralClosureGalAction C (RatFunc C) T
-  let := finitePlaceUnderFiberGalAction C (RatFunc C) T P₀.1
+  let := finitePlaceUnderFiberGalAction C (RatFunc C) T P₀.val
   let pi := exactConstantExtensionConstantQuotient
     C (RatFunc C) N S hExact
   let : DecidableEq (S ≃ₐ[C] S) := Classical.decEq _
@@ -520,11 +519,11 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_frobeniusTwist_eq_card_galois
   let : Fintype
       (pi ⁻¹' ({FiniteField.frobeniusAlgEquivOfAlgebraic C S} :
         Set (S ≃ₐ[C] S))) := Fintype.ofFinite _
-  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective C (RatFunc C) T P₀.1
+  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective C (RatFunc C) T P₀.val
   have hBase : finiteExtensionPlaceDegree C (RatFunc C)
       (.inl (finitePlaceUnder C (RatFunc C) T Q)) = 1 := by
     rw [hQ]
-    exact P₀.2
+    exact P₀.property
   have hlocal :=
     exactConstantExtensionFinitePlace_frobeniusFiber_fixedPoint_sum_of_under_rational
       C S N hExact hDegreeDiv Q hBase
@@ -534,12 +533,12 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_frobeniusTwist_eq_card_galois
   calc
     (∑ g : N ≃ₐ[RatFunc C] N,
         Nat.card (MulAction.fixedBy
-          (FinitePlaceUnderFiber C (RatFunc C) T P₀.1)
+          (FinitePlaceUnderFiber C (RatFunc C) T P₀.val)
           (exactConstantExtensionFrobeniusTwist
             C (RatFunc C) N S g))) =
         ∑ g : N ≃ₐ[RatFunc C] N,
           Nat.card (MulAction.fixedBy
-            (FinitePlaceUnderFiber C (RatFunc C) T P₀.1) (e g).1) := by
+            (FinitePlaceUnderFiber C (RatFunc C) T P₀.val) (e g).val) := by
       apply Finset.sum_congr rfl
       intro g _
       rw [exactConstantExtensionFrobeniusFiberEquiv_apply_val]
@@ -547,9 +546,9 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_frobeniusTwist_eq_card_galois
           ({FiniteField.frobeniusAlgEquivOfAlgebraic C S} :
             Set (S ≃ₐ[C] S)),
           Nat.card (MulAction.fixedBy
-            (FinitePlaceUnderFiber C (RatFunc C) T P₀.1) x.1) :=
+            (FinitePlaceUnderFiber C (RatFunc C) T P₀.val) x.val) :=
       e.sum_comp (fun x => Nat.card (MulAction.fixedBy
-        (FinitePlaceUnderFiber C (RatFunc C) T P₀.1) x.1))
+        (FinitePlaceUnderFiber C (RatFunc C) T P₀.val) x.val))
     _ = Nat.card (N ≃ₐ[RatFunc C] N) := hlocal
 
 /-- Fixed top finite places in the restriction fiber above one rational
@@ -583,10 +582,10 @@ abbrev FrobeniusTwistFinitePlaceFiberFixedBy
     (ExactConstantExtension C N S ≃ₐ[RatFunc C]
       ExactConstantExtension C N S)
     (FinitePlaceUnderFiber C (RatFunc C)
-      (ExactConstantExtension C N S) P₀.1)
+      (ExactConstantExtension C N S) P₀.val)
     _
     (finitePlaceUnderFiberGalAction C (RatFunc C)
-      (ExactConstantExtension C N S) P₀.1)
+      (ExactConstantExtension C N S) P₀.val)
     (exactConstantExtensionFrobeniusTwist
       C (RatFunc C) N S g)
 
@@ -673,52 +672,52 @@ noncomputable def
     FrobeniusTwistFinitePlaceFiberFixedBy C S N hExact g P
   let toAmbient : SigmaFixed → AmbientFixed := fun x => by
     let P₀ := baseEquiv x.1
-    let Q := x.2.1.1
+    let Q := x.2.val.val
     have hBase : finiteExtensionPlaceDegree C (RatFunc C)
         (.inl (finitePlaceUnder C (RatFunc C) T Q)) = 1 := by
-      rw [x.2.1.2]
-      exact P₀.2
+      rw [x.2.val.property]
+      exact P₀.property
     refine ⟨Q,
       exactConstantExtensionFinitePlace_degree_eq_finrank_of_under_rational
         C S N hExact hDegreeDiv Q hBase, ?_⟩
-    exact congrArg Subtype.val x.2.2
+    exact congrArg Subtype.val x.2.property
   have hInjective : Function.Injective toAmbient := by
     intro x y hxy
-    apply sigma_value_injective (fun P => (baseEquiv P).1)
+    apply sigma_value_injective (fun P => (baseEquiv P).val)
       (fun _ _ h => baseEquiv.injective (Subtype.ext h))
-      (fun _ x => x.1.1) (finitePlaceUnder C (RatFunc C) T)
-      (fun _ x => x.1.2)
+      (fun _ x => x.val.val) (finitePlaceUnder C (RatFunc C) T)
+      (fun _ x => x.val.property)
       (fun _ _ _ h => Subtype.ext (Subtype.ext h))
     exact congrArg Subtype.val hxy
   have hSurjective : Function.Surjective toAmbient := by
     intro z
-    let Q := z.1
+    let Q := z.val
     have hFdegree : finiteExtensionPlaceDegree C F
         (.inl (finitePlaceUnder C F T Q)) = 1 :=
       frobeniusTwistField_ambientFixed_finitePlace_under_degree_eq_one
-        C N S hExact g hdiv Q z.2.1 z.2.2
+        C N S hExact g hdiv Q z.property.1 z.property.2
     let R₀ : FiniteExtensionRationalFinitePlace C F :=
       ⟨finitePlaceUnder C F T Q, hFdegree⟩
     let P₀ : FiniteExtensionRationalFinitePlace C (RatFunc C) :=
       rationalFinitePlaceUnder C (RatFunc C) F R₀
     let P : RatFuncRationalFinitePlace C := baseEquiv.symm P₀
     have hP : baseEquiv P = P₀ := baseEquiv.apply_symm_apply P₀
-    have hFiber : finitePlaceUnder C (RatFunc C) T Q = (baseEquiv P).1 := by
+    have hFiber : finitePlaceUnder C (RatFunc C) T Q = (baseEquiv P).val := by
       calc
         finitePlaceUnder C (RatFunc C) T Q =
             finitePlaceUnder C (RatFunc C) F (finitePlaceUnder C F T Q) :=
           (finitePlaceUnder_ratFunc_under C F T Q).symm
-        _ = P₀.1 := rfl
-        _ = (baseEquiv P).1 := congrArg Subtype.val hP.symm
-    let xFiber : FinitePlaceUnderFiber C (RatFunc C) T (baseEquiv P).1 :=
+        _ = P₀.val := rfl
+        _ = (baseEquiv P).val := congrArg Subtype.val hP.symm
+    let xFiber : FinitePlaceUnderFiber C (RatFunc C) T (baseEquiv P).val :=
       ⟨Q, hFiber⟩
     let xFixed : FrobeniusTwistFinitePlaceFiberFixedBy
         C S N hExact g P := ⟨xFiber, by
       apply Subtype.ext
-      exact z.2.2⟩
+      exact z.property.2⟩
     refine ⟨⟨P, xFixed⟩, ?_⟩
     apply Subtype.ext
-    change Q = z.1
+    change Q = z.val
     rfl
   let eSigma : SigmaFixed ≃ AmbientFixed :=
     Equiv.ofBijective toAmbient ⟨hInjective, hSurjective⟩

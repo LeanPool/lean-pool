@@ -49,9 +49,9 @@ theorem rapidityTranslation_toLp (η : ℝ)
       (f.compSubConstCLM ℂ (η • e₁)).toLp 2 rapidityMeasure := by
   apply Lp.ext
   have hpull := (measurePreserving_rapidityShift η).quasiMeasurePreserving.ae_eq_comp
-    (f.coeFn_toLp 2 rapidityMeasure)
+    (f.coeFn_toLp two_ne_zero rapidityMeasure)
   filter_upwards [rapidityTranslation_ae η (f.toLp 2 rapidityMeasure), hpull,
-    (f.compSubConstCLM ℂ (η • e₁)).coeFn_toLp 2 rapidityMeasure] with x hx hf ht
+    (f.compSubConstCLM ℂ (η • e₁)).coeFn_toLp two_ne_zero rapidityMeasure] with x hx hf ht
   exact hx.trans (hf.trans ht.symm)
 
 theorem rapidityUnitary_boost {m : ℝ} (hm : 0 < m) (η : ℝ)

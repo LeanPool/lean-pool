@@ -58,10 +58,10 @@ theorem blowup_product_tendsto_LthreeHalves
       ring
     rw [hfun]
     have hfk : MemLp (f k) 3 μ := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt (hBfb k) hBf
     have hgk : MemLp (g k) 3 μ := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt (hBgb k) hBg
     have hfirst : eLpNorm (fun z => (f k z - F z) * g k z)
         (3 / 2 : ℝ≥0∞) μ ≤

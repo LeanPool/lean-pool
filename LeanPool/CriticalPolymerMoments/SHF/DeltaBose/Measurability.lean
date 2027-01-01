@@ -164,7 +164,7 @@ theorem measurable_momentKernel (n : ℕ) :
       (measurable_fst.snd.prodMk (measurable_snd.fst.prodMk measurable_snd.snd))).ennreal_ofReal
   have hs : Measurable (fun p : (ℝ × ℝ) × Configuration n × Configuration n =>
       ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-        diagramKernel p.1.1 (List.ofFn w.1) p.1.2 p.2.1 p.2.2) := by
+        diagramKernel p.1.1 (List.ofFn w.val) p.1.2 p.2.1 p.2.2) := by
     apply Measurable.tsum
     intro m
     apply Finset.measurable_sum

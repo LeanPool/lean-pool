@@ -74,18 +74,19 @@ theorem exists_dominating_sequence {I : Type u} [LinearOrder I] [WellFoundedLT I
     (S : Set Cardinal.{u}) (hS : ∀ B : Cardinal.{u}, ∃ κ ∈ S, B < κ)
     (g : Cardinal.{u} → Cardinal.{u}) (m : Cardinal.{u}) :
     ∃ seq : I → Cardinal.{u}, (∀ i, seq i ∈ S) ∧
-      ∀ i, max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.1)) < seq i := by
+      ∀ i, max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.val)) < seq i := by
   classical
   let step : ∀ i : I, (∀ j, j < i → Cardinal.{u}) → Cardinal.{u} := fun i rec =>
-    Classical.choose (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (rec j.1 j.2))))
+    Classical.choose (hS (max m (Cardinal.sum fun j : {j : I // j < i} =>
+      g (rec j.val j.property))))
   let seq : I → Cardinal.{u} := WellFounded.fix (wellFounded_lt (α := I)) step
   have hseq : ∀ i, seq i = step i (fun j _ => seq j) := fun i => WellFounded.fix_eq _ _ i
   refine ⟨seq, fun i => ?_, fun i => ?_⟩
   · rw [hseq]
     exact (Classical.choose_spec
-      (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.1))))).1
+      (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.val))))).1
   · exact lt_of_lt_of_eq (Classical.choose_spec
-      (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.1))))).2 (hseq i).symm
+      (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.val))))).2 (hseq i).symm
 
 /-- A `P⁺`-indexed family of values in a palette of size at most `P` repeats a value. -/
 theorem exists_pair_eq_of_mk_le {Pal : Type u} {P : Cardinal.{u}} (hP : ℵ₀ ≤ P)
@@ -106,12 +107,12 @@ theorem exists_pair_eq_of_mk_le {Pal : Type u} {P : Cardinal.{u}} (hP : ℵ₀ �
   have hnontriv : Nontrivial (f ⁻¹' {Φ}) :=
     Cardinal.one_lt_iff_nontrivial.mp (lt_of_lt_of_le one_lt_two h2)
   obtain ⟨x, y, hxy⟩ := exists_pair_ne (f ⁻¹' {Φ})
-  have hfx : f x.1 = Φ := x.2
-  have hfy : f y.1 = Φ := y.2
-  have hne : x.1 ≠ y.1 := fun heq => hxy (Subtype.ext heq)
+  have hfx : f x.val = Φ := x.property
+  have hfy : f y.val = Φ := y.property
+  have hne : x.val ≠ y.val := fun heq => hxy (Subtype.ext heq)
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · exact ⟨x.1, y.1, hlt, hfx.trans hfy.symm⟩
-  · exact ⟨y.1, x.1, hgt, hfy.trans hfx.symm⟩
+  · exact ⟨x.val, y.val, hlt, hfx.trans hfy.symm⟩
+  · exact ⟨y.val, x.val, hgt, hfy.trans hfx.symm⟩
 
 /-- **Repeated profiles** (`AEC/Section11/text.md:118`, `AEC/Section3/text.md:178`–`184`).
 For any set-sized palette and any unbounded class `S` of levels there are levels `a < μ` in
@@ -131,7 +132,7 @@ theorem exists_common_recurring_profile {Pal : Type u}
   obtain ⟨seq, hmem, hlt⟩ :=
     exists_dominating_sequence (I := Below (Order.succ P)) S hS g m'
   let B : Below (Order.succ P) → Cardinal.{u} := fun i =>
-    max m' (Cardinal.sum fun j : {j : Below (Order.succ P) // j < i} => g (seq j.1))
+    max m' (Cardinal.sum fun j : {j : Below (Order.succ P) // j < i} => g (seq j.val))
   have hm'B : ∀ i, m' ≤ B i := fun i => le_max_left _ _
   have hPB : ∀ i, P ≤ B i := fun i =>
     ((le_max_right m P).trans (le_max_left _ θ)).trans (hm'B i)
@@ -145,7 +146,7 @@ theorem exists_common_recurring_profile {Pal : Type u}
   obtain ⟨i, j, hij, hFij⟩ :=
     exists_pair_eq_of_mk_le (P := P) (le_max_left _ _) (le_max_right _ _) F
   have hgle : g (seq i) ≤ B j :=
-    (Cardinal.le_sum (fun k : {k : Below (Order.succ P) // k < j} => g (seq k.1))
+    (Cardinal.le_sum (fun k : {k : Below (Order.succ P) // k < j} => g (seq k.val))
       ⟨i, hij⟩).trans (le_max_right _ _)
   refine ⟨seq i, hmem i, seq j, hmem j, Order.succ (B i), Order.succ (B j), F i,
     ?_, ?_, ?_, ?_, ?_, hF i, hFij ▸ hF j⟩

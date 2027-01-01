@@ -138,9 +138,9 @@ theorem localLift_le_hat (x : F.Node) (z : IntCoord (F.rank x)) :
 
 open Classical in
 /-- The new polytope has exactly the surviving cumulative support as generators. -/
-noncomputable def polytope (x : D.ActiveNode) : RationalPolytope (F.rank x.1) :=
-  RationalPolytope.ofFinsetConvexHull ((hatSupport R pieces x.1).image IntCoord.real)
-    ((D.hatSupport_nonempty x.2).image _)
+noncomputable def polytope (x : D.ActiveNode) : RationalPolytope (F.rank x.val) :=
+  RationalPolytope.ofFinsetConvexHull ((hatSupport R pieces x.val).image IntCoord.real)
+    ((D.hatSupport_nonempty x.property).image _)
     (by
       intro q hq
       obtain ⟨z, _, rfl⟩ := Finset.mem_image.mp hq
@@ -151,23 +151,23 @@ open Classical in
 @[simp]
 theorem polytope_carrier (x : D.ActiveNode) :
     (D.polytope x).carrier =
-      convexHull ℝ (IntCoord.real '' (↑(hatSupport R pieces x.1) :
-        Set (IntCoord (F.rank x.1)))) := by
+      convexHull ℝ (IntCoord.real '' (↑(hatSupport R pieces x.val) :
+        Set (IntCoord (F.rank x.val)))) := by
   simp only [polytope, RationalPolytope.ofFinsetConvexHull_carrier,
     Finset.coe_image]
 
 open Classical in
 theorem mem_polytope_of_localLift_ne_zero (x : D.ActiveNode)
-    (z : IntCoord (F.rank x.1)) (hz : localLift R pieces x.1 z ≠ 0) :
+    (z : IntCoord (F.rank x.val)) (hz : localLift R pieces x.val z ≠ 0) :
     z.real ∈ (D.polytope x).carrier := by
   rw [D.polytope_carrier]
   apply subset_convexHull ℝ
-  exact ⟨z, (mem_hatSupport R pieces x.1 z).mpr
+  exact ⟨z, (mem_hatSupport R pieces x.val z).mpr
     (ne_of_gt ((Nat.pos_of_ne_zero hz).trans_le
-      (localLift_le_hat (R := R) (pieces := pieces) x.1 z))), rfl⟩
+      (localLift_le_hat (R := R) (pieces := pieces) x.val z))), rfl⟩
 
 open Classical in
-theorem transition_mem {x y : D.ActiveNode} (h : x ≤ y) {q : RealCoord (F.rank x.1)}
+theorem transition_mem {x y : D.ActiveNode} (h : x ≤ y) {q : RealCoord (F.rank x.val)}
     (hq : q ∈ (D.polytope x).carrier) :
     (F.transition h).real q ∈ (D.polytope y).carrier := by
   rw [D.polytope_carrier] at hq
@@ -177,60 +177,60 @@ theorem transition_mem {x y : D.ActiveNode} (h : x ≤ y) {q : RealCoord (F.rank
   change (F.transition h).real z.real ∈ (D.polytope y).carrier
   rw [(F.transition h).real_integer, D.polytope_carrier]
   apply subset_convexHull ℝ
-  exact ⟨(F.transition h).integer z, (mem_hatSupport R pieces y.1 _).mpr
-    (D.transition_hat_nonzero h z ((mem_hatSupport R pieces x.1 z).mp hz)), rfl⟩
+  exact ⟨(F.transition h).integer z, (mem_hatSupport R pieces y.val _).mpr
+    (D.transition_hat_nonzero h z ((mem_hatSupport R pieces x.val z).mp hz)), rfl⟩
 
 open Classical in
 /-- Retain active nodes and rebuild each support hull. -/
 noncomputable abbrev flag : ConvexFlag where
   Node := D.ActiveNode
-  rank x := F.rank x.1
+  rank x := F.rank x.val
   polytope := D.polytope
-  lattice x := F.lattice x.1
+  lattice x := F.lattice x.val
   transition h := F.transition h
   transition_mem h := D.transition_mem h
   transition_lattice h := F.transition_lattice h
-  transition_refl x := F.transition_refl x.1
+  transition_refl x := F.transition_refl x.val
   transition_trans hxy hyz := F.transition_trans hxy hyz
 
 open Classical in
 /-- The finite-field representation restricted to the active nodes of the rebuilt flag. -/
 noncomputable def representation : FpRepresentation p d D.flag where
-  space x := R.space x.1
-  map x := R.map x.1
+  space x := R.space x.val
+  map x := R.map x.val
   space_mono h := R.space_mono h
-  map_surjective x := R.map_surjective x.1
+  map_surjective x := R.map_surjective x.val
   compatible h := R.compatible h
-  lattice_eq_standard x := R.lattice_eq_standard x.1
+  lattice_eq_standard x := R.lattice_eq_standard x.val
 
 open Classical in
 theorem sum_activeNode_eq (v : FpCoord p d) :
-    ∑ x : D.ActiveNode, pieces x.1 v = ∑ x, pieces x v := by
+    ∑ x : D.ActiveNode, pieces x.val v = ∑ x, pieces x v := by
   have h := Fintype.sum_subtype_add_sum_subtype D.Active (fun x ↦ pieces x v)
-  have hz : (∑ x : {x // ¬ D.Active x}, pieces x.1 v) = 0 := by
+  have hz : (∑ x : {x // ¬ D.Active x}, pieces x.val v) = 0 := by
     apply Finset.sum_eq_zero
     intro x _
-    exact D.pieces_eq_zero_of_not_active x.2 v
+    exact D.pieces_eq_zero_of_not_active x.property v
   simpa only [hz, add_zero] using h
 
 open Classical in
 theorem cumulativeWeight_activeNode (x : D.ActiveNode) (v : FpCoord p d) :
-    cumulativeWeight (F := D.flag) (fun y ↦ pieces y.1) x v =
-      cumulativeWeight pieces x.1 v := by
+    cumulativeWeight (F := D.flag) (fun y ↦ pieces y.val) x v =
+      cumulativeWeight pieces x.val v := by
   have h := Fintype.sum_subtype_add_sum_subtype D.Active
-    (fun y ↦ if y ≤ x.1 then pieces y v else 0)
-  have hz : (∑ y : {y // ¬ D.Active y}, if y.1 ≤ x.1 then pieces y.1 v else 0) = 0 := by
+    (fun y ↦ if y ≤ x.val then pieces y v else 0)
+  have hz : (∑ y : {y // ¬ D.Active y}, if y.val ≤ x.val then pieces y.val v else 0) = 0 := by
     apply Finset.sum_eq_zero
     intro y _
-    simp [D.pieces_eq_zero_of_not_active y.2 v]
+    simp [D.pieces_eq_zero_of_not_active y.property v]
   simpa only [cumulativeWeight, hz, add_zero, Subtype.coe_le_coe] using h
 
 open Classical in
-theorem hat_activeNode (x : D.ActiveNode) (z : IntCoord (F.rank x.1)) :
-    hat D.representation (fun y ↦ pieces y.1) x z = hat R pieces x.1 z := by
+theorem hat_activeNode (x : D.ActiveNode) (z : IntCoord (F.rank x.val)) :
+    hat D.representation (fun y ↦ pieces y.val) x z = hat R pieces x.val z := by
   unfold hat
-  have hw : cumulativeWeight (F := D.flag) (fun y ↦ pieces y.1) x =
-      cumulativeWeight pieces x.1 := funext (D.cumulativeWeight_activeNode x)
+  have hw : cumulativeWeight (F := D.flag) (fun y ↦ pieces y.val) x =
+      cumulativeWeight pieces x.val := funext (D.cumulativeWeight_activeNode x)
   rw [hw]
   rfl
 
@@ -238,12 +238,12 @@ open Classical in
 /-- Every face of a rebuilt support hull contains a projection of a surviving
 local generator, so it remains visible to the proper-point set. -/
 theorem faces_visible (x : D.ActiveNode) (Γ : (D.polytope x).Face) :
-    VisibleFace D.representation (fun y ↦ pieces y.1) x Γ := by
+    VisibleFace D.representation (fun y ↦ pieces y.val) x Γ := by
   obtain ⟨q, hq⟩ := Γ.generatorFinset_nonempty
   have hq' := Finset.mem_filter.mp hq
   obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hq'.1
-  have hz' := (mem_hatSupport R pieces x.1 z).mp hz
-  obtain ⟨y, hyx, w, hw, hwz⟩ := D.hat_exists_local x.1 z hz'
+  have hz' := (mem_hatSupport R pieces x.val z).mp hz
+  obtain ⟨y, hyx, w, hw, hwz⟩ := D.hat_exists_local x.val z hz'
   let y' : D.ActiveNode := ⟨y, D.active_of_localLift_ne_zero hw⟩
   let r : D.flag.Point := ⟨y', w.real, D.mem_polytope_of_localLift_ne_zero y' w hw⟩
   refine ⟨r, ConvexFlag.subset_convexHull D.flag _ ?_, hyx, ?_⟩
@@ -258,30 +258,30 @@ nodes.  The constructor proves all flag and visibility invariants. -/
 noncomputable abbrev decomposition : FlagDecomposition p d f where
   flag := D.flag
   representation := D.representation
-  localWeight x := pieces x.1
-  local_supported x := D.local_supported x.1
+  localWeight x := pieces x.val
+  local_supported x := D.local_supported x.val
   retained_le v := by
-    change (∑ x : D.ActiveNode, pieces x.1 v) ≤ f v
+    change (∑ x : D.ActiveNode, pieces x.val v) ≤ f v
     rw [D.sum_activeNode_eq]
     exact D.retained_le v
-  liftedSupport x := hatSupport R pieces x.1
+  liftedSupport x := hatSupport R pieces x.val
   liftedSupport_spec x z := by
     rw [D.hat_activeNode]
-    exact mem_hatSupport R pieces x.1 z
-  liftedSupport_nonempty x := D.hatSupport_nonempty x.2
+    exact mem_hatSupport R pieces x.val z
+  liftedSupport_nonempty x := D.hatSupport_nonempty x.property
   polytope_eq_liftedSupport x := D.polytope_carrier x
   faces_visible := D.faces_visible
 
 open Classical in
 @[simp]
 theorem decomposition_cumulativeWeight (x : D.ActiveNode) :
-    D.decomposition.cumulativeWeight x = cumulativeWeight pieces x.1 :=
+    D.decomposition.cumulativeWeight x = cumulativeWeight pieces x.val :=
   funext (D.cumulativeWeight_activeNode x)
 
 open Classical in
 @[simp]
 theorem decomposition_hat (x : D.ActiveNode) :
-    D.decomposition.hat x = hat R pieces x.1 := funext (D.hat_activeNode x)
+    D.decomposition.hat x = hat R pieces x.val := funext (D.hat_activeNode x)
 
 open Classical in
 @[simp]

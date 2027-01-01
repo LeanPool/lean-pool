@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Least action between two points under uniform gravity
+  description: Solves the problem of least action for a projectile, that is, of the
+    least value of ∫√x ds over curves joining two points at the depths f, h > 0 and
+    at the horizontal distance 2g > 0 in the half-plane x ≥ 0, where x is the depth
+    below the level at which the projectile would be at rest. Curves are parametrized
+    by [0, 1], continuous, with a derivative on the right at every interior time (so
+    that corners are allowed) and with an integrable weight. The least value is attained.
+    If g² ≥ fh it is the action 2/3 (f^(3/2) + h^(3/2)) of the discontinuous solution,
+    the broken line that goes straight up to the level x = 0, along it and straight
+    down. If g² < fh it is the lesser of that and the action of the lower of the two
+    parabolic trajectories. The broken line and the lower parabola are local minima
+    for the uniform distance of parametrized curves. The upper parabola, and the single
+    parabola of the limiting case g² = fh, are not, and the upper one always has a
+    greater action than the broken line. The proof calibrates the lower parabola by
+    its characteristic function, whose gradient has the length √x inside the envelope
+    y² = 4fx of the trajectories.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 49K05
+  - 49Q20
+  - 70H25
+  - 01A50
+sources:
+- title: De insigni paradoxo, quod in analysi maximorum et minimorum occurrit (L. Euler, E735)
+  relationship: formalizes
+  id: https://scholarlycommons.pacific.edu/euler-works/735/
+  note: The problem, the two parabolas, the broken line and their values. Euler takes the upper
+    parabola and the single one of the limiting case for minima; the project proves that they
+    are not.
+- title: Researches in the calculus of variations (I. Todhunter, 1871), Arts. 164-176
+  relationship: formalizes
+  id: https://archive.org/details/researchesincal00todhgoog
+  note: The corrected answer. The proofs of the project are not those of the book.
+related_formalizations:
+- name: Commutator-IO/EulerArchivesProofs
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 07ceee8360edfe66776baa85736e811f234c157e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeastActionProjectile.exists_least_action
+  - declaration: LeastActionProjectile.Curve.min_le_action
+  - declaration: LeastActionProjectile.brokenLine_isLocalMin
+  - declaration: LeastActionProjectile.lowerParabola_isLocalMin
+  - declaration: LeastActionProjectile.upperParabola_not_isLocalMin
+  - declaration: LeastActionProjectile.tangentParabola_not_isLocalMin
+  - declaration: LeastActionProjectile.brokenAction_lt_upperAction
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

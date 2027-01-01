@@ -48,7 +48,7 @@ public noncomputable def heightLinearEquiv (ℓ : E →L[ℝ] ℝ) (p : E) (hp :
     change (c * x.1) • p + c • (x.2 : E) = c • (x.1 • p + (x.2 : E))
     rw [smul_add, smul_smul]
   left_inv x := by
-    have hz : ℓ (x.2 : E) = 0 := x.2.2
+    have hz : ℓ (x.2 : E) = 0 := x.2.property
     have hs : ℓ (x.1 • p + x.2) = x.1 := by rw [map_add, map_smul, hp, hz]; simp
     apply Prod.ext hs
     apply Subtype.ext
@@ -153,7 +153,7 @@ public theorem antipodal_facet_projection [MeasurableSpace E] [BorelSpace E]
     apply top_unique
     intro x _
     rw [← SetLike.mem_coe, AffineSubspace.coe_map, hSpan]
-    have hx : ℓ (x : E) = 0 := x.2
+    have hx : ℓ (x : E) = 0 := x.property
     refine ⟨p + (x : E), ?_, Subtype.ext ?_⟩
     · change ℓ (p + (x : E)) = 1
       rw [map_add, hp, hx, add_zero]

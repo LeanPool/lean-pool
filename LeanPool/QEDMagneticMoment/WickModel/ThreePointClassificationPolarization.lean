@@ -226,24 +226,24 @@ theorem lineMomentum_of_gt (hC : IsVP C a v w) (h : w < v) (p' p ℓ : Fin 4 →
 
 /-- A preserved flavoring gives the closed loop a single flavor. -/
 theorem flavor_w (hC : IsVP C a v w) {φ : Flavoring gauge3} (hφ : Preserves C φ) :
-    φ.1 (Wick.fv w) = φ.1 (Wick.fv v) := by
+    φ.val (Wick.fv w) = φ.val (Wick.fv v) := by
   have := hφ (.inr (Wick.fv v))
   rwa [hC.vw] at this
 
 /-- The flavor of the loop vertex `v` under `vpFlavoring a f` is `f`. -/
-theorem vpFlavoring_v (hC : IsVP C a v w) (f : Fin 3) : (vpFlavoring a f).1 (Wick.fv v) = f := by
+theorem vpFlavoring_v (hC : IsVP C a v w) (f : Fin 3) : (vpFlavoring a f).val (Wick.fv v) = f := by
   simp [vpFlavoring, hC.hav.symm]
 
 /-- **The flavorings preserved by a vacuum polarization loop**: the open line is an electron line,
 and the closed loop has a single flavor. -/
 theorem preserves_iff (hC : IsVP C a v w) (φ : Flavoring gauge3) :
-    Preserves C φ ↔ φ = vpFlavoring a (φ.1 (Wick.fv v)) := by
+    Preserves C φ ↔ φ = vpFlavoring a (φ.val (Wick.fv v)) := by
   have hav := hC.hav
   have hvw := hC.hvw
   have haw := hC.haw
   constructor
   · intro hφ
-    have ha : φ.1 (Wick.fv a) = 0 := by
+    have ha : φ.val (Wick.fv a) = 0 := by
       have := hφ (.inl 0)
       rwa [hC.out] at this
     apply Subtype.ext
@@ -269,7 +269,7 @@ theorem sum_preserves (hC : IsVP C a v w) {M : Type*} [AddCommMonoid M]
     [DecidablePred (Preserves C)] (F : Flavoring gauge3 → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring gauge3)).filter (Preserves C), F φ =
       ∑ f : Fin 3, F (vpFlavoring a f) := by
-  refine Finset.sum_nbij' (fun φ => φ.1 (Wick.fv v)) (vpFlavoring a)
+  refine Finset.sum_nbij' (fun φ => φ.val (Wick.fv v)) (vpFlavoring a)
     (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hC.preserves_iff _).mpr (by
       rw [hC.vpFlavoring_v])⟩)
@@ -280,7 +280,7 @@ theorem sum_preserves (hC : IsVP C a v w) {M : Type*} [AddCommMonoid M]
 /-- The closed fermion loop through `v` and `w`. -/
 def closedLoop (hC : IsVP C a v w) : ClosedLoop C :=
   ⟨Quotient.mk _ (.inr (Wick.fv v)), fun i h => by
-    have h' : Equiv.Perm.SameCycle C.1.1 (.inl i) (.inr (Wick.fv v)) := Quotient.exact h
+    have h' : Equiv.Perm.SameCycle C.val.1 (.inl i) (.inr (Wick.fv v)) := Quotient.exact h
     rw [Subsingleton.elim i 0] at h'
     rcases sameCycle_of_swap hC.out (by rw [hC.inn]) h' with h'' | h''
     · exact Sum.inr_ne_inl h''
@@ -295,30 +295,30 @@ theorem eq_closedLoop (hC : IsVP C a v w) (q : ClosedLoop C) : q = hC.closedLoop
   rcases fermion_field_cases hC.hav hC.hvw hC.haw y with rfl | rfl | rfl | rfl
   · exact absurd rfl (hq 0)
   · exact absurd (Quotient.sound
-      (show Equiv.Perm.SameCycle C.1.1 _ _ from ⟨1, by simp [hC.out]⟩)) (hq 0)
+      (show Equiv.Perm.SameCycle C.val.1 _ _ from ⟨1, by simp [hC.out]⟩)) (hq 0)
   · rfl
-  · exact Quotient.sound (show Equiv.Perm.SameCycle C.1.1 _ _ from ⟨1, by simp [hC.wv]⟩)
+  · exact Quotient.sound (show Equiv.Perm.SameCycle C.val.1 _ _ from ⟨1, by simp [hC.wv]⟩)
 
 /-- The regulator weight of the flavor-`f` loop is `c_f`. -/
 theorem loopWeight_vpFlavoring (P : Params) (hC : IsVP C a v w) (f : Fin 3) :
     loopWeight P C (vpFlavoring a f) = P.loopCoeff f := by
   classical
   rw [loopWeight, Fintype.prod_eq_single hC.closedLoop fun q hq => absurd (hC.eq_closedLoop q) hq]
-  have hmem0 : Equiv.Perm.SameCycle C.1.1
-      (Quotient.out (Quotient.mk (Equiv.Perm.SameCycle.setoid C.1.1) (.inr (Wick.fv v))))
+  have hmem0 : Equiv.Perm.SameCycle C.val.1
+      (Quotient.out (Quotient.mk (Equiv.Perm.SameCycle.setoid C.val.1) (.inr (Wick.fv v))))
       (.inr (Wick.fv v)) :=
-    Quotient.exact (Quotient.out_eq (Quotient.mk (Equiv.Perm.SameCycle.setoid C.1.1)
+    Quotient.exact (Quotient.out_eq (Quotient.mk (Equiv.Perm.SameCycle.setoid C.val.1)
       (.inr (Wick.fv v))))
   have hmem := hmem0.symm
   change P.loopCoeff (fermionFlavor (vpFlavoring a f) (Quotient.out (Quotient.mk
-    (Equiv.Perm.SameCycle.setoid C.1.1) (.inr (Wick.fv v))))) = _
+    (Equiv.Perm.SameCycle.setoid C.val.1) (.inr (Wick.fv v))))) = _
   rcases sameCycle_of_swap hC.vw hC.wv hmem with h | h <;> rw [h]
   · simp [fermionFlavor, vpFlavoring, hC.hav.symm]
   · simp [fermionFlavor, vpFlavoring, hC.haw.symm]
 
 /-- The fermion pairing of a vacuum polarization loop: two transpositions. -/
 theorem fst_eq (hC : IsVP C a v w) :
-    C.1.1 = Equiv.swap (.inl 0) (.inr (Wick.fv a)) *
+    C.val.1 = Equiv.swap (.inl 0) (.inr (Wick.fv a)) *
       Equiv.swap (.inr (Wick.fv v)) (.inr (Wick.fv w)) := by
   have hne : ∀ s t : Fin 3, s ≠ t → (Sum.inr (Wick.fv s) : Fin 1 ⊕ Wick.FermionVertex gauge3) ≠
       .inr (Wick.fv t) := fun s t h h' => h (fv3_injective (Sum.inr_injective h'))
@@ -360,15 +360,16 @@ theorem contractionAmplitude_eq (P : Params) (hC : IsVP C a v w) {φ : Flavoring
         ((1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (p' - p) ν ρ) *
         ((I * P.e) ^ 2 * (1 / I) ^ 2 *
           Matrix.trace (Dirac.gamma μ *
-            QED.OneLoop.electronPropagator (P.mass (φ.1 (Wick.fv v))) P.ε kV *
-            Dirac.gamma ρ * QED.OneLoop.electronPropagator (P.mass (φ.1 (Wick.fv v))) P.ε kW)) := by
+            QED.OneLoop.electronPropagator (P.mass (φ.val (Wick.fv v))) P.ε kV *
+            Dirac.gamma ρ * QED.OneLoop.electronPropagator (P.mass (φ.val (Wick.fv v))) P.ε
+                kW)) := by
   have hav := hC.hav
   have hvw := hC.hvw
   have haw := hC.haw
   have hprop : ∀ lor : Wick.PhotonSlot gauge3 → Fin 4,
       QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
           (lineMomentum C ![p'] ![p] ![p' - p] ℓ (.inr hC.photonLine))
-          (lor hC.photonLine.1) (lor hC.photonLine.head) =
+          (lor hC.photonLine.val) (lor hC.photonLine.head) =
         QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (p' - p) (lor (Wick.ps a)) (lor (Wick.ps w)) :=
     fun lor => photonPropagator_of_pair hP lor (hC.photon.line_spec _ _ _)
   rw [contractionAmplitude]

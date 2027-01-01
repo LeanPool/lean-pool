@@ -571,7 +571,7 @@ def scale (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
 @[expose]
 def index (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
     (i : system.CellIndex) : Fin d → ℤ :=
-  i.2.1
+  i.2.val
 
 /-- The selected physical cell. -/
 @[expose]
@@ -594,7 +594,7 @@ def boundaryBuffer (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
 /-- Every selected cell has its observation buffer inside the domain. -/
 theorem interiorBuffer_subset (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
     (i : system.CellIndex) : system.interiorBuffer i ⊆ U := by
-  exact (system.rows_eq i.1 i.2.1).mp i.2.2 |>.1
+  exact (system.rows_eq i.1 i.2.val).mp i.2.property |>.1
 
 /-- Every selected physical cell is contained in the domain. -/
 theorem cell_subset (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
@@ -649,8 +649,8 @@ theorem parent_not_admissible (system : EnlargedMarginRuledTriadicWhitneySystem 
     (i : system.CellIndex) :
     ¬ IsEnlargedMarginWhitneyAdmissible U (system.scale i + 1)
       (Transport.gridParent (system.index i)) := by
-  change ¬ IsEnlargedMarginWhitneyAdmissible U (i.1 + 1) (Transport.gridParent i.2.1)
-  have hi := (system.rows_eq i.1 i.2.1).mp i.2.2
+  change ¬ IsEnlargedMarginWhitneyAdmissible U (i.1 + 1) (Transport.gridParent i.2.val)
+  have hi := (system.rows_eq i.1 i.2.val).mp i.2.property
   exact hi.2 _ _ (by omega) (Transport.standardCell_subset_parent _ _)
 
 /-- Maximality makes the fixed factor-81 enlargement meet the boundary. -/

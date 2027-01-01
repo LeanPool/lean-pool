@@ -347,10 +347,10 @@ theorem jensen_of_isSoSConvex {J : Type*} [Fintype J] {f : MvPolynomial ι ℝ}
   refine of_isSumSq ∅ (isSumSq_jensen_of_isSoSConvex hf hw hw1) ?_ le_rfl
   have hy : ∀ j, (aeval (fun a ↦ (X (j, a) : MvPolynomial (J × ι) ℝ)) f).totalDegree ≤
       f.totalDegree := fun j ↦
-    (totalDegree_aeval_le f fun a ↦ (totalDegree_X _).le).trans_eq (mul_one _)
+    (totalDegree_aeval_le f fun a _ ↦ (totalDegree_X _).le).trans_eq (mul_one _)
   have hx : (aeval (fun a ↦ ∑ j, C (w j) * (X (j, a) : MvPolynomial (J × ι) ℝ)) f).totalDegree ≤
       f.totalDegree :=
-    (totalDegree_aeval_le f fun a ↦ totalDegree_finsetSum_le fun j _ ↦
+    (totalDegree_aeval_le f fun a _ ↦ totalDegree_finsetSum_le fun j _ ↦
       (totalDegree_C_mul_le _ _).trans (totalDegree_X _).le).trans_eq (mul_one _)
   exact (totalDegree_sub_le_of_le (totalDegree_finsetSum_le fun j _ ↦
     (totalDegree_C_mul_le _ _).trans (hy j)) hx).trans (by simp)

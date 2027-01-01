@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, GPT-5.6 Thinking
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.ForTauCeti.Analysis.InnerProductSpace.KyFan
@@ -157,7 +159,7 @@ theorem singularValues_offDiagonal_two_by_two (r : ℝ) :
     fin_cases i <;>
       simp [A, Matrix.toLpLin_apply, Matrix.vecHead, Matrix.vecTail] <;>
       ring
-  exact singularValues_eq_abs_pair_of_isSymmetric_sq
+  exact singularValues_eq_abs_pair_of_isSymmetric_sq (𝕜 := 𝕜)
     finrank_euclideanSpace_fin (EuclideanSpace.basisFun (Fin 2) 𝕜) A r hsym hsq
 
 -- `simp` closes some of the `fin_cases` branches outright, so the final `<;> ring`
@@ -195,7 +197,7 @@ theorem singularValues_lowerLeft_two_by_two (r : ℝ) :
         Matrix.vecHead, Matrix.vecTail, EuclideanSpace.basisFun_apply,
         sq_abs];
       ring
-  refine singularValues_eq_pair_of_gram_eq finrank_euclideanSpace_fin
+  refine singularValues_eq_pair_of_gram_eq (𝕜 := 𝕜) finrank_euclideanSpace_fin
     (EuclideanSpace.basisFun (Fin 2) 𝕜) A (abs_nonneg r) le_rfl
     (abs_nonneg r) ?_
   simpa using hgram

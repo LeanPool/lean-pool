@@ -52,7 +52,7 @@ theorem serrin_slice_memLp_ae {E : Type} [NormedAddCommGroup E] {T : ℝ}
     rw [← lintegral_prod_symm _ hgm]
     exact hfin
   filter_upwards [hfm.prodMk_right, ae_lt_top' hGm hGfin] with s hs hlt
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hqtop hs]
+  rw [memLp_iff_eLpNorm_of_ne_zero hq0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hqtop hs]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hlt.ne
 
 /-- A square-integrable weakly differentiable field that is weakly

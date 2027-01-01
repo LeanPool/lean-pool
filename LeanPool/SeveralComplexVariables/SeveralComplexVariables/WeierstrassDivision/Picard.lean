@@ -7,6 +7,7 @@ module
 
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.LocallyUniform
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.WeierstrassDivision.CoordinatePower
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # Picard iteration for Weierstrass division
@@ -74,9 +75,9 @@ perturbation `h` of `z ^ d`: `s 0 = 0`, and `s (k+1)` is the coordinate-power qu
   | 0 => ⟨0, differentiableOn_const 0⟩
   | (k + 1) =>
     let prev := picardApprox d r R hr hR h g hg hh k
-    ⟨(coordinatePower_division d hR (hg.sub (hh.mul prev.2))).choose,
+    ⟨(coordinatePower_division d hR (hg.sub (hh.mul prev.property))).choose,
       (coordinatePower_division d hR
-        (hg.sub (hh.mul prev.2))).choose_spec.choose_spec.1.differentiableOn_quotient⟩
+        (hg.sub (hh.mul prev.property))).choose_spec.choose_spec.1.differentiableOn_quotient⟩
 
 /-- The remainder coefficients accompanying `picardApprox`'s quotient at each step. -/
 noncomputable def picardApproxCoeff (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ i, 0 < r i) (hR : 0 < R)
@@ -84,7 +85,7 @@ noncomputable def picardApproxCoeff (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : �
     (hh : DifferentiableOn ℂ h (polydisc 0 r ×ˢ ball 0 R)) (k : ℕ) :
     Fin d → (ι → ℂ) → ℂ :=
   (coordinatePower_division d hR
-    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).2))).choose_spec.choose
+    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).property))).choose_spec.choose
 
 /-- Each Picard step genuinely divides `g - h * (previous step)` by `z ^ d`. -/
 theorem picardApprox_succ_isWeierstrassDivisionOn (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ i, 0 < r i)
@@ -92,22 +93,22 @@ theorem picardApprox_succ_isWeierstrassDivisionOn (d : ℕ) (r : ι → ℝ) (R 
     (h g : (ι → ℂ) × ℂ → ℂ) (hg : DifferentiableOn ℂ g (polydisc 0 r ×ˢ ball 0 R))
     (hh : DifferentiableOn ℂ h (polydisc 0 r ×ˢ ball 0 R)) (k : ℕ) :
     IsWeierstrassDivisionOn (fun z => z.2 ^ d)
-      (g - h * (picardApprox d r R hr hR h g hg hh k).1)
-      (picardApprox d r R hr hR h g hg hh (k + 1)).1
+      (g - h * (picardApprox d r R hr hR h g hg hh k).val)
+      (picardApprox d r R hr hR h g hg hh (k + 1)).val
       (picardApproxCoeff d r R hr hR h g hg hh k) (polydisc 0 r) R :=
   (coordinatePower_division d hR
-    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).2))).choose_spec.choose_spec.1
+    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).property))).choose_spec.choose_spec.1
 
 /-- The quotient bound of `coordinatePower_division`, specialized to a Picard step. -/
 theorem picardApprox_succ_bound (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ i, 0 < r i) (hR : 0 < R)
     (h g : (ι → ℂ) × ℂ → ℂ) (hg : DifferentiableOn ℂ g (polydisc 0 r ×ˢ ball 0 R))
     (hh : DifferentiableOn ℂ h (polydisc 0 r ×ˢ ball 0 R)) (k : ℕ) (M : ℝ) (hM0 : 0 ≤ M)
     (hb : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(g - h * (picardApprox d r R hr hR h g hg hh k).1) z‖ ≤ M) :
+      ‖(g - h * (picardApprox d r R hr hR h g hg hh k).val) z‖ ≤ M) :
     ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(picardApprox d r R hr hR h g hg hh (k + 1)).1 z‖ ≤ ((d + 1 : ℕ) : ℝ) / R ^ d * M :=
+      ‖(picardApprox d r R hr hR h g hg hh (k + 1)).val z‖ ≤ ((d + 1 : ℕ) : ℝ) / R ^ d * M :=
   (coordinatePower_division d hR
-    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).2))).choose_spec.choose_spec.2.1 M
+    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).property))).choose_spec.choose_spec.2.1 M
     hM0 hb
 
 /-- Uniqueness of `coordinatePower_division`, specialized to a Picard step: any other valid
@@ -117,12 +118,13 @@ theorem picardApprox_succ_unique (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ 
     (hh : DifferentiableOn ℂ h (polydisc 0 r ×ˢ ball 0 R)) (k : ℕ)
     (q' : (ι → ℂ) × ℂ → ℂ) (a' : Fin d → (ι → ℂ) → ℂ)
     (hdiv' : IsWeierstrassDivisionOn (fun z => z.2 ^ d)
-      (g - h * (picardApprox d r R hr hR h g hg hh k).1) q' a' (polydisc 0 r) R) :
-    EqOn (picardApprox d r R hr hR h g hg hh (k + 1)).1 q'
+      (g - h * (picardApprox d r R hr hR h g hg hh k).val) q' a' (polydisc 0 r) R) :
+    EqOn (picardApprox d r R hr hR h g hg hh (k + 1)).val q'
         (polydisc 0 r ×ˢ ball 0 R) ∧
       ∀ j, EqOn (picardApproxCoeff d r R hr hR h g hg hh k j) (a' j) (polydisc 0 r) :=
   (coordinatePower_division d hR
-    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).2))).choose_spec.choose_spec.2.2 q' a'
+    (hg.sub (hh.mul (picardApprox d r R hr hR h g hg hh k).property))).choose_spec.choose_spec.2.2
+    q' a'
     hdiv'
 
 /-- Iterated derivatives converge along a locally uniform limit of holomorphic one-variable
@@ -153,33 +155,33 @@ theorem picardApprox_diff_bound (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ i
     (M : ℝ) (hM0 : 0 ≤ M) (hgb : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R, ‖g z‖ ≤ M)
     (hhb : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R, ‖h z‖ ≤ R ^ d / (2 * (d + 1))) :
     ∀ k, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(picardApprox d r R hr hR h g hg hh (k + 1)).1 z -
-          (picardApprox d r R hr hR h g hg hh k).1 z‖ ≤
+      ‖(picardApprox d r R hr hR h g hg hh (k + 1)).val z -
+          (picardApprox d r R hr hR h g hg hh k).val z‖ ≤
         ((d + 1 : ℕ) : ℝ) / R ^ d * M * (1 / 2) ^ k := by
   intro k
   induction k with
   | zero =>
     intro z hz
     have hb : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-        ‖(g - h * (picardApprox d r R hr hR h g hg hh 0).1) z‖ ≤ M := by
+        ‖(g - h * (picardApprox d r R hr hR h g hg hh 0).val) z‖ ≤ M := by
       intro z hz
-      change ‖g z - h z * (picardApprox d r R hr hR h g hg hh 0).1 z‖ ≤ M
+      change ‖g z - h z * (picardApprox d r R hr hR h g hg hh 0).val z‖ ≤ M
       simpa [picardApprox] using hgb z hz
     have hbnd := picardApprox_succ_bound d r R hr hR h g hg hh 0 M hM0 hb z hz
     simpa [picardApprox] using hbnd
   | succ k ih =>
     intro z hz
-    set sk := (picardApprox d r R hr hR h g hg hh k).1 with hskdef
-    set sk1 := (picardApprox d r R hr hR h g hg hh (k + 1)).1 with hsk1def
-    set sk2 := (picardApprox d r R hr hR h g hg hh (k + 2)).1 with hsk2def
+    set sk := (picardApprox d r R hr hR h g hg hh k).val with hskdef
+    set sk1 := (picardApprox d r R hr hR h g hg hh (k + 1)).val with hsk1def
+    set sk2 := (picardApprox d r R hr hR h g hg hh (k + 2)).val with hsk2def
     set ak := picardApproxCoeff d r R hr hR h g hg hh k with hakdef
     set ak1 := picardApproxCoeff d r R hr hR h g hg hh (k + 1) with hak1def
     have hdivk := picardApprox_succ_isWeierstrassDivisionOn d r R hr hR h g hg hh k
     have hdivk1 := picardApprox_succ_isWeierstrassDivisionOn d r R hr hR h g hg hh (k + 1)
     have hQA : IsWeierstrassDivisionOn (fun z => z.2 ^ d) (h * (sk1 - sk))
         (sk1 - sk2) (fun j => ak j - ak1 j) (polydisc 0 r) R := by
-      refine ⟨(picardApprox d r R hr hR h g hg hh (k + 1)).2.sub
-        (picardApprox d r R hr hR h g hg hh (k + 2)).2,
+      refine ⟨(picardApprox d r R hr hR h g hg hh (k + 1)).property.sub
+        (picardApprox d r R hr hR h g hg hh (k + 2)).property,
         fun j => (hdivk.differentiableOn_coeff j).sub (hdivk1.differentiableOn_coeff j), ?_⟩
       intro w hw
       have e1 := hdivk.eq hw
@@ -194,8 +196,8 @@ theorem picardApprox_diff_bound (d : ℕ) (r : ι → ℝ) (R : ℝ) (hr : ∀ i
         rw [← e1', ← e2']; ring
       rw [this]; ring
     obtain ⟨q'', a'', hdiv'', hbound'', huniq''⟩ := coordinatePower_division d hR
-      (hh.mul ((picardApprox d r R hr hR h g hg hh (k + 1)).2.sub
-        (picardApprox d r R hr hR h g hg hh k).2))
+      (hh.mul ((picardApprox d r R hr hR h g hg hh (k + 1)).property.sub
+        (picardApprox d r R hr hR h g hg hh k).property))
     have hEq := (huniq'' (sk1 - sk2) (fun j => ak j - ak1 j) hQA).1
     have hbndM : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
         ‖(h * (sk1 - sk)) z‖ ≤ (R ^ d / (2 * (d + 1))) *
@@ -231,22 +233,22 @@ theorem exists_tendstoUniformlyOn_picardApprox (d : ℕ) (r : ι → ℝ) (R : �
     ∃ S : (ι → ℂ) × ℂ → ℂ,
       AnalyticOnNhd ℂ S (polydisc 0 r ×ˢ ball 0 R) ∧
       ∀ n, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-        ‖(picardApprox d r R hr hR h g hg hh n).1 z - S z‖ ≤
+        ‖(picardApprox d r R hr hR h g hg hh n).val z - S z‖ ≤
           ((d + 1 : ℕ) : ℝ) / R ^ d * M * (1 / 2) ^ n / (1 - 1 / 2) := by
   set sSeq := fun k => picardApprox d r R hr hR h g hg hh k with hsSeqdef
   set B : ℝ := ((d + 1 : ℕ) : ℝ) / R ^ d * M with hBdef
   have hB0 : 0 ≤ B := by rw [hBdef]; positivity
   have hdiff : ∀ k, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(sSeq (k + 1)).1 z - (sSeq k).1 z‖ ≤ B * (1 / 2) ^ k :=
+      ‖(sSeq (k + 1)).val z - (sSeq k).val z‖ ≤ B * (1 / 2) ^ k :=
     picardApprox_diff_bound d r R hr hR h g hg hh M hM0 hgb hhb
-  have hpt : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R, CauchySeq (fun k => (sSeq k).1 z) := by
+  have hpt : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R, CauchySeq (fun k => (sSeq k).val z) := by
     intro z hz
     apply cauchySeq_of_le_geometric (r := 1 / 2) (C := B) (by norm_num)
     intro n
     rw [dist_eq_norm, norm_sub_rev]
     exact hdiff n z hz
   have hex : ∀ z : (ι → ℂ) × ℂ, ∃ y : ℂ,
-      z ∈ polydisc 0 r ×ˢ ball 0 R → Tendsto (fun k => (sSeq k).1 z) atTop (𝓝 y) := by
+      z ∈ polydisc 0 r ×ˢ ball 0 R → Tendsto (fun k => (sSeq k).val z) atTop (𝓝 y) := by
     intro z
     by_cases hz : z ∈ polydisc 0 r ×ˢ ball 0 R
     · obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete (hpt z hz)
@@ -254,28 +256,28 @@ theorem exists_tendstoUniformlyOn_picardApprox (d : ℕ) (r : ι → ℝ) (R : �
     · exact ⟨0, fun hz' => absurd hz' hz⟩
   choose S hStendsto using hex
   have hSbound : ∀ n, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(sSeq n).1 z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := by
+      ‖(sSeq n).val z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := by
     intro n z hz
     have h := dist_le_of_le_geometric_of_tendsto (r := 1 / 2) (C := B) (by norm_num)
-      (f := fun k => (sSeq k).1 z) (fun k => by
+      (f := fun k => (sSeq k).val z) (fun k => by
         rw [dist_eq_norm, norm_sub_rev]; exact hdiff k z hz)
       (hStendsto z hz) n
     rwa [dist_eq_norm] at h
-  have hTU : TendstoUniformlyOn (fun k z => (sSeq k).1 z) S atTop
+  have hTU : TendstoUniformlyOn (fun k z => (sSeq k).val z) S atTop
       (polydisc 0 r ×ˢ ball 0 R) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
     rcases eq_or_lt_of_le hB0 with hB0' | hB0'
     · filter_upwards with n z hz
       rw [dist_comm, dist_eq_norm]
-      calc ‖(sSeq n).1 z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := hSbound n z hz
+      calc ‖(sSeq n).val z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := hSbound n z hz
         _ = 0 := by rw [← hB0']; ring
         _ < ε := hε
     · obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one
         (show (0:ℝ) < ε * (1 - 1/2) / B by positivity) (by norm_num : (1/2:ℝ) < 1)
       filter_upwards [eventually_ge_atTop N] with n hn z hz
       rw [dist_comm, dist_eq_norm]
-      calc ‖(sSeq n).1 z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := hSbound n z hz
+      calc ‖(sSeq n).val z - S z‖ ≤ B * (1 / 2) ^ n / (1 - 1 / 2) := hSbound n z hz
         _ ≤ B * (1 / 2) ^ N / (1 - 1 / 2) := by
               have hpow : (1 / 2 : ℝ) ^ n ≤ (1 / 2 : ℝ) ^ N :=
                 pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
@@ -289,7 +291,7 @@ theorem exists_tendstoUniformlyOn_picardApprox (d : ℕ) (r : ι → ℝ) (R : �
     TendstoLocallyUniformlyOn.analyticOnNhd_of_finiteDimensional
       hTU.tendstoLocallyUniformlyOn
       (Filter.Eventually.of_forall fun k =>
-        (sSeq k).2.analyticOnNhd_of_finiteDimensional (isOpen_polydisc _ _ |>.prod
+        (sSeq k).property.analyticOnNhd_of_finiteDimensional (isOpen_polydisc _ _ |>.prod
           isOpen_ball))
       (isOpen_polydisc _ _ |>.prod isOpen_ball)
   exact ⟨S, hSanalytic, hSbound⟩
@@ -304,19 +306,19 @@ private theorem tendstoUniformlyOn_picardRemainder
     (hhb : ∀ z ∈ polydisc 0 r ×ˢ ball 0 R, ‖h z‖ ≤ R ^ d / (2 * (d + 1)))
     (M : ℝ) (hM0 : 0 ≤ M) (S : (ι → ℂ) × ℂ → ℂ)
     (hSbound : ∀ k, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(picardApprox d r R hr hR h g hg hh k).1 z - S z‖ ≤
+      ‖(picardApprox d r R hr hR h g hg hh k).val z - S z‖ ≤
         ((d + 1 : ℕ) : ℝ) / R ^ d * M * (1 / 2) ^ k / (1 - 1 / 2))
     {w : ι → ℂ} (hw : w ∈ polydisc 0 r) :
     TendstoUniformlyOn
-      (fun k ζ => g (w, ζ) - h (w, ζ) * (picardApprox d r R hr hR h g hg hh k).1 (w, ζ) -
-        ζ ^ d * (picardApprox d r R hr hR h g hg hh (k + 1)).1 (w, ζ))
+      (fun k ζ => g (w, ζ) - h (w, ζ) * (picardApprox d r R hr hR h g hg hh k).val (w, ζ) -
+        ζ ^ d * (picardApprox d r R hr hR h g hg hh (k + 1)).val (w, ζ))
       (fun ζ => g (w, ζ) - h (w, ζ) * S (w, ζ) - ζ ^ d * S (w, ζ))
       atTop (ball (0 : ℂ) R) := by
   let sSeq := fun k => picardApprox d r R hr hR h g hg hh k
   let B : ℝ := ((d + 1 : ℕ) : ℝ) / R ^ d * M
   let rFun := fun z => g z - h z * S z - z.2 ^ d * S z
-  let Fk := fun k ζ => g (w, ζ) - h (w, ζ) * (sSeq k).1 (w, ζ) -
-    ζ ^ d * (sSeq (k + 1)).1 (w, ζ)
+  let Fk := fun k ζ => g (w, ζ) - h (w, ζ) * (sSeq k).val (w, ζ) -
+    ζ ^ d * (sSeq (k + 1)).val (w, ζ)
   have hFkbound : ∀ k, ∀ ζ' ∈ ball (0 : ℂ) R, ‖Fk k ζ' - rFun (w, ζ')‖ ≤
       (R ^ d / (2 * (d + 1))) * (B * (1 / 2) ^ k / (1 - 1 / 2)) +
         R ^ d * (B * (1 / 2) ^ (k + 1) / (1 - 1 / 2)) := by
@@ -327,22 +329,22 @@ private theorem tendstoUniformlyOn_picardRemainder
     have hζ'le : ‖ζ'‖ ≤ R := (mem_ball_zero_iff.mp hζ').le
     have hhle : ‖h (w, ζ')‖ ≤ R ^ d / (2 * (d + 1)) := hhb (w, ζ') hwz'
     have hdiff_eq : Fk k ζ' - rFun (w, ζ') =
-        -(h (w, ζ') * ((sSeq k).1 (w, ζ') - S (w, ζ'))) -
-          ζ' ^ d * ((sSeq (k + 1)).1 (w, ζ') - S (w, ζ')) := by
-      change (g (w, ζ') - h (w, ζ') * (sSeq k).1 (w, ζ') -
-          ζ' ^ d * (sSeq (k + 1)).1 (w, ζ')) -
+        -(h (w, ζ') * ((sSeq k).val (w, ζ') - S (w, ζ'))) -
+          ζ' ^ d * ((sSeq (k + 1)).val (w, ζ') - S (w, ζ')) := by
+      change (g (w, ζ') - h (w, ζ') * (sSeq k).val (w, ζ') -
+          ζ' ^ d * (sSeq (k + 1)).val (w, ζ')) -
         (g (w, ζ') - h (w, ζ') * S (w, ζ') - ζ' ^ d * S (w, ζ')) = _
       ring
     rw [hdiff_eq]
-    calc ‖-(h (w, ζ') * ((sSeq k).1 (w, ζ') - S (w, ζ'))) -
-          ζ' ^ d * ((sSeq (k + 1)).1 (w, ζ') - S (w, ζ'))‖
-        = ‖h (w, ζ') * ((sSeq k).1 (w, ζ') - S (w, ζ')) +
-            ζ' ^ d * ((sSeq (k + 1)).1 (w, ζ') - S (w, ζ'))‖ := by
+    calc ‖-(h (w, ζ') * ((sSeq k).val (w, ζ') - S (w, ζ'))) -
+          ζ' ^ d * ((sSeq (k + 1)).val (w, ζ') - S (w, ζ'))‖
+        = ‖h (w, ζ') * ((sSeq k).val (w, ζ') - S (w, ζ')) +
+            ζ' ^ d * ((sSeq (k + 1)).val (w, ζ') - S (w, ζ'))‖ := by
           rw [← norm_neg]; congr 1; ring
-      _ ≤ ‖h (w, ζ') * ((sSeq k).1 (w, ζ') - S (w, ζ'))‖ +
-            ‖ζ' ^ d * ((sSeq (k + 1)).1 (w, ζ') - S (w, ζ'))‖ := norm_add_le _ _
-      _ = ‖h (w, ζ')‖ * ‖(sSeq k).1 (w, ζ') - S (w, ζ')‖ +
-            ‖ζ'‖ ^ d * ‖(sSeq (k + 1)).1 (w, ζ') - S (w, ζ')‖ := by
+      _ ≤ ‖h (w, ζ') * ((sSeq k).val (w, ζ') - S (w, ζ'))‖ +
+            ‖ζ' ^ d * ((sSeq (k + 1)).val (w, ζ') - S (w, ζ'))‖ := norm_add_le _ _
+      _ = ‖h (w, ζ')‖ * ‖(sSeq k).val (w, ζ') - S (w, ζ')‖ +
+            ‖ζ'‖ ^ d * ‖(sSeq (k + 1)).val (w, ζ') - S (w, ζ')‖ := by
           rw [norm_mul, norm_mul, norm_pow]
       _ ≤ (R ^ d / (2 * (d + 1))) * (B * (1 / 2) ^ k / (1 - 1 / 2)) +
             R ^ d * (B * (1 / 2) ^ (k + 1) / (1 - 1 / 2)) := by
@@ -418,7 +420,7 @@ theorem exists_weierstrassRemainder_eq_of_tendstoUniformlyOn_picardApprox
     (M : ℝ) (hM0 : 0 ≤ M) (S : (ι → ℂ) × ℂ → ℂ)
     (hSdiff : DifferentiableOn ℂ S (polydisc 0 r ×ˢ ball 0 R))
     (hSbound : ∀ n, ∀ z ∈ polydisc 0 r ×ˢ ball 0 R,
-      ‖(picardApprox d r R hr hR h g hg hh n).1 z - S z‖ ≤
+      ‖(picardApprox d r R hr hR h g hg hh n).val z - S z‖ ≤
         ((d + 1 : ℕ) : ℝ) / R ^ d * M * (1 / 2) ^ n / (1 - 1 / 2)) :
     ∃ a : Fin d → (ι → ℂ) → ℂ, (∀ j, DifferentiableOn ℂ (a j) (polydisc (0 : ι → ℂ) r)) ∧
       ∀ w ∈ polydisc (0 : ι → ℂ) r, ∀ ζ ∈ ball (0 : ℂ) R,
@@ -436,15 +438,15 @@ theorem exists_weierstrassRemainder_eq_of_tendstoUniformlyOn_picardApprox
       hrFunDiffFull hR (j : ℕ)).const_mul _
   refine ⟨aOut, haDiff, fun w hw ζ hζ => ?_⟩
   set Fk : ℕ → ℂ → ℂ := fun k ζ' =>
-    g (w, ζ') - h (w, ζ') * (sSeq k).1 (w, ζ') - ζ' ^ d * (sSeq (k + 1)).1 (w, ζ') with hFkdef
+    g (w, ζ') - h (w, ζ') * (sSeq k).val (w, ζ') - ζ' ^ d * (sSeq (k + 1)).val (w, ζ') with hFkdef
   have hFkeq : ∀ k, ∀ ζ' ∈ ball (0 : ℂ) R, Fk k ζ' =
       weierstrassRemainder (picardApproxCoeff d r R hr hR h g hg hh k) (w, ζ') := by
     intro k ζ' hζ'
     have hthis := (picardApprox_succ_isWeierstrassDivisionOn d r R hr hR h g hg hh k).eq
       (⟨hw, hζ'⟩ : (w, ζ') ∈ polydisc 0 r ×ˢ ball 0 R)
-    change g (w, ζ') - h (w, ζ') * (sSeq k).1 (w, ζ') - ζ' ^ d * (sSeq (k + 1)).1 (w, ζ') = _
-    have hthis' : g (w, ζ') - h (w, ζ') * (sSeq k).1 (w, ζ') =
-        (sSeq (k + 1)).1 (w, ζ') * ζ' ^ d +
+    change g (w, ζ') - h (w, ζ') * (sSeq k).val (w, ζ') - ζ' ^ d * (sSeq (k + 1)).val (w, ζ') = _
+    have hthis' : g (w, ζ') - h (w, ζ') * (sSeq k).val (w, ζ') =
+        (sSeq (k + 1)).val (w, ζ') * ζ' ^ d +
           weierstrassRemainder (picardApproxCoeff d r R hr hR h g hg hh k) (w, ζ') := hthis
     rw [hthis']; ring
   have hFkTU : TendstoUniformlyOn Fk (fun ζ' => rFun (w, ζ')) atTop (ball (0 : ℂ) R) :=
@@ -455,10 +457,10 @@ theorem exists_weierstrassRemainder_eq_of_tendstoUniformlyOn_picardApprox
       differentiableOn_snd_slice hg hw
     have h2 : DifferentiableOn ℂ (fun ζ' => h (w, ζ')) (ball (0:ℂ) R) :=
       differentiableOn_snd_slice hh hw
-    have h3 : DifferentiableOn ℂ (fun ζ' => (sSeq k).1 (w, ζ')) (ball (0:ℂ) R) :=
-      differentiableOn_snd_slice (sSeq k).2 hw
-    have h4 : DifferentiableOn ℂ (fun ζ' => (sSeq (k+1)).1 (w, ζ')) (ball (0:ℂ) R) :=
-      differentiableOn_snd_slice (sSeq (k+1)).2 hw
+    have h3 : DifferentiableOn ℂ (fun ζ' => (sSeq k).val (w, ζ')) (ball (0:ℂ) R) :=
+      differentiableOn_snd_slice (sSeq k).property hw
+    have h4 : DifferentiableOn ℂ (fun ζ' => (sSeq (k+1)).val (w, ζ')) (ball (0:ℂ) R) :=
+      differentiableOn_snd_slice (sSeq (k+1)).property hw
     exact (h1.sub (h2.mul h3)).sub ((differentiableOn_pow d).mul h4)
   exact eq_taylorPolynomial_of_tendstoUniformlyOn
     (a := fun k j => picardApproxCoeff d r R hr hR h g hg hh k j w)

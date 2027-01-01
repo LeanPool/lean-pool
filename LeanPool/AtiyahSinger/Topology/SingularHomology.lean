@@ -227,7 +227,7 @@ theorem existsUnique_relativeSingularChainsRationalization
   let q := singularChainsRationalization X ≫
     (ℚResC).map (relativeSingularChainsProjection ℚ A)
   have hzero : singularSubspaceChains ℤ A ≫ q = 0 := by
-    have h := hordinarySquare (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))
+    have h := hordinarySquare (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))
     change singularSubspaceChains ℤ A ≫ singularChainsRationalization X =
       singularChainsRationalization A ≫ (ℚResC).map (singularSubspaceChains ℚ A) at h
     dsimp only [q]

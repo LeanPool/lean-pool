@@ -136,9 +136,9 @@ namespace SMObject
 variable {μ : Cardinal.{u}}
 
 /-- The model under a coded object. -/
-def model (X : SMObject K μ) : Model K.τ := ⟨μ.ord.ToType, X.1⟩
+def model (X : SMObject K μ) : Model K.τ := ⟨μ.ord.ToType, X.val⟩
 
-theorem mem (X : SMObject K μ) : K.Mem X.model := X.2
+theorem mem (X : SMObject K μ) : K.Mem X.model := X.property
 
 theorem card (X : SMObject K μ) : Model.card X.model = μ :=
   Cardinal.mk_ord_toType μ

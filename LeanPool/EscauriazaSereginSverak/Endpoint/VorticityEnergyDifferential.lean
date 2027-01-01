@@ -165,31 +165,24 @@ theorem smoothVorticityEnergyDifferentialInequality
     (hF : ∀ j i, ContDiff ℝ (⊤ : ℕ∞) (fun w : Vec3 × ℝ => F w j i))
     (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hzc : ∀ t : ℝ, HasCompactSupport (fun x : Vec3 => z (x, t)))
-    (heq : ∀ (x : Vec3) (t : ℝ) (i : Fin 3),
-      CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) -
+    (heq : ∀ (x : Vec3) (t : ℝ) (i : Fin 3), CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) -
         ∑ j : Fin 3, CKN.spatialSecondPartial
           (show ParabolicPoint → ℝ from fun w => z w i) j j (x, t) =
-      -(∑ j : Fin 3, CKN.spatialPartial
-          (show ParabolicPoint → ℝ from fun w =>
+      -(∑ j : Fin 3, CKN.spatialPartial (show ParabolicPoint → ℝ from fun w =>
             v w j * z w i - z w j * v w i) j (x, t)) +
-        ∑ j : Fin 3, CKN.spatialPartial
-          (show ParabolicPoint → ℝ from fun w => F w j i) j (x, t) +
+        ∑ j : Fin 3, CKN.spatialPartial (show ParabolicPoint → ℝ from fun w => F w j i) j (x, t) +
         g (x, t) i)
     (M : ℝ) (hM : 0 ≤ M)
     (hvbound : ∀ x t, vec3EuclideanNorm (v (x, t)) ≤ M)
     (hF2 : ∀ t : ℝ, Integrable
       (fun x : Vec3 => ∑ j : Fin 3, ∑ i : Fin 3, (F (x, t) j i) ^ 2) volume)
-    (hg2 : ∀ t : ℝ, Integrable
-      (fun x : Vec3 => ∑ i : Fin 3, (g (x, t) i) ^ 2) volume) :
-    ∀ t : ℝ,
-      2 * (∫ x : Vec3, ∑ i : Fin 3,
+    (hg2 : ∀ t : ℝ, Integrable (fun x : Vec3 => ∑ i : Fin 3, (g (x, t) i) ^ 2) volume) :
+    ∀ t : ℝ, 2 * (∫ x : Vec3, ∑ i : Fin 3,
         CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) * z (x, t) i) +
         ∫ x : Vec3, ∑ j : Fin 3, ∑ i : Fin 3,
           (CKN.spatialPartial (fun w : Vec3 × ℝ => z w i) j (x, t)) ^ 2 ≤
-      (72 * M ^ 2 + 1) *
-          (∫ x : Vec3, ∑ i : Fin 3, (z (x, t) i) ^ 2) +
-        2 * (∫ x : Vec3, ∑ j : Fin 3, ∑ i : Fin 3,
-          (F (x, t) j i) ^ 2) +
+      (72 * M ^ 2 + 1) * (∫ x : Vec3, ∑ i : Fin 3, (z (x, t) i) ^ 2) +
+        2 * (∫ x : Vec3, ∑ j : Fin 3, ∑ i : Fin 3, (F (x, t) j i) ^ 2) +
         ∫ x : Vec3, ∑ i : Fin 3, (g (x, t) i) ^ 2 := by
   intro t
   let Z : Fin 3 → Vec3 → ℝ := fun i x => z (x, t) i
@@ -211,24 +204,20 @@ theorem smoothVorticityEnergyDifferentialInequality
     ∑ i : Fin 3, ∑ j : Fin 3, H j i x * G j i x
   let W : Vec3 → ℝ := fun x => ∑ i : Fin 3, g (x, t) i * Z i x
   have hZsmooth (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (Z i) := by
-    exact vorticityEnergy_slice_contDiff
-      (vorticityEnergy_fieldComponent_contDiff hz i) t
+    exact vorticityEnergy_slice_contDiff (vorticityEnergy_fieldComponent_contDiff hz i) t
   have hZcompact (i : Fin 3) : HasCompactSupport (Z i) := by
     exact vorticityEnergy_component_hasCompactSupport (hzc t) i
   have hTsmooth (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (T i) := by
-    exact (CKN.contDiff_timePartial
-      (vorticityEnergy_fieldComponent_contDiff hz i)).comp
+    exact (CKN.contDiff_timePartial (vorticityEnergy_fieldComponent_contDiff hz i)).comp
         (contDiff_id.prodMk contDiff_const)
   have hGsmooth (j i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (G j i) := by
     exact CKN.contDiff_spatialDeriv_smooth (hZsmooth i) j
   have hGcompact (j i : Fin 3) : HasCompactSupport (G j i) := by
-    change HasCompactSupport
-      (CKN.spatialDeriv (fun x : Vec3 => z (x, t) i) j)
+    change HasCompactSupport (CKN.spatialDeriv (fun x : Vec3 => z (x, t) i) j)
     let zi : Vec3 × ℝ → ℝ := fun w => z w i
     have hziCompact : HasCompactSupport (fun x : Vec3 => zi (x, t)) := by
       exact vorticityEnergy_component_hasCompactSupport (hzc t) i
-    simpa only [zi] using
-      (vorticityEnergy_first_slice_hasCompactSupport
+    simpa only [zi] using (vorticityEnergy_first_slice_hasCompactSupport
         (f := zi) (t := t) hziCompact j)
   have hAsmooth (j i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (A j i) := by
     have hvj : ContDiff ℝ (⊤ : ℕ∞) (fun x : Vec3 => v (x, t) j) :=
@@ -253,65 +242,50 @@ theorem smoothVorticityEnergyDifferentialInequality
         simpa only [pow_two] using
           (vorticityEnergy_integrable_mul_compact (hGsmooth j i).continuous
             (hGsmooth j i).continuous (hGcompact j i))
-    change Integrable (fun x : Vec3 => ∑ j : Fin 3, ∑ i : Fin 3,
-      (G j i x) ^ 2) volume
+    change Integrable (fun x : Vec3 => ∑ j : Fin 3, ∑ i : Fin 3, (G j i x) ^ 2) volume
     exact integrable_finsetSum Finset.univ (fun j _ =>
       integrable_finsetSum Finset.univ (fun i _ => hi i j))
   have hBint : Integrable B volume := by
-    have hi (j i : Fin 3) : Integrable
-        (fun x : Vec3 => A j i x * G j i x) volume :=
+    have hi (j i : Fin 3) : Integrable (fun x : Vec3 => A j i x * G j i x) volume :=
       vorticityEnergy_integrable_mul_compact (hAsmooth j i).continuous
         (hGsmooth j i).continuous (hGcompact j i)
-    change Integrable (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3,
-      A j i x * G j i x) volume
+    change Integrable (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, A j i x * G j i x) volume
     exact integrable_finsetSum Finset.univ (fun i _ =>
       integrable_finsetSum Finset.univ (fun j _ => hi j i))
   have hCint : Integrable C volume := by
-    have hi (j i : Fin 3) : Integrable
-        (fun x : Vec3 => H j i x * G j i x) volume :=
+    have hi (j i : Fin 3) : Integrable (fun x : Vec3 => H j i x * G j i x) volume :=
       vorticityEnergy_integrable_mul_compact (hHsmooth j i).continuous
         (hGsmooth j i).continuous (hGcompact j i)
-    change Integrable (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3,
-      H j i x * G j i x) volume
+    change Integrable (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, H j i x * G j i x) volume
     exact integrable_finsetSum Finset.univ (fun i _ =>
       integrable_finsetSum Finset.univ (fun j _ => hi j i))
   have hWint : Integrable W volume := by
-    have hi (i : Fin 3) : Integrable
-        (fun x : Vec3 => g (x, t) i * Z i x) volume :=
-      vorticityEnergy_integrable_mul_compact
-        (vorticityEnergy_slice_contDiff
+    have hi (i : Fin 3) : Integrable (fun x : Vec3 => g (x, t) i * Z i x) volume :=
+      vorticityEnergy_integrable_mul_compact (vorticityEnergy_slice_contDiff
           ((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp hg) t).continuous
         (hZsmooth i).continuous (hZcompact i)
-    change Integrable (fun x : Vec3 => ∑ i : Fin 3,
-      g (x, t) i * Z i x) volume
+    change Integrable (fun x : Vec3 => ∑ i : Fin 3, g (x, t) i * Z i x) volume
     exact integrable_finsetSum Finset.univ (fun i _ => hi i)
   have hSint : Integrable S volume := by
     have hi (i : Fin 3) : Integrable (fun x : Vec3 => (Z i x) ^ 2) volume :=
       by
-        simpa only [pow_two] using
-          (vorticityEnergy_integrable_mul_compact (hZsmooth i).continuous
+        simpa only [pow_two] using (vorticityEnergy_integrable_mul_compact (hZsmooth i).continuous
             (hZsmooth i).continuous (hZcompact i))
     change Integrable (fun x : Vec3 => ∑ i : Fin 3, (Z i x) ^ 2) volume
     exact integrable_finsetSum Finset.univ (fun i _ => hi i)
   have hPint : Integrable P volume := by simpa [P, H] using hF2 t
   have hRint : Integrable R volume := by simpa [R] using hg2 t
-  have hcomponent (i : Fin 3) :=
-    smoothVorticityComponentEnergyBalance hv hz hF hg hzc heq t i
-  have htotal :
-      (∫ x : Vec3, Q x ∂volume) + ∫ x : Vec3, D x ∂volume =
-        (∫ x : Vec3, B x ∂volume) - ∫ x : Vec3, C x ∂volume +
-          ∫ x : Vec3, W x ∂volume := by
-    have hQ : (∑ i : Fin 3, ∫ x : Vec3, T i x * Z i x ∂volume) =
-        ∫ x : Vec3, Q x ∂volume := by
-      simpa [Q] using (vorticityEnergy_integral_finsetSum
-        (fun i => by
+  have hcomponent (i : Fin 3) := smoothVorticityComponentEnergyBalance hv hz hF hg hzc heq t i
+  have htotal : (∫ x : Vec3, Q x ∂volume) + ∫ x : Vec3, D x ∂volume =
+        (∫ x : Vec3, B x ∂volume) - ∫ x : Vec3, C x ∂volume + ∫ x : Vec3, W x ∂volume := by
+    have hQ : (∑ i : Fin 3, ∫ x : Vec3, T i x * Z i x ∂volume) = ∫ x : Vec3, Q x ∂volume := by
+      simpa [Q] using (vorticityEnergy_integral_finsetSum (fun i => by
           simpa [T, Z] using vorticityEnergy_integrable_mul_compact
             (hTsmooth i).continuous (hZsmooth i).continuous (hZcompact i))).symm
     have hD : (∑ i : Fin 3, ∑ j : Fin 3,
         ∫ x : Vec3, (G j i x) ^ 2 ∂volume) = ∫ x : Vec3, D x ∂volume := by
       calc
-        _ = ∑ j : Fin 3, ∑ i : Fin 3,
-            ∫ x : Vec3, (G j i x) ^ 2 ∂volume := Finset.sum_comm
+        _ = ∑ j : Fin 3, ∑ i : Fin 3, ∫ x : Vec3, (G j i x) ^ 2 ∂volume := Finset.sum_comm
         _ = ∫ x : Vec3, D x ∂volume := by
           simpa [D] using (vorticityEnergy_integral_finsetSum2 (fun j i => by
             simpa [G, pow_two] using vorticityEnergy_integrable_mul_compact
@@ -330,38 +304,29 @@ theorem smoothVorticityEnergyDifferentialInequality
     have hW : (∑ i : Fin 3, ∫ x : Vec3,
         g (x, t) i * Z i x ∂volume) = ∫ x : Vec3, W x ∂volume := by
       simpa [W] using (vorticityEnergy_integral_finsetSum (fun i => by
-        simpa [Z] using vorticityEnergy_integrable_mul_compact
-          (vorticityEnergy_slice_contDiff
+        simpa [Z] using vorticityEnergy_integrable_mul_compact (vorticityEnergy_slice_contDiff
             ((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp hg) t).continuous
           (hZsmooth i).continuous (hZcompact i))).symm
-    have hsum' :
-        (∑ i : Fin 3, (∫ x : Vec3, T i x * Z i x ∂volume +
+    have hsum' : (∑ i : Fin 3, (∫ x : Vec3, T i x * Z i x ∂volume +
             ∑ j : Fin 3, ∫ x : Vec3, (G j i x) ^ 2 ∂volume)) =
-          ∑ i : Fin 3, ((∑ j : Fin 3,
-              ∫ x : Vec3, A j i x * G j i x ∂volume) -
+          ∑ i : Fin 3, ((∑ j : Fin 3, ∫ x : Vec3, A j i x * G j i x ∂volume) -
             (∑ j : Fin 3, ∫ x : Vec3, H j i x * G j i x ∂volume) +
             ∫ x : Vec3, g (x, t) i * Z i x ∂volume) := by
       apply Finset.sum_congr rfl
       intro i hi
       simpa [T, Z, A, H, G, CKN.spatialPartial, CKN.spatialDeriv] using hcomponent i
-    have hsumrhs :
-        (∑ i : Fin 3, ((∑ j : Fin 3,
-            ∫ x : Vec3, A j i x * G j i x ∂volume) -
+    have hsumrhs : (∑ i : Fin 3, ((∑ j : Fin 3, ∫ x : Vec3, A j i x * G j i x ∂volume) -
           (∑ j : Fin 3, ∫ x : Vec3, H j i x * G j i x ∂volume) +
           ∫ x : Vec3, g (x, t) i * Z i x ∂volume)) =
-          (∑ i : Fin 3, ∑ j : Fin 3,
-            ∫ x : Vec3, A j i x * G j i x ∂volume) -
-          (∑ i : Fin 3, ∑ j : Fin 3,
-            ∫ x : Vec3, H j i x * G j i x ∂volume) +
+          (∑ i : Fin 3, ∑ j : Fin 3, ∫ x : Vec3, A j i x * G j i x ∂volume) -
+          (∑ i : Fin 3, ∑ j : Fin 3, ∫ x : Vec3, H j i x * G j i x ∂volume) +
           ∑ i : Fin 3, ∫ x : Vec3, g (x, t) i * Z i x ∂volume := by
       simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    have hleftSum : (∑ i : Fin 3,
-        (∫ x : Vec3, T i x * Z i x ∂volume +
+    have hleftSum : (∑ i : Fin 3, (∫ x : Vec3, T i x * Z i x ∂volume +
           ∑ j : Fin 3, ∫ x : Vec3, (G j i x) ^ 2 ∂volume)) =
         (∫ x : Vec3, Q x ∂volume) + ∫ x : Vec3, D x ∂volume := by
       rw [Finset.sum_add_distrib, hQ, hD]
-    have hrightSum : (∑ i : Fin 3, ((∑ j : Fin 3,
-        ∫ x : Vec3, A j i x * G j i x ∂volume) -
+    have hrightSum : (∑ i : Fin 3, ((∑ j : Fin 3, ∫ x : Vec3, A j i x * G j i x ∂volume) -
       (∑ j : Fin 3, ∫ x : Vec3, H j i x * G j i x ∂volume) +
       ∫ x : Vec3, g (x, t) i * Z i x ∂volume)) =
         (∫ x : Vec3, B x ∂volume) - ∫ x : Vec3, C x ∂volume +

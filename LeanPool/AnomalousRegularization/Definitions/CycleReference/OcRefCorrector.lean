@@ -170,7 +170,7 @@ namespace AVRegularity
 noncomputable def ocRefCorrector (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ) (ν : ℝ) (t : ℝ)
     (y : Vec 2) : Vec 2 :=
   ∑' k : {k : ℤ // Odd k},
-    ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y
+    ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y
 
 end AVRegularity
 end

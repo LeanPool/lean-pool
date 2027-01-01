@@ -48,7 +48,7 @@ noncomputable def factorDataOf
     (p n : ℕ) [Fact p.Prime] :
     MonicDeg p n → FactorData p n := by
   intro f
-  let s := normalizedFactors f.1
+  let s := normalizedFactors f.val
   have hfac : ∀ q ∈ s, Irreducible q ∧ q.Monic := by
     intro q hq
     refine ⟨irreducible_of_normalized_factor q hq, ?_⟩
@@ -57,52 +57,52 @@ noncomputable def factorDataOf
       (ne_zero_of_mem_normalizedFactors hq)).mp hnorm
   refine ⟨s, hfac, ?_⟩
   have hprod :
-      s.prod = f.1 := by
+      s.prod = f.val := by
     dsimp [s]
-    rw [prod_normalizedFactors_eq f.2.1.ne_zero,
-      f.2.1.normalize_eq_self]
+    rw [prod_normalizedFactors_eq f.property.1.ne_zero,
+      f.property.1.normalize_eq_self]
   calc
     (s.map Polynomial.natDegree).sum =
         s.prod.natDegree := by
           symm
           exact natDegree_multiset_prod_of_monic s
             (fun q hq => (hfac q hq).2)
-    _ = f.1.natDegree := by rw [hprod]
-    _ = n := f.2.2
+    _ = f.val.natDegree := by rw [hprod]
+    _ = n := f.property.2
 
 /-- Reconstruct a monic polynomial by multiplying its irreducible factor data. -/
 noncomputable def monicDegOfFactorData
     (p n : ℕ) [Fact p.Prime] :
     FactorData p n → MonicDeg p n := by
   intro s
-  have hmonic : ∀ q ∈ s.1, q.Monic :=
-    fun q hq => (s.2.1 q hq).2
-  refine ⟨s.1.prod, ?_, ?_⟩
+  have hmonic : ∀ q ∈ s.val, q.Monic :=
+    fun q hq => (s.property.1 q hq).2
+  refine ⟨s.val.prod, ?_, ?_⟩
   · simpa using
-      (monic_multiset_prod_of_monic s.1 (fun q => q) hmonic)
-  · rw [natDegree_multiset_prod_of_monic s.1 hmonic]
-    exact s.2.2
+      (monic_multiset_prod_of_monic s.val (fun q => q) hmonic)
+  · rw [natDegree_multiset_prod_of_monic s.val hmonic]
+    exact s.property.2
 
 theorem factorData_left_inv
     (p n : ℕ) [Fact p.Prime] (f : MonicDeg p n) :
     monicDegOfFactorData p n (factorDataOf p n f) = f := by
   apply Subtype.ext
-  change (normalizedFactors f.1).prod = f.1
-  rw [prod_normalizedFactors_eq f.2.1.ne_zero,
-    f.2.1.normalize_eq_self]
+  change (normalizedFactors f.val).prod = f.val
+  rw [prod_normalizedFactors_eq f.property.1.ne_zero,
+    f.property.1.normalize_eq_self]
 
 theorem factorData_right_inv
     (p n : ℕ) [Fact p.Prime] (s : FactorData p n) :
     factorDataOf p n (monicDegOfFactorData p n s) = s := by
   apply Subtype.ext
-  change normalizedFactors s.1.prod = s.1
-  rw [normalizedFactors_prod_eq s.1 (fun q hq => (s.2.1 q hq).1)]
+  change normalizedFactors s.val.prod = s.val
+  rw [normalizedFactors_prod_eq s.val (fun q hq => (s.property.1 q hq).1)]
   calc
-    s.1.map normalize = s.1.map id := by
+    s.val.map normalize = s.val.map id := by
       apply Multiset.map_congr rfl
       intro q hq
-      exact (s.2.1 q hq).2.normalize_eq_self
-    _ = s.1 := Multiset.map_id _
+      exact (s.property.1 q hq).2.normalize_eq_self
+    _ = s.val := Multiset.map_id _
 
 /-- Unique factorization as an equivalence between monic polynomials and factor data. -/
 noncomputable def monicFactorEquiv

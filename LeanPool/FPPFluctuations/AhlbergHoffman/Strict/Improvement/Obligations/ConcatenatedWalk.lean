@@ -66,8 +66,8 @@ theorem concatenatedWalk_exists
     (hup : Tendsto (fun m : ℤ => θ m 0) atTop atTop)
     (hdown : Tendsto (fun m : ℤ => θ m 0) atBot atBot) :
     ∃ (p : ParametrizedWalk) (k : ℤ),
-      (∀ (m : ℤ) (i : ℕ), i ≤ (Γ m).length → p.1.1 (idx m + (i : ℤ) + k) = (Γ m).getVert i) ∧
-      ∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((Γ m).length : ℝ) → p.1.2 (((idx m + k : ℤ) : ℝ) + y) =
+      (∀ (m : ℤ) (i : ℕ), i ≤ (Γ m).length → p.val.1 (idx m + (i : ℤ) + k) = (Γ m).getVert i) ∧
+      ∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((Γ m).length : ℝ) → p.val.2 (((idx m + k : ℤ) : ℝ) + y) =
         θ m y := by
   classical
   let l := ConcatenatedWalkAux.lengths v Γ θ hpos

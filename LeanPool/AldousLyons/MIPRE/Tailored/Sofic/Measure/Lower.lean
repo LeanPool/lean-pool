@@ -89,7 +89,7 @@ theorem Represents.mem_row (h : Represents σ c) {i : ℕ} (hi : i < s) (y : Fin
     (y : ℕ) ∈ c.2.getD i [] := by
   set z := (σ.σ ⟨i, hi⟩)⁻¹ y
   have hz : (c.2.getD i []).getD z 0 = y := by rw [h.row i hi z]; simp [z]
-  have hzlen : (z : ℕ) < (c.2.getD i []).length := by rw [h.row_len i hi]; exact z.2
+  have hzlen : (z : ℕ) < (c.2.getD i []).length := by rw [h.row_len i hi]; exact z.isLt
   rw [← hz, List.getD_eq_getElem _ _ hzlen]
   exact List.getElem_mem _
 
@@ -148,7 +148,7 @@ theorem card_filter_fin (N : ℕ) (q : ℕ → Bool) :
     simp only [Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and,
       Fin.valEmbedding_apply, Finset.mem_range]
     constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨y.isLt, hy⟩
     · rintro ⟨hx, hq⟩; exact ⟨⟨x, hx⟩, hq, rfl⟩
   rw [← Finset.card_map Fin.valEmbedding, this, Finset.card_def, Finset.filter_val]
   simp [Finset.range, Multiset.range]
@@ -198,14 +198,14 @@ theorem ValidC.getD_lt {s : ℕ} {c : ActCode} (h : ValidC s c) {i : ℕ} (hi : 
 
 /-- The map of the row `i` of a valid code. -/
 def rowFun {s : ℕ} {c : ActCode} (h : ValidC s c) (i : Fin s) (x : Fin c.1) : Fin c.1 :=
-  ⟨(c.2.getD i []).getD x 0, h.getD_lt i.2 x.2⟩
+  ⟨(c.2.getD i []).getD x 0, h.getD_lt i.isLt x.isLt⟩
 
 theorem rowFun_bijective {s : ℕ} {c : ActCode} (h : ValidC s c) (i : Fin s) :
     Function.Bijective (rowFun h i) := by
   have hsurj : Function.Surjective (rowFun h i) := by
     intro y
-    have hr := h.row i.2
-    obtain ⟨j, hj, hjy⟩ := List.getElem_of_mem (hr.2.2 y y.2)
+    have hr := h.row i.isLt
+    obtain ⟨j, hj, hjy⟩ := List.getElem_of_mem (hr.2.2 y y.isLt)
     refine ⟨⟨j, hr.1 ▸ hj⟩, Fin.ext ?_⟩
     simp only [rowFun]
     rw [List.getD_eq_getElem _ _ hj, hjy]

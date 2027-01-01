@@ -37,7 +37,7 @@ def internalOccurrenceCount {b L r : ℕ}
     (u : Fin L → Fin b) (w : Fin r → Fin b) : ℕ :=
   ((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
       (j : Fin (L + 1 - r)) =>
-    ((List.ofFn u).drop j.1).take r = List.ofFn w).card
+    ((List.ofFn u).drop j.val).take r = List.ofFn w).card
 
 /-- Internal word frequency normalized by the ambient block length `L`, as in
 the typical-block construction for Kamae (1973), Theorem 3, p. 139. -/
@@ -118,7 +118,7 @@ theorem internalOccurrenceCount_le {b L r : ℕ}
   calc
     ((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
         (j : Fin (L + 1 - r)) =>
-      ((List.ofFn u).drop j.1).take r = List.ofFn w).card ≤
+      ((List.ofFn u).drop j.val).take r = List.ofFn w).card ≤
         (Finset.univ : Finset (Fin (L + 1 - r))).card :=
       Finset.card_filter_le _ _
     _ = L + 1 - r := by simp
@@ -315,10 +315,10 @@ private theorem internalOccurrenceCount_cast_sum {b L r : ℕ}
   calc
     (((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
         (j : Fin (L + 1 - r)) =>
-      ((List.ofFn u).drop j.1).take r = List.ofFn w).card : ℝ) =
+      ((List.ofFn u).drop j.val).take r = List.ofFn w).card : ℝ) =
         ∑ j ∈ ((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
           (j : Fin (L + 1 - r)) =>
-            ((List.ofFn u).drop j.1).take r = List.ofFn w),
+            ((List.ofFn u).drop j.val).take r = List.ofFn w),
           (1 : ℝ) := by simp
     _ = ∑ j : Fin (L + 1 - r),
         if ((List.ofFn u).drop (j : ℕ)).take r = List.ofFn w

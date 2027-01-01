@@ -177,7 +177,7 @@ theorem exists_cuff_incident_edges_of_edge_cover (hS : IsSurface S)
   have hvC : v ∈ C := mem_connectedComponentIn hv_bd
   obtain ⟨φ_C⟩ := (cuff_statement S hS).2.2 C hC_cuff
   let ι : Circle → S := Subtype.val ∘ φ_C
-  have hι_cont : Continuous ι := continuous_subtype_val.comp φ_C.continuous
+  have hι_cont : Continuous ι := continuous_subtypeVal.comp φ_C.continuous
   have hι_inj : Function.Injective ι := Subtype.val_injective.comp φ_C.injective
   let V_C : Set Circle := ι ⁻¹' J.V
   have hVC_fin : V_C.Finite := J.finite_V.preimage hι_inj.injOn
@@ -189,7 +189,7 @@ theorem exists_cuff_incident_edges_of_edge_cover (hS : IsSurface S)
   have hι_compl : ι '' (V_Cᶜ) = C \ J.V := by
     ext x
     simp only [V_C, ι, Function.comp_apply, mem_image, mem_compl_iff, mem_preimage, Set.mem_sdiff]
-    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).2, hz⟩,
+    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).property, hz⟩,
       fun ⟨hxC, hxV⟩ => ⟨φ_C.symm ⟨x, hxC⟩, by simpa using hxV, by simp⟩⟩
   obtain ⟨g, hg_cont, hgi⟩ :=
     exists_inv_of_compactOn (isCompact_univ (X := Circle)) hι_cont.continuousOn hι_inj.injOn
@@ -222,7 +222,7 @@ theorem exists_cuff_incident_edges_of_edge_cover (hS : IsSurface S)
     exact ⟨nextSegment V_C w, ⟨w, hw, rfl⟩, rfl⟩
   have hseg_sub_bd : ∀ w ∈ V_C, ι '' nextSegment V_C w ⊆ bd S := by
     rintro w _ _ ⟨z, _, rfl⟩
-    exact sUnion_cuffs (S := S) ▸ ⟨C, hC_cuff, (φ_C z).2⟩
+    exact sUnion_cuffs (S := S) ▸ ⟨C, hC_cuff, (φ_C z).property⟩
   let e₁ := ι '' nextSegment V_C w₀
   have he₁_E : e₁ ∈ J.E := hseg_mem_E w₀ hw₀_VC
   have hv_cl_e₁ : v ∈ closure e₁ := by
@@ -239,7 +239,7 @@ theorem exists_cuff_incident_edges_of_edge_cover (hS : IsSurface S)
       rintro x ⟨hxcl, hxV⟩
       have hxC : x ∈ C :=
         Net.isClosed_of_mem_cuffs hS hC_cuff |>.closure_subset_iff.mpr
-          (by rintro _ ⟨z, _, rfl⟩; exact (φ_C z).2) hxcl
+          (by rintro _ ⟨z, _, rfl⟩; exact (φ_C z).property) hxcl
       let z : Circle := φ_C.symm ⟨x, hxC⟩
       have hz_VC : z ∈ V_C := by
         rw [mem_preimage]

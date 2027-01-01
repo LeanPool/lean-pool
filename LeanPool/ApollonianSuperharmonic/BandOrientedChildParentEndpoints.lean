@@ -47,7 +47,7 @@ private theorem normalized :
             j.succ) - BandVectors.1 (qg j.succ) (qg (0 : Fin (4 : ℕ))) else BandVectors.1 (qg
             j.succ) (qg (0 : Fin (4 : ℕ))) - BandVectors.1 (qg (0 : Fin (4 : ℕ))) (qg j.succ))) →
             ((Xor (∃ P, 1 < P.q ∧ qg = FordRecursiveQuadruple P) (Xor (∃ K : DiamondParameter, 1
-            < K.1 ∧ qg = DiamondRecursiveQuadruple K) (Nonempty (BandOrderedGeneralConfiguration
+            < K.val ∧ qg = DiamondRecursiveQuadruple K) (Nonempty (BandOrderedGeneralConfiguration
             qg)))) → (
         let uR := (⟨0, 1⟩ : GaussianInt) ^ t.val *
           (if Even t.val then BandVectors.1 (qg 0) (qg k.succ)
@@ -334,7 +334,7 @@ theorem BandOrientedChildParentEndpoints
       (∃ P, 1 < P.q ∧
         BandPackingSymmetryQuadrupleAction g p = FordRecursiveQuadruple P)
       (Xor
-        (∃ K : DiamondParameter, 1 < K.1 ∧
+        (∃ K : DiamondParameter, 1 < K.val ∧
           BandPackingSymmetryQuadrupleAction g p = DiamondRecursiveQuadruple K)
         (Nonempty (BandOrderedGeneralConfiguration
           (BandPackingSymmetryQuadrupleAction g p)))) at hregimeQ
@@ -342,7 +342,7 @@ theorem BandOrientedChildParentEndpoints
   have hregimeNormalized : Xor
       (∃ P, 1 < P.q ∧ qg = FordRecursiveQuadruple P)
       (Xor
-        (∃ K : DiamondParameter, 1 < K.1 ∧ qg = DiamondRecursiveQuadruple K)
+        (∃ K : DiamondParameter, 1 < K.val ∧ qg = DiamondRecursiveQuadruple K)
         (Nonempty (BandOrderedGeneralConfiguration qg))) :=
             hregimeQ
   have normalized :

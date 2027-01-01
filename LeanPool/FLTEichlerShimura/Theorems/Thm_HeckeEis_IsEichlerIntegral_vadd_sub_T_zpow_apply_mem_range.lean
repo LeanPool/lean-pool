@@ -97,20 +97,21 @@ theorem eval_binarySubst_T_zpow (h : ℤ) (P : MvPolynomial (Fin 2) ℂ) :
       = (![0, 1] : Fin 2 → ℂ) := by
     funext j
     fin_cases j <;> simp [ModularGroup.coe_T_zpow, Fin.sum_univ_two]
-  rw [binarySubst, MvPolynomial.aeval_eq_bind₁, MvPolynomial.eval, MvPolynomial.eval₂Hom_bind₁, key]
+  rw [binarySubst, MvPolynomial.eval, MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq,
+    MvPolynomial.eval₂Hom_comp_C, key]
 
 theorem coeff_single_one_binaryFormRepSL_T_zpow (n : ℕ) (h : ℤ) (P : ↥(BinaryForm ℂ n)) :
     AddMonoidAlgebra.coeff ((binaryFormRepSL ℂ n (ModularGroup.T ^ h) P : ↥(BinaryForm ℂ n)) :
       MvPolynomial (Fin 2) ℂ) (Finsupp.single 1 n)
       = AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℂ) (Finsupp.single 1 n) := by
-  rw [coeff_single_one_eq_eval_of_mem_binaryForm (binaryFormRepSL ℂ n _ P).2,
-    coeff_single_one_eq_eval_of_mem_binaryForm P.2, binaryFormRepSL_apply_coe,
+  rw [coeff_single_one_eq_eval_of_mem_binaryForm (binaryFormRepSL ℂ n _ P).property,
+    coeff_single_one_eq_eval_of_mem_binaryForm P.property, binaryFormRepSL_apply_coe,
     eval_binarySubst_T_zpow]
 
 theorem coeff_single_one_linePow (n : ℕ) (z : ℂ) :
     AddMonoidAlgebra.coeff ((linePow n z : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ)
       (Finsupp.single 1 n) = 1 := by
-  rw [coeff_single_one_eq_eval_of_mem_binaryForm (linePow n z).2, coe_linePow]
+  rw [coeff_single_one_eq_eval_of_mem_binaryForm (linePow n z).property, coe_linePow]
   simp
 
 end HeckeEis.CuspInftySol
@@ -127,7 +128,8 @@ theorem solution {n : ℕ} {h : ℤ} (hh : h ≠ 0)
     G ((h : ℝ) +ᵥ τ) - HeckeEis.binaryFormRepSL ℂ n (ModularGroup.T ^ h) (G τ)
       ∈ LinearMap.range (HeckeEis.binaryFormRepSL ℂ n (ModularGroup.T ^ h) - 1) := by
   apply mem_range_binaryFormRepSL_T_zpow_sub_one n hh
-  rw [Submodule.coe_sub, coeff_sub, coeff_single_one_binaryFormRepSL_T_zpow, sub_eq_zero]
+  rw [Submodule.coe_sub, AddMonoidAlgebra.coeff_sub, sub_apply,
+      coeff_single_one_binaryFormRepSL_T_zpow, sub_eq_zero]
   set φ : ℂ → ℂ := fun z =>
     AddMonoidAlgebra.coeff ((G (ofComplex z) : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ)
       (Finsupp.single 1 n) with hφdef

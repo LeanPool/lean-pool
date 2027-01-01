@@ -40,18 +40,18 @@ variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} (e : Fin N₁ ⊕ 
 /-- The field contracted with the external photon of a contraction with one photon. -/
 def extSlot {M : ℕ} {κ' : Fin M → Wick.VertexKind} {nf : ℕ} (C : Contraction nf 1 κ') :
     Wick.PhotonSlot κ' :=
-  (C.1.2 (.inl 0)).getRight (by
-    rcases h : C.1.2 (.inl 0) with i | a
-    · exact absurd (h.trans (congrArg Sum.inl (Subsingleton.elim i 0))) (C.2 _).2
+  (C.val.2 (.inl 0)).getRight (by
+    rcases h : C.val.2 (.inl 0) with i | a
+    · exact absurd (h.trans (congrArg Sum.inl (Subsingleton.elim i 0))) (C.property _).2
     · rfl)
 
 theorem extSlot_spec {M : ℕ} {κ' : Fin M → Wick.VertexKind} {nf : ℕ} (C : Contraction nf 1 κ') :
-    C.1.2 (.inl 0) = .inr (extSlot C) := by
+    C.val.2 (.inl 0) = .inr (extSlot C) := by
   simp [extSlot]
 
 theorem extSlot_spec' {M : ℕ} {κ' : Fin M → Wick.VertexKind} {nf : ℕ}
-    (C : Contraction nf 1 κ') : C.1.2 (.inr (extSlot C)) = .inl 0 := by
-  rw [← extSlot_spec, (C.2 _).1]
+    (C : Contraction nf 1 κ') : C.val.2 (.inr (extSlot C)) = .inl 0 := by
+  rw [← extSlot_spec, (C.property _).1]
 
 /-- The model of the photon fields of the glued contraction. -/
 abbrev PModel (κ : Fin N → Wick.VertexKind) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N) : Type :=
@@ -84,13 +84,13 @@ variable (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (righ
 
 /-- The photon pairing of the glued contraction, on the model. -/
 def photonModel : PModel κ e → PModel κ e
-  | .inl _ => liftR e (extSlot C₁) (C₂.1.2 (.inl 0))
-  | .inr (.inl s) => if s = extSlot C₁ then liftR e (extSlot C₁) (C₂.1.2 (.inl 1))
-      else liftL e (C₁.1.2 (.inr s))
-  | .inr (.inr s) => liftR e (extSlot C₁) (C₂.1.2 (.inr s))
+  | .inl _ => liftR e (extSlot C₁) (C₂.val.2 (.inl 0))
+  | .inr (.inl s) => if s = extSlot C₁ then liftR e (extSlot C₁) (C₂.val.2 (.inl 1))
+      else liftL e (C₁.val.2 (.inr s))
+  | .inr (.inr s) => liftR e (extSlot C₁) (C₂.val.2 (.inr s))
 
 theorem photonModel_liftR (y : Fin 2 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
-    photonModel e C₁ C₂ (liftR e (extSlot C₁) y) = liftR e (extSlot C₁) (C₂.1.2 y) := by
+    photonModel e C₁ C₂ (liftR e (extSlot C₁) y) = liftR e (extSlot C₁) (C₂.val.2 y) := by
   rcases y with i | s
   · fin_cases i <;> simp [liftR, photonModel]
   · rfl
@@ -98,19 +98,19 @@ theorem photonModel_liftR (y : Fin 2 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
 /-- The fields of `C₁` other than its external photon and `extSlot C₁` are moved by `τ₁` to
 fields of the same kind. -/
 theorem photonPair_left {s : Wick.PhotonSlot (leftKinds κ e)} (hs : s ≠ extSlot C₁) :
-    ∃ s', C₁.1.2 (.inr s) = .inr s' ∧ s' ≠ extSlot C₁ ∧ s' ≠ s := by
-  rcases h : C₁.1.2 (.inr s) with i | s'
+    ∃ s', C₁.val.2 (.inr s) = .inr s' ∧ s' ≠ extSlot C₁ ∧ s' ≠ s := by
+  rcases h : C₁.val.2 (.inr s) with i | s'
   · refine absurd ?_ hs
-    have h' := congrArg C₁.1.2 h
-    rw [(C₁.2 _).1, Subsingleton.elim i 0, extSlot_spec] at h'
+    have h' := congrArg C₁.val.2 h
+    rw [(C₁.property _).1, Subsingleton.elim i 0, extSlot_spec] at h'
     exact Sum.inr_injective h'
-  · refine ⟨s', rfl, fun hs' => ?_, fun hs' => (C₁.2 (.inr s)).2 (h.trans (by rw [hs']))⟩
-    have h' := congrArg C₁.1.2 h
-    rw [(C₁.2 _).1, hs', extSlot_spec'] at h'
+  · refine ⟨s', rfl, fun hs' => ?_, fun hs' => (C₁.property (.inr s)).2 (h.trans (by rw [hs']))⟩
+    have h' := congrArg C₁.val.2 h
+    rw [(C₁.property _).1, hs', extSlot_spec'] at h'
     exact Sum.inr_ne_inl h'
 
 theorem photonModel_left {s : Wick.PhotonSlot (leftKinds κ e)} (hs : s ≠ extSlot C₁)
-    {s' : Wick.PhotonSlot (leftKinds κ e)} (h : C₁.1.2 (.inr s) = .inr s') :
+    {s' : Wick.PhotonSlot (leftKinds κ e)} (h : C₁.val.2 (.inr s) = .inr s') :
     photonModel e C₁ C₂ (.inr (.inl s)) = .inr (.inl s') := by
   simp [photonModel, hs, h, liftL]
 
@@ -128,10 +128,10 @@ theorem pModel_cases (x : PModel κ e) :
 theorem photonModel_invol (x : PModel κ e) :
     photonModel e C₁ C₂ (photonModel e C₁ C₂ x) = x ∧ photonModel e C₁ C₂ x ≠ x := by
   rcases pModel_cases e C₁ x with ⟨y, rfl⟩ | ⟨s, hs, rfl⟩
-  · rw [photonModel_liftR, photonModel_liftR, (C₂.2 y).1]
-    exact ⟨rfl, fun h => (C₂.2 y).2 (liftR_injective e _ h)⟩
+  · rw [photonModel_liftR, photonModel_liftR, (C₂.property y).1]
+    exact ⟨rfl, fun h => (C₂.property y).2 (liftR_injective e _ h)⟩
   · obtain ⟨s', h, hs', hne⟩ := photonPair_left e C₁ hs
-    have h2 : C₁.1.2 (.inr s') = .inr s := by rw [← h, (C₁.2 _).1]
+    have h2 : C₁.val.2 (.inr s') = .inr s := by rw [← h, (C₁.property _).1]
     rw [photonModel_left e C₁ C₂ hs h, photonModel_left e C₁ C₂ hs' h2]
     exact ⟨rfl, fun h' => hne (Sum.inl_injective (Sum.inr_injective h'))⟩
 
@@ -153,7 +153,7 @@ theorem gluePPhotons_invol (b : Fin 1 ⊕ Wick.PhotonSlot κ) :
 
 /-- **Gluing a vacuum polarization `C₂` onto the photon leg of `C₁`.** -/
 def glueP : Contraction 1 1 κ :=
-  ⟨(dsum (fL κ e 1) C₁.1.1 C₂.1.1, gluePPhotons e C₁ C₂), gluePPhotons_invol e C₁ C₂⟩
+  ⟨(dsum (fL κ e 1) C₁.val.1 C₂.val.1, gluePPhotons e C₁ C₂), gluePPhotons_invol e C₁ C₂⟩
 
 /-- **The fermionic sign is multiplicative** under gluing onto the photon leg. -/
 theorem fermionSign_glueP : fermionSign (glueP e C₁ C₂) = fermionSign C₁ * fermionSign C₂ := by
@@ -164,37 +164,37 @@ theorem fermionSign_glueP : fermionSign (glueP e C₁ C₂) = fermionSign C₁ *
 /-! ### The pairings of the glued contraction -/
 
 theorem glueP_fermion_left (x : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) :
-    (glueP e C₁ C₂).1.1 (fL κ e 1 (.inl x)) = fL κ e 1 (.inl (C₁.1.1 x)) :=
+    (glueP e C₁ C₂).val.1 (fL κ e 1 (.inl x)) = fL κ e 1 (.inl (C₁.val.1 x)) :=
   dsum_apply_inl _ _ _ _
 
 theorem glueP_fermion_right (t : Wick.FermionVertex (rightKinds κ e)) :
-    (glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr t))) = fL κ e 1 (.inr (C₂.1.1 (.inr t))) :=
+    (glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr t))) = fL κ e 1 (.inr (C₂.val.1 (.inr t))) :=
   dsum_apply_inr (fL κ e 1) _ _ (.inr t)
 
 /-- The external photon of the glued contraction is contracted with what `z₁` is contracted with
 in `C₂`. -/
 theorem glueP_photon_ext :
-    (glueP e C₁ C₂).1.2 (.inl 0) = pModelEquiv e (liftR e (extSlot C₁) (C₂.1.2 (.inl 0))) :=
+    (glueP e C₁ C₂).val.2 (.inl 0) = pModelEquiv e (liftR e (extSlot C₁) (C₂.val.2 (.inl 0))) :=
   gluePPhotons_apply e C₁ C₂ (.inl 0)
 
 /-- The field `extSlot C₁` is contracted with what `z₂` is contracted with in `C₂`. -/
 theorem glueP_photon_extSlot :
-    (glueP e C₁ C₂).1.2 (.inr (psSplit κ e (.inl (extSlot C₁)))) =
-      pModelEquiv e (liftR e (extSlot C₁) (C₂.1.2 (.inl 1))) := by
+    (glueP e C₁ C₂).val.2 (.inr (psSplit κ e (.inl (extSlot C₁)))) =
+      pModelEquiv e (liftR e (extSlot C₁) (C₂.val.2 (.inl 1))) := by
   have := gluePPhotons_apply e C₁ C₂ (.inr (.inl (extSlot C₁)))
   simp only [photonModel, ite_true] at this
   exact this
 
 theorem glueP_photon_left {s s' : Wick.PhotonSlot (leftKinds κ e)} (hs : s ≠ extSlot C₁)
-    (h : C₁.1.2 (.inr s) = .inr s') :
-    (glueP e C₁ C₂).1.2 (.inr (psSplit κ e (.inl s))) = .inr (psSplit κ e (.inl s')) := by
+    (h : C₁.val.2 (.inr s) = .inr s') :
+    (glueP e C₁ C₂).val.2 (.inr (psSplit κ e (.inl s))) = .inr (psSplit κ e (.inl s')) := by
   have := gluePPhotons_apply e C₁ C₂ (.inr (.inl s))
   rw [photonModel_left e C₁ C₂ hs h] at this
   exact this
 
 theorem glueP_photon_right (s : Wick.PhotonSlot (rightKinds κ e)) :
-    (glueP e C₁ C₂).1.2 (.inr (psSplit κ e (.inr s))) =
-      pModelEquiv e (liftR e (extSlot C₁) (C₂.1.2 (.inr s))) :=
+    (glueP e C₁ C₂).val.2 (.inr (psSplit κ e (.inr s))) =
+      pModelEquiv e (liftR e (extSlot C₁) (C₂.val.2 (.inr s))) :=
   gluePPhotons_apply e C₁ C₂ (.inr (.inr s))
 
 end QED.GradedProof.X1C

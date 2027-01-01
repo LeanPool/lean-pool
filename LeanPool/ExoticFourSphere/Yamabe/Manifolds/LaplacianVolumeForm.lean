@@ -81,7 +81,7 @@ theorem Alternating.alternatingUncurry_contract_top [FiniteDimensional ℝ E]
   obtain ⟨g, hg⟩ := exists_isGram E
   obtain ⟨b, hb⟩ : ∃ b : Fin (n + 1) → E, IsGramFrame g b := hn ▸ hg.exists_frame
   apply hb.alt_ext hn
-  rw [alternatingUncurry_apply, ContinuousAlternatingMap.smul_apply, ← hg.trace_comp, hb.trace,
+  rw [alternatingUncurry_apply, smul_apply, ← hg.trace_comp, hb.trace,
     Finset.sum_smul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [hf, contract_remove, hb.alt_update]

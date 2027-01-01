@@ -83,7 +83,7 @@ theorem continuous_martingale_bounded_stopping_integral
   have hL1 := tendsto_Lp_finite_of_tendstoInMeasure le_rfl ENNReal.one_ne_top
     hUI.aestronglyMeasurable (memLp_one_iff_integrable.mpr hi) hUI.unifIntegrable hmeasure
   have hint := tendsto_integral_of_L1' (fun ω => M (τ ω) ω)
-    (Eventually.of_forall (fun m => memLp_one_iff_integrable.mp (hUI.memLp m))) hL1
+    (Eventually.of_forall (fun m => memLp_one_iff_integrable.mp (hUI.memLp one_ne_zero m))) hL1
   have heq (m : ℕ) : (∫ ω, f m ω ∂μ) = ∫ ω, M 0 ω ∂μ :=
     martingale_integral_stoppedValue_of_countable_range hM (hs m) (hb m) (hc m)
   refine ⟨hi, ?_⟩

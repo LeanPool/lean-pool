@@ -321,7 +321,7 @@ private theorem helper_hu2Uj_695.{u_1, u_2} :
   obtain ⟨Splus, hSplus⟩ :=
     TreeSequenceBoundaryEdgeAppendExists SgammaJ f2 hf2BoundaryS
   have hSplusTash : TashkinovTree G e0 psi2 Splus :=
-    tashkinov_adjoin psi2 SgammaJ Splus f2 hSplus hSgammaJTash d.1
+    tashkinov_adjoin psi2 SgammaJ Splus f2 hSplus hSgammaJTash d.val
       hpsi2f2 R.v1 (by
         rw [hSgammaJVertices]
         exact Finset.mem_union.mpr (Or.inl
@@ -360,7 +360,7 @@ private theorem helper_hu2Uj_695.{u_1, u_2} :
       simp [psi2, TwoColorComponentSwap, KJ, hgK, hpsi1g,
         halphaGamma, R.alpha0_ne_delta]
     · simp [psi2, TwoColorComponentSwap, KJ, hgK, hpsi1g]
-  have hbehaviorJ := TwoColorComponentSwapMissingBehavior G psi1 gammaJ d.1
+  have hbehaviorJ := TwoColorComponentSwapMissingBehavior G psi1 gammaJ d.val
     (by simpa [gammaJ, j] using R.gammaJ_ne_delta) hproperJ1
     (Sum.inl R.v1)
   have hy0MissingPsi1 : D.alpha0 ∈ MissingColors G psi1 y0 := by
@@ -652,9 +652,9 @@ private theorem helper_continuation_1024.{u_1, u_2} :
       (show Incident G z2 f2 by simp [Incident, hf2ends])
       (Or.inr hpsi1f2)
     exact hz2v1 ((hKJtree z2 hz2X).mp hz2K)
-  have hphi2f2 : phi2 f2 = some d.1 := by
+  have hphi2f2 : phi2 f2 = some d.val := by
     simp [phi2, TwoColorComponentSwap, K, hf2NotK, hphi1f2]
-  have hpsi2f2 : psi2 f2 = some d.1 := by
+  have hpsi2f2 : psi2 f2 = some d.val := by
     simp [psi2, TwoColorComponentSwap, KJ, hf2NotKJ, hpsi1f2]
   have hu2Ui : u2 ∉ Ui := by
     intro hu2Ui
@@ -779,7 +779,7 @@ private theorem helper_continuation_1022.{u_1, u_2} :
   have hextra := @helper_hextra_974 V E inferInstance inferInstance inferInstance inferInstance G k
       e0 phi T C D d R hf01 hBthree
   obtain ⟨f2, hf2B, hf2f0, hf2f1⟩ := hextra
-  have hf2color : phi f2 = some d.1 := (Finset.mem_filter.mp hf2B).2
+  have hf2color : phi f2 = some d.val := (Finset.mem_filter.mp hf2B).2
   have hf2boundary : f2 ∈ BoundaryEdges G Z :=
     (Finset.mem_filter.mp hf2B).1
   obtain ⟨z2, hz2Z, u2, hu2Z, hf2ends⟩ := by
@@ -819,15 +819,15 @@ private theorem helper_continuation_1022.{u_1, u_2} :
       hotherMissingJ2, hf0colorJ2⟩
   have hf2Incident : TreeIncidentEdge T f2 :=
     ⟨z2, hz2X, by simp [Incident, hf2ends]⟩
-  have hphi1f2 : phi1 f2 = some d.1 :=
+  have hphi1f2 : phi1 f2 = some d.val :=
     (hfixed1 f2 hf2Incident).trans hf2color
-  have hpsi1f2 : psi1 f2 = some d.1 :=
+  have hpsi1f2 : psi1 f2 = some d.val :=
     (hfixedJ1 f2 hf2Incident).trans hf2color
   have component_vertex_of_edge {v : V} {e : E}
       (heK : Sum.inr e ∈ K) (hve : Incident G v e)
-      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.1) :
+      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.val) :
       Sum.inl v ∈ K := by
-    let H := TwoColorIncidenceGraph G phi1 gamma d.1
+    let H := TwoColorIncidenceGraph G phi1 gamma d.val
     have hadj : H.Adj (Sum.inl v) (Sum.inr e) := by
       simpa [H, TwoColorIncidenceGraph] using ⟨hve, hecolor⟩
     change H.connectedComponentMk (Sum.inr e) =
@@ -837,9 +837,9 @@ private theorem helper_continuation_1022.{u_1, u_2} :
     exact (SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj hadj).trans heK
   have componentJ_vertex_of_edge {v : V} {e : E}
       (heK : Sum.inr e ∈ KJ) (hve : Incident G v e)
-      (hecolor : psi1 e = some gammaJ ∨ psi1 e = some d.1) :
+      (hecolor : psi1 e = some gammaJ ∨ psi1 e = some d.val) :
       Sum.inl v ∈ KJ := by
-    let H := TwoColorIncidenceGraph G psi1 gammaJ d.1
+    let H := TwoColorIncidenceGraph G psi1 gammaJ d.val
     have hadj : H.Adj (Sum.inl v) (Sum.inr e) := by
       simpa [H, TwoColorIncidenceGraph] using ⟨hve, hecolor⟩
     change H.connectedComponentMk (Sum.inr e) =
@@ -900,22 +900,22 @@ private theorem helper_continuation_919.{u_1, u_2} :
       Z hproper horder hclosed block_mem_X base_mem_Z hj01 hblocksSub hZcard hZodd B edges
   let good := edges.filter (fun e => ∀ v, Incident G v e → v ∈ Z)
   have hdefective : 2 ≤
-      (BoundaryColorEdges G phi X d.1).card := by
+      (BoundaryColorEdges G phi X d.val).card := by
     have hd := d.property
-    change d.1 ∈ (Finset.univ : Finset (Fin k)).filter
+    change d.val ∈ (Finset.univ : Finset (Fin k)).filter
       (fun alpha => DefectiveColor G phi X alpha) at hd
     exact (Finset.mem_filter.mp hd).2
-  have hpresent : ∀ v, v ∈ Z → d.1 ∈ PresentColors G phi v := by
+  have hpresent : ∀ v, v ∈ Z → d.val ∈ PresentColors G phi v := by
     intro v hvZ
-    have hBpos : 0 < (BoundaryColorEdges G phi X d.1).card := by
+    have hBpos : 0 < (BoundaryColorEdges G phi X d.val).card := by
       omega
     obtain ⟨b, hb⟩ := Finset.card_pos.mp hBpos
     have hbb : b ∈ BoundaryEdges G X := (Finset.mem_filter.mp hb).1
-    have hbc : phi b = some d.1 := (Finset.mem_filter.mp hb).2
-    have hn : d.1 ∉ MissingColors G phi v := by
+    have hbc : phi b = some d.val := (Finset.mem_filter.mp hb).2
+    have hn : d.val ∉ MissingColors G phi v := by
       exact hclosed hbb (Finset.mem_sdiff.mp hvZ).1 hbc
     simpa [MissingColors] using hn
-  have hedge_mem : ∀ e, e ∈ edges ↔ phi e = some d.1 := by
+  have hedge_mem : ∀ e, e ∈ edges ↔ phi e = some d.val := by
     intro e
     simp [edges]
   have hgood : ∀ e, e ∈ good ↔
@@ -1008,16 +1008,16 @@ theorem ScheideDefectiveThirdBoundaryEdge {V E : Type*}
     let gamma := C.gamma (D.gammaIndex d)
     let gammaJ := C.gamma R.blockIndex
     let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-    let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+    let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
     let psi1 := OutsideTreeColorSwap T phi gamma gammaJ
-    let psi2 := TwoColorComponentSwap G psi1 gammaJ d.1 (Sum.inl R.v1)
+    let psi2 := TwoColorComponentSwap G psi1 gammaJ d.val (Sum.inl R.v1)
     let Z :=
       TreeSequenceVertexSet T \
         ({C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} ∪
           {C.blockVertex R.blockIndex 0, C.blockVertex R.blockIndex 1})
     ∃ f2 : E,
     ∃ z2 u2 : V,
-    phi f2 = some d.1 ∧
+    phi f2 = some d.val ∧
       G.ends f2 = s(z2, u2) ∧
         z2 ∈ Z ∧
           u2 ∉ TreeSequenceVertexSet T ∧
@@ -1025,7 +1025,7 @@ theorem ScheideDefectiveThirdBoundaryEdge {V E : Type*}
               f2 ≠ R.f1 ∧
                 z2 ≠ D.v0 d ∧
                   z2 ≠ R.v1 ∧
-                    phi2 f2 = some d.1 ∧ psi2 f2 = some d.1 ∧ u2 ≠ D.u0 d ∧ u2 ≠ R.u1 := by
+                    phi2 f2 = some d.val ∧ psi2 f2 = some d.val ∧ u2 ≠ D.u0 d ∧ u2 ≠ R.u1 := by
   classical
   dsimp only
   let X := TreeSequenceVertexSet T
@@ -1034,11 +1034,11 @@ theorem ScheideDefectiveThirdBoundaryEdge {V E : Type*}
   let gamma := C.gamma i
   let gammaJ := C.gamma j
   let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-  let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
-  let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
+  let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
   let psi1 := OutsideTreeColorSwap T phi gamma gammaJ
-  let KJ := TwoColorComponent G psi1 gammaJ d.1 (Sum.inl R.v1)
-  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.1 (Sum.inl R.v1)
+  let KJ := TwoColorComponent G psi1 gammaJ d.val (Sum.inl R.v1)
+  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.val (Sum.inl R.v1)
   let Ui := ({C.blockVertex i 0, C.blockVertex i 1} : Finset V)
   let Uj := ({C.blockVertex j 0, C.blockVertex j 1} : Finset V)
   let blocks := Ui ∪ Uj
@@ -1121,8 +1121,8 @@ theorem ScheideDefectiveThirdBoundaryEdge {V E : Type*}
     rw [hZcard]
     have hq' : X.card = 2 * q + 1 := by simpa [X] using hq
     omega
-  let B := BoundaryColorEdges G phi Z d.1
-  let edges := (Finset.univ : Finset E).filter (fun e => phi e = some d.1)
+  let B := BoundaryColorEdges G phi Z d.val
+  let edges := (Finset.univ : Finset E).filter (fun e => phi e = some d.val)
   exact @helper_continuation_919 V E inferInstance inferInstance inferInstance inferInstance G k
       e0 phi T C D d R hproper horder hclosed block_mem_X base_mem_Z hj01 hblocksSub hZcard hZodd
 end GoldbergSeymour

@@ -51,12 +51,12 @@ variable {p : Nat}
 /-- The project simplex presentation maps continuously to the topological simplex. -/
 theorem continuous_toDelta {d : Nat} :
     Continuous (StandardSimplex.toDelta (d := d)) :=
-  Continuous.subtype_mk continuous_subtype_val _
+  Continuous.subtype_mk continuous_subtypeVal _
 
 /-- The topological simplex maps continuously to the project simplex presentation. -/
 theorem continuous_ofDelta {d : Nat} :
     Continuous (StandardSimplex.ofDelta (d := d)) :=
-  Continuous.subtype_mk continuous_subtype_val _
+  Continuous.subtype_mk continuous_subtypeVal _
 
 /-- A prime-compatible zero-free map written in every refined top-simplex chart. -/
 structure ChartMap (hp : Nat.Prime p) (N : Nat) where
@@ -186,7 +186,7 @@ noncomputable def baseOriginalPLMap
     apply continuous_pi
     intro c
     exact continuous_finsetSum _ (fun i _ =>
-      ((continuous_apply i).comp continuous_subtype_val).mul continuous_const)
+      ((continuous_apply i).comp continuous_subtypeVal).mul continuous_const)
   decorated_compatible := by
     intro g h q r w v hchart
     exact RefinedChartCarrierEquivariant.decorated_value_eq_of_decorated_chart_eq
@@ -251,13 +251,13 @@ noncomputable def symm
     {hp : Nat.Prime p} {N : Nat} {K0 K1 : ChartMap hp N}
     (J : ChartHomotopy hp N K0 K1) : ChartHomotopy hp N K1 K0 where
   value q w t := J.value q w
-    ⟨1 - t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
+    ⟨1 - t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩
   continuous_value := by
     intro q
     exact (J.continuous_value q).comp
       (continuous_fst.prodMk
         (Continuous.subtype_mk
-          (continuous_const.sub (continuous_subtype_val.comp continuous_snd)) _))
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)) _))
   value_zero := by intro q w; simpa using J.value_one q w
   value_one := by intro q w; simpa using J.value_zero q w
   decorated_compatible := by
@@ -270,26 +270,26 @@ noncomputable def trans
     {hp : Nat.Prime p} {N : Nat} {K0 K1 K2 : ChartMap hp N}
     (J01 : ChartHomotopy hp N K0 K1)
     (J12 : ChartHomotopy hp N K1 K2) : ChartHomotopy hp N K0 K2 where
-  value q w t := if t.1 <= 1 / 2 then
-      J01.value q w (clampUnit (2 * t.1))
+  value q w t := if t.val <= 1 / 2 then
+      J01.value q w (clampUnit (2 * t.val))
     else
-      J12.value q w (clampUnit (2 * t.1 - 1))
+      J12.value q w (clampUnit (2 * t.val - 1))
   continuous_value := by
     intro q
     apply Continuous.if_le
     · exact (J01.continuous_value q).comp
         (continuous_fst.prodMk
           (continuous_clampUnit.comp
-            (continuous_const.mul (continuous_subtype_val.comp continuous_snd))))
+            (continuous_const.mul (continuous_subtypeVal.comp continuous_snd))))
     · exact (J12.continuous_value q).comp
         (continuous_fst.prodMk
           (continuous_clampUnit.comp
             ((continuous_const.mul
-              (continuous_subtype_val.comp continuous_snd)).sub continuous_const)))
-    · exact continuous_subtype_val.comp continuous_snd
+              (continuous_subtypeVal.comp continuous_snd)).sub continuous_const)))
+    · exact continuous_subtypeVal.comp continuous_snd
     · exact continuous_const
     · intro z hz
-      have h2 : (2 : Real) * z.2.1 = 1 := by rw [hz]; norm_num
+      have h2 : (2 : Real) * z.2.val = 1 := by rw [hz]; norm_num
       have hA : clampUnit (2 * (z.2 : Real)) = ⟨1, by norm_num⟩ := by
         apply Subtype.ext
         simp [clampUnit, h2]
@@ -359,16 +359,16 @@ noncomputable def originalPLToGlobal
       (originalPLMap hp A.toRegularApproximation k)
       (ofGlobalMap hp (A.toRegularApproximation.level + k) F) where
   value q w t :=
-    (1 - t.1) • (originalPLMap hp A.toRegularApproximation k).value q w +
-      t.1 • F.map
+    (1 - t.val) • (originalPLMap hp A.toRegularApproximation k).value q w +
+      t.val • F.map
         (chart hp (A.toRegularApproximation.level + k) q
           (StandardSimplex.toDelta w))
   continuous_value := by
     intro q
-    exact ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+    exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
         (((originalPLMap hp A.toRegularApproximation k).continuous_value q).comp
           continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_snd).smul
+      ((continuous_subtypeVal.comp continuous_snd).smul
         (((F.map.continuous.comp
           ((chart hp (A.toRegularApproximation.level + k) q).continuous.comp
             continuous_toDelta))).comp continuous_fst))
@@ -410,7 +410,7 @@ noncomputable def originalPLToGlobal
     let q0 := ancestorTopCell hp A.toRegularApproximation.level k q
     let w0 := ancestorWeight A.toRegularApproximation.level k q w
     have h := A.toRegularApproximation.zeroFreeStraightLine q0 w0
-      ⟨1 - t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
+      ⟨1 - t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩
     simpa [originalPLMap, ChartMap.refine, baseOriginalPLMap,
       q0, w0, chart_eq_ancestor, add_smul, smul_add, add_comm] using h
 

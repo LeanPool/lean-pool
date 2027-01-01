@@ -49,7 +49,7 @@ theorem ent5_back_len (hν : CycGood ν) (hj : 1 ≤ escJ n)
   obtain rfl := d55Exit_unique hj hD hD'
   refine ⟨?_, hjt⟩
   set p := pth5 n tn u β' i hlog ν (escIstar n (escJ n) + 1) with hp
-  have hpath0 : (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).path = p.1.cut
+  have hpath0 : (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).path = p.val.cut
       ((plan5 n β tn u β' i hlog).stopLen (escIstar n (escJ n) + 1)
         ((plan5 n β tn u β' i hlog).ideal (rule (plan5 n β tn u β' i hlog) ν)
           (escIstar n (escJ n) + 1)) p) := by
@@ -57,22 +57,22 @@ theorem ent5_back_len (hν : CycGood ν) (hj : 1 ≤ escJ n)
   rw [← ent5_len] at hpath0
   set L := (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).len with hL
   have hpath := hpath0
-  have hLa : p.1.jt a ≤ L := by
+  have hLa : p.val.jt a ≤ L := by
     by_contra hnot
-    have : (p.1.cut L).jt a = ⊤ := by rw [CPath.jt_cut, ite_eq_right hnot]
+    have : (p.val.cut L).jt a = ⊤ := by rw [CPath.jt_cut, ite_eq_right hnot]
     rw [hpath, this] at hjt
     exact absurd hjt (by simp)
-  have hjtc : (p.1.cut L).jt a = p.1.jt a := by rw [CPath.jt_cut, ite_eq_left hLa]
-  have hfin : p.1.jt a ≠ ⊤ := by
-    have h2 : (p.1.cut L).jt a ≤ ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) := by
+  have hjtc : (p.val.cut L).jt a = p.val.jt a := by rw [CPath.jt_cut, ite_eq_left hLa]
+  have hfin : p.val.jt a ≠ ⊤ := by
+    have h2 : (p.val.cut L).jt a ≤ ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) := by
       rw [← hpath]; exact hjt
     rw [hjtc] at h2
     exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top h2
-  have hnot : p.1.fn (p.1.jt a).toNNReal ∉ escQ (escJ n) u := by
-    have : p.1.fn (p.1.jt a).toNNReal = p.1.jv a := rfl
-    rw [this, ← CPath.jv_cut p.1 L a hLa, ← hpath]
+  have hnot : p.val.fn (p.val.jt a).toNNReal ∉ escQ (escJ n) u := by
+    have : p.val.fn (p.val.jt a).toNNReal = p.val.jv a := rfl
+    rw [this, ← CPath.jv_cut p.val L a hLa, ← hpath]
     exact pw_escFace_not_mem_escQ hj hD.2.1
-  have h0 : p.1.fn 0 ∈ escQ (escJ n) u := by
+  have h0 : p.val.fn 0 ∈ escQ (escJ n) u := by
     rw [hp]; unfold pth5 pth
     rw [envPath_zero (hν _)]
     have : dat (plan5 n β tn u β' i hlog) ν (escIstar n (escJ n) + 1) =
@@ -81,7 +81,7 @@ theorem ent5_back_len (hν : CycGood ν) (hj : 1 ≤ escJ n)
     rw [this]; exact hpQ
   have h1 := stopLen_plan5_back_le n tn u β' i hlog
     ((plan5 n β tn u β' i hlog).ideal (rule (plan5 n β tn u β' i hlog) ν) (escIstar n (escJ n) + 1))
-    p (p.1.jt a).toNNReal h0 hnot
+    p (p.val.jt a).toNNReal h0 hnot
   rw [← ent5_len, ← hL, ENNReal.coe_toNNReal hfin] at h1
   rw [hpath, hjtc]
   exact le_antisymm h1 hLa

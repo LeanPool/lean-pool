@@ -76,10 +76,10 @@ protected def MapRel : Type :=
 /-- The `L'`-structure interpreted on the definable subset. -/
 instance mapRelStructure [L'.IsRelational] : L'.Structure (I.MapRel A) where
   funMap f := isEmptyElim f
-  RelMap R xs := (I.relFormula R fun i => (xs i).1.1).Realize fun p => (xs p.1).1.2 p.2
+  RelMap R xs := (I.relFormula R fun i => (xs i).val.1).Realize fun p => (xs p.1).val.2 p.2
 
 theorem relMap_mapRel [L'.IsRelational] {n : ℕ} (R : L'.Relations n) (xs : Fin n → I.MapRel A) :
-    RelMap R xs ↔ (I.relFormula R fun i => (xs i).1.1).Realize fun p => (xs p.1).1.2 p.2 :=
+    RelMap R xs ↔ (I.relFormula R fun i => (xs i).val.1).Realize fun p => (xs p.1).val.2 p.2 :=
   Iff.rfl
 
 /-- The relativized universe of a finite structure over finite tags is
@@ -100,12 +100,13 @@ variable [L'.IsRelational] (I : RelFOInterpretation L L' Tag dim)
 formula is an `L`-formula, so its truth transports, and the induced map of
 subtypes is an `L'`-isomorphism. -/
 def mapRelLEquiv (e : M ≃[L] N) : I.MapRel M ≃[L'] I.MapRel N where
-  toFun x := ⟨(x.1.1, fun j => e (x.1.2 j)),
-    (StrongHomClass.realize_formula e (I.domFormula x.1.1)).mpr x.2⟩
-  invFun x := ⟨(x.1.1, fun j => e.symm (x.1.2 j)),
-    (StrongHomClass.realize_formula e.symm (I.domFormula x.1.1)).mpr x.2⟩
-  left_inv x := Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.symm_apply_apply (x.1.2 j)⟩)
-  right_inv x := Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.apply_symm_apply (x.1.2 j)⟩)
+  toFun x := ⟨(x.val.1, fun j => e (x.val.2 j)),
+    (StrongHomClass.realize_formula e (I.domFormula x.val.1)).mpr x.property⟩
+  invFun x := ⟨(x.val.1, fun j => e.symm (x.val.2 j)),
+    (StrongHomClass.realize_formula e.symm (I.domFormula x.val.1)).mpr x.property⟩
+  left_inv x := Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.symm_apply_apply (x.val.2 j)⟩)
+  right_inv x :=
+    Subtype.ext (Prod.ext_iff.mpr ⟨rfl, funext fun j => e.apply_symm_apply (x.val.2 j)⟩)
   map_fun' f := isEmptyElim f
   map_rel' _ _ := by
     rw [RelFOInterpretation.relMap_mapRel, RelFOInterpretation.relMap_mapRel]
@@ -127,7 +128,7 @@ equality – a subtype over `⊤` is not literally the product.) -/
 def FOInterpretation.toRelLEquiv [L'.IsRelational] (I : FOInterpretation L L' Tag dim)
     (A : Type) [L.Structure A] : I.Map A ≃[L'] I.toRel.MapRel A where
   toFun a := ⟨a, Formula.realize_top.mpr trivial⟩
-  invFun x := x.1
+  invFun x := x.val
   left_inv _ := rfl
   right_inv _ := Subtype.ext rfl
   map_fun' f := isEmptyElim f

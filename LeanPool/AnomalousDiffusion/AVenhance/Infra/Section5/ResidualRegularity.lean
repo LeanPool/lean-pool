@@ -370,13 +370,13 @@ theorem ResidualPointwiseConstructor.residual_psiTilde_contDiff {β : ℝ} (I : 
     ((I.zetaMK_support_finite m t).preimage
       (fun _ _ _ _ h => Subtype.ext h)).toFinset
   have hsum : psiTilde I hΦ m t = fun y =>
-      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-        psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y) := by
+      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+        psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y) := by
     funext y
     unfold psiTilde
     apply tsum_eq_sum
     intro k hk
-    have hz : I.zetaMK m k.1 t = 0 := by
+    have hz : I.zetaMK m k.val t = 0 := by
       by_contra hne
       have hS : k ∈ S := by
         simp only [S, Set.Finite.mem_toFinset, Set.mem_preimage]
@@ -388,11 +388,11 @@ theorem ResidualPointwiseConstructor.residual_psiTilde_contDiff {β : ℝ} (I : 
   apply ContDiff.sum
   intro k hk
   have hInv : ContDiff ℝ 2
-      (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t) :=
-    xFlowInv_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.1) t
-  have hpsi := (ResidualPointwiseConstructor.residual_psi_contDiff_two I m k.1).comp hInv
+      (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t) :=
+    xFlowInv_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.val) t
+  have hpsi := (ResidualPointwiseConstructor.residual_psi_contDiff_two I m k.val).comp hInv
   have hc : ContDiff ℝ 1 (fun _ : Vec 2 =>
-      I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t) := contDiff_const
+      I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t) := contDiff_const
   exact ((hc.mul (hpsi.of_le (by norm_num))).of_le (by norm_num))
 
 theorem ResidualPointwiseConstructor.residual_diffusionMatrix_contDiff_one {β : ℝ}

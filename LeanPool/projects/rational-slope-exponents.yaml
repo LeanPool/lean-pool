@@ -1,0 +1,58 @@
+slug: rational-slope-exponents
+title: Sum-difference exponents and rational complexity
+summary: >-
+  For finite rational slope sets containing zero, one and infinity, the least
+  exponent bounding the size of a rational output projection in terms of the
+  largest input projection is also the least entropy exponent. For k additional
+  slopes and least positive rational complexity D of the output, its deficit
+  from two is bounded above and below by explicit positive constants depending
+  on k times 1/D. The development also proves quantitative extremal estimates
+  for power-sum outputs and shows why the lower constant cannot be uniform in k.
+branch: additive combinatorics
+entry_module: LeanPool.RationalSlopeExponents
+authors:
+  - Eric Li
+source:
+  title: A proof of Tao's conjecture on sum-difference exponents and rational complexity
+  authors:
+    - Eric Li
+  url: https://github.com/ericlisg/sum-difference-exponents-lean/blob/6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d/sum-difference-exponents-paper.pdf
+  github_repo: ericlisg/sum-difference-exponents-lean
+  commit: 6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d
+  announcement_url: https://github.com/ericlisg/sum-difference-exponents-lean/commit/6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d
+  announcement_date: '2026-12-23'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The manuscript acknowledgements credit ChatGPT and Claude, orchestrated by Eric Li, with resolving and formalizing the problem.
+main_declarations:
+  - Slopes.Projections.projection_theorem
+  - Slopes.Projections.unrestricted_range
+  - Slopes.Projections.extremal_bounds
+  - Slopes.Projections.no_uniform_constant
+  - Slopes.Projections.relative_example
+main_results:
+  - declaration: Slopes.Projections.projection_theorem
+    informal: >-
+      For k additional slopes, the least cardinality and entropy exponents coincide at σ,
+      and 1/(360000(k+1)^2(floor(log₂(4k+2))+3)D) ≤ 2−σ ≤ 6(3k+1)log(2)/D
+      where D is the least positive rational complexity of the output.
+    source_ref: Li, Theorem 1 and Proposition 9.
+  - declaration: Slopes.Projections.unrestricted_range
+    informal: >-
+      For positive k and D, the infimum of the deficits at that number of slopes and complexity
+      is between the general lower bound and 2/(kD+1).
+    source_ref: Li, Theorem 8.
+  - declaration: Slopes.Projections.extremal_bounds
+    informal: >-
+      The infimum of deficits for the power-sum family lies between 1/(92kD) and 2/(kD+1),
+      and is at least the unrestricted infimum.
+    source_ref: Li, Theorem 8.
+  - declaration: Slopes.Projections.no_uniform_constant
+    informal: No positive lower-bound constant multiplying 1/D works uniformly in the number of additional slopes.
+    source_ref: Li, Theorem 8.
+  - declaration: Slopes.Projections.relative_example
+    informal: For each positive m, the slope 2^(2m) has complexity m when the additional input is 2, and complexity one when it is 2^(2m)−1.
+    source_ref: Li, Section 1.1.
+msc: ['11B30', '28A78', '94A17']
+tags: [additive combinatorics, sum-difference projections, entropy, rational complexity]

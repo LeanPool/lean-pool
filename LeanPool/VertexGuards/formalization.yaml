@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Vertex guards in polygons with holes
+  description: Every compact planar region that is the closure of its interior and whose boundary is
+    the union of h + 1 pairwise disjoint simple polygons can be guarded by at most floor((n + h) / 3)
+    corners, where n counts the corners of all boundary polygons. Visibility means the entire closed
+    segment from the guard to the point lies in the region. The development proves triangulation without
+    new corners, triangulation flips, and the combinatorial guard bound for triangles glued along sides.
+    It also identifies the region bounded by disjoint polygons using the odd number of interiors rule.
+  authors:
+  - Nicholas Amirsoleimani
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68U05
+  - 05C10
+  - 52C99
+sources:
+- title: A proof of the vertex guard conjecture for polygons with holes
+  authors:
+  - Nicholas Amirsoleimani
+  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/blob/f9619577534250efdbdac4a1595fa37d89769589/paper/main.pdf#page=42
+  relationship: formalizes
+  note: >-
+    Section 12 states the formal result for regions with h + 1 boundary polygons, including
+    disconnected regions. Theorem 1.2 is the connected case, where h counts the holes.
+  type: paper
+- title: Art Gallery Theorems and Algorithms
+  authors:
+  - Joseph O'Rourke
+  id: https://www.science.smith.edu/~jorourke/books/ArtGalleryTheorems/Art_Gallery_Chapter_5.pdf#page=16
+  type: book
+  location: Oxford University Press (1987), Conjecture 5.1
+  relationship: background
+  note: Conjecture 5.1 concerns the connected case.
+related_formalizations:
+- name: Nicholas-Amirsoleimani/vertex-guards-polygons-holes
+  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/tree/f9619577534250efdbdac4a1595fa37d89769589
+  relationship: adapts
+  note: 'Source revision recorded on import: f9619577534250efdbdac4a1595fa37d89769589.'
+- name: A proof of Shermer's conjecture for orthogonal polygons with holes
+  id: https://github.com/Nicholas-Amirsoleimani/shermer-conjecture-orthogonal/tree/ef2b274f337d26cc9b72b147fbf4c7d1db659dc2
+  relationship: adapts
+  note: |-
+    Nicholas Amirsoleimani's Apache-2.0 formalization supplies the Polygon and IsRegion definitions
+    from Rooms/Statement.lean. Plane/Tri.lean adapts signed area and triangle crossing material
+    from Rooms/Cutting.lean and Rooms/Tile.lean, including tri_aux, tri_aux', and tri_cr, and
+    ccw_combo from Rooms/Limit.lean. Plane/Plane.lean adapts the squared-norm argument of dense_ccw
+    from Rooms/Limit.lean in ccw_perp. Plane/Wind.lean adapts the crossing estimate from Rooms/Tile.lean
+    in cr_far.
+
+    Audit/OwnPolygon.lean adapts coordinate definitions and comparisons from Audit/OwnPolygon.lean,
+    Audit/OwnTheoremA.lean, and Audit/SameClass.lean of the earlier project. Audit/OwnTheoremA.lean
+    adapts the distance and topology comparisons from the earlier file of that name. The parity,
+    cyclic traversal, and bounding-box arguments in Audit/OwnInside.lean draw on Audit/OwnPolygon.lean
+    and Audit/OwnTheoremB.lean of the earlier project. The bounding-box argument also supports
+    Audit/OwnJordan.lean and Audit/SameClass.lean, and Audit/OwnTheoremB.lean adapts the earlier
+    region_isRegion argument in Room.isRegion.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: VertexGuards.art_gallery_corner_guards
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.6
+    - Claude Fable 5.2
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: machine-checked
+  notes: The upstream verification is recorded in the source repository.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0

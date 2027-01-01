@@ -137,34 +137,34 @@ continuous in the pair, and the set of pairs is separable. -/
 theorem aemeasurable_iSup_slabPair (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) (sl : Slab m)
     (hw : 0 ≤ sl.width) (z : Pt m) :
     AEMeasurable (fun ω => ⨆ p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2},
-      (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2)) X.P := by
+      (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2)) X.P := by
   obtain ⟨B, -, hB⟩ := Profiles.exists_upperBound X
   have hmem (p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2}) :
-      p.1.1 ∈ sl.set ∧ p.1.2 ∈ sl.set := by
-    rcases p.2.1 with h | h
+      p.val.1 ∈ sl.set ∧ p.val.2 ∈ sl.set := by
+    rcases p.property.1 with h | h
     · exact ⟨face₀_subset_slab sl hw h.1, face₁_subset_slab sl hw h.2⟩
     · exact ⟨face₁_subset_slab sl hw h.1, face₀_subset_slab sl hw h.2⟩
   refine Profiles.aemeasurable_iSup_of_continuous (fun ω => ?_)
     (fun ω => ⟨b * (Real.sqrt 5 * sl.width), ?_⟩)
     (fun p => (aemeasurable_slabTime X hb sl _ _).sub (Profiles.aemeasurable_passTime _ _))
   · have heq : (fun p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2} =>
-        X.slabTime b sl ω p.1.1 p.1.2) = fun p =>
-          passageTime (extDensity sl b (X.ρ ω)) p.1.1 p.1.2 :=
+        X.slabTime b sl ω p.val.1 p.val.2) = fun p =>
+          passageTime (extDensity sl b (X.ρ ω)) p.val.1 p.val.2 :=
       funext fun p => slabTime_eq_passageTime_ext X hb sl ω (hmem p).1 (hmem p).2
     have h₁ : Continuous fun p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2} =>
-        X.slabTime b sl ω p.1.1 p.1.2 := by
+        X.slabTime b sl ω p.val.1 p.val.2 := by
       rw [heq]
       exact (Profiles.continuous_passageTime
         (measurable_extDensity sl b (Profiles.measurable_ρ_apply X ω))
-        (extDensity_le sl (hb ω))).comp continuous_subtype_val
-    exact h₁.sub ((Profiles.continuous_passTime hB ω).comp continuous_subtype_val)
+        (extDensity_le sl (hb ω))).comp continuous_subtypeVal
+    exact h₁.sub ((Profiles.continuous_passTime hB ω).comp continuous_subtypeVal)
   · rintro _ ⟨p, rfl⟩
     have h := Infra.Slab.slabTime_le_mul_dist X hb sl ω (hmem p).1 (hmem p).2
-    have hd : dist p.1.1 p.1.2 ≤ Real.sqrt 5 * sl.width :=
-      (dist_eq_norm' _ _).trans_le p.2.2.2
+    have hd : dist p.val.1 p.val.2 ≤ Real.sqrt 5 * sl.width :=
+      (dist_eq_norm' _ _).trans_le p.property.2.2
     have hmul := mul_le_mul_of_nonneg_left hd (upperBound_nonneg X hb ω)
-    have hT0 : 0 ≤ X.passTime ω p.1.1 p.1.2 := Profiles.passTime_nonneg ω _ _
-    change X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2 ≤ _
+    have hT0 : 0 ≤ X.passTime ω p.val.1 p.val.2 := Profiles.passTime_nonneg ω _ _
+    change X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2 ≤ _
     linarith only [h, hmul, hT0]
 
 end IsotropicVariance.Paper.Proofs.SlabComparison

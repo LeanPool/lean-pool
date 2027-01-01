@@ -73,7 +73,7 @@ theorem basisPolynomialLift_reabsorption_grid [Finite κ] (b : Basis κ ℝ K)
     (-(fun i => e.repr (coefficients (basisPolynomialLift b R x) α) i))
     (hrational α) (realDenominatorGrid_neg (m * l) (h α))
   simp only [sub_neg_eq_add] at hsum
-  simp only [map_add, Finsupp.add_apply]
+  simp only [map_add, add_apply]
   exact hsum
 
 end VectorPolynomial

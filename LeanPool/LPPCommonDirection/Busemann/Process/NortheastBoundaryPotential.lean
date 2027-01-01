@@ -23,6 +23,39 @@ open scoped BigOperators
 
 namespace LPP.Busemann
 
+private theorem cocycle_eq_environment_add_max
+    (ω : Environment) (C : Lattice → Lattice → ℝ)
+    (hC : isAdditive C) (hrec : recoversEnvironment ω C) (start terminal : Lattice) :
+    C start terminal = ω start +
+      max (C (start + (1, 0)) terminal) (C (start + (0, 1)) terminal) := by
+  have hrecC := hrec start
+  have haddRight := hC start (start + (1, 0)) terminal
+  have haddUp := hC start (start + (0, 1)) terminal
+  rcases le_total (C start (start + (1, 0)))
+      (C start (start + (0, 1))) with hle | hle
+  · have hmin := hrecC
+    rw [min_eq_left hle] at hmin
+    have hchildOrder : C (start + (0, 1)) terminal ≤
+        C (start + (1, 0)) terminal := by
+      linarith
+    calc
+      C start terminal = C start (start + (1, 0)) +
+          C (start + (1, 0)) terminal := haddRight.symm
+      _ = ω start + C (start + (1, 0)) terminal := by rw [hmin]
+      _ = ω start + max (C (start + (1, 0)) terminal)
+          (C (start + (0, 1)) terminal) := by rw [max_eq_left hchildOrder]
+  · have hmin := hrecC
+    rw [min_eq_right hle] at hmin
+    have hchildOrder : C (start + (1, 0)) terminal ≤
+        C (start + (0, 1)) terminal := by
+      linarith
+    calc
+      C start terminal = C start (start + (0, 1)) +
+          C (start + (0, 1)) terminal := haddUp.symm
+      _ = ω start + C (start + (0, 1)) terminal := by rw [hmin]
+      _ = ω start + max (C (start + (1, 0)) terminal)
+          (C (start + (0, 1)) terminal) := by rw [max_eq_right hchildOrder]
+
 /-- The terminal-excluded finite last-passage maximum with cocycle weights on
 its north and east boundary equals the cocycle potential. The original
 environment's passage value is bounded by the same potential. This is the
@@ -198,35 +231,7 @@ theorem northeast_boundary_potential_eq_cocycle
                 (lastPassage (boundaryEnv terminal) (start + (1, 0)) (a, e.2))
                 (lastPassage (boundaryEnv terminal) (start + (0, 1)) (e.1, b)) := by
             simpa only [ha, hb] using houtgoing
-          have hrecC := hrec start
-          have haddRight := hC start (start + (1, 0)) terminal
-          have haddUp := hC start (start + (0, 1)) terminal
-          have hCmax : C start terminal = ω start +
-              max (C (start + (1, 0)) terminal) (C (start + (0, 1)) terminal) := by
-            rcases le_total (C start (start + (1, 0)))
-                (C start (start + (0, 1))) with hle | hle
-            · have hmin := hrecC
-              rw [min_eq_left hle] at hmin
-              have hchildOrder : C (start + (0, 1)) terminal ≤
-                  C (start + (1, 0)) terminal := by
-                linarith
-              calc
-                C start terminal = C start (start + (1, 0)) +
-                    C (start + (1, 0)) terminal := haddRight.symm
-                _ = ω start + C (start + (1, 0)) terminal := by rw [hmin]
-                _ = ω start + max (C (start + (1, 0)) terminal)
-                    (C (start + (0, 1)) terminal) := by rw [max_eq_left hchildOrder]
-            · have hmin := hrecC
-              rw [min_eq_right hle] at hmin
-              have hchildOrder : C (start + (1, 0)) terminal ≤
-                  C (start + (0, 1)) terminal := by
-                linarith
-              calc
-                C start terminal = C start (start + (0, 1)) +
-                    C (start + (0, 1)) terminal := haddUp.symm
-                _ = ω start + C (start + (0, 1)) terminal := by rw [hmin]
-                _ = ω start + max (C (start + (1, 0)) terminal)
-                    (C (start + (0, 1)) terminal) := by rw [max_eq_right hchildOrder]
+          have hCmax := cocycle_eq_environment_add_max ω C hC hrec start terminal
           rw [hparent, hbulk, hright, hup, hCmax]
   constructor
   · change lastPassage (boundaryEnv v) x d = C x v

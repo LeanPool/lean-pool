@@ -43,9 +43,9 @@ private theorem maxGenEigenspace_le_exp {q : ℕ} [NeZero q] (A : Matrix (Fin q)
   have hker : ∀ w, x w = 0 → y w = 0 := by
     intro w hw
     have hAw : A.mulVec w = lam • w := by
-      simpa [x, f, Matrix.toLin'_apply, sub_eq_zero] using hw
+      simpa [x, f, Matrix.mulVecLin_apply, sub_eq_zero] using hw
     have hg := C153.ExpSpectralMapping.matrix_exp_mulVec_eigen A w lam hAw
-    simpa [y, g, Matrix.toLin'_apply, sub_eq_zero] using hg
+    simpa [y, g, Matrix.mulVecLin_apply, sub_eq_zero] using hg
   have hpow : ∀ n (w : Fin q → ℂ), (x ^ n) w = 0 → (y ^ n) w = 0 := by
     intro n
     induction n with
@@ -88,7 +88,7 @@ theorem charpoly_roots_exp {q : ℕ} [NeZero q] (A : Matrix (Fin q) (Fin q) ℂ)
     have hV : iSupIndep V := f.independent_maxGenEigenspace.comp Subtype.val_injective
     have hVW : ∀ lam, V lam ≤ W := by
       intro lam
-      have hl := (Multiset.mem_filter.mp (Multiset.mem_toFinset.mp lam.2)).2
+      have hl := (Multiset.mem_filter.mp (Multiset.mem_toFinset.mp lam.property)).2
       change f.maxGenEigenspace lam ≤ g.maxGenEigenspace mu
       rw [hl]
       exact maxGenEigenspace_le_exp A _

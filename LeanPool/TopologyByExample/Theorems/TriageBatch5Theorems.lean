@@ -140,7 +140,7 @@ theorem openExtension_hereditarilyParacompactSpace {X : Type*} [TopologicalSpace
             (hsub (show OpenExtension.some x.val ∈ S from x.property)).choose_spec)
           right_inv := fun z ↦ Subtype.ext (hsub z.property).choose_spec
           continuous_toFun :=
-            (OpenExtension.isOpenEmbedding_some.continuous.comp continuous_subtype_val).subtype_mk _
+            (OpenExtension.isOpenEmbedding_some.continuous.comp continuous_subtypeVal).subtype_mk _
           continuous_invFun := by
             refine Continuous.subtype_mk ?_ _
             rw [OpenExtension.isOpenEmbedding_some.isEmbedding.continuous_iff]
@@ -149,7 +149,7 @@ theorem openExtension_hereditarilyParacompactSpace {X : Type*} [TopologicalSpace
               funext z
               exact (hsub z.property).choose_spec
             rw [hcomp]
-            exact continuous_subtype_val }
+            exact continuous_subtypeVal }
       exact (Homeomorph.paracompactSpace_iff e).mp inferInstance
 
 /-- If `OpenExtension X` is Fréchet–Urysohn, then so is `X`. -/

@@ -167,7 +167,7 @@ def tapSpace (L : PriceModel) (v : X → Y) : Submodule L.int (X → L.K) where
   zero_mem' := ⟨fun _ => L.int.zero_mem, fun _ _ _ => rfl⟩
   add_mem' hf hg := ⟨fun x => L.int.add_mem (hf.1 x) (hg.1 x),
     fun x x' h => congrArg₂ (· + ·) (hf.2 x x' h) (hg.2 x x' h)⟩
-  smul_mem' a _ hf := ⟨fun x => L.int.mul_mem a.2 (hf.1 x),
+  smul_mem' a _ hf := ⟨fun x => L.int.mul_mem a.property (hf.1 x),
     fun x x' h => congrArg (a • ·) (hf.2 x x' h)⟩
 
 open scoped Classical in
@@ -189,12 +189,12 @@ theorem tapSpace_span :
     exact fun i => tapSpace_ind _
   · intro u hu
     let := Fintype.ofFinite (Set.range v)
-    choose r hr using fun i : Set.range v => i.2
+    choose r hr using fun i : Set.range v => i.property
     let c (i : Set.range v) : L.int := ⟨u (r i), hu.1 _⟩
     have h : u = ∑ i, c i • (fun x => if v x = i then 1 else 0 : X → L.K) := by
       funext x
       rw [Finset.sum_apply, Finset.sum_eq_single (Set.rangeFactorization v x)]
-      · rw [Pi.smul_apply, ite_eq_left (show v x = (Set.rangeFactorization v x).1 from rfl)]
+      · rw [Pi.smul_apply, ite_eq_left (show v x = (Set.rangeFactorization v x).val from rfl)]
         change u x = u (r (Set.rangeFactorization v x)) * 1
         exact (hu.2 _ _ (hr (Set.rangeFactorization v x)).symm).trans (mul_one _).symm
       · intro i _ hne
@@ -227,7 +227,7 @@ theorem gen_tap :
   · rw [Submodule.span_le, Set.range_subset_iff]
     exact fun y => tapSpace_ind y
   · rw [← gen_tap_range]
-    exact Submodule.span_mono (Set.range_subset_iff.mpr (fun i => ⟨i.1,rfl⟩))
+    exact Submodule.span_mono (Set.range_subset_iff.mpr (fun i => ⟨i.val,rfl⟩))
 
 open scoped Classical in
 @[simp] theorem comap_tap [Finite Z] (r : Z → X) :
@@ -244,7 +244,8 @@ theorem mem_add_tap {u : X → L.K}
   have hu : u = ∑ i, f i * (fun x => if v x = i then 1 else 0 : X → L.K) := by
     funext x
     rw [Finset.sum_apply, Finset.sum_eq_single (Set.rangeFactorization v x)]
-    · rw [Pi.mul_apply, ite_eq_left (show v x = (Set.rangeFactorization v x).1 from rfl), mul_one]
+    · rw [Pi.mul_apply, ite_eq_left (show v x = (Set.rangeFactorization v x).val from rfl),
+        mul_one]
       exact he _ _ rfl
     · intro i _ hne
       rw [Pi.mul_apply, ite_eq_right, mul_zero]

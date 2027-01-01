@@ -89,16 +89,16 @@ theorem skewFluxDualNorm_congr_coeff {b b' : CoeffField d} {V : Set (Vec d)}
     skewFluxDualNorm b V F = skewFluxDualNorm b' V F := by
   simp only [skewFluxDualNorm]
   refine le_antisymm (iSup_le fun φ => ?_) (iSup_le fun φ => ?_)
-  · refine le_trans (le_of_eq (skewFluxPairing_congr_coeff h F φ.1)) ?_
+  · refine le_trans (le_of_eq (skewFluxPairing_congr_coeff h F φ.val)) ?_
     exact le_iSup (fun ψ : {ψ : Vec d → ℝ //
       IsLocalTest V ψ ∧ h1sNormSqOn b' V ψ (smoothGrad ψ) ≤ 1} =>
-        skewFluxPairing b' V F ψ.1)
-      ⟨φ.1, φ.2.1, by rw [← h1sNormSqOn_congr_coeff h]; exact φ.2.2⟩
-  · refine le_trans (le_of_eq (skewFluxPairing_congr_coeff h.symm F φ.1)) ?_
+        skewFluxPairing b' V F ψ.val)
+      ⟨φ.val, φ.property.1, by rw [← h1sNormSqOn_congr_coeff h]; exact φ.property.2⟩
+  · refine le_trans (le_of_eq (skewFluxPairing_congr_coeff h.symm F φ.val)) ?_
     exact le_iSup (fun ψ : {ψ : Vec d → ℝ //
       IsLocalTest V ψ ∧ h1sNormSqOn b V ψ (smoothGrad ψ) ≤ 1} =>
-        skewFluxPairing b V F ψ.1)
-      ⟨φ.1, φ.2.1, by rw [h1sNormSqOn_congr_coeff h]; exact φ.2.2⟩
+        skewFluxPairing b V F ψ.val)
+      ⟨φ.val, φ.property.1, by rw [h1sNormSqOn_congr_coeff h]; exact φ.property.2⟩
 
 /-- **Membership in `H¹_a(V)` reads the field only on `V`.**  Both clauses that
 see the coefficient field — the `H¹_s` approximation and the skew-flux dual

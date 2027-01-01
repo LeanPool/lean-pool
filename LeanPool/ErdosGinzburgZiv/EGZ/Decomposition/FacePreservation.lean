@@ -66,7 +66,7 @@ theorem ConvexCombination.map_on_polytope {F G : ConvexFlag}
       intro i hi
       exact Finset.le_sup' (fun j : A ↦ (points j).base)
         (Finset.mem_univ (⟨i, hi⟩ : A))
-    · exact Finset.sup'_le _ _ fun i _ ↦ c.base_isLUB.1 i i.2
+    · exact Finset.sup'_le _ _ fun i _ ↦ c.base_isLUB.1 i i.property
   have hbase' : IsLeast
       {x : G.Node | ∀ i, 0 < weight i → node (points i).base ≤ x}
       (node result.base) := by
@@ -75,10 +75,10 @@ theorem ConvexCombination.map_on_polytope {F G : ConvexFlag}
       exact OrderHomClass.monotone node (c.base_isLUB.1 i hi)
     · intro x hx
       rw [hbase, map_finset_sup']
-      exact Finset.sup'_le _ _ fun i _ ↦ hx i i.2
+      exact Finset.sup'_le _ _ fun i _ ↦ hx i i.property
   refine ⟨c.nonnegative, c.sum_eq_one, hbase', ?_⟩
   let z : A → RealCoord (F.rank result.base) :=
-    fun i ↦ (points i).coord (c.base_isLUB.1 i i.2)
+    fun i ↦ (points i).coord (c.base_isLUB.1 i i.property)
   have hs : (∑ i : A, weight i) = 1 := c.sum_active
   change fibre result.base result.val = _
   calc
@@ -95,11 +95,11 @@ theorem ConvexCombination.map_on_polytope {F G : ConvexFlag}
       rw [Finset.affineCombination_eq_linear_combination _ _ _ (by simpa using hs)]
       rfl
     _ = ∑ i : {i // 0 < weight i}, weight i •
-        ((points i).map node fibre hpolytope).coord (hbase'.1 i i.2) := by
+        ((points i).map node fibre hpolytope).coord (hbase'.1 i i.property) := by
       apply Fintype.sum_congr
       intro i
       congr 1
-      exact hcomm (c.base_isLUB.1 i i.2) (points i).val (points i).val_mem
+      exact hcomm (c.base_isLUB.1 i i.property) (points i).val (points i).val_mem
 
 /-- Global commutation is a sufficient special case of commutation on the
 source polytopes. -/

@@ -286,8 +286,8 @@ theorem incrementOscGauge₂_negateCutoffSample (Q : TriadicCube d) (n L : ℤ)
 `(J3)` negation action on the cutoff carrier. -/
 theorem underlineW2Gauge_shellIncrement_negateCutoffSample (Q : TriadicCube d)
     (n L : ℤ) (omega : CutoffSample d) :
-    underlineW2Gauge Q (shellIncrement (negateCutoffSample omega).1 n L) =
-      underlineW2Gauge Q (shellIncrement omega.1 n L) := by
+    underlineW2Gauge Q (shellIncrement (negateCutoffSample omega).val n L) =
+      underlineW2Gauge Q (shellIncrement omega.val n L) := by
   rw [negateCutoffSample_val, shellIncrement_negateSequence,
     underlineW2Gauge_negate]
 
@@ -443,7 +443,7 @@ theorem responseJ_transpose_injection_priced_forall_loads_of_primal
                 ((Disorder.cstar M)⁻¹ * M.gamma *
                   (3 : ℝ) ^ (4 * (Q.scale : ℝ) - 2 * M.gamma * (Q.scale : ℝ))) *
                 underlineW2Gauge Q
-                  (shellIncrement omega.1 (Q.scale - (hgap : ℤ)) L) ^ 2) :
+                  (shellIncrement omega.val (Q.scale - (hgap : ℤ)) L) ^ 2) :
     ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       omega ∈ goodLocalEvent M Ccg Q (Q.scale - (hgap : ℤ)) →
         ∀ v : Vec d, vecNormSq v ≤ 2 →
@@ -464,7 +464,7 @@ theorem responseJ_transpose_injection_priced_forall_loads_of_primal
                 ((Disorder.cstar M)⁻¹ * M.gamma *
                   (3 : ℝ) ^ (4 * (Q.scale : ℝ) - 2 * M.gamma * (Q.scale : ℝ))) *
                 underlineW2Gauge Q
-                  (shellIncrement omega.1 (Q.scale - (hgap : ℤ)) L) ^ 2 := by
+                  (shellIncrement omega.val (Q.scale - (hgap : ℤ)) L) ^ 2 := by
   filter_upwards [ae_comp_negateCutoffSample M hprimal,
     mem_goodLocalEvent_negateCutoffSample_ae M Ccg Q (Q.scale - (hgap : ℤ))]
     with omega hstep hgood homega v hv

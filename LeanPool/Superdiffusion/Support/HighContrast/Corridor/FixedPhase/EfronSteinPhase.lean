@@ -223,7 +223,7 @@ theorem clampedPhaseObservableR_update_ae [NeZero d]
           (fun k'' : {k // k ∈ K} => restrictReg (coreBox ℓ σ k''.val)
             (measurableSet_coreBox ℓ σ k''.val) p.1) k
           (restrictReg (coreBox ℓ σ k.val) (measurableSet_coreBox ℓ σ k.val) p.2)) k'
-        ∈ coreGoodSet ℓ σ Θ k'.1 m := by
+        ∈ coreGoodSet ℓ σ Θ k'.val m := by
     intro k'
     rcases eq_or_ne k' k with rfl | hkk'
     · rw [Function.update_self]

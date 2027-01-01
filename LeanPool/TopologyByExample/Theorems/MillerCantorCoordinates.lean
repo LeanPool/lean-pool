@@ -158,7 +158,7 @@ def coordinateHomeomorph : (ℕ → Bool) ≃ₜ cantorSet :=
 
 /-- The real reflected Cantor coordinate. -/
 def coordinate : C((ℕ → Bool), ℝ) :=
-  ⟨fun s ↦ coordinateHomeomorph s, continuous_subtype_val.comp coordinateHomeomorph.continuous⟩
+  ⟨fun s ↦ coordinateHomeomorph s, continuous_subtypeVal.comp coordinateHomeomorph.continuous⟩
 
 /-- The reflected coordinate is the ternary coordinate of prefix parity. -/
 theorem coordinate_eq_ternary (s : ℕ → Bool) : coordinate s = ternary (parity s) := rfl

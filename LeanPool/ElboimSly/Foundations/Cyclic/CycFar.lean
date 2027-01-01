@@ -64,7 +64,7 @@ theorem exists_check_of_rc {V : Type*} {f : ℝ≥0 → V} (hf : ∀ s, ∀ᶠ u
     have hlt' : (s : ℝ) < min (u' : ℝ) (t : ℝ) :=
       lt_min (by exact_mod_cast hu') (by exact_mod_cast hlt)
     obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn hlt'
-    have hr0 : (0 : ℝ) < r := lt_of_le_of_lt s.2 hr1
+    have hr0 : (0 : ℝ) < r := lt_of_le_of_lt s.val_nonneg hr1
     have hq : (Real.toNNReal r : ℝ) = r := Real.coe_toNNReal r hr0.le
     refine ⟨Real.toNNReal r, Or.inr ⟨?_, r, rfl⟩, ?_⟩
     · rw [← NNReal.coe_le_coe, hq]; exact (hr2.trans_le (min_le_right _ _)).le

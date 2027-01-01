@@ -369,6 +369,78 @@ private theorem vorticityTopExtension_patchedDifferentialInequality
     (fun i j => Ω1 (B z) i j z) (fun i j k => Ω2 (B z) i j k z) hz
 
 
+/-- The patched fields are square integrable on every set covered by finitely many of the local
+half-cylinders. -/
+private theorem vorticityTopExtension_lintegral_lt_top
+    {R₂ : ℝ} (S : (Vec3 × ℝ) → Set (Vec3 × ℝ)) (D : Set (Vec3 × ℝ))
+    (A B : (Vec3 × ℝ) → Vec3 × ℝ) (ω : (Vec3 × ℝ) → Fin 3 → (Vec3 × ℝ) → ℝ)
+    (Ω1 : (Vec3 × ℝ) → Fin 3 → Fin 3 → (Vec3 × ℝ) → ℝ)
+    (Ω2 : (Vec3 × ℝ) → Fin 3 → Fin 3 → Fin 3 → (Vec3 × ℝ) → ℝ)
+    (Dt : (Vec3 × ℝ) → Fin 3 → (Vec3 × ℝ) → ℝ)
+    (Eω : ∀ c : Vec3 × ℝ, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i,
+      (fun z => ω (A z) i z) =ᵐ[volume.restrict (S c ∩ D)] ω c i)
+    (E2 : ∀ c : Vec3 × ℝ, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i j,
+      (fun z => Ω1 (B z) i j z) =ᵐ[volume.restrict (S c ∩ D)] Ω1 c i j ∧
+      (∀ k, (fun z => Ω2 (B z) i j k z) =ᵐ[volume.restrict (S c ∩ D)] Ω2 c i j k) ∧
+      (fun z => Dt (B z) i z) =ᵐ[volume.restrict (S c ∩ D)] Dt c i)
+    (hωL : ∀ c, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i,
+      MemLp (ω c i) 2 (volume.restrict (S c)))
+    (hΩ1L : ∀ c, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i j,
+      MemLp (Ω1 c i j) 2 (volume.restrict (S c)))
+    (hΩ2L : ∀ c, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i j k,
+      MemLp (Ω2 c i j k) 2 (volume.restrict (S c)))
+    (hDtL : ∀ c, R₂ < vec3EuclideanNorm c.1 → c.2 ∈ Ioc (-2 : ℝ) 0 → ∀ i,
+      MemLp (Dt c i) 2 (volume.restrict (S c)))
+    {S' : Set (Vec3 × ℝ)} (hS'D : S' ⊆ D)
+    (hcover : ∃ F : Finset (Vec3 × ℝ),
+      (∀ c ∈ F, R₂ < vec3EuclideanNorm c.1 ∧ c.2 ∈ Ioc (-2 : ℝ) 0) ∧ S' ⊆ ⋃ c ∈ F, S c) :
+    (∫⁻ z in S', ‖(fun i => ω (A z) i z : Fin 3 → ℝ)‖ₑ ^ (2 : ℝ) +
+      ‖(fun i j => Ω1 (B z) i j z : Fin 3 → Fin 3 → ℝ)‖ₑ ^ (2 : ℝ) +
+      ‖(fun i j k => Ω2 (B z) i j k z : Fin 3 → Fin 3 → Fin 3 → ℝ)‖ₑ ^ (2 : ℝ) +
+      ‖(fun i => Dt (B z) i z : Fin 3 → ℝ)‖ₑ ^ (2 : ℝ)) < ⊤ := by
+  obtain ⟨F, hFadm, hFcov⟩ := hcover
+  have hcov : S' ⊆ ⋃ c : F, (S c.val ∩ D) := fun z hz => by
+    obtain ⟨c, hcF, hzc⟩ := mem_iUnion₂.1 (hFcov hz)
+    exact mem_iUnion.2 ⟨⟨c, hcF⟩, hzc, hS'D hz⟩
+  refine lt_of_le_of_lt (lintegral_mono_set hcov) (lt_of_le_of_lt (lintegral_iUnion_le _ _) ?_)
+  rw [tsum_fintype]
+  refine ENNReal.sum_lt_top.2 fun c _ => ?_
+  obtain ⟨hc1, hc2⟩ := hFadm c.val c.property
+  have hvec : ∀ᵐ z ∂((volume : Measure (Vec3 × ℝ)).restrict (S c.val ∩ D)),
+      (fun i => ω (A z) i z) = (fun i => ω c.val i z) ∧
+      (fun i j => Ω1 (B z) i j z) = (fun i j => Ω1 c.val i j z) ∧
+      (fun i j k => Ω2 (B z) i j k z) = (fun i j k => Ω2 c.val i j k z) ∧
+      (fun i => Dt (B z) i z) = (fun i => Dt c.val i z) := by
+    filter_upwards [ae_all_iff.2 (Eω c.val hc1 hc2),
+      ae_all_iff.2 fun i => ae_all_iff.2 fun j => (E2 c.val hc1 hc2 i j).1,
+      ae_all_iff.2 fun i => ae_all_iff.2 fun j => ae_all_iff.2 fun k =>
+        (E2 c.val hc1 hc2 i j).2.1 k,
+      ae_all_iff.2 fun i => (E2 c.val hc1 hc2 i 0).2.2] with z h1 h2 h3 h4
+    exact ⟨funext h1, funext fun i => funext (h2 i),
+      funext fun i => funext fun j => funext (h3 i j),
+      funext h4⟩
+  have hfin := vorticity_lintegral_four_lt_top
+    (μ := (volume : Measure (Vec3 × ℝ)).restrict (S c.val))
+    (MemLp.of_eval (hωL c.val hc1 hc2))
+    (MemLp.of_eval fun i => MemLp.of_eval (hΩ1L c.val hc1 hc2 i))
+    (MemLp.of_eval fun i => MemLp.of_eval fun j => MemLp.of_eval (hΩ2L c.val hc1 hc2 i j))
+    (MemLp.of_eval (hDtL c.val hc1 hc2))
+  refine lt_of_le_of_lt (le_of_eq (lintegral_congr_ae ?_))
+    (lt_of_le_of_lt (lintegral_mono_set inter_subset_left) hfin)
+  filter_upwards [hvec] with z hz
+  simp only [hz.1, hz.2.1, hz.2.2.1, hz.2.2.2]
+
+/-- A componentwise bound controls the Euclidean norm. -/
+private theorem vorticityTopExtension_norm_le {Cb : ℝ} (hCb : 0 ≤ Cb) (w : Vec3)
+    (hb : ∀ i, |w i| ≤ Cb) : vec3EuclideanNorm w ≤ 27 * Cb := by
+  refine (vec3EuclideanNorm_le_sum_abs _).trans ?_
+  calc
+    _ ≤ ∑ _i : Fin 3, Cb := Finset.sum_le_sum fun i _ => hb i
+    _ = 3 * Cb := by
+      rw [Fin.sum_univ_three]
+      ring
+    _ ≤ 27 * Cb := by linarith only [hCb]
+
 /-- `lem:vorticity-top-extension`. -/
 theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
       0 < R₂ → 0 ≤ M → 0 ≤ E →
@@ -539,17 +611,10 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
   · -- the uniform bound
     intro x hx t ht
     obtain ⟨h1, h2, h3, h4⟩ := hadmA (x, t) hx ht
-    refine (vec3EuclideanNorm_le_sum_abs _).trans ?_
-    have hb : ∀ i, |ω (A (x, t)) i (x, t)| ≤ Cb := fun i =>
+    exact vorticityTopExtension_norm_le hCb (fun i => ω (A (x, t)) i (x, t)) fun i =>
       hωb (A (x, t)) h1 h2 i (x, t)
         ⟨show vec3EuclideanNorm ((x, t).1 - (A (x, t)).1) ≤ 1 / 2 from le_of_lt h3,
           le_of_lt h4.1, h4.2⟩
-    calc
-      _ ≤ ∑ _i : Fin 3, Cb := Finset.sum_le_sum fun i _ => hb i
-      _ = 3 * Cb := by
-        rw [Fin.sum_univ_three]
-        ring
-      _ ≤ 27 * Cb := by linarith only [hCb]
   · -- the space-time weak derivatives
     have locV : ∀ {F : Type} [NormedAddCommGroup F] (f : ParabolicPoint → F),
         (∀ z ∈ D, IntegrableOn (fun y : Vec3 × ℝ => f y) (S (B z) ∩ D)) →
@@ -569,38 +634,8 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
         fun i j k => gΩ i j k φ hφ.1 hφ.2.1 hφ.2.2, fun i => gt i φ hφ.1 hφ.2.1 hφ.2.2⟩⟩
   · -- square integrability on bounded sets
     intro S' hS' hS'b
-    have hS'D : S' ⊆ D := hS'
-    obtain ⟨F, hFadm, hFcov⟩ := vorticityTop_finiteCover hR₂ hS'D
-      (vorticity_isBounded_of_parabolic hS'b)
-    have hcov : S' ⊆ ⋃ c : F, (S c.1 ∩ D) := fun z hz => by
-      obtain ⟨c, hcF, hzc⟩ := mem_iUnion₂.1 (hFcov hz)
-      exact mem_iUnion.2 ⟨⟨c, hcF⟩, hzc, hS'D hz⟩
-    refine lt_of_le_of_lt (lintegral_mono_set hcov) (lt_of_le_of_lt (lintegral_iUnion_le _ _) ?_)
-    rw [tsum_fintype]
-    refine ENNReal.sum_lt_top.2 fun c _ => ?_
-    obtain ⟨hc1, hc2⟩ := hFadm c.1 c.2
-    have hvec : ∀ᵐ z ∂((volume : Measure (Vec3 × ℝ)).restrict (S c.1 ∩ D)),
-        (fun i => ω (A z) i z) = (fun i => ω c.1 i z) ∧
-        (fun i j => Ω1 (B z) i j z) = (fun i j => Ω1 c.1 i j z) ∧
-        (fun i j k => Ω2 (B z) i j k z) = (fun i j k => Ω2 c.1 i j k z) ∧
-        (fun i => Dt (B z) i z) = (fun i => Dt c.1 i z) := by
-      filter_upwards [ae_all_iff.2 (Eω c.1 hc1 hc2),
-        ae_all_iff.2 fun i => ae_all_iff.2 fun j => (E2 c.1 hc1 hc2 i j).1,
-        ae_all_iff.2 fun i => ae_all_iff.2 fun j => ae_all_iff.2 fun k =>
-          (E2 c.1 hc1 hc2 i j).2.1 k,
-        ae_all_iff.2 fun i => (E2 c.1 hc1 hc2 i 0).2.2] with z h1 h2 h3 h4
-      exact ⟨funext h1, funext fun i => funext (h2 i),
-        funext fun i => funext fun j => funext (h3 i j),
-        funext h4⟩
-    have hfin := vorticity_lintegral_four_lt_top
-      (μ := (volume : Measure (Vec3 × ℝ)).restrict (S c.1))
-      (MemLp.of_eval (hωL c.1 hc1 hc2)) (MemLp.of_eval fun i => MemLp.of_eval (hΩ1L c.1 hc1 hc2 i))
-      (MemLp.of_eval fun i => MemLp.of_eval fun j => MemLp.of_eval (hΩ2L c.1 hc1 hc2 i j))
-      (MemLp.of_eval (hDtL c.1 hc1 hc2))
-    refine lt_of_le_of_lt (le_of_eq (lintegral_congr_ae ?_))
-      (lt_of_le_of_lt (lintegral_mono_set inter_subset_left) hfin)
-    filter_upwards [hvec] with z hz
-    simp only [hz.1, hz.2.1, hz.2.2.1, hz.2.2.2]
+    exact vorticityTopExtension_lintegral_lt_top S D A B ω Ω1 Ω2 Dt Eω E2 hωL hΩ1L hΩ2L hDtL hS'
+      (vorticityTop_finiteCover hR₂ hS' (vorticity_isBounded_of_parabolic hS'b))
   · -- the differential inequality
     exact vorticityTopExtension_patchedDifferentialInequality D A₀ S A B ω Ω1 Ω2 Dt
       hA₀c hcovD hDm hDo hSo hA₀adm E1 E2 hineq hCb

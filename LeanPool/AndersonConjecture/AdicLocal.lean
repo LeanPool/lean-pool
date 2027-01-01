@@ -87,7 +87,7 @@ noncomputable def mkInverse (x : AdicCompletion I R)
       (transitionMap I R hmn ((Ideal.quotientEquivAlgOfEq R (h_smul_eq n)).symm y)) =
       Quotient.factorPow I hmn y := by
     intro y
-    induction y using Quotient.inductionOn' with | _ r => rfl
+    induction y using Quotient.inductionOn with | _ r => rfl
   rw [key]
   -- factorPow I hmn (↑u_n⁻¹) = ↑u_m⁻¹
   have h_map := factorPow_comp_evalₐ I hmn x

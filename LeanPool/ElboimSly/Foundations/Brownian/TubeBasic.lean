@@ -111,7 +111,7 @@ theorem tubeE_subset_tube (hB : IsStandardBrownianMotion d B P) {N : ℕ} (hN12 
       have hu' : (u : ℝ) ≤ (N : ℝ) * h := by exact_mod_cast huT
       have hku' : (((k : ℝ≥0) * h : ℝ≥0) : ℝ) ≤ u := by exact_mod_cast hku
       have hk0 : (0 : ℝ) ≤ (((k : ℝ≥0) * h : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
-      have := hLip u ⟨u.2, hu'⟩ _ ⟨hk0, hku'.trans hu'⟩
+      have := hLip u ⟨u.val_nonneg, hu'⟩ _ ⟨hk0, hku'.trans hu'⟩
       refine this.trans (le_trans ?_ hKh)
       have hKρ : 0 ≤ K / ρ := by
         by_contra hneg
@@ -224,7 +224,7 @@ theorem tube_basic [IsProbabilityMeasure P] (hB : IsStandardBrownianMotion d B P
       rw [div_le_iff₀ hρ2]; nlinarith
     linarith
   have h1 : tubeC0 d K ≤ (Real.exp (-(ρ ^ 2 / h) / 50)) ^ (d * N) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     unfold tubeC0
     refine Real.exp_le_exp.2 ?_
     push_cast

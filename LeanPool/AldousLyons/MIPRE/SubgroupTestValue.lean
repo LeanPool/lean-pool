@@ -171,8 +171,8 @@ instance (s : ℕ) : BorelSpace (SubgroupSpace s) := ⟨rfl⟩
 
 /-- Conjugation by `w` on `Sub(F)`: `H ↦ w H w⁻¹`. -/
 def conj {s : ℕ} (w : FreeGroup (Fin s)) (H : SubgroupSpace s) : SubgroupSpace s :=
-  ⟨fun v => H.1 (w⁻¹ * v * w), by
-    obtain ⟨h1, h2⟩ := H.2
+  ⟨fun v => H.val (w⁻¹ * v * w), by
+    obtain ⟨h1, h2⟩ := H.property
     refine ⟨by simpa using h1, fun v u hv hu => ?_⟩
     have := h2 _ _ hv hu
     simpa [mul_assoc] using this⟩

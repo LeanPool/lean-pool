@@ -6,6 +6,7 @@ Authors: Carlo Perassi
 module
 
 public import Mathlib.NumberTheory.NumberField.House
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Derivatives of exponential monomials at algebraic points (Waldschmidt, DALAG Lemma 4.9)

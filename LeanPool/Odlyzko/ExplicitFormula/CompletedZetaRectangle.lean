@@ -95,14 +95,14 @@ theorem completedDedekindZetaZeroDivisor_support_inter_compact_finite
     ⟨t, ht⟩
   have hsub :
       S ∩ D.support ⊆
-        ⋃ x ∈ t, (V (x : ℂ) x.2 ∩ D.support) := by
+        ⋃ x ∈ t, (V (x : ℂ) x.property ∩ D.support) := by
     intro y hy
     rcases hy with ⟨hyS, hyD⟩
-    have hycov : y ∈ ⋃ x ∈ t, V (x : ℂ) x.2 := ht hyS
+    have hycov : y ∈ ⋃ x ∈ t, V (x : ℂ) x.property := ht hyS
     simp_all
   have hfinite :
       Set.Finite (⋃ x ∈ t,
-        (V (x : ℂ) x.2 ∩ D.support)) := by
+        (V (x : ℂ) x.property ∩ D.support)) := by
     refine (t.finite_toSet).biUnion ?_
     simp_all
   exact hfinite.subset hsub

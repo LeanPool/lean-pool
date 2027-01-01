@@ -185,11 +185,11 @@ noncomputable def ofCircle (z : Circle) : Pseudocircle :=
 
 /-- The imaginary part is continuous on the circle. -/
 theorem continuous_im_circle : Continuous fun z : Circle ↦ (z : ℂ).im :=
-  Complex.continuous_im.comp continuous_subtype_val
+  Complex.continuous_im.comp continuous_subtypeVal
 
 /-- The real part is continuous on the circle. -/
 theorem continuous_re_circle : Continuous fun z : Circle ↦ (z : ℂ).re :=
-  Complex.continuous_re.comp continuous_subtype_val
+  Complex.continuous_re.comp continuous_subtypeVal
 
 /-- A point of the circle with imaginary part `0` has real part `1` or `-1`. -/
 theorem re_sq_of_im_eq_zero {z : Circle} (h : (z : ℂ).im = 0) : (z : ℂ).re ^ 2 = 1 := by

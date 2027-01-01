@@ -41,7 +41,7 @@ private theorem hasSum_exp_poisson (h : ℝ≥0) (θ : ℝ) :
   rw [← Real.exp_eq_exp_ℝ, ← Real.exp_add] at h1
   convert! h1 using 1
   · funext n
-    rw [mul_pow, ← Real.exp_nat_mul, mul_comm θ]
+    rw [mul_pow, ← Real.exp_natCast_mul, mul_comm θ]
     ring
   · congr 1
     ring

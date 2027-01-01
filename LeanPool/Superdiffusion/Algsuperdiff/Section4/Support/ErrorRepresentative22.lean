@@ -414,7 +414,7 @@ theorem annularErrorAtom_ae_eq_annularErrorObservable (M : ABKModel d) (n : ℤ)
       (Annealed.sigmaBar M (n - 2)) =ᵐ[(Cutoff.cutoffSampleLaw M).toMeasure]
     cutoffHomogenizationErrorRepresentative22 M (n - 2) n (s : ℝ)
       (Annealed.sigmaBar M (n - 2))
-  exact cutoffHomogenizationErrorRaw22_ae_eq_representative22 M (n - 2) n s.2
+  exact cutoffHomogenizationErrorRaw22_ae_eq_representative22 M (n - 2) n s.property
     (Annealed.sigmaBar M (n - 2))
 
 end

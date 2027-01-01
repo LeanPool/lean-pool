@@ -66,7 +66,7 @@ theorem probeMass_zero (hP : IsProbe μ R h) : probeMass μ R 0 = 0 := by
 section Cont
 
 theorem measure_region_eq_iInf' (hP : IsProbe μ R h) {r : ℝ≥0∞} (hr : r < h) :
-    probeMass μ R r = ⨅ q : RatBetween h r, probeMass μ R (ratTime q.1) := by
+    probeMass μ R r = ⨅ q : RatBetween h r, probeMass μ R (ratTime q.val) := by
   have := measure_region_eq_iInf hP.measurable hr MeasurableSet.univ
     (ν := μ) (by simpa using hP.mass_lt_top.ne)
   simpa [probeMass] using this
@@ -77,15 +77,15 @@ include hP
 
 theorem probeMass_eq_iSup_rat {t : ℝ} (h0 : 0 < t) (hth : t ≤ (h : ℝ)) :
     probeMass μ R (ENNReal.ofReal t) =
-      ⨆ q : {q : ℚ // 0 ≤ q ∧ ratTime q < ENNReal.ofReal t}, probeMass μ R (ratTime q.1) := by
+      ⨆ q : {q : ℚ // 0 ≤ q ∧ ratTime q < ENNReal.ofReal t}, probeMass μ R (ratTime q.val) := by
   have hmeas := hP.measurable
   have hunion : ⋃ q : {q : ℚ // 0 ≤ q ∧ ratTime q < ENNReal.ofReal t},
-      probeRegion R (ratTime q.1) = {x | R x < ENNReal.ofReal t} := by
+      probeRegion R (ratTime q.val) = {x | R x < ENNReal.ofReal t} := by
     ext x
     simp only [mem_iUnion, probeRegion, mem_ofPred_eq]
     constructor
     · rintro ⟨q, hq⟩
-      exact lt_of_le_of_lt hq q.2.2
+      exact lt_of_le_of_lt hq q.property.2
     · intro hx
       obtain ⟨q, hq0, hq1, hq2⟩ := exists_ratTime_btwn hx
       exact ⟨⟨q, hq0, hq2⟩, hq1.le⟩
@@ -104,10 +104,10 @@ theorem probeMass_eq_iSup_rat {t : ℝ} (h0 : 0 < t) (hth : t ≤ (h : ℝ)) :
   rw [hsplit, ← hunion]
   refine Directed.measure_iUnion ?_
   intro q q'
-  refine ⟨⟨max q.1 q'.1, le_max_of_le_left q.2.1, ?_⟩, ?_, ?_⟩
-  · rcases le_total q.1 q'.1 with hle | hle
-    · rw [max_eq_right hle]; exact q'.2.2
-    · rw [max_eq_left hle]; exact q.2.2
+  refine ⟨⟨max q.val q'.val, le_max_of_le_left q.property.1, ?_⟩, ?_, ?_⟩
+  · rcases le_total q.val q'.val with hle | hle
+    · rw [max_eq_right hle]; exact q'.property.2
+    · rw [max_eq_left hle]; exact q.property.2
   · exact probeRegion_mono (ratTime_mono (le_max_left _ _))
   · exact probeRegion_mono (ratTime_mono (le_max_right _ _))
 
@@ -130,14 +130,14 @@ theorem tendsto_massFn_nhdsLT (t : ℝ) :
     exact monotone_massFn hs.le
   · rw [massFn_of_mem h0.le hth, probeMass_eq_iSup_rat hP h0 hth]
     refine iSup_le fun q => ?_
-    have hq : (q.1 : ℝ) < t := by
-      have h1 : ratTime q.1 = ENNReal.ofReal (q.1 : ℝ) := rfl
-      have := q.2.2
+    have hq : (q.val : ℝ) < t := by
+      have h1 : ratTime q.val = ENNReal.ofReal (q.val : ℝ) := rfl
+      have := q.property.2
       rw [h1] at this
       exact (ENNReal.ofReal_lt_ofReal_iff h0).1 this
-    have hqh : (q.1 : ℝ) ≤ h := hq.le.trans hth
-    have e : massFn μ R h (q.1 : ℝ) = probeMass μ R (ratTime q.1) := by
-      rw [massFn_of_mem (Rat.cast_nonneg.2 q.2.1) hqh]; rfl
+    have hqh : (q.val : ℝ) ≤ h := hq.le.trans hth
+    have e : massFn μ R h (q.val : ℝ) = probeMass μ R (ratTime q.val) := by
+      rw [massFn_of_mem (Rat.cast_nonneg.2 q.property.1) hqh]; rfl
     rw [← e]
     exact le_sSup (mem_image_of_mem _ hq)
 
@@ -161,19 +161,19 @@ theorem tendsto_massFn_nhdsGT (t : ℝ) :
       exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt h0 hth)).2 hth
     rw [massFn_of_mem h0 hth.le, measure_region_eq_iInf' hP hlt]
     refine le_iInf fun q => ?_
-    have hq : t < (q.1 : ℝ) := by
-      have h1 : ratTime q.1 = ENNReal.ofReal (q.1 : ℝ) := rfl
-      have h2 : ENNReal.ofReal t < ratTime q.1 := q.2.2.1
+    have hq : t < (q.val : ℝ) := by
+      have h1 : ratTime q.val = ENNReal.ofReal (q.val : ℝ) := rfl
+      have h2 : ENNReal.ofReal t < ratTime q.val := q.property.2.1
       rw [h1] at h2
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg h0).1 h2
-    have hqh : (q.1 : ℝ) ≤ h := by
-      have h1 : ratTime q.1 = ENNReal.ofReal (q.1 : ℝ) := rfl
-      have h2 : ratTime q.1 < (h : ℝ≥0∞) := q.2.2.2
-      have h3 : ENNReal.ofReal (q.1 : ℝ) < ENNReal.ofReal (h : ℝ) :=
+    have hqh : (q.val : ℝ) ≤ h := by
+      have h1 : ratTime q.val = ENNReal.ofReal (q.val : ℝ) := rfl
+      have h2 : ratTime q.val < (h : ℝ≥0∞) := q.property.2.2
+      have h3 : ENNReal.ofReal (q.val : ℝ) < ENNReal.ofReal (h : ℝ) :=
         lt_of_eq_of_lt h1.symm (h2.trans_eq ENNReal.ofReal_coe_nnreal.symm)
       exact ((ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt h0 hth)).1 h3).le
-    have e : massFn μ R h (q.1 : ℝ) = probeMass μ R (ratTime q.1) := by
-      rw [massFn_of_mem (Rat.cast_nonneg.2 q.2.1) hqh]; rfl
+    have e : massFn μ R h (q.val : ℝ) = probeMass μ R (ratTime q.val) := by
+      rw [massFn_of_mem (Rat.cast_nonneg.2 q.property.1) hqh]; rfl
     rw [← e]
     exact csInf_le ⟨0, by rintro _ ⟨s, _, rfl⟩; exact bot_le⟩ (mem_image_of_mem _ hq)
   · rintro _ ⟨s, hs, rfl⟩
@@ -253,7 +253,7 @@ theorem exists_grid_small (hP : IsProbe μ R h) {ε : ℝ≥0} (hε : 0 < ε) :
     rw [div_lt_iff₀ hδ] at hL
     linarith
   have hmem : ∀ x : ℝ≥0, x ≤ h → (x : ℝ) ∈ Set.Icc (0 : ℝ) h := fun x hx =>
-    ⟨x.2, by exact_mod_cast hx⟩
+    ⟨x.val_nonneg, by exact_mod_cast hx⟩
   have key := hδ' _ (hmem _ ha) _ (hmem _ hb) hdist
   have hle : massFn μ R h (gridTime h L j) ≤ massFn μ R h (gridTime h L (j + 1)) :=
     monotone_massFn (by exact_mod_cast hab)

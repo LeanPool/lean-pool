@@ -31,7 +31,7 @@ theorem eq_of_hermite_parity_entries (b : HilbertBasis ℕ ℂ H)
     (Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span)
   rintro _ ⟨n, rfl⟩
   apply b.repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext m
   rw [b.repr_apply_apply, b.repr_apply_apply]
   have hm : m = 2 * (m / 2) ∨ m = 2 * (m / 2) + 1 := by omega

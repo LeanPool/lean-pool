@@ -230,7 +230,7 @@ theorem spectralNumberCoefficients_eq_sum (n : ℕ) (c : HermiteMultiIndex n →
   simp_rw [← spectralLoweringCoefficients_eq, spectralRaising_lowering]
   ext pq
   simp only [spectralNumberCoefficients, spectralDiagonalCoefficients_apply,
-    Finsupp.finsetSum_apply, Nat.cast_mul, totalAntiDegree, Nat.cast_sum]
+    sum_apply, Nat.cast_mul, totalAntiDegree, Nat.cast_sum]
   rw [Finset.mul_sum, Finset.sum_mul]
 
 /-- Actual differential Gaussian number operator on every finite Hermite polynomial. -/

@@ -74,7 +74,7 @@ theorem b1w_out_common (hL : LevelZeroDataStatement.{v}) (hZ : ZeroAmplitudeWord
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (θ : Vec 2)
     (hmom : AmplitudeIdMoments F) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -153,7 +153,7 @@ theorem b1w_poor_out (hL : LevelZeroDataStatement.{v}) (hZ : ZeroAmplitudeWordSt
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (θ : Vec 2)
     (hmom : AmplitudeIdMoments F) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -268,9 +268,9 @@ theorem b1w_well_good {K : ScalarConstants} {g₁ : ℝ}
     (q : ℝ → ComplexCellL2) (qs : ℝ → TorusHk 1 ℂ)
     (hlit : ∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
       src i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralSource F θ i.1 i.2.1
-        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r ∧
+        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r ∧
       Fl i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralFlux F θ i.1 i.2.1
-        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r)
+        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r)
     (hsl : ∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
       MemLp (src i r) 2 (volume.restrict AVenhance.unitCube) ∧
         ∀ j : Fin 2, MemLp (fun z => Fl i r z j) 2 (volume.restrict AVenhance.unitCube))
@@ -592,7 +592,7 @@ theorem b1w_poor_frame (hL : LevelZeroDataStatement.{v}) (hZ : ZeroAmplitudeWord
         (cellDrift_neg F.piece.hv).1 (cellDrift_neg_bound hb) t (qs t) 0 0))
     (hqb : q F.b = cellConstantCLM 1)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -745,7 +745,7 @@ theorem b1w_weighted_H3s {K : ScalarConstants} {g₁ : ℝ}
     (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ) (src : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → ℂ)
     (Fl : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ℂ))
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))

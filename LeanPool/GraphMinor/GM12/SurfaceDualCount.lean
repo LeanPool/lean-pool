@@ -46,53 +46,53 @@ theorem ncard_spokes_le_two_mul (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ
   classical
   by_cases hemp : Γ'.E = ∅
   · simp [hemp]
-  obtain ⟨s₀, hs₀⟩ := nonempty_iff_ne_empty.mpr hemp
+  obtain ⟨s₀, hs₀⟩ := ne_empty_iff_nonempty.mp hemp
   obtain ⟨y₀, -⟩ := hs₀.1
   have hne : Nonempty S := ⟨y₀⟩
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hrad)
   let H := radialUnion hrad
-  have hHV : ∀ y : Γ.V, y.1 ∈ H.V := fun y => by
+  have hHV : ∀ y : Γ.V, y.val ∈ H.V := fun y => by
     rw [show H.V = Γ'.V from radialUnion_V hrad]
-    exact radial_V hrad y.2
-  have hspoke : ∀ s : Γ'.E, ∃ (y : Γ.V) (a : halfEdges H γ y.1), a.1.1 = s.1 := fun s => by
-    obtain ⟨x, φ, h, -⟩ := spoke_half_unique hrad hS s.2 hγ
+    exact radial_V hrad y.property
+  have hspoke : ∀ s : Γ'.E, ∃ (y : Γ.V) (a : halfEdges H γ y.val), a.val.1 = s.val := fun s => by
+    obtain ⟨x, φ, h, -⟩ := spoke_half_unique hrad hS s.property hγ
     exact ⟨x, φ, h⟩
   choose y a ha using hspoke
-  have htwo : ∀ s : Γ'.E, 2 ≤ Nat.card (halfEdges H γ (y s).1) := fun s => by
-    obtain ⟨e, he, hxe⟩ := hall _ (y s).2
+  have htwo : ∀ s : Γ'.E, 2 ≤ Nat.card (halfEdges H γ (y s).val) := fun s => by
+    obtain ⟨e, he, hxe⟩ := hall _ (y s).property
     have heH : e ∈ H.E := by
       rw [show H.E = Γ.E ∪ Γ'.E from radialUnion_E hrad]
       exact Or.inl he
     obtain ⟨b, hb⟩ := exists_end_eq hγ heH (hHV _) hxe
-    refine (one_lt_ncard (finite_halfEdges H γ _)).mpr ⟨(e, b), ⟨heH, hb⟩, a s, (a s).2,
+    refine (one_lt_ncard (finite_halfEdges H γ _)).mpr ⟨(e, b), ⟨heH, hb⟩, a s, (a s).property,
       fun h => ?_⟩
-    have h' : e = s.1 := (congrArg Prod.fst h).trans (ha s)
-    exact edge_not_both hrad he (h' ▸ s.2)
-  have hsec : ∀ y : Γ.V, ∃ next : halfEdges H γ y.1 → halfEdges H γ y.1,
-      2 ≤ Nat.card (halfEdges H γ y.1) → ∃ ρ P W Q τ, IsSectors H γ y.1 next ρ P W Q τ := fun y
+    have h' : e = s.val := (congrArg Prod.fst h).trans (ha s)
+    exact edge_not_both hrad he (h' ▸ s.property)
+  have hsec : ∀ y : Γ.V, ∃ next : halfEdges H γ y.val → halfEdges H γ y.val,
+      2 ≤ Nat.card (halfEdges H γ y.val) → ∃ ρ P W Q τ, IsSectors H γ y.val next ρ P W Q τ := fun y
         => by
-    by_cases h : 2 ≤ Nat.card (halfEdges H γ y.1)
+    by_cases h : 2 ≤ Nat.card (halfEdges H γ y.val)
     · obtain ⟨next, h'⟩ := exists_sectors hS _ hγ (hHV y) h
       exact ⟨next, fun _ => h'⟩
     · exact ⟨id, fun h' => absurd h' h⟩
   choose next hnext using hsec
-  let Φ : Γ'.E → Set S × Bool := fun s => (next (y s) (a s)).1
+  let Φ : Γ'.E → Set S × Bool := fun s => (next (y s) (a s)).val
   have hmaps : ∀ s, Φ s ∈ Γ.E ×ˢ (univ : Set Bool) := by
     intro s
     obtain ⟨ρ, P, W, Q, τ, hc⟩ := hnext _ (htwo s)
     refine ⟨(edge_cases hrad (next (y s) (a s))).resolve_right fun h' => ?_, mem_univ _⟩
-    exact corner_has_edge hrad hS hγ (y s).2 hc (a s) (by rw [ha]; exact s.2) h'
+    exact corner_has_edge hrad hS hγ (y s).property hc (a s) (by rw [ha]; exact s.property) h'
   have hinj : Function.Injective Φ := by
     intro s t hst
     have hvx : y s = y t := by
-      have h₁ := (next (y s) (a s)).2.2
-      have h₂ := (next (y t) (a t)).2.2
-      have hst' : (next (y s) (a s)).1 = (next (y t) (a t)).1 := hst
+      have h₁ := (next (y s) (a s)).property.2
+      have h₂ := (next (y t) (a t)).property.2
+      have hst' : (next (y s) (a s)).val = (next (y t) (a t)).val := hst
       rw [hst'] at h₁
       exact Subtype.ext (h₁.symm.trans h₂)
     obtain ⟨ρ, P, W, Q, τ, hc⟩ := hnext _ (htwo s)
-    have hat : (a s).1 = (a t).1 := by
-      have hst' : (next (y s) (a s)).1 = (next (y t) (a t)).1 := hst
+    have hat : (a s).val = (a t).val := by
+      have hst' : (next (y s) (a s)).val = (next (y t) (a t)).val := hst
       generalize a t = b at hst'
       generalize a s = a' at hst' hc
       generalize y t = z at hvx b hst'
@@ -124,12 +124,12 @@ theorem two_mul_le_ncard_spokes (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ
   have hHV : ∀ {y : S}, y ∈ Γ.V → y ∈ H.V := fun h => by
     rw [show H.V = Γ'.V from radialUnion_V hrad]
     exact radial_V hrad h
-  have hsec : ∀ y : Γ.V, ∃ next : halfEdges H γ y.1 → halfEdges H γ y.1,
-      ∃ ρ P W Q τ, IsSectors H γ y.1 next ρ P W Q τ := fun y =>
-    exists_sectors hS _ hγ (hHV y.2) (two_half_edges hrad hS hmax hE hγ y.2)
+  have hsec : ∀ y : Γ.V, ∃ next : halfEdges H γ y.val → halfEdges H γ y.val,
+      ∃ ρ P W Q τ, IsSectors H γ y.val next ρ P W Q τ := fun y =>
+    exists_sectors hS _ hγ (hHV y.property) (two_half_edges hrad hS hmax hE hγ y.property)
   choose next hnext using hsec
   let Half := Γ.E ×ˢ (univ : Set Bool)
-  have hend : ∀ q : Half, ∃ y : Γ.V, ∃ k : halfEdges H γ y.1, k.1 = q.1 := by
+  have hend : ∀ q : Half, ∃ y : Γ.V, ∃ k : halfEdges H γ y.val, k.val = q.val := by
     rintro ⟨⟨e, b⟩, he, -⟩
     have heH : e ∈ H.E := by
       rw [show H.E = Γ.E ∪ Γ'.E from radialUnion_E hrad]
@@ -145,21 +145,21 @@ theorem two_mul_le_ncard_spokes (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ
       exact radial_inter hrad ▸ ⟨Γ.closure_subset_U he h₁, Γ'.V_subset_U h₂⟩
     exact ⟨⟨_, hmem⟩, ⟨(e, b), heH, rfl⟩, rfl⟩
   choose y k hk using hend
-  have hmaps : ∀ q : Half, (next (y q) (k q)).1.1 ∈ Γ'.E := by
+  have hmaps : ∀ q : Half, (next (y q) (k q)).val.1 ∈ Γ'.E := by
     intro q
     obtain ⟨ρ, P, W, Q, τ, hc⟩ := hnext (y q)
-    rcases corner_alternates hrad hS hmax hE hγ (y q).2 hc (k q) with h | h
-    · exact absurd (hk q ▸ h.1) (fun h' => edge_not_both hrad q.2.1 h')
+    rcases corner_alternates hrad hS hmax hE hγ (y q).property hc (k q) with h | h
+    · exact absurd (hk q ▸ h.1) (fun h' => edge_not_both hrad q.property.1 h')
     · exact h.2
-  have hinj : Function.Injective fun q : Half => (next (y q) (k q)).1.1 := by
+  have hinj : Function.Injective fun q : Half => (next (y q) (k q)).val.1 := by
     intro q q' hqq
     obtain ⟨x, φ, -, huniq⟩ := spoke_half_unique hrad hS (hmaps q) hγ
     obtain ⟨hy, hφ⟩ := huniq (y q) _ rfl
     obtain ⟨hy', hφ'⟩ := huniq (y q') _ (Eq.symm hqq)
     have hyy : y q = y q' := hy.trans hy'.symm
-    have hval : (next (y q) (k q)).1 = (next (y q') (k q')).1 := hφ.trans hφ'.symm
+    have hval : (next (y q) (k q)).val = (next (y q') (k q')).val := hφ.trans hφ'.symm
     obtain ⟨ρ, P, W, Q, τ, hc⟩ := hnext (y q)
-    have hkk : (k q).1 = (k q').1 := by
+    have hkk : (k q).val = (k q').val := by
       generalize k q' = b at hval
       generalize k q = a at hval hc
       generalize y q' = z at hyy b hval

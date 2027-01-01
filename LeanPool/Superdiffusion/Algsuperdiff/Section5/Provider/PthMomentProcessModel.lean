@@ -218,40 +218,37 @@ restricted tail hypothesis is stated at the same family and scale supplied by th
 theorem streamProcess_moment_removal_bounds_of_confinement
     (d : ℕ) [NeZero d] (hdim : 2 ≤ d) (cstar : ℝ) (hcstar : 0 < cstar)
     (c : ℝ) (hc : 0 < c) (hc1 : c ≤ 1) :
-    ∃ gamma4 C4 C6 Kc : ℝ, 0 < gamma4 ∧ gamma4 = 1 / 4 ∧
-      0 ≤ C4 ∧ 0 ≤ C6 ∧ 1 ≤ Kc ∧ Kc = 1 ∧
+    ∃ gamma4 C4 C6 Kc : ℝ, 0 < gamma4 ∧ gamma4 = 1 / 4 ∧ 0 ≤ C4 ∧ 0 ≤ C6 ∧ 1 ≤ Kc ∧ Kc = 1 ∧
       ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma4 →
       ∀ t : ℝ, 0 < t →
-      ∀ (S : ℤ → Cutoff.CutoffSample d → ℝ) (K L delta : ℝ)
-        (Y : ℤ → Cutoff.CutoffSample d → ℕ),
+      ∀ (S : ℤ → Cutoff.CutoffSample d → ℝ) (K L delta : ℝ) (Y : ℤ → Cutoff.CutoffSample d → ℕ),
         1 ≤ K → Kc ≤ K →
         L = K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t →
         0 < delta → delta ≤ 1 → (∀ i : ℤ, Measurable (Y i)) →
         (∀ (i : ℤ) (omega : Cutoff.CutoffSample d),
           S i omega = displacementScale delta M.gamma (Y i omega)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-          IsConfinementScale (fun n => widenedScale (fun i => S i omega.1) n) L
-            (confinementScale S L omega.1)) →
+          IsConfinementScale (fun n => widenedScale (fun i => S i omega.val) n) L
+            (confinementScale S L omega.val)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           let R : ℝ := (3 : ℝ) ^ m
           let Q := (streamExhaustionTailInput M omega).wholeSpaceProcess
             ((0 : Vec d) : OnePoint (Vec d))
-          ∀ k : ℤ, R ≤ (3 : ℝ) ^ k →
-            Q.real {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
+          ∀ k : ℤ, R ≤ (3 : ℝ) ^ k → Q.real {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
               ‖onePointRetract (0 : Vec d) (eta t.toNNReal)‖} ≤
               Real.exp (-c * ((((3 : ℝ) ^ k) / R) ^ (2 : ℕ)))) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          cubeExitProbability M omega (confinementScale S L omega.1) t.toNNReal ≤
+          cubeExitProbability M omega (confinementScale S L omega.val) t.toNNReal ≤
             M.gamma ^ (100 : ℕ)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           vecNormSq ((∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -260,7 +257,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           abs ((∫ path, vecNormSq (onePointRetract (0 : Vec d) (path t.toNNReal))
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -302,13 +299,12 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     let _ := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     let streamMarkovKernel : IsMarkovKernel (streamProcess M omega) :=
       (streamExhaustionTailInput M omega).wholeSpaceProcess_spec.1
-    let m : ℤ := confinementScale S L omega.1
+    let m : ℤ := confinementScale S L omega.val
     let U : Set (OnePoint (Vec d)) := ((↑) : Vec d → OnePoint (Vec d)) '' cubeSetAt (0 : Vec d) m
     have hR : 0 < (3 : ℝ) ^ m := zpow_pos (by norm_num) m
     have hU : IsOpen U := isOpen_image_coe_of_isOpen (isOpen_cubeSetAt (0 : Vec d) m)
     have hstop : ∀ᵐ eta ∂streamProcess M omega ((0 : Vec d) : OnePoint (Vec d)),
-        eta ∈ (survivalEvent U t.toNNReal)ᶜ →
-          ‖onePointRetract (0 : Vec d)
+        eta ∈ (survivalEvent U t.toNNReal)ᶜ → ‖onePointRetract (0 : Vec d)
             (eta (ContinuousPath.exitTimeTrunc U t.toNNReal eta))‖ ≤
               (1 / 2 : ℝ) * (3 : ℝ) ^ m := by
       filter_upwards [ae_norm_stopped_le_half_scale_model M omega m t.toNNReal] with eta heta
@@ -337,11 +333,9 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     have hbase1 : 0 ≤
         12 * A * (3 : ℝ) ^ m * cubeExitProbability M omega m t.toNNReal ^ (1 / 2 : ℝ) +
           (1 / 2 : ℝ) * (3 : ℝ) ^ m * cubeExitProbability M omega m t.toNNReal := by
-      exact add_nonneg
-        (mul_nonneg (by positivity) (Real.rpow_nonneg measureReal_nonneg _))
+      exact add_nonneg (mul_nonneg (by positivity) (Real.rpow_nonneg measureReal_nonneg _))
         (mul_nonneg (by positivity) measureReal_nonneg)
-    have hinside2 :
-        12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
+    have hinside2 : 12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
             (1 / 2 : ℝ) * (3 : ℝ) ^ m * M.gamma ^ (100 : ℕ) ≤
           (12 * A + 1 / 2) * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) := by
       calc
@@ -349,24 +343,19 @@ theorem streamProcess_moment_removal_bounds_of_confinement
             (1 / 2 : ℝ) * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) :=
           add_le_add le_rfl (mul_le_mul_of_nonneg_left hqpow (by positivity))
         _ = _ := by ring
-    have hbase2 : 0 ≤
-        12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
+    have hbase2 : 0 ≤ 12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
           (1 / 2 : ℝ) * (3 : ℝ) ^ m * M.gamma ^ (100 : ℕ) := by
-      exact add_nonneg
-        (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA0)
+      exact add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA0)
           (zpow_nonneg (by norm_num) m)) (pow_nonneg M.shellPrefix.gamma_pos.le 50))
         (mul_nonneg (mul_nonneg (by norm_num) (zpow_nonneg (by norm_num) m))
           (pow_nonneg M.shellPrefix.gamma_pos.le 100))
     calc
-      _ ≤ (d : ℝ) *
-          (12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
+      _ ≤ (d : ℝ) * (12 * A * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ) +
             (1 / 2 : ℝ) * (3 : ℝ) ^ m * M.gamma ^ (100 : ℕ)) ^ (2 : ℕ) := by
         exact hraw.trans (mul_le_mul_of_nonneg_left
           (pow_le_pow_left₀ hbase1 hinside1 2) (Nat.cast_nonneg d))
-      _ ≤ (d : ℝ) *
-          ((12 * A + 1 / 2) * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ)) ^ (2 : ℕ) := by
-        exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hbase2 hinside2 2)
-          (Nat.cast_nonneg d)
+      _ ≤ (d : ℝ) * ((12 * A + 1 / 2) * (3 : ℝ) ^ m * M.gamma ^ (50 : ℕ)) ^ (2 : ℕ) := by
+        exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hbase2 hinside2 2) (Nat.cast_nonneg d)
       _ = C4 * M.gamma ^ (100 : ℕ) * ((3 : ℝ) ^ m) ^ (2 : ℕ) := by
         dsimp only [C4]
         rw [show M.gamma ^ (100 : ℕ) = (M.gamma ^ (50 : ℕ)) ^ (2 : ℕ) by rw [← pow_mul]]
@@ -376,7 +365,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     let _ := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     let streamMarkovKernel : IsMarkovKernel (streamProcess M omega) :=
       (streamExhaustionTailInput M omega).wholeSpaceProcess_spec.1
-    let m : ℤ := confinementScale S L omega.1
+    let m : ℤ := confinementScale S L omega.val
     let U : Set (OnePoint (Vec d)) := ((↑) : Vec d → OnePoint (Vec d)) '' cubeSetAt (0 : Vec d) m
     have hR : 0 < (3 : ℝ) ^ m := zpow_pos (by norm_num) m
     have hU : IsOpen U := isOpen_image_coe_of_isOpen (isOpen_cubeSetAt (0 : Vec d) m)
@@ -396,11 +385,9 @@ theorem streamProcess_moment_removal_bounds_of_confinement
       M.shellPrefix.gamma_pos.le hearlyOmega
     have hqpow := pow_hundred_le_pow_fifty_model M.shellPrefix.gamma_pos.le hgamma1
     dsimp only
-    have hroot : ((((d : ℝ) ^ (2 : ℕ) *
-        (6 * 4 * (A * (3 : ℝ) ^ m)) ^ (4 : ℝ)) ^ (1 / 2 : ℝ))) =
+    have hroot : ((((d : ℝ) ^ (2 : ℕ) * (6 * 4 * (A * (3 : ℝ) ^ m)) ^ (4 : ℝ)) ^ (1 / 2 : ℝ))) =
         (d : ℝ) * (24 * A * (3 : ℝ) ^ m) ^ (2 : ℕ) := by
-      have hbase : (d : ℝ) ^ (2 : ℕ) *
-          (6 * 4 * (A * (3 : ℝ) ^ m)) ^ (4 : ℝ) =
+      have hbase : (d : ℝ) ^ (2 : ℕ) * (6 * 4 * (A * (3 : ℝ) ^ m)) ^ (4 : ℝ) =
             ((d : ℝ) * (6 * 4 * (A * (3 : ℝ) ^ m)) ^ (2 : ℕ)) ^ (2 : ℝ) := by
         rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
           show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
@@ -414,8 +401,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     rw [hroot, hthree] at hraw
     calc
       _ ≤ ((d : ℝ) * (24 * A * (3 : ℝ) ^ m) ^ (2 : ℕ)) * M.gamma ^ (50 : ℕ) +
-          ((d : ℝ) * ((1 / 2 : ℝ) * (3 * (3 : ℝ) ^ m)) ^ (2 : ℕ)) *
-            M.gamma ^ (100 : ℕ) := by
+          ((d : ℝ) * ((1 / 2 : ℝ) * (3 * (3 : ℝ) ^ m)) ^ (2 : ℕ)) * M.gamma ^ (100 : ℕ) := by
         exact hraw.trans (add_le_add (mul_le_mul_of_nonneg_left hqhalf (by positivity))
           (mul_le_mul_of_nonneg_left hearlyOmega (by positivity)))
       _ ≤ ((d : ℝ) * (24 * A * (3 : ℝ) ^ m) ^ (2 : ℕ)) * M.gamma ^ (50 : ℕ) +

@@ -136,18 +136,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- A jointly measurable field on the window has a globally measurable extension. -/
 theorem macroWeakTime_extension (tp tf : ℝ) (da : ℝ → Vec 2 → E)
-    (hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.1.1 z.1.2)) :
+    (hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.val.1 z.val.2)) :
     ∃ dq : ℝ × Vec 2 → E, Measurable dq ∧ ∀ z : ℝ × Vec 2, z.1 ∈ Set.Icc tp tf →
       dq z = da z.1 z.2 := by
   have hS : MeasurableSet {z : ℝ × Vec 2 | z.1 ∈ Set.Icc tp tf} :=
     measurable_fst measurableSet_Icc
   have he : MeasurableEmbedding
       (Subtype.val : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} → ℝ × Vec 2) :=
-    MeasurableEmbedding.subtype_coe hS
+    MeasurableEmbedding.subtypeVal hS
   refine ⟨Function.extend Subtype.val (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} =>
-    da z.1.1 z.1.2) (fun _ => 0), he.measurable_extend hmeas measurable_const, fun z hz => ?_⟩
+    da z.val.1 z.val.2) (fun _ => 0), he.measurable_extend hmeas measurable_const, fun z hz => ?_⟩
   exact he.injective.extend_apply (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} =>
-    da z.1.1 z.1.2) (fun _ => 0) ⟨z, hz⟩
+    da z.val.1 z.val.2) (fun _ => 0) ⟨z, hz⟩
 
 theorem macroWeakTime_cube_measurable : MeasurableSet AVenhance.unitCube :=
   MeasurableSet.univ_pi fun _ => measurableSet_Ioo
@@ -156,7 +156,7 @@ theorem macroWeakTime_cube_measurable : MeasurableSet AVenhance.unitCube :=
 theorem macroWeakTime (tp tf t : ℝ) (ht : t ∈ Set.Icc tp tf) (a da : ℝ → Vec 2 → E)
     (φ : Vec 2 → E) (hφ : Continuous φ)
     (hprim : ∀ x, ∀ s ∈ Set.Icc tp tf, a s x - a tp x = ∫ r in Set.Ioc tp s, da r x)
-    (hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.1.1 z.1.2))
+    (hmeas : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} => da z.val.1 z.val.2))
     (hB : ∃ B : ℝ → ℝ, IntegrableOn B (Set.Icc tp tf) ∧
       ∀ s ∈ Set.Icc tp tf, ∀ x ∈ AVenhance.unitCube, ‖da s x‖ ≤ B s)
     (hat : Integrable (fun x => inner ℝ (a t x) (φ x)) (volume.restrict AVenhance.unitCube))
@@ -246,14 +246,14 @@ theorem roStr_closedCell_compact : IsCompact roStrClosedCell := isCompact_Icc
 
 /-- Restriction of a continuous function to the closed cell. -/
 def roStrRestrict (g : Vec 2 → ℝ) (hg : Continuous g) : C(roStrClosedCell, ℝ) :=
-  ⟨fun p => g p, hg.comp continuous_subtype_val⟩
+  ⟨fun p => g p, hg.comp continuous_subtypeVal⟩
 
 theorem roStr_exists_countable_tests :
     ∃ T : ℕ → Vec 2 → ℝ, (∀ n, T n ∈ roStrTestSet) ∧ ∀ g ∈ roStrTestSet, ∀ ε > 0, ∃ n,
       ∀ x ∈ roStrClosedCell, |g x - T n x| < ε := by
   have : CompactSpace roStrClosedCell := isCompact_iff_compactSpace.mp roStr_closedCell_compact
   let r : roStrTestSet → C(roStrClosedCell, ℝ) := fun g =>
-    roStrRestrict g.1 (g.2.1.continuous)
+    roStrRestrict g.val (g.property.1.continuous)
   have hsep : TopologicalSpace.IsSeparable (Set.range r) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨t, htsub, htc, htd⟩ := hsep.exists_countable_dense_subset
@@ -270,7 +270,7 @@ theorem roStr_exists_countable_tests :
     have : f n ∈ t := by rw [hf]; exact Set.mem_range_self n
     exact htsub this
   choose G hG using hfr
-  refine ⟨fun n => (G n).1, fun n => (G n).2, fun g hg ε hε => ?_⟩
+  refine ⟨fun n => (G n).val, fun n => (G n).property, fun g hg ε hε => ?_⟩
   have hmem : r ⟨g, hg⟩ ∈ closure t := htd ⟨_, rfl⟩
   rw [hf, Metric.mem_closure_iff] at hmem
   obtain ⟨_, ⟨n, rfl⟩, hn⟩ := hmem ε hε
@@ -847,9 +847,9 @@ def menuCovPrimitive (D : OCData) (Mn : SuccMenu) (m : ℕ) (t : ℝ) :
 /-- The stage lift of a field glued over the active observation pulses with the successor menu
 coefficients. -/
 def menuLiftedRep (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr
-      v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr
+      v.val.root :=
   fun t x => gluedLift (ocObsPulses D.α D.q D.Λ m t t) (fun k => ocCutoff D.α D.q D.Λ m k)
     (D.cellScaleSq m) (Mn.lenFactor * liftLength D m) (D.eps m)
     (ocDStar D.q D.Λ m (D.κ m) (D.κ (m - 1)) / (Mn.lenFactor * liftLength D m)) N depth CcT
@@ -858,15 +858,15 @@ def menuLiftedRep (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ
 
 /-- Apply the truncated covariance polynomial separately to each component of the field. -/
 def menuCovPRep (Mn : SuccMenu) (D : OCData) (m p : ℕ) {S : Finset Comp} (g : ℝ → Vec 2 → ∀ v :
-  CompIn S, hr v.1.root) :
-    ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root :=
+  CompIn S, hr v.val.root) :
+    ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root :=
   fun t y v => covPolyP (menuCovPrimitive D Mn m t) p (fun y' => g t y' v) y
 
 /-- Sum the menu mean-flux terms over the active pulses and specified height and degree sets. -/
 def menuGluedMeanFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ) (rs ns : Finset ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   ∑ k ∈ ocObsPulses D.α D.q D.Λ m t t, ∑ r ∈ rs, ∑ n ∈ ns,
     if hk : Odd k then
       ocCutoff D.α D.q D.Λ m k t • pulseMeanFluxEuler (D.cellScaleSq m) (Mn.lenFactor * liftLength
@@ -880,25 +880,25 @@ def menuGluedMeanFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ) (r
 
 /-- The glued mean flux from positive lift depths and expansion orders from two through `N + Dm`. -/
 def menuMeanFluxE (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   menuGluedMeanFlux Mn G m (Finset.Icc 1 depth) (Finset.Icc 2 (N + Dm)) CcT a t x v
 
 /-- The depth-zero glued flux after subtracting the reference diffusion applied to the gradient. -/
 def menuDiagFluxPhys (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   menuGluedMeanFlux Mn G m {0} (Finset.Icc 2 (N + 1)) CcT a t x v -
     fun j => ∑ l : Fin 2, ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t j l •
       gradE (fun y => a t y v) x l
 
 /-- The temporal covariance flux of the selected lift coefficient family. -/
 def menuTemporalFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (v : CompIn G.comps) :
-    Vec 2 → Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (v : CompIn G.comps) :
+    Vec 2 → Fin 2 → hr v.val.root :=
   fun x => (∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a' ∈ Finset.range l,
       (covOperator (menuCovPrimitive D Mn m t))^[a'] (commFluxE (streamVel (D.Φ (m - 1)) t)
         (menuCovPrimitive D Mn m t) ((covOperator (menuCovPrimitive D Mn m t))^[l - 1 - a'] (fun y
@@ -909,19 +909,19 @@ def menuTemporalFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
 open scoped Classical in
 /-- The temporal flux corrected by the mean flux of the covariance-transformed field. -/
 def menuGFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   menuTemporalFlux Mn G m N p CcT aZ t v x - menuMeanFluxE Mn G m N depth CcT (menuCovPRep Mn D m p
     aZ) t x v
 
 /-- The mean residual flux after subtracting the polynomial covariance correction, source flux, and
 reference diffusion. -/
 def menuMeanFluxF (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root))
-    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root))
+    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : Fin 2 → hr v.val.root :=
   (menuGFlux Mn G m N p depth CcT aZ v t x -
       covPolyP (menuCovPrimitive D Mn m t) p
         (covPolyQ (menuCovPrimitive D Mn m t) p (fun y => menuGFlux Mn G m N p depth CcT aZ v t y))
@@ -934,18 +934,18 @@ def menuMeanFluxF (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : �
 /-- The effective flux combining the reference diffusivity increment and the diagonal and positive-
 depth contributions. -/
 def menuMacroFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   (fun j => ∑ l : Fin 2, (ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t - D.κ (m - 1) • 1) j l •
       gradE (fun y => g t y v) x l) +
     menuDiagFluxPhys Mn G m N CcT g t x v + menuMeanFluxE Mn G m N depth CcT g t x v
 
 /-- The coarse scalar equation residual using predecessor transport and the effective flux. -/
 def menuMacroRes (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2) :
-    ∀ v : CompIn G.comps, hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2) :
+    ∀ v : CompIn G.comps, hr v.val.root :=
   fun v => dg t x v +
     ∑ j : Fin 2, streamVel (D.Φ (m - 1)) t x j • gradE (fun y => g t y v) x j -
     divE (fun y => D.κ (m - 1) • gradE (fun y' => g t y' v) y +
@@ -955,9 +955,9 @@ def menuMacroRes (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
 derivative. -/
 def menuPhysRes (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : hr v.val.root :=
   let uh := menuLiftedRep Mn G m N depth CcT aRep
   (dUh t x v +
       ∑ j : Fin 2, streamVel (D.Φ m) t x j • gradE (fun y => uh t y v) x j -
@@ -969,11 +969,11 @@ def menuPhysRes (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelS
 /-- The native pulse lift and covariance image for any menu and any output order. -/
 def IsMenuLiftedField (Mn : SuccMenu) (G Gr : GenStage D hr Dm b j₀) (m p Naux N depth sX sZ : ℕ)
   (η₀ tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) {K : ℕ}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.1.root)) : Prop :=
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) {K : ℕ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.val.root)) : Prop :=
   (∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D m k (nativeChain m k) (Mn.lenFactor * liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -1002,47 +1002,47 @@ theorem menuCovPrimitive_cascade (Mn : SuccMenu) (hanchor : Mn.anchor = 0) (m : 
 
 theorem menuLiftedRep_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuLiftedRep Mn G m N depth CcT g = liftedRep G m N depth CcT g := by
   unfold menuLiftedRep liftedRep
   simp only [hlength, one_mul]
 
 theorem menuCovPRep_cascade (Mn : SuccMenu)
     (hanchor : Mn.anchor = 0) (D : OCData) (m p : ℕ) {S : Finset Comp} (g : ℝ → Vec 2 → ∀ v :
-      CompIn S, hr v.1.root) :
+      CompIn S, hr v.val.root) :
     menuCovPRep Mn D m p g = covPRep D m p g := by
   unfold menuCovPRep covPRep
   simp only [menuCovPrimitive_cascade _ hanchor]
 
 theorem menuGluedMeanFlux_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m : ℕ) (rs ns : Finset ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuGluedMeanFlux Mn G m rs ns CcT a = gluedMeanFlux G m rs ns CcT a := by
   unfold menuGluedMeanFlux gluedMeanFlux
   simp only [hlength, one_mul]
 
 theorem menuMeanFluxE_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuMeanFluxE Mn G m N depth CcT a = meanFluxE G m N depth CcT a := by
   unfold menuMeanFluxE meanFluxE
   simp only [menuGluedMeanFlux_cascade _ hlength]
 
 theorem menuDiagFluxPhys_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuDiagFluxPhys Mn G m N CcT a = diagFluxPhys G m N CcT a := by
   unfold menuDiagFluxPhys diagFluxPhys
   simp only [menuGluedMeanFlux_cascade _ hlength]
 
 theorem menuTemporalFlux_cascade (Mn : SuccMenu)
     (hanchor : Mn.anchor = 0) (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuTemporalFlux Mn G m N p CcT a = temporalFlux G m N p CcT a := by
   unfold menuTemporalFlux temporalFlux
   simp only [menuCovPrimitive_cascade _ hanchor, menuDiagFluxPhys_cascade _ hlength]
@@ -1050,8 +1050,8 @@ theorem menuTemporalFlux_cascade (Mn : SuccMenu)
 theorem menuGFlux_cascade (Mn : SuccMenu)
     (hanchor : Mn.anchor = 0) (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N p depth
       : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuGFlux Mn G m N p depth CcT aZ = gFlux G m N p depth CcT aZ := by
   unfold menuGFlux gFlux
   simp only [menuTemporalFlux_cascade _ hanchor hlength, menuMeanFluxE_cascade _ hlength,
@@ -1060,25 +1060,25 @@ theorem menuGFlux_cascade (Mn : SuccMenu)
 theorem menuMeanFluxF_cascade (Mn : SuccMenu)
     (hanchor : Mn.anchor = 0) (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N p depth
       : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :
     menuMeanFluxF Mn G m N p depth CcT aZ Υ = meanFluxF G m N p depth CcT aZ Υ := by
   unfold menuMeanFluxF meanFluxF
   simp only [menuGFlux_cascade _ hanchor hlength, menuCovPrimitive_cascade _ hanchor]
 
 theorem menuMacroFlux_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuMacroFlux Mn G m N depth CcT g = macroFlux G m N depth CcT g := by
   unfold menuMacroFlux macroFlux
   simp only [menuDiagFluxPhys_cascade _ hlength, menuMeanFluxE_cascade _ hlength]
 
 theorem menuMacroRes_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuMacroRes Mn G m N depth CcT g dg = macroRes G m N depth CcT g dg := by
   unfold menuMacroRes macroRes
   simp only [menuMacroFlux_cascade _ hlength]
@@ -1086,8 +1086,8 @@ theorem menuMacroRes_cascade (Mn : SuccMenu)
 theorem menuPhysRes_cascade (Mn : SuccMenu)
     (hlength : Mn.lenFactor = 1) (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     menuPhysRes Mn P seedK freshK φ₀ G m N depth CcT aRep dRep dUh = physRes P seedK freshK φ₀ G m
       N depth CcT aRep dRep dUh := by
   unfold menuPhysRes physRes
@@ -1100,11 +1100,11 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem isMenuLiftedField_cascade (Mn : SuccMenu)
     (hanchor : Mn.anchor = 0) (hlength : Mn.lenFactor = 1) (G Gr : GenStage D hr Dm b j₀) (m p Naux
       N depth sX sZ : ℕ) (η₀ tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) {K : ℕ}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.1.root)) :
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) {K : ℕ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.val.root)) :
     IsMenuLiftedField Mn G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û ↔ IsLiftedField G Gr
       m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û := by
   simp only [IsMenuLiftedField, IsLiftedField, menuCovPrimitive, covPrimitive, hanchor, hlength,
@@ -1112,8 +1112,8 @@ theorem isMenuLiftedField_cascade (Mn : SuccMenu)
 
 theorem menuLiftedRep_terminal {Gw : GenStage D ScalarH Dm b j₀} (Mn : SuccMenu)
     (cr : ℝ) (hlength : Mn.lenFactor = cr) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root) :
     menuLiftedRep Mn Gw m N depth CcT a = termLiftedRep Gw m N depth cr CcT a := by
   rcases Mn with ⟨M, A, H, J, N, p, sX, sZ, η, anchor, factor⟩
   change factor = cr at hlength
@@ -1164,8 +1164,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem menuGluedMeanFlux_local (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ)
-    (rs ns : Finset ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (rs ns : Finset ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (v : CompIn G.comps) (hc : D.cellScaleSq m ≠ 0) (hab : a t = a' t) :
     menuGluedMeanFlux Mn G m rs ns CcT a t x v = menuGluedMeanFlux Mn G m rs ns CcT a' t x v := by
   unfold menuGluedMeanFlux
@@ -1178,8 +1178,8 @@ theorem menuGluedMeanFlux_local (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem menuMeanFluxE_local (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (v : CompIn G.comps) (hc : D.cellScaleSq m ≠ 0) (hab : a t = a' t) :
     menuMeanFluxE Mn G m N depth CcT a t x v = menuMeanFluxE Mn G m N depth CcT a' t x v :=
   menuGluedMeanFlux_local Mn G m _ _ CcT a a' t x v hc hab
@@ -1187,8 +1187,8 @@ theorem menuMeanFluxE_local (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N d
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem menuDiagFluxPhys_local (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a a' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (v : CompIn G.comps) (hc : D.cellScaleSq m ≠ 0) (hab : a t = a' t) :
     menuDiagFluxPhys Mn G m N CcT a t x v = menuDiagFluxPhys Mn G m N CcT a' t x v := by
   unfold menuDiagFluxPhys

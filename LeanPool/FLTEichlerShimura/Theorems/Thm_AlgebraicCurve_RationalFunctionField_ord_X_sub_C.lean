@@ -89,7 +89,7 @@ theorem single_add_single_apply_eq_ord {p : K[X]} (hp : Irreducible p)
         + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) v
       = v.ord (algebraMap K[X] (RatFunc K) p) := by
   have hp0 : p ≠ 0 := hp.ne_zero
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · rw [Finsupp.single_eq_of_ne (Ne.symm (placeInfty_ne_ofHeightOneSpectrum K w)), add_zero]
     by_cases hcase :

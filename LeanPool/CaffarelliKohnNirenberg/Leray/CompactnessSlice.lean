@@ -42,7 +42,7 @@ theorem exists_cutoff_l2_fields_of_local_slice_bounds
         tsupport (χ j) ⊆ U ∧ (∀ x, χ j x ∈ Icc (0 : ℝ) 1) ∧
         ∀ x ∈ K j, χ j x = 1) ∧
       ∀ n j (t : I), MemLp
-        (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+        (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
         2 (volume : Measure Vec3) := by
   classical
   obtain ⟨K, χ, hK, hcover, hχ⟩ := exists_compact_exhaustion_cutoffs_vec3 U hU
@@ -53,17 +53,17 @@ theorem exists_cutoff_l2_fields_of_local_slice_bounds
   have hCU : C ⊆ U := (hχ j).2.2.1
   obtain ⟨p, htp⟩ := exists_rational_compact_time_window_around hI t.property
   obtain ⟨M, hM, hBound⟩ :=
-    hbound C hC hCU (Icc (p.1.1 : ℝ) p.1.2) isCompact_Icc p.property.2
+    hbound C hC hCU (Icc (p.val.1 : ℝ) p.val.2) isCompact_Icc p.property.2
   have hfinite :
-      (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (u n (x,t.1))) ^
+      (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (u n (x,t.val))) ^
         (2 : ℝ) ∂volume) < ⊤ :=
-    (hBound n t.1 ⟨htp.1.le, htp.2.le⟩).trans_lt hM
-  have huSlice : Measurable (fun x : Vec3 => u n (x,t.1)) := by
+    (hBound n t.val ⟨htp.1.le, htp.2.le⟩).trans_lt hM
+  have huSlice : Measurable (fun x : Vec3 => u n (x,t.val)) := by
     exact (huMeas n).comp (by fun_prop)
-  let f : Vec3 → L2Vec3 := fun x => WithLp.toLp 2 (u n (x,t.1))
+  let f : Vec3 → L2Vec3 := fun x => WithLp.toLp 2 (u n (x,t.val))
   have hf : MemLp f 2 (volume.restrict C) :=
     CKN.Foundation.memLp_two_vec3_of_lintegral_sq_lt_top
-      (volume.restrict C) (fun x => u n (x,t.1)) huSlice hfinite
+      (volume.restrict C) (fun x => u n (x,t.val)) huSlice hfinite
   have hχMeas : Measurable (χ j) := (hχ j).1.continuous.measurable
   have hχBound (x : Vec3) : |χ j x| ≤ 1 := by
     have hx := (hχ j).2.2.2.1 x
@@ -125,7 +125,7 @@ theorem exists_common_subsequence_cutoff_weak_slices
     (hχ : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (χ j) ∧ HasCompactSupport (χ j) ∧
       tsupport (χ j) ⊆ U ∧ ∀ x, χ j x ∈ Icc (0 : ℝ) 1)
     (hmem : ∀ n j (t : I), MemLp
-       (fun x => χ j x • WithLp.toLp 2 (u n (x, t.1)))
+       (fun x => χ j x • WithLp.toLp 2 (u n (x, t.val)))
       2 (volume : Measure Vec3))
     (hbound : ∀ C : Set Vec3, IsCompact C → C ⊆ U →
       ∀ J : Set ℝ, IsCompact J → J ⊆ I →
@@ -146,15 +146,15 @@ theorem exists_common_subsequence_cutoff_weak_slices
       ∃ V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3),
         (∀ j t x, Tendsto
           (fun k => inner ℝ ((hmem (σ k) j t).toLp
-            (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+            (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
           (nhds (inner ℝ (V j t) x))) ∧
         (∀ j x, Continuous (fun t => inner ℝ (V j t) x)) ∧
         ∀ j (p : RationalCompactTimeWindow I) x ε, 0 < ε →
           ∀ᶠ k in atTop, ∀ t : RationalTimeSlice p,
             dist (inner ℝ ((hmem (σ k) j
-              ⟨t.1, p.property.2 t.property⟩).toLp
-              (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x)
-              (inner ℝ (V j ⟨t.1, p.property.2 t.property⟩) x) < ε := by
+              ⟨t.val, p.property.2 t.property⟩).toLp
+              (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x)
+              (inner ℝ (V j ⟨t.val, p.property.2 t.property⟩) x) < ε := by
   classical
   obtain ⟨ψ, hψreg, hψmem, hψdense⟩ :=
     exists_countable_dense_smooth_compact_vector_tests
@@ -167,20 +167,20 @@ theorem exists_common_subsequence_cutoff_weak_slices
   let Cset : ℕ → Set Vec3 := fun j => tsupport (χ j)
   let M : ℕ → RationalCompactTimeWindow I → ℝ≥0∞ :=
     fun j p => Classical.choose (hbound (Cset j) (hχ j).2.1
-      (hχ j).2.2.1 (Icc (p.1.1 : ℝ) p.1.2) isCompact_Icc p.property.2)
+      (hχ j).2.2.1 (Icc (p.val.1 : ℝ) p.val.2) isCompact_Icc p.property.2)
   have hM (j : ℕ) (p : RationalCompactTimeWindow I) :
-      M j p < ⊤ ∧ ∀ n t, t ∈ Icc (p.1.1 : ℝ) p.1.2 →
+      M j p < ⊤ ∧ ∀ n t, t ∈ Icc (p.val.1 : ℝ) p.val.2 →
         (∫⁻ x in Cset j,
           ENNReal.ofReal (vec3EuclideanNorm (u n (x,t))) ^ (2 : ℝ)
           ∂volume) ≤ M j p :=
     Classical.choose_spec (hbound (Cset j) (hχ j).2.1
-      (hχ j).2.2.1 (Icc (p.1.1 : ℝ) p.1.2) isCompact_Icc p.property.2)
+      (hχ j).2.2.1 (Icc (p.val.1 : ℝ) p.val.2) isCompact_Icc p.property.2)
   let C : ℕ → RationalCompactTimeWindow I → ℝ :=
     fun j p => (M j p ^ (1 / 2 : ℝ)).toReal
   have hC (j : ℕ) (p : RationalCompactTimeWindow I) : 0 ≤ C j p :=
     ENNReal.toReal_nonneg
   have hnorm (n j : ℕ) (p : RationalCompactTimeWindow I) (t : ℝ)
-      (ht : t ∈ Icc (p.1.1 : ℝ) p.1.2) : ‖f n j t‖ ≤ C j p := by
+      (ht : t ∈ Icc (p.val.1 : ℝ) p.val.2) : ‖f n j t‖ ≤ C j p := by
     have htI : t ∈ I := p.property.2 ht
     have hMeasSlice : Measurable (fun x : Vec3 => u n (x,t)) :=
       (huMeas n).comp (by fun_prop)
@@ -206,8 +206,8 @@ theorem exists_common_subsequence_cutoff_weak_slices
   have hmod' (j : ℕ) (p : RationalCompactTimeWindow I) (m : ℕ) :
       ∃ A B θ : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < θ ∧
         ∀ n (s t : RationalTimeSlice p),
-          |inner ℝ (f n j t.1) ((hψmem m).toLp (ψ m)) -
-            inner ℝ (f n j s.1) ((hψmem m).toLp (ψ m))| ≤
+          |inner ℝ (f n j t.val) ((hψmem m).toLp (ψ m)) -
+            inner ℝ (f n j s.val) ((hψmem m).toLp (ψ m))| ≤
               A * dist t s + B * (dist t s) ^ θ := by
     let w : Vec3 → L2Vec3 := fun y => χ j y • ψ m y
     have hwSmooth : ContDiff ℝ (⊤ : ℕ∞) w :=
@@ -218,22 +218,22 @@ theorem exists_common_subsequence_cutoff_weak_slices
       (hχ j).2.1.of_isClosed_subset (isClosed_tsupport w) hwSupport
     obtain ⟨A, B, θ, hA, hB, hθ, hmodw⟩ :=
       hmod (Cset j) (hχ j).2.1 (hχ j).2.2.1
-        (Icc (p.1.1 : ℝ) p.1.2) isCompact_Icc p.property.2 w
+        (Icc (p.val.1 : ℝ) p.val.2) isCompact_Icc p.property.2 w
         hwSmooth hwCompact hwSupport
     refine ⟨A, B, θ, hA, hB, hθ, ?_⟩
     intro n s t
-    have hsI : s.1 ∈ I := p.property.2 s.property
-    have htI : t.1 ∈ I := p.property.2 t.property
-    have hpair (v : RationalTimeSlice p) (hvI : v.1 ∈ I) :
-        inner ℝ (f n j v.1) ((hψmem m).toLp (ψ m)) =
-          ∫ x : Vec3, ∑ i : Fin 3, u n (x,v.1) i * w x i ∂volume := by
+    have hsI : s.val ∈ I := p.property.2 s.property
+    have htI : t.val ∈ I := p.property.2 t.property
+    have hpair (v : RationalTimeSlice p) (hvI : v.val ∈ I) :
+        inner ℝ (f n j v.val) ((hψmem m).toLp (ψ m)) =
+          ∫ x : Vec3, ∑ i : Fin 3, u n (x,v.val) i * w x i ∂volume := by
       simpa only [f, dite_eq_left hvI, w] using
-        inner_cutoff_vec3_eq_integral_dot (fun x => u n (x,v.1))
-          (χ j) (ψ m) (hmem n j ⟨v.1, hvI⟩) (hψmem m)
+        inner_cutoff_vec3_eq_integral_dot (fun x => u n (x,v.val))
+          (χ j) (ψ m) (hmem n j ⟨v.val, hvI⟩) (hψmem m)
     rw [hpair t htI, hpair s hsI]
-    have hdist : dist t s = dist t.1 s.1 := rfl
+    have hdist : dist t s = dist t.val s.val := rfl
     rw [hdist]
-    exact hmodw n s.1 t.1 s.property t.property
+    exact hmodw n s.val t.val s.property t.property
   obtain ⟨σ, hσ, V, hweak, hcont, huniform⟩ :=
     exists_common_subsequence_all_time_weak_limit hI f
       (fun m => (hψmem m).toLp (ψ m)) hψdense C hC hnorm hmod'
@@ -244,7 +244,7 @@ theorem exists_common_subsequence_cutoff_weak_slices
   · intro j p x ε hε
     have h := huniform j p x ε hε
     filter_upwards [h] with k hk t
-    have htI : t.1 ∈ I := p.property.2 t.property
+    have htI : t.val ∈ I := p.property.2 t.property
     simpa only [f, dite_eq_left htI] using hk t
 
 end CKN.Leray

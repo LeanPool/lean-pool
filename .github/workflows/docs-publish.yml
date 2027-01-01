@@ -31,11 +31,9 @@ jobs:
         echo "revision=$revision" >> "$GITHUB_OUTPUT"
     - name: Look up the exact pool build
       id: exact-pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ steps.identity.outputs.revision }}
+        revision: ${{ steps.identity.outputs.revision }}
         lookup-only: true
     # The build jobs can use their full budgets even if this wait runs to its limit.
     - name: Wait for main to save this commit's pool build
@@ -62,34 +60,31 @@ jobs:
         enable-cache: true
     - name: Install dependencies
       run: cd python && uv sync --locked
-    - name: Wait for an empty merge queue
+    # A direct push to main makes GitHub rebuild every queued group, so this
+    # commits only while nothing is queued. A gap between two groups can be
+    # short. After three hours without one, the next day's run catches up.
+    - name: Commit generated metadata
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
-        # A direct push to main makes GitHub rebuild every queued group, so wait
-        # (up to three hours) for the queue to drain before committing.
-        set -euo pipefail
-        owner=${GITHUB_REPOSITORY%/*}
-        name=${GITHUB_REPOSITORY#*/}
-        for check in {1..36}; do
-          query="{ repository(owner: \"$owner\", name: \"$name\") {
-            mergeQueue(branch: \"main\") { entries(first: 1) { totalCount } } } }"
-          queued=$(gh api graphql -f query="$query" \
-            --jq '.data.repository.mergeQueue.entries.totalCount // 0') || queued=unknown
-          if [ "$queued" = 0 ]; then
-            echo 'Merge queue is empty.'
-            exit 0
-          fi
-          echo "Merge queue has $queued entries (check $check); waiting."
-          sleep 300
-        done
-        echo '::warning::Merge queue stayed busy for three hours; refreshing metadata anyway.'
-    - name: Commit generated metadata
       run: |
         set -euo pipefail
         git config user.name 'github-actions[bot]'
         git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-        for attempt in {1..5}; do
+        owner=${GITHUB_REPOSITORY%/*}
+        name=${GITHUB_REPOSITORY#*/}
+        query="{ repository(owner: \"$owner\", name: \"$name\") {
+          mergeQueue(branch: \"main\") { entries(first: 1) { totalCount } } } }"
+        queue_is_empty() {
+          queued=$(gh api graphql -f query="$query" \
+            --jq '.data.repository.mergeQueue.entries.totalCount // 0') && [ "$queued" = 0 ]
+        }
+        rejected=0
+        deadline=$((SECONDS + 10800))
+        while [ "$SECONDS" -lt "$deadline" ]; do
+          if ! queue_is_empty; then
+            sleep 30
+            continue
+          fi
           git fetch origin main
           git reset --hard origin/main
           (cd python && uv run python -m lean_pool.stats --repo ..)
@@ -107,6 +102,10 @@ jobs:
           fi
           git add README.md NOTICE AGENTS.md CLAUDE.md
           git commit -m 'Refresh generated project statistics and attribution'
+          # A pull request can enter the queue while the generators run.
+          if ! queue_is_empty; then
+            continue
+          fi
           if git push origin HEAD:main; then
             exit 0
           fi
@@ -115,10 +114,14 @@ jobs:
             echo '::error::Metadata push rejected; check REBASE_TOKEN permissions and ruleset bypass.'
             exit 1
           fi
-          echo "Main advanced during attempt $attempt; regenerating metadata."
+          rejected=$((rejected + 1))
+          if [ "$rejected" = 5 ]; then
+            echo '::error::Main kept advancing; metadata refresh exhausted five attempts.'
+            exit 1
+          fi
+          echo "Main advanced during attempt $rejected; regenerating metadata."
         done
-        echo '::error::Main kept advancing; metadata refresh exhausted five attempts.'
-        exit 1
+        echo '::warning::Merge queue stayed busy for three hours; the next daily run refreshes the metadata.'
   exposition:
     needs: prepare
     runs-on: ubuntu-latest
@@ -127,6 +130,11 @@ jobs:
       contents: read
       actions: write
     steps:
+    - name: Record extraction deadline
+      id: extraction-budget
+      env:
+        EXTRACTION_BUDGET_MINUTES: '285'
+      run: echo "deadline=$(( $(date +%s) + EXTRACTION_BUDGET_MINUTES * 60 ))" >> "$GITHUB_OUTPUT"
     - name: Checkout project
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       with:
@@ -135,13 +143,9 @@ jobs:
       uses: ./.github/actions/free-disk-space
     - name: Restore pool build
       id: pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ needs.prepare.outputs.build_revision }}
-        restore-keys: |
-          LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        revision: ${{ needs.prepare.outputs.build_revision }}
     - name: Restore Lean dependencies
       id: dependency-cache
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
@@ -182,7 +186,27 @@ jobs:
       env:
         LEAN_CMD: /home/runner/.elan/bin/lean
         EXTRACT_JOBS: '2'
-      run: ~/.elan/bin/lake env bash scripts/exposition/extract-all.sh exposition-dump.jsonl exposition-commands.jsonl
+        EXTRACT_PROJECT_SECONDS: '7200'
+        EXTRACT_MAX_OMITTED: '3'
+        EXTRACTION_DEADLINE: ${{ steps.extraction-budget.outputs.deadline }}
+      run: |
+        set -euo pipefail
+        remaining=$(( EXTRACTION_DEADLINE - $(date +%s) ))
+        if (( remaining <= 0 )); then
+          echo '::error::Setup exhausted the exposition extraction budget.'
+          exit 1
+        fi
+        # Give cache saving and site generation 45 minutes even when setup
+        # or a cold extraction takes longer than expected.
+        cleanup_staging() {
+          if [[ -d .lake/exposition-cache/v1 ]]; then
+            find .lake/exposition-cache/v1 -mindepth 2 -maxdepth 2 \
+              -type d -name 'extract-*' -prune -exec rm -rf -- {} +
+          fi
+        }
+        trap cleanup_staging EXIT
+        timeout --kill-after=30s "${remaining}s" ~/.elan/bin/lake env \
+          bash scripts/exposition/extract-all.sh exposition-dump.jsonl exposition-commands.jsonl
     - name: Save project extraction cache
       id: extraction-cache-save
       if: always() && steps.extraction-cache.outcome == 'success' && steps.extraction-cache.outputs.cache-hit !=
@@ -206,6 +230,10 @@ jobs:
       uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
       with:
         enable-cache: true
+        # The default patterns search the whole restored pool build.
+        cache-dependency-glob: |
+          python/pyproject.toml
+          python/uv.lock
     - name: Generate site
       run: |
         cd python
@@ -330,29 +358,160 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Check deployment freshness
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
+      pages: read
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
     steps:
-    - name: Compare with latest Documentation run
+    - name: Look for a newer run that has published
       id: check
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
+      run: &deployment_freshness_script |
         set -euo pipefail
-        latest_run=$(gh api --method GET \
+        publication_job_outcome() {
+          local commit=$1 run_id=$2 job_id=$3 job job_run job_commit step_status outcome
+          # This fallback is used only for runs of this exact workflow SHA.
+          # Their Deploy Pages step can prove success or an explicit skip.
+          job=$(gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${job_id}" --jq '
+            [.run_id, .head_sha,
+             (.steps | map(select(.name == "Deploy Pages"))
+              | if length == 1 then (.[0].status, .[0].conclusion) else error("Missing or duplicate Pages step") end)]
+            | map(tostring) | join(" ")') || return 1
+          read -r job_run job_commit step_status outcome <<< "$job"
+          if [[ "$job" == *$'\n'* || "$job_run" != "$run_id" || "$job_commit" != "$commit" || "$step_status" != completed ]]; then
+            return 1
+          fi
+          echo "$outcome"
+        }
+
+        publication_records() {
+          local commit=$1 query
+          query=$(cat <<'GRAPHQL'
+        query($owner: String!, $name: String!, $commit: GitObjectID!) {
+          repository(owner: $owner, name: $name) {
+            object(oid: $commit) { ... on Commit {
+              deployments(first: 20, environments: ["github-pages"],
+                  orderBy: {field: CREATED_AT, direction: DESC}) {
+                pageInfo { hasNextPage }
+                nodes {
+                  statuses(first: 10) {
+                    pageInfo { hasNextPage }
+                    nodes { state logUrl environmentUrl }
+                  }
+                }
+              }
+            } }
+          }
+        }
+        GRAPHQL
+          )
+          gh api graphql \
+            -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" \
+            -f commit="$commit" -f query="$query" --jq '
+              .data.repository.object.deployments
+              | if .pageInfo.hasNextPage != false or any(.nodes[]; .statuses.pageInfo.hasNextPage != false)
+                then error("Incomplete Pages deployment history")
+                else .nodes[].statuses.nodes
+                  | if any(.[]; (.environmentUrl // "") != "")
+                    then ["published", map(select((.environmentUrl // "") != ""))[0].logUrl]
+                    elif length > 0 and all(.[]; .state == "WAITING" or .state == "QUEUED" or .state == "PENDING")
+                      then empty
+                    else ["unconfirmed", map(select((.logUrl // "") != ""))[0].logUrl]
+                    end
+                  | join(" ")
+                end'
+        }
+
+        published_run_number() {
+          local commit=$1 records proof link run_path run_id job_id run run_number run_commit outcome
+          local prefix="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/"
+          # The Pages status is keyed by commit. Walk this commit's deployment
+          # records newest first before attributing publication to an older run.
+          records=$(publication_records "$commit") || return 1
+          while read -r proof link; do
+            if [ -z "$proof" ]; then
+              break
+            fi
+            run_path=${link#"$prefix"}
+            if [[ "$run_path" == "$link" ]] || ! [[ "$run_path" =~ ^([0-9]+)/job/([0-9]+)$ ]]; then
+              echo "::error::Could not identify a Documentation deployment for $commit." >&2
+              return 1
+            fi
+            run_id=${BASH_REMATCH[1]}
+            job_id=${BASH_REMATCH[2]}
+            run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}" --jq '
+              select(.path == ".github/workflows/docs-publish.yml" and .head_branch == "main")
+              | "\(.run_number) \(.head_sha)"') || return 1
+            read -r run_number run_commit <<< "$run"
+            if ! [[ "$run_number" =~ ^[0-9]+$ ]] || [ "$run_commit" != "$commit" ]; then
+              echo "::error::Could not verify the Documentation deployment's workflow run for $commit." >&2
+              return 1
+            fi
+            if [ "$proof" = published ]; then
+              echo "$run_number"
+              return 0
+            fi
+            if (( run_number <= GITHUB_RUN_NUMBER )); then
+              continue
+            fi
+            # A runner can disappear after Pages publishes and before Actions
+            # records success. A failure or a missing outcome proves neither
+            # publication nor a skip. Stop before using older evidence.
+            if outcome=$(publication_job_outcome "$commit" "$run_id" "$job_id"); then
+              case "$outcome" in
+                success) echo "$run_number"; return 0 ;;
+                skipped) continue ;;
+              esac
+            fi
+            echo "::error::Could not determine whether Documentation run $run_number published $commit." >&2
+            return 1
+          done <<< "$records"
+          echo "::error::Could not identify the Documentation run that published $commit." >&2
+          return 1
+        }
+
+        created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
+        runs=$(gh api --paginate --method GET \
           "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
+          -f branch=main -f created=">=${created}" -F exclude_pull_requests=true -F per_page=100 \
+          --jq '.workflow_runs[] | "\(.run_number) \(.head_sha)"')
+        if ! grep -qx "${GITHUB_RUN_NUMBER} ${GITHUB_SHA}" <<< "$runs" \
+          || grep -qv '^[0-9][0-9]* [0-9a-f]\{40\}$' <<< "$runs"; then
+          echo "::error::Could not read the Documentation runs on main since this run was created."
           exit 1
         fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
-          echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
-        else
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-        fi
+        deploy=true
+        checked_current_commit=false
+        while read -r number commit; do
+          if (( number <= GITHUB_RUN_NUMBER )); then
+            continue
+          fi
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            if [ "$checked_current_commit" = true ]; then
+              continue
+            fi
+            checked_current_commit=true
+          fi
+          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq '
+            if (.status | type) == "string" then .status else error("Missing Pages deployment status") end')
+          if [ "$status" != succeed ]; then
+            continue
+          fi
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            publisher=$(published_run_number "$commit")
+            if (( publisher <= GITHUB_RUN_NUMBER )); then
+              continue
+            fi
+          fi
+          deploy=false
+          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; a newer run published commit $commit."
+          break
+        done <<< "$runs"
+        echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
   deploy:
     needs:
     - exposition
@@ -361,10 +520,23 @@ jobs:
     if: needs.deployment_freshness.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     name: Deploy documentation
+    permissions:
+      actions: write
+      contents: read
+      deployments: read
+      id-token: write
+      pages: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      # Deploy Pages sets page_url before its polling has confirmed publication.
+      url: ${{ steps.deployment.outcome == 'success' && steps.deployment.outputs.page_url || '' }}
     steps:
+    # Before the downloads: a checkout empties the workspace.
+    - name: Checkout the size check
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      with:
+        persist-credentials: false
+        sparse-checkout: python/lean_pool
     - name: Download documentation artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
@@ -382,7 +554,7 @@ jobs:
         test -s site/exposition/index.html
         test -s site/exposition/decls/index.html
         test -s site/exposition/assets/landing.js
-        test -s site/exposition/data/decls.json
+        gzip --test site/exposition/data/decls-{0..7}.json.gz
         jq -e --arg commit "$GITHUB_SHA" '
           .commit == $commit
           and (.projects | length > 0)
@@ -394,36 +566,28 @@ jobs:
         mkdir -p site/deployments
         printf '%s\n' "$GITHUB_SHA" > "site/deployments/${GITHUB_SHA}.txt"
         test "$(cat site/SOURCE_SHA)" = "$GITHUB_SHA"
+    - name: Check site size
+      run: PYTHONPATH=python python3 -m lean_pool.pages_site --site site
     - name: Configure Pages
       uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
     - name: Upload Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
+        # A re-run keeps the artifacts of earlier attempts, and Deploy Pages
+        # refuses a name that two artifacts share.
+        name: github-pages-${{ github.run_attempt }}
         path: site
     - name: Recheck deployment freshness
       id: final-freshness
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
-        set -euo pipefail
-        latest_run=$(gh api --method GET \
-          "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
-          exit 1
-        fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
-          echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
-        else
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-        fi
+      run: *deployment_freshness_script
     - name: Deploy Pages
       id: deployment
       if: steps.final-freshness.outputs.deploy == 'true'
       uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}
     - name: Verify deployed site
       if: steps.final-freshness.outputs.deploy == 'true'
       env:

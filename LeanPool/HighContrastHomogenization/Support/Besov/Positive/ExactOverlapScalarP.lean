@@ -58,10 +58,10 @@ end FiniteLpExponent
 @[expose]
 noncomputable def exactOverlapScalarPParameters (s : FractionalOrder)
     (p : FiniteLpExponent) : ExactOverlapFiniteParameters where
-  s := s.1
+  s := s.val
   p := p.exponent.toReal
   q := p.exponent.toReal
-  admissible := ⟨s.2.1, s.2.2, p.one_le_toReal, p.one_le_toReal⟩
+  admissible := ⟨s.property.1, s.property.2, p.one_le_toReal, p.one_le_toReal⟩
 
 private theorem exactOverlapScalarPIntegrableOfMemLp {d : ℕ} (Q : TriadicCube d)
     (p : FiniteLpExponent) {u : Vec d → ℝ}
@@ -126,20 +126,20 @@ private theorem exactOverlapDepthAverage_p_eq_ofReal {d : ℕ}
   · congr 1
     calc
       (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
-          exactOverlapLocalOscillation S.1 (ENNReal.ofReal p.exponent.toReal) u
-              ((exactOverlapScalarPIntegrableOfMemLp Q p hmem).overlap j S.1 S.2) ^
+          exactOverlapLocalOscillation S.val (ENNReal.ofReal p.exponent.toReal) u
+              ((exactOverlapScalarPIntegrableOfMemLp Q p hmem).overlap j S.val S.property) ^
                 p.exponent.toReal) =
           (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
             ENNReal.ofReal
-              (cubeBesovOverlapOscillation S.1 p.exponent u ^ p.exponent.toReal)) := by
+              (cubeBesovOverlapOscillation S.val p.exponent u ^ p.exponent.toReal)) := by
             apply Finset.sum_congr rfl
             intro S _
             rw [← ENNReal.ofReal_rpow_of_nonneg
-              (cubeBesovOverlapOscillation_nonneg S.1 p.exponent u) p.toReal_pos.le]
+              (cubeBesovOverlapOscillation_nonneg S.val p.exponent u) p.toReal_pos.le]
             rw [ENNReal.ofReal_toReal p.ne_top,
-              exactOverlapLocalOscillation_p_eq_ofReal S.1 p u
-                ((exactOverlapScalarPIntegrableOfMemLp Q p hmem).overlap j S.1 S.2)
-                (Gagliardo.memLp_overlap_of_memLp hmem S.2)]
+              exactOverlapLocalOscillation_p_eq_ofReal S.val p u
+                ((exactOverlapScalarPIntegrableOfMemLp Q p hmem).overlap j S.val S.property)
+                (Gagliardo.memLp_overlap_of_memLp hmem S.property)]
       _ = (ScalarOverlap.centersAtDepth Q j).sum (fun S =>
             ENNReal.ofReal
               (cubeBesovOverlapOscillation S p.exponent u ^ p.exponent.toReal)) := by
@@ -147,7 +147,7 @@ private theorem exactOverlapDepthAverage_p_eq_ofReal {d : ℕ}
           let f : TriadicCube d → ℝ≥0∞ := fun S =>
             ENNReal.ofReal
               (cubeBesovOverlapOscillation S p.exponent u ^ p.exponent.toReal)
-          change D.attach.sum (fun S => f S.1) = D.sum f
+          change D.attach.sum (fun S => f S.val) = D.sum f
           exact Finset.sum_attach D f
   · intro S _
     exact Real.rpow_nonneg (cubeBesovOverlapOscillation_nonneg S p.exponent u) _
@@ -156,13 +156,13 @@ private theorem exactOverlapDepthTerm_p_eq_ofReal {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent)
     (u : Vec d → ℝ) (hmem : MemLp u p.exponent (normalizedCubeMeasure Q))
     (j : ℕ) :
-    exactOverlapDepthTerm Q s.1 p.exponent.toReal u
+    exactOverlapDepthTerm Q s.val p.exponent.toReal u
       (exactOverlapScalarPIntegrableOfMemLp Q p hmem) j =
-      ENNReal.ofReal (cubeBesovOverlapDepthSeminorm Q s.1 p.exponent u j) := by
+      ENNReal.ofReal (cubeBesovOverlapDepthSeminorm Q s.val p.exponent u j) := by
   rw [exactOverlapDepthTerm_eq, exactOverlapDepthWeight_eq_ofReal_scalarP,
     exactOverlapDepthAverage_p_eq_ofReal Q p u hmem j]
   unfold cubeBesovOverlapDepthSeminorm
-  rw [ENNReal.ofReal_mul (cubeBesovOverlapDepthWeight_nonneg Q s.1 j)]
+  rw [ENNReal.ofReal_mul (cubeBesovOverlapDepthWeight_nonneg Q s.val j)]
   simp only [one_div]
   rw [ENNReal.ofReal_rpow_of_nonneg
     (cubeBesovOverlapDepthAverage_nonneg Q p.exponent u j)
@@ -175,10 +175,10 @@ theorem exactOverlapScalarPSeminorm_rpow_eq_tsum_depthEnergy {d : ℕ}
     (u : Vec d → ℝ) (hu : ExactOverlapIntegrable Q u) :
     (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q u hu) ^
         p.exponent.toReal =
-      ∑' j : ℕ, (exactOverlapDepthWeight Q s.1 j) ^ p.exponent.toReal *
+      ∑' j : ℕ, (exactOverlapDepthWeight Q s.val j) ^ p.exponent.toReal *
         exactOverlapDepthAverage Q p.exponent.toReal u hu j := by
   rw [exactOverlapFiniteSeminorm_eq]
-  change ((∑' j : ℕ, (exactOverlapDepthTerm Q s.1 p.exponent.toReal u hu j) ^
+  change ((∑' j : ℕ, (exactOverlapDepthTerm Q s.val p.exponent.toReal u hu j) ^
       p.exponent.toReal) ^ (p.exponent.toReal)⁻¹) ^ p.exponent.toReal = _
   rw [ENNReal.rpow_inv_rpow p.toReal_pos.ne']
   apply tsum_congr
@@ -193,14 +193,14 @@ private theorem exactOverlapScalarPSeminorm_rpow_eq_iSup_partial_canonical {d : 
     (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q u
       (exactOverlapScalarPIntegrableOfMemLp Q p hmem)) ^ p.exponent.toReal =
       ⨆ N : ℕ, (ENNReal.ofReal
-        (cubeBesovOverlapPartialSeminorm Q s.1 p.exponent p.exponent N u)) ^
+        (cubeBesovOverlapPartialSeminorm Q s.val p.exponent p.exponent N u)) ^
           p.exponent.toReal := by
   have htsum :
       (∑' j : ℕ, (ENNReal.ofReal
-        (cubeBesovOverlapDepthSeminorm Q s.1 p.exponent u j)) ^
+        (cubeBesovOverlapDepthSeminorm Q s.val p.exponent u j)) ^
           p.exponent.toReal) =
       ⨆ N : ℕ, (ENNReal.ofReal
-        (cubeBesovOverlapPartialSeminorm Q s.1 p.exponent p.exponent N u)) ^
+        (cubeBesovOverlapPartialSeminorm Q s.val p.exponent p.exponent N u)) ^
           p.exponent.toReal := by
     rw [ENNReal.tsum_eq_iSup_nat' (N := fun i => i + 1)
       (Filter.tendsto_add_atTop_nat 1)]
@@ -208,42 +208,42 @@ private theorem exactOverlapScalarPSeminorm_rpow_eq_iSup_partial_canonical {d : 
     intro N
     calc
       ∑ j ∈ Finset.range (N + 1), (ENNReal.ofReal
-          (cubeBesovOverlapDepthSeminorm Q s.1 p.exponent u j)) ^
+          (cubeBesovOverlapDepthSeminorm Q s.val p.exponent u j)) ^
             p.exponent.toReal =
           ∑ j ∈ Finset.range (N + 1), ENNReal.ofReal
-            (cubeBesovOverlapDepthSeminorm Q s.1 p.exponent u j ^
+            (cubeBesovOverlapDepthSeminorm Q s.val p.exponent u j ^
               p.exponent.toReal) := by
               apply Finset.sum_congr rfl
               intro j _
               rw [ENNReal.ofReal_rpow_of_nonneg
-                (cubeBesovOverlapDepthSeminorm_nonneg Q s.1 p.exponent u j)
+                (cubeBesovOverlapDepthSeminorm_nonneg Q s.val p.exponent u j)
                 p.toReal_pos.le]
       _ = ENNReal.ofReal
-          (cubeBesovOverlapPartialSeminorm Q s.1 p.exponent p.exponent N u ^
+          (cubeBesovOverlapPartialSeminorm Q s.val p.exponent p.exponent N u ^
             p.exponent.toReal) := by
               simpa only using
-                (Gagliardo.ofReal_partialSeminorm_rpow_eq Q s.1 p.ne_zero
+                (Gagliardo.ofReal_partialSeminorm_rpow_eq Q s.val p.ne_zero
                   p.ne_top N u).symm
       _ = (ENNReal.ofReal
-          (cubeBesovOverlapPartialSeminorm Q s.1 p.exponent p.exponent N u)) ^
+          (cubeBesovOverlapPartialSeminorm Q s.val p.exponent p.exponent N u)) ^
             p.exponent.toReal := by
               exact (ENNReal.ofReal_rpow_of_nonneg
-                (cubeBesovOverlapPartialSeminorm_nonneg Q s.1 p.exponent
+                (cubeBesovOverlapPartialSeminorm_nonneg Q s.val p.exponent
                   p.exponent N u) p.toReal_pos.le).symm
   calc
     (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q u
         (exactOverlapScalarPIntegrableOfMemLp Q p hmem)) ^ p.exponent.toReal =
-        ∑' j : ℕ, (exactOverlapDepthTerm Q s.1 p.exponent.toReal u
+        ∑' j : ℕ, (exactOverlapDepthTerm Q s.val p.exponent.toReal u
           (exactOverlapScalarPIntegrableOfMemLp Q p hmem) j) ^
             p.exponent.toReal := by
       rw [exactOverlapFiniteSeminorm_eq]
-      change ((∑' j : ℕ, (exactOverlapDepthTerm Q s.1 p.exponent.toReal u
+      change ((∑' j : ℕ, (exactOverlapDepthTerm Q s.val p.exponent.toReal u
         (exactOverlapScalarPIntegrableOfMemLp Q p hmem) j) ^
           p.exponent.toReal) ^ (p.exponent.toReal)⁻¹) ^
             p.exponent.toReal = _
       exact ENNReal.rpow_inv_rpow p.toReal_pos.ne' _
     _ = ∑' j : ℕ, (ENNReal.ofReal
-          (cubeBesovOverlapDepthSeminorm Q s.1 p.exponent u j)) ^
+          (cubeBesovOverlapDepthSeminorm Q s.val p.exponent u j)) ^
             p.exponent.toReal := by
       apply tsum_congr
       intro j
@@ -260,7 +260,7 @@ theorem exactOverlapScalarPSeminorm_rpow_eq_iSup_partial {d : ℕ}
     (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q u hu) ^
         p.exponent.toReal =
       ⨆ N : ℕ, (ENNReal.ofReal
-        (cubeBesovOverlapPartialSeminorm Q s.1 p.exponent p.exponent N u)) ^
+        (cubeBesovOverlapPartialSeminorm Q s.val p.exponent p.exponent N u)) ^
           p.exponent.toReal := by
   rw [exactOverlapFiniteSeminorm_congr_ae (exactOverlapScalarPParameters s p) Q hu
     (exactOverlapScalarPIntegrableOfMemLp Q p hmem)

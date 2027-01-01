@@ -55,7 +55,7 @@ theorem spatialHeat_squared_energy_eq_mass_sub_derivative (m : ℝ) {t : ℝ}
 
 theorem spatialFourier_momentum_negative_heat {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     (∫ p : EuclideanSpace ℝ (Fin 3), (dispersion m p : ℂ) *
       (conj (spatialFourier f p) * spatialFourier g p)) =
       ((-1 / (2 * Real.sqrt Real.pi) : ℝ) : ℂ) *

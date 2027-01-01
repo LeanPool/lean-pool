@@ -131,8 +131,7 @@ theorem prelimHorizon_sub_eq {n : ℕ} (W : RowProfiles n) (f : C(ℝ, ℝ))
   set g := queueIter (n + 1) (fun j => scaledRow s (W j)) f
   have key (z : ℝ) : prelimHorizon n f W z = g (z + s ^ 2 / 2) + c - s ^ 4 := by
     have hL := hc (z + s ^ 2 / 2)
-    refine IsLUB.csSup_eq ?_ ⟨_, z, (mem_sheetDomain_iff n z z).2 (by
-      have := sq_nonneg s; linarith), rfl⟩
+    refine IsLUB.sSup_eq ?_
     constructor
     · rintro _ ⟨x, hx, rfl⟩
       have hx' := (mem_sheetDomain_iff n x z).1 hx

@@ -49,10 +49,10 @@ theorem exists_smooth_partition_of_finite_cover {V : Set ℂ} (hV : IsOpen V) {n
       (∀ i, ∀ z ∈ V, z ∉ W i → ∀ᶠ w in 𝓝 z, ψ i w = 0) := by
   -- Step 1: shrink the cover inside the (normal) subtype `↥V`.
   have hv : ∀ i, IsOpen (Subtype.val ⁻¹' (W i) : Set V) := fun i => (hWo i).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
   have hcov' : (Set.univ : Set V) ⊆ ⋃ i, (Subtype.val ⁻¹' (W i) : Set V) := by
     intro q _
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hcov q.2)
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hcov q.property)
     exact Set.mem_iUnion.2 ⟨i, hi⟩
   obtain ⟨u, huniv, huo, hucl⟩ :=
     exists_subset_iUnion_closure_subset isClosed_univ hv
@@ -61,7 +61,7 @@ theorem exists_smooth_partition_of_finite_cover {V : Set ℂ} (hV : IsOpen V) {n
     (subset_closure).trans (hucl i)
   -- Step 2: push the shrunk pieces back to `ℂ`.
   set W' : Fin n → Set ℂ := fun i => Subtype.val '' (u i) with hW'_def
-  have hW'o : ∀ i, IsOpen (W' i) := fun i => hV.isOpenMap_subtype_val _ (huo i)
+  have hW'o : ∀ i, IsOpen (W' i) := fun i => hV.isOpenMap_subtypeVal _ (huo i)
   have hW'sub : ∀ i, W' i ⊆ W i := by
     rintro i y ⟨q, hq, rfl⟩
     exact husub i hq

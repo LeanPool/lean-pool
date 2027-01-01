@@ -145,20 +145,20 @@ theorem RealChain.recenter_add_shiftBase (D : OCData) (ch : RealChain) (h0 : ch.
 /-- **The slow-offset torus law of the actual successor.** -/
 theorem IsActualSuccessor.slowOffset {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
     (hs : IsActualSuccessor D P Mn G G') (hε : D.eps (G'.level - 1) ≠ 0) :
-    ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ), c.1.children = [] →
-      c'.1 = c.1.shiftBase n →
+    ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ), c.val.children = [] →
+      c'.val = c.val.shiftBase n →
       ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
         G'.fam.flux p c v u γ d I t (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n) z =
           G'.fam.flux p c' v u γ d I t X z := by
   intro p c c' n h0 hc v u γ d I t X z
-  have hrec : c.1.recenter D (D.eps (G'.level - 1) •
+  have hrec : c.val.recenter D (D.eps (G'.level - 1) •
       (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n)) =
-      c'.1.recenter D (D.eps (G'.level - 1) • X) := by
-    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.1 h0]
+      c'.val.recenter D (D.eps (G'.level - 1) • X) := by
+    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.val h0]
   by_cases hd : 2 ≤ d
   · obtain ⟨-, -, -, -, -, -, e, Cc, Cc0, -, -, hmain⟩ := hs
     obtain ⟨-, -, hnd, hdg⟩ := hmain v u γ
-    by_cases hD : (e v u γ).1.IsDiag
+    by_cases hD : (e v u γ).val.IsDiag
     · rw [hdg hD p c d I t _ z hd, hdg hD p c' d I t X z hd, hrec]
     · rw [hnd hD p c d I t _ z hd, hnd hD p c' d I t X z hd, hrec]
   · have h1 := G'.fam.flux_zero p c v u γ d I (fun h => hd h.1)
@@ -170,10 +170,10 @@ theorem IsActualSuccessor.slowOffset {P : ProvParams} {Mn : SuccMenu} {G G' : Ge
 theorem IsActualSuccessor.slowOffset' {P : ProvParams} {Mn : SuccMenu}
     {G G' : GenStage D hr Dm b j₀} (hs : IsActualSuccessor D P Mn G G')
     (hbase : ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ),
-      c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)),
+      c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)),
         G'.fam.flux p c' v u γ d I = G'.fam.flux p c v u γ d I) :
-    ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ), c.1.children = [] →
-      c'.1 = c.1.shiftBase n →
+    ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ), c.val.children = [] →
+      c'.val = c.val.shiftBase n →
       ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
         G'.fam.flux p c v u γ d I t (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n) z =
           G'.fam.flux p c' v u γ d I t X z := by
@@ -220,14 +220,15 @@ def OldCert (G : GenStage D hr Dm b j₀) (𝒮 : SeedExports) (μ : Comp → �
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
       ∃ (f : OddSlot → GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        (∀ p, IsGeneratedCtxFrom D b j₀ 𝒮 G.level p.1 (f p) ∧
-          IsHolExtension D b j₀ G.level p.1 (f p) (F p) ∧
-          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+        (∀ p, IsGeneratedCtxFrom D b j₀ 𝒮 G.level p.val (f p) ∧
+          IsHolExtension D b j₀ G.level p.val (f p) (F p) ∧
+          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
             ∀ (X z : Vec 2),
             G.fam.flux p ctx v u γ d α t X z c =
-              if IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-              then f p t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
-        ctxSize D b j₀ G.level F (μ v.1) L ≤ ENNReal.ofReal (θ d α c)
+              if IsAdmissibleChain D b j₀ G.level p.val
+                (ctx.val.recenter D (D.eps (G.level - 1) • X))
+              then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
+        ctxSize D b j₀ G.level F (μ v.val) L ≤ ENNReal.ofReal (θ d α c)
 
 /-- The context certificate of the cascade is a coefficient certificate. -/
 theorem IsContextCertified.oldCert {k : InvConsts} {G : GenStage D hr Dm b j₀}

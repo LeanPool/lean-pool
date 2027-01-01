@@ -66,7 +66,7 @@ theorem isReal_sourceFirstDistribution (u : SourceHilbert hm U) :
   refine UniformSpace.Completion.induction_on u (isClosed_eq hleft hright) ?_
   intro v
   rw [sourceFirstDistribution_coe]
-  exact isRealSpatialDistribution_spatialSchwartz v.1.1 φ
+  exact isRealSpatialDistribution_spatialSchwartz v.val.1 φ
 
 theorem isReal_sourceSecondDistribution (u : SourceHilbert hm U) :
     IsRealSpatialDistribution (sourceSecondDistribution hm U u) := by
@@ -83,7 +83,7 @@ theorem isReal_sourceSecondDistribution (u : SourceHilbert hm U) :
   refine UniformSpace.Completion.induction_on u (isClosed_eq hleft hright) ?_
   intro v
   rw [sourceSecondDistribution_coe]
-  exact isRealSpatialDistribution_spatialSchwartz v.1.2 φ
+  exact isRealSpatialDistribution_spatialSchwartz v.val.2 φ
 
 /-- The real and imaginary distribution components cannot cancel each other. -/
 theorem real_distributions_add_I_smul_eq_zero

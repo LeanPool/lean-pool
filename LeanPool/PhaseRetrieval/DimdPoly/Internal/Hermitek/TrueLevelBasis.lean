@@ -114,7 +114,7 @@ def Hk (k : ℕ) : Set (ℂ → ℂ) :=
 
 /-- A finite Hermite sum `sum_{n < D} a_n Phi_{k,n}`. -/
 def finiteHermiteSum (k : ℕ) {D : ℕ} (a : Fin D → ℂ) : ℂ → ℂ :=
-  fun z => ∑ n : Fin D, a n * Phi k n.1 z
+  fun z => ∑ n : Fin D, a n * Phi k n.val z
 
 /-- The top coefficient of a degree-`d` finite Hermite sum. -/
 def topCoeff {d : ℕ} (a : Fin (d + 1) → ℂ) : ℂ :=
@@ -126,7 +126,7 @@ def hermiteCoeff (k : ℕ) (G : ℂ → ℂ) (n : ℕ) : ℂ :=
 
 /-- The partial Hermite sum with the first `J + 1` canonical coefficients of `G`. -/
 def truncate (k J : ℕ) (G : ℂ → ℂ) : ℂ → ℂ :=
-  finiteHermiteSum k (fun n : Fin (J + 1) => hermiteCoeff k G n.1)
+  finiteHermiteSum k (fun n : Fin (J + 1) => hermiteCoeff k G n.val)
 
 /-- The real radial coefficient in the polar decomposition of `Phi k n`. -/
 noncomputable def qkn : ℕ → ℕ → ℝ → ℝ := fun k n r =>
@@ -150,7 +150,7 @@ def finiteCirclePoly (k : ℕ) (r : ℝ) {D : ℕ} (a : Fin D → ℂ) : Circle 
 
 /-- The finite circle polynomial built from the truncated coefficient vector of `G`. -/
 def truncCirclePoly (k : ℕ) (r : ℝ) (J : ℕ) (G : ℂ → ℂ) : Circle → ℂ :=
-  finiteCirclePoly k r (fun n : Fin (J + 1) => hermiteCoeff k G n.1)
+  finiteCirclePoly k r (fun n : Fin (J + 1) => hermiteCoeff k G n.val)
 
 /-- The total mass of `F` on annuli `A_j` with `j >= j0`. -/
 def tailAnnulusMass (F : ℂ → ℂ) (j0 : ℕ) : ℝ :=
@@ -175,7 +175,7 @@ private theorem sum_Icc_eq_sum_Fin {α : Type*} [AddCommMonoid α]
   · simp_all only [mem_univ, imp_self, implies_true]
 
 private lemma circleL2Sq_finFourierPoly {D : ℕ} (c : Fin D → ℂ) :
-    circleL2Sq (fun t : Circle => ∑ k : Fin D, c k * fourier (k.val : ℤ) t) =
+    circleL2Sq (fun t : Circle => ∑ k : Fin D, c k * AddCircle.fourier (k.val : ℤ) t) =
       ∑ k : Fin D, ‖c k‖ ^ 2 := by
   let frequencies : Fin D ↪ ℤ :=
     ⟨fun i => (i.val : ℤ), fun i j h => Fin.ext (Nat.cast_injective h)⟩
@@ -290,34 +290,34 @@ theorem phi_explicit :
 
 /-- Powers of the basic Fourier mode remain Fourier modes. -/
 private lemma fourier_one_pow (n : ℕ) (t : Circle) :
-    ((fourier (1 : ℤ) t : ℂ) ^ n) = fourier (n : ℤ) t := by
+    ((AddCircle.fourier (1 : ℤ) t : ℂ) ^ n) = AddCircle.fourier (n : ℤ) t := by
   induction n with
   | zero =>
       simp
   | succ n ih =>
-      rw [pow_succ, ih, ← fourier_add]
+      rw [pow_succ, ih, ← AddCircle.fourier_add]
       norm_num
 
 /-- The circle point has the expected Fourier power expansion. -/
 private lemma circlePoint_pow (r : ℝ) (t : Circle) (n : ℕ) :
-    (circlePoint r t : ℂ) ^ n = ((r ^ n : ℝ) : ℂ) * fourier (n : ℤ) t := by
-  change (((r : ℂ) * (fourier (1 : ℤ) t : ℂ)) ^ n) =
-    ((r ^ n : ℝ) : ℂ) * fourier (n : ℤ) t
+    (circlePoint r t : ℂ) ^ n = ((r ^ n : ℝ) : ℂ) * AddCircle.fourier (n : ℤ) t := by
+  change (((r : ℂ) * (AddCircle.fourier (1 : ℤ) t : ℂ)) ^ n) =
+    ((r ^ n : ℝ) : ℂ) * AddCircle.fourier (n : ℤ) t
   rw [mul_pow, fourier_one_pow]
   norm_cast
 
 /-- The conjugate circle point has the expected Fourier power expansion. -/
 private lemma star_circlePoint_pow (r : ℝ) (t : Circle) (m : ℕ) :
-    star (circlePoint r t) ^ m = ((r ^ m : ℝ) : ℂ) * fourier (-(m : ℤ)) t := by
-  have hstar : star (circlePoint r t) = (r : ℂ) * fourier (-1 : ℤ) t := by
+    star (circlePoint r t) ^ m = ((r ^ m : ℝ) : ℂ) * AddCircle.fourier (-(m : ℤ)) t := by
+  have hstar : star (circlePoint r t) = (r : ℂ) * AddCircle.fourier (-1 : ℤ) t := by
     change (starRingEnd ℂ) (circlePoint r t) = _
     unfold circlePoint HermiteLEAN.circlePoint
     rw [map_mul, Complex.conj_ofReal]; congr 1
-    exact (fourier_neg (n := 1) (x := t)).symm
+    exact (AddCircle.fourier_neg (n := 1) (x := t)).symm
   rw [hstar, mul_pow]; congr 1; · push_cast; rfl
   induction m with
   | zero => simp
-  | succ m ih => rw [pow_succ, ih, ← fourier_add]; congr 1; push_cast; ring_nf
+  | succ m ih => rw [pow_succ, ih, ← AddCircle.fourier_add]; congr 1; push_cast; ring_nf
 
 -- The proof expands the polar normalization in the `Phi` polar formula.
 /-- Polar formula for `Phi k n`. -/
@@ -327,8 +327,8 @@ theorem phi_polar :
         ∀ t : Circle,
           Phi k n (circlePoint r t) =
             circleLeadingFactor k r *
-              (fourier (-(k : ℤ)) t : ℂ) *
-                ((qkn k n r : ℂ) * fourier (n : ℤ) t) := by
+              (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+                ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t) := by
   intro k n r hr t
   simp only [Phi, qkn, circleLeadingFactor]
   set S := Finset.range (min k n + 1)
@@ -336,7 +336,8 @@ theorem phi_polar :
       ((-1 : ℂ) ^ j) * (Nat.choose k j : ℂ) *
         ((Nat.factorial n : ℂ) / (Nat.factorial (n - j) : ℂ)) *
         (circlePoint r t) ^ (n - j) * star (circlePoint r t) ^ (k - j) =
-      ((r ^ k : ℝ) : ℂ) * (fourier (-(k : ℤ)) t : ℂ) * (fourier ((n : ℤ)) t : ℂ) *
+      ((r ^ k : ℝ) : ℂ) * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+          (AddCircle.fourier ((n : ℤ)) t : ℂ) *
         (((-1 : ℝ) ^ j * (Nat.choose k j : ℝ) *
           ((Nat.factorial n : ℝ) / (Nat.factorial (n - j) : ℝ)) *
           r ^ ((n : ℤ) - 2 * (j : ℤ)) : ℝ) : ℂ) := by
@@ -344,9 +345,9 @@ theorem phi_polar :
     have hjk : j ≤ k := by simp [S] at hj; omega
     have hjn : j ≤ n := by simp [S] at hj; omega
     rw [circlePoint_pow, star_circlePoint_pow]
-    have hf : (fourier ((n - j : ℕ) : ℤ) t : ℂ) * fourier (-(k - j : ℕ) : ℤ) t =
-        (fourier (-(k : ℤ)) t : ℂ) * fourier ((n : ℤ)) t := by
-      rw [← fourier_add, ← fourier_add]; congr 1
+    have hf : (AddCircle.fourier ((n - j : ℕ) : ℤ) t : ℂ) * AddCircle.fourier (-(k - j : ℕ) : ℤ) t =
+        (AddCircle.fourier (-(k : ℤ)) t : ℂ) * AddCircle.fourier ((n : ℤ)) t := by
+      rw [← AddCircle.fourier_add, ← AddCircle.fourier_add]; congr 1
       have h1 : ((n - j : ℕ) : ℤ) = (n : ℤ) - (j : ℤ) := by omega
       have h2 : ((k - j : ℕ) : ℤ) = (k : ℤ) - (j : ℤ) := by omega
       rw [h1, h2]; ring_nf
@@ -360,13 +361,13 @@ theorem phi_polar :
     calc _ = ((-1 : ℂ) ^ j * (Nat.choose k j : ℂ) *
           ((Nat.factorial n : ℂ) / (Nat.factorial (n - j) : ℂ))) *
           (((r ^ (n - j) : ℝ) : ℂ) * ((r ^ (k - j) : ℝ) : ℂ)) *
-          ((fourier ((n - j : ℕ) : ℤ) t : ℂ) *
-            fourier (-(k - j : ℕ) : ℤ) t) := by ring
+          ((AddCircle.fourier ((n - j : ℕ) : ℤ) t : ℂ) *
+            AddCircle.fourier (-(k - j : ℕ) : ℤ) t) := by ring
       _ = ((-1 : ℂ) ^ j * (Nat.choose k j : ℂ) *
           ((Nat.factorial n : ℂ) / (Nat.factorial (n - j) : ℂ))) *
           (((r ^ k : ℝ) : ℂ) * ((r ^ ((n : ℤ) - 2 * (j : ℤ)) : ℝ) : ℂ)) *
-          ((fourier (-(k : ℤ)) t : ℂ) *
-            fourier ((n : ℤ)) t) := by rw [hrpow, hf]
+          ((AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+            AddCircle.fourier ((n : ℤ)) t) := by rw [hrpow, hf]
       _ = _ := by push_cast; ring
   rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum,
     Real.sqrt_mul (Nat.cast_nonneg _)]
@@ -1269,7 +1270,7 @@ theorem continuous_Phi (k n : ℕ) : Continuous (Phi k n) := by
 private theorem continuous_finiteHermiteSum (k : ℕ) {D : ℕ} (a : Fin D → ℂ) :
     Continuous (finiteHermiteSum k a) := by
   unfold finiteHermiteSum
-  exact continuous_finsetSum _ (fun m _ => continuous_const.mul (continuous_Phi k m.1))
+  exact continuous_finsetSum _ (fun m _ => continuous_const.mul (continuous_Phi k m.val))
 
 theorem integrable_weightedDiag (k n : ℕ) :
     Integrable (fun z : ℂ => ‖Phi k n z‖ ^ 2 * Real.exp (-‖z‖ ^ 2)) := by
@@ -1384,22 +1385,22 @@ private lemma integrable_finiteHermiteSum_weightedCross
   unfold finiteHermiteSum
   have hEq :
       (fun z : ℂ =>
-        (∑ m : Fin D, a m * Phi k m.1 z) * (starRingEnd ℂ) (Phi k n z) *
+        (∑ m : Fin D, a m * Phi k m.val z) * (starRingEnd ℂ) (Phi k n z) *
           (Real.exp (-‖z‖ ^ 2) : ℂ))
         =
       fun z : ℂ =>
-        ∑ m : Fin D, a m * (Phi k m.1 z * (starRingEnd ℂ) (Phi k n z) *
+        ∑ m : Fin D, a m * (Phi k m.val z * (starRingEnd ℂ) (Phi k n z) *
           (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
     funext z
     calc
-      (∑ m : Fin D, a m * Phi k m.1 z) * (starRingEnd ℂ) (Phi k n z) *
+      (∑ m : Fin D, a m * Phi k m.val z) * (starRingEnd ℂ) (Phi k n z) *
           (Real.exp (-‖z‖ ^ 2) : ℂ)
         = ∑ m : Fin D,
-            (a m * Phi k m.1 z) *
+            (a m * Phi k m.val z) *
               ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
               rw [mul_assoc, ← Finset.sum_mul]
       _ = ∑ m : Fin D,
-          a m * (Phi k m.1 z * (starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
+          a m * (Phi k m.val z * (starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
             refine Finset.sum_congr rfl ?_
             intro m hm
             ac_rfl
@@ -1407,7 +1408,7 @@ private lemma integrable_finiteHermiteSum_weightedCross
   refine MeasureTheory.integrable_finsetSum (Finset.univ : Finset (Fin D)) ?_
   intro m hm
   exact
-    (integrable_weightedCross k m.1 n).const_mul (a m)
+    (integrable_weightedCross k m.val n).const_mul (a m)
 
 private lemma integrable_truncate_weightedCross
     (k J n : ℕ) (G : ℂ → ℂ) :
@@ -1415,7 +1416,7 @@ private lemma integrable_truncate_weightedCross
       truncate k J G z * (starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
   exact
     (integrable_finiteHermiteSum_weightedCross (k := k) (n := n)
-      (a := fun m : Fin (J + 1) => hermiteCoeff k G m.1))
+      (a := fun m : Fin (J + 1) => hermiteCoeff k G m.val))
 
 private theorem weightedInner_add_left_of_integrable
     (F G H : ℂ → ℂ)
@@ -1485,7 +1486,7 @@ private theorem weightedInner_finset_sum_left
 private lemma weightedInner_finiteHermiteSum_basis
     (k : ℕ) {D : ℕ} (a : Fin D → ℂ) (n : ℕ) :
     weightedInner (finiteHermiteSum k a) (Phi k n) =
-      ∑ m : Fin D, a m * weightedInner (Phi k m.1) (Phi k n) := by
+      ∑ m : Fin D, a m * weightedInner (Phi k m.val) (Phi k n) := by
   unfold weightedInner HermiteLEAN.weightedInner
   simp_rw [finiteHermiteSum, Finset.sum_mul, mul_assoc]
   rw [MeasureTheory.integral_finsetSum]
@@ -1494,28 +1495,28 @@ private lemma weightedInner_finiteHermiteSum_basis
           ∑ m : Fin D,
             ∫ z : ℂ,
               a m *
-                (Phi k m.1 z *
+                (Phi k m.val z *
                   ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
         =
         ∑ m : Fin D,
           a m *
             ((1 / Real.pi : ℂ) *
               ∫ z : ℂ,
-                Phi k m.1 z *
+                Phi k m.val z *
                   ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
     calc
         (1 / Real.pi : ℂ) *
             ∑ m : Fin D,
               ∫ z : ℂ,
                 a m *
-                  (Phi k m.1 z *
+                  (Phi k m.val z *
                     ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
           =
             ∑ m : Fin D,
               (1 / Real.pi : ℂ) *
                 ∫ z : ℂ,
                   a m *
-                    (Phi k m.1 z *
+                    (Phi k m.val z *
                       ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
               simp [Finset.mul_sum]
         _ =
@@ -1523,36 +1524,36 @@ private lemma weightedInner_finiteHermiteSum_basis
               a m *
                 ((1 / Real.pi : ℂ) *
                   ∫ z : ℂ,
-                    Phi k m.1 z *
+                    Phi k m.val z *
                       ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
               refine Finset.sum_congr rfl ?_
               intro m hm
               have hconst :
                   (∫ z : ℂ,
                     a m *
-                      (Phi k m.1 z *
+                      (Phi k m.val z *
                         ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
                     =
                       a m *
                         ∫ z : ℂ,
-                          Phi k m.1 z *
+                          Phi k m.val z *
                             ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
                 exact
                   MeasureTheory.integral_const_mul (a m)
                     (fun z : ℂ =>
-                      Phi k m.1 z *
+                      Phi k m.val z *
                         ((starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
               rw [hconst]
               ac_rfl
   · intro m hm
     simpa only [ofReal_exp, ofReal_neg, ofReal_pow, mul_assoc] using
-      (integrable_weightedCross k m.1 n).const_mul (a m)
+      (integrable_weightedCross k m.val n).const_mul (a m)
 
 private lemma weightedInner_finiteHermiteSum
     (k : ℕ) {D : ℕ} (a b : Fin D → ℂ) :
     weightedInner (finiteHermiteSum k a) (finiteHermiteSum k b) =
       ∑ m : Fin D, (starRingEnd ℂ) (b m) *
-        weightedInner (finiteHermiteSum k a) (Phi k m.1) := by
+        weightedInner (finiteHermiteSum k a) (Phi k m.val) := by
   unfold weightedInner HermiteLEAN.weightedInner
   have hfun :
       (fun z : ℂ =>
@@ -1564,7 +1565,7 @@ private lemma weightedInner_finiteHermiteSum
         ∑ m : Fin D,
           (starRingEnd ℂ) (b m) *
             (finiteHermiteSum k a z *
-              ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
+              ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
     funext z
     rw [finiteHermiteSum, finiteHermiteSum, map_sum, Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl (fun m _ => ?_)
@@ -1576,38 +1577,38 @@ private lemma weightedInner_finiteHermiteSum
             ∫ z : ℂ,
               (starRingEnd ℂ) (b m) *
                 (finiteHermiteSum k a z *
-                  ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
+                  ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
         =
           (1 / Real.pi : ℂ) *
             ∑ m : Fin D,
               (starRingEnd ℂ) (b m) *
                 ∫ z : ℂ,
                   finiteHermiteSum k a z *
-                    ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
+                    ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
               congr 1
               refine Finset.sum_congr rfl (fun m _ => ?_)
               exact
                 MeasureTheory.integral_const_mul ((starRingEnd ℂ) (b m))
                   (fun z : ℂ =>
                     finiteHermiteSum k a z *
-                      ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
+                      ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
       _ =
           ∑ m : Fin D,
             (starRingEnd ℂ) (b m) *
               ((1 / Real.pi : ℂ) *
                 ∫ z : ℂ,
                   (fun z => finiteHermiteSum k a z) z *
-                    (starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
+                    (starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun m _ => ?_)
               have hintegral :
                   ∫ z : ℂ,
                     finiteHermiteSum k a z *
-                      ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ))
+                      ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ))
                     =
                       ∫ z : ℂ,
                         (fun z => finiteHermiteSum k a z) z *
-                          (starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ) := by
+                          (starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ) := by
                 apply integral_congr_ae
                 filter_upwards with z
                 ac_rfl
@@ -1617,29 +1618,29 @@ private lemma weightedInner_finiteHermiteSum
                       ((starRingEnd ℂ) (b m) *
                         ∫ z : ℂ,
                           finiteHermiteSum k a z *
-                            ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
+                            ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)))
                     =
                       (starRingEnd ℂ) (b m) *
                         ((1 / Real.pi : ℂ) *
                           ∫ z : ℂ,
                             finiteHermiteSum k a z *
-                              ((starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
+                              ((starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ))) := by
                         ac_rfl
                   _ =
                       (starRingEnd ℂ) (b m) *
                         ((1 / Real.pi : ℂ) *
                           ∫ z : ℂ,
                             (fun z => finiteHermiteSum k a z) z *
-                              (starRingEnd ℂ) (Phi k m.1 z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
+                              (starRingEnd ℂ) (Phi k m.val z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
                         rw [hintegral]
-      _ = ∑ m : Fin D, (starRingEnd ℂ) (b m) * weightedInner (finiteHermiteSum k a) (Phi k m.1) :=
+      _ = ∑ m : Fin D, (starRingEnd ℂ) (b m) * weightedInner (finiteHermiteSum k a) (Phi k m.val) :=
           by
               refine Finset.sum_congr rfl ?_
               intro m hm
               rfl
   · intro m hm
     simpa only [ofReal_exp, ofReal_neg, ofReal_pow, mul_comm, mul_left_comm, mul_assoc] using
-      (integrable_finiteHermiteSum_weightedCross (k := k) (a := a) (n := m.1)).const_mul
+      (integrable_finiteHermiteSum_weightedCross (k := k) (a := a) (n := m.val)).const_mul
         ((starRingEnd ℂ) (b m))
 
 /-- Inner products of finite Hermite sums are finite coefficient inner products. -/
@@ -1650,23 +1651,23 @@ theorem finiteHermiteSum_inner :
   intro k D a b
   rw [weightedInner_finiteHermiteSum]
   calc
-    ∑ m : Fin D, (starRingEnd ℂ) (b m) * weightedInner (finiteHermiteSum k a) (Phi k m.1)
+    ∑ m : Fin D, (starRingEnd ℂ) (b m) * weightedInner (finiteHermiteSum k a) (Phi k m.val)
       = ∑ m : Fin D, a m * star (b m) := by
           refine Finset.sum_congr rfl ?_
           intro m hm
           rw [weightedInner_finiteHermiteSum_basis]
           have horth :
-              ∀ x : Fin D, weightedInner (Phi k x.1) (Phi k m.1) = if x = m then 1 else 0 := by
+              ∀ x : Fin D, weightedInner (Phi k x.val) (Phi k m.val) = if x = m then 1 else 0 := by
             intro x
             rw [phi_orthonormal]
             by_cases hxm : x = m
             · simp_all only [mem_univ, ↓reduceIte]
-            · have hxval : x.1 ≠ m.1 := by
+            · have hxval : x.val ≠ m.val := by
                 intro hEq
                 exact hxm (Fin.ext hEq)
               simp [hxm, hxval]
           calc
-            star (b m) * ∑ x : Fin D, a x * weightedInner (Phi k x.1) (Phi k m.1)
+            star (b m) * ∑ x : Fin D, a x * weightedInner (Phi k x.val) (Phi k m.val)
               = star (b m) * ∑ x : Fin D, a x * (if x = m then (1 : ℂ) else 0) := by
                   simp_all only [mem_univ, RCLike.star_def, mul_ite, mul_one, mul_zero, sum_ite_eq',
                     ↓reduceIte]
@@ -1747,20 +1748,20 @@ private lemma weightedInner_finiteHermiteSum_coeff (k : ℕ) {D : ℕ} (a : Fin 
   rw [weightedInner_finiteHermiteSum_basis]
   by_cases h : n < D
   · let m : Fin D := ⟨n, h⟩
-    calc ∑ x : Fin D, a x * weightedInner (Phi k x.1) (Phi k n)
-        = ∑ x : Fin D, a x * (if x.1 = n then 1 else 0) := by
+    calc ∑ x : Fin D, a x * weightedInner (Phi k x.val) (Phi k n)
+        = ∑ x : Fin D, a x * (if x.val = n then 1 else 0) := by
           refine Finset.sum_congr rfl ?_; intro x _; rw [phi_orthonormal]
       _ = ∑ x : Fin D, (if x = m then a m else 0) := by
           refine Finset.sum_congr rfl ?_; intro x _
           by_cases hx : x = m
           · subst hx; simp [m]
-          · have : x.1 ≠ n := fun hEq => hx (Fin.ext (by exact hEq))
+          · have : x.val ≠ n := fun hEq => hx (Fin.ext (by exact hEq))
             simp [this, hx]
       _ = a m := by simp
     simp [m, h]
-  · have : ∀ x : Fin D, a x * weightedInner (Phi k x.1) (Phi k n) = 0 := by
+  · have : ∀ x : Fin D, a x * weightedInner (Phi k x.val) (Phi k n) = 0 := by
       intro x; rw [phi_orthonormal]
-      simp [show x.1 ≠ n from fun hEq => h (hEq ▸ x.isLt)]
+      simp [show x.val ≠ n from fun hEq => h (hEq ▸ x.isLt)]
     simp [this, h]
 
 /-- Every finite Hermite sum belongs to the true level space. -/
@@ -1814,26 +1815,26 @@ theorem hermiteCoeff_finiteHermiteSum :
   by_cases h : n < D
   · let m : Fin D := ⟨n, h⟩
     have horth :
-        ∀ x : Fin D, weightedInner (Phi k x.1) (Phi k n) = if x = m then 1 else 0 := by
+        ∀ x : Fin D, weightedInner (Phi k x.val) (Phi k n) = if x = m then 1 else 0 := by
       intro x
       rw [phi_orthonormal]
       by_cases hx : x = m
       · subst hx
         simp [m]
-      · have hxval : x.1 ≠ n := by
+      · have hxval : x.val ≠ n := by
           intro hEq
           exact hx (Fin.ext (by exact hEq))
         simp [hx, hxval, m]
     calc
-      ∑ x : Fin D, a x * weightedInner (Phi k x.1) (Phi k n)
+      ∑ x : Fin D, a x * weightedInner (Phi k x.val) (Phi k n)
         = ∑ x : Fin D, a x * (if x = m then (1 : ℂ) else 0) := by
             simp_all only [mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, ↓reduceIte]
       _ = a m := by simp
       _ = if h' : n < D then a ⟨n, h'⟩ else 0 := by simp [m, h]
-  · have horth0 : ∀ x : Fin D, weightedInner (Phi k x.1) (Phi k n) = 0 := by
+  · have horth0 : ∀ x : Fin D, weightedInner (Phi k x.val) (Phi k n) = 0 := by
       intro x
       rw [phi_orthonormal]
-      have hxne : x.1 ≠ n := by
+      have hxne : x.val ≠ n := by
         intro hEq
         exact h (hEq ▸ x.isLt)
       simp [hxne]
@@ -1855,7 +1856,7 @@ theorem orthogonal_phi0_iff_hermiteCoeff_zero :
 theorem truncate_eq_finiteHermiteSum :
     ∀ {k J : ℕ} {G : ℂ → ℂ},
       truncate k J G =
-        finiteHermiteSum k (fun n : Fin (J + 1) => hermiteCoeff k G n.1) := by
+        finiteHermiteSum k (fun n : Fin (J + 1) => hermiteCoeff k G n.val) := by
   intro k J G
   rfl
 
@@ -1863,7 +1864,7 @@ theorem truncate_eq_finiteHermiteSum :
 theorem truncCirclePoly_eq_finiteCirclePoly :
     ∀ {k J : ℕ} {G : ℂ → ℂ} {r : ℝ},
       truncCirclePoly k r J G =
-        finiteCirclePoly k r (fun n : Fin (J + 1) => hermiteCoeff k G n.1) := by
+        finiteCirclePoly k r (fun n : Fin (J + 1) => hermiteCoeff k G n.val) := by
   intro k J G r
   rfl
 
@@ -1945,16 +1946,16 @@ theorem truncate_mem_Hk :
     ∀ (k J : ℕ) (G : ℂ → ℂ), truncate k J G ∈ Hk k := by
   intro k J G
   exact
-    (finiteHermiteSum_mem_Hk k (a := fun n : Fin (J + 1) => hermiteCoeff k G n.1))
+    (finiteHermiteSum_mem_Hk k (a := fun n : Fin (J + 1) => hermiteCoeff k G n.val))
 
 /-- Exact finite Parseval identity for Hermite truncations. -/
 theorem truncate_normSq :
     ∀ (k J : ℕ) (G : ℂ → ℂ),
       weightedNormSq (truncate k J G) =
-        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.1‖ ^ 2 := by
+        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.val‖ ^ 2 := by
   intro k J G
   exact
-    (finiteHermiteSum_normSq (k := k) (a := fun n : Fin (J + 1) => hermiteCoeff k G n.1))
+    (finiteHermiteSum_normSq (k := k) (a := fun n : Fin (J + 1) => hermiteCoeff k G n.val))
 
 /-- Finite Hermite sums admit a finite circle representation. -/
 theorem finiteHermiteSum_circle :
@@ -1963,17 +1964,19 @@ theorem finiteHermiteSum_circle :
         ∀ t : Circle,
           finiteHermiteSum k a (circlePoint r t) =
             circleLeadingFactor k r *
-              (fourier (-(k : ℤ)) t : ℂ) *
+              (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
                 finiteCirclePoly k r a t := by
   intro k D a r hr t
   have hpoly :
-      ∑ n : Fin D, a n * ((qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t) = finiteCirclePoly k r a t := by
+      ∑ n : Fin D, a n * ((qkn k n.val r : ℂ) * AddCircle.fourier (n.val : ℤ) t) =
+          finiteCirclePoly k r a t := by
     by_cases hD : D = 0
     · subst hD
       have hband0 : frequencyBand 0 0 = Finset.range 1 := by simp [HermiteLEAN.frequencyBand]
       have hzero : finiteCirclePoly k r a t = 0 := by
         rw [finiteCirclePoly, positiveTrigonometricPolynomial, hband0]
-        change Finset.sum (Finset.range 1) (fun n => finiteCircleCoeff k r a n * fourier (n : ℤ)
+        change Finset.sum (Finset.range 1) (fun n => finiteCircleCoeff k r a n *
+            AddCircle.fourier (n : ℤ)
             t) = 0
         rw [Finset.sum_range_one]
         simp [finiteCircleCoeff]
@@ -1981,28 +1984,32 @@ theorem finiteHermiteSum_circle :
     · have hDpos : 1 ≤ D := Nat.succ_le_iff.mpr (Nat.pos_of_ne_zero hD)
       have hsum :
           ∑ n ∈ frequencyBand 0 D,
-              finiteCircleCoeff k r a n * fourier (n : ℤ) t =
-            ∑ n : Fin D, a n * ((qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t) := by
-        simpa only [HermiteLEAN.frequencyBand, zero_add, finiteCircleCoeff, mul_comm, fourier_apply,
+              finiteCircleCoeff k r a n * AddCircle.fourier (n : ℤ) t =
+            ∑ n : Fin D, a n * ((qkn k n.val r : ℂ) * AddCircle.fourier (n.val : ℤ) t) := by
+        simpa only [HermiteLEAN.frequencyBand, zero_add, finiteCircleCoeff, mul_comm,
+            AddCircle.fourier_apply,
           natCast_zsmul, mul_dite, mul_zero, Fin.is_lt, ↓reduceDIte, Fin.eta, mul_left_comm,
           mul_assoc]
             using
           (sum_Icc_eq_sum_Fin 0 D hDpos
-            (fun n => finiteCircleCoeff k r a n * fourier (n : ℤ) t))
+            (fun n => finiteCircleCoeff k r a n * AddCircle.fourier (n : ℤ) t))
       simp only [finiteCirclePoly, positiveTrigonometricPolynomial]
       exact hsum.symm
   calc
     finiteHermiteSum k a (circlePoint r t)
         = ∑ n : Fin D, circleLeadingFactor k r *
-            (fourier (-(k : ℤ)) t : ℂ) * (a n * ((qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t)) := by
+            (AddCircle.fourier (-(k : ℤ)) t : ℂ) * (a n * ((qkn k n.val r : ℂ) *
+                AddCircle.fourier (n.val : ℤ) t)) := by
             rw [finiteHermiteSum]
             refine Finset.sum_congr rfl ?_
             intro n hn
-            rw [phi_polar (k := k) (n := n.1) (r := r) hr t]
+            rw [phi_polar (k := k) (n := n.val) (r := r) hr t]
             ac_rfl
-    _ = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) *
-        ∑ n : Fin D, a n * ((qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t) := by rw [← Finset.mul_sum]
-    _ = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * finiteCirclePoly k r a t := by
+    _ = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+        ∑ n : Fin D, a n * ((qkn k n.val r : ℂ) * AddCircle.fourier (n.val : ℤ) t) := by
+            rw [← Finset.mul_sum]
+    _ = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+        finiteCirclePoly k r a t := by
         rw [hpoly]
 
 /-- The finite circle coefficient map vanishes outside the finite frequency range. -/
@@ -2035,8 +2042,10 @@ theorem finiteCirclePoly_support_pos :
       Nat.succ_eq_add_one, Nat.succ_sub_one] using
       (Finset.insert_Icc_add_one_left_eq_Icc (a := (0 : ℕ)) (b := D) (by omega)).symm
   change
-    Finset.sum (frequencyBand 0 (D + 1)) (fun n => finiteCircleCoeff k r a n * fourier (n : ℤ) t) =
-      Finset.sum (frequencyBand 1 D) (fun n => finiteCircleCoeff k r a n * fourier (n : ℤ) t)
+    Finset.sum (frequencyBand 0 (D + 1)) (fun n => finiteCircleCoeff k r a n *
+        AddCircle.fourier (n : ℤ) t) =
+      Finset.sum (frequencyBand 1 D) (fun n => finiteCircleCoeff k r a n *
+          AddCircle.fourier (n : ℤ) t)
   rw [hband, Finset.sum_insert]
   · simp [finiteCircleCoeff, h0]
   · simp [HermiteLEAN.frequencyBand]
@@ -2045,7 +2054,7 @@ theorem finiteCirclePoly_support_pos :
 theorem finiteCirclePoly_l2_identity :
     ∀ {k D : ℕ} (r : ℝ) (a : Fin D → ℂ),
       circleL2Sq (finiteCirclePoly k r a) =
-        ∑ n : Fin D, ‖a n‖ ^ 2 * |qkn k n.1 r| ^ 2 := by
+        ∑ n : Fin D, ‖a n‖ ^ 2 * |qkn k n.val r| ^ 2 := by
   intro k D r a
   by_cases hD : D = 0
   · subst hD
@@ -2054,12 +2063,14 @@ theorem finiteCirclePoly_l2_identity :
   · have hDpos : 1 ≤ D := Nat.succ_le_iff.mpr (Nat.pos_of_ne_zero hD)
     have hpoly :
         finiteCirclePoly k r a =
-          fun t : Circle => ∑ n : Fin D, a n * (qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t := by
+          fun t : Circle => ∑ n : Fin D, a n * (qkn k n.val r : ℂ) *
+              AddCircle.fourier (n.val : ℤ) t := by
       ext t
       change
         Finset.sum (Finset.Icc 0 (0 + D - 1))
-            (fun n => (if h : n < D then a ⟨n, h⟩ * (qkn k n r : ℂ) else 0) * fourier (n : ℤ) t) =
-          ∑ n : Fin D, a n * (qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t
+            (fun n => (if h : n < D then a ⟨n,
+                h⟩ * (qkn k n r : ℂ) else 0) * AddCircle.fourier (n : ℤ) t) =
+          ∑ n : Fin D, a n * (qkn k n.val r : ℂ) * AddCircle.fourier (n.val : ℤ) t
       rw [sum_Icc_eq_sum_Fin 0 D hDpos]
       simp
     rw [hpoly, circleL2Sq_finFourierPoly]
@@ -2075,12 +2086,12 @@ theorem truncate_circle :
         ∀ t : Circle,
           truncate k J G (circlePoint r t) =
             circleLeadingFactor k r *
-              (fourier (-(k : ℤ)) t : ℂ) *
+              (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
                 truncCirclePoly k r J G t := by
   intro k J G r hr t
   exact
     (finiteHermiteSum_circle (k := k) (D := J + 1)
-      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.1) (r := r) hr t)
+      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.val) (r := r) hr t)
 
 /-- The truncation circle polynomial is supported in `{0, ..., J}`. -/
 theorem truncCirclePoly_support :
@@ -2088,7 +2099,7 @@ theorem truncCirclePoly_support :
       truncCirclePoly k r J G =
         positiveTrigonometricPolynomial
           (frequencyBand 0 (J + 1))
-          (finiteCircleCoeff k r (fun n : Fin (J + 1) => hermiteCoeff k G n.1)) := by
+          (finiteCircleCoeff k r (fun n : Fin (J + 1) => hermiteCoeff k G n.val)) := by
   intro k J r G
   rfl
 
@@ -2100,22 +2111,22 @@ theorem truncCirclePoly_support_pos :
         truncCirclePoly k r J G =
           positiveTrigonometricPolynomial
             (frequencyBand 1 J)
-            (finiteCircleCoeff k r (fun n : Fin (J + 1) => hermiteCoeff k G n.1)) := by
+            (finiteCircleCoeff k r (fun n : Fin (J + 1) => hermiteCoeff k G n.val)) := by
   intro k J r G h
   have h0 : hermiteCoeff k G 0 = 0 := by simpa only [hermiteCoeff_phi0] using h
   simpa only [truncCirclePoly, h0] using
     (finiteCirclePoly_support_pos (k := k) (D := J) (r := r)
-      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.1) h0)
+      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.val) h0)
 
 /-- Circle Parseval identity for truncated Hermite sums. -/
 theorem truncCirclePoly_l2_identity :
     ∀ (k J : ℕ) (r : ℝ) (G : ℂ → ℂ),
       circleL2Sq (truncCirclePoly k r J G) =
-        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.1‖ ^ 2 * |qkn k n.1 r| ^ 2 := by
+        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.val‖ ^ 2 * |qkn k n.val r| ^ 2 := by
   intro k J r G
   exact
     (finiteCirclePoly_l2_identity (k := k) (D := J + 1) (r := r)
-      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.1))
+      (a := fun n : Fin (J + 1) => hermiteCoeff k G n.val))
 
 /-- Summability of polynomial-exponential factorial tails. -/
 private lemma summable_nat_pow_mul_pow_div_factorial_nonneg (m : ℕ) {x : ℝ} (hx : 0 ≤ x) :
@@ -2294,7 +2305,7 @@ def hermiteSeries (k : ℕ) (g : ℕ → ℂ) : ℂ → ℂ :=
 
 /-- The circle series associated to Hermite coefficients at radius `r`. -/
 def circleSeries (k : ℕ) (g : ℕ → ℂ) (r : ℝ) : Circle → ℂ :=
-  fun t => ∑' n : ℕ, g n * (qkn k n r : ℂ) * fourier (n : ℤ) t
+  fun t => ∑' n : ℕ, g n * (qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t
 
 /-- The canonical coefficient extractor recovers the Hermite expansion of any `G ∈ H_k`. -/
 theorem hermiteCoeff_expansion :
@@ -2341,8 +2352,8 @@ private lemma truncate_tendsto_pointwise {k : ℕ} {G : ℂ → ℂ} (hG : G ∈
   -- truncate k J G z = ∑ n : Fin (J+1), hermiteCoeff k G n.1 * Phi k n.1 z
   -- = ∑ n ∈ range(J+1), hermiteCoeff k G n * Phi k n z
   change Filter.Tendsto (fun J =>
-    ∑ n : Fin (J + 1), hermiteCoeff k G n.1 * Phi k n.1 z) Filter.atTop (nhds (G z))
-  have hrw : (fun J => ∑ n : Fin (J + 1), hermiteCoeff k G n.1 * Phi k n.1 z) =
+    ∑ n : Fin (J + 1), hermiteCoeff k G n.val * Phi k n.val z) Filter.atTop (nhds (G z))
+  have hrw : (fun J => ∑ n : Fin (J + 1), hermiteCoeff k G n.val * Phi k n.val z) =
       (fun J => ∑ n ∈ Finset.range (J + 1), hermiteCoeff k G n * Phi k n z) := by
     ext J; rw [Finset.sum_range]
   rw [hrw]
@@ -2631,29 +2642,29 @@ private lemma bessel_truncate_le {k : ℕ} {G : ℂ → ℂ} (hG : G ∈ Hk k)
     (hInt : Integrable (fun z : ℂ => ‖G z‖ ^ 2 * rexp (-‖z‖ ^ 2))) (J : ℕ) :
     weightedNormSq (truncate k J G) ≤ weightedNormSq G := by
   -- Step 1: ⟨trunc, G⟩ expanded via finite sum in first argument
-  set a := fun n : Fin (J + 1) => hermiteCoeff k G n.1
+  set a := fun n : Fin (J + 1) => hermiteCoeff k G n.val
   -- Each cross integral is integrable:
   have hCross : ∀ m : Fin (J + 1),
-      Integrable (fun z : ℂ => (a m * Phi k m.1 z) * (starRingEnd ℂ) (G z) *
+      Integrable (fun z : ℂ => (a m * Phi k m.val z) * (starRingEnd ℂ) (G z) *
         (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
     intro m
-    have h1 := integrable_Phi_conj_G_exp (k := k) m.1 hG hInt
-    have heq : (fun z : ℂ => (a m * Phi k m.1 z) * (starRingEnd ℂ) (G z) *
+    have h1 := integrable_Phi_conj_G_exp (k := k) m.val hG hInt
+    have heq : (fun z : ℂ => (a m * Phi k m.val z) * (starRingEnd ℂ) (G z) *
         (Real.exp (-‖z‖ ^ 2) : ℂ)) =
-      (fun z : ℂ => a m * (Phi k m.1 z * (starRingEnd ℂ) (G z) *
+      (fun z : ℂ => a m * (Phi k m.val z * (starRingEnd ℂ) (G z) *
         (Real.exp (-‖z‖ ^ 2) : ℂ))) := by ext z; ring
     rw [heq]; exact h1.const_mul _
   -- ⟨truncate_J G, G⟩ via finite sum expansion
   have hInnerTG : weightedInner (truncate k J G) G =
-      ∑ n : Fin (J + 1), a n * (starRingEnd ℂ) (hermiteCoeff k G n.1) := by
+      ∑ n : Fin (J + 1), a n * (starRingEnd ℂ) (hermiteCoeff k G n.val) := by
     change weightedInner (finiteHermiteSum k a) G = _
     unfold finiteHermiteSum
-    rw [weightedInner_finset_sum_left Finset.univ (fun m => fun z => a m * Phi k m.1 z) G
+    rw [weightedInner_finset_sum_left Finset.univ (fun m => fun z => a m * Phi k m.val z) G
         (fun m _ => hCross m)]
     refine Finset.sum_congr rfl (fun n _ => ?_)
     -- ⟨c * Phi_n, G⟩ = c * conj(⟨G, Phi_n⟩)
-    have h1 : weightedInner (fun z => a n * Phi k n.1 z) G =
-        a n * weightedInner (Phi k n.1) G := by
+    have h1 : weightedInner (fun z => a n * Phi k n.val z) G =
+        a n * weightedInner (Phi k n.val) G := by
       unfold weightedInner HermiteLEAN.weightedInner
       conv_lhs => rw [show (fun z : ℂ => a n * Phi k (↑n) z *
           (starRingEnd ℂ) (G z) * ↑(rexp (-‖z‖ ^ 2))) =
@@ -2665,9 +2676,9 @@ private lemma bessel_truncate_le {k : ℕ} {G : ℂ → ℂ} (hG : G ∈ Hk k)
         MeasureTheory.integral_const_mul _ _]
       ac_rfl
     rw [h1]
-    have h2 : weightedInner (Phi k n.1) G =
-        (starRingEnd ℂ) (weightedInner G (Phi k n.1)) :=
-      weightedInner_conj_symm (Phi k n.1) G
+    have h2 : weightedInner (Phi k n.val) G =
+        (starRingEnd ℂ) (weightedInner G (Phi k n.val)) :=
+      weightedInner_conj_symm (Phi k n.val) G
     rw [h2]; rfl
   -- Simplify: a n * conj(a n) = ‖a n‖² (as complex)
   have hInnerTG' : weightedInner (truncate k J G) G =
@@ -2803,7 +2814,7 @@ private lemma weightedNormSq_truncate_tendsto {k : ℕ} {G : ℂ → ℂ}
         (fun J => ∑ n ∈ Finset.range (J + 1), t n) := by
     funext J
     rw [show ∑ n ∈ Finset.range (J + 1), t n =
-        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.1‖ ^ 2 from by rw [Finset.sum_range]]
+        ∑ n : Fin (J + 1), ‖hermiteCoeff k G n.val‖ ^ 2 from by rw [Finset.sum_range]]
     exact truncate_normSq k J G
   simp_all
 
@@ -2868,7 +2879,7 @@ private lemma hermiteCoeff_parseval_le {k : ℕ} {G : ℂ → ℂ} (hG : G ∈ H
       positivity
     · obtain ⟨J', rfl⟩ : ∃ J', J = J' + 1 := ⟨J - 1, by omega⟩
       rw [show ∑ n ∈ Finset.range (J' + 1), t n =
-          ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.1‖ ^ 2 from by
+          ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.val‖ ^ 2 from by
         rw [Finset.sum_range]]
       rw [← truncate_normSq k J' G]
       exact bessel_truncate_le hG hInt J'
@@ -2925,7 +2936,7 @@ theorem hermiteCoeff_parseval :
         unfold weightedNormSq HermiteLEAN.weightedNormSq; positivity
       · obtain ⟨J', rfl⟩ : ∃ J', J = J' + 1 := ⟨J - 1, by omega⟩
         rw [show ∑ n ∈ Finset.range (J' + 1), ‖hermiteCoeff k G n‖ ^ 2 =
-            ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.1‖ ^ 2 from by rw [Finset.sum_range]]
+            ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.val‖ ^ 2 from by rw [Finset.sum_range]]
         rw [← truncate_normSq k J' G]
         exact bessel_truncate_le hG hInt J'
   · exact hermiteCoeff_parseval_not_integrable hG hInt
@@ -2951,7 +2962,7 @@ theorem circle_representation :
               ∀ t : Circle,
                 G (circlePoint r t) =
                   circleLeadingFactor k r *
-                    (fourier (-(k : ℤ)) t : ℂ) *
+                    (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
                       circleSeries k g r t := by
   intro k G hG
   refine ⟨hermiteCoeff k G, hermiteCoeff_expansion hG, fun r hr t => ?_⟩
@@ -2960,14 +2971,14 @@ theorem circle_representation :
   rw [hseries]
   unfold hermiteSeries circleSeries
   simp_rw [phi_polar (k := k) (r := r) hr t]
-  let c : ℂ := circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ)
+  let c : ℂ := circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ)
   have htsum :
       (∑' n : ℕ,
           hermiteCoeff k G n *
-            (circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) *
-              ((qkn k n r : ℂ) * fourier (n : ℤ) t))) =
+            (circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+              ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t))) =
         ∑' n : ℕ,
-          c * (hermiteCoeff k G n * ((qkn k n r : ℂ) * fourier (n : ℤ) t)) := by
+          c * (hermiteCoeff k G n * ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t)) := by
     apply tsum_congr
     intro n
     simp [c]
@@ -2986,20 +2997,20 @@ theorem circle_representation_hermiteCoeff :
           ∀ t : Circle,
             G (circlePoint r t) =
               circleLeadingFactor k r *
-                (fourier (-(k : ℤ)) t : ℂ) *
+                (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
                   circleSeries k (hermiteCoeff k G) r t := by
   intro k G hG r hr t
   have hseries := congrFun (hermiteCoeff_expansion (k := k) (G := G) hG) (circlePoint r t)
   rw [hseries]
   unfold hermiteSeries circleSeries
   simp_rw [phi_polar (k := k) (r := r) hr t]
-  let c : ℂ := circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ)
+  let c : ℂ := circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ)
   have htsum :
       (∑' n : ℕ,
           hermiteCoeff k G n *
-            (circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) *
-              ((qkn k n r : ℂ) * fourier (n : ℤ) t))) =
-        ∑' n : ℕ, c * (hermiteCoeff k G n * ((qkn k n r : ℂ) * fourier (n : ℤ) t)) := by
+            (circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+              ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t))) =
+        ∑' n : ℕ, c * (hermiteCoeff k G n * ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t)) := by
     apply tsum_congr
     intro n
     simp [c]
@@ -3068,8 +3079,8 @@ private lemma summable_sq_qkn (k : ℕ) {r : ℝ} (hr : 0 < r) :
         ‖Phi k n (circlePoint r t0)‖ ^ 2 = c * |qkn k n r| ^ 2 := by
     intro n
     have hphi := phi_polar (k := k) (n := n) (r := r) hr t0
-    have hfourk : ‖(fourier (-(k : ℤ)) t0 : ℂ)‖ ^ 2 = 1 := by simp [t0]
-    have hfourn : ‖(fourier (n : ℤ) t0 : ℂ)‖ ^ 2 = 1 := by simp [t0]
+    have hfourk : ‖(AddCircle.fourier (-(k : ℤ)) t0 : ℂ)‖ ^ 2 = 1 := by simp [t0]
+    have hfourn : ‖(AddCircle.fourier (n : ℤ) t0 : ℂ)‖ ^ 2 = 1 := by simp [t0]
     rw [hphi, norm_mul, norm_mul, mul_pow, mul_pow, hfourk,
       norm_mul, mul_pow, hfourn,
       Complex.norm_real, Real.norm_eq_abs,
@@ -3090,7 +3101,7 @@ private lemma sum_range_sq_hermiteCoeff_le {k : ℕ} {G : ℂ → ℂ} (hG : G �
     positivity
   · obtain ⟨J', rfl⟩ : ∃ J', J = J' + 1 := ⟨J - 1, by omega⟩
     rw [show ∑ n ∈ Finset.range (J' + 1), ‖hermiteCoeff k G n‖ ^ 2 =
-        ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.1‖ ^ 2 by rw [Finset.sum_range]]
+        ∑ n : Fin (J' + 1), ‖hermiteCoeff k G n.val‖ ^ 2 by rw [Finset.sum_range]]
     rw [← truncate_normSq k J' G]
     exact bessel_truncate_le hG hG.1 J'
 
@@ -3199,17 +3210,18 @@ private theorem norm_toLp_sq (F : C(Circle, ℂ)) :
   · exact MeasureTheory.L2.integrable_inner f f
 
 private theorem summable_circle_continuous (c : ℕ → ℂ) (hc : Summable (fun n => ‖c n‖)) :
-    Summable (fun n : ℕ => c n • fourier (T := T) (n : ℤ)) := by
+    Summable (fun n : ℕ => c n • AddCircle.fourier (T := T) (n : ℤ)) := by
   apply Summable.of_norm
-  simpa only [norm_smul, fourier_norm, mul_one] using hc
+  simpa only [norm_smul, AddCircle.fourier_norm, mul_one] using hc
 
 private theorem circleL2Sq_tendsto_partial_fourier_sums
     (c : ℕ → ℂ) (hc : Summable (fun n => ‖c n‖)) :
     Filter.Tendsto
       (fun J : ℕ => circleL2Sq (fun t : Circle =>
-        ∑ n : Fin (J + 1), c n.1 * fourier (n.1 : ℤ) t))
-      Filter.atTop (nhds (circleL2Sq (fun t : Circle => ∑' n : ℕ, c n * fourier (n : ℤ) t))) := by
-  let F : ℕ → C(Circle, ℂ) := fun n => c n • fourier (n : ℤ)
+        ∑ n : Fin (J + 1), c n.val * AddCircle.fourier (n.val : ℤ) t))
+      Filter.atTop (nhds (circleL2Sq (fun t : Circle => ∑' n : ℕ, c n *
+          AddCircle.fourier (n : ℤ) t))) := by
+  let F : ℕ → C(Circle, ℂ) := fun n => c n • AddCircle.fourier (n : ℤ)
   have hF : Summable F := summable_circle_continuous c hc
   have hpartial : Filter.Tendsto (fun J => ∑ n ∈ Finset.range (J + 1), F n)
       Filter.atTop (nhds (∑' n, F n)) :=
@@ -3219,17 +3231,17 @@ private theorem circleL2Sq_tendsto_partial_fourier_sums
   have hnorm := hLp.norm.pow 2
   simp only [Function.comp_apply, norm_toLp_sq] at hnorm
   have hvalue : (fun t : Circle => (∑' n, F n) t) =
-      (fun t : Circle => ∑' n : ℕ, c n * fourier (n : ℤ) t) := by
+      (fun t : Circle => ∑' n : ℕ, c n * AddCircle.fourier (n : ℤ) t) := by
     funext t
     exact ((ContinuousMap.evalCLM ℂ t).hasSum hF.hasSum).tsum_eq.symm
   rw [show circleL2Sq ((∑' n, F n : C(Circle, ℂ)) : Circle → ℂ) =
-      circleL2Sq (fun t : Circle => ∑' n : ℕ, c n * fourier (n : ℤ) t) from
+      circleL2Sq (fun t : Circle => ∑' n : ℕ, c n * AddCircle.fourier (n : ℤ) t) from
     congrArg circleL2Sq hvalue] at hnorm
   convert hnorm using 1
   ext J
   apply congrArg circleL2Sq
   funext t
-  simp only [F, ContinuousMap.sum_apply, ContinuousMap.smul_apply, smul_eq_mul, Finset.sum_range]
+  simp only [F, sum_apply, smul_apply, smul_eq_mul, Finset.sum_range]
 
 private theorem circleSeries_l2_identity_canonical :
     ∀ {k : ℕ} {G : ℂ → ℂ},
@@ -3247,18 +3259,18 @@ private theorem circleSeries_l2_identity_canonical :
     simpa only [c, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow] using
       summable_circleCoeff_sq (k := k) (G := G) hG hr
   have hCircleTendsto :
-      Filter.Tendsto (fun J : ℕ => ∑ n : Fin (J + 1), ‖c n.1‖ ^ 2)
+      Filter.Tendsto (fun J : ℕ => ∑ n : Fin (J + 1), ‖c n.val‖ ^ 2)
         Filter.atTop
-        (nhds (circleL2Sq (fun t : Circle => ∑' n : ℕ, c n * fourier (n : ℤ) t))) := by
+        (nhds (circleL2Sq (fun t : Circle => ∑' n : ℕ, c n * AddCircle.fourier (n : ℤ) t))) := by
     simpa only [circleL2Sq_finFourierPoly] using
       circleL2Sq_tendsto_partial_fourier_sums c hc_norm
   have hsum :
-      Filter.Tendsto (fun J : ℕ => ∑ n : Fin (J + 1), ‖c n.1‖ ^ 2)
+      Filter.Tendsto (fun J : ℕ => ∑ n : Fin (J + 1), ‖c n.val‖ ^ 2)
         Filter.atTop (nhds (∑' n : ℕ, ‖c n‖ ^ 2)) := by
     simpa only [Function.comp_def, Finset.sum_range] using
       hc_sq.hasSum.tendsto_sum_nat.comp (Filter.tendsto_add_atTop_nat 1)
   change circleL2Sq (fun t : Circle =>
-      ∑' n : ℕ, hermiteCoeff k G n * (qkn k n r : ℂ) * fourier (n : ℤ) t) = _
+      ∑' n : ℕ, hermiteCoeff k G n * (qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t) = _
   simpa only [c, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow] using
     tendsto_nhds_unique hCircleTendsto hsum
 
@@ -3300,16 +3312,18 @@ theorem circleSeries_l2_identity :
     simpa [pow_two, d'] using hmul
   have hpoly_eq :
       ∀ J,
-        finiteCirclePoly k r (fun n : Fin (J + 1) => g n.1) =
-          fun t : Circle => ∑ n : Fin (J + 1), g n.1 * (qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t := by
+        finiteCirclePoly k r (fun n : Fin (J + 1) => g n.val) =
+          fun t : Circle => ∑ n : Fin (J + 1), g n.val * (qkn k n.val r : ℂ) *
+              AddCircle.fourier (n.val : ℤ) t := by
     intro J
-    let aJ : Fin (J + 1) → ℂ := fun n => g n.1
+    let aJ : Fin (J + 1) → ℂ := fun n => g n.val
     ext t
     change
       Finset.sum (Finset.Icc 0 (0 + (J + 1) - 1))
-          (fun n => (if h : n < J + 1 then aJ ⟨n, h⟩ * (qkn k n r : ℂ) else 0) * fourier (n : ℤ)
+          (fun n => (if h : n < J + 1 then aJ ⟨n,
+              h⟩ * (qkn k n r : ℂ) else 0) * AddCircle.fourier (n : ℤ)
               t) =
-        ∑ n : Fin (J + 1), g n.1 * (qkn k n.1 r : ℂ) * fourier (n.1 : ℤ) t
+        ∑ n : Fin (J + 1), g n.val * (qkn k n.val r : ℂ) * AddCircle.fourier (n.val : ℤ) t
     rw [sum_Icc_eq_sum_Fin 0 (J + 1) (Nat.succ_le_succ (Nat.zero_le J))]
     refine Finset.sum_congr rfl ?_
     intro x hx
@@ -3317,12 +3331,12 @@ theorem circleSeries_l2_identity :
     simp [aJ, hx']
   have hCircleTendsto :
       Filter.Tendsto
-        (fun J => circleL2Sq (finiteCirclePoly k r (fun n : Fin (J + 1) => g n.1)))
+        (fun J => circleL2Sq (finiteCirclePoly k r (fun n : Fin (J + 1) => g n.val)))
         Filter.atTop
         (nhds (circleL2Sq (circleSeries k g r))) := by
     change Filter.Tendsto _ Filter.atTop
       (nhds (circleL2Sq (fun t : Circle => ∑' n : ℕ,
-        g n * (qkn k n r : ℂ) * fourier (n : ℤ) t)))
+        g n * (qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t)))
     simpa only [hpoly_eq, c] using
       circleL2Sq_tendsto_partial_fourier_sums c hc_norm
   let d : ℕ → ℝ := fun n => |qkn k n r| ^ 2 * ‖g n‖ ^ 2
@@ -3334,7 +3348,7 @@ theorem circleSeries_l2_identity :
     ring
   have hsum_tendsto :
       Filter.Tendsto
-        (fun J => ∑ n : Fin (J + 1), d n.1)
+        (fun J => ∑ n : Fin (J + 1), d n.val)
         Filter.atTop
         (nhds (∑' n : ℕ, d n)) := by
     have hnat :
@@ -3347,16 +3361,16 @@ theorem circleSeries_l2_identity :
     simpa [d, Finset.sum_range] using hshift
   have hsum_tendsto' :
       Filter.Tendsto
-        (fun J => ∑ n : Fin (J + 1), |qkn k n.1 r| ^ 2 * ‖g n.1‖ ^ 2)
+        (fun J => ∑ n : Fin (J + 1), |qkn k n.val r| ^ 2 * ‖g n.val‖ ^ 2)
         Filter.atTop
         (nhds (∑' n : ℕ, |qkn k n r| ^ 2 * ‖g n‖ ^ 2)) := by simpa [d] using hsum_tendsto
   have hEqSeq :
-      (fun J => circleL2Sq (finiteCirclePoly k r (fun n : Fin (J + 1) => g n.1))) =
-        (fun J => ∑ n : Fin (J + 1), |qkn k n.1 r| ^ 2 * ‖g n.1‖ ^ 2) := by
+      (fun J => circleL2Sq (finiteCirclePoly k r (fun n : Fin (J + 1) => g n.val))) =
+        (fun J => ∑ n : Fin (J + 1), |qkn k n.val r| ^ 2 * ‖g n.val‖ ^ 2) := by
     ext J
     simpa [mul_comm, mul_left_comm, mul_assoc] using
       (finiteCirclePoly_l2_identity (k := k) (D := J + 1) (r := r) (a := fun n : Fin (J + 1) => g
-          n.1))
+          n.val))
   apply tendsto_nhds_unique hCircleTendsto
   rw [hEqSeq]
   simpa [mul_comm, mul_left_comm, mul_assoc] using hsum_tendsto'
@@ -3378,7 +3392,7 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
       G ∈ Hk k →
         ∀ {r : ℝ}, 0 < r →
           ∀ n : ℕ,
-            fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ) =
+            AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ) =
               hermiteCoeff k G n * (qkn k n r : ℂ) := by
   intro k G hG r hr n
   let c : ℕ → ℂ := fun m => hermiteCoeff k G m * (qkn k m r : ℂ)
@@ -3388,43 +3402,51 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
   have hInt :
       ∀ m : ℕ,
         Integrable
-          (fun t : Circle => fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t))
+          (fun t : Circle => AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t))
           AddCircle.haarAddCircle := by
     intro m
     have hcm :
-        Integrable (fun t : Circle => c m * fourier (m : ℤ) t) AddCircle.haarAddCircle := by
-      simpa only [fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
+        Integrable (fun t : Circle => c m *
+            AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle := by
+      simpa only [AddCircle.fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
         ((MeasureTheory.integrable_const (c m)).fourier_smul (T := T) (m : ℤ))
-    simpa only [fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,
+    simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,
       mul_left_comm] using
       (hcm.fourier_smul (T := T) (-(n : ℤ)))
   have hIntNorm :
       Summable
         (fun m : ℕ =>
           ∫ t : Circle,
-            ‖fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)‖ ∂AddCircle.haarAddCircle) := by
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul, Circle.norm_coe,
+            ‖AddCircle.fourier (-(n : ℤ)) t *
+                (c m * AddCircle.fourier (m : ℤ) t)‖ ∂AddCircle.haarAddCircle) := by
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul,
+        Circle.norm_coe,
       mul_one, one_mul, integral_const, probReal_univ, smul_eq_mul]
   have hsCircle :
-      ∀ t : Circle, Summable (fun m : ℕ => c m * fourier (m : ℤ) t) := by
+      ∀ t : Circle, Summable (fun m : ℕ => c m * AddCircle.fourier (m : ℤ) t) := by
     intro t
     refine Summable.of_norm_bounded (g := fun m => ‖c m‖) hc_norm ?_
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul, Circle.norm_coe,
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul,
+        Circle.norm_coe,
       mul_one, one_mul, integral_const, probReal_univ, smul_eq_mul, Std.le_refl, implies_true]
   calc
-    fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ)
+    AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ)
       = ∑' m : ℕ,
           ∫ t : Circle,
-            fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) ∂AddCircle.haarAddCircle := by
+            AddCircle.fourier (-(n : ℤ)) t *
+                (c m * AddCircle.fourier (m : ℤ) t) ∂AddCircle.haarAddCircle := by
             change
-              ∫ t : Circle, fourier (-(n : ℤ)) t * circleSeries k (hermiteCoeff k G) r t
+              ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t * circleSeries k (hermiteCoeff k G) r t
                 ∂AddCircle.haarAddCircle =
                 ∑' m : ℕ,
                   ∫ t : Circle,
-                    fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) ∂AddCircle.haarAddCircle
+                    AddCircle.fourier (-(n : ℤ)) t *
+                        (c m * AddCircle.fourier (m : ℤ) t) ∂AddCircle.haarAddCircle
             have hfun :
-                (fun t : Circle => fourier (-(n : ℤ)) t * circleSeries k (hermiteCoeff k G) r t) =
-                  fun t : Circle => ∑' m : ℕ, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) := by
+                (fun t : Circle => AddCircle.fourier (-(n : ℤ)) t *
+                    circleSeries k (hermiteCoeff k G) r t) =
+                  fun t : Circle => ∑' m : ℕ, AddCircle.fourier (-(n : ℤ)) t *
+                      (c m * AddCircle.fourier (m : ℤ) t) := by
               funext t
               unfold circleSeries
               rw [← tsum_mul_left]
@@ -3433,22 +3455,27 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
           apply tsum_congr
           intro m
           calc
-            ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) ∂AddCircle.haarAddCircle
-              = fourierCoeff (fun t : Circle => c m * fourier (m : ℤ) t) (n : ℤ) := by rfl
-            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by rw [fourierCoeff.const_mul]
+            ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t *
+                (c m * AddCircle.fourier (m : ℤ) t) ∂AddCircle.haarAddCircle
+              = AddCircle.fourierCoeff (fun t : Circle => c m * AddCircle.fourier (m : ℤ) t)
+                  (n : ℤ) := by rfl
+            _ = c m * AddCircle.fourierCoeff (AddCircle.fourier (m : ℤ)) (n : ℤ) := by
+                rw [AddCircle.fourierCoeff_const_mul]
             _ = if m = n then c m else 0 := by
                   by_cases hm : m = n
                   · subst m
                     have hfour :
-                        fourierCoeff (T := T) (fourier (n : ℤ)) (n : ℤ) = 1 := by
+                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (n : ℤ)) (n : ℤ) =
+                            1 := by
                       simpa only [Pi.single_eq_same, Pi.single_apply] using
-                        congrFun (fourierCoeff_fourier (T := T) (n : ℤ)) (n : ℤ)
+                        congrFun (AddCircle.fourierCoeff_fourier (T := T) (n : ℤ)) (n : ℤ)
                     simp [hfour]
                   · have hfour :
-                        fourierCoeff (T := T) (fourier (m : ℤ)) (n : ℤ) = 0 := by
+                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (m : ℤ)) (n : ℤ) =
+                            0 := by
                       simpa only [ne_eq, Nat.cast_inj, hm, not_false_eq_true, Pi.single_eq_of_ne',
                         Pi.single_apply] using
-                        congrFun (fourierCoeff_fourier (T := T) (m : ℤ)) (n : ℤ)
+                        congrFun (AddCircle.fourierCoeff_fourier (T := T) (m : ℤ)) (n : ℤ)
                     simp [hm, hfour]
     _ = c n := by simp
     _ = hermiteCoeff k G n * (qkn k n r : ℂ) := by simp [c]
@@ -3687,7 +3714,7 @@ theorem truncate_locally_uniform :
     simpa only [gt_iff_lt, norm_eq_abs, abs_of_nonneg hnonneg, Real.norm_eq_abs] using hJtail
   have htrunc :
       truncate k J G z = ∑ n ∈ Finset.range (J + 1), a n := by
-    change ∑ n : Fin (J + 1), hermiteCoeff k G n.1 * Phi k n.1 z = _
+    change ∑ n : Fin (J + 1), hermiteCoeff k G n.val * Phi k n.val z = _
     rw [Finset.sum_range]
   have htsum : (∑' n : ℕ, a n) = G z := by simpa only [hermiteCoeff, a] using (hG.2 z).tsum_eq
   have hsplit :
@@ -3758,7 +3785,7 @@ theorem truncCirclePoly_tendsto_circleSeries :
       truncCirclePoly k r J G - circleSeries k (hermiteCoeff k G) r =
         fun t : Circle => -circleSeries k (hermiteCoeff k HJ) r t := by
     ext t
-    let c : ℂ := circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ)
+    let c : ℂ := circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ)
     have hc_ne : c ≠ 0 := by
       dsimp [c, circleLeadingFactor]
       apply mul_ne_zero
@@ -3933,7 +3960,7 @@ private theorem circleSeries_fourierCoeff_of_summable :
       Summable (fun n => ‖h n‖ ^ 2) →
         ∀ {r : ℝ}, 0 < r →
           ∀ n : ℕ,
-            fourierCoeff (circleSeries k h r) (n : ℤ) = h n * (qkn k n r : ℂ) := by
+            AddCircle.fourierCoeff (circleSeries k h r) (n : ℤ) = h n * (qkn k n r : ℂ) := by
   intro k h hh r hr n
   let c : ℕ → ℂ := fun m => h m * (qkn k m r : ℂ)
   have hc_norm : Summable (fun m => ‖c m‖) := by
@@ -3942,41 +3969,46 @@ private theorem circleSeries_fourierCoeff_of_summable :
   have hInt :
       ∀ m : ℕ,
         Integrable
-          (fun t : Circle => fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t))
+          (fun t : Circle => AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t))
           AddCircle.haarAddCircle := by
     intro m
     have hcm :
-        Integrable (fun t : Circle => c m * fourier (m : ℤ) t) AddCircle.haarAddCircle := by
-      simpa only [fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
+        Integrable (fun t : Circle => c m *
+            AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle := by
+      simpa only [AddCircle.fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
         ((MeasureTheory.integrable_const (c m)).fourier_smul (T := T) (m : ℤ))
-    simpa only [fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,
+    simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,
       mul_left_comm] using
       (hcm.fourier_smul (T := T) (-(n : ℤ)))
   have hIntNorm :
       Summable
         (fun m : ℕ =>
-          ∫ t : Circle, ‖fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)‖
+          ∫ t : Circle, ‖AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t)‖
             ∂AddCircle.haarAddCircle) := by
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul, Circle.norm_coe,
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul,
+        Circle.norm_coe,
       mul_one, one_mul, integral_const, probReal_univ, smul_eq_mul]
-  have hsCircle : ∀ t : Circle, Summable (fun m : ℕ => c m * fourier (m : ℤ) t) := by
+  have hsCircle : ∀ t : Circle, Summable (fun m : ℕ => c m * AddCircle.fourier (m : ℤ) t) := by
     intro t
     refine Summable.of_norm_bounded (g := fun m => ‖c m‖) hc_norm ?_
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul, Circle.norm_coe,
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Complex.norm_mul,
+        Circle.norm_coe,
       mul_one, one_mul, integral_const, probReal_univ, smul_eq_mul, Std.le_refl, implies_true]
   calc
-    fourierCoeff (circleSeries k h r) (n : ℤ)
+    AddCircle.fourierCoeff (circleSeries k h r) (n : ℤ)
       = ∑' m : ℕ,
-          ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)
+          ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t)
             ∂AddCircle.haarAddCircle := by
             change
-              ∫ t : Circle, fourier (-(n : ℤ)) t * circleSeries k h r t ∂AddCircle.haarAddCircle =
+              ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t *
+                  circleSeries k h r t ∂AddCircle.haarAddCircle =
                 ∑' m : ℕ,
-                  ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)
+                  ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t)
                     ∂AddCircle.haarAddCircle
             have hfun :
-                (fun t : Circle => fourier (-(n : ℤ)) t * circleSeries k h r t) =
-                  fun t : Circle => ∑' m : ℕ, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) := by
+                (fun t : Circle => AddCircle.fourier (-(n : ℤ)) t * circleSeries k h r t) =
+                  fun t : Circle => ∑' m : ℕ, AddCircle.fourier (-(n : ℤ)) t *
+                      (c m * AddCircle.fourier (m : ℤ) t) := by
               funext t
               unfold circleSeries
               rw [← tsum_mul_left]
@@ -3985,21 +4017,25 @@ private theorem circleSeries_fourierCoeff_of_summable :
           apply tsum_congr
           intro m
           calc
-            ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)
+            ∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t * (c m * AddCircle.fourier (m : ℤ) t)
                 ∂AddCircle.haarAddCircle
-              = fourierCoeff (fun t : Circle => c m * fourier (m : ℤ) t) (n : ℤ) := by rfl
-            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by rw [fourierCoeff.const_mul]
+              = AddCircle.fourierCoeff (fun t : Circle => c m * AddCircle.fourier (m : ℤ) t)
+                  (n : ℤ) := by rfl
+            _ = c m * AddCircle.fourierCoeff (AddCircle.fourier (m : ℤ)) (n : ℤ) := by
+                rw [AddCircle.fourierCoeff_const_mul]
             _ = if m = n then c m else 0 := by
                   by_cases hm : m = n
                   · subst m
-                    have hfour : fourierCoeff (T := T) (fourier (n : ℤ)) (n : ℤ) = 1 := by
+                    have hfour : AddCircle.fourierCoeff (T := T) (AddCircle.fourier (n : ℤ))
+                        (n : ℤ) = 1 := by
                       simpa only [Pi.single_eq_same, Pi.single_apply] using
-                        congrFun (fourierCoeff_fourier (T := T) (n : ℤ)) (n : ℤ)
+                        congrFun (AddCircle.fourierCoeff_fourier (T := T) (n : ℤ)) (n : ℤ)
                     simp [hfour]
-                  · have hfour : fourierCoeff (T := T) (fourier (m : ℤ)) (n : ℤ) = 0 := by
+                  · have hfour : AddCircle.fourierCoeff (T := T) (AddCircle.fourier (m : ℤ))
+                        (n : ℤ) = 0 := by
                       simpa only [ne_eq, Nat.cast_inj, hm, not_false_eq_true, Pi.single_eq_of_ne',
                         Pi.single_apply] using
-                        congrFun (fourierCoeff_fourier (T := T) (m : ℤ)) (n : ℤ)
+                        congrFun (AddCircle.fourierCoeff_fourier (T := T) (m : ℤ)) (n : ℤ)
                     simp [hm, hfour]
     _ = c n := by simp
     _ = h n * (qkn k n r : ℂ) := by simp [c]
@@ -4012,31 +4048,33 @@ private theorem hermiteSeries_circle_representation_of_summable :
         ∀ r : ℝ, 0 < r →
           ∀ t : Circle,
             hermiteSeries k h (circlePoint r t) =
-              circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * circleSeries k h r t := by
+              circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+                  circleSeries k h r t := by
   intro k h hh r hr t
   have hsCircle :
-      Summable (fun n : ℕ => h n * (qkn k n r : ℂ) * fourier (n : ℤ) t) := by
+      Summable (fun n : ℕ => h n * (qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t) := by
     have hqkn := summable_sq_qkn k hr
     refine Summable.of_norm_bounded
       (g := fun n => (‖h n‖ ^ 2 + |qkn k n r| ^ 2) / 2)
       (((hh.add hqkn).div_const 2)) ?_
     intro n
     have hmul :
-        ‖h n * (qkn k n r : ℂ) * fourier (n : ℤ) t‖ ≤ ‖h n‖ * |qkn k n r| := by
-      simp_all only [sq_abs, fourier_apply, natCast_zsmul, Complex.norm_mul, norm_real, norm_eq_abs,
+        ‖h n * (qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t‖ ≤ ‖h n‖ * |qkn k n r| := by
+      simp_all only [sq_abs, AddCircle.fourier_apply, natCast_zsmul, Complex.norm_mul, norm_real,
+          norm_eq_abs,
         Circle.norm_coe, mul_one, Std.le_refl]
     have hAMGM : ‖h n‖ * |qkn k n r| ≤ (‖h n‖ ^ 2 + |qkn k n r| ^ 2) / 2 := by
       linarith only [sq_nonneg (‖h n‖ - |qkn k n r|)]
     exact hmul.trans hAMGM
   unfold hermiteSeries circleSeries
   simp_rw [phi_polar (k := k) (r := r) hr t]
-  let c : ℂ := circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ)
+  let c : ℂ := circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ)
   have htsum :
       (∑' n : ℕ,
           h n *
-            (circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) *
-              ((qkn k n r : ℂ) * fourier (n : ℤ) t))) =
-        ∑' n : ℕ, c * (h n * ((qkn k n r : ℂ) * fourier (n : ℤ) t)) := by
+            (circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+              ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t))) =
+        ∑' n : ℕ, c * (h n * ((qkn k n r : ℂ) * AddCircle.fourier (n : ℤ) t)) := by
     apply tsum_congr
     intro n
     simp [c]
@@ -4049,7 +4087,7 @@ private theorem hermiteSeries_circle_representation_of_summable :
 
 /-- The circle leading factor is nonzero on every positive circle. -/
 private lemma circleLeadingFactor_fourier_ne_zero {k : ℕ} {r : ℝ} (hr : 0 < r) (t : Circle) :
-    circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) ≠ 0 := by
+    circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) ≠ 0 := by
   dsimp [circleLeadingFactor]
   apply mul_ne_zero
   · exact Complex.ofReal_ne_zero.mpr <|
@@ -4070,8 +4108,9 @@ private theorem hermiteSeries_unique_of_summable :
   have hr : 0 < r := lt_of_lt_of_le zero_lt_one hR0
   have hcircle : circleSeries k a r = circleSeries k b r := by
     ext t
-    let c : ℂ := circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ)
-    have hc_ne : c ≠ 0 := by simpa only [fourier_apply, neg_smul, natCast_zsmul, ne_eq, mul_eq_zero,
+    let c : ℂ := circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ)
+    have hc_ne : c ≠ 0 := by simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, ne_eq,
+        mul_eq_zero,
                                Circle.coe_ne_zero, or_false, c] using
                                  circleLeadingFactor_fourier_ne_zero (k := k) hr t
     have ha_repr := hermiteSeries_circle_representation_of_summable (k := k) (h := a) ha r hr t
@@ -4080,13 +4119,13 @@ private theorem hermiteSeries_unique_of_summable :
     have hmain : c * circleSeries k a r t = c * circleSeries k b r t := by
       calc
         c * circleSeries k a r t = hermiteSeries k a (circlePoint r t) := by
-          simpa only [fourier_apply, neg_smul, natCast_zsmul, c] using ha_repr.symm
+          simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, c] using ha_repr.symm
         _ = hermiteSeries k b (circlePoint r t) := by simpa using hz
-        _ = c * circleSeries k b r t := by simpa only [fourier_apply, neg_smul,
+        _ = c * circleSeries k b r t := by simpa only [AddCircle.fourier_apply, neg_smul,
                                              natCast_zsmul, c] using
           hb_repr
     exact mul_left_cancel₀ hc_ne hmain
-  have hfour := congrArg (fun f : Circle → ℂ => fourierCoeff f (n : ℤ)) hcircle
+  have hfour := congrArg (fun f : Circle → ℂ => AddCircle.fourierCoeff f (n : ℤ)) hcircle
   have ha_coeff := circleSeries_fourierCoeff_of_summable (k := k) (h := a) ha hr n
   have hb_coeff := circleSeries_fourierCoeff_of_summable (k := k) (h := b) hb hr n
   have hq_ne_real : qkn k n r ≠ 0 := hnonzero r le_rfl
@@ -4136,7 +4175,7 @@ private lemma summable_hermite_eval_mul
     have hFz : finiteHermiteSum k a z = (S : ℂ) := by
       unfold finiteHermiteSum a
       calc
-        ∑ n : Fin (J + 1), starRingEnd ℂ (Phi k n z) * Phi k n.1 z
+        ∑ n : Fin (J + 1), starRingEnd ℂ (Phi k n z) * Phi k n.val z
             = ∑ n : Fin (J + 1), ((‖Phi k n z‖ ^ 2 : ℝ) : ℂ) := by
                 refine Finset.sum_congr rfl ?_
                 intro n hn
@@ -4186,7 +4225,7 @@ private lemma finiteHermiteSum_tendsto_hermiteSeries
     (k : ℕ) (h : ℕ → ℂ) (hbdd : ∀ n, ‖h n‖ ≤ 1)
     (hl2 : Summable (fun n => ‖h n‖ ^ 2)) (z : ℂ) :
     Filter.Tendsto
-      (fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1) z)
+      (fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val) z)
       Filter.atTop
       (𝓝 (hermiteSeries k h z)) := by
   have hsumm := summable_hermite_eval_mul k h hbdd hl2 z
@@ -4199,12 +4238,12 @@ private lemma finiteHermiteSum_tendsto_hermiteSeries
   have hconv'' := hconv'
   have hmain :
       Filter.Tendsto
-        (fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1) z)
+        (fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val) z)
         Filter.atTop
         (𝓝 (hermiteSeries k h z)) := by
     convert hconv'' using 1
     ext J
-    change ∑ n : Fin (J + 1), h n.1 * Phi k n.1 z =
+    change ∑ n : Fin (J + 1), h n.val * Phi k n.val z =
       ∑ n ∈ Finset.range (J + 1), h n * Phi k n z
     exact
       (Fin.sum_univ_eq_sum_range
@@ -4218,7 +4257,7 @@ private theorem hermiteSeries_aestronglyMeasurable
     (hl2 : Summable (fun n => ‖h n‖ ^ 2)) :
     AEStronglyMeasurable (hermiteSeries k h) volume := by
   apply aestronglyMeasurable_of_tendsto_ae (u := Filter.atTop)
-    (f := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1))
+    (f := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val))
   · exact fun J => (continuous_finiteHermiteSum k _).aestronglyMeasurable
   · exact Filter.Eventually.of_forall
       (finiteHermiteSum_tendsto_hermiteSeries k h hbdd hl2)
@@ -4231,10 +4270,10 @@ private lemma hermiteSeries_integrable_sq {k : ℕ} (h : ℕ → ℂ)
     (hG_aesm : AEStronglyMeasurable (hermiteSeries k h) volume) :
     Integrable (fun z : ℂ => ‖hermiteSeries k h z‖ ^ 2 * rexp (-‖z‖ ^ 2)) := by
   set G : ℂ → ℂ := hermiteSeries k h with hGdef
-  set F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1) with hFdef
+  set F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val) with hFdef
   let t : ℕ → ℝ := fun n => ‖h n‖ ^ 2
   have hFint : ∀ J, Integrable (fun z : ℂ => ‖F J z‖ ^ 2 * rexp (-‖z‖ ^ 2)) :=
-    fun J => (finiteHermiteSum_mem_Hk k (a := fun n : Fin (J + 1) => h n.1)).1
+    fun J => (finiteHermiteSum_mem_Hk k (a := fun n : Fin (J + 1) => h n.val)).1
   have hF_tendsto :
       Filter.Tendsto (fun J => weightedNormSq (F J))
         Filter.atTop (nhds (∑' n : ℕ, t n)) := by
@@ -4250,11 +4289,11 @@ private lemma hermiteSeries_integrable_sq {k : ℕ} (h : ℕ → ℂ)
         (fun J => weightedNormSq (F J)) =
           (fun J => ∑ n ∈ Finset.range (J + 1), t n) := by
       funext J
-      change weightedNormSq (finiteHermiteSum k (fun n : Fin (J + 1) => h n.1)) =
+      change weightedNormSq (finiteHermiteSum k (fun n : Fin (J + 1) => h n.val)) =
         ∑ n ∈ Finset.range (J + 1), ‖h n‖ ^ 2
       rw [show ∑ n ∈ Finset.range (J + 1), ‖h n‖ ^ 2 =
-          ∑ n : Fin (J + 1), ‖h n.1‖ ^ 2 from by rw [Finset.sum_range]]
-      exact finiteHermiteSum_normSq (k := k) (a := fun n : Fin (J + 1) => h n.1)
+          ∑ n : Fin (J + 1), ‖h n.val‖ ^ 2 from by rw [Finset.sum_range]]
+      exact finiteHermiteSum_normSq (k := k) (a := fun n : Fin (J + 1) => h n.val)
     simp_all
   have hNonnegG : ∀ᵐ z : ℂ ∂volume, 0 ≤ ‖G z‖ ^ 2 * rexp (-‖z‖ ^ 2) :=
     Filter.Eventually.of_forall (fun z => by positivity)
@@ -4283,30 +4322,30 @@ private lemma hermiteSeries_truncation_lintegral_bound {k : ℕ} (h : ℕ → �
     (hh : Summable (fun n => ‖h n‖ ^ 2)) (J : ℕ) :
     ∀ N : ℕ,
       ∫⁻ z : ℂ, ENNReal.ofReal
-          (‖finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.1) z -
-            finiteHermiteSum k (fun m : Fin (J + 1) => h m.1) z‖ ^ 2 * rexp (-‖z‖ ^ 2)) ≤
+          (‖finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.val) z -
+            finiteHermiteSum k (fun m : Fin (J + 1) => h m.val) z‖ ^ 2 * rexp (-‖z‖ ^ 2)) ≤
         ENNReal.ofReal
           (Real.pi * ∑' m : ℕ, (if m < J + 1 then 0 else ‖h m‖ ^ 2)) := by
   let GN : ℕ → ℂ → ℂ := fun N =>
-    finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.1)
-  let SJ : ℂ → ℂ := finiteHermiteSum k (fun m : Fin (J + 1) => h m.1)
+    finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.val)
+  let SJ : ℂ → ℂ := finiteHermiteSum k (fun m : Fin (J + 1) => h m.val)
   let s : ℕ → ℝ := fun m => if m < J + 1 then 0 else ‖h m‖ ^ 2
   change ∀ N : ℕ,
       ∫⁻ z : ℂ, ENNReal.ofReal (‖GN N z - SJ z‖ ^ 2 * rexp (-‖z‖ ^ 2)) ≤
         ENNReal.ofReal (Real.pi * ∑' m : ℕ, s m)
   intro N
   have hGN_mem : GN N ∈ Hk k := finiteHermiteSum_mem_Hk k (a := fun m : Fin ((N + (J + 1)) +
-      1) => h m.1)
+      1) => h m.val)
   have hSJ' :
       truncate k J (GN N) = SJ := by
     ext z
-    change ∑ m : Fin (J + 1), hermiteCoeff k (GN N) m.1 * Phi k m.1 z =
-      ∑ m : Fin (J + 1), h m.1 * Phi k m.1 z
+    change ∑ m : Fin (J + 1), hermiteCoeff k (GN N) m.val * Phi k m.val z =
+      ∑ m : Fin (J + 1), h m.val * Phi k m.val z
     refine Finset.sum_congr rfl ?_
     intro m hm
     have hm' : (m : ℕ) < (N + (J + 1)) + 1 := by omega
     rw [hermiteCoeff_finiteHermiteSum
-      (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) => h q.1) m.1, dite_eq_left hm']
+      (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) => h q.val) m.val, dite_eq_left hm']
   have hDiff_mem : (fun z : ℂ => GN N z - SJ z) ∈ Hk k := by
     simpa [hSJ'] using sub_truncate_mem_Hk hGN_mem J
   have hParseval :
@@ -4327,12 +4366,12 @@ private lemma hermiteSeries_truncation_lintegral_bound {k : ℕ} (h : ℕ → �
       simp [s, hm']
     · by_cases hlt : m < (N + (J + 1)) + 1
       · rw [hermiteCoeff_finiteHermiteSum (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) =>
-          h q.1) m,
+          h q.val) m,
           dite_eq_left hlt]
         have hm' : ¬ m ≤ J := by omega
         simp [s, hm']
       · rw [hermiteCoeff_finiteHermiteSum (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) =>
-          h q.1) m,
+          h q.val) m,
           dite_eq_right hlt]
         have hm' : ¬ m ≤ J := by omega
         simp [s, hm']
@@ -4371,17 +4410,17 @@ recovery argument: `‖G − S_J‖²_w ≤ ∑_{m≥J+1} ‖hₘ‖²`.  Extrac
 private lemma hermiteSeries_truncation_tail_bound {k : ℕ} (h : ℕ → ℂ)
     (hbdd : ∀ n, ‖h n‖ ≤ 1) (hh : Summable (fun n => ‖h n‖ ^ 2)) (J : ℕ)
     (hDiff_int : Integrable (fun z : ℂ =>
-      ‖hermiteSeries k h z - finiteHermiteSum k (fun m : Fin (J + 1) => h m.1) z‖ ^ 2 *
+      ‖hermiteSeries k h z - finiteHermiteSum k (fun m : Fin (J + 1) => h m.val) z‖ ^ 2 *
         rexp (-‖z‖ ^ 2))) :
     weightedNormSq
         (fun z : ℂ => hermiteSeries k h z -
-          finiteHermiteSum k (fun m : Fin (J + 1) => h m.1) z) ≤
+          finiteHermiteSum k (fun m : Fin (J + 1) => h m.val) z) ≤
       ∑' m : ℕ, ‖h (m + (J + 1))‖ ^ 2 := by
   set G : ℂ → ℂ := hermiteSeries k h with hGdef
-  set SJ : ℂ → ℂ := finiteHermiteSum k (fun m : Fin (J + 1) => h m.1) with hSJdef
+  set SJ : ℂ → ℂ := finiteHermiteSum k (fun m : Fin (J + 1) => h m.val) with hSJdef
   let s : ℕ → ℝ := fun m => if m < J + 1 then 0 else ‖h m‖ ^ 2
   let GN : ℕ → ℂ → ℂ := fun N =>
-    finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.1)
+    finiteHermiteSum k (fun m : Fin ((N + (J + 1)) + 1) => h m.val)
   have hPoint :
       ∀ z : ℂ,
         Filter.Tendsto
@@ -4399,16 +4438,16 @@ private lemma hermiteSeries_truncation_tail_bound {k : ℕ} (h : ℕ → ℂ)
       ∀ N : ℕ, Integrable (fun z : ℂ => ‖GN N z - SJ z‖ ^ 2 * rexp (-‖z‖ ^ 2)) := by
     intro N
     have hGN_mem : GN N ∈ Hk k := finiteHermiteSum_mem_Hk k (a := fun m : Fin ((N + (J + 1))
-        + 1) => h m.1)
+        + 1) => h m.val)
     have hSJ' : truncate k J (GN N) = SJ := by
       ext z
-      change ∑ m : Fin (J + 1), hermiteCoeff k (GN N) m.1 * Phi k m.1 z =
-        ∑ m : Fin (J + 1), h m.1 * Phi k m.1 z
+      change ∑ m : Fin (J + 1), hermiteCoeff k (GN N) m.val * Phi k m.val z =
+        ∑ m : Fin (J + 1), h m.val * Phi k m.val z
       refine Finset.sum_congr rfl ?_
       intro m hm
       have hm' : (m : ℕ) < (N + (J + 1)) + 1 := by omega
       rw [hermiteCoeff_finiteHermiteSum
-        (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) => h q.1) m.1, dite_eq_left hm']
+        (k := k) (a := fun q : Fin ((N + (J + 1)) + 1) => h q.val) m.val, dite_eq_left hm']
     simpa [hSJ'] using (sub_truncate_mem_Hk hGN_mem J).1
   have hFatou :
       ∫⁻ z : ℂ, ENNReal.ofReal (‖G z - SJ z‖ ^ 2 * rexp (-‖z‖ ^ 2)) ≤
@@ -4493,7 +4532,7 @@ private lemma hermiteSeries_weightedInner_eq {k : ℕ} (h : ℕ → ℂ)
     (hIntG : Integrable (fun z : ℂ => ‖hermiteSeries k h z‖ ^ 2 * rexp (-‖z‖ ^ 2))) :
     ∀ n : ℕ, weightedInner (hermiteSeries k h) (Phi k n) = h n := by
   set G : ℂ → ℂ := hermiteSeries k h with hGdef
-  let F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1)
+  let F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val)
   intro n
   have hPhi_normSq : weightedNormSq (Phi k n) = 1 := by
     rw [weightedNormSq_eq_re_weightedInner, phi_orthonormal]
@@ -4523,7 +4562,7 @@ private lemma hermiteSeries_weightedInner_eq {k : ℕ} (h : ℕ → ℂ)
     have hnonneg : 0 ≤ ∑' m : ℕ, ‖h (m + J + 1)‖ ^ 2 := by exact tsum_nonneg fun m => sq_nonneg _
     simpa only [gt_iff_lt, Real.norm_eq_abs, abs_of_nonneg hnonneg] using (abs_lt.mp hJtail).2
   let SJ : ℂ → ℂ := F J
-  have hSJ_mem : SJ ∈ Hk k := finiteHermiteSum_mem_Hk k (a := fun m : Fin (J + 1) => h m.1)
+  have hSJ_mem : SJ ∈ Hk k := finiteHermiteSum_mem_Hk k (a := fun m : Fin (J + 1) => h m.val)
   have hSJ_int : Integrable (fun z : ℂ => ‖SJ z‖ ^ 2 * rexp (-‖z‖ ^ 2)) := hSJ_mem.1
   have hSJ_aesm : AEStronglyMeasurable SJ volume :=
     (continuous_finiteHermiteSum k _).aestronglyMeasurable
@@ -4546,7 +4585,7 @@ private lemma hermiteSeries_weightedInner_eq {k : ℕ} (h : ℕ → ℂ)
       Integrable
         (fun z : ℂ => SJ z * (starRingEnd ℂ) (Phi k n z) * (Real.exp (-‖z‖ ^ 2) : ℂ)) := by
     simpa only [mul_comm, ofReal_exp, ofReal_neg, ofReal_pow, SJ, F, mul_assoc, mul_left_comm] using
-      integrable_finiteHermiteSum_weightedCross (k := k) (a := fun m : Fin (J + 1) => h m.1) (n
+      integrable_finiteHermiteSum_weightedCross (k := k) (a := fun m : Fin (J + 1) => h m.val) (n
           := n)
   have hDiff_cross :
       Integrable
@@ -4616,7 +4655,7 @@ theorem hermiteSeries_mem_Hk :
       hermiteSeries k h ∈ Hk k := by
   intro k h hbdd hh
   let G : ℂ → ℂ := hermiteSeries k h
-  let F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.1)
+  let F : ℕ → ℂ → ℂ := fun J => finiteHermiteSum k (fun n : Fin (J + 1) => h n.val)
   have hG_aesm : AEStronglyMeasurable G volume :=
     hermiteSeries_aestronglyMeasurable k h hbdd hh
   have hIntG :

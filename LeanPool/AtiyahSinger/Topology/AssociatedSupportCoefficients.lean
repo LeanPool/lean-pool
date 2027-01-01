@@ -491,11 +491,11 @@ theorem associatedSupportKZero_smul (hP : IsPrincipalBundle G projection)
       P₀.comp (μ (finiteRepresentationClass ρ)) =
         (ν (R (finiteRepresentationClass ρ))).comp P₀ := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen ρ
   have h : P₀.comp (μ.flip a) = (ν.flip (P₀ a)).comp R.toAddMonoidHom := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     exact DFunLike.congr_fun (hρ ρ) a
   exact DFunLike.congr_fun h r

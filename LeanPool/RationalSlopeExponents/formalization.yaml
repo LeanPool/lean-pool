@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sum-difference exponents and rational complexity
+  description: For finite rational slope sets containing zero, one and infinity, the least exponent
+    bounding the size of a rational output projection in terms of the largest input projection is
+    also the least entropy exponent. For k additional slopes and least positive rational complexity
+    D of the output, its deficit from two is bounded above and below by explicit positive constants
+    depending on k times 1/D. The development also proves quantitative extremal estimates for power-sum
+    outputs and shows why the lower constant cannot be uniform in k.
+  authors:
+  - Eric Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B30
+  - 28A78
+  - 94A17
+sources:
+- title: A proof of Tao's conjecture on sum-difference exponents and rational complexity
+  relationship: formalizes
+  id: https://github.com/ericlisg/sum-difference-exponents-lean/blob/6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d/sum-difference-exponents-paper.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Eric Li
+- title: Sum-difference exponents for boundedly many slopes, and rational complexity
+  authors:
+  - Terence Tao
+  id: https://arxiv.org/abs/2511.15135v1
+  relationship: background
+  note: Definition 1.1 and the conjecture after (1.7) in Theorem 1.3 discussion. The later conjecture
+    about the leading constant for three slopes is separate.
+related_formalizations:
+- name: ericlisg/sum-difference-exponents-lean
+  id: https://github.com/ericlisg/sum-difference-exponents-lean/tree/6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d
+  relationship: adapts
+  note: 'Source revision recorded on import: 6e49e976ed5a6e70f8c7c5b726cc3ec2c50dbd8d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Slopes.Projections.projection_theorem
+  - declaration: Slopes.Projections.unrestricted_range
+  - declaration: Slopes.Projections.extremal_bounds
+  - declaration: Slopes.Projections.no_uniform_constant
+  - declaration: Slopes.Projections.relative_example
+automation:
+  methods:
+  - method: agent
+    models:
+    - ChatGPT
+    - Claude
+  notes: The source manuscript acknowledgements explicitly credit models orchestrated by Eric Li with
+    finding and formalizing the proof.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

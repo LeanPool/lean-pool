@@ -37,32 +37,33 @@ variable {α : Type u} {β : Type v} {S : Type w} [TopologicalSpace S] [T2Space 
 variable {A C : Graph α β} {Y : GraphDrawing A S} {ν : α → S}
 
 omit [T2Space S] in
-theorem inj_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) : InjOn ν V(A) := by
+theorem inj_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) : InjOn ν V(A) := by
   intro a ha b hb hab
-  have h : (Y.iso.vertexEquiv ⟨a, ha⟩).1 = (Y.iso.vertexEquiv ⟨b, hb⟩).1 :=
+  have h : (Y.iso.vertexEquiv ⟨a, ha⟩).val = (Y.iso.vertexEquiv ⟨b, hb⟩).val :=
     (hν ⟨a, ha⟩).trans (hab.trans (hν ⟨b, hb⟩).symm)
   exact congrArg Subtype.val (Y.iso.vertexEquiv.injective (Subtype.ext h))
 
 omit [T2Space S] in
-theorem mem_V_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) {v : α}
+theorem mem_V_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) {v : α}
     (hv : v ∈ V(A)) : ν v ∈ Y.drawing.V := by
   rw [← hν ⟨v, hv⟩]
-  exact (Y.iso.vertexEquiv ⟨v, hv⟩).2
+  exact (Y.iso.vertexEquiv ⟨v, hv⟩).property
 
 omit [T2Space S] in
 theorem edge_mem_of_drawing {e : β} (he : e ∈ E(A)) : graphDrawingEdgeSet Y e ∈ Y.drawing.E := by
   rw [graphDrawingEdgeSet_eq Y he]
-  exact (Y.iso.edgeEquiv ⟨e, he⟩).2
+  exact (Y.iso.edgeEquiv ⟨e, he⟩).property
 
 omit [T2Space S] in
-theorem ends_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) {e : β} {a b : α}
+theorem ends_of_drawing (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) {e : β} {a b : α}
     (hl : A.IsLink e a b) : closure (graphDrawingEdgeSet Y e) ∩ Y.drawing.V = {ν a, ν b} := by
   have h := (Y.iso.isLink_iff ⟨e, hl.edge_mem⟩ ⟨a, hl.left_mem⟩ ⟨b, hl.right_mem⟩).mp hl
   rw [graphDrawingEdgeSet_eq Y hl.edge_mem, ← hν ⟨a, hl.left_mem⟩, ← hν ⟨b, hl.right_mem⟩]
   exact h.2.2.2
 
 omit [T2Space S] in
-theorem mem_subgraphU_iff (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) (hC : C ≤ A) {v : α}
+theorem mem_subgraphU_iff (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) (hC : C ≤
+    A) {v : α}
     (hv : v ∈ V(A)) : ν v ∈ graphDrawingSubgraphU Y C ↔ v ∈ V(C) := by
   have hinj := inj_of_drawing hν
   constructor
@@ -100,7 +101,7 @@ theorem edge_sides (hS : IsClosedSurface S)
     · obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp h
       have hwA := hC.vertexSet_mono hw
       rw [graphDrawingVertexSet_eq_singleton Y hwA] at hxw
-      exact hxV (hxw ▸ (Y.iso.vertexEquiv ⟨w, hwA⟩).2)
+      exact hxV (hxw ▸ (Y.iso.vertexEquiv ⟨w, hwA⟩).property)
     · obtain ⟨g, hg, hxg⟩ := mem_iUnion₂.mp h
       have hgA := hC.edgeSet_mono hg
       have hgm := edge_mem_of_drawing (Y := Y) hgA
@@ -122,7 +123,7 @@ theorem edge_sides (hS : IsClosedSurface S)
   · exact Or.inr (disjoint_left.mpr fun x h₁ h₂ => h h₁ h₂)
 
 /-- See the module docstring. -/
-theorem exists_cut (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) (hS : IsClosedSurface S)
+theorem exists_cut (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) (hS : IsClosedSurface S)
     {E' : Set S} (hE : IsClosedDisc E') (hC : C ≤ A) (hbd : discBd E' = graphDrawingSubgraphU Y C)
     {T : Set β} (hT : T ⊆ E(C)) :
     ∃ I O : Graph α β, I ≤ A ∧ O ≤ A ∧ V(I) = {v ∈ V(A) | ν v ∈ E'} ∧
@@ -219,7 +220,8 @@ theorem exists_cut (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) (hS : 
 outside `E'` is `Nout`, and the one inside is `Nin`. -/
 theorem exists_cut_society (hS : IsClosedSurface S) {S_top S₂ : Society α β}
     {N : Neighborhood α β} (hcomp : S_top.IsComposition S₂ N) (Y : GraphDrawing N.G S) {ν : α → S}
-    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).1 = ν v.1) {D D₂ E' : Set S} (_hD : IsClosedDisc D)
+    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val) {D D₂ E' : Set S}
+        (_hD : IsClosedDisc D)
     (hE : IsClosedDisc E') (hD₂E : D₂ ⊆ E') (hED : E' ⊆ D)
     (hbarD : ∀ v ∈ N.Ω.bar, ν v ∈ discBd D) (hbarD₂ : ∀ v ∈ N.Ω₀.bar, ν v ∈ D₂)
     {C : Graph α β} (hC : C ≤ N.G) (hbd : discBd E' = graphDrawingSubgraphU Y C) {T : Set β}
@@ -234,8 +236,8 @@ theorem exists_cut_society (hS : IsClosedSurface S) {S_top S₂ : Society α β}
       (∀ e ∈ E(Nout.G), e ∈ T ∨ ¬ graphDrawingEdgeSet Y e ⊆ E') ∧
       V(Sm.G) = V(S₂.G) ∪ V(Nin.G) ∧ E(Sm.G) = E(S₂.G) ∪ E(Nin.G) ∧
       S_top.IsComposition Sm Nout ∧ Sm.IsComposition S₂ Nin ∧
-      (∀ v : V(Nin.G), (Yin.iso.vertexEquiv v).1 = ν v.1) ∧
-      (∀ v : V(Nout.G), (Yout.iso.vertexEquiv v).1 = ν v.1) ∧
+      (∀ v : V(Nin.G), (Yin.iso.vertexEquiv v).val = ν v.val) ∧
+      (∀ v : V(Nout.G), (Yout.iso.vertexEquiv v).val = ν v.val) ∧
       Yin.drawing.U ⊆ Y.drawing.U ∩ E' ∧ Yout.drawing.U ⊆ Y.drawing.U ∩ (discInt E')ᶜ ∧
       (∀ e ∈ E(Nin.G), graphDrawingEdgeSet Yin e = graphDrawingEdgeSet Y e) ∧
       (∀ e ∈ E(Nout.G), graphDrawingEdgeSet Yout e = graphDrawingEdgeSet Y e) ∧
@@ -344,10 +346,10 @@ theorem exists_cut_society (hS : IsClosedSurface S) {S_top S₂ : Society α β}
     hOT, hUV, hUE, hcomp₁, hcomp₂, ?_, ?_, ?_, ?_, hie, hoe, hip, hop⟩
   · intro v
     rw [hiv v]
-    exact hν ⟨v.1, hI.vertexSet_mono v.2⟩
+    exact hν ⟨v.val, hI.vertexSet_mono v.property⟩
   · intro v
     rw [hov v]
-    exact hν ⟨v.1, hO.vertexSet_mono v.2⟩
+    exact hν ⟨v.val, hO.vertexSet_mono v.property⟩
   · refine subset_inter hUs ?_
     rw [hUi]
     refine union_subset (iUnion₂_subset fun v hv => ?_) (iUnion₂_subset fun e he => hIc e he)

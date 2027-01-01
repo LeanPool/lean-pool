@@ -99,10 +99,10 @@ def basisTail (e : Basis (Fin d) ℚ L) (i : ℕ) : Submodule ℚ L where
   zero_mem' := by simp
   add_mem' hx hy := by
     intro j hj
-    simp only [map_add, Finsupp.add_apply, hx j hj, hy j hj, zero_add]
+    simp only [map_add, add_apply, hx j hj, hy j hj, zero_add]
   smul_mem' c x hx := by
     intro j hj
-    simp only [map_smul, Finsupp.smul_apply, hx j hj, smul_zero]
+    simp only [map_smul, smul_apply, hx j hj, smul_zero]
 
 theorem basisTail_antitone (e : Basis (Fin d) ℚ L) : Antitone (basisTail e) :=
   fun _ _ hij _ hx k hk => hx k (lt_of_lt_of_le hk hij)
@@ -118,7 +118,7 @@ theorem basisTail_terminal (e : Basis (Fin d) ℚ L) : basisTail e d = ⊥ := by
   change x = 0
   apply e.repr.injective
   ext j
-  simpa only [map_zero, Finsupp.zero_apply] using hx j j.isLt
+  simpa only [map_zero, zero_apply] using hx j j.isLt
 
 theorem basisTail_eq_span (e : Basis (Fin d) ℚ L) (i : ℕ) :
     basisTail e i = Submodule.span ℚ (e '' {j : Fin d | i ≤ j.val}) := by
@@ -160,7 +160,7 @@ theorem sub_coordinate_mem_tail (e : Basis (Fin d) ℚ L) (j : Fin d) {x : L}
   · have hlt : k.val < j.val := by
       have hne : k.val ≠ j.val := fun h => hkj (Fin.ext h)
       omega
-    simp only [map_sub, Finsupp.sub_apply, map_smul, Finsupp.smul_apply,
+    simp only [map_sub, sub_apply, map_smul, smul_apply,
       hx k hlt, Basis.repr_self, Finsupp.single_eq_of_ne hkj, smul_zero, sub_zero]
 
 /-- Bracketing any vector with `e j` gives a linear combination of later basis vectors. -/
@@ -395,10 +395,10 @@ def realBasisTail (e : Basis (Fin d) ℝ L) (i : ℕ) : Submodule ℝ L where
   zero_mem' := by simp
   add_mem' hx hy := by
     intro j hj
-    simp only [map_add, Finsupp.add_apply, hx j hj, hy j hj, zero_add]
+    simp only [map_add, add_apply, hx j hj, hy j hj, zero_add]
   smul_mem' c x hx := by
     intro j hj
-    simp only [map_smul, Finsupp.smul_apply, hx j hj, smul_zero]
+    simp only [map_smul, smul_apply, hx j hj, smul_zero]
 
 theorem realBasisTail_antitone (e : Basis (Fin d) ℝ L) : Antitone (realBasisTail e) :=
   fun _ _ hij _ hx k hk => hx k (lt_of_lt_of_le hk hij)
@@ -414,7 +414,7 @@ theorem realBasisTail_terminal (e : Basis (Fin d) ℝ L) : realBasisTail e d = �
   change x = 0
   apply e.repr.injective
   ext j
-  simpa only [map_zero, Finsupp.zero_apply] using hx j j.isLt
+  simpa only [map_zero, zero_apply] using hx j j.isLt
 
 theorem realBasisTail_eq_span (e : Basis (Fin d) ℝ L) (i : ℕ) :
     realBasisTail e i = Submodule.span ℝ (e '' {j : Fin d | i ≤ j.val}) := by
@@ -456,7 +456,7 @@ theorem real_sub_coordinate_mem_tail (e : Basis (Fin d) ℝ L) (j : Fin d) {x : 
   · have hlt : k.val < j.val := by
       have hne : k.val ≠ j.val := fun h => hkj (Fin.ext h)
       omega
-    simp only [map_sub, Finsupp.sub_apply, map_smul, Finsupp.smul_apply,
+    simp only [map_sub, sub_apply, map_smul, smul_apply,
       hx k hlt, Basis.repr_self, Finsupp.single_eq_of_ne hkj, smul_zero, sub_zero]
 
 /-- Each real basis vector is central modulo the span of the later vectors. -/

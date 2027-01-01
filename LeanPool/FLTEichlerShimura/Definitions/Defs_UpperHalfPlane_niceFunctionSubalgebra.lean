@@ -72,7 +72,7 @@ imaginary infinity. -/
 local notation "𝒩" => niceSubalgebra
 
 theorem an (f : 𝒩) : AnalyticAt ℂ (cuspFunction 1 (f : ℍ → ℂ)) 0 :=
-  UpperHalfPlane.analyticAt_cuspFunction_zero one_pos f.2.1 f.2.2.1 f.2.2.2
+  UpperHalfPlane.analyticAt_cuspFunction_zero one_pos f.property.1 f.property.2.1 f.property.2.2
 
 /-- The algebra homomorphism taking a nice function to its power-series expansion at infinity. -/
 @[expose] def qexpHom : 𝒩 →ₐ[ℂ] PowerSeries ℂ where
@@ -106,7 +106,7 @@ theorem ψ_injective : Function.Injective ψ := by
   have h := HahnSeries.ofPowerSeries_injective hfg
   have h' : qExpansion 1 ((f : ℍ → ℂ) - (g : ℍ → ℂ)) = 0 := by
     rw [UpperHalfPlane.qExpansion_sub (an f) (an g), h, sub_self]
-  have hn : Nice ((f : ℍ → ℂ) - (g : ℍ → ℂ)) := (f - g).2
+  have hn : Nice ((f : ℍ → ℂ) - (g : ℍ → ℂ)) := (f - g).property
   have h0 := (UpperHalfPlane.qExpansion_eq_zero_iff one_pos hn.1 hn.2.1 hn.2.2).mp h'
   grind
 
@@ -127,7 +127,7 @@ theorem toC_apply (f : 𝒩) : toC f = (f : ℍ → ℂ) ∘ ofComplex := rfl
 
 theorem analyticAt_toC (f : 𝒩) (τ : ℍ) : AnalyticAt ℂ (toC f) (τ : ℂ) := by
   have hd : DifferentiableOn ℂ ((f : ℍ → ℂ) ∘ ofComplex) {z : ℂ | 0 < z.im} :=
-    UpperHalfPlane.mdifferentiable_iff.mp f.2.2.1
+    UpperHalfPlane.mdifferentiable_iff.mp f.property.2.1
   exact hd.analyticAt ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds τ.im_pos)
 
 theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]

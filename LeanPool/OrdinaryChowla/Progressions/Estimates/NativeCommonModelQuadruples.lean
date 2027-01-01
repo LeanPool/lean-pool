@@ -358,7 +358,7 @@ theorem exists_quadratic_small_modulus_correlation {N : ℕ} [NeZero N] {p q : �
       Real.exp (-(8 * p + q)) ≤ ‖𝔼 n, f n * star (g n)‖ := by
   have hmass : Real.exp (-(8 * p)) ≤ ∑ χ : AddChar (ZMod N) ℂ, ‖finiteFourierCoeff f χ‖ := by
     calc
-      _ = Real.exp (-p) ^ 8 := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = Real.exp (-p) ^ 8 := by rw [← Real.exp_natCast_mul]; congr 1; ring
       _ ≤ gowersNorm 3 f ^ 8 := pow_le_pow_left₀ (Real.exp_nonneg _) hGowers 8
       _ ≤ 𝔼 n, ‖f n‖ := by simpa using gowersNorm_pow_le_mean_norm 2 f hf
       _ ≤ _ := mean_norm_le_fourier_sum f
@@ -469,7 +469,7 @@ theorem NativeCommonDerivativeModels.exists_correlated_quadruples {s N : ℕ} [N
   obtain ⟨Q, hQ, hdense, hgood⟩ := exists_many_correlated_additive_quadruples f g B.shifts
     hf hunit hzero (Real.exp_pos _) (Real.exp_pos _) B.density hcorr
   have heq : (Real.exp (-p) * Real.exp (-p)) ^ 4 = Real.exp (-(8 * p)) := by
-    rw [← Real.exp_add, ← Real.exp_nat_mul]
+    rw [← Real.exp_add, ← Real.exp_natCast_mul]
     congr 1
     norm_num
     ring

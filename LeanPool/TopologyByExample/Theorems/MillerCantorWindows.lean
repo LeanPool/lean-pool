@@ -92,7 +92,7 @@ theorem cantorWindow_subset_Ioo {a b : ℝ} (ha : a ∉ cantorSet) (hb : b ∉ c
 theorem cardinal_cantorWindow {a b : ℝ} (ha : a ∉ cantorSet) (hb : b ∉ cantorSet)
     (hC : (cantorWindow a b).Nonempty) : #(cantorWindow a b) = 𝔠 := by
   let U : Set cantorSet := Subtype.val ⁻¹' Ioo a b
-  have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtype_val
+  have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtypeVal
   have hUne : U.Nonempty := by
     obtain ⟨x, hx⟩ := hC
     exact ⟨⟨x, hx.1⟩, cantorWindow_subset_Ioo ha hb hx⟩
@@ -135,7 +135,7 @@ theorem isNowhereDense_global_curve_projection {a b : ℝ}
       ((x : ℝ), y) ∈ graphCurve f g hfg a b ∩ B} := by
   let j : cantorWindow a b → cantorSet := fun x ↦ ⟨x, x.property.1⟩
   have hj : Topology.IsInducing j := Topology.IsInducing.of_comp
-    (continuous_subtype_val.subtype_mk _) continuous_subtype_val Topology.IsInducing.subtypeVal
+    (continuous_subtypeVal.subtype_mk _) continuous_subtypeVal Topology.IsInducing.subtypeVal
   have hn := hj.isNowhereDense_image
     (isNowhereDense_curve_projection T f g hfg (cantorWindow_subset_Ioo ha hb) hf hg hB hBT)
   apply hn.mono

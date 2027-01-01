@@ -116,7 +116,7 @@ private theorem norm_fourierMultiplier_vertical_energy
       (fun j _ ↦ hFourierNorm (D j))
     rw [hsum]
     have hi (z : 𝓢(X, U)) : Integrable (fun ξ ↦ ‖𝓕 z ξ‖ ^ 2) :=
-      ((𝓕 z).memLp 2).integrable_norm_pow (by norm_num)
+      ((𝓕 z).memLp 2 (by norm_num)).integrable_norm_pow (by norm_num)
     rw [← integral_finsetSum Finset.univ (fun j _ ↦ hi (D j)),
       ← integral_add (hi u) (integrable_finsetSum Finset.univ (fun j _ ↦ hi (D j)))]
     exact integral_congr_ae (Filter.Eventually.of_forall hpoint)

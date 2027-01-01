@@ -59,7 +59,7 @@ theorem fderiv_fderiv_apply {u : ℂ → ℝ} {x : ℂ} (hu : ContDiffAt ℝ 2 u
   have hd : DifferentiableAt ℝ (fderiv ℝ u) x :=
     (hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have := fderiv_clm_apply hd (differentiableAt_const v)
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add] at this
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add] at this
   rw [this]
   rfl
 

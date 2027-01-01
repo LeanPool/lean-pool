@@ -54,7 +54,7 @@ theorem castAdd_ne_natAdd (i k : Fin d) : Fin.castAdd d i ≠ Fin.natAdd d k := 
   intro h
   have := congrArg Fin.val h
   simp only [Fin.val_castAdd, Fin.val_natAdd] at this
-  have := i.2
+  have := i.isLt
   omega
 
 theorem vec_dirMap_zero (v : Dir d) :

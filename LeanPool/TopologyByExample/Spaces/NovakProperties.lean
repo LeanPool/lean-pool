@@ -106,7 +106,7 @@ theorem isOpen_singleton_nat (n : ℕ) : IsOpen ({nat n} : Set Carrier) := by
       apply Subtype.ext
       exact KatetovSubspace.eq_pure_of_singleton_mem hx
   rw [he]
-  exact (ultrafilter_isOpen_basic {n}).preimage continuous_subtype_val
+  exact (ultrafilter_isOpen_basic {n}).preimage continuous_subtypeVal
 
 /-- Novak's space has isolated points. -/
 theorem hasIsolatedPoint : HasIsolatedPoint Carrier := ⟨nat 0, isOpen_singleton_nat 0⟩

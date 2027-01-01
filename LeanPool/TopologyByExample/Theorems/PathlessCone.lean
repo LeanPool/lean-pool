@@ -109,7 +109,7 @@ theorem continuous_height : Continuous (height : PathlessCone X → Lexicographi
   intro U hU
   apply (isOpen_iff _).mpr
   refine ⟨?_, ?_⟩
-  · exact hU.preimage (continuous_subtype_val.comp continuous_snd)
+  · exact hU.preimage (continuous_subtypeVal.comp continuous_snd)
   · intro hzero
     change (⊥ : LexicographicHilbertCube) ∈ U at hzero
     obtain ⟨ε, hε, hεU⟩ := (nhds_bot_basis (α := LexicographicHilbertCube)).mem_iff.mp

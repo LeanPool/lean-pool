@@ -28,9 +28,9 @@ private theorem exists_small_dist {c : ℝ} {f : SpaceTime → ℝ} {u₀ : C(To
     {u : ℝ → C(Torus3, ℝ)} (hu : IsClassicalSolution c f u₀ u) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ s : ℝ, 0 ≤ s → s < δ → ‖u s - u 0‖ < ε := by
   let F : C(Set.Ici (0 : ℝ) × Torus3, ℝ) :=
-    ⟨fun p => u p.1.1 p.2, hu.continuousOn.comp_continuous
-      (by fun_prop : Continuous fun p : Set.Ici (0 : ℝ) × Torus3 => (p.1.1, p.2))
-      (fun p => ⟨p.1.2, Set.mem_univ _⟩)⟩
+    ⟨fun p => u p.1.val p.2, hu.continuousOn.comp_continuous
+      (by fun_prop : Continuous fun p : Set.Ici (0 : ℝ) × Torus3 => (p.1.val, p.2))
+      (fun p => ⟨p.1.property, Set.mem_univ _⟩)⟩
   have hc : Continuous (ContinuousMap.curry F) := (ContinuousMap.curry F).continuous
   obtain ⟨δ, hδ, h⟩ := Metric.continuousAt_iff.1
     (hc.continuousAt (x := ⟨0, Set.mem_Ici.2 le_rfl⟩)) ε hε
@@ -52,7 +52,7 @@ private theorem exists_pos_le {c : ℝ} {f : SpaceTime → ℝ} {u₀ : C(Torus3
   have hs0 : 0 < min t (δ / 2) := lt_min ht (half_pos hδ)
   have hlt : min t (δ / 2) < δ := (min_le_right _ _).trans_lt (half_lt_self hδ)
   have hd := h _ hs0.le hlt
-  have hη : (η : ℝ) ≤ 0 := η.2.le
+  have hη : (η : ℝ) ≤ 0 := η.property.le
   have h1 : holderBesovENorm η (u (min t (δ / 2)) - u 0) ≤ ENNReal.ofReal L := by
     refine (holderBesovENorm_le hη _).trans ?_
     rw [← ofReal_norm]

@@ -133,11 +133,11 @@ private theorem corrAvg_tgt_eq_xFromColoring
   have hinjSrc : Function.Injective pm.srcSyms.get := (List.nodup_iff_injective_get).1 hndSrc
   have hinjTgt : Function.Injective pm.tgtSyms.get := (List.nodup_iff_injective_get).1 hndTgt
   let srcEmb : Fin t ↪ Sym n :=
-    ⟨fun j => symOfNat (pm.srcSyms.get ⟨j.1, by simp [t]⟩), by
+    ⟨fun j => symOfNat (pm.srcSyms.get ⟨j.val, by simp [t]⟩), by
       intro a b hab
       apply Fin.ext
-      let aIdx : Fin pm.srcSyms.length := ⟨a.1, by simp [t]⟩
-      let bIdx : Fin pm.srcSyms.length := ⟨b.1, by simp [t]⟩
+      let aIdx : Fin pm.srcSyms.length := ⟨a.val, by simp [t]⟩
+      let bIdx : Fin pm.srcSyms.length := ⟨b.val, by simp [t]⟩
       have haLt : pm.srcSyms.get aIdx < n := hsrcLtMem _ (List.get_mem _ _)
       have hbLt : pm.srcSyms.get bIdx < n := hsrcLtMem _ (List.get_mem _ _)
       have hGet : pm.srcSyms.get aIdx = pm.srcSyms.get bIdx :=
@@ -145,13 +145,13 @@ private theorem corrAvg_tgt_eq_xFromColoring
       have hIdx : aIdx = bIdx := hinjSrc hGet
       simpa [aIdx, bIdx] using congrArg Fin.val hIdx⟩
   let tgtEmb : Fin t ↪ Sym n :=
-    ⟨fun j => symOfNat (pm.tgtSyms.get ⟨j.1, by
+    ⟨fun j => symOfNat (pm.tgtSyms.get ⟨j.val, by
         simp_all⟩), by
       intro a b hab
       apply Fin.ext
-      let aIdx : Fin pm.tgtSyms.length := ⟨a.1, by
+      let aIdx : Fin pm.tgtSyms.length := ⟨a.val, by
         simp_all⟩
-      let bIdx : Fin pm.tgtSyms.length := ⟨b.1, by
+      let bIdx : Fin pm.tgtSyms.length := ⟨b.val, by
         simp_all⟩
       have haLt : pm.tgtSyms.get aIdx < n := htgtLtMem _ (List.get_mem _ _)
       have hbLt : pm.tgtSyms.get bIdx < n := htgtLtMem _ (List.get_mem _ _)
@@ -273,32 +273,32 @@ private lemma neg_one_le_xFromColoring (f : Coloring n) (i : Var) :
     (neg_one_le_corrAvg (f := f) (u := varRepVertexU i) (v := varRepVertexV i))
 
 private def boxVar (k : Mu) : Var :=
-  Fin.ofNat numVars (muBoxVar[k.1]!)
+  Fin.ofNat numVars (muBoxVar[k.val]!)
 
 private def boxCoeff (k : Mu) : Q :=
-  (muBoxCoeff[k.1]! : Q)
+  (muBoxCoeff[k.val]! : Q)
 
-private lemma aVec_eq_boxRow (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) :
-    aVec k = Array.ofFn (fun i : Var => if i = boxVar k then muBoxCoeff[k.1]! else 0) := by
+private lemma aVec_eq_boxRow (k : Mu) (hk : muBoxCoeff[k.val]! ≠ 0) :
+    aVec k = Array.ofFn (fun i : Var => if i = boxVar k then muBoxCoeff[k.val]! else 0) := by
   -- Check each integer row once, before projecting individual coefficients.
   fin_cases k <;> (try cases hk rfl) <;> decide +kernel
 
-private lemma aCoeff_eq_boxCoeff (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) (i : Var) :
+private lemma aCoeff_eq_boxCoeff (k : Mu) (hk : muBoxCoeff[k.val]! ≠ 0) (i : Var) :
     aCoeff k i = if i = boxVar k then boxCoeff k else 0 := by
-  let row := Array.ofFn (fun j : Var => if j = boxVar k then muBoxCoeff[k.1]! else 0)
-  have indexInBounds : i.1 < row.size := by
-    simpa only [row, Array.size_ofFn] using i.2
-  have entry : row.getD i.1 0 = if i = boxVar k then muBoxCoeff[k.1]! else 0 := by
+  let row := Array.ofFn (fun j : Var => if j = boxVar k then muBoxCoeff[k.val]! else 0)
+  have indexInBounds : i.val < row.size := by
+    simpa only [row, Array.size_ofFn] using i.isLt
+  have entry : row.getD i.val 0 = if i = boxVar k then muBoxCoeff[k.val]! else 0 := by
     rw [← Array.getElem_eq_getD (h := indexInBounds)]
     exact Array.getElem_ofFn indexInBounds
   rw [aCoeff, aCoeffInt, N1000000.coeffAt, aVec_eq_boxRow k hk]
-  change (row.getD i.1 0 : Q) = _
+  change (row.getD i.val 0 : Q) = _
   rw [entry]
   by_cases atBox : i = boxVar k
   · simp only [ite_eq_left atBox, boxCoeff]
   · simp only [ite_eq_right atBox, Int.cast_zero]
 
-private lemma aDot_eq_box (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) :
+private lemma aDot_eq_box (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.val]! ≠ 0) :
     aDot k (xFromColoring f) = boxCoeff k * xFromColoring f (boxVar k) := by
   classical
   unfold aDot
@@ -307,11 +307,11 @@ private lemma aDot_eq_box (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0
     simpa using aCoeff_eq_boxCoeff (k := k) (hk := hk) (i := i)
   simp_all
 
-private lemma muBoxCoeff_eq_one_or_eq_neg_one (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) :
-    muBoxCoeff[k.1]! = 1 ∨ muBoxCoeff[k.1]! = -1 := by
+private lemma muBoxCoeff_eq_one_or_eq_neg_one (k : Mu) (hk : muBoxCoeff[k.val]! ≠ 0) :
+    muBoxCoeff[k.val]! = 1 ∨ muBoxCoeff[k.val]! = -1 := by
   fin_cases k <;> (try cases hk rfl) <;> decide
 
-private lemma box_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) :
+private lemma box_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.val]! ≠ 0) :
     aDot k (xFromColoring f) ≤ (1 : Q) := by
   have haDot := aDot_eq_box (f := f) (k := k) hk
   have hx_le : xFromColoring f (boxVar k) ≤ (1 : Q) := xFromColoring_le_one (f := f) (i := boxVar k)
@@ -328,7 +328,7 @@ private lemma box_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! ≠ 0) :
     simpa [haDot, this] using hx
 
 private def cuv (k : Mu) : Q :=
-  match muTriForm[k.1]! with
+  match muTriForm[k.val]! with
   | 0 => (-1 : Q)
   | 1 => (1 : Q)
   | 2 => (1 : Q)
@@ -336,7 +336,7 @@ private def cuv (k : Mu) : Q :=
   | _ => 0
 
 private def cuw (k : Mu) : Q :=
-  match muTriForm[k.1]! with
+  match muTriForm[k.val]! with
   | 0 => (-1 : Q)
   | 1 => (1 : Q)
   | 2 => (-1 : Q)
@@ -344,7 +344,7 @@ private def cuw (k : Mu) : Q :=
   | _ => 0
 
 private def cvw (k : Mu) : Q :=
-  match muTriForm[k.1]! with
+  match muTriForm[k.val]! with
   | 0 => (-1 : Q)
   | 1 => (-1 : Q)
   | 2 => (1 : Q)
@@ -352,13 +352,13 @@ private def cvw (k : Mu) : Q :=
   | _ => 0
 
 private def uvVar (k : Mu) : Var :=
-  Fin.ofNat numVars (muTriVars[k.1]!).1
+  Fin.ofNat numVars (muTriVars[k.val]!).1
 
 private def uwVar (k : Mu) : Var :=
-  Fin.ofNat numVars (muTriVars[k.1]!).2.1
+  Fin.ofNat numVars (muTriVars[k.val]!).2.1
 
 private def vwVar (k : Mu) : Var :=
-  Fin.ofNat numVars (muTriVars[k.1]!).2.2
+  Fin.ofNat numVars (muTriVars[k.val]!).2.2
 
 private def triCoeff (k : Mu) (i : Var) : Q :=
   (if i = uvVar k then cuv k else 0) +
@@ -366,7 +366,7 @@ private def triCoeff (k : Mu) (i : Var) : Q :=
       (if i = vwVar k then cvw k else 0)
 
 private lemma muBoxCoeff_eq_zero_iff (k : Mu) :
-    muBoxCoeff[k.1]! = 0 ↔ k.1 = 23 ∨ k.1 = 24 ∨ k.1 = 25 ∨ k.1 = 26 := by
+    muBoxCoeff[k.val]! = 0 ↔ k.val = 23 ∨ k.val = 24 ∨ k.val = 25 ∨ k.val = 26 := by
   fin_cases k <;> decide
 
 private lemma aVec_23 :
@@ -389,12 +389,12 @@ private lemma aVec_26 :
       #[0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0] := by
   simp [N1000000WeakDuality.aVec, N1000000Data.muSupport]
 
-private lemma aCoeff_eq_triCoeff (k : Mu) (hk : muBoxCoeff[k.1]! = 0) (i : Var) :
+private lemma aCoeff_eq_triCoeff (k : Mu) (hk : muBoxCoeff[k.val]! = 0) (i : Var) :
     aCoeff k i = triCoeff k i := by
   classical
   -- Reduce to the four triangle indices and then verify each finite `Var` case by computation
   -- (after rewriting `k` to a canonical `Fin` term so that no proof fields remain as variables).
-  have hkCases : k.1 = 23 ∨ k.1 = 24 ∨ k.1 = 25 ∨ k.1 = 26 :=
+  have hkCases : k.val = 23 ∨ k.val = 24 ∨ k.val = 25 ∨ k.val = 26 :=
     (muBoxCoeff_eq_zero_iff (k := k)).1 hk
   rcases hkCases with hk23 | hk24 | hk25 | hk26
   · have hkEq : k = (⟨23, by decide⟩ : Mu) := by ext; exact hk23
@@ -422,7 +422,7 @@ private lemma aCoeff_eq_triCoeff (k : Mu) (hk : muBoxCoeff[k.1]! = 0) (i : Var) 
         [N1000000WeakDuality.aCoeff, N1000000WeakDuality.aCoeffInt,
           Distributed2Coloring.LowerBound.N1000000.coeffAt, triCoeff, aVec_26]
 
-private lemma aDot_eq_triLinear (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
+private lemma aDot_eq_triLinear (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.val]! = 0) :
     aDot k (xFromColoring f) =
       cuv k * xFromColoring f (uvVar k) +
         cuw k * xFromColoring f (uwVar k) +
@@ -472,83 +472,83 @@ private lemma aDot_eq_triLinear (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]!
             cvw k * xFromColoring f (vwVar k) := by
         simp [hsumUV, hsumUW, hsumVW]
 
-private lemma hokUv_of_hk (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
-    PairMapOk (uvVar k) (muMapUv[k.1]!) := by
+private lemma hokUv_of_hk (k : Mu) (hk : muBoxCoeff[k.val]! = 0) :
+    PairMapOk (uvVar k) (muMapUv[k.val]!) := by
   fin_cases k <;> cases hk <;> decide
 
-private lemma hokUw_of_hk (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
-    PairMapOk (uwVar k) (muMapUw[k.1]!) := by
+private lemma hokUw_of_hk (k : Mu) (hk : muBoxCoeff[k.val]! = 0) :
+    PairMapOk (uwVar k) (muMapUw[k.val]!) := by
   fin_cases k <;> cases hk <;> decide
 
-private lemma hokVw_of_hk (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
-    PairMapOk (vwVar k) (muMapVw[k.1]!) := by
+private lemma hokVw_of_hk (k : Mu) (hk : muBoxCoeff[k.val]! = 0) :
+    PairMapOk (vwVar k) (muMapVw[k.val]!) := by
   fin_cases k <;> cases hk <;> decide
 
-private lemma pmUv_targets_true (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapUv[k.1]!).swap = true) :
-    (muMapUv[k.1]!).tgtU = muWitV[k.1]! ∧ (muMapUv[k.1]!).tgtV = muWitU[k.1]! := by
+private lemma pmUv_targets_true (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapUv[k.val]!).swap = true) :
+    (muMapUv[k.val]!).tgtU = muWitV[k.val]! ∧ (muMapUv[k.val]!).tgtV = muWitU[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma pmUv_targets_false (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapUv[k.1]!).swap = false) :
-    (muMapUv[k.1]!).tgtU = muWitU[k.1]! ∧ (muMapUv[k.1]!).tgtV = muWitV[k.1]! := by
+private lemma pmUv_targets_false (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapUv[k.val]!).swap = false) :
+    (muMapUv[k.val]!).tgtU = muWitU[k.val]! ∧ (muMapUv[k.val]!).tgtV = muWitV[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma pmUw_targets_true (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapUw[k.1]!).swap = true) :
-    (muMapUw[k.1]!).tgtU = muWitW[k.1]! ∧ (muMapUw[k.1]!).tgtV = muWitU[k.1]! := by
+private lemma pmUw_targets_true (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapUw[k.val]!).swap = true) :
+    (muMapUw[k.val]!).tgtU = muWitW[k.val]! ∧ (muMapUw[k.val]!).tgtV = muWitU[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma pmUw_targets_false (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapUw[k.1]!).swap = false) :
-    (muMapUw[k.1]!).tgtU = muWitU[k.1]! ∧ (muMapUw[k.1]!).tgtV = muWitW[k.1]! := by
+private lemma pmUw_targets_false (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapUw[k.val]!).swap = false) :
+    (muMapUw[k.val]!).tgtU = muWitU[k.val]! ∧ (muMapUw[k.val]!).tgtV = muWitW[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma pmVw_targets_true (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapVw[k.1]!).swap = true) :
-    (muMapVw[k.1]!).tgtU = muWitW[k.1]! ∧ (muMapVw[k.1]!).tgtV = muWitV[k.1]! := by
+private lemma pmVw_targets_true (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapVw[k.val]!).swap = true) :
+    (muMapVw[k.val]!).tgtU = muWitW[k.val]! ∧ (muMapVw[k.val]!).tgtV = muWitV[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma pmVw_targets_false (k : Mu) (hk : muBoxCoeff[k.1]! = 0)
-    (hs : (muMapVw[k.1]!).swap = false) :
-    (muMapVw[k.1]!).tgtU = muWitV[k.1]! ∧ (muMapVw[k.1]!).tgtV = muWitW[k.1]! := by
+private lemma pmVw_targets_false (k : Mu) (hk : muBoxCoeff[k.val]! = 0)
+    (hs : (muMapVw[k.val]!).swap = false) :
+    (muMapVw[k.val]!).tgtU = muWitV[k.val]! ∧ (muMapVw[k.val]!).tgtV = muWitW[k.val]! := by
   classical
   rcases (muBoxCoeff_eq_zero_iff (k := k)).1 hk with hk | hk | hk | hk <;>
     · rw [hk] at hs ⊢
       revert hs
       decide
 
-private lemma tri_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
+private lemma tri_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.val]! = 0) :
     aDot k (xFromColoring f) ≤ (1 : Q) := by
   classical
   -- unpack witness vertices
-  let u : Vertex n := vertexOfLabels (muWitU[k.1]!)
-  let v : Vertex n := vertexOfLabels (muWitV[k.1]!)
-  let w : Vertex n := vertexOfLabels (muWitW[k.1]!)
+  let u : Vertex n := vertexOfLabels (muWitU[k.val]!)
+  let v : Vertex n := vertexOfLabels (muWitV[k.val]!)
+  let w : Vertex n := vertexOfLabels (muWitW[k.val]!)
   -- pair maps for the three variable-correlations
-  let pmUv : PairMapData := muMapUv[k.1]!
-  let pmUw : PairMapData := muMapUw[k.1]!
-  let pmVw : PairMapData := muMapVw[k.1]!
+  let pmUv : PairMapData := muMapUv[k.val]!
+  let pmUw : PairMapData := muMapUw[k.val]!
+  let pmVw : PairMapData := muMapVw[k.val]!
   have hokUv : PairMapOk (uvVar k) pmUv := by simpa [pmUv] using hokUv_of_hk (k := k) hk
   have hokUw : PairMapOk (uwVar k) pmUw := by simpa [pmUw] using hokUw_of_hk (k := k) hk
   have hokVw : PairMapOk (vwVar k) pmVw := by simpa [pmVw] using hokVw_of_hk (k := k) hk
@@ -565,41 +565,41 @@ private lemma tri_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
   have huv : corrAvg f u v = xFromColoring f (uvVar k) := by
     by_cases hs : pmUv.swap
     · have hUV := pmUv_targets_true (k := k) hk (by simpa [pmUv] using hs)
-      have hU : pmUv.tgtU = (muWitV[k.1]!) := by simpa [pmUv] using hUV.1
-      have hV : pmUv.tgtV = (muWitU[k.1]!) := by simpa [pmUv] using hUV.2
+      have hU : pmUv.tgtU = (muWitV[k.val]!) := by simpa [pmUv] using hUV.1
+      have hV : pmUv.tgtV = (muWitU[k.val]!) := by simpa [pmUv] using hUV.2
       have hc : corrAvg f u v = corrAvg f v u := by simpa [u, v] using (corrAvg_comm (f := f) u v)
       have htgtUv' : corrAvg f v u = xFromColoring f (uvVar k) := by
         simpa [hU, hV, u, v] using htgtUv
       simpa using hc.trans htgtUv'
     · have hUV := pmUv_targets_false (k := k) hk (by simpa [pmUv] using hs)
-      have hU : pmUv.tgtU = (muWitU[k.1]!) := by simpa [pmUv] using hUV.1
-      have hV : pmUv.tgtV = (muWitV[k.1]!) := by simpa [pmUv] using hUV.2
+      have hU : pmUv.tgtU = (muWitU[k.val]!) := by simpa [pmUv] using hUV.1
+      have hV : pmUv.tgtV = (muWitV[k.val]!) := by simpa [pmUv] using hUV.2
       simpa [hs, hU, hV, u, v] using htgtUv
   have huw : corrAvg f u w = xFromColoring f (uwVar k) := by
     by_cases hs : pmUw.swap
     · have hUW := pmUw_targets_true (k := k) hk (by simpa [pmUw] using hs)
-      have hU : pmUw.tgtU = (muWitW[k.1]!) := by simpa [pmUw] using hUW.1
-      have hV : pmUw.tgtV = (muWitU[k.1]!) := by simpa [pmUw] using hUW.2
+      have hU : pmUw.tgtU = (muWitW[k.val]!) := by simpa [pmUw] using hUW.1
+      have hV : pmUw.tgtV = (muWitU[k.val]!) := by simpa [pmUw] using hUW.2
       have hc : corrAvg f u w = corrAvg f w u := by simpa [u, w] using (corrAvg_comm (f := f) u w)
       have htgtUw' : corrAvg f w u = xFromColoring f (uwVar k) := by
         simpa [hU, hV, u, w] using htgtUw
       simpa using hc.trans htgtUw'
     · have hUW := pmUw_targets_false (k := k) hk (by simpa [pmUw] using hs)
-      have hU : pmUw.tgtU = (muWitU[k.1]!) := by simpa [pmUw] using hUW.1
-      have hV : pmUw.tgtV = (muWitW[k.1]!) := by simpa [pmUw] using hUW.2
+      have hU : pmUw.tgtU = (muWitU[k.val]!) := by simpa [pmUw] using hUW.1
+      have hV : pmUw.tgtV = (muWitW[k.val]!) := by simpa [pmUw] using hUW.2
       simpa [hs, hU, hV, u, w] using htgtUw
   have hvw : corrAvg f v w = xFromColoring f (vwVar k) := by
     by_cases hs : pmVw.swap
     · have hVW := pmVw_targets_true (k := k) hk (by simpa [pmVw] using hs)
-      have hU : pmVw.tgtU = (muWitW[k.1]!) := by simpa [pmVw] using hVW.1
-      have hV : pmVw.tgtV = (muWitV[k.1]!) := by simpa [pmVw] using hVW.2
+      have hU : pmVw.tgtU = (muWitW[k.val]!) := by simpa [pmVw] using hVW.1
+      have hV : pmVw.tgtV = (muWitV[k.val]!) := by simpa [pmVw] using hVW.2
       have hc : corrAvg f v w = corrAvg f w v := by simpa [v, w] using (corrAvg_comm (f := f) v w)
       have htgtVw' : corrAvg f w v = xFromColoring f (vwVar k) := by
         simpa [hU, hV, v, w] using htgtVw
       simpa using hc.trans htgtVw'
     · have hVW := pmVw_targets_false (k := k) hk (by simpa [pmVw] using hs)
-      have hU : pmVw.tgtU = (muWitV[k.1]!) := by simpa [pmVw] using hVW.1
-      have hV : pmVw.tgtV = (muWitW[k.1]!) := by simpa [pmVw] using hVW.2
+      have hU : pmVw.tgtU = (muWitV[k.val]!) := by simpa [pmVw] using hVW.1
+      have hV : pmVw.tgtV = (muWitW[k.val]!) := by simpa [pmVw] using hVW.2
       simpa [hs, hU, hV, v, w] using htgtVw
   have haDot := aDot_eq_triLinear (f := f) (k := k) hk
   have haDot' :
@@ -610,7 +610,8 @@ private lemma tri_case (f : Coloring n) (k : Mu) (hk : muBoxCoeff[k.1]! = 0) :
     simp [haDot, huv.symm, huw.symm, hvw.symm]
   rcases corrAvg_triangle (f := f) u v w with ⟨h0, h1, h2, h3⟩
   have hforms :
-      muTriForm[k.1]! = 0 ∨ muTriForm[k.1]! = 1 ∨ muTriForm[k.1]! = 2 ∨ muTriForm[k.1]! = 3 := by
+      muTriForm[k.val]! = 0 ∨ muTriForm[k.val]! = 1 ∨ muTriForm[k.val]! = 2 ∨ muTriForm[k.val]! =
+          3 := by
     fin_cases k <;> decide
   rcases hforms with hform0 | hform1 | hform2 | hform3
   · have hEq :
@@ -638,7 +639,7 @@ theorem xFromColoring_muLinear (f : Coloring n) :
     ∀ k : Mu, aDot k (xFromColoring f) ≤ (1 : Q) := by
   classical
   intro k
-  by_cases hk : muBoxCoeff[k.1]! = 0
+  by_cases hk : muBoxCoeff[k.val]! = 0
   · exact tri_case (f := f) (k := k) hk
   · exact box_case (f := f) (k := k) hk
 

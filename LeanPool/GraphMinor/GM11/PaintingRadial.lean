@@ -85,10 +85,10 @@ theorem star_inter_V {t : Set S × S} (ht : t ∈ cellPairs Γ) :
         rfl
       · exact (disjoint_left.mp (cellInt_disjoint hrad hS he ht.1 hee) (hst.hub e he) hxint.1).elim
   · rintro x (rfl | rfl)
-    · refine ⟨by have := (f 1).2; rwa [h1] at this, ?_⟩
+    · refine ⟨by have := (f 1).property; rwa [h1] at this, ?_⟩
       rw [hG.V]
       exact Or.inl (hrad.2.2.1 ht.2.1)
-    · refine ⟨by have := (f 0).2; rwa [h0] at this, ?_⟩
+    · refine ⟨by have := (f 0).property; rwa [h0] at this, ?_⟩
       rw [hG.V]
       exact Or.inr ⟨t, ht, rfl⟩
 

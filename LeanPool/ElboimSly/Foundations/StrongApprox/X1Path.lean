@@ -91,7 +91,7 @@ lemma sum_tau_eq (k : Fin d) (ω : Ω1 d ℓ) (j : Fin ℓ)
     ∑ i ∈ Finset.univ.filter (· ≤ j), ((Vfull ℓ ω k i).2.toReal - 1) =
       (clockK k ω ((j : ℕ) + 1)).toReal - ((j : ℕ) + 1) := by
   have hfin' : ∀ n < ℓ, embTau (rr ℓ ω.1 k) (pathK k ω) n < ⊤ := fun n hn => hfin ⟨n, hn⟩
-  have hjℓ : (j : ℕ) + 1 ≤ ℓ := j.2
+  have hjℓ : (j : ℕ) + 1 ≤ ℓ := j.isLt
   have e := sum_filter_le_range
     (fun n => (embTau (rr ℓ ω.1 k) (pathK k ω) n).toReal - 1) j
   simp only [Vfull_snd]

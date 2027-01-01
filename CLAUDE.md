@@ -24,7 +24,7 @@ Explore compile costs in the [LeanPool source profile](https://vilin97.github.io
 from projects and files down to declarations and source lines.
 
 <!-- BEGIN STATS -->
-**584** formalization projects · **39,521,863** lines of Lean
+**697** formalization projects · **56,366,882** lines of Lean
 <!-- END STATS -->
 
 <sub>(stats above are refreshed daily by the [Daily documentation workflow](.github/workflows/docs-publish.yml) — edit [`python/lean_pool/stats.py`](python/lean_pool/stats.py), not the numbers)</sub>
@@ -56,14 +56,15 @@ rev = "<commit>"
 Run `lake update`, then import the project you need, for example `import LeanPool.RowlandPrimes.Imports`. If a [release](https://github.com/LeanPool/lean-pool/releases) matches your Lean version, you can pin its tag instead of a commit.
 
 - **Dependencies.** Lake takes Mathlib, Tau Ceti and their dependencies at the revisions in Lean Pool's manifest, the ones CI checked the pool against. `lake update` also downloads Mathlib's prebuilt cache.
-- **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. Pool modules have no prebuilt cache.
+- **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. On Linux x86_64 you can download them prebuilt instead: run `.lake/packages/lean-pool/scripts/lake-cache-get.sh YourTarget`, which fetches what `YourTarget` needs and builds it. The cache is published daily from `main`, and each publication is kept for 30 days, so it helps only while your pinned commit is recent.
 - **Your own Mathlib pin.** If your project also requires Mathlib directly, Lake uses your revision for the whole workspace. Pool modules are then compiled against a Mathlib they were not checked with. They treat every warning as an error, so a newer Mathlib can break them.
 - **Module system.** Pool files use Lean's module system. Lake prints a warning for an importing file that does not start with `module`.
 
 ### Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull requests and project proposals.
-Browse the migrated candidate lists in [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
+To add a project, please open a pull request yourself. If you are unable to, propose it in
+[Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209), which also lists every proposed project and its status.
 
 Every PR, including drafts, gets an advisory compile-cost comment, refreshed
 after pushes. PRs without added or modified Lean files get a no-files report.
@@ -135,12 +136,14 @@ Count each project's own imported `.lean` source with `wc -l`. Exclude vendored
 dependencies, generated import indexes, challenge/submission scaffolding, and
 unrelated examples or tests. Each project is assessed on its own.
 
-There are two paths:
+Please open a PR yourself, whether you are a person or an AI agent. If you are unable to, propose the project instead:
 
-- **Propose a repo.** [Open an issue](https://github.com/LeanPool/lean-pool/issues/new) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository.
 - **Open a content PR.** Add your project under `LeanPool/<YourProject>/`, register it in [`LeanPool/projects/<slug>.yaml`](LeanPool/projects/) — the card must declare `provenance` (`human`, `AI`, or `mix`; see below) — and regenerate the indexes with `lake exe mk_all`. Commit `LeanPool/<YourProject>/Imports.lean`, which publicly imports the verified project modules. Lake discovers all pool modules automatically; keep `LeanPool.lean` unchanged. To use a project, import `LeanPool.<YourProject>.Imports`.
+- **Propose a project.** If you are unable to open a PR, comment on [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository. Do not open a new issue for a proposal. The first message there lists every proposed project and its status.
 
 Either way the result must pass CI (build, linters, and quality checks — see [Linting and testing](#linting-and-testing)) and an [LLM review](.github/REVIEW_RULES.md) of fit and significance. The verified library of each accepted project must be `sorry`-free, introduce no axioms beyond `Classical.choice`/`propext`/`Quot.sound`, and avoid `unsafe`/`partial`. Each project card must also declare its **provenance** — who wrote the Lean proofs — as `human` (written by people), `AI` (mostly produced by an AI system), or `mix` (both contributed substantially). (Every PR gets an automatic proof-profile comment, refreshed after pushes and available on demand via `/profile`. It is informational, not a gate: added files get an absolute profile, while modified files get a base→head compile-cost comparison — useful for checking that a refactor doesn't regress compile time.)
+
+A `block` on significance in the configured review stops the merge. The merge queue retains the block across pushes and review edits. A later configured significance pass clears it when it identifies the earlier block and explains how a revised head addresses the finding. A PR that cannot clear the block is closed.
 
 ### Challenge and submission
 
@@ -179,6 +182,8 @@ lake exe cache get                # prebuilt Mathlib oleans (fast)
 lake build LeanPool.YourProject   # builds only your project — minutes, not hours
 # or: make build-project P=YourProject
 ```
+
+On Linux x86_64, `scripts/lake-cache-get.sh LeanPool.YourProject` does both steps and downloads the pool modules that have not changed since the last daily publication from `main`, instead of compiling them. Without a target it downloads the whole pool (about 6 GB), so that `lake build` compiles only what you changed. No account is needed.
 
 The whole-library checks (`lake exe runLinter LeanPool`, `lake exe lint-style LeanPool`, the quality checker) do need the full pool built, but CI runs them on your PR — you don't have to reproduce them locally.
 

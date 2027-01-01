@@ -49,9 +49,10 @@ theorem finiteSource_skew_frequency_lt_two
     change (⟪z, z + (Complex.I / 2) •
       Gaussian.complexify (finiteSourceCommutation hm S) z⟫_ℂ).re = _
     simp [Gaussian.HilbertComplexification.inner_eq, z,
-      (hb i).1, (hb i).2, real_inner_smul_right,
-      orthonormal_iff_ite.mp b.orthonormal];
-      simp [← Complex.ofReal_pow, Gaussian.HilbertComplexification.norm_sq, b.norm_eq_one]; ring
+      (hb i).1, (hb i).2, inner_add_right, real_inner_smul_right,
+      orthonormal_iff_ite.mp b.orthonormal]
+    simp [← Complex.ofReal_pow, Gaussian.HilbertComplexification.norm_sq, b.norm_eq_one]
+    ring
   rw [he] at hp
   linarith
 
@@ -77,8 +78,8 @@ theorem finiteSourceCanonicalBasis_covariance {n : ℕ} (ν : Fin n → ℝ)
     (hν : ∀ i, 0 < ν i)
     (b : OrthonormalBasis (Fin n × Fin 2) ℝ (FiniteSourceSpace hm S))
     (i j : Fin n × Fin 2) :
-    timeZeroFourierCovariance m (finiteSourceCanonicalBasis hm S ν hν b i).1
-      (finiteSourceCanonicalBasis hm S ν hν b j).1 =
+    timeZeroFourierCovariance m (finiteSourceCanonicalBasis hm S ν hν b i).val
+      (finiteSourceCanonicalBasis hm S ν hν b j).val =
         Gaussian.modeDiagonal (fun k => (ν k)⁻¹) i j := by
   rw [← finiteSourceSpace_inner hm S]
   simp only [finiteSourceCanonicalBasis_apply, real_inner_smul_left,
@@ -96,8 +97,8 @@ theorem finiteSourceCanonicalBasis_symplectic {n : ℕ} (ν : Fin n → ℝ)
     (hb : ∀ i, finiteSourceCommutation hm S (b (i, 0)) = (-ν i) • b (i, 1) ∧
       finiteSourceCommutation hm S (b (i, 1)) = ν i • b (i, 0))
     (i j : Fin n × Fin 2) :
-    timeZeroSymplectic (finiteSourceCanonicalBasis hm S ν hν b i).1
-      (finiteSourceCanonicalBasis hm S ν hν b j).1 = Gaussian.modeSymplecticForm i j := by
+    timeZeroSymplectic (finiteSourceCanonicalBasis hm S ν hν b i).val
+      (finiteSourceCanonicalBasis hm S ν hν b j).val = Gaussian.modeSymplecticForm i j := by
   rw [← finiteSourceCommutation_symplectic hm S]
   rcases i with ⟨i, a⟩
   rcases j with ⟨j, c⟩

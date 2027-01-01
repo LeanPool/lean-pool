@@ -90,6 +90,35 @@ private theorem simple_zero_after_base_inverse {n b M : ℕ} (F : AnalyticFamily
   rw [hd, show F.baseInverse.eval p = F.roots i from F.baseInverse_left _ hi]
   exact mul_ne_zero (F.variation_simple i) (ne_of_gt (hGp _ (hJU hp)).2)
 
+private theorem exists_identity_neighborhood (G W : PositiveWord) (lo hi : ℝ) (hlo : 0 < lo)
+    (hlt : lo < hi) (hlegal : (G ++ W).LegalOn (Set.Icc lo hi))
+    (hG : G.LegalOn (Set.Icc lo hi)) (hW : W.LegalOn (G.eval '' Set.Icc lo hi))
+    (hid : ∀ y ∈ Set.Icc lo hi, (G ++ W).eval y = y) :
+    ∃ U : Set ℝ, IsOpen U ∧ Set.Icc lo hi ⊆ U ∧ ∀ y ∈ U, (G ++ W).eval y = y := by
+  have hi := PositiveWord.inverse_exponent_product G W (Set.Ioo lo hi)
+    (Set.nonempty_Ioo.mpr hlt) isOpen_Ioo (convex_Ioo _ _).ordConnected
+    (fun y hy ↦ hlo.trans hy.1) (hG.mono Set.Ioo_subset_Icc_self)
+    (hW.mono (Set.image_mono Set.Ioo_subset_Icc_self))
+    (fun y hy ↦ by
+      simpa only [PositiveWord.eval_append, id_eq] using hid y ⟨hy.1.le, hy.2.le⟩)
+  refine ⟨{y | (G ++ W).LegalOn {y}}, hi.2.2.1, ?_, ?_⟩
+  · intro y hy z hz k hk
+    exact hlegal z (by simpa only [Set.mem_singleton_iff.mp hz] using hy) k hk
+  · intro y hy
+    simpa only [PositiveWord.eval_append, id_eq] using hi.2.2.2.2.2.1 hy
+
+private theorem analyticOn_zero_append_constant {n b M : ℕ} (F : AnalyticFamily n b M) :
+    (F.baseInverse.map (fun s _ ↦ s) ++ F.forward : PositiveWordFamily).AnalyticOn {0} := by
+  intro s hs
+  rcases List.mem_append.mp hs with hs | hs
+  · obtain ⟨s, _, rfl⟩ := List.mem_map.mp hs
+    exact ⟨fun _ _ ↦ analyticAt_const, fun _ _ ↦ analyticAt_const,
+      fun _ _ ↦ analyticAt_const⟩
+  · have h := F.forward_analytic s hs
+    exact ⟨h.1.mono (by simpa using F.radius_pos.le),
+      h.2.1.mono (by simpa using F.radius_pos.le),
+      h.2.2.mono (by simpa using F.radius_pos.le)⟩
+
 /-- Close the stored family on its base image, with a common small parameter for
 all selected hyperbolic fixed points and uniform convergence of both derivatives.
 
@@ -280,40 +309,20 @@ theorem terminal_closure {n b M : ℕ} (F : AnalyticFamily n b M)
     intro y hy
     simp only [P, PositiveWord.eval_append]
     rw [← F.base_eq _ (hGin y hy), hBright y hy]
-  have hUzero : ∃ U : Set ℝ, IsOpen U ∧ J ⊆ U ∧ ∀ y ∈ U, (P 0).eval y = y := by
-    have hi := PositiveWord.inverse_exponent_product F.baseInverse (F.forward.word 0)
-      (Set.Ioo (F.base.eval F.lower) (F.base.eval F.upper))
-      (Set.nonempty_Ioo.mpr hjlt) isOpen_Ioo (convex_Ioo _ _).ordConnected
-      (fun y hy ↦ hjpos.trans hy.1) (hGJ.mono Set.Ioo_subset_Icc_self)
-      ((F.forward_legal 0 (by simpa using F.radius_pos.le)).mono (by
-        rintro x ⟨y, hy, rfl⟩; exact hGin y ⟨hy.1.le, hy.2.le⟩))
-      (fun y hy ↦ by
-        simpa only [P, PositiveWord.eval_append, id_eq] using hzero y ⟨hy.1.le, hy.2.le⟩)
-    refine ⟨{y | (P 0).LegalOn {y}}, hi.2.2.1, ?_, ?_⟩
-    · intro y hy z hz k hk
-      exact hPleg 0 (by simpa using F.radius_pos.le) z
-        (by simpa only [Set.mem_singleton_iff.mp hz] using hy) k hk
-    · intro y hy
-      simpa only [P, PositiveWord.eval_append, id_eq] using hi.2.2.2.2.2.1 hy
+  have hzeroR : |(0 : ℝ)| ≤ F.radius := by simpa using F.radius_pos.le
+  have hUzero : ∃ U : Set ℝ, IsOpen U ∧ J ⊆ U ∧ ∀ y ∈ U, (P 0).eval y = y :=
+    exists_identity_neighborhood F.baseInverse (F.forward.word 0) _ _ hjpos hjlt
+      (hPleg 0 hzeroR) hGJ (hGI.symm ▸ F.forward_legal 0 hzeroR) hzero
   have hparam : ∀ y : ℝ, deriv (fun u ↦ (P u).eval y) 0 = A y := by
     intro y
     simp only [P, A, PositiveWord.eval_append, PositiveWordFamily.firstVariation]
   let W : PositiveWordFamily := F.baseInverse.map (fun s _ ↦ s) ++ F.forward
   have hWP (u : ℝ) : W.word u = P u := by
     simp [W, P, PositiveWordFamily.word, List.map_map, Function.comp_def]
-  have hWa : W.AnalyticOn {0} := by
-    intro s hs
-    rcases List.mem_append.mp hs with hs | hs
-    · obtain ⟨s, _, rfl⟩ := List.mem_map.mp hs
-      exact ⟨fun _ _ ↦ analyticAt_const, fun _ _ ↦ analyticAt_const,
-        fun _ _ ↦ analyticAt_const⟩
-    · have h := F.forward_analytic s hs
-      exact ⟨h.1.mono (by simpa using F.radius_pos.le),
-        h.2.1.mono (by simpa using F.radius_pos.le),
-        h.2.2.mono (by simpa using F.radius_pos.le)⟩
+  have hWa : W.AnalyticOn {0} := analyticOn_zero_append_constant F
   obtain ⟨r, hr, hrR, Ω, hΩ, hbox, hH⟩ :=
     W.exists_contDiffOn_rectangle J isCompact_Icc hWa
-      (by rw [hWP]; exact hPleg 0 (by simpa using F.radius_pos.le)) F.radius F.radius_pos
+      (by rw [hWP]; exact hPleg 0 hzeroR) F.radius F.radius_pos
   simp only [hWP] at hH
   have hv := uniform_first_variation (fun z : ℝ × ℝ ↦ (P z.1).eval z.2) Ω
     (F.base.eval F.lower) (F.base.eval F.upper) r hjlt.le hr hΩ hbox hH

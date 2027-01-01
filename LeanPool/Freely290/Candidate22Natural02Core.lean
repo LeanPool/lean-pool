@@ -12,6 +12,7 @@ meta import LeanPool.Freely290.PackedNumeral
 
 public import LeanPool.Freely290.RationalPeriodicAdaptiveTail
 public import LeanPool.Freely290.NaturalShortcutPeriodicSources
+public import LeanPool.Freely290.RationalPeriodicTailRowBlocks
 
 /-! # Candidate 22 natural 02 core
 
@@ -102,6 +103,6 @@ theorem candidate22Natural02Rows_checked :
     rationalPeriodicTailRowCheck (naturalShortcutSeventeenPeriodic) 1 4
         candidate22Natural02Rows candidate22Natural02Good =
       true :=
-  by decide +kernel
+  rationalPeriodicTailRowCheck_of_blocks _ _ _ _ _ 73 (by decide) (by decide +kernel)
 
 end Freely290

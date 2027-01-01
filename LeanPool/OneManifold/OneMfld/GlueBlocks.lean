@@ -63,7 +63,7 @@ def halfOPH :
                 hmem).continuousOn
             continuousOn_invFun :=
               (continuous_real_toNNReal.comp
-                (continuous_const.mul continuous_subtype_val)).continuousOn },
+                (continuous_const.mul continuous_subtypeVal)).continuousOn },
     rfl, rfl, fun x hx => ?_⟩
   · -- map_source'
     intro x hx
@@ -75,7 +75,7 @@ def halfOPH :
   · -- map_target'
     intro y hy
     have hy' : (y : ℝ) < 1/2 := hy
-    have h2 : (0:ℝ) ≤ 2 * (y : ℝ) := mul_nonneg (by norm_num) y.2.1
+    have h2 : (0:ℝ) ≤ 2 * (y : ℝ) := mul_nonneg (by norm_num) y.property.1
     change Real.toNNReal (2 * (y : ℝ)) < 1
     rw [Real.toNNReal_lt_iff_lt_coe h2, NNReal.coe_one]
     linarith
@@ -90,14 +90,14 @@ def halfOPH :
   · -- right_inv'
     intro y hy
     have hy' : (y : ℝ) < 1/2 := hy
-    have h2 : (0:ℝ) ≤ 2 * (y : ℝ) := mul_nonneg (by norm_num) y.2.1
+    have h2 : (0:ℝ) ≤ 2 * (y : ℝ) := mul_nonneg (by norm_num) y.property.1
     apply Subtype.ext
     change min ((Real.toNNReal (2 * (y : ℝ)) : ℝ) / 2) 1 = (y : ℝ)
     rw [Real.coe_toNNReal _ h2,
       show 2 * (y : ℝ) / 2 = (y : ℝ) from by ring]
-    exact min_eq_left y.2.2
+    exact min_eq_left y.property.2
   · -- open_target
-    exact isOpen_Iio.preimage continuous_subtype_val
+    exact isOpen_Iio.preimage continuous_subtypeVal
   · -- e x = x / 2 on the source
     have hx1 : x < (1 : NNReal) := hx
     have hx' : (x : ℝ) < 1 := by exact_mod_cast hx1
@@ -128,12 +128,12 @@ def mobiusOPH (k : NNReal) (hk : 0 < k) :
             left_inv' := ?_
             right_inv' := ?_
             open_source := isOpen_univ
-            open_target := isOpen_Ioi.preimage continuous_subtype_val
+            open_target := isOpen_Ioi.preimage continuous_subtypeVal
             continuousOn_toFun := ((Continuous.div continuous_const
               (NNReal.continuous_coe.add continuous_const)
               (fun x => (hden x).ne')).subtype_mk hmem).continuousOn
             continuousOn_invFun := continuous_real_toNNReal.comp_continuousOn
-              ((continuousOn_const.div continuous_subtype_val.continuousOn
+              ((continuousOn_const.div continuous_subtypeVal.continuousOn
                 (fun y hy => ne_of_gt (hy : (0:ℝ) < (y : ℝ)))).sub continuousOn_const) },
     rfl, rfl, fun x => rfl, ?_⟩
   · -- left_inv'
@@ -144,7 +144,7 @@ def mobiusOPH (k : NNReal) (hk : 0 < k) :
   · -- right_inv'
     intro y hy
     have hy' : (0:ℝ) < (y : ℝ) := hy
-    have hy1 : (y : ℝ) ≤ 1 := y.2.2
+    have hy1 : (y : ℝ) ≤ 1 := y.property.2
     have hknn : (k : ℝ) ≤ (k : ℝ) / (y : ℝ) := by
       rw [le_div_iff₀ hy']
       exact mul_le_of_le_one_right hk'.le hy1
@@ -164,11 +164,11 @@ level `{y = c}`, provided `0 < c < 1`. -/
 lemma frontier_UIIic {c : ℝ} (h0 : 0 < c) (h1 : c < 1) :
     frontier {y : UnitInterval | (y : ℝ) ≤ c} = {y : UnitInterval | (y : ℝ) = c} := by
   have hclosed : IsClosed {y : UnitInterval | (y : ℝ) ≤ c} :=
-    isClosed_Iic.preimage continuous_subtype_val
+    isClosed_Iic.preimage continuous_subtypeVal
   have hint : interior {y : UnitInterval | (y : ℝ) ≤ c}
       = {y : UnitInterval | (y : ℝ) < c} := by
     refine Subset.antisymm ?_ (interior_maximal (fun y (hy : (y : ℝ) < c) => hy.le)
-      (isOpen_Iio.preimage continuous_subtype_val))
+      (isOpen_Iio.preimage continuous_subtypeVal))
     intro y hy
     change (y : ℝ) < c
     by_contra hlt

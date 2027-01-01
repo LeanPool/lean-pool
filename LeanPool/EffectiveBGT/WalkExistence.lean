@@ -50,7 +50,7 @@ theorem decay_scale (hu : 1048576 ≤ u) (ul : u ≤ L)
     _ ≤ Real.exp (L : ℝ) ^ (u + 30004) :=
       pow_le_pow_left₀ (by positivity) (le_trans (le_add_of_nonneg_right zero_le_one)
         (Real.add_one_le_exp _)) _
-    _ = Real.exp (((u + 30004 : ℕ) : ℝ) * L) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp (((u + 30004 : ℕ) : ℝ) * L) := (Real.exp_natCast_mul _ _).symm
     _ < _ := by
       rw [Real.exp_lt_exp]
       push_cast

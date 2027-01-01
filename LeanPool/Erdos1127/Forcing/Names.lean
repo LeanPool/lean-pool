@@ -192,44 +192,46 @@ theorem exists_generic_filter [Countable M] {p₀ : M} (hp₀ : p₀ ∈ₘ ℙ.
   -- Build a descending chain `seq : ℕ → {p : M // p ∈ₘ ℙ.P}` starting at `p₀`.
   let step : ℕ → {p : M // p ∈ₘ ℙ.P} → {p : M // p ∈ₘ ℙ.P} := fun n cur =>
     if h : IsDenseM ℙ (enum n) then
-      let q := Classical.choose (h.2 cur.1 cur.2)
-      ⟨q, h.1 q (Classical.choose_spec (h.2 cur.1 cur.2)).1⟩
+      let q := Classical.choose (h.2 cur.val cur.property)
+      ⟨q, h.1 q (Classical.choose_spec (h.2 cur.val cur.property)).1⟩
     else cur
   let seq : ℕ → {p : M // p ∈ₘ ℙ.P} := Nat.rec ⟨p₀, hp₀⟩ step
-  have hstep_le : ∀ n : ℕ, ple ℙ (seq (n + 1)).1 (seq n).1 := by
+  have hstep_le : ∀ n : ℕ, ple ℙ (seq (n + 1)).val (seq n).val := by
     intro n
-    change ple ℙ (step n (seq n)).1 (seq n).1
+    change ple ℙ (step n (seq n)).val (seq n).val
     dsimp only [step]
     split_ifs with h
-    · exact (Classical.choose_spec (h.2 (seq n).1 (seq n).2)).2
-    · exact ple_refl ℙ (seq n).2
-  have hmono : ∀ {m n : ℕ}, m ≤ n → ple ℙ (seq n).1 (seq m).1 := by
+    · exact (Classical.choose_spec (h.2 (seq n).val (seq n).property)).2
+    · exact ple_refl ℙ (seq n).property
+  have hmono : ∀ {m n : ℕ}, m ≤ n → ple ℙ (seq n).val (seq m).val := by
     intro m n hmn
     induction n with
     | zero =>
       have hm : m = 0 := Nat.le_zero.mp hmn
-      subst hm; exact ple_refl ℙ (seq 0).2
+      subst hm; exact ple_refl ℙ (seq 0).property
     | succ n ih =>
       rcases Nat.le_succ_iff.mp hmn with hle | rfl
       · exact ple_trans ℙ (hstep_le n) (ih hle)
-      · exact ple_refl ℙ (seq (n + 1)).2
-  let G : Set M := {q : M | q ∈ₘ ℙ.P ∧ ∃ n : ℕ, ple ℙ (seq n).1 q}
+      · exact ple_refl ℙ (seq (n + 1)).property
+  let G : Set M := {q : M | q ∈ₘ ℙ.P ∧ ∃ n : ℕ, ple ℙ (seq n).val q}
   refine ⟨G, ⟨hp₀, 0, ple_refl ℙ hp₀⟩, ?_⟩
   refine ⟨fun p hp => hp.1, ⟨p₀, hp₀, 0, ple_refl ℙ hp₀⟩, ?_, ?_, ?_⟩
   · intro p q ⟨_, n, hnp⟩ hq hqp
     exact ⟨hq, n, ple_trans ℙ hnp hqp⟩
   · intro p q ⟨_, m, hmp⟩ ⟨_, n, hnq⟩
-    refine ⟨(seq (max m n)).1, ⟨(seq (max m n)).2, max m n, ple_refl ℙ (seq (max m n)).2⟩,
+    refine ⟨(seq (max m n)).val,
+      ⟨(seq (max m n)).property, max m n, ple_refl ℙ (seq (max m n)).property⟩,
       ple_trans ℙ (hmono (Nat.le_max_left m n)) hmp,
       ple_trans ℙ (hmono (Nat.le_max_right m n)) hnq⟩
   · intro D hD
     obtain ⟨n, rfl⟩ := henum D
-    have hmemD : (seq (n + 1)).1 ∈ₘ enum n := by
-      change (step n (seq n)).1 ∈ₘ enum n
+    have hmemD : (seq (n + 1)).val ∈ₘ enum n := by
+      change (step n (seq n)).val ∈ₘ enum n
       dsimp only [step]
       simp only [hD, ↓reduceDIte]
-      exact (Classical.choose_spec (hD.2 (seq n).1 (seq n).2)).1
-    exact ⟨(seq (n + 1)).1, ⟨(seq (n + 1)).2, n + 1, ple_refl ℙ (seq (n + 1)).2⟩, hmemD⟩
+      exact (Classical.choose_spec (hD.2 (seq n).val (seq n).property)).1
+    exact ⟨(seq (n + 1)).val,
+      ⟨(seq (n + 1)).property, n + 1, ple_refl ℙ (seq (n + 1)).property⟩, hmemD⟩
 
 /-! ### 2. Internal Hierarchy of `ℙ`-Names (`pNameStage`, `IsPName`, `nameRank`) -/
 

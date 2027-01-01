@@ -556,7 +556,7 @@ theorem Jtot_le {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1 / 208) :
     have h208 : (208 : ℝ) ≤ 1 / δ := by rw [le_div_iff₀ hδ0]; linarith
     have h5 : Real.exp 5 ≤ 208 := by
       have := Real.exp_one_lt_d9
-      have e5 : Real.exp 5 = Real.exp 1 ^ 5 := by rw [← Real.exp_nat_mul]; norm_num
+      have e5 : Real.exp 5 = Real.exp 1 ^ 5 := by rw [← Real.exp_natCast_mul]; norm_num
       have := pow_le_pow_left₀ (Real.exp_pos 1).le this.le 5
       rw [e5]; linarith [show (2.7182818286 : ℝ) ^ 5 ≤ 208 by norm_num]
     rw [Real.le_log_iff_exp_le (by positivity)]; linarith

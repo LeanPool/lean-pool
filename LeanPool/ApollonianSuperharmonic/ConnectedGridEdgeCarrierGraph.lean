@@ -39,7 +39,7 @@ private noncomputable def X (E : Set (Finset GaussianInt)) : Set GaussianInt := 
 
 private noncomputable def G (E : Set (Finset GaussianInt)) : SimpleGraph (X E) :=
     SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
 
 private noncomputable def J : GaussianInt := ⟨0, 1⟩
 
@@ -421,11 +421,11 @@ private theorem reach_all (E : Set (Finset GaussianInt)) (hEfinite : E.Finite) (
 
 private theorem edge_reachable (E : Set (Finset GaussianInt)) (hgrid : ∀ e ∈ E, ∃ a b :
     GaussianInt, e = {a, b} ∧ FourNeighborAdjacent a b) {e : Finset GaussianInt} (he : e ∈ E)
-      (u v : (X E)) (hu : u.1 ∈ e) (hv : v.1 ∈ e) : (G E).Reachable u v := by
+      (u v : (X E)) (hu : u.val ∈ e) (hv : v.val ∈ e) : (G E).Reachable u v := by
   classical
   let X : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   let J : GaussianInt := ⟨0, 1⟩
   have canonical (e : Finset GaussianInt) (he : e ∈ E) :
       ∃ a : GaussianInt, e = {a, a + 1} ∨ e = {a, a + J} := canonical E hgrid e he
@@ -436,7 +436,7 @@ private theorem edge_reachable (E : Set (Finset GaussianInt)) (hgrid : ∀ e ∈
   apply SimpleGraph.Adj.reachable
   simp only [G]
   refine ⟨huv, Or.inl ?_⟩
-  have hval : u.1 ≠ v.1 := by
+  have hval : u.val ≠ v.val := by
     intro h
     exact huv (Subtype.ext h)
   rcases canonical e he with ⟨a, rfl | rfl⟩
@@ -456,11 +456,11 @@ private theorem edge_reachable (E : Set (Finset GaussianInt)) (hgrid : ∀ e ∈
 private theorem chain_graph (E : Set (Finset GaussianInt)) (hgrid : ∀ e ∈ E, ∃ a b : GaussianInt,
     e = {a, b} ∧ FourNeighborAdjacent a b) : ∀ {e f : Finset GaussianInt}, e ∈ E → f ∈ E → (reach
     E) e f →
-      ∀ (u v : (X E)), u.1 ∈ e → v.1 ∈ f → (G E).Reachable u v := by
+      ∀ (u v : (X E)), u.val ∈ e → v.val ∈ f → (G E).Reachable u v := by
   classical
   let X : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   have carrier_intersection {e f : Finset GaussianInt} (he : e ∈ E) (hf : f ∈ E) :
       (GridEdgeCarrier e ∩ GridEdgeCarrier f).Nonempty ↔
         ∃ z, z ∈ e ∧ z ∈ f := carrier_intersection E hgrid (e := e) (f := f) he hf
@@ -469,10 +469,10 @@ private theorem chain_graph (E : Set (Finset GaussianInt)) (hgrid : ∀ e ∈ E,
   let reach : Finset GaussianInt → Finset GaussianInt → Prop :=
     Relation.ReflTransGen step
   have edge_reachable {e : Finset GaussianInt} (he : e ∈ E)
-      (u v : X) (hu : u.1 ∈ e) (hv : v.1 ∈ e) : G.Reachable u v := edge_reachable E hgrid (e :=
+      (u v : X) (hu : u.val ∈ e) (hv : v.val ∈ e) : G.Reachable u v := edge_reachable E hgrid (e :=
           e) he u v hu hv
   change (∀ {e f : Finset GaussianInt}, e ∈ E → f ∈ E → reach e f →
-      ∀ (u v : X), u.1 ∈ e → v.1 ∈ f → G.Reachable u v)
+      ∀ (u v : X), u.val ∈ e → v.val ∈ f → G.Reachable u v)
   intro e f he hf hef
   induction hef using Relation.ReflTransGen.head_induction_on with
   | refl =>
@@ -512,14 +512,14 @@ theorem ConnectedGridEdgeCarrierGraph
     (hconnected : IsConnected (⋃ e ∈ E, GridEdgeCarrier e)) :
     let X : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     G.Connected := by
 -- BODY
   classical
   dsimp only
   let X : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   change G.Connected
   let step : Finset GaussianInt → Finset GaussianInt → Prop := fun e f =>
     e ∈ E ∧ f ∈ E ∧ (GridEdgeCarrier e ∩ GridEdgeCarrier f).Nonempty
@@ -532,13 +532,13 @@ theorem ConnectedGridEdgeCarrierGraph
   have reach_all : ∀ f ∈ E, reach e0 f := ConnectedEdgeGraph.reach_all E hEfinite hgrid
       hconnected e0 he0
   have chain_graph : ∀ {e f : Finset GaussianInt}, e ∈ E → f ∈ E → reach e f →
-      ∀ (u v : X), u.1 ∈ e → v.1 ∈ f → G.Reachable u v := ConnectedEdgeGraph.chain_graph E hgrid
+      ∀ (u v : X), u.val ∈ e → v.val ∈ f → G.Reachable u v := ConnectedEdgeGraph.chain_graph E hgrid
   have X_nonempty : Nonempty X := ConnectedEdgeGraph.X_nonempty E hgrid e0 he0
   let _ : Nonempty X := X_nonempty
   apply SimpleGraph.Connected.mk
   intro u v
-  rcases u.2 with ⟨e, he, hue⟩
-  rcases v.2 with ⟨f, hf, hvf⟩
+  rcases u.property with ⟨e, he, hue⟩
+  rcases v.property with ⟨f, hf, hvf⟩
   have hef : reach e f := Relation.ReflTransGen.trans
     (reach_symm (reach_all e he)) (reach_all f hf)
   exact chain_graph he hf hef u v hue hvf

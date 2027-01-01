@@ -71,7 +71,7 @@ theorem norm_sq_wholePlaneH1 (F : Type*) [NormedAddCommGroup F]
       ‖wholePlaneH1Embedding F u‖ ^ 2 +
         (‖wholePlaneH1FirstDerivative F 0 u‖ ^ 2 +
           ‖wholePlaneH1FirstDerivative F 1 u‖ ^ 2) := by
-  have h : ‖u‖ = ‖u.1‖ := rfl
+  have h : ‖u‖ = ‖u.val‖ := rfl
   rw [h, PiLp.norm_sq_eq_of_L2]
   simp [Fintype.sum_option, Fin.sum_univ_two]
 

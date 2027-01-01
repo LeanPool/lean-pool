@@ -440,7 +440,7 @@ theorem exists_region_nest_in_disc [ConnectedSpace W] (hS : IsClosedSurface W) {
     (boundaryDrawing Γ (regLayer Γ r₀ t)) ∧ IsClosedDisc D ∧ discBd D = C.U ∧ p ∈ D ∧ D ⊆ Ω
       := fun t =>
     exists_layer_circuit_in_disc hS (regLayer_subset h₀ t) (regLayer_mono
-      (Nat.zero_le t) rfl) hp hΩ (hsub t t.2)
+      (Nat.zero_le t) rfl) hp hΩ (hsub t t.isLt)
   choose C D hC hCs hD hb hpD hDΩ using hex
   refine ⟨C, D, fun t => ⟨hC t, hCs t, hD t, hb t, hpD t, hDΩ t⟩, fun t t' htt => ?_⟩
   have hin : ∀ {x}, x ∈ (C t).U → x ∈ ⋃ r ∈ regLayer Γ r₀ t, closure r := fun {x} hx

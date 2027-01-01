@@ -56,7 +56,7 @@ private theorem eulerClosedFormCoefficientMatrix_rank
     (eulerClosedFormCoefficientMatrix k f).rank = (k + 2) ^ 2 - 1 := by
   have hi := eulerClosedFormCoefficientMatrix_columns_independent k f hf a ha hl hdeg
   have hr : (eulerClosedFormCoefficientMatrix k f).rank = Fintype.card (EulerColumns k) := by
-    rw [Matrix.rank_eq_finrank_span_cols, linearIndependent_iff_card_eq_finrank_span.mp hi,
+    rw [← Matrix.finrank_span_range_col, linearIndependent_iff_card_eq_finrank_span.mp hi,
       Set.finrank]
   rw [hr, card_eulerColumns]
 

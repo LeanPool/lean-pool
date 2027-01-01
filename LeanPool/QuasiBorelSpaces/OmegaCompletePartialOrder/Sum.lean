@@ -6,6 +6,7 @@ Authors: Anthony Vandikas, Kiarash Sotoudeh
 module
 
 public import LeanPool.QuasiBorelSpaces.OmegaCompletePartialOrder.Chain.Sum
+public import Mathlib.Order.DiscreteOrder
 import Mathlib.Algebra.Order.Module.Field
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.Measurability.Init

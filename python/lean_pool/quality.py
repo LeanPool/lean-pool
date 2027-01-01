@@ -9,7 +9,9 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +53,7 @@ PROVENANCE_VALUES = {"human", "AI", "mix"}
 # `owner/name` shape, so the quality gate must reject exactly what the audit
 # would otherwise silently skip.
 GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+IMPORT_LINE = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_'.]+)\s*$")
 DECLARATION_KEYWORDS = (
     "theorem",
     "lemma",
@@ -94,21 +97,51 @@ FORBIDDEN_OPTION_NAMES = re.compile(
 FORBIDDEN_SOUNDNESS = re.compile(
     r"\b(?:axiom|constant|unsafe|partial|opaque)\b|@\[\s*extern\b"
 )
+# Each rule lists literal substrings, at least one of which occurs in every line
+# its pattern matches. Python finds a substring over ten times faster than it
+# tries these patterns, which took most of eight minutes on the pool's 3.5 GB of
+# sources, so a pattern only runs on lines with one of its rule's literals.
 FORBIDDEN_TEXT_RULES = (
-    (re.compile(r"\bset_option\b"), "set_option is forbidden"),
-    (re.compile(r"\bnolint\b"), "nolint waiver is forbidden"),
-    (FORBIDDEN_OPTION_APIS, "programmatic option manipulation is forbidden"),
-    (FORBIDDEN_OPTION_NAMES, "gated option name in code is forbidden"),
+    (("set_option",), re.compile(r"\bset_option\b"), "set_option is forbidden"),
+    (("nolint",), re.compile(r"\bnolint\b"), "nolint waiver is forbidden"),
     (
+        (
+            "withOptions",
+            "modifyOptions",
+            "MonadWithOptions",
+            "withRecDepth",
+            "withCurrHeartbeats",
+            "elabSetOption",
+            "setOptionFromString",
+            "modifyScope",
+            "KVMap.",
+            "Options.set",
+            "Option.set",
+        ),
+        FORBIDDEN_OPTION_APIS,
+        "programmatic option manipulation is forbidden",
+    ),
+    (
+        ("maxRecDepth", "maxHeartbeats", "maxSynthPendingDepth", "linter."),
+        FORBIDDEN_OPTION_NAMES,
+        "gated option name in code is forbidden",
+    ),
+    (
+        ("Mathlib",),
         re.compile(r"^\s*(?:public\s+)?import\s+Mathlib\s*$"),
         "broad import Mathlib is forbidden",
     ),
-    (re.compile(r"\b(?:admit|sorry)\b"), None),
-    (FORBIDDEN_SOUNDNESS, "unchecked declaration is forbidden"),
-    (FORBIDDEN_DIAGNOSTICS, "diagnostic command is forbidden"),
-)
-FORBIDDEN_TEXT_CANDIDATES = re.compile(
-    "|".join(pattern.pattern for pattern, _ in FORBIDDEN_TEXT_RULES)
+    (("admit", "sorry"), re.compile(r"\b(?:admit|sorry)\b"), None),
+    (
+        ("axiom", "constant", "unsafe", "partial", "opaque", "extern"),
+        FORBIDDEN_SOUNDNESS,
+        "unchecked declaration is forbidden",
+    ),
+    (
+        ("#check", "#print", "#eval", "#reduce", "#guard_msgs", "#lint"),
+        FORBIDDEN_DIAGNOSTICS,
+        "diagnostic command is forbidden",
+    ),
 )
 # Strict four-line header. Anchored at the start of the file, no extra lines
 # allowed inside the block: this forbids ad-hoc Source/MSC/Tags/Status fields
@@ -122,6 +155,8 @@ HEADER_PATTERN = re.compile(
     r"-/\n"
 )
 POOL_CODE_LINE_LIMIT = 10000
+# Below this many files, starting worker processes costs more than it saves.
+PARALLEL_SCAN_FILES = 500
 LEAN_TEXT_TOKENS = re.compile(r'--|/-|"')
 LEAN_BLOCK_TOKENS = re.compile(r"/-|-/")
 LEAN_STRING_TOKENS = re.compile(r'\\[\s\S]|"')
@@ -137,6 +172,14 @@ class _QualityError:
         """Format the error using a repository-relative path."""
         relative = self.path.relative_to(root)
         return f"{relative}:{self.line}: {self.message}"
+
+
+@dataclass(frozen=True)
+class _SourceScan:
+    """What one pass over a Lean source found."""
+
+    imports: list[str]
+    errors: list[_QualityError]
 
 
 @dataclass(frozen=True)
@@ -205,16 +248,50 @@ def _module_to_path(root: Path, module: str) -> Path:
 
 
 def _parse_imports(text: str) -> list[str]:
+    return _imports_in(_strip_lean_comments(text).splitlines())
+
+
+def _imports_in(lines: list[str]) -> list[str]:
+    """Modules imported by comment-stripped source lines."""
+    matches = (IMPORT_LINE.match(line) for line in lines if "import" in line)
+    return [match.group(1) for match in matches if match]
+
+
+def _scan_sources(root: Path) -> dict[Path, _SourceScan]:
+    """Read and strip every pool source once, on every core, for all text checks."""
+    paths = _lean_content_files(root)
+    workers = validation_workers()
+    if len(paths) < PARALLEL_SCAN_FILES or workers == 1:
+        scans = [_scan_source(root, path) for path in paths]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as executor:
+            scans = list(executor.map(partial(_scan_source, root), paths, chunksize=64))
+    return dict(zip(paths, scans, strict=True))
+
+
+def _scan_source(root: Path, path: Path) -> _SourceScan:
+    """Check one source's header, forbidden text and size, and list its imports."""
+    text = path.read_text()
     stripped = _strip_lean_comments(text)
-    imports: list[str] = []
-    for line in stripped.splitlines():
-        match = re.match(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_'.]+)\s*$", line)
-        if match:
-            imports.append(match.group(1))
-    return imports
+    lines = stripped.splitlines()
+    errors = [] if path in _generated_index_files(root) else _header_errors(path, text)
+    errors += _forbidden_text_errors(
+        path,
+        stripped,
+        lines,
+        allow_holes=is_challenge_source(path.relative_to(root)),
+    )
+    errors += _file_size_errors(path, lines)
+    return _SourceScan(_imports_in(lines), errors)
 
 
-def _reachable_leanpool_files(root: Path, entry_module: str = "LeanPool") -> set[Path]:
+def _reachable_leanpool_files(
+    root: Path,
+    entry_module: str = "LeanPool",
+    scans: dict[Path, _SourceScan] | None = None,
+) -> set[Path]:
+    """Follow imports from a module, reading only files that ``scans`` lacks."""
+    scans = scans or {}
     reachable: set[Path] = set()
     pending = [entry_module]
     if entry_module == "LeanPool" and discovers_modules(root):
@@ -227,87 +304,64 @@ def _reachable_leanpool_files(root: Path, entry_module: str = "LeanPool") -> set
         if path in reachable or not path.exists():
             continue
         reachable.add(path)
-        text = path.read_text()
+        imports = (
+            scans[path].imports if path in scans else _parse_imports(path.read_text())
+        )
         pending.extend(
-            imported
-            for imported in _parse_imports(text)
-            if imported.startswith(root_module)
+            imported for imported in imports if imported.startswith(root_module)
         )
 
     return reachable
 
 
-def _check_reachability(root: Path) -> list[_QualityError]:
-    return _unreachable_errors(
-        root,
-        "LeanPool",
-        [
-            path
-            for path in _lean_content_files(root)
-            if not is_challenge_source(path.relative_to(root))
-        ],
-    )
-
-
-def _unreachable_errors(
-    root: Path, entry_module: str, expected: list[Path]
+def _check_reachability(
+    root: Path, scans: dict[Path, _SourceScan]
 ) -> list[_QualityError]:
     """Report library files the generated index does not import."""
-    reachable = _reachable_leanpool_files(root, entry_module)
+    expected = {
+        path for path in scans if not is_challenge_source(path.relative_to(root))
+    }
     return [
-        _QualityError(path, 1, f"Lean file is not reachable from {entry_module}.lean")
-        for path in sorted(set(expected) - reachable)
+        _QualityError(path, 1, "Lean file is not reachable from LeanPool.lean")
+        for path in sorted(expected - _reachable_leanpool_files(root, scans=scans))
     ]
 
 
-def _check_headers(root: Path) -> list[_QualityError]:
-    errors: list[_QualityError] = []
-    generated = _generated_index_files(root)
-    for path in _lean_content_files(root):
-        if path in generated:
-            continue
-        text = path.read_text()
-        if not HEADER_PATTERN.match(text):
-            errors.append(
-                _QualityError(
-                    path,
-                    1,
-                    "malformed file header: expected exactly the four-line "
-                    "Copyright/License/Authors block in order, with no extra "
-                    "Source/MSC/Tags/Status fields (those live in "
-                    f"projects.yml); see {FILE_HEADERS_DOC}",
-                )
-            )
-    return errors
-
-
-def _check_forbidden_lean_text(root: Path) -> list[_QualityError]:
-    """Scan completed formalizations for forbidden tokens."""
+def _header_errors(path: Path, text: str) -> list[_QualityError]:
+    if HEADER_PATTERN.match(text):
+        return []
     return [
-        error
-        for path in _lean_content_files(root)
-        for error in _forbidden_text_errors(
-            path, allow_holes=is_challenge_source(path.relative_to(root))
+        _QualityError(
+            path,
+            1,
+            "malformed file header: expected exactly the four-line "
+            "Copyright/License/Authors block in order, with no extra "
+            "Source/MSC/Tags/Status fields (those live in "
+            f"projects.yml); see {FILE_HEADERS_DOC}",
         )
     ]
 
 
 def _forbidden_text_errors(
-    path: Path, *, allow_holes: bool = False
+    path: Path, stripped: str, lines: list[str], *, allow_holes: bool = False
 ) -> list[_QualityError]:
+    """Find forbidden tokens in a comment-stripped source and its lines."""
     errors: list[_QualityError] = []
-    stripped = _strip_lean_comments(path.read_text())
-    for line_number, line in enumerate(stripped.splitlines(), start=1):
-        if not FORBIDDEN_TEXT_CANDIDATES.search(line):
+    for literals, pattern, message in FORBIDDEN_TEXT_RULES:
+        present = [literal for literal in literals if literal in stripped]
+        if not present:
             continue
-        for pattern, message in FORBIDDEN_TEXT_RULES:
-            if pattern.search(line):
-                if message is None:
-                    errors.extend(
-                        _sorry_errors(path, line_number, line, allow_holes=allow_holes)
-                    )
-                else:
-                    errors.append(_QualityError(path, line_number, message))
+        for line_number, line in enumerate(lines, start=1):
+            if not any(literal in line for literal in present):
+                continue
+            if not pattern.search(line):
+                continue
+            if message is None:
+                errors.extend(
+                    _sorry_errors(path, line_number, line, allow_holes=allow_holes)
+                )
+            else:
+                errors.append(_QualityError(path, line_number, message))
     return errors
 
 
@@ -373,21 +427,18 @@ def _non_comment_code_lines(text: str) -> int:
     return sum(1 for line in stripped.splitlines() if line.strip())
 
 
-def _check_file_sizes(root: Path) -> list[_QualityError]:
-    return _file_size_errors(_lean_content_files(root), POOL_CODE_LINE_LIMIT)
-
-
-def _file_size_errors(paths: list[Path], limit: int) -> list[_QualityError]:
-    errors: list[_QualityError] = []
-    for path in paths:
-        code_lines = _non_comment_code_lines(path.read_text())
-        if code_lines > limit:
-            errors.append(
-                _QualityError(
-                    path, 1, f"file has {code_lines} code lines; limit is {limit}"
-                )
-            )
-    return errors
+def _file_size_errors(path: Path, lines: list[str]) -> list[_QualityError]:
+    """Bound a source's code lines, given its comment-stripped lines."""
+    code_lines = sum(1 for line in lines if line.strip())
+    if code_lines <= POOL_CODE_LINE_LIMIT:
+        return []
+    return [
+        _QualityError(
+            path,
+            1,
+            f"file has {code_lines} code lines; limit is {POOL_CODE_LINE_LIMIT}",
+        )
+    ]
 
 
 def _declaration_starts(stripped: str) -> list[tuple[int, str]]:
@@ -894,6 +945,7 @@ def _check_projects(
     validation_cache: ValidationCache | None = None,
     *,
     skip_declarations: bool = False,
+    scans: dict[Path, _SourceScan] | None = None,
 ) -> list[_QualityError]:
     data, errors = _load_projects_yaml(root)
     if data is None:
@@ -916,7 +968,7 @@ def _check_projects(
     errors.extend(_check_top_level_project_modules(root, path, projects))
     if errors:
         return errors
-    errors.extend(_check_project_wrapper_imports(root, projects))
+    errors.extend(_check_project_wrapper_imports(root, projects, scans))
     if errors:
         return errors
 
@@ -1067,7 +1119,7 @@ def _check_top_level_project_modules(
 
 
 def _check_project_wrapper_imports(
-    root: Path, projects: list[Any]
+    root: Path, projects: list[Any], scans: dict[Path, _SourceScan] | None = None
 ) -> list[_QualityError]:
     """Require project extraction wrappers to expose their registered entry."""
     entry_modules = {
@@ -1082,7 +1134,7 @@ def _check_project_wrapper_imports(
         if entry_module == wrapper or not path.is_file():
             continue
         if _module_to_path(root, entry_module) not in _reachable_leanpool_files(
-            root, wrapper
+            root, wrapper, scans
         ):
             errors.append(
                 _QualityError(
@@ -1512,17 +1564,19 @@ def run_checks(
     checks = [
         _check_project_indexes,
         _check_project_entry_files,
-        _check_reachability,
-        _check_headers,
-        _check_forbidden_lean_text,
         _check_lake_options,
         _check_style_nolints,
-        _check_file_sizes,
     ]
     errors = [error for check in checks for error in check(root)]
+    scans = _scan_sources(root)
+    errors.extend(error for scan in scans.values() for error in scan.errors)
+    errors.extend(_check_reachability(root, scans))
     errors.extend(
         _check_projects(
-            root, validation_cache, skip_declarations=skip_project_declarations
+            root,
+            validation_cache,
+            skip_declarations=skip_project_declarations,
+            scans=scans,
         )
     )
     if not skip_lean_axioms:

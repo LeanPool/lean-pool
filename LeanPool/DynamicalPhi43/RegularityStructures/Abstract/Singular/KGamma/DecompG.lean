@@ -78,11 +78,11 @@ theorem kGammaS_sub_gamma_apply_emb_growth
     (x y : ParabolicSpace) (k : PolyIndex N') :
     (kGammaS M h P I γ f y - M.gammaMap y x (kGammaS M h P I γ f x)) (P.emb k) =
       (∑ i, (f y - M.gammaMap y x (f x)) i * (if polyDeg N' k < 𝒯.deg i + 2 then
-        jCoeffP M h y i k.1 / multiFactorial k.1 else 0)) +
-      (if polyDeg N' k < γ + 2 then nCoeffS M h f y k.1 / multiFactorial k.1 else 0) -
+        jCoeffP M h y i k.val / multiFactorial k.val else 0)) +
+      (if polyDeg N' k < γ + 2 then nCoeffS M h f y k.val / multiFactorial k.val else 0) -
       M.gammaMap y x (nVecS M h P γ f x) (P.emb k) := by
   have hτV : f y - M.gammaMap y x (f x) ∈ V :=
-    Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).2 _ (hfV x))
+    Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).property _ (hfV x))
   rw [kGammaS_sub_gamma_eq_growth hh hreal hI hV hVb hdeg G hN' hf hfV x y]
   simp only [Pi.add_apply, Pi.sub_apply, hIpoly _ hτV k, jMapP_apply_emb, nVecS_apply_emb]
   ring

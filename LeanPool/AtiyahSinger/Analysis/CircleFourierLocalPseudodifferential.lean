@@ -40,6 +40,70 @@ attribute [local instance] isSmoothComplexBundle_fourierCircleLine
   isSmoothPositiveMeasure_fourierCircleMeasure finrank_real_complex_fact'
 
 
+private theorem circleProjection_weighted_principal
+    (c : OpenPartialHomeomorph Circle (EuclideanSpace ℝ (Fin 1)))
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin 1)) Circle)
+    (b : OpenPartialHomeomorph ℝ Circle)
+    (hb : ∀ t : ℝ, b t = Circle.exp (2 * Real.pi * t)) (hbT : b.target = c.source)
+    (φ ψ : Circle → ℂ) (χ : ℝ → ℝ) (φa ψa : 𝓢(ℝ, ℂ))
+    (hφa : ∀ t : ℝ, φa t = (χ t : ℂ) * φ (b t))
+    (hψa : ∀ t : ℝ, ψa t = (χ t : ℂ) * ψ (b t))
+    (e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))
+    (heT : e.target = univ) (ρ : EuclideanSpace ℝ (Fin 1) → ℝ)
+    (l : EuclideanSpace ℝ (Fin 1) ≃ₗᵢ[ℝ] ℝ)
+    (heval : ∀ y, e y = c (Circle.exp (2 * Real.pi * l y)))
+    (heapp : ∀ t : ℝ, e (l.symm t) = c (b t))
+    (hsource : ∀ x, l (e.symm x) ∈ b.source)
+    (hweights : ∀ t : ℝ, t ∈ b.source → b t ∈ tsupport φ ∪ tsupport ψ →
+      χ t = 1 ∧ ρ (c (b t)) = 1)
+    (hl : l = (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm)
+    (x ξ : EuclideanSpace ℝ (Fin 1)) :
+    ((ρ x * ρ x : ℝ) : ℂ) • cotangentSymbol e (periodicProjectionPrincipalData ψa φa) x ξ =
+      (ψ (c.symm x) * φ (c.symm x)) •
+        (if 0 < circleCovectorCoordinate (c.symm x) (covectorFromChart c (c.symm x) ξ) then
+          ContinuousLinearMap.id ℂ (FourierCircleLine (c.symm x)) else 0) := by
+  classical
+  subst l
+  let l := (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm
+  let Y := EuclideanSpace ℂ (Fin 1)
+  let t := l (e.symm x)
+  have ht : t ∈ b.source := hsource x
+  have hcx : c (b t) = x := by
+    calc
+      _ = e (l.symm t) := (heapp t).symm
+      _ = e (e.symm x) := congrArg e (l.symm_apply_apply _)
+      _ = _ := e.right_inv (heT.symm ▸ mem_univ _)
+  have hbt : b t = c.symm x := by
+    rw [← hcx, c.left_inv (hbT ▸ b.map_source ht)]
+  have hsign : 0 < l ((fderiv ℝ e (e.symm x)).adjoint ξ) ↔
+      0 < circleCovectorCoordinate (c.symm x) (covectorFromChart c (c.symm x) ξ) := by
+    have hx : Circle.exp (2 * Real.pi * l (e.symm x)) ∈ c.source := by
+      rw [← hb t]
+      exact hbT ▸ b.map_source ht
+    have h := circlePeriodOne_fderiv_adjoint c hc e heval (e.symm x) ξ hx
+    change l ((fderiv ℝ e (e.symm x)).adjoint ξ) = (2 * Real.pi) *
+      circleCovectorCoordinate (Circle.exp (2 * Real.pi * t))
+        (covectorFromChart c (Circle.exp (2 * Real.pi * t)) ξ) at h
+    rw [← hb t, hbt] at h
+    rw [h, mul_pos_iff_of_pos_left (mul_pos (by norm_num) Real.pi_pos)]
+  change ((ρ x * ρ x : ℝ) : ℂ) •
+    (if 0 < l ((fderiv ℝ e (e.symm x)).adjoint ξ) then
+      (ψa t * φa t) • ContinuousLinearMap.id ℂ Y else 0) = _
+  simp only [hsign]
+  by_cases hpos : 0 < circleCovectorCoordinate (c.symm x)
+      (covectorFromChart c (c.symm x) ξ)
+  · simp only [hpos, ite_true]
+    rw [hψa, hφa, hbt]
+    by_cases hφzero : φ (c.symm x) = 0
+    · simp only [hφzero, mul_zero, zero_smul, smul_zero]
+    · have hw := hweights t ht (by rw [hbt]; exact Or.inl (subset_closure hφzero))
+      rw [hcx] at hw
+      simp only [hw.1, hw.2, mul_one, Complex.ofReal_one, one_mul, one_smul]
+      apply ContinuousLinearMap.ext
+      intro v
+      rfl
+  · simp only [hpos, ite_false, smul_zero]
+
 private theorem isGlobalSymbol_circleProjection_principalRemainder
     (c : OpenPartialHomeomorph Circle (EuclideanSpace ℝ (Fin 1)))
     (hc : c ∈ atlas (EuclideanSpace ℝ (Fin 1)) Circle) (hcT : c.target = univ)
@@ -139,50 +203,15 @@ private theorem isGlobalSymbol_circleProjection_principalRemainder
   have hlead (x ξ : X) :
       weighted (cotangentSymbol e (periodicProjectionPrincipalData ψa φa)) x ξ =
         aNative x ξ := by
-    let t := l (e.symm x)
-    have ht : t ∈ b.source := hsource x
-    have hcx : c (b t) = x := by
-      rw [← heapp, show l.symm t = e.symm x from l.symm_apply_apply _]
-      exact e.right_inv (heT.symm ▸ mem_univ _)
-    have hbt : b t = c.symm x := by
-      rw [← hcx, c.left_inv (hbT ▸ b.map_source ht)]
-    have hsign : 0 < l ((fderiv ℝ e (e.symm x)).adjoint ξ) ↔
-        0 < circleCovectorCoordinate (c.symm x) (covectorFromChart c (c.symm x) ξ) := by
-      have hx : Circle.exp (2 * Real.pi * l (e.symm x)) ∈ c.source := by
-        rw [← hb t]
-        exact hbT ▸ b.map_source ht
-      have h := circlePeriodOne_fderiv_adjoint c hc e heval (e.symm x) ξ hx
-      change l ((fderiv ℝ e (e.symm x)).adjoint ξ) = (2 * Real.pi) *
-        circleCovectorCoordinate (Circle.exp (2 * Real.pi * t))
-          (covectorFromChart c (Circle.exp (2 * Real.pi * t)) ξ) at h
-      rw [← hb t, hbt] at h
-      rw [h, mul_pos_iff_of_pos_left (mul_pos (by norm_num) Real.pi_pos)]
     have hnative : aNative x ξ = a₀.val (c.symm x)
         (covectorFromChart c (c.symm x) ξ) := by
       dsimp only [aNative, globalSymbolInChart, frame]
       rw [Bundle.Trivial.continuousLinearMapAt_trivialization,
         Bundle.Trivial.symmL_trivialization]
-      apply ContinuousLinearMap.ext
-      intro v
-      rfl
+      exact ContinuousLinearMap.ext (fun _ ↦ rfl)
     rw [hnative, ha₀]
-    change ((ρ x * ρ x : ℝ) : ℂ) •
-      (if 0 < l ((fderiv ℝ e (e.symm x)).adjoint ξ) then
-        (ψa t * φa t) • ContinuousLinearMap.id ℂ Y else 0) = _
-    simp only [hsign]
-    by_cases hpos : 0 < circleCovectorCoordinate (c.symm x)
-        (covectorFromChart c (c.symm x) ξ)
-    · simp only [hpos, ite_true]
-      rw [hψa, hφa, hbt]
-      by_cases hφzero : φ (c.symm x) = 0
-      · simp only [hφzero, mul_zero, zero_smul, smul_zero]
-      · have hw := hweights t ht (by rw [hbt]; exact Or.inl (subset_closure hφzero))
-        rw [hcx] at hw
-        simp only [hw.1, hw.2, mul_one, Complex.ofReal_one, one_mul, one_smul]
-        apply ContinuousLinearMap.ext
-        intro v
-        rfl
-    · simp only [hpos, ite_false, smul_zero]
+    exact circleProjection_weighted_principal c hc b hb hbT φ ψ χ φa ψa hφa hψa
+      e heT ρ l heval heapp hsource hweights rfl x ξ
   -- The inverse native derivative uniformly controls the angular frequency on compact sets.
   have hinverse (x : X) :
       (fderiv ℝ e.symm x).adjoint.comp (fderiv ℝ e (e.symm x)).adjoint =
@@ -376,6 +405,54 @@ private theorem hasOperatorSupport_circleWindowProjection
     exact ⟨l x, hx.elim (fun h ↦ hψ h) (fun h ↦ hφ h), l.symm_apply_apply x⟩
   exact ⟨fun u ↦ (h.1 u).trans hSub, fun u hu ↦ h.2 u (hu.mono_right hSub)⟩
 
+private theorem circleProjection_input_periodization
+    (c : OpenPartialHomeomorph Circle (EuclideanSpace ℝ (Fin 1)))
+    (b : OpenPartialHomeomorph ℝ Circle)
+    (hb : ∀ t : ℝ, b t = Circle.exp (2 * Real.pi * t)) (hbT : b.target = c.source)
+    (e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))
+    (l : EuclideanSpace ℝ (Fin 1) ≃ₗᵢ[ℝ] ℝ)
+    (φ ψ : Circle → ℂ)
+    (hφ : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) 𝓘(ℝ, ℂ) ∞ φ)
+    (hφc : tsupport φ ⊆ c.source) (χ : ℝ → ℝ)
+    (χ₂ ρ : EuclideanSpace ℝ (Fin 1) → ℝ) (φa v : 𝓢(ℝ, ℂ))
+    (hφa : ∀ t : ℝ, φa t = (χ t : ℂ) * φ (b t))
+    (hφaS : tsupport φa ⊆ b.source)
+    (heapp : ∀ t : ℝ, e (l.symm t) = c (b t))
+    (hweights : ∀ t : ℝ, t ∈ b.source → b t ∈ tsupport φ ∪ tsupport ψ →
+      χ t = 1 ∧ χ₂ (l.symm t) = 1 ∧ ρ (c (b t)) = 1)
+    (u : smoothSections (n := 1) (r := 1) FourierCircleLine)
+    (hv : ∀ t : ℝ, v t = (χ₂ (l.symm t) : ℂ) *
+      ((ρ (e (l.symm t)) : ℂ) * u.val (c.symm (e (l.symm t))) 0)) :
+    let u₀ := smoothSectionMul FourierCircleLine φ hφ u
+    let f := SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) φa v
+    ∀ t : ℝ, u₀.val (Circle.exp (2 * Real.pi * t)) 0 =
+      ∑' k : ℤ, f (t + (k : ℝ)) := by
+  let u₀ := smoothSectionMul FourierCircleLine φ hφ u
+  let f := SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) φa v
+  have hf (t : ℝ) : f t = φa t * v t := rfl
+  have hfS : tsupport f ⊆ b.source := by
+    apply (closure_minimal _ (isClosed_tsupport φa)).trans hφaS
+    intro t ht
+    by_contra htφ
+    exact ht (by rw [hf, image_eq_zero_of_notMem_tsupport htφ, zero_mul])
+  have hfeq (t : ℝ) (ht : t ∈ b.source) : f t = u₀.val (b t) 0 := by
+    have hz : b t ∈ c.source := hbT ▸ b.map_source ht
+    rw [hf, hφa, hv, heapp, c.left_inv hz]
+    change (χ t : ℂ) * φ (b t) *
+      ((χ₂ (l.symm t) : ℂ) * ((ρ (c (b t)) : ℂ) * u.val (b t) 0)) =
+        φ (b t) * u.val (b t) 0
+    by_cases hφz : φ (b t) = 0
+    · simp only [hφz, mul_zero, zero_mul]
+    · have hw := hweights t ht (Or.inl (subset_closure hφz))
+      simp only [hw.1, hw.2.1, hw.2.2, Complex.ofReal_one, one_mul]
+  have hu₀zero (z : Circle) (hz : z ∉ b.target) : u₀.val z 0 = 0 := by
+    have hφz : φ z = 0 := image_eq_zero_of_notMem_tsupport
+      (fun h ↦ hz (hbT.symm ▸ hφc h))
+    change φ z * u.val z 0 = 0
+    rw [hφz, zero_mul]
+  exact fun t ↦ circle_eq_tsum_of_tsupport_subset_exp_chart b hb f
+    (fun z ↦ u₀.val z 0) hfS hfeq hu₀zero t
+
 /-- The original localized projection has an exact native piece and its two-branch
 principal symbol, with the same input and output cutoff weights. -/
 theorem exists_circleLocalizedProjection_piece
@@ -500,9 +577,8 @@ theorem exists_circleLocalizedProjection_piece
       sectionInChart, A]
     rfl
   have hframe (z : Circle) (w : Y) :
-      (Bundle.Trivial.trivialization Circle Y).symmL ℂ z w = w := by
-    rw [Bundle.Trivial.symmL_trivialization]
-    rfl
+      (Bundle.Trivial.trivialization Circle Y).symmL ℂ z w = w :=
+    DFunLike.congr_fun (Bundle.Trivial.symmL_trivialization ℂ Circle Y z) w
   have hL : L.toLinearMap = (smoothSectionMul FourierCircleLine ψ hψ).comp
       (P.comp (smoothSectionMul FourierCircleLine φ hφ)) := by
     apply LinearMap.ext
@@ -520,31 +596,8 @@ theorem exists_circleLocalizedProjection_piece
       dsimp only [U]
       rw [cutoffPullbackCLM_apply, hlocalize, hs, PiLp.smul_apply, PiLp.smul_apply]
       rfl
-    have hf (t : ℝ) : f t = φa t * v t := rfl
-    have hfS : tsupport f ⊆ b.source := by
-      apply (closure_minimal _ (isClosed_tsupport φa)).trans (hφas.trans hχS)
-      intro t ht
-      by_contra htφ
-      exact ht (by rw [hf, image_eq_zero_of_notMem_tsupport htφ, zero_mul])
-    have hfeq (t : ℝ) (ht : t ∈ b.source) : f t = u₀.val (b t) 0 := by
-      have hz : b t ∈ c.source := hbT ▸ b.map_source ht
-      rw [hf, hφa, hv, heapp, c.left_inv hz]
-      change (χ t : ℂ) * φ (b t) *
-        ((χ₂ (l.symm t) : ℂ) * ((ρ (c (b t)) : ℂ) * u.val (b t) 0)) =
-          φ (b t) * u.val (b t) 0
-      by_cases hφz : φ (b t) = 0
-      · simp only [hφz, mul_zero, zero_mul]
-      · have hw := hweights t ht (Or.inl (subset_closure hφz))
-        simp only [hw.1, hw.2.1, hw.2.2, Complex.ofReal_one, one_mul]
-    have hu₀zero (z : Circle) (hz : z ∉ b.target) : u₀.val z 0 = 0 := by
-      have hφz : φ z = 0 := image_eq_zero_of_notMem_tsupport
-        (fun h ↦ hz (hbT.symm ▸ hφc h))
-      change φ z * u.val z 0 = 0
-      rw [hφz, zero_mul]
-    have hperiod : ∀ t : ℝ, u₀.val (Circle.exp (2 * Real.pi * t)) 0 =
-        ∑' k : ℤ, f (t + (k : ℝ)) := by
-      exact fun t ↦ circle_eq_tsum_of_tsupport_subset_exp_chart b hb f
-        (fun z ↦ u₀.val z 0) hfS hfeq hu₀zero t
+    have hperiod := circleProjection_input_periodization c b hb hbT e l φ ψ hφ hφc χ χ₂ ρ
+      φa v hφa (hφas.trans hχS) heapp hweights u hv
     have hseries (t : ℝ) : s (Q U (l.symm t)) = ψa t * (P u₀).val (b t) 0 := by
       rw [hQ]
       have h := quantize_periodicProjectionMatrixSymbol ψa φa U (l.symm t)
@@ -589,8 +642,8 @@ theorem exists_circleLocalizedProjection_piece
   refine ⟨L, hL, ?_⟩
   intro T a₀ ha₀
   let := A.frame_mem_atlas
-  have hD : symbolChartDomain FourierCircleLine FourierCircleLine c A.frame A.frame = univ := by
-    simp [symbolChartDomain, A, hcT]
+  have hD : symbolChartDomain FourierCircleLine FourierCircleLine c A.frame A.frame = univ :=
+    by simp [symbolChartDomain, A, hcT]
   refine isGlobalSymbol_circleProjection_principalRemainder c hc hcT b hb hbT φ ψ hφc hψc
     χ φa ψa hφa hψa hcψa hsep e heT he hei ρ hρ hcρ hp q hprincipal L.globalSymbolFunction
     (fun x ξ ↦ L.globalSymbolInChart_globalSymbolFunction x ξ (hD.symm ▸ mem_univ _)) ?_

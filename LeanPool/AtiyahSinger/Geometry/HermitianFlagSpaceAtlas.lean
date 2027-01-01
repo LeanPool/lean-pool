@@ -131,8 +131,8 @@ theorem exists_hermitianFlagLocalChart (r : ℕ)
     intro Q hQ
     have hc : ContinuousAt (fun Q : F ↦ hermitianFlagFrameMatrix b Q.val) Q :=
       (hermitianFlagFrameMatrix_contDiffAt b Q.val hQ.1).continuousAt.comp
-        continuous_subtype_val.continuousAt
-    exact Filter.inter_mem ((hU.preimage continuous_subtype_val).mem_nhds hQ.1)
+        continuous_subtypeVal.continuousAt
+    exact Filter.inter_mem ((hU.preimage continuous_subtypeVal).mem_nhds hQ.1)
       (hc.preimage_mem_nhds (e.open_source.mem_nhds hQ.2))
   have hW : IsOpen W := e.open_target.preimage hψ.continuous
   have hg : ContDiffOn ℝ ∞
@@ -154,7 +154,7 @@ theorem exists_hermitianFlagLocalChart (r : ℕ)
       open_source := hS
       open_target := hW
       continuousOn_toFun := fun Q hQ ↦
-        ((hf Q.val hQ.1).continuousAt.comp continuous_subtype_val.continuousAt).continuousWithinAt
+        ((hf Q.val hQ.1).continuousAt.comp continuous_subtypeVal.continuousAt).continuousWithinAt
       continuousOn_invFun := hqCont }
   refine ⟨c, ?_, f, fun _ ↦ rfl, fun Q hQ ↦ hf Q.val hQ.1, ?_⟩
   · have hfixed (i : Fin r) : P.val i (b i) = b i := by

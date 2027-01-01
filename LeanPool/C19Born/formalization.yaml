@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact spin fractions from discrete charge and face intensities
+  description: For a positive time step, free C19 evolution preserves both spin fractions and
+    positive phase charge when the two initial transverse layers are spatially uniform and
+    proportional to one nonzero polarization with positive signed turn, and both initial χ fields
+    are spatially uniform. The fractions agree with periodic positive-frequency rest charges and
+    a separate face experiment using a prescribed single-site pulse and fixed phase references. In a separate exchange-symmetric detector with positive
+    equal central input weights, omitting either input changes a receiver field coordinate at a
+    different layer. Readouts that respect arm exchange give no exclusive records. As a corollary of
+    the infinite pigeonhole principle, when the same deterministic binary readout sees only the
+    current history of each reset, an adversarial sequence of distinct unit phases can defeat
+    convergence to equal record frequencies.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81P15
+  - 81R05
+sources:
+- title: LeanBornRuleDerivation
+  id: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/LeanBornRuleDerivation
+  id: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+  relationship: adapts
+  note: Upstream revision 08d5120fe813f947bc132ff80fb23327c572aada.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Born.Angles.unique_split
+  - declaration: C19Born.Angles.weights_from_action
+  - declaration: C19Born.Live.all_steps
+  - declaration: C19Born.Optics.combined
+  - declaration: C19Born.Memory.symmetry_iff
+  - declaration: C19Born.Memory.two_contacts
+  - declaration: C19Born.Memory.equal_weights_no_wins
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: The spin fractions are analog quantities. The detector results delimit two classes of deterministic
+    readouts without inferring a probability law.

@@ -248,14 +248,14 @@ theorem node_on_cell [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {n : 
     have hO : IsOArc (connectedComponentIn (bd S) n) := (cuff_statement.{0} S hS).2.2 _ hC
     obtain ⟨φ⟩ := id hO
     obtain ⟨y, hy, hyn⟩ : ∃ y ∈ connectedComponentIn (bd S) n, y ≠ n := by
-      by_cases h1 : (φ 1).1 = n
-      · refine ⟨(φ (Circle.exp Real.pi)).1, (φ _).2, fun h2 => ?_⟩
+      by_cases h1 : (φ 1).val = n
+      · refine ⟨(φ (Circle.exp Real.pi)).val, (φ _).property, fun h2 => ?_⟩
         have h3 : φ (Circle.exp Real.pi) = φ 1 := Subtype.ext (h2.trans h1.symm)
         have h4 := φ.injective h3
         have h5 := congrArg (fun z : Circle => (z : ℂ)) h4
         simp [Circle.coe_exp] at h5
         norm_num at h5
-      · exact ⟨_, (φ 1).2, h1⟩
+      · exact ⟨_, (φ 1).property, h1⟩
     obtain ⟨I, B, hI, -, hu, -⟩ := hO.lines (mem_connectedComponentIn hb) hy (Ne.symm hyn)
     have hIb : I ⊆ bd S := (hu ▸ subset_union_left : I ⊆ _).trans (connectedComponentIn_subset _ _)
     obtain ⟨c, hc, -, -, hnc, -⟩ := exists_border_cell (Δ := univ) hI hIb (subset_univ _) hn

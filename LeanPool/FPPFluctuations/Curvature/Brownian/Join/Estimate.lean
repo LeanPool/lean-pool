@@ -49,10 +49,10 @@ private theorem join_absorb_polynomial {c θ : ℝ} (hc : 0 < c) (hθ : 0 < θ) 
     one_mul] at hh'
   exact hh'
 
-/-- Conditional form of h:join (pl:3064–3067). Terminal localization allows the pinned
-repair to be applied across the whole strip. -/
-theorem layeredProfile_sub_linearExit_of_useful_of_inputs
-    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_respTilt_slope_scales_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev RespTiltSlopeScalesOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
@@ -63,8 +63,12 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
           (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
             c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
           (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
-            scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
-    (h_layeredTime_sub_passageTime_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t)
+
+/-- The statement assumed as `h_layeredTime_sub_passageTime_le_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev LayeredTimeSubPassageTimeLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A : ℝ) (_hA : 1 ≤ A),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
@@ -77,8 +81,12 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
           P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
                 ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
               layeredTime (k ^ 19) i j ω y w} ≤
-            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))))
-    (h_profile_hits_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ)))
+
+/-- The statement assumed as `h_profile_hits_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev ProfileHitsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
@@ -92,15 +100,23 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
               (j = round ((N : ℝ) * t) ∧ walkCost ω π = passageTime ω (vtx 0 0) (vtx N j))) ∧
             ∃ z ∈ π.support, s ≤ z.1 ∧ (z.1 : ℝ) ≤ min (2 * s) N ∧
               B * scaleW μ s t < |lineOffset t 0 z|} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
-    (h_profile_flat_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ)))
+
+/-- The statement assumed as `h_profile_flat_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev ProfileFlatOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
         ∀ B : ℝ, 1 ≤ B →
         P {ω | B * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
-    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ)))
+
+/-- The statement assumed as `h_tangent_secondDiff_scaleR_powers_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev TangentSecondDiffScaleRPowersOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -122,15 +138,28 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
             secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
           (∀ r s : ℝ, 1 ≤ r → r ≤ s →
             c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
-            scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
-    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t)
+
+/-- The statement assumed as `h_exists_abs_deriv_slopeCost_le_of_useful` in
+`layeredProfile_sub_linearExit_of_useful_of_inputs`. -/
+private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
+
+/-- The proof of `layeredProfile_sub_linearExit_of_useful_of_inputs`, stated with names for its
+long hypotheses. -/
+private theorem layeredProfile_sub_linearExit_of_useful_of_inputs_core
+    (h_respTilt_slope_scales_of_useful : RespTiltSlopeScalesOfUsefulInput)
+    (h_layeredTime_sub_passageTime_le_of_useful : LayeredTimeSubPassageTimeLeOfUsefulInput)
+    (h_profile_hits_of_useful : ProfileHitsOfUsefulInput)
+    (h_profile_flat_of_useful : ProfileFlatOfUsefulInput)
+    (h_tangent_secondDiff_scaleR_powers_of_useful : TangentSecondDiffScaleRPowersOfUsefulInput)
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ExistsAbsDerivSlopeCostLeOfUsefulInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (ζ : ℝ) (hζ : 0 < ζ) (hζ' : ζ < 1 / 100) (B r : ℝ) (hB : 0 < B) (hr : 1 ≤ r) :
     ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
       ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
@@ -283,5 +312,102 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
     (Real.one_le_rpow hn₁ (by norm_num)) hrpos.le
   dsimp only [C]
   nlinarith only [hp, mul_le_mul_of_nonneg_left hnr (show 0 ≤ 3 * KM + 1 by positivity)]
+
+/-- Conditional form of h:join (pl:3064–3067). Terminal localization allows the pinned
+repair to be applied across the whole strip. -/
+theorem layeredProfile_sub_linearExit_of_useful_of_inputs
+    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+        ∀ x : ℝ, |x| ≤ 1 → ∃ tq : ℝ,
+          deriv (slopeCost μ) tq = respTilt μ k t x ∧
+          (∀ t' : ℝ, deriv (slopeCost μ) t' = respTilt μ k t x → t' = tq) ∧
+          |tq - t| ≤ C * scaleU μ ((k : ℝ) ^ 20) t ∧ |tq| ≤ 5 / 4 ∧
+          (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
+            c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
+          (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
+            scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
+    (h_layeredTime_sub_passageTime_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A : ℝ) (_hA : 1 ≤ A),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
+        ∀ i j : ℤ, i < j →
+        ((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19 ≤ A * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+        ∀ y w : ℤ, |((w - y : ℤ) : ℝ)| ≤ 2 * (((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19) →
+          (∀ ω, layeredTime (k ^ 19) i j ω y w < ⊤) ∧
+          (∀ ω, ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) ≤
+            layeredTime (k ^ 19) i j ω y w) ∧
+          P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
+                ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
+              layeredTime (k ^ 19) i j ω y w} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))))
+    (h_profile_hits_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+        ∀ s : ℝ, 1 ≤ s → s ≤ N → ∀ B : ℝ, 1 ≤ B →
+        P {ω | ∃ (j : ℤ) (π : (latticeGraph 1).Walk (vtx 0 0) (vtx N j)),
+            ((IsStripWalk 0 N π ∧ (walkCost ω π : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (vtx
+            N j) =
+                (regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal) ∨
+              (2 ≤ N ∧ j = round ((N : ℝ) * t) ∧ IsStripWalk 0 N π ∧
+                ((walkCost ω π : ℝ≥0) : ℝ≥0∞) = stripTime 0 N ω (vtx 0 0) (vtx N j)) ∨
+              (j = round ((N : ℝ) * t) ∧ walkCost ω π = passageTime ω (vtx 0 0) (vtx N j))) ∧
+            ∃ z ∈ π.support, s ≤ z.1 ∧ (z.1 : ℝ) ≤ min (2 * s) N ∧
+              B * scaleW μ s t < |lineOffset t 0 z|} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
+    (h_profile_flat_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+        ∀ B : ℝ, 1 ≤ B →
+        P {ω | B * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
+    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ p₀ p₁ β₀ β₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 1 / 10 ≤ β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
+        0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+        ∀ t : ℝ, |t| ≤ 5 / 4 →
+          (∀ u : ℝ, 0 < u → u ≤ u₀ →
+            0 < secondDiff μ t u ∧
+            c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
+            regTangent μ t (deriv (slopeCost μ) t) u ≤ C * secondDiff μ t u ∧
+            c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) (-u) ∧
+            regTangent μ t (deriv (slopeCost μ) t) (-u) ≤ C * secondDiff μ t u ∧
+            c * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u))) ≤
+              secondDiff μ t u ∧
+            secondDiff μ t u ≤
+              C * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u)))) ∧
+          (∀ u v : ℝ, 0 < u → u ≤ v → v ≤ u₀ →
+            c * (v / u) ^ p₀ * secondDiff μ t u ≤ secondDiff μ t v ∧
+            secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
+          (∀ r s : ℝ, 1 ≤ r → r ≤ s →
+            c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
+      ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (ζ : ℝ) (hζ : 0 < ζ) (hζ' : ζ < 1 / 100) (B r : ℝ) (hB : 0 < B) (hr : 1 ≤ r) :
+    ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      let G := fun (ω : Config 1) (y : ℤ) =>
+        |(layeredProfile (k ^ 19) m (respTilt μ k t x) ω y).toReal -
+          (corLinearExit 0 ((m * k ^ 19 : ℕ) : ℤ) (respTilt μ k t x) y ω).toReal|
+      let Y := ⌊((k : ℝ) ^ 20) ^ B⌋
+      Integrable (fun ω => (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r) P ∧
+      ∫ ω, (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r ∂P ≤
+        C * (((k : ℝ) ^ 20) ^ (1 / 12 : ℝ)) ^ r :=
+  layeredProfile_sub_linearExit_of_useful_of_inputs_core h_respTilt_slope_scales_of_useful
+    h_layeredTime_sub_passageTime_le_of_useful h_profile_hits_of_useful h_profile_flat_of_useful
+    h_tangent_secondDiff_scaleR_powers_of_useful h_exists_abs_deriv_slopeCost_le_of_useful F hU P
+    hP μ hμ ζ hζ hζ' B r hB hr
 
 end FPPCurvature

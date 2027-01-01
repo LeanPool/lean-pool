@@ -180,7 +180,7 @@ theorem exists_quadratic_primitive_correlation_large_modulus :
   have hdim3 : (W.outputDim : ℝ) ^ 3 ≤ Real.exp (3 * r) := by
     calc
       _ ≤ Real.exp r ^ 3 := pow_le_pow_left₀ (Nat.cast_nonneg _) hdim 3
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   let J := (Fin W.outputDim × Fin W.outputDim) × Fin W.outputDim
   let z (ac : J) := 𝔼 h : ZMod N, ‖𝔼 n : ZMod N,
     multiplicativeDerivative f h n * W.cyclicDiagonalDerivative ac.1 ![h, n] *

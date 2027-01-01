@@ -27,7 +27,7 @@ variable {N : ℕ} {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} {κ : Kappa} {κbar
 
 theorem shiftedPi_sub_iPsiCubePsiSq
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .iPsiCubePsiSq B
       (S1 + (C1 + B * S1) + (3 * C1 + 3 * B * S1) +
         (9 * (Cg * C2) + 3 * B * (3 * (Sg * C2 + Cg * S2))) +
@@ -37,8 +37,8 @@ theorem shiftedPi_sub_iPsiCubePsiSq
   refine PiShiftSubBound.of_shiftMom ?_
   intro Ω _ P W ε ε' ξ ξ' c c' hc hc' hW hε hε' hξ hξ' hgr hgr' t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
   have hS1 := SA.nonneg.1
   have hS2 := SA.nonneg.2.1

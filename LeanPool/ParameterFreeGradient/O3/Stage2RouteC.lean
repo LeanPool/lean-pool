@@ -7,8 +7,9 @@ module
 
 
 public import LeanPool.ParameterFreeGradient.O3.Geometry
-public import Mathlib.Analysis.Convex.Strong
-public import Mathlib.Analysis.Convex.Uniform
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.Convex.Uniform.Space
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
 
 /-!

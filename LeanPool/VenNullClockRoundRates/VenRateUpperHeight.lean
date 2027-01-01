@@ -116,7 +116,7 @@ private theorem factorial_ratio_bound (n i : ℕ) (hi : i ≤ n) :
           positivity
         · exact mem_range.mpr (by omega)
       _ ≤ Real.exp (n : ℝ) := Real.sum_le_exp_of_nonneg (by positivity) _
-      _ = _ := by rw [← Real.exp_nat_mul]; simp
+      _ = _ := by rw [← Real.exp_natCast_mul]; simp
   have hQ : (n ! : ℝ) / ((i ! : ℝ) * ((n - i)! : ℝ)) = (n.choose i : ℝ) := by
     apply (div_eq_iff hD.ne').2
     have hh := Nat.choose_mul_factorial_mul_factorial hi

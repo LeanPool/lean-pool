@@ -594,7 +594,7 @@ theorem classWave_mod_bounds (κ : LocalKernelClass) {a₀ r : ℝ} (hr : 0 < r)
   obtain ⟨hs, hsupp, -, hb, -⟩ := classWave_props κ (a₀ := a₀) hr α
   have hd2 := classWave_deriv2_le κ (a₀ := a₀) hr α hA
   have hEc : Continuous (fun y : ℝ => (Real.fourierChar (c * y) : ℂ)) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))
   refine ⟨hs.continuous.mul hEc, fun y => ?_, fun y z => ?_⟩
   · rw [norm_mul, Circle.norm_coe, mul_one]; exact hb y

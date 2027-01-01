@@ -807,13 +807,11 @@ private theorem exists_inverse_exponent_below {a : ℝ} (ha : 0 < a) :
 private theorem kpzLattice_flat_negSobolev_moment_le_of
     (hVD : Smoothing.PropVDBound) (ϑ : ℝ) {t : ℝ} (ht : 0 < t)
     {a : ℝ} (ha : 0 < a) (χ : TestFn) :
-    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop,
-      ∫⁻ ω, localNegSobolevSq a
+    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∫⁻ ω, localNegSobolevSq a
         (Distribution.ofFun ⊤ (fun x => kpzLattice ϑ N t 0 x ω) volume ⊤) χ
         ∂disorderLaw ≤ ENNReal.ofReal C := by
   obtain ⟨p, hp, hpa⟩ := exists_inverse_exponent_below ha
-  obtain ⟨Ccov, hcovN⟩ := kpzLattice_flat_covariance_le_of hVD ϑ
-    (t₀ := t) (t₁ := t) ht
+  obtain ⟨Ccov, hcovN⟩ := kpzLattice_flat_covariance_le_of hVD ϑ (t₀ := t) (t₁ := t) ht
   obtain ⟨N₀, hcov₀⟩ := hcovN.exists
   let y₀ : Plane := EuclideanSpace.single 0 (1 : ℝ)
   have hxy₀ : (0 : Plane) ≠ y₀ := by
@@ -824,8 +822,7 @@ private theorem kpzLattice_flat_negSobolev_moment_le_of
   have hCcov : 0 ≤ Ccov := by
     obtain ⟨hpos, hupper⟩ := hcov₀xy
     have henv := CovarianceKernel.covarianceLogEnvelope_pos ((0 : Plane) - y₀)
-    have hupper' :
-        ProbabilityTheory.covariance (fun ω => kpzLattice ϑ N₀ t 0 0 ω)
+    have hupper' : ProbabilityTheory.covariance (fun ω => kpzLattice ϑ N₀ t 0 0 ω)
           (fun ω => kpzLattice ϑ N₀ t 0 y₀ ω) disorderLaw ≤
             Ccov * CovarianceKernel.covarianceLogEnvelope ((0 : Plane) - y₀) := by
       simpa [CovarianceKernel.covarianceLogEnvelope] using hupper
@@ -911,9 +908,7 @@ private theorem kpzLattice_flat_negSobolev_moment_le_of
   have hmomentEq :=
     lintegral_localNegSobolevSq_ofFun_eq_covariance_of_uniform_second_moment
       disorderLaw hX hXi χ hCsecond hsecond hzero ha
-  have houter :
-      (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (w0 u) * ENNReal.ofReal
-        (∫ q : Plane × Plane,
+  have houter : (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (w0 u) * ENNReal.ofReal (∫ q : Plane × Plane,
           (heatKernel (2 * u) (q.1 - q.2) * (χ q.1 * χ q.2) *
             ProbabilityTheory.covariance (fun ω => kpzLattice ϑ N t 0 q.1 ω)
               (fun ω => kpzLattice ϑ N t 0 q.2 ω) disorderLaw)
@@ -986,9 +981,7 @@ private theorem kpzLattice_flat_negSobolev_moment_le_of
           lintegral_add_left (by fun_prop : Measurable (fun u : ℝ => ENNReal.ofReal (w0 u)))]
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   have hMofReal : ENNReal.ofReal M.toReal = M := ENNReal.ofReal_toReal hMtop.ne
-  have houter' :
-      (∫⁻ u : ℝ in Ioi 0,
-        ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
+  have houter' : (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (u ^ (a - 1) * Real.exp (-u)) * ENNReal.ofReal
           (∫ q : Plane × Plane,
             (heatKernel (2 * u) (q.1 - q.2) * (χ q.1 * χ q.2) *
               ProbabilityTheory.covariance (fun ω => kpzLattice ϑ N t 0 q.1 ω)

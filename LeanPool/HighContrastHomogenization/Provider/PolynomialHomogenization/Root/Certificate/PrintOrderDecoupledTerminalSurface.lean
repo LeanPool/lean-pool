@@ -161,7 +161,7 @@ theorem exists_printOrderDecoupledFiniteTerminalSurface
     nonempty_printOrderParametricFiniteRecurrenceInputs hg join
   have hRounded : ∀ Q : TriadicCube d,
       (join.application.aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar join.application.hS a).1 :
+        (⇑(geom.centeredCoeffSpace abar join.application.hS a).val :
           CoeffField d) := by
     intro Q
     simpa only [geom, PrintOrderToleranceSelectedRoundedSpine.geometry,

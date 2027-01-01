@@ -808,7 +808,10 @@ theorem issueCost_bound : Cost (fun i : I => issueCost P i.S i.T i.v i.h.vpos Δ
   have N := (bank_bound P Δ d).add (tile_bound P Δ d)
   have keep := (h₀.add (h₁.scale 2)).scale 4
   have run := ((h₀.add (h₂.scale 2)).scale 4).add N
-  exact ((h₀.scale 20).add (keep.add run)).add (((pair_cost P d h₁ h₃).add (h₄.scale 2)).scale 4)
+  have first := (h₀.scale 20).add (keep.add run)
+  have second := ((pair_cost P d h₁ h₃).add (h₄.scale 2)).scale 4
+  have total := first.add second
+  exact total
 
 end MatrixMultiplicationAllFields.MatrixExponent.BatchDescent.Beat
 end

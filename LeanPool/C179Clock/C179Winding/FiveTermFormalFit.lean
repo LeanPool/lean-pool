@@ -21,24 +21,25 @@ open Matrix Filter Set C179Analytic.FourGeneratorRecurrence
 open scoped Topology UpperHalfPlane MatrixGroups
 local notation "S" => PowerSeries ℂ
 
-theorem zero_from_germ {c : ℝ} (f : analyticFuncs c) (he : f.1 =ᶠ[𝓝 c] 0) :
+theorem zero_from_germ {c : ℝ} (f : analyticFuncs c) (he : f.val =ᶠ[𝓝 c] 0) :
     realComplexMap c f = 0 := by
-  have hg : realJet c f.1 = realJet c (fun _ => 0) := by
+  have hg : realJet c f.val = realJet c (fun _ => 0) := by
     ext n
     rw [coeff_realJet,coeff_realJet]
     exact congrArg ((n.factorial : ℝ)⁻¹ * ·) (he.iteratedDeriv_eq n)
-  change PowerSeries.map Complex.ofRealHom (realJet c f.1) = 0
+  change PowerSeries.map Complex.ofRealHom (realJet c f.val) = 0
   rw [hg,realJet_const,map_zero,map_zero]
 
 /-- Exact substitution of every one of the original five support monomials
 into formal scalar series. The input is a local real functional equation,
 not pre-existing formal-field data. -/
 theorem support_to_series {c : ℝ} (a : Fin 5 → analyticFuncs c) (g b : analyticFuncs c)
-    (he : ∀ᶠ t in 𝓝 c, ∑ j, (a j).1 t * (g.1 t) ^ (support j).1 * (b.1 t) ^ (support j).2 = 0) :
+    (he : ∀ᶠ t in 𝓝 c,
+      ∑ j, (a j).val t * (g.val t) ^ (support j).1 * (b.val t) ^ (support j).2 = 0) :
     ∑ j, realComplexMap c (a j) * (realComplexMap c g)^(support j).1 *
       (realComplexMap c b)^(support j).2=0 := by
   let w : analyticFuncs c := ∑ j, a j * g^(support j).1 * b^(support j).2
-  have hw : w.1 =ᶠ[𝓝 c] 0 := by
+  have hw : w.val =ᶠ[𝓝 c] 0 := by
     filter_upwards [he] with t ht
     let ev : analyticFuncs c →+* ℝ := (Pi.evalRingHom (fun _ : ℝ => ℝ) t).comp (analyticFuncs
       c).val.toRingHom
@@ -46,14 +47,14 @@ theorem support_to_series {c : ℝ} (a : Fin 5 → analyticFuncs c) (g b : analy
     change ev (∑ j, a j * g^(support j).1 * b^(support j).2)=0
     rw [map_sum]
     simp only [map_mul,map_pow]
-    have hev (v : analyticFuncs c) : ev v=v.1 t := rfl
+    have hev (v : analyticFuncs c) : ev v=v.val t := rfl
     simpa only [hev] using ht
   simpa only [w,map_sum,map_mul,map_pow] using zero_from_germ w hw
 
 /-- The coefficients have their actual real value in the constant term. -/
 theorem real_value {c : ℝ} (f : analyticFuncs c) :
-    (realComplexMap c f).constantCoeff=(f.1 c : ℂ) := by
-  change (PowerSeries.map Complex.ofRealHom (realJet c f.1)).constantCoeff=_
+    (realComplexMap c f).constantCoeff=(f.val c : ℂ) := by
+  change (PowerSeries.map Complex.ofRealHom (realJet c f.val)).constantCoeff=_
   rw [←PowerSeries.coeff_zero_eq_constantCoeff_apply,PowerSeries.coeff_map,
     PowerSeries.coeff_zero_eq_constantCoeff_apply,realJet_zero_value]
   rfl
@@ -73,10 +74,11 @@ ring map on actual real functions, since a locally vanishing difference
 is killed by every Taylor coefficient. -/
 theorem coordinate_to_series {c : ℝ} (G : Fin 4 → analyticFuncs c) (f : analyticFuncs c)
     (p : MvPolynomial (Fin 4) ℚ)
-    (he : (fun t => (MvPolynomial.eval₂Hom (Rat.castHom ℝ) (fun j => (G j).1 t)) p) =ᶠ[𝓝 c] f.1) :
+    (he : (fun t => (MvPolynomial.eval₂Hom (Rat.castHom ℝ) (fun j => (G j).val t)) p) =ᶠ[𝓝 c]
+      f.val) :
     (MvPolynomial.eval₂Hom qSeries (fun j => realComplexMap c (G j))) p = realComplexMap c f := by
   let w : analyticFuncs c := (MvPolynomial.eval₂Hom (qFunc c) G) p
-  have hw : (w-f).1 =ᶠ[𝓝 c] 0 := by
+  have hw : (w-f).val =ᶠ[𝓝 c] 0 := by
     filter_upwards [he] with t ht
     let ev : analyticFuncs c →+* ℝ := (Pi.evalRingHom (fun _ : ℝ => ℝ) t).comp (analyticFuncs
       c).val.toRingHom
@@ -98,12 +100,12 @@ theorem actual_five_support {g : Fin 13 → PGL(2, ℝ)} {u v : ℍ} {y : Fin 13
     ∃ (a : Fin 5 → analyticFuncs v.im) (b : Fin 13 → analyticFuncs v.im) (G : Fin 4 → analyticFuncs
       v.im)
         (B : Fin 13 → analyticFuncs v.im),
-      (∀ t, (a 3).1 t=1) ∧
+      (∀ t, (a 3).val t=1) ∧
       (∀ i, (realComplexMap v.im (b i)).constantCoeff = (y i : ℂ)) ∧
-      supportBipoly (fun i => (a i).1 v.im)=
+      supportBipoly (fun i => (a i).val v.im)=
         Polynomial.C (Polynomial.C (-(Q.coeff 1))⁻¹)*
           (Polynomial.C P-Q.map (Polynomial.C : ℝ →+* Polynomial ℝ)) ∧
-      (∀ i t, (B i).1 t=Real.cosh ((b i).1 t)) ∧
+      (∀ i t, (B i).val t=Real.cosh ((b i).val t)) ∧
       (∀ i : Fin 13, (MvPolynomial.eval₂Hom qSeries (fun j => realComplexMap v.im (G j)))
         (coordinate i.val)=
         realComplexMap v.im (B i)) ∧

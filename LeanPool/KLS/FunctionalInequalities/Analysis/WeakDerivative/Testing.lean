@@ -99,7 +99,7 @@ private theorem integral_weakDeriv_mul_fderiv_eq_swap
       (fun L : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => L w) hv
     have hw' := congrArg
       (fun L : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => L v) hw
-    simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+    simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
       ContinuousLinearMap.flip_apply] at hv' hw'
     have hs :=
       second_derivative_symmetric

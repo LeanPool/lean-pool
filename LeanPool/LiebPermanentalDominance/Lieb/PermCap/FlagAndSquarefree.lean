@@ -9,6 +9,7 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Rep.SchurWeyl
 public import LeanPool.LiebPermanentalDominance.Lieb.Rep.Naruse
 public import LeanPool.LiebPermanentalDominance.Lieb.PermCap.SraTheorem
 public import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Data.Fintype.CardEmbedding
 
 import all LeanPool.LiebPermanentalDominance.Lieb.Rep.SchurPoly
 import all LeanPool.LiebPermanentalDominance.Lieb.Rep.Naruse
@@ -179,11 +180,11 @@ variable {n d : ℕ} {μ : YoungDiagram} (cell : Fin n ≃ μ.cells)
 @[expose] def tabFill (T : ssytBounded μ d) : Fin n → Fin d := fun i => T.label (cell i)
 
 theorem tabFill_val (T : ssytBounded μ d) (i : Fin n) :
-    (tabFill cell T i : ℕ) = T.1 (rowOf cell i) (colOf cell i) := by
+    (tabFill cell T i : ℕ) = T.val (rowOf cell i) (colOf cell i) := by
   simp only [tabFill, ssytBounded.label, rowOf, colOf]
 
 theorem mem_of_cell (i : Fin n) : (rowOf cell i, colOf cell i) ∈ μ :=
-  (μ.mem_cells _).1 (cell i).2
+  (μ.mem_cells _).1 (cell i).property
 
 theorem card_eq_of_cell (e : Fin n ≃ μ.cells) : μ.card = n := by
   have := Fintype.card_congr e
@@ -217,13 +218,13 @@ theorem colOf_lt (i : Fin n) : colOf cell i < n := by
 theorem tabFill_col_mono (T : ssytBounded μ d) {i j : Fin n} (hc : colOf cell i = colOf cell j)
     (hr : rowOf cell i ≤ rowOf cell j) : tabFill cell T i ≤ tabFill cell T j := by
   rw [Fin.le_def, tabFill_val, tabFill_val, hc]
-  exact T.1.col_weak hr (hc ▸ mem_of_cell cell j)
+  exact T.val.col_weak hr (hc ▸ mem_of_cell cell j)
 
 /-- Labels strictly increase down a column of the filling. -/
 theorem tabFill_col_strict (T : ssytBounded μ d) {i j : Fin n} (hc : colOf cell i = colOf cell j)
     (hr : rowOf cell i < rowOf cell j) : tabFill cell T i < tabFill cell T j := by
   rw [Fin.lt_def, tabFill_val, tabFill_val, hc]
-  exact T.1.col_strict hr (hc ▸ mem_of_cell cell j)
+  exact T.val.col_strict hr (hc ▸ mem_of_cell cell j)
 
 /-- The number of positions in column `κ`, row at least `m`, with label above `k`. -/
 @[expose] def colCnt (f : Fin n → Fin d) (κ m k : ℕ) : ℕ :=
@@ -392,9 +393,9 @@ theorem eq_of_fillPot_comp_colStab_eq (T : ssytBounded μ d) {q : Perm (Fin n)}
       omega
   apply Fin.ext
   rcases lt_trichotomy (g (q i₀) : ℕ) (g i₀ : ℕ) with hlt | heq | hgt
-  · exact absurd ((hind _ (g (q i₀)).2).2 hlt) (lt_irrefl _)
+  · exact absurd ((hind _ (g (q i₀)).isLt).2 hlt) (lt_irrefl _)
   · exact heq
-  · exact absurd ((hind _ (g i₀).2).1 hgt) (lt_irrefl _)
+  · exact absurd ((hind _ (g i₀).isLt).1 hgt) (lt_irrefl _)
 
 /-- A column permutation fixing a semistandard filling is trivial. -/
 theorem eq_one_of_tabFill_comp_colStab (T : ssytBounded μ d) {q : Perm (Fin n)}
@@ -411,7 +412,7 @@ theorem eq_one_of_tabFill_comp_colStab (T : ssytBounded μ d) {q : Perm (Fin n)}
   rw [eq_of_rowOf_colOf cell hr hc, Perm.coe_one, id]
 
 theorem card_row_lt_eq_cntLt (T : ssytBounded μ d) (ρ v : ℕ) :
-    #{i | rowOf cell i = ρ ∧ (tabFill cell T i : ℕ) < v} = BenderKnuth.cntLt T.1 ρ v := by
+    #{i | rowOf cell i = ρ ∧ (tabFill cell T i : ℕ) < v} = BenderKnuth.cntLt T.val ρ v := by
   unfold BenderKnuth.cntLt
   refine card_bij (fun i _ => colOf cell i) (fun i hi => ?_) (fun i hi j hj h => ?_)
     fun c hc => ?_
@@ -436,7 +437,7 @@ theorem card_row_lt_eq_cntLt (T : ssytBounded μ d) (ρ v : ℕ) :
 /-- Two semistandard fillings differing by a row permutation coincide. -/
 theorem eq_of_tabFill_eq_comp_rowStab {T T' : ssytBounded μ d} {r : Perm (Fin n)}
     (hr : r ∈ rowStab cell) (h : tabFill cell T' = tabFill cell T ∘ r) : T' = T := by
-  have hcnt : ∀ ρ v, BenderKnuth.cntLt T'.1 ρ v = BenderKnuth.cntLt T.1 ρ v := by
+  have hcnt : ∀ ρ v, BenderKnuth.cntLt T'.val ρ v = BenderKnuth.cntLt T.val ρ v := by
     intro ρ v
     rw [← card_row_lt_eq_cntLt cell, ← card_row_lt_eq_cntLt cell, h]
     refine card_equiv r fun i => ?_
@@ -487,7 +488,7 @@ theorem det_ne_zero_of_triangular {ι : Type*} [Fintype ι] [DecidableEq ι] (B 
   · simp
 
 theorem card_le_rank_of_det_submatrix_ne_zero {ι κ : Type*} [Fintype ι] [DecidableEq ι]
-    [Fintype κ] (A : Matrix κ κ ℂ) (g : ι → κ) (hdet : (A.submatrix g g).det ≠ 0) :
+    [Finite κ] (A : Matrix κ κ ℂ) (g : ι → κ) (hdet : (A.submatrix g g).det ≠ 0) :
     Fintype.card ι ≤ A.rank := by
   have h1 := Matrix.rank_submatrix_le A g g
   have h2 : (A.submatrix g g).rank = Fintype.card ι :=
@@ -497,12 +498,11 @@ theorem card_le_rank_of_det_submatrix_ne_zero {ι κ : Type*} [Fintype ι] [Deci
 theorem trace_eq_rank_of_mul_self {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ)
     (hA : A * A = A) : A.trace = (A.rank : ℂ) := by
   classical
-  have hid : IsIdempotentElem (Matrix.toLin' A) := by
+  have hid : IsIdempotentElem A.mulVecLin := by
     unfold IsIdempotentElem
-    rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hA]
-  rw [← Matrix.trace_toLin'_eq, (LinearMap.IsIdempotentElem.isProj_range _ hid).trace,
-    Matrix.rank]
-  rfl
+    rw [Module.End.mul_eq_comp, ← Matrix.mulVecLin_mul, hA]
+  rw [← Matrix.trace_mulVecLin_eq, (LinearMap.IsIdempotentElem.isProj_range _ hid).trace,
+    ← Matrix.finrank_range_mulVecLin]
 
 end LinearAlgebra
 
@@ -674,24 +674,26 @@ theorem card_labelCount_le_rank (w : Fin d → ℕ) :
   rw [← Fintype.card_subtype]
   refine card_le_rank_of_det_submatrix_ne_zero _
     (fun T : {T : ssytBounded (YoungDiagram.ofPartition p) d // T.labelCount = w} =>
-      tabFill cell T.1) ?_
+      tabFill cell T.val) ?_
   have hc : (spechtChar p 1 / (n.factorial : ℂ)) ≠ 0 :=
     div_ne_zero (spechtChar_one_ne_zero' p) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n))
   have hentry : ∀ T T' : {T : ssytBounded (YoungDiagram.ofPartition p) d // T.labelCount = w},
-      (youngWeightMat p w).submatrix (fun T => tabFill cell T.1) (fun T => tabFill cell T.1) T T' =
+      (youngWeightMat p w).submatrix (fun T => tabFill cell T.val) (fun T => tabFill cell T.val) T
+          T' =
         (spechtChar p 1 / (n.factorial : ℂ)) *
-          tensorAction (ysym cell) (tabFill cell T.1) (tabFill cell T'.1) := by
+          tensorAction (ysym cell) (tabFill cell T.val) (tabFill cell T'.val) := by
     intro T T'
     simp only [Matrix.submatrix_apply, youngWeightMat, weightProj, Matrix.mul_diagonal,
-      tabFill_fillContent, T'.2, ↓reduceIte, mul_one, youngIdempotent, map_smul, Matrix.smul_apply,
+      tabFill_fillContent, T'.property, ↓reduceIte, mul_one, youngIdempotent, map_smul,
+          Matrix.smul_apply,
       smul_eq_mul, youngSymmetrizer_eq_ysym, cell]
-  refine det_ne_zero_of_triangular _ (fun T => fillPot cell (tabFill cell T.1))
+  refine det_ne_zero_of_triangular _ (fun T => fillPot cell (tabFill cell T.val))
     (fun T T' hne h => ?_) fun T => ?_
   · rw [hentry] at h
     exact fillPot_lt_of_tensorAction_ysym_ne_zero cell (right_ne_zero_of_mul h)
       fun he => hne (Subtype.ext he)
   · rw [hentry]
-    exact mul_ne_zero hc (tensorAction_ysym_tabFill_self_ne_zero cell T.1)
+    exact mul_ne_zero hc (tensorAction_ysym_tabFill_self_ne_zero cell T.val)
 
 /-- Weight expansion of the trace of the Young idempotent against a diagonal tensor power. -/
 theorem trace_youngIdempotent_mul_diagonal (β : Fin d → ℂ) :
@@ -846,8 +848,8 @@ open MvPolynomial
 
 theorem tabWeight_apply {μ : YoungDiagram} {d : ℕ} (T : ssytBounded μ d) (j : Fin d) :
     tabWeight T j = T.labelCount j := by
-  rw [tabWeight, Finsupp.finsetSum_apply, ssytBounded.labelCount]
-  simp only [Finsupp.single_apply]
+  rw [tabWeight, _root_.sum_apply, ssytBounded.labelCount]
+  simp only [Finsupp.single_apply, eq_comm (a := j)]
   rw [sum_boole]
   simp
 
@@ -861,7 +863,7 @@ theorem coeff_schurPoly_X {μ : YoungDiagram} {d : ℕ} (m : Fin d →₀ ℕ) :
     rw [monomial_sum_one]
     rfl
   rw [h, MvPolynomial.coeff_sum]
-  simp_rw [MvPolynomial.coeff_monomial]
+  simp_rw [MvPolynomial.coeff_monomial, eq_comm (a := m)]
   rw [sum_boole]
   rfl
 
@@ -936,19 +938,19 @@ theorem card_labelCount_one_eq_sytCount : ∀ (d : ℕ) (μ : YoungDiagram), μ.
     simp_rw [hren, coeff_onesWeight_X_pow_mul_rename, coeff_schurPoly_X,
       tabWeight_eq_onesWeight_iff]
     rw [← sum_filter]
-    refine sum_bij (fun ν _ => ν.1) (fun ν hν => ?_) (fun ν _ ν' _ h => Subtype.ext h)
+    refine sum_bij (fun ν _ => ν.val) (fun ν hν => ?_) (fun ν _ ν' _ h => Subtype.ext h)
       (fun ν hν => ?_) (fun ν hν => ?_)
     · rw [mem_filter] at hν
-      have hle := YoungAux.rowLen_le_of_le ν.2.1
-      have hc : ν.1.card ≤ μ.card := card_le_card (YoungDiagram.cells_subset_iff.2 ν.2.1)
-      exact mem_removableSubdiagrams.2 ⟨ν.2.1, by omega⟩
+      have hle := YoungAux.rowLen_le_of_le ν.property.1
+      have hc : ν.val.card ≤ μ.card := card_le_card (YoungDiagram.cells_subset_iff.2 ν.property.1)
+      exact mem_removableSubdiagrams.2 ⟨ν.property.1, by omega⟩
     · refine ⟨⟨ν, interlaces_of_mem_removableSubdiagrams hν⟩, ?_, rfl⟩
       rw [mem_filter]
       have := (mem_removableSubdiagrams.1 hν).2
       exact ⟨mem_univ _, show μ.card - ν.card = 1 by omega⟩
     · rw [mem_filter] at hν
-      have hc : ν.1.card ≤ μ.card := card_le_card (YoungDiagram.cells_subset_iff.2 ν.2.1)
-      exact card_labelCount_one_eq_sytCount d ν.1 (by omega)
+      have hc : ν.val.card ≤ μ.card := card_le_card (YoungDiagram.cells_subset_iff.2 ν.property.1)
+      exact card_labelCount_one_eq_sytCount d ν.val (by omega)
 
 end Standard
 
@@ -990,7 +992,7 @@ theorem rank_youngWeightMat_one (p : Nat.Partition n) :
       tensorAction (youngIdempotent p) f f = spechtChar p 1 / (n.factorial : ℂ) := by
     intro f hf
     rw [tensorAction_apply, sum_eq_single 1]
-    · rw [youngIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul,
+    · rw [youngIdempotent, coeff_smul, _root_.smul_apply, smul_eq_mul,
         youngSymmetrizer_coeff_one']
       simp
     · intro π _ hπ

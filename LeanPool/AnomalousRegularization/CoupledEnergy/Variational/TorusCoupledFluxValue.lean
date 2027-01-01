@@ -257,32 +257,32 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- One actual coupling flux at reserve `K i`, for an admissible order. -/
 def torusCoupledFluxTerm (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (hp : AVenhance.IsZ2Periodic (A t)) (w : TorusHk (K i' + 1) (h i')) :
     TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)) :=
   torusMultiplyIntervalCoefficient ρ hρ (K i) a b A hA t ht hC hp
-    (torusPositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (torusPositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w)
 
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- Each literal admissible coupling consumes only its declared reserve and coefficient budget. -/
 theorem torusCoupledFluxTerm_factorialNorm_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (hp : AVenhance.IsZ2Periodic (A t)) (w : TorusHk (K i' + 1) (h i')) :
     Real.sqrt (factorialNormSq ρ (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp w).val) ≤
-      ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+      ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)) *
         Real.sqrt (gradFactorialNormSq ρ w.val) := by
   have hm := torusMultiplyIntervalCoefficient_factorialNorm_le ρ hρ (K i) a b A hA t ht hC hp
-    (torusPositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (torusPositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w)
-  have hs := torusPositiveDerivativeTensor_factorialNorm_le ρ hρ (d.1 - 1)
+  have hs := torusPositiveDerivativeTensor_factorialNorm_le ρ hρ (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2 w
   conv_rhs at hs => rw [Nat.sub_sub]
   exact hm.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hs ENNReal.toReal_nonneg)
@@ -507,16 +507,16 @@ variable {ι : Type*} {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusCoupledFluxTerm_norm_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (hp : AVenhance.IsZ2Periodic (A t)) (w : TorusHk (K i' + 1) (h i')) :
     ‖torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp w‖ ≤
-      (((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+      (((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)) *
         Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i))) * ‖w‖ :=
           by
-  let L := (coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)
+  let L := (coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)
   have hL : 0 ≤ L := by unfold L derivativeReserveFactor; positivity
   have hn := jetNorm_le_factorialRoot ρ hρ
     (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp w).val
@@ -546,24 +546,24 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusCoupledFluxTerm_value_ae (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (hp : AVenhance.IsZ2Periodic (A t)) (w : TorusHk (K i' + 1) (h i')) :
     (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp w).val (valueIndex2 (K i)) =ᵐ[
       volume.restrict AVenhance.unitCube] fun x => A t x
-        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-          w.val ⟨⟨d.1 - 1, by
+        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+          w.val ⟨⟨d.val - 1, by
             have := admissibleOrders_reserve K D i i' d
             omega⟩, word⟩ x)) := by
-  let T := torusPositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+  let T := torusPositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2 w
   have hb := fun (l : Fin (K i + 1)) (x : Vec 2) =>
     coefficientOrderSup_derivative_bound ρ hρ (K i) a b A hA l.val
       (Nat.le_of_lt_succ l.isLt) t ht x
   have hm := torusMulCoefficient_value_ae T (A t) hC hp hb
-  have htensor := torusPositiveDerivativeTensor_value_ae (d.1 - 1)
+  have htensor := torusPositiveDerivativeTensor_value_ae (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2 w
   filter_upwards [hm, htensor] with x hx htx
   unfold torusCoupledFluxTerm torusMultiplyIntervalCoefficient

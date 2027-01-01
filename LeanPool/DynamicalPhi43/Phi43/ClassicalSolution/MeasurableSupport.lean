@@ -79,11 +79,11 @@ theorem measurable_of_lipschitz_range
   have hT : Dense T := by
     change Dense {x : closure s | (x : X) ∈ s}
     exact dense_range_subtype_closure s
-  let fT : T → Y := fun x => f ⟨x.1, x.2⟩
-  have hsub : LipschitzWith 1 (fun x : T => (⟨x.1, x.2⟩ : s)) := by
+  let fT : T → Y := fun x => f ⟨x.val, x.property⟩
+  have hsub : LipschitzWith 1 (fun x : T => (⟨x.val, x.property⟩ : s)) := by
     intro x y
     simp only [edist_dist, ENNReal.coe_one, one_mul]
-    change ENNReal.ofReal (dist x.1.1 y.1.1) ≤ ENNReal.ofReal (dist x.1.1 y.1.1)
+    change ENNReal.ofReal (dist x.val.val y.val.val) ≤ ENNReal.ofReal (dist x.val.val y.val.val)
     exact le_rfl
   have hfT : LipschitzWith K fT := by
     simpa only [Function.comp_def, mul_one] using hf.comp hsub
@@ -115,12 +115,12 @@ theorem regularisedNoise_restriction_measurable {Ω : Type*} [MeasurableSpace Ω
     (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε t : ℝ) (ξ : Ω → SpaceTime → ℝ)
     (hξ : IsRegularisedNoise P W ρ ε ξ) :
     Measurable (fun w =>
-      (ContinuousMap.mk (fun z : Set.Icc (0 : ℝ) t × Torus3 => ξ w (z.1.1, z.2)) <| by
+      (ContinuousMap.mk (fun z : Set.Icc (0 : ℝ) t × Torus3 => ξ w (z.1.val, z.2)) <| by
         exact (Continuous.continuous_of_isSmoothOnSpaceTime (hξ.1 w)).comp
-          ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))) := by
+          ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))) := by
   apply ContinuousMap.measurable_iff_eval.2
   intro z
-  simpa using (hξ.2 (z.1.1, z.2)).1
+  simpa using (hξ.2 (z.1.val, z.2)).1
 
 theorem second_deriv_nonpos_of_isLocalMax {f : ℝ → ℝ} {a : ℝ}
     (hmax : IsLocalMax f a) (hf : ContDiff ℝ 2 f) : deriv (deriv f) a ≤ 0 := by

@@ -99,7 +99,7 @@ def solveStage {n : ℕ} (L : (Fin n → CL.𝔽₂) →ₗ[CL.𝔽₂] (Fin n �
 theorem solveStage_correct {n : ℕ}
     (L : (Fin n → CL.𝔽₂) →ₗ[CL.𝔽₂] (Fin n → CL.𝔽₂))
     (v : Fin n → CL.𝔽₂) (hv : ∃ x, L x = v) : L (solveStage L v) = v := by
-  have he : (LinearMap.toMatrix' L).mulVecLin = L := Matrix.toLin'_toMatrix' L
+  have he : (LinearMap.toMatrix' L).mulVecLin = L := LinearMap.mulVecLin_toMatrix' L
   have hv' : ∃ x, (LinearMap.toMatrix' L).mulVec x = v := by
     simpa only [← Matrix.mulVecLin_apply, he] using hv
   have h := matrixSolveProg_correct (LinearMap.toMatrix' L) v hv'

@@ -354,7 +354,7 @@ theorem qParam_pow_mul (τ : ℍ) (n : ℕ) :
   have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
   rw [pow_mul]
   congr 1
-  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   field_simp
@@ -709,8 +709,8 @@ theorem solution
     exact Subtype.ext (by rw [h0]; rfl)
   set af : UpperHalfPlane → ℂ := ((a : ModularCurve.LevelN.ring M) : UpperHalfPlane → ℂ) with haf
   set bf : UpperHalfPlane → ℂ := ((b : ModularCurve.LevelN.ring M) : UpperHalfPlane → ℂ) with hbf
-  have haA : af ∈ ModularCurve.LevelN.ring M := (a : ModularCurve.LevelN.ring M).2
-  have hbA : bf ∈ ModularCurve.LevelN.ring M := (b : ModularCurve.LevelN.ring M).2
+  have haA : af ∈ ModularCurve.LevelN.ring M := (a : ModularCurve.LevelN.ring M).property
+  have hbA : bf ∈ ModularCurve.LevelN.ring M := (b : ModularCurve.LevelN.ring M).property
   have ha'A : (fun τ : UpperHalfPlane => af (γ⁻¹ • τ)) ∈ ModularCurve.LevelN.ring M :=
     hst γ⁻¹ af haA
   have hb'A : (fun τ : UpperHalfPlane => bf (γ⁻¹ • τ)) ∈ ModularCurve.LevelN.ring M :=

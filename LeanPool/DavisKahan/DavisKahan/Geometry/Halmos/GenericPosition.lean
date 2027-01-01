@@ -221,7 +221,7 @@ theorem re_inner_genericCosineBlock (m : genericLeftHalf U V) :
             (genericLeftHalf U V).starProjection (m : H)⟫_𝕜 :=
           (genericLeftHalf U V).inner_starProjection_left_eq_right _ _
       _ = ⟪V.starProjection (m : H), (m : H)⟫_𝕜 := by
-          rw [Submodule.starProjection_eq_self_iff.mpr m.2]
+          rw [Submodule.starProjection_eq_self_iff.mpr m.property]
   rw [h1, inner_starProjection_self]
   norm_cast
 
@@ -235,7 +235,7 @@ theorem re_inner_genericCosineBlock_pos {m : genericLeftHalf U V} (hm : m ≠ 0)
     have hmV : (m : H) ∈ Vᗮ := by
       rwa [Submodule.starProjection_apply_eq_zero_iff] at hzero
     exact hm (Subtype.ext
-      (eq_zero_of_mem_inf_generic_left_of_mem_orthogonal_right U V m.2 hmV))
+      (eq_zero_of_mem_inf_generic_left_of_mem_orthogonal_right U V m.property hmV))
   have hpos : 0 < ‖V.starProjection (m : H)‖ := norm_pos_iff.mpr hne
   positivity
 
@@ -248,7 +248,7 @@ theorem re_inner_genericCosineBlock_lt {m : genericLeftHalf U V} (hm : m ≠ 0) 
     intro hzero
     have heq : (m : H) = V.starProjection (m : H) := by
       rw [← sub_eq_zero]; exact hzero
-    exact hm (Subtype.ext (eq_zero_of_mem_inf_generic_left_of_mem_right U V m.2
+    exact hm (Subtype.ext (eq_zero_of_mem_inf_generic_left_of_mem_right U V m.property
       (heq ▸ V.starProjection_apply_mem (m : H))))
   have hpos : 0 < ‖(m : H) - V.starProjection (m : H)‖ := norm_pos_iff.mpr hne
   have hpy := norm_sq_eq_starProjection_add_orthogonal V (m : H)
@@ -297,7 +297,7 @@ theorem starProjection_eq_cosineBlock_add_crossBlock (m : genericLeftHalf U V) :
       ((genericCosineBlock U V m : genericLeftHalf U V) : H) +
         ((genericCrossBlock U V m : genericRightHalf U V) : H) := by
   have hgen : V.starProjection (m : H) ∈ halmosGenericPart U V :=
-    projection_mem_halmosGenericPart_right U V m.2.2
+    projection_mem_halmosGenericPart_right U V m.property.2
   have hM : ((genericCosineBlock U V m : genericLeftHalf U V) : H) =
       U.starProjection (V.starProjection (m : H)) := by
     have h : ((genericCosineBlock U V m : genericLeftHalf U V) : H) =
@@ -335,7 +335,7 @@ theorem genericCrossBlock_eq_zero_iff (m : genericLeftHalf U V) :
   rw [hB] at hsplit
   simp only [Submodule.coe_zero, add_zero] at hsplit
   have hmemM : V.starProjection (m : H) ∈ genericLeftHalf U V :=
-    hsplit ▸ (genericCosineBlock U V m).2
+    hsplit ▸ (genericCosineBlock U V m).property
   -- It is also in `V`, and `M ⊓ V = ⊥` by generic position.
   have hzero : V.starProjection (m : H) = 0 :=
     eq_zero_of_mem_inf_generic_left_of_mem_right U V hmemM
@@ -344,7 +344,7 @@ theorem genericCrossBlock_eq_zero_iff (m : genericLeftHalf U V) :
   have hmV : (m : H) ∈ Vᗮ := by
     rwa [Submodule.starProjection_apply_eq_zero_iff] at hzero
   exact Subtype.ext
-    (eq_zero_of_mem_inf_generic_left_of_mem_orthogonal_right U V m.2 hmV)
+    (eq_zero_of_mem_inf_generic_left_of_mem_orthogonal_right U V m.property hmV)
 
 
 /-! ## The mirrored block on the `Uᗮ`-half
@@ -396,7 +396,7 @@ theorem starProjection_eq_mirror_add_of_mem_right (n : genericRightHalf U V) :
         (V.starProjection (n : H) -
           U.starProjection (V.starProjection (n : H))) := by
   have hgen : V.starProjection (n : H) ∈ halmosGenericPart U V :=
-    projection_mem_halmosGenericPart_right U V n.2.2
+    projection_mem_halmosGenericPart_right U V n.property.2
   have hM : ((genericCrossBlockMirror U V n : genericLeftHalf U V) : H) =
       U.starProjection (V.starProjection (n : H)) := by
     have h : ((genericCrossBlockMirror U V n : genericLeftHalf U V) : H) =
@@ -417,7 +417,7 @@ theorem genericCrossBlockMirror_eq_zero_iff (n : genericRightHalf U V) :
     genericCrossBlockMirror U V n = 0 ↔ n = 0 := by
   refine ⟨fun hB => ?_, fun hn => by rw [hn, map_zero]⟩
   have hgen : V.starProjection (n : H) ∈ halmosGenericPart U V :=
-    projection_mem_halmosGenericPart_right U V n.2.2
+    projection_mem_halmosGenericPart_right U V n.property.2
   have hsplit := starProjection_eq_mirror_add_of_mem_right U V n
   rw [hB] at hsplit
   simp only [Submodule.coe_zero, zero_add] at hsplit
@@ -431,7 +431,7 @@ theorem genericCrossBlockMirror_eq_zero_iff (n : genericRightHalf U V) :
   have hnV : (n : H) ∈ Vᗮ := by
     rwa [Submodule.starProjection_apply_eq_zero_iff] at hzero
   exact Subtype.ext
-    (eq_zero_of_mem_inf_generic_right_of_mem_orthogonal_right U V n.2 hnV)
+    (eq_zero_of_mem_inf_generic_right_of_mem_orthogonal_right U V n.property hnV)
 
 
 /-! ## Relation to the frontier's chosen invariant
@@ -459,14 +459,14 @@ readings agree on the `U`-half.
 /-- **On the `U`-half, the frontier's generic cosine-square operator is the
 cosine block.** -/
 theorem coe_genericHalmosCosineSq_of_mem_left (m : genericLeftHalf U V) :
-    ((genericHalmosCosineSq U V ⟨(m : H), m.2.2⟩ :
+    ((genericHalmosCosineSq U V ⟨(m : H), m.property.2⟩ :
         halmosGenericPart U V) : H) =
       ((genericCosineBlock U V m : genericLeftHalf U V) : H) := by
   have hmU : U.starProjection (m : H) = (m : H) :=
-    Submodule.starProjection_eq_self_iff.mpr m.2.1
+    Submodule.starProjection_eq_self_iff.mpr m.property.1
   have hmUc : Uᗮ.starProjection (m : H) = 0 := by
     rw [Submodule.starProjection_apply_eq_zero_iff]
-    simpa using m.2.1
+    simpa using m.property.1
   -- Only the first summand survives on the `U`-half.
   have hval : halmosCosineSq U V (m : H) =
       U.starProjection (V.starProjection (m : H)) := by
@@ -476,10 +476,10 @@ theorem coe_genericHalmosCosineSq_of_mem_left (m : genericLeftHalf U V) :
   have hgen : halmosCosineSq U V (m : H) ∈ halmosGenericPart U V := by
     rw [hval]
     exact projection_mem_halmosGenericPart_left U V
-      (projection_mem_halmosGenericPart_right U V m.2.2)
-  have hL : ((genericHalmosCosineSq U V ⟨(m : H), m.2.2⟩ :
+      (projection_mem_halmosGenericPart_right U V m.property.2)
+  have hL : ((genericHalmosCosineSq U V ⟨(m : H), m.property.2⟩ :
       halmosGenericPart U V) : H) = halmosCosineSq U V (m : H) := by
-    have h : ((genericHalmosCosineSq U V ⟨(m : H), m.2.2⟩ :
+    have h : ((genericHalmosCosineSq U V ⟨(m : H), m.property.2⟩ :
         halmosGenericPart U V) : H) =
         (halmosGenericPart U V).starProjection (halmosCosineSq U V (m : H)) := by
       simp [genericHalmosCosineSq, DavisKahan.Sylvester.compressOperator]
@@ -490,7 +490,7 @@ theorem coe_genericHalmosCosineSq_of_mem_left (m : genericLeftHalf U V) :
         (genericLeftHalf U V).starProjection (V.starProjection (m : H)) := by
       simp [genericCosineBlock, DavisKahan.Sylvester.compressOperator]
     rw [h, starProjection_genericLeftHalf_of_mem_generic U V
-      (projection_mem_halmosGenericPart_right U V m.2.2)]
+      (projection_mem_halmosGenericPart_right U V m.property.2)]
   rw [hL, hR, hval]
 
 
@@ -526,7 +526,7 @@ theorem norm_sq_genericCrossBlock (m : genericLeftHalf U V) :
       ((genericCrossBlock U V m : genericRightHalf U V) : H)⟫_𝕜 = 0 :=
     (Submodule.mem_orthogonal _ _).mp
       (genericLeftHalf_le_orthogonal_genericRightHalf U V
-        (genericCosineBlock U V m).2) _ (genericCrossBlock U V m).2
+        (genericCosineBlock U V m).property) _ (genericCrossBlock U V m).property
       |> inner_eq_zero_symm.mp
   have hpy := @norm_add_sq 𝕜 _ _ _ _
     ((genericCosineBlock U V m : genericLeftHalf U V) : H)
@@ -558,12 +558,12 @@ theorem inner_genericCrossBlock (m : genericLeftHalf U V)
           (genericRightHalf U V).starProjection (n : H)⟫_𝕜 :=
         (genericRightHalf U V).inner_starProjection_left_eq_right _ _
     _ = ⟪V.starProjection (m : H), (n : H)⟫_𝕜 := by
-        rw [Submodule.starProjection_eq_self_iff.mpr n.2]
+        rw [Submodule.starProjection_eq_self_iff.mpr n.property]
     _ = ⟪(m : H), V.starProjection (n : H)⟫_𝕜 :=
         V.inner_starProjection_left_eq_right _ _
     _ = ⟪(genericLeftHalf U V).starProjection (m : H),
           V.starProjection (n : H)⟫_𝕜 := by
-        rw [Submodule.starProjection_eq_self_iff.mpr m.2]
+        rw [Submodule.starProjection_eq_self_iff.mpr m.property]
     _ = ⟪(m : H), (genericLeftHalf U V).starProjection
           (V.starProjection (n : H))⟫_𝕜 := by
         rw [(genericLeftHalf U V).inner_starProjection_left_eq_right]
@@ -710,7 +710,7 @@ theorem inner_genericCosineBlock_self (m : genericLeftHalf U V) :
           (genericLeftHalf U V).starProjection (m : H)⟫_𝕜 :=
         (genericLeftHalf U V).inner_starProjection_left_eq_right _ _
     _ = ⟪V.starProjection (m : H), (m : H)⟫_𝕜 := by
-        rw [Submodule.starProjection_eq_self_iff.mpr m.2]
+        rw [Submodule.starProjection_eq_self_iff.mpr m.property]
     _ = ((‖V.starProjection (m : H)‖ : ℝ) : 𝕜) ^ 2 :=
         inner_starProjection_self V (m : H)
 
@@ -753,14 +753,14 @@ theorem mirrorCrossBlock_comp_genericCrossBlock :
   have hAfix : (genericLeftHalf U V).starProjection
       ((genericCosineBlock U V m : genericLeftHalf U V) : H) =
       ((genericCosineBlock U V m : genericLeftHalf U V) : H) :=
-    Submodule.starProjection_eq_self_iff.mpr (genericCosineBlock U V m).2
+    Submodule.starProjection_eq_self_iff.mpr (genericCosineBlock U V m).property
   have hBzero : (genericLeftHalf U V).starProjection
       ((genericCrossBlock U V m : genericRightHalf U V) : H) = 0 := by
     rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.mem_orthogonal]
     intro x hx
     exact inner_eq_zero_symm.mp ((Submodule.mem_orthogonal _ _).mp
       (genericLeftHalf_le_orthogonal_genericRightHalf U V hx) _
-      (genericCrossBlock U V m).2)
+      (genericCrossBlock U V m).property)
   have hexp : V.starProjection
         ((genericCosineBlock U V m : genericLeftHalf U V) : H) +
       V.starProjection
@@ -810,7 +810,7 @@ theorem coe_genericSineBlock (n : genericRightHalf U V) :
       (genericRightHalf U V).starProjection (V.starProjection (n : H)) := by
     simp [genericSineBlock, DavisKahan.Sylvester.compressOperator]
   have hgen : V.starProjection (n : H) ∈ halmosGenericPart U V :=
-    projection_mem_halmosGenericPart_right U V n.2.2
+    projection_mem_halmosGenericPart_right U V n.property.2
   have hMmem : U.starProjection (V.starProjection (n : H)) ∈ genericLeftHalf U V :=
     ⟨U.starProjection_apply_mem _, projection_mem_halmosGenericPart_left U V hgen⟩
   have hzero : (genericRightHalf U V).starProjection
@@ -866,7 +866,7 @@ theorem genericSineBlock_comp_genericCrossBlock :
   have hsplit := starProjection_eq_cosineBlock_add_crossBlock U V m
   have hAmem : ((genericCosineBlock U V m : genericLeftHalf U V) : H) ∈
       (genericRightHalf U V)ᗮ :=
-    genericLeftHalf_le_orthogonal_genericRightHalf U V (genericCosineBlock U V m).2
+    genericLeftHalf_le_orthogonal_genericRightHalf U V (genericCosineBlock U V m).property
   have hAzero : (genericRightHalf U V).starProjection
       ((genericCosineBlock U V m : genericLeftHalf U V) : H) = 0 := by
     rw [Submodule.starProjection_apply_eq_zero_iff]
@@ -874,7 +874,7 @@ theorem genericSineBlock_comp_genericCrossBlock :
   have hBfix : (genericRightHalf U V).starProjection
       ((genericCrossBlock U V m : genericRightHalf U V) : H) =
       ((genericCrossBlock U V m : genericRightHalf U V) : H) :=
-    Submodule.starProjection_eq_self_iff.mpr (genericCrossBlock U V m).2
+    Submodule.starProjection_eq_self_iff.mpr (genericCrossBlock U V m).property
   -- Apply `P_N` to `P_V (A m) + P_V (B m) = A m + B m`.
   have hexp : V.starProjection ((genericCosineBlock U V m : genericLeftHalf U V) : H) +
       V.starProjection ((genericCrossBlock U V m : genericRightHalf U V) : H) =

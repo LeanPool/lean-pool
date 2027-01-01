@@ -347,7 +347,7 @@ theorem exists_unwrapped_family_reflected_correlation
     rw [hAe, hBe]
     ring
   have htwo : Real.exp (-p) ^ 2 = Real.exp (-(2 * p)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
   have hthreshold : (Real.exp (-p) / 3) ^ 2 / 48 = Real.exp (-(2 * p)) / 432 := by
@@ -440,7 +440,7 @@ theorem exists_unwrapped_reflected_correlation {N : ℕ} [NeZero N] {p : ℝ}
   have hBe (y : ZMod N) : B (y.val : ℤ) = star (b y) * star (χ (tripleCyclicEmbed y)) := by
     simp [B, tripleCyclicEmbed]
   have htwo : Real.exp (-p) ^ 2 = Real.exp (-(2 * p)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
   have hthreshold : (Real.exp (-p) / 3) ^ 2 / 48 = Real.exp (-(2 * p)) / 432 := by

@@ -40,8 +40,8 @@ private theorem proper_IArc_not_subset_bd {S : Type*} [TopologicalSpace S]
   obtain ⟨a, b, _, hends, f, hf0, hf1⟩ := hP
   intro hsub
   let t : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
-  have hpt : (f t).1 ∈ P ∩ bd S := ⟨(f t).2, hsub (f t).2⟩
-  have hpair : (f t).1 ∈ ({a, b} : Set S) := hends ▸ hpt
+  have hpt : (f t).val ∈ P ∩ bd S := ⟨(f t).property, hsub (f t).property⟩
+  have hpair : (f t).val ∈ ({a, b} : Set S) := hends ▸ hpt
   rcases hpair with h | h
   · have hft : f t = f 0 := Subtype.ext (h.trans hf0.symm)
     have heq := congrArg Subtype.val (f.injective hft)

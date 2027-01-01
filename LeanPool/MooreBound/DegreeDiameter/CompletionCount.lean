@@ -278,7 +278,7 @@ theorem ofComplete_space_eq_of_mod
     {n parity : ℕ} {F : CompleteFlag K V n}
     {P : PartialFlag (K := K) (V := V) (n := n) parity}
     (h : PartialFlag.ofComplete parity F = P) (i : Fin (n + 1))
-    (hi : i.val % 2 = parity % 2) : F i = P.1 i := by
+    (hi : i.val % 2 = parity % 2) : F i = P.val i := by
   have hi' := congrFun (congrArg Subtype.val h) i
   simpa [PartialFlag.ofComplete, flagPart, hi] using hi'
 
@@ -287,7 +287,7 @@ omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem partialFlag_space_eq_bot_of_mod_ne
     {n parity : ℕ}
     (P : PartialFlag (K := K) (V := V) (n := n) parity)
-    (i : Fin (n + 1)) (hi : i.val % 2 ≠ parity % 2) : P.1 i = ⊥ := by
+    (i : Fin (n + 1)) (hi : i.val % 2 ≠ parity % 2) : P.val i = ⊥ := by
   obtain ⟨F, hF⟩ := P.property
   have hi' := congrFun hF i
   simpa [flagPart, hi] using hi'.symm
@@ -298,7 +298,7 @@ theorem partialFlag_finrank_space_of_mod
     {n parity : ℕ}
     (P : PartialFlag (K := K) (V := V) (n := n) parity)
     (i : Fin (n + 1)) (hi : i.val % 2 = parity % 2) :
-    finrank K (P.1 i) = i.val := by
+    finrank K (P.val i) = i.val := by
   obtain ⟨F, hF⟩ := P.property
   have hPF : PartialFlag.ofComplete parity F = P := Subtype.ext hF
   rw [← ofComplete_space_eq_of_mod hPF i hi, F.finrank_space]
@@ -348,7 +348,7 @@ partial flag can be completed. -/
 abbrev EvenCompletionCoordinates (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
   ∀ j : Fin k,
-    IntermediateSubspace (P.1 (evenLowerRank k j)) (P.1 (evenUpperRank k j))
+    IntermediateSubspace (P.val (evenLowerRank k j)) (P.val (evenUpperRank k j))
 
 /-- The common complete flag selected from a compatible pair.  Its
 uniqueness was proved in `compatible_unique`; choice is used only to define
@@ -370,7 +370,7 @@ omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem completeOfEvenCompatibility_odd (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (x : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 1 (completeOfEvenCompatibility k P x) = x.1 :=
+    PartialFlag.ofComplete 1 (completeOfEvenCompatibility k P x) = x.val :=
   (Classical.choose_spec x.property).2
 
 /-- Extract each intermediate subspace from a compatible odd partial flag. -/
@@ -381,9 +381,9 @@ noncomputable def evenCompletionCoordinates (k : ℕ)
   fun x j ↦ by
     let F := completeOfEvenCompatibility k P x
     have hEven := completeOfEvenCompatibility_even k P x
-    have hlow : F (evenLowerRank k j) = P.1 (evenLowerRank k j) :=
+    have hlow : F (evenLowerRank k j) = P.val (evenLowerRank k j) :=
       ofComplete_space_eq_of_mod hEven _ (by simp [evenLowerRank])
-    have hhigh : F (evenUpperRank k j) = P.1 (evenUpperRank k j) :=
+    have hhigh : F (evenUpperRank k j) = P.val (evenUpperRank k j) :=
       ofComplete_space_eq_of_mod hEven _ (by simp [evenUpperRank])
     refine ⟨F (oddMiddleRank k j), ?_, ?_, ?_⟩
     · rw [← hlow]
@@ -434,15 +434,15 @@ theorem evenCompletionCoordinates_injective (k : ℕ)
         simpa [F, G, hij] using hs
   apply Subtype.ext
   calc
-    x.1 = PartialFlag.ofComplete 1 F :=
+    x.val = PartialFlag.ofComplete 1 F :=
       (completeOfEvenCompatibility_odd k P x).symm
     _ = PartialFlag.ofComplete 1 G := congrArg (PartialFlag.ofComplete 1) hFG
-    _ = y.1 := completeOfEvenCompatibility_odd k P y
+    _ = y.val := completeOfEvenCompatibility_odd k P y
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem evenBoundary_le (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    P.1 (evenLowerRank k j) ≤ P.1 (evenUpperRank k j) := by
+    P.val (evenLowerRank k j) ≤ P.val (evenUpperRank k j) := by
   obtain ⟨F, hF⟩ := P.property
   have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
   rw [← ofComplete_space_eq_of_mod hPF _ (by simp [evenLowerRank]),
@@ -452,8 +452,8 @@ theorem evenBoundary_le (k : ℕ)
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem evenBoundary_finrank (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    finrank K (P.1 (evenUpperRank k j)) =
-      finrank K (P.1 (evenLowerRank k j)) + 2 := by
+    finrank K (P.val (evenUpperRank k j)) =
+      finrank K (P.val (evenLowerRank k j)) + 2 := by
   obtain ⟨F, hF⟩ := P.property
   have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
   rw [← ofComplete_space_eq_of_mod hPF _ (by simp),
@@ -467,7 +467,7 @@ def evenCompletedSpace (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (c : EvenCompletionCoordinates k P) :
     Fin ((2 * k + 1) + 1) → Submodule K V := fun i ↦
-  if hi : i.val % 2 = 0 then P.1 i
+  if hi : i.val % 2 = 0 then P.val i
   else if _hlast : i.val = 2 * k + 1 then ⊤
   else (c ⟨i.val / 2, by omega⟩).space
 
@@ -476,7 +476,7 @@ omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem evenCompletedSpace_of_even (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (c : EvenCompletionCoordinates k P) (i : Fin ((2 * k + 1) + 1))
-    (hi : i.val % 2 = 0) : evenCompletedSpace k P c i = P.1 i := by
+    (hi : i.val % 2 = 0) : evenCompletedSpace k P c i = P.val i := by
   simp [evenCompletedSpace, hi]
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
@@ -640,7 +640,7 @@ theorem natCard_odd_compatible_eq (k : ℕ)
         Nat.card (EvenCompletionCoordinates k P) :=
       Nat.card_congr (evenCompletionEquiv k P)
     _ = ∏ j : Fin k, Nat.card
-          (IntermediateSubspace (P.1 (evenLowerRank k j)) (P.1 (evenUpperRank k j))) :=
+          (IntermediateSubspace (P.val (evenLowerRank k j)) (P.val (evenUpperRank k j))) :=
       Nat.card_pi
     _ = ∏ _j : Fin k, (Nat.card K + 1) := by
       apply Finset.prod_congr rfl
@@ -662,7 +662,7 @@ theorem natCard_odd_compatible_le (k : ℕ)
 abbrev OddCompletionCoordinates (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
   ∀ j : Fin k,
-    IntermediateSubspace (Q.1 (oddLowerRank k j)) (Q.1 (oddUpperRank k j))
+    IntermediateSubspace (Q.val (oddLowerRank k j)) (Q.val (oddUpperRank k j))
 
 /-- Choose the complete flag witnessing compatibility with the given odd partial flag. -/
 noncomputable def completeOfOddCompatibility (k : ℕ)
@@ -675,7 +675,7 @@ omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem completeOfOddCompatibility_even (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (x : {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 0 (completeOfOddCompatibility k Q x) = x.1 :=
+    PartialFlag.ofComplete 0 (completeOfOddCompatibility k Q x) = x.val :=
   (Classical.choose_spec x.property).1
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
@@ -693,9 +693,9 @@ noncomputable def oddCompletionCoordinates (k : ℕ)
   fun x j ↦ by
     let F := completeOfOddCompatibility k Q x
     have hOdd := completeOfOddCompatibility_odd k Q x
-    have hlow : F (oddLowerRank k j) = Q.1 (oddLowerRank k j) :=
+    have hlow : F (oddLowerRank k j) = Q.val (oddLowerRank k j) :=
       ofComplete_space_eq_of_mod hOdd _ (by simp [oddLowerRank])
-    have hhigh : F (oddUpperRank k j) = Q.1 (oddUpperRank k j) :=
+    have hhigh : F (oddUpperRank k j) = Q.val (oddUpperRank k j) :=
       ofComplete_space_eq_of_mod hOdd _ (by simp [oddUpperRank])
     refine ⟨F (evenMiddleRank k j), ?_, ?_, ?_⟩
     · rw [← hlow]
@@ -745,15 +745,15 @@ theorem oddCompletionCoordinates_injective (k : ℕ)
         simpa [F, G, hij] using hs
   apply Subtype.ext
   calc
-    x.1 = PartialFlag.ofComplete 0 F :=
+    x.val = PartialFlag.ofComplete 0 F :=
       (completeOfOddCompatibility_even k Q x).symm
     _ = PartialFlag.ofComplete 0 G := congrArg (PartialFlag.ofComplete 0) hFG
-    _ = y.1 := completeOfOddCompatibility_even k Q y
+    _ = y.val := completeOfOddCompatibility_even k Q y
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem oddBoundary_le (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    Q.1 (oddLowerRank k j) ≤ Q.1 (oddUpperRank k j) := by
+    Q.val (oddLowerRank k j) ≤ Q.val (oddUpperRank k j) := by
   obtain ⟨F, hF⟩ := Q.property
   have hQF : PartialFlag.ofComplete 1 F = Q := Subtype.ext hF
   rw [← ofComplete_space_eq_of_mod hQF _ (by simp [oddLowerRank]),
@@ -763,8 +763,8 @@ theorem oddBoundary_le (k : ℕ)
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem oddBoundary_finrank (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    finrank K (Q.1 (oddUpperRank k j)) =
-      finrank K (Q.1 (oddLowerRank k j)) + 2 := by
+    finrank K (Q.val (oddUpperRank k j)) =
+      finrank K (Q.val (oddLowerRank k j)) + 2 := by
   obtain ⟨F, hF⟩ := Q.property
   have hQF : PartialFlag.ofComplete 1 F = Q := Subtype.ext hF
   rw [← ofComplete_space_eq_of_mod hQF _ (by simp),
@@ -778,7 +778,7 @@ def oddCompletedSpace (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (c : OddCompletionCoordinates k Q) :
     Fin ((2 * k + 1) + 1) → Submodule K V := fun i ↦
-  if hi : i.val % 2 = 1 then Q.1 i
+  if hi : i.val % 2 = 1 then Q.val i
   else if _hzero : i.val = 0 then ⊥
   else (c ⟨i.val / 2 - 1, by omega⟩).space
 
@@ -787,7 +787,7 @@ omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem oddCompletedSpace_of_odd (k : ℕ)
     (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
     (c : OddCompletionCoordinates k Q) (i : Fin ((2 * k + 1) + 1))
-    (hi : i.val % 2 = 1) : oddCompletedSpace k Q c i = Q.1 i := by
+    (hi : i.val % 2 = 1) : oddCompletedSpace k Q c i = Q.val i := by
   simp [oddCompletedSpace, hi]
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
@@ -951,7 +951,7 @@ theorem natCard_even_compatible_eq (k : ℕ)
         Nat.card (OddCompletionCoordinates k Q) :=
       Nat.card_congr (oddCompletionEquiv k Q)
     _ = ∏ j : Fin k, Nat.card
-          (IntermediateSubspace (Q.1 (oddLowerRank k j)) (Q.1 (oddUpperRank k j))) :=
+          (IntermediateSubspace (Q.val (oddLowerRank k j)) (Q.val (oddUpperRank k j))) :=
       Nat.card_pi
     _ = ∏ _j : Fin k, (Nat.card K + 1) := by
       apply Finset.prod_congr rfl
@@ -974,7 +974,7 @@ abbrev NeighborEncoding (k : ℕ)
     (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
   Σ q : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q},
     {P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) //
-      P' ∈ ({R | Compatible R q.1} \ {P} : Set _)}
+      P' ∈ ({R | Compatible R q.val} \ {P} : Set _)}
 
 /-- Encode a graph neighbor by a shared odd flag and a distinct compatible even flag. -/
 noncomputable def encodeNeighbor (k : ℕ)
@@ -985,7 +985,7 @@ noncomputable def encodeNeighbor (k : ℕ)
     have ha := (halvedFlagGraph_adj_iff (K := K) (V := V)).mp P'.property
     let Q := Classical.choose ha.2
     have hQ := Classical.choose_spec ha.2
-    exact ⟨⟨Q, hQ.1⟩, ⟨P'.1, hQ.2, by simpa using ha.1.symm⟩⟩
+    exact ⟨⟨Q, hQ.1⟩, ⟨P'.val, hQ.2, by simpa using ha.1.symm⟩⟩
 
 omit [FiniteDimensional K V] [Finite K] [Finite V] in
 theorem encodeNeighbor_injective (k : ℕ)
@@ -993,7 +993,7 @@ theorem encodeNeighbor_injective (k : ℕ)
     Function.Injective (encodeNeighbor k P) := by
   intro P' P'' h
   apply Subtype.ext
-  have hs := congrArg (fun z : NeighborEncoding k P ↦ z.2.1) h
+  have hs := congrArg (fun z : NeighborEncoding k P ↦ z.2.val) h
   simpa [encodeNeighbor] using hs
 
 /-- The paper's neighbor-set cap `A(A-1)`, where `A = (q+1)^k`.  It does not
@@ -1013,14 +1013,14 @@ theorem halvedFlagGraph_natCard_neighborSet_le_sharp (k : ℕ)
       Nat.card_le_card_of_injective (encodeNeighbor k P) (encodeNeighbor_injective k P)
     _ = ∑ q : Base, Nat.card
           {P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) //
-            P' ∈ ({R | Compatible R q.1} \ {P} : Set _)} :=
+            P' ∈ ({R | Compatible R q.val} \ {P} : Set _)} :=
       Nat.card_sigma
     _ ≤ ∑ _q : Base, (A - 1) := by
       exact Finset.sum_le_sum fun q _ ↦ by
         rw [Nat.card_coe_set_eq,
           Set.ncard_sdiff_singleton_of_mem
-            (show P ∈ {R | Compatible R q.1} from q.2)]
-        exact Nat.sub_le_sub_right (natCard_even_compatible_le k q.1) 1
+            (show P ∈ {R | Compatible R q.val} from q.property)]
+        exact Nat.sub_le_sub_right (natCard_even_compatible_le k q.val) 1
     _ = Nat.card Base * (A - 1) := by
       simp [Nat.card_eq_fintype_card]
     _ ≤ A * (A - 1) := Nat.mul_le_mul_right (A - 1) (natCard_odd_compatible_le k P)

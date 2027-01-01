@@ -182,7 +182,7 @@ theorem fluxCorrectedEllipticityRatioMax_le [NeZero d] (M : ABKModel d) (L k : �
       2 * (d : ℝ) * (Support.fluxCorrectedError M L k s omega ^ 2 + 1) := by
   have h := max_ellipticityRatio_le_homogenizationError (d := d) (originCube d k)
     (Support.fluxCorrectedCoeffFamily M L k (originCube d k) omega) hs
-    (Annealed.sigmaBar M k).2
+    (Annealed.sigmaBar M k).property
   rw [fluxCorrectedEllipticityRatioMax_def,
     Support.fluxCorrectedError_characterization M L k s omega,
     isotropicComparatorMatrix_eq_scalarMatrix]
@@ -208,7 +208,7 @@ theorem ae_fluxCorrectedEllipticityRatioMax_le (M : ABKModel d) (k : ℤ)
   intro L hL
   have heq : Support.fluxCorrectedError M L k (s : ℝ) omega =
       Support.fluxCorrectedErrorRepresentative M L k s omega := hall ⟨L, hL⟩
-  have h := fluxCorrectedEllipticityRatioMax_le M L k s.2 omega
+  have h := fluxCorrectedEllipticityRatioMax_le M L k s.property omega
   rwa [heq] at h
 
 /-! ## 4. The folding step -/

@@ -101,7 +101,7 @@ theorem base_H3_event {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       · rw [← NNReal.coe_le_coe, hTr, Real.coe_toNNReal _ hs0]; exact hs1
       · simpa [regenPath, Real.coe_toNNReal _ hs0] using h
     · rintro ⟨s, hs, h⟩
-      refine ⟨⟨(s : ℝ), s.2, by rw [← hTr]; exact_mod_cast hs⟩, ?_⟩
+      refine ⟨⟨(s : ℝ), s.val_nonneg, by rw [← hTr]; exact_mod_cast hs⟩, ?_⟩
       simpa [regenPath] using h
   rw [e, key]
   have hb := hZ'.base_far_tail hn16 ht01 hd

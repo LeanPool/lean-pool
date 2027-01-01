@@ -466,7 +466,7 @@ theorem tendsto_eLpNorm_tsum_fourier_mul_mFourier (f : 𝓢(ℂ, ℂ)) {p : ℝ}
       (Eventually.of_forall fun R => ae_of_all _ fun y => Set.indicator_le_self _ _ y) ?_
       (ae_of_all _ fun y => ?_)).ennrpow_const _
     · have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hP0 ENNReal.ofReal_ne_top
-        (f.memLp (ENNReal.ofReal p) volume).eLpNorm_lt_top
+        (f.eLpNorm_lt_top (ENNReal.ofReal p) volume)
       rw [ENNReal.toReal_ofReal hp0.le] at this
       exact this.ne
     · refine tendsto_const_nhds.congr' ?_
@@ -474,7 +474,7 @@ theorem tendsto_eLpNorm_tsum_fourier_mul_mFourier (f : 𝓢(ℂ, ℂ)) {p : ℝ}
       exact (Set.indicator_of_mem (s := {y : ℂ | y / R ∈ centredCell}) (a := y) hR
         fun y => ‖f y‖ₑ ^ p).symm
   have hlow := ENNReal.Tendsto.sub hcell herr (Or.inl
-    (f.memLp (ENNReal.ofReal p) volume).eLpNorm_lt_top.ne)
+    (f.eLpNorm_lt_top (ENNReal.ofReal p) volume).ne)
   rw [tsub_zero] at hlow
   have hupp := hcell.add herr
   rw [add_zero] at hupp

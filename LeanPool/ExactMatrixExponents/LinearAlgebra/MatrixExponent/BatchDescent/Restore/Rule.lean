@@ -745,11 +745,8 @@ theorem LocalPrint.write (L : LocalPrint h s hk P hc cost) (hd : d ≤ K) :
   have kernels : (keys : Set (Table F)) ⊆ allow :=
     fun _ ht => Or.inr (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ht))
   have pre := write_prepares (h := h) (s := s) (hk := hk) gf kernels
-  have both : Computes F v allow (Tile.pair T k) (Tile.whole T N)
-      (fun i : (X).state => (board h s hk i).tape) (fun i => (L.out i).whole)
-      (fun _ => 1) (issueCost (Δ := Δ) (t := t) P i₀ (graphCost (Δ := Δ) (t := t) P i₀)) :=
-    net (L := allow) three bf ff (Or.inr (Finset.mem_insert_self ..))
-      (Or.inr (Finset.mem_insert_of_mem (Finset.mem_insert_self ..))) acc
+  have both := net (L := allow) three bf ff (Or.inr (Finset.mem_insert_self ..))
+    (Or.inr (Finset.mem_insert_of_mem (Finset.mem_insert_self ..))) acc
   have final := L.write_computes three pre both
   obtain ⟨count, narrow⟩ := write_label_bounds keys body gate (Template.Mix.few T k z C)
     (fun _ hj => Template.Mix.narrow T k z C hj) hbody.le eqn.le

@@ -163,7 +163,10 @@ include hn hodd hp7 hsmall hin hsq hdeg in
 lemma innerOK_of : InnerOK n p := by
   have hm1 : 1 ≤ p / 2 := by omega
   set β := betaI n p (m := p / 2) with hβdef
-  have hq := q_lt hodd hsmall
+  have hq : 40 * n / p < 400 := by
+    unfold Mcut at hsmall
+    rw [not_le] at hsmall
+    exact (Nat.div_lt_iff_lt_mul (by omega)).mpr (by linarith)
   have hlo : rowsK β (kloI n p) + L0I n p ≤ 37 * n := by rw [rowsK_klo hodd]; unfold L0I; omega
   set kf := kfSel β (37 * n) (L0I n p) (kloI n p) (ktopI n p) with hkf
   have hfeas : rowsK β kf + L0I n p ≤ 37 * n :=
@@ -176,10 +179,16 @@ lemma innerOK_of : InnerOK n p := by
   refine ⟨hodd, hm1, by omega, Sep_PlK hsq, by nlinarith, hdeg, ?_, ?_⟩
   · exact sum_allocK β (37 * n) kf (by omega)
   · -- the zero-class condition
-    have h1 := tmin_allocK_le hm1 (Bse p (40 * n) (3 * n)) β hβ (37 * n) kf
+    have hc : (⟨1, by omega⟩ : Fin (p / 2 + 1)) ≠ 0 := by simp [Fin.ext_iff]
+    have h1 : tmin hm1 (allocK β (37 * n) kf) (Bse p (40 * n) (3 * n)) ≤
+        max (β ⟨1, by omega⟩ : ℚ) (kf + 1) / 2 := by
+      refine (tmin_le hm1 _ _ hc).trans ?_
+      unfold topw allocK
+      rw [ite_eq_right hc, hβ _ hc]
+      have := lrow_le_max kf (β ⟨1, by omega⟩)
+      linarith
     have hA0 : allocI n p (p / 2) 0 = 37 * n - rowsK β kf := by
-      unfold allocI allocK;
-      rw [ite_eq_left rfl]
+      rfl
     have hL0 : L0I n p ≤ allocI n p (p / 2) 0 := by rw [hA0]; omega
     have hL0R : ((L0I n p : ℕ) : ℚ) ≤ (allocI n p (p / 2) 0 : ℚ) := by exact_mod_cast hL0
     rw [Bse_zero_eq]

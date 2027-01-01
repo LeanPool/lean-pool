@@ -86,11 +86,11 @@ theorem bijective_projection : Function.Bijective D.projection := by
 /-- The old topology is exactly the sum of the indicated pieces. -/
 def oldHomeomorph : D.Pieces ≃ₜ X :=
   (Equiv.ofBijective D.projection D.bijective_projection).toHomeomorphOfContinuousOpen
-    (continuous_subtype_val.sumElim
-      (continuous_sigma fun _ ↦ continuous_sigma fun _ ↦ continuous_subtype_val))
-    (D.isClopen_remainder.isOpen.isOpenMap_subtype_val.sumElim
+    (continuous_subtypeVal.sumElim
+      (continuous_sigma fun _ ↦ continuous_sigma fun _ ↦ continuous_subtypeVal))
+    (D.isClopen_remainder.isOpen.isOpenMap_subtypeVal.sumElim
       (isOpenMap_sigma.2 fun j ↦ isOpenMap_sigma.2 fun n ↦
-        (D.clopen (j, n)).isOpen.isOpenMap_subtype_val))
+        (D.clopen (j, n)).isOpen.isOpenMap_subtypeVal))
 
 /-- The extension in its sum-space representation. -/
 abbrev Model := D.remainder ⊕ Σ j, OnePoint (Σ n, D.piece (j, n))

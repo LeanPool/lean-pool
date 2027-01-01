@@ -54,7 +54,7 @@ theorem divided_derivative_lattice_coordinates
     have hc := congrArg (fun x : (σ → ℝ) × (κ → ℝ) => x.2 j) he
     change (productEuclideanEquiv.symm v).2 j = _
     simpa only [derivativeGridPoint, LinearMap.toMatrix'_mulVec,
-      LinearEquiv.coe_coe, Pi.sub_apply] using hc
+      LinearEquiv.coe_toLinearMap, Pi.sub_apply] using hc
   have hh : (fun i => (h i : ℝ)) = (I : ℝ) • y := by
     funext i
     have hi := congrFun hshift i

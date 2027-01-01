@@ -263,9 +263,9 @@ theorem horizontalStrongPairBound_nonneg (N deltaLower deltaUpper : ℝ)
 /-- The first component of the pair map is the `L²` value of the graph element. -/
 theorem norm_horizontalStrongPairMap_fst_le (a : ComplexForm WholePlaneC2H1)
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
-    ‖wholePlaneH1Embedding C2 u.1.1‖ ≤ ‖wholePlaneH1Embedding C2‖ * ‖u‖ :=
-  le_trans ((wholePlaneH1Embedding C2).le_opNorm u.1.1)
-    (mul_le_mul_of_nonneg_left (norm_fst_le u.1)
+    ‖wholePlaneH1Embedding C2 u.val.1‖ ≤ ‖wholePlaneH1Embedding C2‖ * ‖u‖ :=
+  le_trans ((wholePlaneH1Embedding C2).le_opNorm u.val.1)
+    (mul_le_mul_of_nonneg_left (norm_fst_le u.val)
       (ContinuousLinearMap.opNorm_nonneg (wholePlaneH1Embedding C2)))
 
 /-- The image of a graph element under the associated operator is bounded by its graph
@@ -273,30 +273,30 @@ norm. -/
 theorem norm_horizontalAssociatedOperator_op_le (a : ComplexForm WholePlaneC2H1)
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     ‖(horizontalAssociatedOperator a).op u‖ ≤ ‖u‖ := by
-  have hop : (horizontalAssociatedOperator a).op u = -u.1.2 := rfl
+  have hop : (horizontalAssociatedOperator a).op u = -u.val.2 := rfl
   calc ‖(horizontalAssociatedOperator a).op u‖
-      = ‖-u.1.2‖ := congrArg (fun t : WholePlaneC2L2 => ‖t‖) hop
-    _ = ‖u.1.2‖ := norm_neg _
-    _ ≤ ‖u‖ := norm_snd_le u.1
+      = ‖-u.val.2‖ := congrArg (fun t : WholePlaneC2L2 => ‖t‖) hop
+    _ = ‖u.val.2‖ := norm_neg _
+    _ ≤ ‖u‖ := norm_snd_le u.val
 
 /-- The second component of the pair map, the `L²` representative of `Δ_⊥ b`. -/
 theorem norm_horizontalStrongPairMap_snd_le (N delta : ℝ)
     (v : WholePlaneVelocityCoefficients) (a : ComplexForm WholePlaneC2H1)
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     ‖((delta : ℂ)⁻¹) • ((horizontalAssociatedOperator a).op u +
-        horizontalLaplacianDatum N delta v u.1.1)‖ ≤
+        horizontalLaplacianDatum N delta v u.val.1)‖ ≤
       (|delta|⁻¹ * (1 + ‖horizontalLaplacianDatum N delta v‖)) * ‖u‖ := by
   have hinv0 : (0 : ℝ) ≤ |delta|⁻¹ := inv_nonneg.mpr (abs_nonneg delta)
-  have hdatum : ‖horizontalLaplacianDatum N delta v u.1.1‖ ≤
+  have hdatum : ‖horizontalLaplacianDatum N delta v u.val.1‖ ≤
       ‖horizontalLaplacianDatum N delta v‖ * ‖u‖ :=
-    le_trans ((horizontalLaplacianDatum N delta v).le_opNorm u.1.1)
-      (mul_le_mul_of_nonneg_left (norm_fst_le u.1)
+    le_trans ((horizontalLaplacianDatum N delta v).le_opNorm u.val.1)
+      (mul_le_mul_of_nonneg_left (norm_fst_le u.val)
         (ContinuousLinearMap.opNorm_nonneg (horizontalLaplacianDatum N delta v)))
   have hsum : ‖(horizontalAssociatedOperator a).op u +
-      horizontalLaplacianDatum N delta v u.1.1‖ ≤
+      horizontalLaplacianDatum N delta v u.val.1‖ ≤
       (1 + ‖horizontalLaplacianDatum N delta v‖) * ‖u‖ := by
     have hadd := norm_add_le ((horizontalAssociatedOperator a).op u)
-      (horizontalLaplacianDatum N delta v u.1.1)
+      (horizontalLaplacianDatum N delta v u.val.1)
     have hopn := norm_horizontalAssociatedOperator_op_le a u
     have hring : (1 + ‖horizontalLaplacianDatum N delta v‖) * ‖u‖ =
         ‖u‖ + ‖horizontalLaplacianDatum N delta v‖ * ‖u‖ := by ring
@@ -304,13 +304,13 @@ theorem norm_horizontalStrongPairMap_snd_le (N delta : ℝ)
   have hc : ‖((delta : ℂ)⁻¹)‖ = |delta|⁻¹ := by
     rw [norm_inv, Complex.norm_real, Real.norm_eq_abs]
   calc ‖((delta : ℂ)⁻¹) • ((horizontalAssociatedOperator a).op u +
-        horizontalLaplacianDatum N delta v u.1.1)‖
+        horizontalLaplacianDatum N delta v u.val.1)‖
       = |delta|⁻¹ * ‖(horizontalAssociatedOperator a).op u +
-          horizontalLaplacianDatum N delta v u.1.1‖ :=
+          horizontalLaplacianDatum N delta v u.val.1‖ :=
         (norm_smul ((delta : ℂ)⁻¹) ((horizontalAssociatedOperator a).op u +
-            horizontalLaplacianDatum N delta v u.1.1)).trans
+            horizontalLaplacianDatum N delta v u.val.1)).trans
           (congrArg (fun t : ℝ => t * ‖(horizontalAssociatedOperator a).op u +
-            horizontalLaplacianDatum N delta v u.1.1‖) hc)
+            horizontalLaplacianDatum N delta v u.val.1‖) hc)
     _ ≤ |delta|⁻¹ * ((1 + ‖horizontalLaplacianDatum N delta v‖) * ‖u‖) :=
         mul_le_mul_of_nonneg_left hsum hinv0
     _ = (|delta|⁻¹ * (1 + ‖horizontalLaplacianDatum N delta v‖)) * ‖u‖ := by ring
@@ -327,9 +327,9 @@ theorem norm_horizontalStrongPairMap_le (N delta : ℝ) (v : WholePlaneVelocityC
   refine ContinuousLinearMap.opNorm_le_bound _ hP0 fun u => ?_
   have hu0 : (0 : ℝ) ≤ ‖u‖ := norm_nonneg u
   have hval : ‖horizontalStrongPairMap N delta v a u‖ =
-      max ‖wholePlaneH1Embedding C2 u.1.1‖
+      max ‖wholePlaneH1Embedding C2 u.val.1‖
         ‖((delta : ℂ)⁻¹) • ((horizontalAssociatedOperator a).op u +
-          horizontalLaplacianDatum N delta v u.1.1)‖ := Prod.norm_def _
+          horizontalLaplacianDatum N delta v u.val.1)‖ := Prod.norm_def _
   rw [hval]
   refine max_le ?_ ?_
   · exact (norm_horizontalStrongPairMap_fst_le a u).trans

@@ -166,7 +166,7 @@ theorem physicalFluxResponseCap_le_responseBoundEnergyRow [NeZero d]
           constantCoeffMatrixNormHalf a0 * responseOneFromTwoGapFactor b r *
           responseBound i * E := by ring
   unfold ruledPhysicalFluxResponseBoundEnergyCellEnergy
-  exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal hraw) 2
+  exact pow_le_pow_left (ENNReal.ofReal_le_ofReal hraw) 2
 
 end
 

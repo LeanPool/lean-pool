@@ -23,8 +23,8 @@ namespace GoldbergSeymour
 noncomputable def RestrictEdges {V E : Type*} (G : LooplessMultigraph V E) (F : Finset E) :
     LooplessMultigraph V { e // e ∈ F } := by
   classical
-  exact { ends := fun e => G.ends e.1
-          loopless := fun e v => G.loopless e.1 v }
+  exact { ends := fun e => G.ends e.val
+          loopless := fun e v => G.loopless e.val v }
 
 end GoldbergSeymour
 

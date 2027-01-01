@@ -133,10 +133,10 @@ theorem exists_dual_coordinate_operation_bound (s a : ℕ) :
       apply dual_basis_bound
       · intro j
         change |e.repr (dualBaseLinear (-dualConstantLie (dualBaseLinear z.coord))) j| ≤ _
-        simpa only [map_neg, dualBaseLinear_constant, Finsupp.neg_apply, abs_neg] using hbase j
+        simpa only [map_neg, dualBaseLinear_constant, neg_apply, abs_neg] using hbase j
       · intro j
         change |e.repr (dualTangentLinear (-dualConstantLie (dualBaseLinear z.coord))) j| ≤ _
-        simp only [map_neg, dualTangentLinear_constant, neg_zero, map_zero, Finsupp.zero_apply,
+        simp only [map_neg, dualTangentLinear_constant, neg_zero, map_zero, zero_apply,
           abs_zero]
         exact Real.exp_nonneg _
     have hinputs : ∀ r ∈ [z, (dualConstantHom (dualBaseHom z))⁻¹],
@@ -158,14 +158,14 @@ theorem exists_dual_coordinate_operation_bound (s a : ℕ) :
         simpa only [dualBaseLinear_constant] using hg j
       · intro j
         change |e.repr (dualTangentLinear (dualConstantLie g.coord)) j| ≤ _
-        simp only [dualTangentLinear_constant, map_zero, Finsupp.zero_apply, abs_zero]
+        simp only [dualTangentLinear_constant, map_zero, zero_apply, abs_zero]
         exact Real.exp_nonneg _
     have hmiddle : ∀ j, |(realDualBasis e).repr (dualTangentElement (hnil := hnil) x).coord j| ≤
         Real.exp ((p + 2) ^ a) := by
       apply dual_basis_bound
       · intro j
         change |e.repr (dualBaseLinear (dualInfinitesimal x)) j| ≤ _
-        simp only [dualBaseLinear_infinitesimal, map_zero, Finsupp.zero_apply, abs_zero]
+        simp only [dualBaseLinear_infinitesimal, map_zero, zero_apply, abs_zero]
         exact Real.exp_nonneg _
       · intro j
         change |e.repr (dualTangentLinear (dualInfinitesimal x)) j| ≤ _
@@ -173,7 +173,7 @@ theorem exists_dual_coordinate_operation_bound (s a : ℕ) :
     have hright : ∀ j, |(realDualBasis e).repr ((dualConstantHom g)⁻¹).coord j| ≤
         Real.exp ((p + 2) ^ a) := by
       intro j
-      simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hleft j
+      simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hleft j
     have hinputs : ∀ r ∈ [dualConstantHom g, dualTangentElement x, (dualConstantHom g)⁻¹],
         ∀ j, |(realDualBasis e).repr r.coord j| ≤ Real.exp ((p + 2) ^ a) := by
       intro r hr

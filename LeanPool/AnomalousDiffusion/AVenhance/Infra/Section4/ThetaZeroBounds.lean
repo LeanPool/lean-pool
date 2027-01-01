@@ -84,11 +84,11 @@ theorem theta_zero_energy_level_eq_zero
   have hsup : thetaWordSpatialEnergySup θ (thetaCoordinateWord i) = 0 := by
     unfold thetaWordSpatialEnergySup
     have hrange : Set.range (fun t : {t : ℝ // t ∈ Set.Icc (0 : ℝ) 1} =>
-        thetaWordSpatialEnergy θ (thetaCoordinateWord i) t.1) = {0} := by
+        thetaWordSpatialEnergy θ (thetaCoordinateWord i) t.val) = {0} := by
       ext y
       constructor
       · rintro ⟨t, rfl⟩
-        simp [hsp t.1 t.2]
+        simp [hsp t.val t.property]
       · intro hy
         have hy0 : y = 0 := by simpa using hy
         subst y

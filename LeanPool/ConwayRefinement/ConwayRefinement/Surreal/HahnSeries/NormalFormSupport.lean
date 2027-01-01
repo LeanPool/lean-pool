@@ -121,8 +121,8 @@ namespace Surreal
 
 theorem birthday_eq_iInf_fits (x : IGame) [hx : IGame.Numeric x] :
     birthday (.mk x) =
-      ⨅ y : {y : Subtype IGame.Numeric // IGame.Fits y x}, birthday (.mk y.1.1) := by
-  let f (y : {y : Subtype IGame.Numeric // IGame.Fits y x}) := birthday (.mk y.1)
+      ⨅ y : {y : Subtype IGame.Numeric // IGame.Fits y x}, birthday (.mk y.val.val) := by
+  let f (y : {y : Subtype IGame.Numeric // IGame.Fits y x}) := birthday (.mk y.val)
   let : Inhabited {y : Subtype IGame.Numeric // IGame.Fits y x} :=
     ⟨⟨x, hx⟩, IGame.Fits.refl _⟩
   apply (ciInf_le' f default).antisymm'
@@ -141,7 +141,7 @@ namespace IGame
 
 theorem Fits.birthday_le {x y : IGame} [hx : Numeric x] [Numeric y] (h : Fits x y) :
     Surreal.birthday (.mk y) ≤ Surreal.birthday (.mk x) := by
-  let f (x : {x : Subtype Numeric // Fits x y}) := Surreal.birthday (.mk x.1)
+  let f (x : {x : Subtype Numeric // Fits x y}) := Surreal.birthday (.mk x.val)
   rw [Surreal.birthday_eq_iInf_fits y]
   exact ciInf_le' f ⟨⟨x, hx⟩, h⟩
 

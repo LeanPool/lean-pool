@@ -118,35 +118,35 @@ theorem gramBands_disjoint
     {leftLabel rightLabel : FiniteValueLabel a}
     (hlabels : leftLabel ≠ rightLabel) :
     Disjoint
-      (Set.Icc ((leftLabel.1 - η) ^ 2) ((leftLabel.1 + η) ^ 2))
-      (Set.Icc ((rightLabel.1 - η) ^ 2) ((rightLabel.1 + η) ^ 2)) := by
-  have hvals : leftLabel.1 ≠ rightLabel.1 := by
+      (Set.Icc ((leftLabel.val - η) ^ 2) ((leftLabel.val + η) ^ 2))
+      (Set.Icc ((rightLabel.val - η) ^ 2) ((rightLabel.val + η) ^ 2)) := by
+  have hvals : leftLabel.val ≠ rightLabel.val := by
     intro h
     exact hlabels (Subtype.ext h)
-  rcases Finset.mem_image.mp leftLabel.2 with ⟨i, _, hi⟩
-  rcases Finset.mem_image.mp rightLabel.2 with ⟨j, _, hj⟩
-  have hηLeft : η < leftLabel.1 := by simpa only [hi] using hηa i
-  have hηRight : η < rightLabel.1 := by simpa only [hj] using hηa j
-  have hgap : 2 * η < |leftLabel.1 - rightLabel.1| := by
+  rcases Finset.mem_image.mp leftLabel.property with ⟨i, _, hi⟩
+  rcases Finset.mem_image.mp rightLabel.property with ⟨j, _, hj⟩
+  have hηLeft : η < leftLabel.val := by simpa only [hi] using hηa i
+  have hηRight : η < rightLabel.val := by simpa only [hj] using hηa j
+  have hgap : 2 * η < |leftLabel.val - rightLabel.val| := by
     have hij : a i ≠ a j := by simpa only [hi, hj] using hvals
     simpa only [hi, hj] using hsep i j hij
   rw [Set.disjoint_left]
   intro t htLeft htRight
   rcases lt_or_gt_of_ne hvals with hlt | hgt
-  · have hcenter : leftLabel.1 + η < rightLabel.1 - η := by
+  · have hcenter : leftLabel.val + η < rightLabel.val - η := by
       rw [abs_of_neg (sub_neg.mpr hlt)] at hgap
       nlinarith
-    have hleftUpper : 0 < leftLabel.1 + η := by nlinarith [hηLeft, hη0]
-    have hrightLower : 0 < rightLabel.1 - η := by linarith
-    have hsquare : (leftLabel.1 + η) ^ 2 < (rightLabel.1 - η) ^ 2 := by
+    have hleftUpper : 0 < leftLabel.val + η := by nlinarith [hηLeft, hη0]
+    have hrightLower : 0 < rightLabel.val - η := by linarith
+    have hsquare : (leftLabel.val + η) ^ 2 < (rightLabel.val - η) ^ 2 := by
       nlinarith
     exact (not_lt_of_ge htRight.1) (htLeft.2.trans_lt hsquare)
-  · have hcenter : rightLabel.1 + η < leftLabel.1 - η := by
+  · have hcenter : rightLabel.val + η < leftLabel.val - η := by
       rw [abs_of_pos (sub_pos.mpr hgt)] at hgap
       nlinarith
-    have hrightUpper : 0 < rightLabel.1 + η := by nlinarith [hηRight, hη0]
-    have hleftLower : 0 < leftLabel.1 - η := by linarith
-    have hsquare : (rightLabel.1 + η) ^ 2 < (leftLabel.1 - η) ^ 2 := by
+    have hrightUpper : 0 < rightLabel.val + η := by nlinarith [hηRight, hη0]
+    have hleftLower : 0 < leftLabel.val - η := by linarith
+    have hsquare : (rightLabel.val + η) ^ 2 < (leftLabel.val - η) ^ 2 := by
       nlinarith
     exact (not_lt_of_ge htLeft.1) (htRight.2.trans_lt hsquare)
 
@@ -157,44 +157,44 @@ private theorem finiteValueFiber_card_le_gramBand_rank
     (label : FiniteValueLabel (fun i : Fin count => X.approximationNumber (i : ℕ))) :
     ((finiteValueFiber (fun i : Fin count => X.approximationNumber (i : ℕ)) label).card :
       Cardinal) ≤ ((gramSpectralPVM X).proj
-        (Set.Icc ((label.1 - η) ^ 2) ((label.1 + η) ^ 2)) measurableSet_Icc).rank := by
+        (Set.Icc ((label.val - η) ^ 2) ((label.val + η) ^ 2)) measurableSet_Icc).rank := by
   classical
   let a : Fin count → ℝ := fun i => X.approximationNumber (i : ℕ)
   let P := gramSpectralPVM X
   let p : ℕ := (finiteValueFirst a label).val
   let q : ℕ := (finiteValueLast a label).val
-  have hηLabel : η < label.1 := by
-    rcases Finset.mem_image.mp label.2 with ⟨i, _, hi⟩
+  have hηLabel : η < label.val := by
+    rcases Finset.mem_image.mp label.property with ⟨i, _, hi⟩
     simpa only [hi] using hηa i
-  have hlow0 : 0 ≤ label.1 - η := by linarith
+  have hlow0 : 0 ≤ label.val - η := by linarith
   have hlowlt :
-      label.1 - η < X.approximationNumber q := by
-    have hqval : X.approximationNumber q = label.1 := by
+      label.val - η < X.approximationNumber q := by
+    have hqval : X.approximationNumber q = label.val := by
       simpa only [a, q] using finiteValueLast_value a label
     rw [hqval]
     linarith
   have huplt :
-      X.approximationNumber p < label.1 + η := by
-    have hpval : X.approximationNumber p = label.1 := by
+      X.approximationNumber p < label.val + η := by
+    have hpval : X.approximationNumber p = label.val := by
       simpa only [a, p] using finiteValueFirst_value a label
     rw [hpval]
     linarith
   have hlowRank : ((q + 1 : ℕ) : Cardinal) ≤
-      (P.proj (Set.Ici ((label.1 - η) ^ 2)) measurableSet_Ici).rank := by
+      (P.proj (Set.Ici ((label.val - η) ^ 2)) measurableSet_Ici).rank := by
     simpa only [P] using
       natCast_succ_le_rank_gramProjection_Ici_of_lt_approximationNumber
         X q hlow0 hlowlt
   have hupRank :
-      (P.proj (Set.Ioi ((label.1 + η) ^ 2)) measurableSet_Ioi).rank ≤
+      (P.proj (Set.Ioi ((label.val + η) ^ 2)) measurableSet_Ioi).rank ≤
         (p : Cardinal) := by
     simpa only [P] using
       rank_gramProjection_Ioi_le_natCast_of_approximationNumber_lt
         X p (by linarith) huplt
   have hspanRank : (((q + 1) - p : ℕ) : Cardinal) ≤
-      (P.proj (Set.Icc ((label.1 - η) ^ 2) ((label.1 + η) ^ 2))
+      (P.proj (Set.Icc ((label.val - η) ^ 2) ((label.val + η) ^ 2))
         measurableSet_Icc).rank :=
     natCast_sub_le_rank_pvm_Icc_of_cutoff_bounds P
-      (by nlinarith : (label.1 - η) ^ 2 ≤ (label.1 + η) ^ 2)
+      (by nlinarith : (label.val - η) ^ 2 ≤ (label.val + η) ^ 2)
       p (q + 1) hlowRank hupRank
   have hcard : (finiteValueFiber a label).card ≤ q + 1 - p := by
     simpa only [p, q] using finiteValueFiber_card_le_span a label
@@ -209,19 +209,19 @@ private noncomputable def finiteValueIndexEquiv {count : ℕ} (a : Fin count →
   classical
   let Index := Σ label : FiniteValueLabel a,
     {i : Fin count // i ∈ finiteValueFiber a label}
-  let toIndex : Index → Fin count := fun z => z.2.1
+  let toIndex : Index → Fin count := fun z => z.2.val
   have htoIndex_inj : Function.Injective toIndex := by
     rintro ⟨leftLabel, i⟩ ⟨rightLabel, j⟩ hij
-    change i.1 = j.1 at hij
-    have hiVal : a i.1 = leftLabel.1 :=
-      (mem_finiteValueFiber a leftLabel i.1).mp i.2
-    have hjVal : a j.1 = rightLabel.1 :=
-      (mem_finiteValueFiber a rightLabel j.1).mp j.2
-    have hlabelValue : leftLabel.1 = rightLabel.1 := by
+    change i.val = j.val at hij
+    have hiVal : a i.val = leftLabel.val :=
+      (mem_finiteValueFiber a leftLabel i.val).mp i.property
+    have hjVal : a j.val = rightLabel.val :=
+      (mem_finiteValueFiber a rightLabel j.val).mp j.property
+    have hlabelValue : leftLabel.val = rightLabel.val := by
       calc
-        leftLabel.1 = a i.1 := hiVal.symm
-        _ = a j.1 := by rw [hij]
-        _ = rightLabel.1 := hjVal
+        leftLabel.val = a i.val := hiVal.symm
+        _ = a j.val := by rw [hij]
+        _ = rightLabel.val := hjVal
     have hlabel : leftLabel = rightLabel := Subtype.ext hlabelValue
     subst rightLabel
     have hindex : i = j := Subtype.ext hij
@@ -279,7 +279,7 @@ theorem exists_gramSpectralBandModel
       exists_uniform_positive_separation a ha hε
     let P := gramSpectralPVM X
     let band : FiniteValueLabel a → Set ℝ := fun label =>
-      Set.Icc ((label.1 - η) ^ 2) ((label.1 + η) ^ 2)
+      Set.Icc ((label.val - η) ^ 2) ((label.val + η) ^ 2)
     have hbandRank : ∀ label : FiniteValueLabel a,
         ((finiteValueFiber a label).card : Cardinal) ≤
           (P.proj (band label) measurableSet_Icc).rank := by
@@ -295,7 +295,7 @@ theorem exists_gramSpectralBandModel
     choose blockVec hblockOrtho hblockMem using hselect
     let Index := Σ label : FiniteValueLabel a,
       {i : Fin count // i ∈ finiteValueFiber a label}
-    let toIndex : Index → Fin count := fun z => z.2.1
+    let toIndex : Index → Fin count := fun z => z.2.val
     let indexEquiv : Index ≃ Fin count := finiteValueIndexEquiv a
     let allVec : Index → E0 := fun z =>
       blockVec z.1 ((finiteValueFiber a z.1).equivFin z.2)
@@ -343,20 +343,20 @@ theorem exists_gramSpectralBandModel
         ((finiteValueFiber a (indexEquiv.symm i).1).equivFin
           (indexEquiv.symm i).2)
     have hrightValue : ∀ i : Fin count,
-        a i = (indexEquiv.symm i).1.1 := by
+        a i = (indexEquiv.symm i).1.val := by
       intro i
       have heq : toIndex (indexEquiv.symm i) = i := indexEquiv.apply_symm_apply i
-      have hmem := (indexEquiv.symm i).2.2
+      have hmem := (indexEquiv.symm i).2.property
       have hval := (mem_finiteValueFiber a (indexEquiv.symm i).1
-        (indexEquiv.symm i).2.1).mp hmem
-      change (indexEquiv.symm i).2.1 = i at heq
+        (indexEquiv.symm i).2.val).mp hmem
+      change (indexEquiv.symm i).2.val = i at heq
       simpa only [heq] using hval
     have hrightInitial : ∀ i : Fin count, right i ∈ X.polarInitial := by
       intro i
-      have hLabelEta : η < (indexEquiv.symm i).1.1 := by
+      have hLabelEta : η < (indexEquiv.symm i).1.val := by
         have h := hηa i
         rwa [hrightValue i] at h
-      have hLower : 0 < ((indexEquiv.symm i).1.1 - η) ^ 2 :=
+      have hLower : 0 < ((indexEquiv.symm i).1.val - η) ^ 2 :=
         sq_pos_of_pos (sub_pos.mpr hLabelEta)
       exact mem_polarInitial_of_mem_gramBand X hLower
         (by simpa only [P, band] using hrightBand i)
@@ -365,7 +365,7 @@ theorem exists_gramSpectralBandModel
           ((X.approximationNumber (i : ℕ)) ^ 2 : ℂ) • right i‖ ≤
             ε * X.approximationNumber (i : ℕ) / 4 := by
       intro i
-      have hLabelEta : η < (indexEquiv.symm i).1.1 := by
+      have hLabelEta : η < (indexEquiv.symm i).1.val := by
         have h := hηa i
         rwa [hrightValue i] at h
       have hnorm : ‖right i‖ = 1 := hrightOrtho.norm_eq_one i

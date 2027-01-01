@@ -127,7 +127,7 @@ theorem cutoffCorner_beamTrialCutoff (ε : ℝ) :
   refine ContinuousLinearMap.ext fun z => ?_
   refine Subtype.ext ?_
   rw [DavisKahan1970.coe_cutoffCorner_apply]
-  exact Submodule.starProjection_eq_self_iff.2 z.2
+  exact Submodule.starProjection_eq_self_iff.2 z.property
 
 /-- The constant cutoff family converges strongly to the identity. -/
 theorem stronglyTendsto_cutoffCorner_beamTrialCutoff (ε : ℝ) :
@@ -145,8 +145,8 @@ theorem reflectionResidualCorner_beamRitzOffDiagonal (ε : ℝ) :
       = (beamTrialᗮ.subtypeL).adjoint ∘L (beamTrialBlock ε).residual := by
   refine ContinuousLinearMap.ext fun z => ?_
   have hz : beamRitzOffDiagonal ε (z : BeamL2) = (beamTrialBlock ε).residual z := by
-    rw [beamRitzOffDiagonal_apply, Submodule.starProjection_eq_self_iff.2 z.2,
-      starProjection_orthogonal_eq_zero_of_mem_beamTrial z.2, map_zero, map_zero,
+    rw [beamRitzOffDiagonal_apply, Submodule.starProjection_eq_self_iff.2 z.property,
+      starProjection_orthogonal_eq_zero_of_mem_beamTrial z.property, map_zero, map_zero,
       add_zero, beamTrialBlock_residual_apply,
       Submodule.starProjection_orthogonal_apply]
     rfl

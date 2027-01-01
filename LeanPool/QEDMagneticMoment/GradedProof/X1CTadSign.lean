@@ -88,9 +88,9 @@ variable {N : ℕ} {κ : Fin N → Wick.VertexKind} (e δ₁ δ₂ δm δ₃ m :
 
 /-- A `gauge` or `gaugeCt` factor is odd under the `γ⁵` signs (at any momenta). -/
 theorem vertexFactor_gl_mul_sgn {s : Wick.FermionVertex κ}
-    (h : κ s.1 = .gauge ∨ κ s.1 = .gaugeCt) :
-    Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ' kA' s.1 * (sgn (α s) * sgn (β s)) =
-      -Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA s.1 := by
+    (h : κ s.val = .gauge ∨ κ s.val = .gaugeCt) :
+    Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ' kA' s.val * (sgn (α s) * sgn (β s)) =
+      -Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA s.val := by
   rcases h with h | h
   · rw [QED.TwoLoop.Relabel.vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ h,
       QED.TwoLoop.Relabel.vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ h]
@@ -100,10 +100,10 @@ theorem vertexFactor_gl_mul_sgn {s : Wick.FermionVertex κ}
     linear_combination (I * ((δ₁ * e : ℝ) : ℂ)) * gamma_mul_sgn _ (α s) (β s)
 
 /-- A `fermionCt` factor at the reflected fermion momentum, times the `γ⁵` signs. -/
-theorem vertexFactor_fct_mul_sgn {s : Wick.FermionVertex κ} (h : κ s.1 = .fermionCt)
+theorem vertexFactor_fct_mul_sgn {s : Wick.FermionVertex κ} (h : κ s.val = .fermionCt)
     (hψ : kψ' s = -kψ s) :
-    Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ' kA' s.1 * (sgn (α s) * sgn (β s)) =
-      Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA s.1 := by
+    Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ' kA' s.val * (sgn (α s) * sgn (β s)) =
+      Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA s.val := by
   obtain ⟨t, ht⟩ := s
   rw [QED.TwoLoop.Relabel.vertexFactor_eq_of_fermionCt _ _ _ _ _ _ _ _ _ _ _ h,
     QED.TwoLoop.Relabel.vertexFactor_eq_of_fermionCt _ _ _ _ _ _ _ _ _ _ _ h]
@@ -115,7 +115,8 @@ theorem vertexFactor_fct_mul_sgn {s : Wick.FermionVertex κ} (h : κ s.1 = .ferm
 
 /-- A vertex factor depends only on the momentum of its fermion field and, up to sign, of its
 photon fields. -/
-theorem vertexFactor_congr_mom (t : Fin N) (hψ : ∀ s : Wick.FermionVertex κ, s.1 = t → kψ' s = kψ s)
+theorem vertexFactor_congr_mom (t : Fin N) (hψ : ∀ s : Wick.FermionVertex κ, s.val = t → kψ' s =
+    kψ s)
     (hA : ∀ a : Wick.PhotonSlot κ, a.1 = t → kA' a = kA a ∨ kA' a = -kA a) :
     Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ' kA' t =
       Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA t := by
@@ -146,16 +147,16 @@ def reflMom (k : Line C → Fin 4 → ℝ) : Line C → Fin 4 → ℝ :=
 /-- **A tadpole side**: a set `T` of vertices closed under the fermion pairing, with no external
 attached, and with an odd number of `gauge` and `gaugeCt` vertices. -/
 structure TadSide (C : Contraction 1 nA κ) (T : Fin N → Prop) [DecidablePred T] : Prop where
-  closed : ∀ x, isZ (fun s : Wick.FermionVertex κ => T s.1) (C.1.1 x) =
-    isZ (fun s : Wick.FermionVertex κ => T s.1) x
-  photon : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ T a.1
-  odd : Odd (Finset.univ.filter fun s : {s : Wick.FermionVertex κ // T s.1} =>
-    κ s.1.1 = .gauge ∨ κ s.1.1 = .gaugeCt).card
+  closed : ∀ x, isZ (fun s : Wick.FermionVertex κ => T s.val) (C.val.1 x) =
+    isZ (fun s : Wick.FermionVertex κ => T s.val) x
+  photon : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ T a.1
+  odd : Odd (Finset.univ.filter fun s : {s : Wick.FermionVertex κ // T s.val} =>
+    κ s.val.val = .gauge ∨ κ s.val.val = .gaugeCt).card
 
 variable {T}
 
 theorem psiMomentum₂_reflMom_of_T (hT : TadSide C T) (pIn : Fin 1 → Fin 4 → ℝ)
-    (k : Line C → Fin 4 → ℝ) {s : Wick.FermionVertex κ} (hs : T s.1) :
+    (k : Line C → Fin 4 → ℝ) {s : Wick.FermionVertex κ} (hs : T s.val) :
     psiMomentum₂ C pIn (reflMom T k) s = -psiMomentum₂ C pIn k s := by
   unfold psiMomentum₂
   split
@@ -166,7 +167,7 @@ theorem psiMomentum₂_reflMom_of_T (hT : TadSide C T) (pIn : Fin 1 → Fin 4 �
   · simp [reflMom, Line.ends, hs]
 
 theorem psiMomentum₂_reflMom_of_not (pIn : Fin 1 → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
-    {s : Wick.FermionVertex κ} (hs : ¬ T s.1) :
+    {s : Wick.FermionVertex κ} (hs : ¬ T s.val) :
     psiMomentum₂ C pIn (reflMom T k) s = psiMomentum₂ C pIn k s := by
   unfold psiMomentum₂
   split
@@ -180,11 +181,11 @@ theorem photonMomentum₂_reflMom (hT : TadSide C T) (kIn : Fin nA → Fin 4 →
       if T a.1 then -photonMomentum₂ C kIn k a else photonMomentum₂ C kIn k a := by
   unfold photonMomentum₂
   by_cases ha : T a.1
-  · have hext : (∑ j, if C.1.2 (.inl j) = .inr a then kIn j else 0) = 0 :=
+  · have hext : (∑ j, if C.val.2 (.inl j) = .inr a then kIn j else 0) = 0 :=
       Finset.sum_eq_zero fun j _ => by
         rw [ite_eq_right_iff]
         exact fun h => absurd ha (hT.photon j a h)
-    have key : ∀ g : PhotonLine C, (g.head = a ∨ g.1 = a) →
+    have key : ∀ g : PhotonLine C, (g.head = a ∨ g.val = a) →
         reflMom T k (.inr g) = -k (.inr g) := by
       rintro g (h | h)
       · simp [reflMom, Line.ends, h, ha]
@@ -197,8 +198,8 @@ theorem photonMomentum₂_reflMom (hT : TadSide C T) (kIn : Fin nA → Fin 4 →
     refine Finset.sum_congr rfl fun g _ => ?_
     have k1 := fun h => key g (.inl h)
     have k2 := fun h => key g (.inr h)
-    by_cases h1 : g.head = a <;> by_cases h2 : g.1 = a <;> simp [h1, h2, k1, k2]
-  · have key : ∀ g : PhotonLine C, (g.head = a ∨ g.1 = a) →
+    by_cases h1 : g.head = a <;> by_cases h2 : g.val = a <;> simp [h1, h2, k1, k2]
+  · have key : ∀ g : PhotonLine C, (g.head = a ∨ g.val = a) →
         reflMom T k (.inr g) = k (.inr g) := by
       rintro g (h | h)
       · simp [reflMom, Line.ends, h, ha]
@@ -211,7 +212,7 @@ theorem photonMomentum₂_reflMom (hT : TadSide C T) (kIn : Fin nA → Fin 4 →
     refine Finset.sum_congr rfl fun g _ => ?_
     have k1 := fun h => key g (.inl h)
     have k2 := fun h => key g (.inr h)
-    by_cases h1 : g.head = a <;> by_cases h2 : g.1 = a <;> simp [h1, h2, k1, k2]
+    by_cases h1 : g.head = a <;> by_cases h2 : g.val = a <;> simp [h1, h2, k1, k2]
 
 theorem reflMom_eq_or_neg (k : Line C → Fin 4 → ℝ) (l : Line C) :
     reflMom T k l = k l ∨ reflMom T k l = -k l := by

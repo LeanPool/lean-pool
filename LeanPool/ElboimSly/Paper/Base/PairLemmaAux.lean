@@ -49,7 +49,7 @@ theorem isStepPath_trajProc {ν : Measure (RingSpace d β)} (hν : Good ν) (x :
   rw [trajProc_of_good hν]
   obtain ⟨p, -, hp⟩ := isForwardPath_exists_cycPath (fwdTrajFn_spec hν x a).1
   rw [← hp]
-  exact ⟨p.1.rc, p.1.fin⟩
+  exact ⟨p.val.rc, p.val.fin⟩
 
 theorem isRegularPaths_pairOn {L : ℝ≥0} {p q : ℝ≥0 → Fin d → ℤ} (hp : IsStepPath p)
     (hq : IsStepPath q) : IsRegularPaths L (pairOn L p q) := by

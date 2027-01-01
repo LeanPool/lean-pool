@@ -38,14 +38,14 @@ theorem norm_G_tail_floor {δ T0 : ℝ} (hT0 : max (10 * π * |δ|) 50 ≤ T0) {
     rwa [le_div_iff₀ (by norm_num)] at this
   have hGt := norm_G_tail s δ hr1 hr2 hT0 hτ.le
   have hB' : Real.exp (-0.1398 * (|s.im| - T0)) ≤ rhoB ^ k := by
-    unfold rhoB; rw [← Real.exp_nat_mul]
+    unfold rhoB; rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.2
     nlinarith
   have hA' : EA T0 δ * Real.exp (-1.93 * ((|s.im| - T0) / (π * |δ|))) ≤ EA T0 δ * rhoA δ ^ k := by
     by_cases hδ : δ = 0
     · unfold EA; simp [hδ]
     · refine mul_le_mul_of_nonneg_left ?_ (EA_nonneg T0 δ)
-      unfold rhoA; rw [← Real.exp_nat_mul]
+      unfold rhoA; rw [← Real.exp_natCast_mul]
       apply Real.exp_le_exp.2
       have hδ0 : 0 < |δ| := abs_pos.2 hδ
       have hP : 0 < π * |δ| := by positivity

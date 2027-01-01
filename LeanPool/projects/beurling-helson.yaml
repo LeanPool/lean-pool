@@ -1,0 +1,68 @@
+slug: beurling-helson
+title: A quantitative Beurling-Helson theorem at every power
+summary: >-
+  Proves a lower bound for the Wiener norm of each sufficiently large integer power
+  of a continuous unimodular circle function whose phase is not affine. The bound
+  is an eighth root of a logarithm of the power, up to an iterated logarithm. It follows
+  from an explicit bound on how far the argument of a unimodular Fourier-Stieltjes
+  transform on the real line is from affine. The project also treats transforms of
+  modulus close to one and functions on compact connected abelian groups.
+branch: harmonic analysis
+entry_module: LeanPool.BeurlingHelson
+authors:
+- John Tripodo
+source:
+  title: A Quantitative Beurling-Helson Theorem at Every Power
+  url: https://github.com/jjtripodo-lgtm/beurling-helson-every-power-lean/tree/5e4580500fd421590f17ee432c80c4df34099a7c
+  github_repo: jjtripodo-lgtm/beurling-helson-every-power-lean
+  commit: 5e4580500fd421590f17ee432c80c4df34099a7c
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream proposal and formalization.yaml state that the proofs are primarily AI-written under the author's direction.
+main_declarations:
+- FourierBank.FourierChallenge.theorem1
+- FourierBank.FourierChallenge.corollary2
+- FourierBank.FourierChallenge.theorem11
+- FourierBank.FourierChallenge.corollary12
+main_results:
+- declaration: FourierBank.FourierChallenge.theorem1
+  informal: >-
+    Let a complex measure on the real line have total variation at most M, with M at
+    least 1, and let its Fourier-Stieltjes transform be the exponential of i times a
+    continuous real function p. Then any two increments of p over the same step differ
+    by at most the exponential of C times the eighth power of M times the square of
+    log 2M, for an explicit constant C.
+- declaration: FourierBank.FourierChallenge.corollary2
+  informal: >-
+    Let f be a continuous unimodular function on the circle whose lifted phase is not
+    affine, and let d be the largest difference between two increments of the phase over
+    the same step. For every integer n with |n|d large enough, the sum of the absolute
+    values of the Fourier coefficients of the n-th power of f is at least a constant
+    times the eighth root of the ratio log(|n|d) / (log log(3 + |n|d))².
+- declaration: FourierBank.FourierChallenge.theorem11
+  informal: >-
+    The bound for the increments of the phase also holds when the modulus of the
+    transform differs from one by at most an explicit tolerance depending on M.
+- declaration: FourierBank.FourierChallenge.corollary12
+  informal: >-
+    Let f be continuous on a compact connected abelian group with absolutely
+    summable Haar Fourier coefficients whose absolute values sum to at most M,
+    with M at least 1. Suppose its modulus differs from one by at most tolerance M
+    at every point. After normalization, f is a character times the exponential
+    of i times a bounded continuous real phase P, with log(2 + |P(x) − P(y)|) bounded by
+    C M⁸ (log 2M)² for all pairs of group elements. The character is unique and
+    the phase is unique up to a constant integer multiple of 2π among such
+    continuous factorizations. For a unimodular f that is not a constant multiple
+    of a character, the signed power n satisfies the lower bound of Corollary 2 when
+    |n|d is at least exp(exp(1)), with d equal to the attained maximum of
+    |P(x) − P(y)| over group elements.
+tags:
+- beurling-helson-theorem
+- wiener-algebra
+- fourier-stieltjes-transforms
+- compact-groups
+msc:
+- 42A20
+- 43A25
+- 43A10

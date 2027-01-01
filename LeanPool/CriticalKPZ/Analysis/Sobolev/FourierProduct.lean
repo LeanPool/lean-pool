@@ -116,7 +116,7 @@ private theorem exists_uniform_testFnMulTrig_jet (ψ : TestFn) (trig : ℝ → �
   let K : Compacts Plane := ⟨tsupport ψ, ψ.hasCompactSupport.isCompact⟩
   have hgrowth := hasTemperateGrowth_testFnTrigKernel ψ trig htrig
   obtain ⟨m, C, hC, hG⟩ := hgrowth.norm_iteratedFDeriv_le_uniform n
-  obtain ⟨R, hR⟩ := K.2.bddAbove_image continuous_norm.continuousOn
+  obtain ⟨R, hR⟩ := K.isCompact'.bddAbove_image continuous_norm.continuousOn
   change ∀ y ∈ (fun x : Plane => ‖x‖) '' (K : Set Plane), y ≤ R at hR
   have hR0 : 0 ≤ max R 0 := le_max_right R 0
   have hRx : ∀ x ∈ (K : Set Plane), ‖x‖ ≤ max R 0 := by

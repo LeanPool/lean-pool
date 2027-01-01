@@ -84,7 +84,7 @@ finite set `s` and sets all others to zero. -/
       lp (fun _ : ProductNestedFrequency ↦ ℂ) 2) q =
         ∑ r ∈ s, (lp.single 2 r (a r)) q by
     simpa only [Finset.sum_apply] using congrFun
-      (lp.coeFn_sum (fun r ↦ lp.single 2 r (a r)) s) q]
+      (FunLike.coe_sum s (fun r ↦ lp.single 2 r (a r))) q]
   by_cases hq : q ∈ s
   · rw [ite_eq_left hq, Finset.sum_eq_single q]
     · exact lp.single_apply_self 2 q _
@@ -283,8 +283,8 @@ to the partial sum. -/
       ∑ q ∈ s, (lp.single 2 q
         ((productH2Weight q.2 q.1 : ℂ) * a q.1 q.2)) (k, n) by
     simpa only [Finset.sum_apply] using congrFun
-      (lp.coeFn_sum (fun q ↦ lp.single 2 q
-        ((productH2Weight q.2 q.1 : ℂ) * a q.1 q.2)) s) (k, n)]
+      (FunLike.coe_sum s (fun q ↦ lp.single 2 q
+        ((productH2Weight q.2 q.1 : ℂ) * a q.1 q.2))) (k, n)]
   by_cases hkn : (k, n) ∈ s
   · rw [ite_eq_left hkn, Finset.sum_eq_single (k, n)]
     · exact lp.single_apply_self 2 (k, n) _

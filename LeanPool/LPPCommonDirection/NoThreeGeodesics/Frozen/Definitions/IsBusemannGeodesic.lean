@@ -28,6 +28,6 @@ namespace LPP.NoThreeGeodesics
 `eq:calibration`: an admissible ray following minimal increments, with all ties allowed. -/
 def IsBusemannGeodesic (ω : WeightEnvironment) (B : RecoveringCocycle ω)
     (u : Lattice) (π : ℕ → Lattice) : Prop :=
-  π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.1 π
+  π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.val π
 
 end LPP.NoThreeGeodesics

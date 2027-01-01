@@ -102,7 +102,7 @@ theorem exists_homotopyEquiv_finiteCW_manifoldComponent
         ((Topology.CWComplex.continuousOn (C := C) k i).mono Metric.ball_subset_closedBall)
     let j : (Topology.CWComplex.openCell (C := C) k i) → C :=
       fun z ↦ ⟨z.val, Topology.CWComplex.openCell_subset_complex (C := C) k i z.property⟩
-    have hj : Continuous j := continuous_subtype_val.subtype_mk _
+    have hj : Continuous j := continuous_subtypeVal.subtype_mk _
     let : PreconnectedSpace (Topology.CWComplex.openCell (C := C) k i) :=
       isPreconnected_iff_preconnectedSpace.mp hc
     exact (f.continuous.comp hj).isConst_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩
@@ -145,26 +145,26 @@ theorem exists_homotopyEquiv_finiteCW_manifoldComponent
       (hc.isConst_of_preconnectedSpace t 1)
   -- Restrict the given maps, and restrict the whole two homotopies to these same fibers.
   let r : C(D, C) := ⟨fun y ↦ ⟨y.val, hDC y.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   have hr (y : D) : f (r y) = c := ((hmem y.val).mp y.property).choose_spec
   let a : C(manifoldComponent (n := n) c, D) :=
     ⟨fun x ↦ ⟨(e x.val).val, (hmem _).mpr ⟨(e x.val).property, by
         simpa [f, HomotopyEquiv.symm] using
           (hH 0 x.val).trans x.property⟩⟩,
-      (continuous_subtype_val.comp (e.continuous.comp continuous_subtype_val)).subtype_mk _⟩
+      (continuous_subtypeVal.comp (e.continuous.comp continuous_subtypeVal)).subtype_mk _⟩
   let b : C(D, manifoldComponent (n := n) c) :=
     ⟨fun y ↦ ⟨e.symm (r y), hr y⟩,
       (e.symm.continuous.comp r.continuous).subtype_mk _⟩
   let L : ContinuousMap.Homotopy (b.comp a) (ContinuousMap.id _) :=
     { toFun z := ⟨H (z.1, z.2.val), (hH z.1 z.2.val).trans z.2.property⟩
       continuous_toFun := (H.continuous.comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       map_zero_left x := Subtype.ext (H.apply_zero x.val)
       map_one_left x := Subtype.ext (H.apply_one x.val) }
   let R : ContinuousMap.Homotopy (a.comp b) (ContinuousMap.id _) :=
     { toFun z := ⟨(J (z.1, r z.2)).val,
         (hmem _).mpr ⟨(J (z.1, r z.2)).property, (hJ z.1 (r z.2)).trans (hr z.2)⟩⟩
-      continuous_toFun := (continuous_subtype_val.comp (J.continuous.comp
+      continuous_toFun := (continuous_subtypeVal.comp (J.continuous.comp
         (continuous_fst.prodMk (r.continuous.comp continuous_snd)))).subtype_mk _
       map_zero_left y := by
         apply Subtype.ext

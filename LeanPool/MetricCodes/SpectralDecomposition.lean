@@ -2083,7 +2083,8 @@ theorem appendZeroRowIsometryEquiv_symm_rotation_intertwine
     ((appendZeroRowIsometryEquiv (n := n) lam).symm p)
   have hp := congrArg
     (appendZeroRowIsometryEquiv (n := n) lam).symm h
-  simpa only [LinearIsometryEquiv.toLinearEquiv_symm, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simpa only [LinearIsometryEquiv.toLinearEquiv_symm, LinearMap.coe_comp,
+      LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_symm_toLinearEquiv, Function.comp_apply,
     LinearIsometryEquiv.coe_toLinearEquiv, LinearIsometryEquiv.apply_symm_apply,
     LinearIsometryEquiv.symm_apply_apply] using hp.symm

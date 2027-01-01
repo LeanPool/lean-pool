@@ -51,7 +51,7 @@ lemma denseSub_countable (J : Set ℝ≥0) : (denseSub J).Countable :=
 /-- Rational times in an open interval. -/
 lemma exists_ratTimes_btwn {a b : ℝ≥0} (hab : a < b) : ∃ t ∈ ratTimes, a < t ∧ t < b := by
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show (a : ℝ) < b from hab)
-  have hq0 : (0 : ℝ) < q := lt_of_le_of_lt a.2 hq1
+  have hq0 : (0 : ℝ) < q := lt_of_le_of_lt a.val_nonneg hq1
   refine ⟨Real.toNNReal q, ⟨q, by simp [hq0.le]⟩, ?_, ?_⟩
   · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hq0.le]; exact hq1
   · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hq0.le]; exact hq2

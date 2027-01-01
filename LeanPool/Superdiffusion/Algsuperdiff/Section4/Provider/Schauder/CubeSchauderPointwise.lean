@@ -332,10 +332,8 @@ apart points the two windows at scale `T-1` sit inside the *common* window
 comparisons. -/
 theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : Set (Vec d)}
     (hS : S ⊆ openCubeSet (originCube d m)) (hTm : T ≤ m + 1) {u : Vec d → ℝ}
-    (hu : MemLp u 2 (volume.restrict (openCubeSet (originCube d m)))) {K : ℝ}
-    (hK : 0 ≤ K)
-    (hdiamS : ∀ x ∈ S, ∀ y ∈ S, ‖x - y‖ < (3 : ℝ) ^ (T - 1))
-    (hE : ∀ z ∈ S, ∀ i : ℤ, i ≤ T →
+    (hu : MemLp u 2 (volume.restrict (openCubeSet (originCube d m)))) {K : ℝ} (hK : 0 ≤ K)
+    (hdiamS : ∀ x ∈ S, ∀ y ∈ S, ‖x - y‖ < (3 : ℝ) ^ (T - 1)) (hE : ∀ z ∈ S, ∀ i : ℤ, i ≤ T →
       affineExcess (truncatedWindow z m i) u ≤ K * Real.sqrt ((3 : ℝ) ^ i)) :
     HolderSeminormBoundOn S (1 / 2 : ℝ) (campanatoHolderConst d * K)
       (campanatoSlopeLimit m T u) := by
@@ -373,8 +371,7 @@ theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : 
       have hsubxy : truncatedWindow y m j ⊆ truncatedWindow x m (j + 1) :=
         truncatedWindow_subset_of_norm_lt hjlt
       have hux : MemLp u 2 (volume.restrict (truncatedWindow x m (j + 1))) :=
-        hu.mono_measure (Measure.restrict_mono
-          (truncatedWindow_subset_domain x m (j + 1)) le_rfl)
+        hu.mono_measure (Measure.restrict_mono (truncatedWindow_subset_domain x m (j + 1)) le_rfl)
       have hA := slopeMagnitude_windowSlope_sub_le (u := u) hd hxm hym
         (by omega : j - 1 ≤ m) (by omega : j + 1 - 1 ≤ m) (by omega : j + 1 ≤ j + 1)
         hsubxy hux
@@ -431,8 +428,7 @@ theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : 
         have h4 : (0 : ℝ) ≤ 2 * campanatoStabConst d * Real.sqrt 3 :=
           mul_nonneg (by linarith only [hstab]) hs3nn
         linarith only [htailc, hstab, h4]
-      have hstepp := mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hsqrt_rho hK) hcoef
+      have hstepp := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsqrt_rho hK) hcoef
       refine hstepp.trans (le_of_eq ?_)
       rw [hrpow, campanatoHolderConst]
       ring
@@ -463,10 +459,8 @@ theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : 
       have hB := slopeMagnitude_windowSlope_sub_le (u := u) hd hxm hxm
         (by omega : T - 1 - 1 ≤ m) (by omega : T - 1 ≤ m) (by omega : T ≤ T - 1 + 1)
         (truncatedWindow_mono x m (by omega : T - 1 ≤ T)) hux
-      have htx := campanatoSlopeLimit_tail (u := u) hd hxm hTm (by omega : T - 1 ≤ T)
-        hu hK hEx
-      have hty := campanatoSlopeLimit_tail (u := u) hd hym hTm (by omega : T - 1 ≤ T)
-        hu hK hEy
+      have htx := campanatoSlopeLimit_tail (u := u) hd hxm hTm (by omega : T - 1 ≤ T) hu hK hEx
+      have hty := campanatoSlopeLimit_tail (u := u) hd hym hTm (by omega : T - 1 ≤ T) hu hK hEy
       have hExT := hEx T (by omega)
       have hExj := hEx (T - 1) (by omega)
       have hEyj := hEy (T - 1) (by omega)
@@ -504,8 +498,7 @@ theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : 
             + K * Real.sqrt ((3 : ℝ) ^ T)) := by
         refine (norm_le_slopeMagnitude _).trans (hA.trans ?_)
         exact mul_le_mul_of_nonneg_left (by linarith only [hEyj, hExT]) hstab
-      have hTsucc : Real.sqrt ((3 : ℝ) ^ T)
-          = Real.sqrt 3 * Real.sqrt ((3 : ℝ) ^ (T - 1)) := by
+      have hTsucc : Real.sqrt ((3 : ℝ) ^ T) = Real.sqrt 3 * Real.sqrt ((3 : ℝ) ^ (T - 1)) := by
         have h := hsucc (T - 1)
         rwa [show T - 1 + 1 = T by ring] at h
       have hcollect : ‖campanatoSlopeLimit m T u x - campanatoSlopeLimit m T u y‖
@@ -529,8 +522,7 @@ theorem holderSeminormBoundOn_campanatoSlopeLimit (hd : 0 < d) {m T : ℤ} {S : 
         have h4 : (0 : ℝ) ≤ 2 * campanatoStabConst d * Real.sqrt 3 :=
           mul_nonneg (by linarith only [hstab]) hs3nn
         linarith only [htailc, hstab, h4]
-      have hstepp := mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hsqrtT hK) hcoef
+      have hstepp := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsqrtT hK) hcoef
       refine hstepp.trans (le_of_eq ?_)
       rw [hrpow, campanatoHolderConst]
       ring

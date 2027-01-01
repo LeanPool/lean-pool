@@ -297,7 +297,7 @@ private theorem responseJ_subadditive_public {d : ℕ}
   have hRespCell :
       ∀ i : P.Cell,
         responseJ (P.cell i) (aCell i) p q =
-          ResponseJ (openCubeSet ((e i).1)) p q ap.toCoeffField := by
+          ResponseJ (openCubeSet ((e i).val)) p q ap.toCoeffField := by
     intro i
     have hsub : (P.cell i : Set (Vec d)) ⊆ (U : Set (Vec d)) :=
       P.cell_subset_parent i
@@ -322,7 +322,7 @@ private theorem responseJ_subadditive_public {d : ℕ}
       _ = ResponseJ (P.cell i : Set (Vec d)) p q ap.toCoeffField := by
             rw [book_responseJ_eq_ResponseJ (P.cell i) apCell p q]
             rfl
-      _ = ResponseJ (openCubeSet ((e i).1)) p q ap.toCoeffField := by
+      _ = ResponseJ (openCubeSet ((e i).val)) p q ap.toCoeffField := by
             rw [(hcell i).1]
   have hWeighted :
       P.weightedAverage (fun i => responseJ (P.cell i) (aCell i) p q) =
@@ -337,33 +337,33 @@ private theorem responseJ_subadditive_public {d : ℕ}
           simp [D]
     have hsumSubtype :
         (∑ s : {R : TriadicCube d // R ∈ D},
-            ResponseJ (openCubeSet s.1) p q ap.toCoeffField) =
+            ResponseJ (openCubeSet s.val) p q ap.toCoeffField) =
           D.sum (fun R => ResponseJ (openCubeSet R) p q ap.toCoeffField) := by
       simpa using
         (Finset.sum_attach D
           (fun R => ResponseJ (openCubeSet R) p q ap.toCoeffField))
     have hsumEquiv :
-        (∑ i : P.Cell, ResponseJ (openCubeSet ((e i).1)) p q ap.toCoeffField) =
+        (∑ i : P.Cell, ResponseJ (openCubeSet ((e i).val)) p q ap.toCoeffField) =
           ∑ s : {R : TriadicCube d // R ∈ D},
-            ResponseJ (openCubeSet s.1) p q ap.toCoeffField :=
+            ResponseJ (openCubeSet s.val) p q ap.toCoeffField :=
       Fintype.sum_equiv e _ _ fun _ => rfl
     unfold DomainPartition.weightedAverage descendantsAverage
     calc
       ∑ i : P.Cell, P.weight i * responseJ (P.cell i) (aCell i) p q
           = ∑ i : P.Cell,
               ((Fintype.card P.Cell : ℝ)⁻¹) *
-                ResponseJ (openCubeSet ((e i).1)) p q ap.toCoeffField := by
+                ResponseJ (openCubeSet ((e i).val)) p q ap.toCoeffField := by
             refine Finset.sum_congr rfl ?_
             intro i _hi
             rw [(hcell i).2, hRespCell i]
       _ = (D.card : ℝ)⁻¹ *
             ∑ i : P.Cell,
-              ResponseJ (openCubeSet ((e i).1)) p q ap.toCoeffField := by
+              ResponseJ (openCubeSet ((e i).val)) p q ap.toCoeffField := by
             rw [hcard]
             rw [Finset.mul_sum]
       _ = (D.card : ℝ)⁻¹ *
             ∑ s : {R : TriadicCube d // R ∈ D},
-              ResponseJ (openCubeSet s.1) p q ap.toCoeffField := by
+              ResponseJ (openCubeSet s.val) p q ap.toCoeffField := by
             rw [hsumEquiv]
       _ = (D.card : ℝ)⁻¹ *
             D.sum (fun R => ResponseJ (openCubeSet R) p q ap.toCoeffField) := by

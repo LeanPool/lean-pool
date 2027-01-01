@@ -53,8 +53,8 @@ private theorem fields_cover {a b c : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (ha
 
 /-- The fermion line continues from `a` to `b`: the remaining shapes. -/
 private theorem cases_of_ab {a b c u : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
-    (hout : C.1.1 (.inl 0) = .inr (Wick.fv a))
-    (hσa : C.1.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)) (hu : PhotonAt C u)
+    (hout : C.val.1 (.inl 0) = .inr (Wick.fv a))
+    (hσa : C.val.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)) (hu : PhotonAt C u)
     (hconn : VerticesConnected C) (h1PI : ¬ IsOnePI C) : IsNonOnePIShape C := by
   have hX := fields_cover hab hbc hac
   have hX' : ∀ y : Fin 1 ⊕ Wick.FermionVertex gauge3,
@@ -66,14 +66,14 @@ private theorem cases_of_ab {a b c u : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (h
   rcases perm_apply_cases_of_two (x₃ := .inr (Wick.fv b)) hX hout hσa Sum.inr_ne_inl
       (hne b a hab.symm) with hσb | hσb
   · -- `Ψ_bar(y) → b → a → Ψ(x)`, with a self-loop at `c`
-    have hσc : C.1.1 (.inr (Wick.fv c)) = .inr (Wick.fv c) :=
+    have hσc : C.val.1 (.inr (Wick.fv c)) = .inr (Wick.fv c) :=
       perm_apply_eq_of_three hX hout hσa hσb Sum.inr_ne_inl (hne c a hac.symm) (hne c b hbc.symm)
     by_cases huc : u = c
     · subst huc
       exact absurd hconn (not_verticesConnected_of_isolated hu (isolated_of_self hσc))
     · exact Or.inr (Or.inr (Or.inr ⟨a, b, c, u, ⟨hab, hbc, hac, hout, hσa, hσb, hσc, hu, huc⟩⟩))
   · -- the chain `Ψ_bar(y) → c → b → a → Ψ(x)`
-    have hσc : C.1.1 (.inr (Wick.fv c)) = .inl 0 :=
+    have hσc : C.val.1 (.inr (Wick.fv c)) = .inl 0 :=
       perm_apply_eq_of_three hX' hout hσa hσb Sum.inr_ne_inl (hne c a hac.symm)
         (hne c b hbc.symm)
     have hC : IsChain3 C a b c := ⟨hab, hbc, hac, hout, hσa, hσb, hσc⟩
@@ -86,16 +86,16 @@ private theorem cases_of_ab {a b c u : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (h
 theorem isNonOnePIShape_of {C : Contraction 1 1 gauge3}
     (h : (ExternalsAttached C ∧ VerticesConnected C) ∧ ¬ IsOnePI C) : IsNonOnePIShape C := by
   obtain ⟨⟨hext, hconn⟩, h1PI⟩ := h
-  obtain ⟨a, hout⟩ : ∃ a, C.1.1 (.inl 0) = .inr (Wick.fv a) := by
-    rcases hC : C.1.1 (.inl 0) with i | t
+  obtain ⟨a, hout⟩ : ∃ a, C.val.1 (.inl 0) = .inr (Wick.fv a) := by
+    rcases hC : C.val.1 (.inl 0) with i | t
     · exact absurd hC (hext.1 0 i)
-    · exact ⟨t.1, rfl⟩
+    · exact ⟨t.val, rfl⟩
   obtain ⟨u, hu⟩ := exists_photonAt C
   obtain ⟨b, c, hab, hbc, hac⟩ : ∃ b c : Fin 3, a ≠ b ∧ b ≠ c ∧ a ≠ c :=
     ⟨a + 1, a + 2, by fin_cases a <;> decide⟩
   have hne : ∀ s t : Fin 3, s ≠ t → (Sum.inr (Wick.fv s) : Fin 1 ⊕ Wick.FermionVertex gauge3) ≠
       .inr (Wick.fv t) := fun s t h h' => h (fv3_injective (Sum.inr_injective h'))
-  rcases fermion_field_cases hab hbc hac (C.1.1 (.inr (Wick.fv a))) with hσa | hσa | hσa | hσa
+  rcases fermion_field_cases hab hbc hac (C.val.1 (.inr (Wick.fv a))) with hσa | hσa | hσa | hσa
   · -- the open fermion line is `Ψ_bar(y) → a → Ψ(x)`
     have hX : ∀ y : Fin 1 ⊕ Wick.FermionVertex gauge3,
         y = .inr (Wick.fv a) ∨ y = .inl 0 ∨ y = .inr (Wick.fv b) ∨ y = .inr (Wick.fv c) := by
@@ -108,7 +108,7 @@ theorem isNonOnePIShape_of {C : Contraction 1 1 gauge3}
     rcases perm_apply_cases_of_two (x₃ := .inr (Wick.fv b)) hX hout hσa
         Sum.inr_ne_inl (hne b a hab.symm) with hσb | hσb
     · -- a self-loop at `b`
-      have hσc : C.1.1 (.inr (Wick.fv c)) = .inr (Wick.fv c) :=
+      have hσc : C.val.1 (.inr (Wick.fv c)) = .inr (Wick.fv c) :=
         perm_apply_eq_of_three hX hout hσa hσb Sum.inr_ne_inl (hne c a hac.symm)
           (hne c b hbc.symm)
       exfalso
@@ -117,14 +117,14 @@ theorem isNonOnePIShape_of {C : Contraction 1 1 gauge3}
       · exact not_verticesConnected_of_isolated hu (isolated_of_self hσb) hconn
       · exact not_verticesConnected_of_isolated hu (isolated_of_self hσc) hconn
     · -- the closed loop through `b` and `c`
-      have hσc : C.1.1 (.inr (Wick.fv c)) = .inr (Wick.fv b) :=
+      have hσc : C.val.1 (.inr (Wick.fv c)) = .inr (Wick.fv b) :=
         perm_apply_eq_of_three hX' hout hσa hσb Sum.inr_ne_inl (hne c a hac.symm)
           (hne c b hbc.symm)
       rcases fin_three_eq_or hab hbc hac u with rfl | rfl | rfl
       · exact absurd hconn (not_verticesConnected_of_isolated hu (isolated_of_out_inn hout hσa))
       · exact Or.inr (Or.inr (Or.inl ⟨a, u, c, ⟨hab, hbc, hac, hout, hσa, hσb, hσc, hu⟩⟩))
       · exact Or.inr (Or.inr (Or.inl ⟨a, u, b, ⟨hac, hbc.symm, hab, hout, hσa, hσc, hσb, hu⟩⟩))
-  · exact absurd (C.1.1.injective (hout.trans hσa.symm)) Sum.inl_ne_inr
+  · exact absurd (C.val.1.injective (hout.trans hσa.symm)) Sum.inl_ne_inr
   · exact cases_of_ab hab hbc hac hout hσa hu hconn h1PI
   · exact cases_of_ab hac hbc.symm hab hout hσa hu hconn h1PI
 
@@ -147,8 +147,8 @@ theorem nonOnePI_iff (C : Contraction 1 1 gauge3) :
 /-! ### The shapes are mutually exclusive -/
 
 /-- The vertex attached to `Ψ(x)` is determined. -/
-private theorem out_inj {a a' : Fin 3} (h : C.1.1 (.inl 0) = .inr (Wick.fv a))
-    (h' : C.1.1 (.inl 0) = .inr (Wick.fv a')) : a = a' :=
+private theorem out_inj {a a' : Fin 3} (h : C.val.1 (.inl 0) = .inr (Wick.fv a))
+    (h' : C.val.1 (.inl 0) = .inr (Wick.fv a')) : a = a' :=
   fv3_injective (Sum.inr_injective (h.symm.trans h'))
 
 /-- The vertex of the external photon is determined. -/

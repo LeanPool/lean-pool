@@ -26,16 +26,16 @@ open MeasureTheory
 theorem continuous_complexSpatialFourier (f : SpatialTestFunction) :
     Continuous (complexSpatialFourier f) := by
   let K : (Fin 3 → ℂ) → EuclideanSpace ℝ (Fin 3) → ℂ := fun z x =>
-    Complex.exp (-(Complex.I * spatialDot z (fun i => (x i : ℂ)))) * (f.1 x : ℂ)
-  have hf := f.2.1.continuous
+    Complex.exp (-(Complex.I * spatialDot z (fun i => (x i : ℂ)))) * (f.val x : ℂ)
+  have hf := f.property.1.continuous
   have hK : Continuous K.uncurry := by
     dsimp [K, Function.uncurry, spatialDot]
     fun_prop
-  have he (z : Fin 3 → ℂ) : (∫ x in tsupport f.1, K z x) = complexSpatialFourier f z := by
+  have he (z : Fin 3 → ℂ) : (∫ x in tsupport f.val, K z x) = complexSpatialFourier f z := by
     apply setIntegral_eq_integral_of_forall_compl_eq_zero
     intro x hx
     simp only [K, image_eq_zero_of_notMem_tsupport hx, Complex.ofReal_zero, mul_zero]
-  simpa only [he] using continuous_parametric_integral_of_continuous (μ := volume) hK f.2.2
+  simpa only [he] using continuous_parametric_integral_of_continuous (μ := volume) hK f.property.2
 
 theorem continuous_complexSourceWave (u : TimeZeroSource) : Continuous (complexSourceWave u) :=
   ((continuous_complexSpatialFourier u.1).comp continuous_snd).add

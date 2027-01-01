@@ -88,7 +88,7 @@ lemma detPeriod_insert {𝔪' : Modulus E} [h : α.HasWeight (-c ·) ψ] (hψ : 
     · bound
     · change _ = ψ v (det (.map _ (residueOrZero ∘ evalAt v)))
       erw [hψ v hv, MulChar.trivial_apply]
-      split <;> simp_all [rank_of_isUnit, card_sub_rank, prod_eq_zero (i := 0), zero_lt_iff,
+      split <;> simp_all [rank_of_isUnit, card_sub_rank, prod_eq_zero (i := 0), pos_iff_ne_zero,
         coe_mulVecLin, LinearMap.ker_eq_bot, mulVec_injective_iff_isUnit, ↓← isUnit_iff_isUnit_det])
   have s {𝔪} (u : ∀ w ∉ 𝔪.places, ψ w = 1) : Kf .. ≤ rightStab
     (detKernel n α c 𝔪 (𝔪.charOfTamePart ψ ·.det)) := Subtype.forall'.2 (by simp [detKernel,
@@ -107,12 +107,12 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] {κ} {e :
 /-- All values φ(g) are integral for Weyl's lattice at g at every p-adic embedding, and all
 their conjugates under Aut(ℂ) have squared norm at most B. -/
 def IsShort B (φ : AlgForm n κ e) := (∀ p [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
-  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ φ.1 g) ≤ B
+  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ φ.val g) ≤ B
 
 lemma IsShort.sub_translate {B k} {φ : AlgForm n κ e} (h : IsShort B φ) (hk : k ∈ Kf ..) : IsShort
   (4 * B) (φ - algFormRep _ _ k φ) := ⟨fun p _ _ ↦ ((integralFormsAt ⊤ 1).sub_mem ⟨⟨⟩, h.1 p⟩
   ⟨⟨⟩, fun g ↦ by simpa [weylGauge_mul, Kf_le_localLevel hk] using h.1 p (g * k)⟩).2, fun σ g ↦ by
-  have := weylNormSq_nonneg (σ ∘ (φ.1 g + φ.1 (g * k)))
+  have := weylNormSq_nonneg (σ ∘ (φ.val g + φ.val (g * k)))
   simp only [weylNormSq, map_comp_add, star_add, mulVec_add, dotProduct_add, add_dotProduct,
     Complex.add_re, AddSubgroupClass.coe_sub, smoothFormRep_apply_apply_coe, Pi.sub_apply,
     rightRegular_apply_apply, map_comp_sub, star_sub, mulVec_sub, dotProduct_sub, sub_dotProduct,
@@ -126,8 +126,8 @@ of weight (κ, e), level K. -/
 lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g = ⊥) {N M} [NeZero N]
   (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ
   (Fintype.card n) ≤ M) {B} (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
-  span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.1} =
-  ⊤ := top_unique fun φ _ ↦ (freeLevelEquiv _ _ 1 free).3 φ ▸ sum_mem fun c _ ↦ by
+  span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.val} =
+  ⊤ := top_unique fun φ _ ↦ (freeLevelEquiv _ _ 1 free).left_inv φ ▸ sum_mem fun c _ ↦ by
   choose Y b hZ using exists_short_basis_stdSpace (n := n) h
   let A {R} [NormedField R] (f : ℂ →+* R) := (∏ τ, ((Y (c.out ^ e τ)).map
     (weightEmbedding f τ)).det) • weylRep κ 0 ((Y c.out).map <| weightEmbedding f ·)
@@ -160,15 +160,15 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
       simpa [weylEval, ← map_nablaBasis (Int.castRingHom ℂ_[p]), -map_nablaBasis] using integralEval
     · intro i j
       let τMap := adeleExtension (weightEmbedding ιₚ τ)
-      have mapped : (((c.out⁻¹).1.1 * (Y c.out).1.map (algebraMap E (𝔸f E)))).map τMap =
-          (c.out⁻¹).1.1.map τMap * (Y c.out).1.map (weightEmbedding ιₚ τ) := by
+      have mapped : (((c.out⁻¹).val.val * (Y c.out).val.map (algebraMap E (𝔸f E)))).map τMap =
+          (c.out⁻¹).val.val.map τMap * (Y c.out).val.map (weightEmbedding ιₚ τ) := by
         rw [Matrix.map_mul, Matrix.map_map]
         congr 1
         exact Matrix.ext fun a b ↦ adeleExtension_algebraMap _ _
-      have inverse : (c.out⁻¹).1.1 = (c.out.1.1)⁻¹ := Matrix.coe_units_inv c.out.1
+      have inverse : (c.out⁻¹).val.val = (c.out.val.val)⁻¹ := Matrix.coe_units_inv c.out.val
       have changed := congrArg (fun M : Matrix n n ℂ_[p] ↦ M i j) mapped
       rw [inverse] at changed
-      change ‖(((c.out.1.1)⁻¹).map τMap * (Y c.out).1.map (weightEmbedding ιₚ τ)) i j‖ ≤ 1
+      change ‖(((c.out.val.val)⁻¹).map τMap * (Y c.out).val.map (weightEmbedding ιₚ τ)) i j‖ ≤ 1
       rw [← changed]
       apply norm_adeleExtension_le_one (weightEmbedding ιₚ τ)
       simpa only [inverse] using b c.out i j
@@ -211,32 +211,33 @@ noncomputable def algFormCentralRep {J χ} := subrepresentation ((algFormRep ..)
 
 namespace Data
 
-lemma not_isChosen_of_N_mem {w} : ↑D.N ∈ w.1 → ¬D.IsChosen w ∧ ¬D.IsChosen (star w) := by
+lemma not_isChosen_of_N_mem {w} : ↑D.N ∈ w.asIdeal → ¬D.IsChosen w ∧ ¬D.IsChosen (star w) := by
   grind [isChosen_iff, (D.nat_lt_of_hasLogBound.ne : D.g _ ≠ D.N), q_eq_g,
     P.q_eq_of_modEq_one D.N_modEq_one, q_star]
 
 lemma mem_columnLevel {k} : k ∈ D.columnLevel j ↔ k ∈ chosenLevel ∧ ∀ w ∈ D.piPlaces, ∀ b,
-  v (((k.atPlace w).1 - 1) (.inr ()) b) ≤ .exp
+  v (((k.atPlace w).val - 1) (.inr ()) b) ≤ .exp
   (-1) := and_congr_right fun h ↦ (and_iff_right (levelOf_le_Kf h)).trans ((forall₂_congr fun _ _ ↦
   sub_one_mem_span_iff_atPlace (levelOf_le_Kf h)).trans (by grind [mem_piPlaces, intValuation_pi]))
 
-lemma mem_chosenLevel_of_supportedOn {S} (h : ∀ w ∈ S, ↑D.N ∈ w.1) :
+lemma mem_chosenLevel_of_supportedOn {S} (h : ∀ w ∈ S, ↑D.N ∈ w.asIdeal) :
     Kf .. ⊓ Gf.supportedOn (D.X j) S ≤ D.chosenLevel := (inf_supportedOn_le_principalLevel
   (D.not_isChosen_of_N_mem <| h · ·)).trans (D.principalLevel_le_chosenLevel dvd_rfl)
 
 /-- For a prime w dividing π there is an integral norm-one finite adele ν, equal to 1 at all
 places other than w and wBar, such that every i with ν_w^i ≡ 1 modulo w is divisible by N −
 1. -/
-lemma exists_centralGen : ∃ ν : unitary _, (ν.1 ∈ Ô _ ∧ ∀ u ≠ w.1, star u ≠ w → ν.1 u = 1) ∧ ∀ i,
-  v (ν.1 w ^ i - 1) < 1 → D.N - 1 ∣ i := ((LocInt _).surjective_unitGroupToResidueFieldUnits
-  |>.exists.1 (@IsCyclic.exists_ofOrder_eq_natCard (ResField w.1)ˣ _ _)).elim fun x h ↦
+lemma exists_centralGen : ∃ ν : unitary _, (ν.val ∈ Ô _ ∧ ∀ u ≠ w.val, star u ≠ w → ν.val u = 1) ∧
+    ∀ i,
+  v (ν.val w ^ i - 1) < 1 → D.N - 1 ∣ i := ((LocInt _).surjective_unitGroupToResidueFieldUnits
+  |>.exists.1 (@IsCyclic.exists_ofOrder_eq_natCard (ResField w.val)ˣ _ _)).elim fun x h ↦
   ⟨divStar (locIdele w x), by
   simp +contextual only [coe_divStar, ← map_inv, mem_Ô, finAdele_mul_apply, finAdele_star_apply,
-    map_mul, (v.mem_unitGroup_iff ..).1 x.2, Set.mem_empty_iff_false, not_false_eq_true,
+    map_mul, (v.mem_unitGroup_iff ..).1 x.property, Set.mem_empty_iff_false, not_false_eq_true,
     mem_idelesUnitOff.1 (locIdele_mem_idelesUnitOff (S := ∅) _), v_conjLoc,
     Units.val_inv_eq_inv_val, map_inv₀, inv_one, mul_one, Std.le_refl, implies_true, ne_eq,
     locIdele_of_ne, map_one, and_self, locIdele_same, SetLike.coe_mem, (ne_of_mem_of_not_mem _
-    (D.isSplitLevel_piPlaces.star_notMem _ w.2)).symm, ← D.isSplitLevel_piPlaces.2 w, ←
+    (D.isSplitLevel_piPlaces.star_notMem _ w.property)).symm, ← D.isSplitLevel_piPlaces.q_eq w, ←
     card_ResField, ← Nat.card_units, ← h, true_and]
   use fun i b ↦ orderOf_dvd_of_pow_eq_one (Units.ext (residue_eq_iff_valuation_sub_lt_one.2 b))⟩
 
@@ -264,8 +265,8 @@ noncomputable def ramifiedColumns := (D.ramifyingOp univ).range
 /-- For each prime w dividing π, every ramified column φ has the form ψ − z_wψ for some column
 ψ, where z_w acts by right translation by the scalar matrix of the central unit
 `Data.centralGen` at w. -/
-lemma exists_eq_sub_centralGen {φ} : φ ∈ D.ramifiedColumns → ∃ ψ : D.Column, φ.1 =
-  ψ.1 - algFormRep _ _ (scalarFin _ (D.centralGen w)) ψ := fun ⟨_, h⟩ ↦
+lemma exists_eq_sub_centralGen {φ} : φ ∈ D.ramifiedColumns → ∃ ψ : D.Column, φ.val =
+  ψ.val - algFormRep _ _ (scalarFin _ (D.centralGen w)) ψ := fun ⟨_, h⟩ ↦
   ⟨_, by simp [← h, ramifyingOp, ↓prod_eq_mul_prod_compl w]; rfl⟩
 
 lemma sum_height_mul_kappa_le τ : ∑ h ∈ range (Fintype.card (D.X 0)), h * D.κ τ h ≤ D.a := by
@@ -277,16 +278,17 @@ lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centr
   have a : K ≤ _ := sup_le inf_le_left (by simp [D.mem_chosenLevel_of_supportedOn _
     (scalarFin_centralGen_mem ..), D.isSplitLevel_piPlaces.natCast_mem])
   have :=
-    IsLevel.mk (a.trans levelOf_le_Kf) (Subgroup.isOpen_mono le_sup_left D.isLevel_columnLevel.2)
+    IsLevel.mk (a.trans levelOf_le_Kf) (Subgroup.isOpen_mono le_sup_left
+        D.isLevel_columnLevel.isOpen)
   (Subgroup.exists_pow_mem_of_relIndex_ne_zero (this.isCompact.relIndex_ne_zero
-    D.isLevel_columnLevel.2) (Subgroup.zpowers_le.1 le_sup_right)).elim fun i ⟨o, b, e, _⟩ ↦ by
+    D.isLevel_columnLevel.isOpen) (Subgroup.zpowers_le.1 le_sup_right)).elim fun i ⟨o, b, e, _⟩ ↦ by
   grw [le_inv_mul_iff₀ (by simp [Fact.out]), ← Nat.cast_pred Fin.pos', ← finrank_map_subtype_eq,
     finrank_mono (t := levelSpace (smoothFormRep ..) K)
-    (map_le_iff_le_comap.2 fun v h k ↦ by ext; simp [sup_le (c := rightStab v.1) (fun _ k ↦
-    (by simpa using levelSpace_smoothFormRep_apply v.2 1 · ⟨_, k⟩)) (Subgroup.zpowers_le.2
-    (congr($(sub_eq_zero.1 h).1.1 ·).symm)) k.2 _]), Nat.le_of_dvd o
+    (map_le_iff_le_comap.2 fun v h k ↦ by ext; simp [sup_le (c := rightStab v.val) (fun _ k ↦
+    (by simpa using levelSpace_smoothFormRep_apply v.property 1 · ⟨_, k⟩)) (Subgroup.zpowers_le.2
+    (congr($(sub_eq_zero.1 h).val.val ·).symm)) k.property _]), Nat.le_of_dvd o
     ((exists_centralGen ..).choose_spec.2 i (by simpa [← map_pow] using!
-    ((D.mem_columnLevel.1 e).2 _ w.2 (.inr ())).trans_lt (by decide))), b]
+    ((D.mem_columnLevel.1 e).2 _ w.property (.inr ())).trans_lt (by decide))), b]
   rify [finrank_levelSpace_smoothFormRep, classAut_columnLevel_eq_bot, card_classes_eq_classSum,
     classSum_one_of_le (K := K) le_sup_left, implies_true,
     D.classAut_eq_bot_of_le_chosenLevel a (by grind [card_X, n]), mul_assoc, le_rfl]
@@ -295,7 +297,7 @@ lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centr
 columns, dim T⁻¹p ≤ dim p + |s|·dim(columns)/(N − 1), and T makes B-short columns 4^{|s|}B-short. -/
 lemma ramifyingOp_finrank_comap_and_short s p : finrank ℂ (Submodule.comap (D.ramifyingOp s) p) ≤
   finrank ℂ p + #s * (D.N - 1 : ℝ)⁻¹ *
-  finrank ℂ D.Column ∧ ∀ B φ, IsShort B φ.1 → IsShort (4 ^ #s * B) (D.ramifyingOp s φ).1 := by
+  finrank ℂ D.Column ∧ ∀ B φ, IsShort B φ.val → IsShort (4 ^ #s * B) (D.ramifyingOp s φ).val := by
   induction s using cons_induction generalizing p with
   | empty =>
     rw [(by simp [ramifyingOp] : D.ramifyingOp ∅ = 1)]
@@ -312,7 +314,7 @@ lemma ramifyingOp_finrank_comap_and_short s p : finrank ℂ (Submodule.comap (D.
 /-- The ramified columns (`Data.ramifiedColumns`) are spanned over ℂ by those that are exp(fa(log
 b)³)-short (`IsShort`): integral at every p-adic place, with all conjugates of all values of squared
 norm at most that bound. -/
-lemma span_short_ramifiedColumns : span ℂ {φ : D.ramifiedColumns | IsShort D.budget.exp φ.1.1} =
+lemma span_short_ramifiedColumns : span ℂ {φ : D.ramifiedColumns | IsShort D.budget.exp φ.val.val} =
   ⊤ := comap_injective_of_surjective (D.ramifyingOp _).surjective_rangeRestrict (eq_top_mono
   (span_le.2 fun φ h ↦ subset_span (by simpa [card_piPlaces, mul_div_cancel₀] using!
   (D.ramifyingOp_finrank_comap_and_short univ ⊥).2 _ φ h))
@@ -342,14 +344,15 @@ structure IsGoodDatum (ϑ : D.Twist) (Ψ) extends IsAdmissibleCoeffs
   chain_at_N φ : chainComb ϑ Ψ translateDatum _ φ = Ψ.sum fun x ↦ (· • chain₂ (D.liftKernel ϑ)
     (D.pairTranslates (projOnFinPart _ D.piPlaces <| D.translateDatum x ·)) (D.ϱ + 1) φ)
 
-lemma notMem_piPlaces_of_ne (hp : j ≠ D'.N) {w} (hw : ↑j ∈ w.1) : ↑D'.N ∉ w.1 ∧
+lemma notMem_piPlaces_of_ne (hp : j ≠ D'.N) {w} (hw : ↑j ∈ w.asIdeal) : ↑D'.N ∉ w.asIdeal ∧
   star w ∉ D'.piPlaces := by simp_all [(D'.isSplitLevel_piPlaces.natCast_mem _).mt,
   Nat.prime_dvd_prime_iff_eq, Fact.out, w.natCast_mem_iff_dvd hw]
 
 /-- Let x be a tuple of translations admissible away from q, and δ an integer of K. Then δx_j is
 integral on any set S of places w prime to q where δ = `Data.piG` or the conjugate of w is not
 chosen. -/
-lemma mem_integralAfter {q x j δ S} (hx : x ∈ admissibleTranslations q) (h : ∀ w, S w → ↑q ∉ w.1 ∧
+lemma mem_integralAfter {q x j δ S} (hx : x ∈ admissibleTranslations q) (h : ∀ w,
+    S w → ↑q ∉ w.asIdeal ∧
   (δ = D'.piG ∨ ¬D'.IsChosen
   (star w))) : x j ∈ Parameters.integralAfter δ S := fun i w a ↦ (hx j i w (h w a).1).trans' (by
   rcases (h w a).2 with rfl | notChosen
@@ -369,7 +372,7 @@ lemma mem_integralAfter {q x j δ S} (hx : x ∈ admissibleTranslations q) (h : 
 
 lemma projOn_translateDatum (D : Data P) {x j S} (h :
   x j ∈ Parameters.integralAfter 1 (· ∈ Set.conjClosure S)) : projOn _ S (translateDatum x
-  j).1 = (D.translateDatum x j).1 := by simp_all [translateDatum, projOn_finHeisOp,
+  j).val = (D.translateDatum x j).val := by simp_all [translateDatum, projOn_finHeisOp,
   Parameters.intVacuum, mem_integralBox, idem_mul_mem_Ô, Parameters.integralAfter]
 
 /-- The chain is a plain sum. Let ∑Ψ(x)⊗Φ_x be jointly invariant, each kernel multiply sizes N_j
@@ -378,13 +381,15 @@ linear, one per tuple of classes, N_m(β_i(⊗Φ_x)) ≤ B∏r_j. -/
 lemma exists_chain_eq_sum {Φ} (H : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support (Ψ · • .id) Φ)
   (N : ∀ _, _ → _ → ℝ) {r} (hr : ∀ j, 0 ≤ r j) (hs : ∀ x ∈ Ψ.support, ∀ j < D.m, ∀ g h v,
   N _ h ((D.liftKernel ϑ j).jetMatrix ((D.liftKernel ϑ j).ω (g, h) (Φ x j)) v) ≤ r j * N j g v) {φ :
-  D.Column} {B} (hB : ∀ g, N 0 g (φ.1.1 g) ≤ B) g : ∃ β : Fin (∏ j ∈ range D.m, .card (StdClasses
+  D.Column} {B} (hB : ∀ g, N 0 g (φ.val.val g) ≤ B) g : ∃ β : Fin (∏ j ∈ range D.m,
+  .card (StdClasses
   (D.columnLevel j))) → _ →ₗ[ℂ] _, (∀ i, ∀ x ∈ Ψ.support, N _ g (β i (TensorChain.pure (Φ x) _)) ≤
   (range D.m).prod r * B) ∧ ∑ i, ∑ x ∈ Ψ.support, Ψ x • β i (TensorChain.pure (Φ x) D.m) =
-  (chainComb ϑ Ψ Φ D.m φ).1 g := by simpa [Finsupp.sum, ↓Set.mem_nsmul_iff_sum,
+  (chainComb ϑ Ψ Φ D.m φ).val g := by simpa [Finsupp.sum, ↓Set.mem_nsmul_iff_sum,
   Set.image, Classical.skolem, forall_and, ← _root_.funext_iff] using!
   (H.sum_chain_mem_nsmul _ (fun j h ↦ D.classAut_eq_bot_of_le_chosenLevel
-  inf_le_left (by grind [card_X, D.n_mono h.le])) φ.2 (fun j ↦ (N j · · ≤ (range j).prod r * B))
+  inf_le_left (by grind [card_X, D.n_mono h.le])) φ.property (fun j ↦ (N j · · ≤ (range j).prod r *
+  B))
   (by intros; grw [hs, prod_range_succ_comm, mul_assoc] <;> bound) (by simpa)
   (A := {v | ∃ β : TensorChain (fun j ↦ (homX j).finitePart) D.m →ₗ[ℂ] _,
     (∀ x ∈ Ψ.support, N _ g (β (TensorChain.pure (Φ x) D.m)) ≤ (range D.m).prod r * B) ∧
@@ -393,10 +398,10 @@ lemma exists_chain_eq_sum {Φ} (H : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.
 
 lemma IsGoodDatum.translateDatum_mem_standardData (H : IsGoodDatum ϑ Ψ) (hQ : p.Coprime ϑ.levelNorm)
   (hp : p ≠ D.N) {x} (hx : x ∈ Ψ.support) j {δ} (h : δ = D.piG ∨ ¬p ∣ D.gProd) :
-  (translateDatum x j).1 ∈ Parameters.standardData _ δ := subset_span ⟨_, D.mem_integralAfter
+  (translateDatum x j).val ∈ Parameters.standardData _ δ := subset_span ⟨_, D.mem_integralAfter
   (H.support_subset x hx) fun w _ ↦ by simp_all [← piGBar_mul_star, IsChosen,
-  ← w.natCast_mem_iff_dvd, w.2.mul_mem_iff_mem_or_mem, D.notMem_piPlaces_of_ne hp,
-  or_and_left, -Nat.cast_prod, w.2.notMem_of_isCoprime_of_mem hQ.cast], rfl⟩
+  ← w.natCast_mem_iff_dvd, w.isPrime.mul_mem_iff_mem_or_mem, D.notMem_piPlaces_of_ne hp,
+  or_and_left, -Nat.cast_prod, w.isPrime.notMem_of_isCoprime_of_mem hQ.cast], rfl⟩
 
 /-- Let Ψ be good, twist primes prime to p, and t_j operators commuting with the levels on the
 data. If each modified datum multiplies gauges by at most p^{r_j} from d_j to d_{j+1}, the
@@ -406,7 +411,7 @@ lemma IsGoodDatum.gaugeLe_chain (H : IsGoodDatum ϑ Ψ) (hQ : p.Coprime ϑ.level
   (D.liftKernel ϑ j).ω (a, b) (t j (translateDatum x j)) = t j ((D.liftKernel ϑ j).ω (a,
   b) (translateDatum x j))) (d : ∀ _, _) {r : ℕ → ℝ} (h : ∀ x ∈ Ψ.support, ∀ j < D.m,
   t j (translateDatum x j) ∈ (D.liftKernel ϑ j).raises (d j) (d _) (p ^ r j)) {φ : D.Column} (hφ :
-  GaugeLe (d 0) 1 φ.1) : GaugeLe (d _) (p ^ ∑ j ∈ .range D.m,
+  GaugeLe (d 0) 1 φ.val) : GaugeLe (d _) (p ^ ∑ j ∈ .range D.m,
   r j) (chainComb ϑ Ψ (fun x j ↦ t j (translateDatum x j)) D.m φ) := (exists_chain_eq_sum
   (by simpa +contextual [*] using H.joint_invariant · · <| · ∘ₗ TensorChain.map ..)
   (fun j g ↦ weylGauge _ (D.lastEntry j) (g * d j)) (by simp) h hφ · |>.rec fun _ b ↦ b.2 ▸ by
@@ -415,7 +420,8 @@ lemma IsGoodDatum.gaugeLe_chain (H : IsGoodDatum ϑ Ψ) (hQ : p.Coprime ϑ.level
       simp [Real.rpow_nonneg, Real.rpow_sum_of_pos, NeZero.pos, *])
 
 lemma norm_star_piG_le_one :
-    ‖ιₚ (star D.piG)‖ ≤ 1 := norm_le_one_of_isIntegral (ιₚ.comp (starRingEnd _)) D.piG.2.algebraMap
+    ‖ιₚ (star D.piG)‖ ≤ 1 := norm_le_one_of_isIntegral (ιₚ.comp (starRingEnd _))
+        D.piG.property.algebraMap
 
 end Data
 

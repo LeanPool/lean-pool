@@ -36,7 +36,7 @@ theorem cycleType_cycles (cs : List (List (Fin n))) (h : cs.flatten.Nodup) (hb :
       rintro i rfl
       simp at ha
     rw [cycles_cons, hd.cycleType_mul, (List.isCycle_formPerm h.1 ha).cycleType,
-      List.support_formPerm_of_nodup _ h.1 hne, List.toFinset_card_of_nodup h.1,
+      List.supportFinset_formPerm_of_nodup _ h.1 hne, List.toFinset_card_of_nodup h.1,
       ih h.2.1 (fun _ hm => hb _ (List.mem_cons_of_mem _ hm)), Multiset.singleton_add]
     rfl
 

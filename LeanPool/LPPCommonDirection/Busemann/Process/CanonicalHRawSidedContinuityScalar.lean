@@ -54,32 +54,26 @@ private theorem tendsto_of_lower_brackets
 /-- Both literal scalar branches have the required one-sided limits along
 arbitrary actual-H sequences. This is the deterministic edge-continuity step
 for Strong Existence, lines 1194–1221. -/
-theorem canonical_H_scalar_raw_sided_continuity
-    (μ : Measure ℝ)
+theorem canonical_H_scalar_raw_sided_continuity (μ : Measure ℝ)
     (_hμ : LPPStatements.NotAPointMass μ)
-    (_hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (_hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (D : Set (CoalescingTilt μ))
     (left right : CoalescingTilt μ → ℕ → CoalescingTilt μ)
     (hSequences : ∀ h : CoalescingTilt μ,
       (h ∈ D → left h = (fun _ => h) ∧ right h = (fun _ => h)) ∧
-      (h ∉ D →
-        (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
+      (h ∉ D → (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
         StrictMono (fun n => (left h n).val.1) ∧
         Tendsto (left h) atTop (𝓝 h) ∧
         (∀ n, right h n ∈ D ∧ h.val.1 < (right h n).val.1) ∧
         StrictAnti (fun n => (right h n).val.1) ∧
         Tendsto (right h) atTop (𝓝 h)))
     (f : CoalescingTilt μ → ℝ)
-    (hOrder : ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D →
-      a.val.1 < b.val.1 → f b ≤ f a)
-    (hSample : ∀ d : CoalescingTilt μ, d ∈ D →
-      (∀ hs : ℕ → CoalescingTilt μ,
+    (hOrder : ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D → a.val.1 < b.val.1 → f b ≤ f a)
+    (hSample : ∀ d : CoalescingTilt μ, d ∈ D → (∀ hs : ℕ → CoalescingTilt μ,
         (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) →
         Tendsto hs atTop (𝓝 d) →
         Tendsto (fun n => f (hs n)) atTop (𝓝 (f d))) ∧
-      (∀ hs : ℕ → CoalescingTilt μ,
-        (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
+      (∀ hs : ℕ → CoalescingTilt μ, (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
         Tendsto hs atTop (𝓝 d) →
         Tendsto (fun n => f (hs n)) atTop (𝓝 (f d)))) :
     (∀ h : CoalescingTilt μ, ∀ hs : ℕ → CoalescingTilt μ,
@@ -110,23 +104,20 @@ theorem canonical_H_scalar_raw_sided_continuity
   have hCoordinate (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hv : Tendsto v atTop (𝓝 h)) :
       Tendsto (fun n => (v n).val.1) atTop (𝓝 h.val.1) :=
-    ((continuous_fst.comp continuous_subtype_val).tendsto h).comp hv
+    ((continuous_fst.comp continuous_subtypeVal).tendsto h).comp hv
   have hDiagonalLeft (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hvSide : ∀ n, (v n).val.1 < h.val.1)
       (hv : Tendsto v atTop (𝓝 h)) :
-      ∃ d : ℕ → CoalescingTilt μ,
-        (∀ n, d n ∈ D ∧ (d n = v n ∨ (d n).val.1 < (v n).val.1)) ∧
+      ∃ d : ℕ → CoalescingTilt μ, (∀ n, d n ∈ D ∧ (d n = v n ∨ (d n).val.1 < (v n).val.1)) ∧
         Tendsto d atTop (𝓝 h) := by
-    have hChoose (n : ℕ) : ∃ d : CoalescingTilt μ,
-        d ∈ D ∧ (d = v n ∨ d.val.1 < (v n).val.1) ∧
+    have hChoose (n : ℕ) : ∃ d : CoalescingTilt μ, d ∈ D ∧ (d = v n ∨ d.val.1 < (v n).val.1) ∧
           dist d (v n) < 1 / ((n : ℝ) + 1) := by
       by_cases hn : v n ∈ D
       · refine ⟨v n, hn, Or.inl rfl, ?_⟩
         simpa only [dist_self] using (show (0 : ℝ) < 1 / ((n : ℝ) + 1) by positivity)
       · rcases (hSequences (v n)).2 hn with ⟨hLeft, _, hLeftTendsto, _, _, _⟩
         have hr : 0 < 1 / ((n : ℝ) + 1) := by positivity
-        obtain ⟨m, hm⟩ :=
-          (hLeftTendsto.eventually (Metric.ball_mem_nhds _ hr)).exists
+        obtain ⟨m, hm⟩ := (hLeftTendsto.eventually (Metric.ball_mem_nhds _ hr)).exists
         refine ⟨left (v n) m, (hLeft m).1, Or.inr (hLeft m).2, ?_⟩
         simpa only [Metric.mem_ball] using hm
     choose d hd using hChoose
@@ -149,19 +140,16 @@ theorem canonical_H_scalar_raw_sided_continuity
   have hDiagonalRight (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hvSide : ∀ n, h.val.1 < (v n).val.1)
       (hv : Tendsto v atTop (𝓝 h)) :
-      ∃ d : ℕ → CoalescingTilt μ,
-        (∀ n, d n ∈ D ∧ (d n = v n ∨ (v n).val.1 < (d n).val.1)) ∧
+      ∃ d : ℕ → CoalescingTilt μ, (∀ n, d n ∈ D ∧ (d n = v n ∨ (v n).val.1 < (d n).val.1)) ∧
         Tendsto d atTop (𝓝 h) := by
-    have hChoose (n : ℕ) : ∃ d : CoalescingTilt μ,
-        d ∈ D ∧ (d = v n ∨ (v n).val.1 < d.val.1) ∧
+    have hChoose (n : ℕ) : ∃ d : CoalescingTilt μ, d ∈ D ∧ (d = v n ∨ (v n).val.1 < d.val.1) ∧
           dist d (v n) < 1 / ((n : ℝ) + 1) := by
       by_cases hn : v n ∈ D
       · refine ⟨v n, hn, Or.inl rfl, ?_⟩
         simpa only [dist_self] using (show (0 : ℝ) < 1 / ((n : ℝ) + 1) by positivity)
       · rcases (hSequences (v n)).2 hn with ⟨_, _, _, hRight, _, hRightTendsto⟩
         have hr : 0 < 1 / ((n : ℝ) + 1) := by positivity
-        obtain ⟨m, hm⟩ :=
-          (hRightTendsto.eventually (Metric.ball_mem_nhds _ hr)).exists
+        obtain ⟨m, hm⟩ := (hRightTendsto.eventually (Metric.ball_mem_nhds _ hr)).exists
         refine ⟨right (v n) m, (hRight m).1, Or.inr (hRight m).2, ?_⟩
         simpa only [Metric.mem_ball] using hm
     choose d hd using hChoose
@@ -191,8 +179,7 @@ theorem canonical_H_scalar_raw_sided_continuity
     have hL : Tendsto (fun n => L (v n)) atTop (𝓝 (L h)) := by
       by_cases hh : h ∈ D
       · obtain ⟨d, hd, hdTendsto⟩ := hDiagonalLeft h v hvSide hv
-        have hdSide (n : ℕ) : d n ∈ D ∧ (d n).val.1 < h.val.1 :=
-          ⟨(hd n).1, (hd n).2.elim
+        have hdSide (n : ℕ) : d n ∈ D ∧ (d n).val.1 < h.val.1 := ⟨(hd n).1, (hd n).2.elim
             (fun heq => heq ▸ hvSide n)
             (fun hlt => hlt.trans (hvSide n))⟩
         have hFd : Tendsto (fun n => f (d n)) atTop (𝓝 (L h)) := by
@@ -214,14 +201,12 @@ theorem canonical_H_scalar_raw_sided_continuity
           calc
             L (v n) ≤ R (left h m) := hCross (left h m) (v n) hn
             _ = f (left h m) := (hAtSample (left h m) (hLeftMem m).1).2
-        exact tendsto_of_upper_brackets
-          (fun m => f (left h m)) (fun n => L (v n)) (L h)
+        exact tendsto_of_upper_brackets (fun m => f (left h m)) (fun n => L (v n)) (L h)
           (hFinite h).1 (fun m => by
             filter_upwards [hUpper m] with n hn
             exact ⟨le_trans (hLower n) (hMiddle n), hn⟩)
     have hR : Tendsto (fun n => R (v n)) atTop (𝓝 (L h)) :=
-      tendsto_of_tendsto_of_tendsto_of_le_of_le
-        tendsto_const_nhds hL hLower hMiddle
+      tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hL hLower hMiddle
     exact ⟨hL, hR⟩
   have hRight (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hvSide : ∀ n, h.val.1 < (v n).val.1)
@@ -233,8 +218,7 @@ theorem canonical_H_scalar_raw_sided_continuity
     have hR : Tendsto (fun n => R (v n)) atTop (𝓝 (R h)) := by
       by_cases hh : h ∈ D
       · obtain ⟨d, hd, hdTendsto⟩ := hDiagonalRight h v hvSide hv
-        have hdSide (n : ℕ) : d n ∈ D ∧ h.val.1 < (d n).val.1 :=
-          ⟨(hd n).1, (hd n).2.elim
+        have hdSide (n : ℕ) : d n ∈ D ∧ h.val.1 < (d n).val.1 := ⟨(hd n).1, (hd n).2.elim
             (fun heq => heq ▸ hvSide n)
             (fun hlt => (hvSide n).trans hlt)⟩
         have hFd : Tendsto (fun n => f (d n)) atTop (𝓝 (R h)) := by
@@ -246,8 +230,7 @@ theorem canonical_H_scalar_raw_sided_continuity
           · calc
               f (d n) = L (d n) := (hAtSample (d n) (hd n).1).1.symm
               _ ≤ R (v n) := hCross (v n) (d n) hlt
-        exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-          hFd tendsto_const_nhds hLower
+        exact tendsto_of_tendsto_of_tendsto_of_le_of_le hFd tendsto_const_nhds hLower
           (fun n => le_trans (hMiddle n) (hUpper n))
       · rcases (hSequences h).2 hh with ⟨_, _, _, hRightMem, _, _⟩
         have hLower (m : ℕ) : ∀ᶠ n in atTop, f (right h m) ≤ R (v n) := by
@@ -255,11 +238,9 @@ theorem canonical_H_scalar_raw_sided_continuity
             (hCoordinate h v hv).eventually (Iio_mem_nhds (hRightMem m).2)
           filter_upwards [hEventually] with n hn
           calc
-            f (right h m) = L (right h m) :=
-              (hAtSample (right h m) (hRightMem m).1).1.symm
+            f (right h m) = L (right h m) := (hAtSample (right h m) (hRightMem m).1).1.symm
             _ ≤ R (v n) := hCross (v n) (right h m) hn
-        exact tendsto_of_lower_brackets
-          (fun m => f (right h m)) (fun n => R (v n)) (R h)
+        exact tendsto_of_lower_brackets (fun m => f (right h m)) (fun n => R (v n)) (R h)
           (hFinite h).2 (fun m => by
             filter_upwards [hLower m] with n hn
             exact ⟨hn, le_trans (hMiddle n) (hUpper n)⟩)

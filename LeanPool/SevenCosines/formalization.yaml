@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Seven cosines on a line
+  description: Let C be the set of cosines of rational multiples of 2π. An affine line y = a + bx
+    with ab ≠ 0 contains at most seven points of C × C, and exactly sixteen lines attain the bound.
+    The corresponding equation in two complex roots of unity has at most 26 ordered solutions, with
+    equality on the same lines, and at most 24 elsewhere.
+  authors:
+  - Florent Tariolle
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R18
+  - 11D61
+  - 11L03
+sources:
+- title: 'Seven cosines on a line: the sharp bound seven and the sixteen extremal lines'
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25456712
+  authors:
+  - Florent Tariolle
+related_formalizations:
+- name: Tariolle/seven-cosines
+  id: https://github.com/Tariolle/seven-cosines/tree/7ba9154a5673430405e4ef2f1f81f580a3449c5e
+  relationship: adapts
+  note: 'Source revision recorded on import: 7ba9154a5673430405e4ef2f1f81f580a3449c5e.'
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000158
+  relationship: other
+  note: Palomar registration of the same 4.36.0 port; Comparator checks the four core arithmetic statements.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Sept.affine_cosines
+  - declaration: Sept.extremal_lines
+  - declaration: Sept.roots_of_unity
+  - declaration: Sept.other_pairs
+  - declaration: Sept.extremal_parametrization
+  - declaration: Sept.extremal_root_lines
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    - Claude Opus 5.5
+  notes: Upstream metadata credits Florent Tariolle with posing the question and directing the agents.
+    GPT-6.3 Astra agents found and formalized the proof; Claude Opus 5.5 ported and audited it.
+review:
+  status: agent-reviewed
+  notes: Upstream Palomar package independently checked with Lean, nanoda and con-ron. The spectral
+    application in docs/spectrum.md is a written deduction and is outside the formalized scope.

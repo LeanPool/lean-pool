@@ -33,7 +33,7 @@ variable {d : ℕ} {T : ℝ≥0}
 /-- The integrand of the failure event of `AdmitsBMCoupling`. -/
 noncomputable def failTime (σ : ℝ) (p : WalkPath d T × C(ℝ≥0, Fin d → ℝ))
     (t : Set.Icc (0 : ℝ≥0) T) : ℝ≥0∞ :=
-  ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖
+  ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖
 
 /-- Rational times in `[0,T]` together with `T`. -/
 def failTimes (T : ℝ≥0) : Set (Set.Icc (0 : ℝ≥0) T) :=
@@ -48,20 +48,20 @@ theorem measurable_failTime (σ : ℝ) (t : Set.Icc (0 : ℝ≥0) T) :
     Measurable (failTime (d := d) σ · t) := by
   unfold failTime
   have h1 : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) =>
-      (fun i => ((p.1.1 t i : ℤ) : ℝ)) :=
+      (fun i => ((p.1.val t i : ℤ) : ℝ)) :=
     measurable_pi_iff.2 fun i => (measurable_from_top (f := fun z : ℤ => (z : ℝ))).comp
-      (show Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1 t i from
+      (show Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val t i from
         (measurable_pi_apply i).comp ((measurable_pi_apply t).comp
-          (measurable_subtype_coe.comp measurable_fst)))
+          (measurable_subtypeVal.comp measurable_fst)))
   have h2 : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.2 (t : ℝ≥0) :=
     (ContinuousMap.measurable_eval _).comp measurable_snd
   exact ENNReal.measurable_ofReal.comp (h1.sub (h2.const_smul σ)).norm
 
 theorem failTime_le_iSup (σ : ℝ) (p : WalkPath d T × C(ℝ≥0, Fin d → ℝ))
     (t : Set.Icc (0 : ℝ≥0) T) : failTime σ p t ≤ ⨆ q : failTimes T, failTime σ p q := by
-  rcases eq_or_lt_of_le t.2.2 with htT | htT
+  rcases eq_or_lt_of_le t.property.2 with htT | htT
   · exact le_iSup (fun q : failTimes T => failTime σ p q) ⟨t, Or.inl htT⟩
-  obtain ⟨F, hF⟩ := p.1.2
+  obtain ⟨F, hF⟩ := p.1.property
   classical
   -- no jump time in `(t, u0)`
   obtain ⟨u0, hu0t, hu0T, hu0F⟩ : ∃ u0 : ℝ≥0, (t : ℝ≥0) < u0 ∧ u0 ≤ T ∧
@@ -74,7 +74,7 @@ theorem failTime_le_iSup (σ : ℝ) (p : WalkPath d T × C(ℝ≥0, Fin d → �
     · obtain ⟨m, hm, hmin⟩ := (F.filter fun r => (t : ℝ≥0) < r).exists_min_image id hne
       refine ⟨min T m, lt_min htT (Finset.mem_filter.1 hm).2, min_le_left _ _,
         fun r hr htr => (min_le_right _ _).trans (hmin r (Finset.mem_filter.2 ⟨hr, htr⟩))⟩
-  set v : Fin d → ℝ := fun i => ((p.1.1 t i : ℤ) : ℝ) with hv
+  set v : Fin d → ℝ := fun i => ((p.1.val t i : ℤ) : ℝ) with hv
   set h : ℝ≥0 → ℝ := fun s => ‖v - σ • p.2 s‖ with hh
   have hcont : Continuous h := by
     have := p.2.continuous
@@ -83,7 +83,7 @@ theorem failTime_le_iSup (σ : ℝ) (p : WalkPath d T × C(ℝ≥0, Fin d → �
   have hq : ∀ q : Set.Icc (0 : ℝ≥0) T, (t : ℝ≥0) < q → (q : ℝ≥0) < u0 →
       failTime σ p q = ENNReal.ofReal (h q) := by
     intro q h1 h2
-    have : p.1.1 t = p.1.1 q := hF t q h1.le (fun r hr ⟨a, b⟩ => by
+    have : p.1.val t = p.1.val q := hF t q h1.le (fun r hr ⟨a, b⟩ => by
       have := hu0F r hr a
       exact absurd (lt_of_le_of_lt b h2) (not_lt.2 this))
     unfold failTime
@@ -131,7 +131,7 @@ theorem measurableSet_failEvent (σ ε : ℝ) :
     ext p; simp only [Set.mem_ofPred_eq, iSup_failTime_eq]
   rw [this]
   have : Countable (failTimes T) := (failTimes_countable T).to_subtype
-  exact measurableSet_le measurable_const (Measurable.iSup fun q => measurable_failTime σ q.1)
+  exact measurableSet_le measurable_const (Measurable.iSup fun q => measurable_failTime σ q.val)
 
 end ElboimSly.Paper
 

@@ -1012,14 +1012,11 @@ the reparametrized original boundary chart, once the vertex isolation disks and 
 tube are below the comparison scale. -/
 theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
     (f : K.Face) (i : ZMod 3)
-    (hiso₁ : G.vertexIsolationRadius (K.edgeFirst (K.faceEdge f i)) ≤
-      comparisonScale G f)
-    (hiso₂ : G.vertexIsolationRadius (K.edgeSecond (K.faceEdge f i)) ≤
-      comparisonScale G f)
+    (hiso₁ : G.vertexIsolationRadius (K.edgeFirst (K.faceEdge f i)) ≤ comparisonScale G f)
+    (hiso₂ : G.vertexIsolationRadius (K.edgeSecond (K.faceEdge f i)) ≤ comparisonScale G f)
     (htube : G.centralTubeRadius (K.faceEdge f i) ≤ comparisonScale G f)
     {r : ℝ} (hr : r ∈ Set.Icc (0 : ℝ) 1) :
-    dist ((G.replacementArc (K.faceEdge f i)).completePath ⟨r, hr⟩)
-        (faceOriginalMap G f
+    dist ((G.replacementArc (K.faceEdge f i)).completePath ⟨r, hr⟩)         (faceOriginalMap G f
           (K.faceEdgeSourcePoint f i (sideParamProfile G f i r))) <
       faceVertexSeparationRadius G f / 2 := by
   classical
@@ -1073,8 +1070,7 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
     K.faceOriginalMap_sourcePoint f i (sideTrimRight_mem G f i)
   -- the modulus premises at the two corners
   have hmodL : dist (faceOriginalMap G f (K.faceEdgeSourcePoint f i 0))
-      (faceOriginalMap G f (K.faceEdgeSourcePoint f i (sideTrimLeft G f i))) ≤
-      2 * eta := by
+      (faceOriginalMap G f (K.faceEdgeSourcePoint f i (sideTrimLeft G f i))) ≤       2 * eta := by
     rw [hsrc0, hsrcL]
     calc dist (G.vertexImage (K.edgeFirst e))
           (G.chartEdgeCurve e (sideTrimLeft G f i)) ≤
@@ -1087,8 +1083,7 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
           exact (A.leftEndpoint_on_sphere).le
       _ ≤ 2 * eta := by rw [two_mul]; exact add_le_add hiso₁ htube
   have hmodR : dist (faceOriginalMap G f (K.faceEdgeSourcePoint f i 1))
-      (faceOriginalMap G f (K.faceEdgeSourcePoint f i (sideTrimRight G f i))) ≤
-      2 * eta := by
+      (faceOriginalMap G f (K.faceEdgeSourcePoint f i (sideTrimRight G f i))) ≤       2 * eta := by
     rw [hsrc1, hsrcR]
     calc dist (G.vertexImage (K.edgeSecond e))
           (G.chartEdgeCurve e (sideTrimRight G f i)) ≤
@@ -1231,10 +1226,10 @@ theorem facewiseComparison_close (G : K.PlaneGraphRealization) (f : K.Face)
       G.centralTubeRadius (K.faceEdge f i) ≤ comparisonScale G f)
     (q : StandardFaceBoundary) :
     dist (G.graphReplacementMap (K.faceBoundaryLift f q))
-        (facewiseComparison G f q.1) < faceVertexSeparationRadius G f / 2 := by
-  have hqSide : q.1 ∈ standardTriangleCircle.carrier := by
+        (facewiseComparison G f q.val) < faceVertexSeparationRadius G f / 2 := by
+  have hqSide : q.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier]
-    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.2
+    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.property
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hqSide
   rw [← IntrinsicTwoComplex.standard_cellCarrier_faceStandardEdge i,
     ← K.faceEdgeSourcePoint_image_Icc f i] at hi
@@ -1243,7 +1238,7 @@ theorem facewiseComparison_close (G : K.PlaneGraphRealization) (f : K.Face)
       (G.replacementArc (K.faceEdge f i)).completePath ⟨r, hrIcc⟩ := by
     rw [← K.faceBoundaryMap_apply (G := G) f q, ← hrq]
     exact K.faceBoundaryMap_sourcePoint (G := G) f i ⟨r, hrIcc⟩
-  have hRHS : facewiseComparison G f q.1 =
+  have hRHS : facewiseComparison G f q.val =
       faceOriginalMap G f
         (K.faceEdgeSourcePoint f i (sideParamProfile G f i r)) := by
     rw [← hrq]
@@ -1269,7 +1264,7 @@ theorem cellwiseCompatibility_of_comparisonScale (G : K.PlaneGraphRealization)
     (hregion : ∀ f : K.Face,
       (K.facePolygonalCircle (G := G) f).closedRegion ⊆ G.region)
     (hloc : LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion}) :
     K.CellwiseCompatibility G := by
   apply cellwiseCompatibility_of_comparison hfaces
@@ -1364,7 +1359,7 @@ theorem exists_controls_cellwiseCompatibility (G : K.PlaneGraphRealization)
             (G := G.withApproximationControls vc hvc ec hec) f).closedRegion ⊆
             (G.withApproximationControls vc hvc ec hec).region)
         (_ : LocallyFinite fun f : K.Face ↦
-          {q : (G.withApproximationControls vc hvc ec hec).region | q.1 ∈
+          {q : (G.withApproximationControls vc hvc ec hec).region | q.val ∈
             (K.facePolygonalCircle
               (G := G.withApproximationControls vc hvc ec hec) f).closedRegion}),
         Nonempty (K.CellwiseCompatibility

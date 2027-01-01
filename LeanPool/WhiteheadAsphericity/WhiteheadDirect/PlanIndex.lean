@@ -110,6 +110,30 @@ theorem walk (a : E × Bool) (t : I) :
   · exact S.A.path e (unitInterval.symm t)
   · exact S.A.path e t
 
+theorem name_label_not (e : Fin C.e) (b : Bool) :
+    C.name (W.label (C.edge e, !b)) =
+      C.dir.symm ((C.dir (C.name (W.label (C.edge e, b)))).1,
+        !(C.dir (C.name (W.label (C.edge e, b)))).2) := by
+  simp only [name, W.consistent, Equiv.apply_symm_apply]
+
+theorem name_label_ends (p : Fin C.r) (t : ℕ)
+    (h : t < C.k (C.face.symm (W.owner (C.pos p)))) :
+    C.name (W.label (C.edge (C.decode (W.ends (C.pos p) t)).1,
+      (C.decode (W.ends (C.pos p) t)).2)) = C.name (W.start (C.pos p)) := by
+  change t < W.k (C.face (C.face.symm _)) at h
+  rw [C.face.apply_symm_apply] at h
+  simp only [decode, Equiv.apply_symm_apply, Prod.mk.eta, W.reads _ _ h]
+
+theorem chart_follows (j : Fin C.j) (k : Fin (C.k j)) (p : Fin C.r) (u v : List (Fin C.r))
+    (word : C.lists.word j = u ++ p :: v) (t s : I)
+    (time : (s : ℝ) * ((C.lists.word j).length : ℝ) = (v.length : ℝ) + (t : ℝ)) :
+    S.A.disks.chart (C.cells ⟨j, k⟩) (Rose.square s 0) =
+      (C.graph S).walk (C.decode (W.ends (C.pos p) k.val)) t := by
+  rw [C.walk]
+  apply S.bottom (C.face j) k (C.pos p) (u.map C.pos) (v.map C.pos) _ t s
+  · simpa only [← C.lists.map j, List.length_map] using time
+  · rw [← C.lists.map j, word, List.map_append, List.map_cons]
+
 /-- Translate the plan's graph incidences and occurrence lists into the finite word-map data. -/
 def table : WordMap S.A.stage (Fin C.v) (Fin C.e) (Fin C.d) (Fin C.l)
     (Fin C.j) (Fin C.r) where
@@ -122,18 +146,11 @@ def table : WordMap S.A.stage (Fin C.v) (Fin C.e) (Fin C.d) (Fin C.l)
   ends p t := C.decode (W.ends (C.pos p) t)
   word := C.lists.word
   cycle := C.lists.cycle
-  consistent e b := by simp only [name, W.consistent, Equiv.apply_symm_apply]
-  reads p t h := by
-    change t < W.k (C.face (C.face.symm _)) at h
-    rw [C.face.apply_symm_apply] at h
-    simp only [decode, Equiv.apply_symm_apply, Prod.mk.eta, W.reads _ _ h]
+  consistent := C.name_label_not
+  reads := C.name_label_ends
   path j k s := S.A.disks.chart (C.cells ⟨j, k⟩) (Rose.square s 0)
-  closed j k := S.sides _ 1 0 (.inr (.inl rfl))
-  follows j k p u v word t s time := by
-    rw [C.walk]
-    apply S.bottom (C.face j) k (C.pos p) (u.map C.pos) (v.map C.pos) _ t s
-    · simpa only [← C.lists.map j, List.length_map] using time
-    · rw [← C.lists.map j, word, List.map_append, List.map_cons]
+  closed _ _ := S.sides _ 1 0 (.inr (.inl rfl))
+  follows := C.chart_follows S
 
 variable (sc : ConnectedSpace S.A.stage.carrier) (e : E)
 

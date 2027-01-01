@@ -70,18 +70,18 @@ theorem BandDiskExteriorDensity (z : Complex) (hz : BandPackingExterior z)
       exact ⟨Classical.choose existence, Classical.choose_spec existence⟩
   let step : {l : List (Fin 3) // z ∈ R.gap (a, side, l)} →
       {l : List (Fin 3) // z ∈ R.gap (a, side, l)} := fun previous =>
-    let child := chooseChild previous.1 previous.2
-    ⟨previous.1 ++ [child.1], child.2⟩
+    let child := chooseChild previous.val previous.property
+    ⟨previous.val ++ [child.val], child.property⟩
   let path : Nat → {l : List (Fin 3) // z ∈ R.gap (a, side, l)} :=
     Nat.rec ⟨[], hzroot⟩ (fun _ previous => step previous)
   let branch : Nat → Fin 3 := fun n =>
-    (chooseChild (path n).1 (path n).2).1
-  have hpath : ∀ n, (path n).1 = (List.range n).map branch := by
+    (chooseChild (path n).val (path n).property).val
+  have hpath : ∀ n, (path n).val = (List.range n).map branch := by
     intro n
     induction n with
     | zero => simp [path]
     | succ n ih =>
-      change (path n).1 ++ [branch n] = (List.range (n + 1)).map branch
+      change (path n).val ++ [branch n] = (List.range (n + 1)).map branch
       rw [ih]
       rw [List.range_succ, List.map_append]
       rfl
@@ -101,7 +101,7 @@ theorem BandDiskExteriorDensity (z : Complex) (hz : BandPackingExterior z)
   have hzmem : z ∈ R.gap (a, side, l) := by
     dsimp [l]
     rw [← hpath n]
-    exact (path n).2
+    exact (path n).property
   have rootBound : Bornology.IsBounded (R.gap (a, side, [])) := by
     apply Metric.isBounded_iff.2
     refine ⟨3, ?_⟩

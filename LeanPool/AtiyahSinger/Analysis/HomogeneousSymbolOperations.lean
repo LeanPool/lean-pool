@@ -73,7 +73,7 @@ theorem IsSmoothOffZeroGlobalSymbol.globalSymbolComp
       (U ×ˢ {ξ | ξ ≠ 0}) :=
     (hb c hc f g).mono (prod_mono inter_subset_right subset_rfl)
   let B := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin r))
-    (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin d))).bilinearRestrictScalars ℝ
+    (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin d))).bilinearRestrictScalars ℝ ℝ
   have hp := B.isBoundedBilinearMap.contDiff.comp₂_contDiffOn hb' ha'
   have hproduct : ContDiffOn ℝ ∞
       (Function.uncurry (globalSymbolInChart E H (AtiyahSinger.globalSymbolComp b a) c e g))

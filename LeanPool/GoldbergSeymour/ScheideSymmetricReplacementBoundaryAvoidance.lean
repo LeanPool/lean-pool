@@ -972,7 +972,7 @@ theorem ScheideSymmetricReplacementBoundaryAvoidance {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     let gamma := C.gamma (D.gammaIndex d)
-    let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+    let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
     let Z :=
       TreeSequenceVertexSet T \
         {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1}
@@ -982,7 +982,7 @@ theorem ScheideSymmetricReplacementBoundaryAvoidance {V E : Type*}
     beta ∈ MissingColors G phiD v →
     beta ∈ MissingColors G phi v →
     beta ∈ TreeFreeColors phiD R.replacementTree →
-    beta ≠ d.1 →
+    beta ≠ d.val →
     beta ≠ gamma →
     ScheideDefectiveChainPath R.replacementTree phiD gamma beta v z p →
     (Sum.inl R.u1 ∉ p.support ∧ Sum.inl R.u2 ∉ p.support) ∧
@@ -996,7 +996,7 @@ theorem ScheideSymmetricReplacementBoundaryAvoidance {V E : Type*}
   dsimp only
   intro beta v z p hv hbetaD hbetaOld hbetaFree hbetaDelta hbetaGamma hp
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let X := TreeSequenceVertexSet R.replacementTree
   let U := ({R.u1, R.u2} : Finset V)
   let Z := TreeSequenceVertexSet T \

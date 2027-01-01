@@ -25,20 +25,20 @@ open scoped NNReal ENNReal BigOperators
 `brownianChamberDoobPathLaw_apply`. -/
 def brownianChamberScale {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     (x : BrownianChamber n) : BrownianChamber n :=
-  ⟨fun i => (a : ℝ) * x.1 i, fun _ _ hij =>
-    mul_lt_mul_of_pos_left (x.2 hij) (by exact_mod_cast ha)⟩
+  ⟨fun i => (a : ℝ) * x.val i, fun _ _ hij =>
+    mul_lt_mul_of_pos_left (x.property hij) (by exact_mod_cast ha)⟩
 
 /-- Parabolic scaling of compact paths, on the actual scaled time window, as
 in `brownianChamberDoobPathLaw_apply`. -/
 noncomputable def brownianChamberCompactScale {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     (T : ℝ≥0) (X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) ((a ^ 2 * T : ℝ≥0) : ℝ), ℝ) := fun i =>
-  ⟨fun u => (a : ℝ) * X i ⟨u.1 / (a : ℝ) ^ 2, by
+  ⟨fun u => (a : ℝ) * X i ⟨u.val / (a : ℝ) ^ 2, by
       have hp : 0 < (a : ℝ) ^ 2 := pow_pos (by exact_mod_cast ha) _
       constructor
-      · exact div_nonneg u.2.1 hp.le
+      · exact div_nonneg u.property.1 hp.le
       · apply (div_le_iff₀ hp).2
-        have hu := u.2.2
+        have hu := u.property.2
         simpa only [NNReal.coe_mul, NNReal.coe_pow, mul_comm] using hu⟩,
     by
       apply Continuous.const_mul
@@ -51,12 +51,12 @@ theorem brownianChamberCompactScale_apply {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     (T : ℝ≥0) (X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) (i : Fin n)
     (u : Set.Icc (0 : ℝ) (((a ^ 2 * T : ℝ≥0) : ℝ))) :
     brownianChamberCompactScale a ha T X i u =
-      (a : ℝ) * X i ⟨u.1 / (a : ℝ) ^ 2, by
+      (a : ℝ) * X i ⟨u.val / (a : ℝ) ^ 2, by
         have hp : 0 < (a : ℝ) ^ 2 := pow_pos (by exact_mod_cast ha) _
         constructor
-        · exact div_nonneg u.2.1 hp.le
+        · exact div_nonneg u.property.1 hp.le
         · apply (div_le_iff₀ hp).2
-          have hu := u.2.2
+          have hu := u.property.2
           simpa only [NNReal.coe_mul, NNReal.coe_pow, mul_comm] using hu⟩ := by
   rfl
 
@@ -154,17 +154,17 @@ theorem brownianChamberCompactScale_path {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
   funext i
   ext u
   rw [brownianChamberCompactScale_apply]
-  let t : ℝ≥0 := ⟨u.1, u.2.1⟩
+  let t : ℝ≥0 := ⟨u.val, u.property.1⟩
   have h := brownianWienerScale_inv_sq_apply a ha (w i) t
   have htime : (t / a ^ 2 : ℝ≥0) =
-      (⟨u.1 / (a : ℝ) ^ 2, div_nonneg u.2.1 (sq_nonneg _)⟩ : ℝ≥0) := by
-    apply Subtype.ext
-    change ((t / a ^ 2 : ℝ≥0) : ℝ) = u.1 / (a : ℝ) ^ 2
+      (⟨u.val / (a : ℝ) ^ 2, div_nonneg u.property.1 (sq_nonneg _)⟩ : ℝ≥0) := by
+    apply NNReal.eq
+    change ((t / a ^ 2 : ℝ≥0) : ℝ) = u.val / (a : ℝ) ^ 2
     with_unfolding_all rfl
   rw [htime] at h
   dsimp only [t] at h
   change (a : ℝ) * (x i + w i ⟨_, _⟩) = (a : ℝ) * x i +
-    brownianWienerScale (a ^ 2)⁻¹ (w i) ⟨u.1, u.2.1⟩
+    brownianWienerScale (a ^ 2)⁻¹ (w i) ⟨u.val, u.property.1⟩
   rw [h, mul_add]
 
 /-- Scaling a compact window preserves strict survival, by
@@ -179,22 +179,22 @@ theorem brownianChamberCompactScale_survival_iff {n : ℕ} (a : ℝ≥0) (ha : 0
   · -- Every original time has a corresponding scaled time.
     intro h t
     let u : Set.Icc (0 : ℝ) ((a ^ 2 * T : ℝ≥0) : ℝ) :=
-      ⟨(a : ℝ) ^ 2 * t.1, mul_nonneg hp.le t.2.1, by
-        have ht := mul_le_mul_of_nonneg_left t.2.2 hp.le
+      ⟨(a : ℝ) ^ 2 * t.val, mul_nonneg hp.le t.property.1, by
+        have ht := mul_le_mul_of_nonneg_left t.property.2 hp.le
         simpa only [NNReal.coe_mul, NNReal.coe_pow] using ht⟩
     have hu := h u
     intro i j hij
     have hh := hu hij
     dsimp only at hh
     rw [brownianChamberCompactScale_apply, brownianChamberCompactScale_apply] at hh
-    have he : (⟨u.1 / (a : ℝ) ^ 2, div_nonneg u.2.1 hp.le,
+    have he : (⟨u.val / (a : ℝ) ^ 2, div_nonneg u.property.1 hp.le,
         (div_le_iff₀ hp).2 (by
-          have hu' := u.2.2
+          have hu' := u.property.2
           simpa only [NNReal.coe_mul, NNReal.coe_pow, mul_comm] using hu')⟩ :
         Set.Icc (0 : ℝ) T) = t := by
       apply Subtype.ext
       dsimp only [u]
-      exact mul_div_cancel_left₀ t.1 (ne_of_gt hp)
+      exact mul_div_cancel_left₀ t.val (ne_of_gt hp)
     rw [he] at hh
     change (a : ℝ) * X i t < (a : ℝ) * X j t at hh
     nlinarith only [hh, ha']
@@ -246,7 +246,8 @@ theorem brownianChamberEndpoint_compactScale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
       fun i => (a : ℝ) * brownianChamberEndpoint T X i := by
   -- The scaled endpoint maps back to the original endpoint.
   funext i
-  change brownianChamberCompactScale a ha T X i ⟨(a ^ 2 * T : ℝ≥0), (a ^ 2 * T).2, le_rfl⟩ = _
+  change brownianChamberCompactScale a ha T X i ⟨(a ^ 2 * T : ℝ≥0), (a ^ 2 * T).val_nonneg,
+      le_rfl⟩ = _
   rw [brownianChamberCompactScale_apply]
   congr 2
   apply Subtype.ext
@@ -261,9 +262,9 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
     (brownianChamberDoobPathLaw T x).map (brownianChamberCompactScale a ha T) =
       brownianChamberDoobPathLaw (a ^ 2 * T) (brownianChamberScale a ha x) := by
   let S := brownianChamberCompactScale (n := n) a ha T
-  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.1 i) (w i)
+  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.val i) (w i)
   let G := fun (w : Fin n → C(ℝ≥0, ℝ)) i =>
-    brownianChamberPath (a ^ 2 * T) ((a : ℝ) * x.1 i) (w i)
+    brownianChamberPath (a ^ 2 * T) ((a : ℝ) * x.val i) (w i)
   let R := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianWienerScale (a ^ 2)⁻¹ (w i)
   have hS : Measurable S := measurable_brownianChamberCompactScale a ha T
   have hG : Measurable G := (continuous_brownianChamberPaths_joint (a ^ 2 * T)).measurable.comp
@@ -272,7 +273,7 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
     (measurable_brownianWienerScale _).comp (measurable_pi_apply i)
   let V := fun Y : Fin n → C(Set.Icc (0 : ℝ) ((a ^ 2 * T : ℝ≥0) : ℝ), ℝ) =>
     ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint (a ^ 2 * T) Y)).det /
-      (Matrix.vandermonde (brownianChamberScale a ha x).1).det)
+      (Matrix.vandermonde (brownianChamberScale a ha x).val).det)
   have hV : Measurable V := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
@@ -281,7 +282,7 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
     apply continuous_pi; intro i
     apply continuous_pi; intro j
     change Continuous (fun X : Fin n → C(Set.Icc (0 : ℝ) ((a ^ 2 * T : ℝ≥0) : ℝ), ℝ) =>
-      X i ⟨a ^ 2 * T, (a ^ 2 * T).2, le_rfl⟩ ^ (j : ℕ))
+      X i ⟨a ^ 2 * T, (a ^ 2 * T).val_nonneg, le_rfl⟩ ^ (j : ℕ))
     fun_prop
   -- Evaluate both laws on an arbitrary measurable event.
   apply Measure.ext
@@ -290,7 +291,7 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
     brownianChamberDoobPathLaw_apply _ _ _ hE]
   let A : Set (Fin n → C(ℝ≥0, ℝ)) :=
     {w | G w ∈ E ∧ ∀ t : ℝ≥0, t ≤ a ^ 2 * T →
-      StrictMono (fun i => (a : ℝ) * x.1 i + w i t)}
+      StrictMono (fun i => (a : ℝ) * x.val i + w i t)}
   have hA : MeasurableSet A := by
     have heq : A = G ⁻¹' (E ∩ brownianChamberSurvival (a ^ 2 * T)) := by
       ext w
@@ -300,9 +301,9 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
   -- The transformed row gives exactly the scaled path and survival event.
   have hset : R ⁻¹' A = {w : Fin n → C(ℝ≥0, ℝ) |
       S (F w) ∈ E ∧ ∀ t : ℝ≥0, t ≤ T →
-        StrictMono (fun i => x.1 i + w i t)} := by
+        StrictMono (fun i => x.val i + w i t)} := by
     ext w
-    have hp : S (F w) = G (R w) := brownianChamberCompactScale_path a ha T x.1 w
+    have hp : S (F w) = G (R w) := brownianChamberCompactScale_path a ha T x.val w
     change (G (R w) ∈ E ∧ _) ↔ (S (F w) ∈ E ∧ _)
     rw [← hp]
     have hs : (∀ u, StrictMono (fun i => G (R w) i u)) ↔
@@ -311,12 +312,12 @@ theorem brownianChamberDoobPathLaw_map_scale {n : ℕ} (a : ℝ≥0) (ha : 0 < a
       exact brownianChamberCompactScale_survival_iff a ha T (F w)
     exact and_congr_right fun _ =>
       (brownianChamber_survival_iff _ _ (R w)).symm.trans
-        (hs.trans (brownianChamber_survival_iff T x.1 w))
+        (hs.trans (brownianChamber_survival_iff T x.val w))
   -- Endpoint scaling cancels the common Vandermonde factor.
   have hweight (w : Fin n → C(ℝ≥0, ℝ)) :
-      V (G (R w)) = ENNReal.ofReal ((Matrix.vandermonde (fun i => x.1 i + w i T)).det /
-        (Matrix.vandermonde x.1).det) := by
-    have hp : S (F w) = G (R w) := brownianChamberCompactScale_path a ha T x.1 w
+      V (G (R w)) = ENNReal.ofReal ((Matrix.vandermonde (fun i => x.val i + w i T)).det /
+        (Matrix.vandermonde x.val).det) := by
+    have hp : S (F w) = G (R w) := brownianChamberCompactScale_path a ha T x.val w
     rw [← hp]
     dsimp only [V, S, brownianChamberScale]
     rw [brownianChamberEndpoint_compactScale,

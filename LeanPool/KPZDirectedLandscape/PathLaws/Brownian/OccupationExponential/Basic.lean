@@ -47,7 +47,7 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι
 
 example (T : ℝ≥0) :
     occupationTimeMeasure T =
-      (volume : Measure ℝ).comap (fun u : Iic T => (u.1 : ℝ)) := rfl
+      (volume : Measure ℝ).comap (fun u : Iic T => (u.val : ℝ)) := rfl
 
 
 
@@ -87,7 +87,7 @@ example (T α : ℝ≥0) :
 /-- The finite time measure is precisely Lebesgue measure on `[0,T]`.
 This identifies the time convention in the occupation integrals of [BI-4.2]. -/
 theorem map_occupationTimeMeasure_provider (T : ℝ≥0) :
-    (occupationTimeMeasure T).map (fun u : Iic T => (u.1 : ℝ)) =
+    (occupationTimeMeasure T).map (fun u : Iic T => (u.val : ℝ)) =
       (volume : Measure ℝ).restrict (Icc 0 (T : ℝ)) :=
   OccupationExponential.map_occupationTimeMeasure T
 
@@ -139,14 +139,15 @@ theorem potentialOccupation_real_formula_provider
   · intro α
     have heq := lintegral_coe_eq_integral (fun u => V (X u)) (hi.mp h)
     have hn : 0 ≤ ∫ u, (V (X u) : ℝ) ∂occupationTimeMeasure T :=
-      integral_nonneg fun u => (V (X u)).2
+      integral_nonneg fun u => (V (X u)).val_nonneg
     unfold potentialOccupationExponential
     rw [show potentialOccupation V X = _ from heq,
-      ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (p := (α : ℝ)) α.2,
+      ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (p := (α : ℝ)) α.val_nonneg,
       show ENNReal.toEReal (ENNReal.ofReal ((α : ℝ) *
         ∫ u, (V (X u) : ℝ) ∂occupationTimeMeasure T)) =
           (((α : ℝ) * ∫ u, (V (X u) : ℝ) ∂occupationTimeMeasure T : ℝ) : EReal) from
-        (EReal.coe_ennreal_ofReal.trans (congrArg Real.toEReal (max_eq_left (mul_nonneg α.2 hn)))),
+        (EReal.coe_ennreal_ofReal.trans (congrArg Real.toEReal (max_eq_left
+            (mul_nonneg α.val_nonneg hn)))),
           EReal.exp_coe]
 
 
@@ -194,32 +195,32 @@ theorem brownian_potentialOccupation_first_moment_provider
     exact funext fun u => (hω u).symm
   have hOm := (PathLaws.measurable_potentialOccupation_provider V hV Y hYm 0).1
   -- At each positive time, the scalar Gaussian law gives the uniform density bound.
-  have ht0 : ∀ᵐ u ∂occupationTimeMeasure T, u ≠ (⟨0, T.2⟩ : Iic T) :=
+  have ht0 : ∀ᵐ u ∂occupationTimeMeasure T, u ≠ (⟨0, T.val_nonneg⟩ : Iic T) :=
     ae_iff.mpr (by simp)
   have ht : ∀ᵐ u ∂occupationTimeMeasure T,
       (∫⁻ ω, (V (Y u ω) : ℝ≥0∞) ∂P) ≤
-        ENNReal.ofReal ((Real.sqrt (4 * Real.pi * (u.1 : ℝ)))⁻¹) := by
+        ENNReal.ofReal ((Real.sqrt (4 * Real.pi * (u.val : ℝ)))⁻¹) := by
     filter_upwards [ht0] with u hu
-    have hu0 : u.1 ≠ 0 := fun h => hu (Subtype.ext h)
+    have hu0 : u.val ≠ 0 := fun h => hu (Subtype.ext h)
     have hl := OccupationExponentialAux.scalar_increment_hasLaw hB
-      (⟨0, T.2⟩ : Iic T) u (show (⟨0, T.2⟩ : Iic T) ≤ u from u.1.2)
+      (⟨0, T.val_nonneg⟩ : Iic T) u (show (⟨0, T.val_nonneg⟩ : Iic T) ≤ u from u.val.val_nonneg)
     have heq : (fun ω => B u ω 0) =ᵐ[P]
-        (fun ω => B u ω 0 - B ⟨0, T.2⟩ ω 0) := by
+        (fun ω => B u ω 0 - B ⟨0, T.val_nonneg⟩ ω 0) := by
       filter_upwards [hB.zero] with ω hω
       rw [hω, PiLp.zero_apply, sub_zero]
-    have hl' : HasLaw (fun ω => B u ω 0) (gaussianReal 0 (2 * u.1)) P := by
-      have hv : 2 * (u.1 - (⟨0, T.2⟩ : Iic T).1) = 2 * u.1 :=
-        congrArg (fun v : ℝ≥0 => 2 * v) (tsub_zero u.1)
+    have hl' : HasLaw (fun ω => B u ω 0) (gaussianReal 0 (2 * u.val)) P := by
+      have hv : 2 * (u.val - (⟨0, T.val_nonneg⟩ : Iic T).val) = 2 * u.val :=
+        congrArg (fun v : ℝ≥0 => 2 * v) (tsub_zero u.val)
       exact hv ▸ hl.congr heq
     calc
       _ = ∫⁻ ω, (V (d + B u ω 0) : ℝ≥0∞) ∂P :=
         lintegral_congr_ae (hYa.mono fun ω hω => congrArg (fun x => (V x : ℝ≥0∞)) (hω u))
-      _ = ∫⁻ y, (V (d + y) : ℝ≥0∞) ∂gaussianReal 0 (2 * u.1) :=
+      _ = ∫⁻ y, (V (d + y) : ℝ≥0∞) ∂gaussianReal 0 (2 * u.val) :=
         hl'.lintegral_comp ((hV.comp (measurable_const.add
           measurable_id)).coe_nnreal_ennreal.aemeasurable)
       _ ≤ _ := by
         convert OccupationExponentialAux.gaussian_potential_le V hV hmass
-          (2 * u.1) (mul_ne_zero (by norm_num) hu0) d using 1
+          (2 * u.val) (mul_ne_zero (by norm_num) hu0) d using 1
         congr 3
         push_cast
         ring
@@ -232,12 +233,12 @@ theorem brownian_potentialOccupation_first_moment_provider
         (lintegral_lintegral_swap (μ := occupationTimeMeasure T) (ν := P)
           (f := fun u ω => (V (Y u ω) : ℝ≥0∞))
           (hV.coe_nnreal_ennreal.comp hYm).aemeasurable).symm
-      _ ≤ ∫⁻ u, ENNReal.ofReal ((Real.sqrt (4 * Real.pi * (u.1 : ℝ)))⁻¹)
+      _ ≤ ∫⁻ u, ENNReal.ofReal ((Real.sqrt (4 * Real.pi * (u.val : ℝ)))⁻¹)
           ∂occupationTimeMeasure T := lintegral_mono_ae ht
       _ = _ := by
         have hf : Measurable (fun u : ℝ => ENNReal.ofReal ((Real.sqrt (4 * Real.pi * u))⁻¹)) := by
           fun_prop
-        rw [← lintegral_map hf (by fun_prop : Measurable fun u : Iic T => (u.1 : ℝ)),
+        rw [← lintegral_map hf (by fun_prop : Measurable fun u : Iic T => (u.val : ℝ)),
           OccupationExponential.map_occupationTimeMeasure]
         exact OccupationExponentialAux.lintegral_heat_normalizer T
   -- A finite nonnegative expectation gives almost-sure finiteness and real integrability.
@@ -263,7 +264,7 @@ theorem brownian_weighted_futureOccupation_le
       ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)) T B P)
     (V : ℝ → ℝ≥0) (hV : Measurable V)
     (hmass : (∫⁻ y : ℝ, (V y : ℝ≥0∞)) = 1) (d : ℝ)
-    (s : Iic T) (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.1] g) :
+    (s : Iic T) (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.val] g) :
     (∫⁻ ω, g ω * (∫⁻ u in Ioi s, (V (d + B u ω 0) : ℝ≥0∞)
       ∂occupationTimeMeasure T) ∂P) ≤
         ENNReal.ofReal (Real.sqrt ((T : ℝ) / Real.pi)) * ∫⁻ ω, g ω ∂P := by
@@ -276,18 +277,18 @@ theorem brownian_weighted_futureOccupation_le
     (fun u ω => d + B u ω 0) hm (hB.continuous.mono fun ω hω =>
       (by fun_prop : Continuous fun z : EuclideanSpace ℝ (Fin 1) => d + z 0).comp hω)
   have hnorm : (∫⁻ u in Ioi s, ENNReal.ofReal
-      ((Real.sqrt (4 * Real.pi * ((u.1 : ℝ) - (s.1 : ℝ))))⁻¹)
+      ((Real.sqrt (4 * Real.pi * ((u.val : ℝ) - (s.val : ℝ))))⁻¹)
         ∂occupationTimeMeasure T) ≤ ENNReal.ofReal (Real.sqrt ((T : ℝ) / Real.pi)) := by
-    have he : MeasurePreserving (fun u : Iic T => (u.1 : ℝ)) (occupationTimeMeasure T)
+    have he : MeasurePreserving (fun u : Iic T => (u.val : ℝ)) (occupationTimeMeasure T)
         ((volume : Measure ℝ).restrict (Icc 0 (T : ℝ))) :=
       ⟨by fun_prop, OccupationExponential.map_occupationTimeMeasure T⟩
     have hf : Measurable (fun u : ℝ => ENNReal.ofReal
-        ((Real.sqrt (4 * Real.pi * (u - (s.1 : ℝ))))⁻¹)) := by fun_prop
-    have h := he.setLIntegral_comp_preimage (s := Ioi (s.1 : ℝ)) measurableSet_Ioi hf
+        ((Real.sqrt (4 * Real.pi * (u - (s.val : ℝ))))⁻¹)) := by fun_prop
+    have h := he.setLIntegral_comp_preimage (s := Ioi (s.val : ℝ)) measurableSet_Ioi hf
     change (∫⁻ u in Ioi s, ENNReal.ofReal
-      ((Real.sqrt (4 * Real.pi * ((u.1 : ℝ) - (s.1 : ℝ))))⁻¹) ∂occupationTimeMeasure T) = _ at h
+      ((Real.sqrt (4 * Real.pi * ((u.val : ℝ) - (s.val : ℝ))))⁻¹) ∂occupationTimeMeasure T) = _ at h
     rw [h, Measure.restrict_restrict measurableSet_Ioi, Set.inter_comm]
-    exact OccupationExponentialAux.lintegral_heat_normalizer_shift T s.1 s.1.2
+    exact OccupationExponentialAux.lintegral_heat_normalizer_shift T s.val s.val.val_nonneg
   -- Tonelli and weighted Gaussian conditioning control the remaining time integral.
   calc
     _ = ∫⁻ ω, g ω * (∫⁻ u in Ioi s, (V (Y u ω) : ℝ≥0∞)
@@ -309,7 +310,7 @@ theorem brownian_weighted_futureOccupation_le
           (hgm.comp measurable_fst |>.mul
             (hV.coe_nnreal_ennreal.comp (hYm.comp measurable_swap))).aemeasurable
     _ ≤ ∫⁻ u in Ioi s, ENNReal.ofReal
-        ((Real.sqrt (4 * Real.pi * ((u.1 : ℝ) - (s.1 : ℝ))))⁻¹) *
+        ((Real.sqrt (4 * Real.pi * ((u.val : ℝ) - (s.val : ℝ))))⁻¹) *
           (∫⁻ ω, g ω ∂P) ∂occupationTimeMeasure T := by
       apply lintegral_mono_ae
       apply ae_restrict_of_forall_mem measurableSet_Ioi
@@ -319,7 +320,7 @@ theorem brownian_weighted_futureOccupation_le
         congrArg (fun x => g ω * (V x : ℝ≥0∞)) (hω u))
       exact heq.trans_le h
     _ = (∫⁻ u in Ioi s, ENNReal.ofReal
-        ((Real.sqrt (4 * Real.pi * ((u.1 : ℝ) - (s.1 : ℝ))))⁻¹) ∂occupationTimeMeasure T) *
+        ((Real.sqrt (4 * Real.pi * ((u.val : ℝ) - (s.val : ℝ))))⁻¹) ∂occupationTimeMeasure T) *
           ∫⁻ ω, g ω ∂P := lintegral_mul_const _ (by fun_prop)
     _ ≤ _ := mul_le_mul hnorm le_rfl (by positivity) (by positivity)
 

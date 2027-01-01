@@ -815,16 +815,16 @@ theorem exists_locally_uniform_subseq {a : ℝ} {g : ℕ → ℝ → Vec 2 → �
   have : LocallyCompactSpace S := hSo.isOpenEmbedding_subtypeVal.locallyCompactSpace
   have : SigmaCompactSpace S := inferInstance
   have : WeaklyLocallyCompactSpace S := inferInstance
-  let F : ℕ → C(S, ℝ) := fun n => ⟨fun p => g n p.1.1 p.1.2, (hcont n).domRestrict⟩
-  have hFapp : ∀ n (p : S), F n p = g n p.1.1 p.1.2 := fun n p => rfl
+  let F : ℕ → C(S, ℝ) := fun n => ⟨fun p => g n p.val.1 p.val.2, (hcont n).domRestrict⟩
+  have hFapp : ∀ n (p : S), F n p = g n p.val.1 p.val.2 := fun n p => rfl
   -- windows of compact sets
   have hwin : ∀ K : Set S, IsCompact K → ∃ t₀ T : ℝ, 0 < t₀ ∧ t₀ < T ∧
-      ∀ p ∈ K, p.1.1 ∈ Set.Icc (a + t₀) (a + T) := by
+      ∀ p ∈ K, p.val.1 ∈ Set.Icc (a + t₀) (a + T) := by
     intro K hK
-    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtypeVal
     obtain ⟨t₀, T, h0, h1, hw⟩ := exists_window_of_compact hK' (by
-      rintro _ ⟨p, -, rfl⟩; exact p.2)
-    exact ⟨t₀, T, h0, h1, fun p hp => hw p.1 ⟨p, hp, rfl⟩⟩
+      rintro _ ⟨p, -, rfl⟩; exact p.property)
+    exact ⟨t₀, T, h0, h1, fun p hp => hw p.val ⟨p, hp, rfl⟩⟩
   have hbounded : ∀ K : Set S, IsCompact K → ∃ M : ℝ, ∀ n : ℕ, ∀ x, x ∈ K → ‖F n x‖ ≤ M := by
     intro K hK
     obtain ⟨t₀, T, h0, h1, hw⟩ := hwin K hK
@@ -839,10 +839,11 @@ theorem exists_locally_uniform_subseq {a : ℝ} {g : ℕ → ℝ → Vec 2 → �
     intro ε hε
     obtain ⟨δ, hδ, hδ'⟩ := hequi t₀ T h0 h1 ε hε
     refine ⟨δ, hδ, fun x hx n => ?_⟩
-    have hdist : dist x.1.1 x₀.1.1 < δ := by simpa [Subtype.dist_eq] using hx
+    have hdist : dist x.val.val x₀.val.val < δ := by simpa [Subtype.dist_eq] using hx
     rw [Prod.dist_eq, max_lt_iff] at hdist
     obtain ⟨hdt, hdx⟩ := hdist
-    have := hδ' n x₀.1.1.1 (hw x₀.1 x₀.2) x.1.1.1 (hw x.1 x.2) x₀.1.1.2 x.1.1.2
+    have := hδ' n x₀.val.val.1 (hw x₀.val x₀.property)
+      x.val.val.1 (hw x.val x.property) x₀.val.val.2 x.val.val.2
       (by rw [← Real.dist_eq, dist_comm]; exact hdt) (by rw [dist_comm]; exact hdx)
     simpa [hFapp, Real.dist_eq] using this
   obtain ⟨φ, L, hφ, hlim⟩ := External.arzelaAscoliDiagonal F hbounded hequicont
@@ -851,7 +852,7 @@ theorem exists_locally_uniform_subseq {a : ℝ} {g : ℕ → ℝ → Vec 2 → �
     have : (S.domRestrict fun p : ℝ × Vec 2 =>
         (fun t x => if h : a < t then L ⟨(t, x), ⟨h, trivial⟩⟩ else 0) p.1 p.2) = fun p => L p := by
       funext p
-      have hp : a < p.1.1 := p.2.1
+      have hp : a < p.val.1 := p.property.1
       simp only [Set.domRestrict_apply, hp, ↓reduceDIte]
     rw [this]
     exact L.continuous

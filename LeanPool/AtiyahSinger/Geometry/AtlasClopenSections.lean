@@ -47,7 +47,7 @@ def atlasSmoothSectionRestriction (U : Opens M) :
       (fun x : U ↦ (A.restrictOpenChart U i ⟨x, s.val x.val⟩).2)
       (A.restrictOpenChart U i).baseSet
     rw [hbase]
-    apply ((s.property i).comp (contMDiff_subtype_val (U := U)).contMDiffOn
+    apply ((s.property i).comp (contMDiff_subtypeVal (U := U)).contMDiffOn
       (fun _ hx ↦ hx)).congr
     intro x _
     exact hcoords ⟨x, s.val x.val⟩⟩

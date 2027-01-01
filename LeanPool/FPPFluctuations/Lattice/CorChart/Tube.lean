@@ -50,7 +50,7 @@ theorem corTube_mono (k : ℤ) (z : Vertex 1) {h h' : ℝ} (hh : h ≤ h') :
 
 private theorem cor_walkCost_mono {ω ξ : Config 1} {u v : Vertex 1}
     (γ : (latticeGraph 1).Walk u v)
-    (h : ∀ e : Edge 1, e.1 ∈ γ.edges → ω e ≤ ξ e) : walkCost ω γ ≤ walkCost ξ γ := by
+    (h : ∀ e : Edge 1, e.val ∈ γ.edges → ω e ≤ ξ e) : walkCost ω γ ≤ walkCost ξ γ := by
   induction γ with
   | nil => exact le_rfl
   | cons hadj p ih =>
@@ -85,9 +85,9 @@ theorem measurableSet_corCheapPath (A : Set (Edge 1)) (u v : Vertex 1) (s : ℝ)
 
 theorem measurableSet_corCheapPair (μ : PtNorm 1) (A : Set (Edge 1)) (B : Set (Vertex 1))
     (saving : ℝ) : MeasurableSet (corCheapPair μ A B saving) := by
-  let cost (u v : B) : ℝ := μ.1 (point (v.1 - u.1)) - saving
+  let cost (u v : B) : ℝ := μ.val (point (v.val - u.val)) - saving
   have heq : corCheapPair μ A B saving = ⋃ u : B, ⋃ v : B, ⋃ u' : B, ⋃ v' : B,
-      ⋃ γ : (latticeGraph 1).Walk u.1 v.1, ⋃ γ' : (latticeGraph 1).Walk u'.1 v'.1,
+      ⋃ γ : (latticeGraph 1).Walk u.val v.val, ⋃ γ' : (latticeGraph 1).Walk u'.val v'.val,
       {ω | (γ.IsPath ∧ γ'.IsPath ∧ corWalkIn A γ ∧ corWalkIn A γ' ∧
         List.Disjoint γ.edges γ'.edges) ∧
         (walkCost ω γ : ℝ) ≤ cost u v ∧ (walkCost ω γ' : ℝ) ≤ cost u' v'} := by
@@ -103,7 +103,7 @@ theorem measurableSet_corCheapPair (μ : PtNorm 1) (A : Set (Edge 1)) (B : Set (
 
 private theorem corWalkIn.mem_edge {A : Set (Edge 1)} {u v : Vertex 1}
     {γ : (latticeGraph 1).Walk u v} (hγ : corWalkIn A γ) {e : Edge 1}
-    (he : e.1 ∈ γ.edges) : e ∈ A := by
+    (he : e.val ∈ γ.edges) : e ∈ A := by
   rw [Walk.edges, List.mem_map] at he
   obtain ⟨d, hd, heq⟩ := he
   have hedge : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext heq

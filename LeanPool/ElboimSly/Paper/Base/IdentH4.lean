@@ -33,7 +33,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 /-- Restriction from `[0,b]` to `[0,T]`. -/
 def restrictSub (b T : ℝ≥0) (hT : T ≤ b) (g : Set.Iic b → Fin d → ℤ) :
-    Set.Icc (0 : ℝ≥0) T → Fin d → ℤ := fun t => g ⟨t, t.2.2.trans hT⟩
+    Set.Icc (0 : ℝ≥0) T → Fin d → ℤ := fun t => g ⟨t, t.property.2.trans hT⟩
 
 theorem measurable_restrictSub (b T : ℝ≥0) (hT : T ≤ b) : Measurable (restrictSub (d :=
   d) b T hT) :=
@@ -63,7 +63,7 @@ theorem regen_restrict_law {Ω Ω₀ : Type} [MeasurableSpace Ω] [MeasurableSpa
     filter_upwards [hgood] with ω hω
     funext s
     simp only [sub_zero]
-    exact (cycWalk_eq_cycPath hω s.1).symm
+    exact (cycWalk_eq_cycPath hω s.val).symm
   have hR' : Measurable fun ω => restrictIic b (canonical d N₀ ω) :=
     (measurable_restrictIic b).comp (measurable_canonical hN₀.measurable)
   have hE := measurable_restrictSub (d := d) b T hTb
@@ -74,7 +74,7 @@ theorem regen_restrict_law {Ω Ω₀ : Type} [MeasurableSpace Ω] [MeasurableSpa
     filter_upwards [hgood, ae_good_copyEnv hN 1] with ω h0 h1
     funext t
     exact regenWalk_eq_cycPath h0 h1
-      (t.2.2.trans_eq' rfl |> fun h => (NNReal.coe_le_coe.2 h).trans hT)
+      (t.property.2.trans_eq' rfl |> fun h => (NNReal.coe_le_coe.2 h).trans hT)
   have step2 : P.map (fun ω => restrictSub b T hTb (restrictIic b (cycPath (copyEnv (N ω) 0)))) =
       Pd.map (fun ω => restrictSub b T hTb (restrictIic b (canonical d N₀ ω))) := by
     rw [show (fun ω => restrictSub b T hTb (restrictIic b (cycPath (copyEnv (N ω) 0)))) =

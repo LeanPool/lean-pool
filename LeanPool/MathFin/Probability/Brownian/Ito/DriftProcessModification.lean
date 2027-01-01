@@ -63,7 +63,7 @@ lemma drift_norm_le_iSup_Iic (hBmeas : ∀ t, Measurable (B t))
     |driftSimpleProcess hBmeas W i ω|
       ≤ ⨆ j : Set.Iic T, |driftSimpleProcess hBmeas W (j : ℝ≥0) ω| := by
   have hcont : Continuous fun j : Set.Iic T ↦ |driftSimpleProcess hBmeas W (j : ℝ≥0) ω| :=
-    (continuous_abs.comp (driftSimpleProcess_continuous hBmeas W ω)).comp continuous_subtype_val
+    (continuous_abs.comp (driftSimpleProcess_continuous hBmeas W ω)).comp continuous_subtypeVal
   have hIic : (Set.Iic T : Set ℝ≥0) = Set.Icc 0 T := by
     ext x; simp only [Set.mem_Iic, Set.mem_Icc, zero_le, true_and]
   have : CompactSpace (Set.Iic T) := isCompact_iff_compactSpace.mp (hIic ▸ isCompact_Icc)
@@ -125,7 +125,7 @@ lemma drift_iSup_sq_le (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t))
   have hbound : (⨆ i : Set.Iic T, |driftSimpleProcess hBmeas W (i : ℝ≥0) ω|) ≤ Real.sqrt R :=
     ciSup_le fun i ↦ by
       rw [← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt (driftSimpleProcess_sq_le T hBmeas W (Set.mem_Iic.mp i.2) ω)
+      exact Real.sqrt_le_sqrt (driftSimpleProcess_sq_le T hBmeas W (Set.mem_Iic.mp i.property) ω)
   have h0 : 0 ≤ ⨆ i : Set.Iic T, |driftSimpleProcess hBmeas W (i : ℝ≥0) ω| :=
     Real.iSup_nonneg fun i ↦ abs_nonneg _
   calc (⨆ i : Set.Iic T, |driftSimpleProcess hBmeas W (i : ℝ≥0) ω|) ^ 2

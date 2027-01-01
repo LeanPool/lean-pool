@@ -198,7 +198,7 @@ theorem isGraphSplitting_orthogonal {u : W} (hu : ‖u‖ = 1) :
   have hap : ∀ y : ((ℝ ∙ u)ᗮ : Submodule ℝ W),
       ((ℝ ∙ u)ᗮ : Submodule ℝ W).subtypeₗᵢ y = (y : W) := fun _ => rfl
   have hperp : ∀ y : ((ℝ ∙ u)ᗮ : Submodule ℝ W), (⟪u, (y : W)⟫ : ℝ) = 0 := fun y =>
-    (Submodule.mem_orthogonal _ _).mp y.2 u (Submodule.mem_span_singleton_self _)
+    (Submodule.mem_orthogonal _ _).mp y.property u (Submodule.mem_span_singleton_self _)
   refine ⟨hu, ?_, ?_⟩
   · intro v
     rw [hap, real_inner_comm]
@@ -276,9 +276,13 @@ theorem flattenCLM_one (ι : H →ₗᵢ[ℝ] V) {e : V} (hsp : IsGraphSplitting
 /-- The derivative of the flattening chart at the centre is a linear equivalence. -/
 def flattenEquiv (ι : H →ₗᵢ[ℝ] V) {e : V} (hsp : IsGraphSplitting ι e) {c : ℝ} (hc : c ≠ 0) :
     V ≃L[ℝ] V :=
-  ContinuousLinearEquiv.equivOfInverse (flattenCLM ι e c) (flattenCLM ι e c⁻¹)
-    (fun w => by rw [flattenCLM_comp_apply ι hsp, inv_mul_cancel₀ hc, flattenCLM_one ι hsp])
-    (fun w => by rw [flattenCLM_comp_apply ι hsp, mul_inv_cancel₀ hc, flattenCLM_one ι hsp])
+  ContinuousLinearEquiv.ofContinuousLinearMap (flattenCLM ι e c) (flattenCLM ι e c⁻¹)
+    (ContinuousLinearMap.ext fun w => by
+      change flattenCLM ι e c (flattenCLM ι e c⁻¹ w) = w
+      rw [flattenCLM_comp_apply ι hsp, mul_inv_cancel₀ hc, flattenCLM_one ι hsp])
+    (ContinuousLinearMap.ext fun w => by
+      change flattenCLM ι e c⁻¹ (flattenCLM ι e c w) = w
+      rw [flattenCLM_comp_apply ι hsp, inv_mul_cancel₀ hc, flattenCLM_one ι hsp])
 
 theorem coe_flattenEquiv (ι : H →ₗᵢ[ℝ] V) {e : V} (hsp : IsGraphSplitting ι e) {c : ℝ}
     (hc : c ≠ 0) : (flattenEquiv ι hsp hc : V →L[ℝ] V) = flattenCLM ι e c := rfl

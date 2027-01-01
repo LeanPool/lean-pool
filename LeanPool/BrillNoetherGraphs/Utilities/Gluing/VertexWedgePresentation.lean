@@ -82,10 +82,10 @@ def canonical (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V) :
     intro z
     rcases z with a | b
     · exact Or.inl ⟨a, rfl⟩
-    · refine Or.inr ⟨b.1, ?_⟩
-      change wedgeRightVertex G H x y b.1 =
+    · refine Or.inr ⟨b.val, ?_⟩
+      change wedgeRightVertex G H x y b.val =
         (Sum.inr b : Sum G.V { b : H.V // b ≠ y })
-      exact wedgeRightVertex_unmarked G H x y b.1 b.2
+      exact wedgeRightVertex_unmarked G H x y b.val b.property
   num_edges_left := num_edges_vertexWedge_left G H x y
   num_edges_right := num_edges_vertexWedge_rightVertex G H x y
   num_edges_cross := by
@@ -97,14 +97,14 @@ def canonical (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V) :
 graph. -/
 def map (P : VertexWedgePresentation K G H x y) :
     (vertexWedge G H x y).V → K.V :=
-  Sum.elim P.leftMap (fun b => P.rightMap b.1)
+  Sum.elim P.leftMap (fun b => P.rightMap b.val)
 
 @[simp] theorem map_left (P : VertexWedgePresentation K G H x y) (a : G.V) :
     P.map (Sum.inl a) = P.leftMap a := rfl
 
 @[simp] theorem map_right (P : VertexWedgePresentation K G H x y)
     (b : { b : H.V // b ≠ y }) :
-    P.map (Sum.inr b) = P.rightMap b.1 := rfl
+    P.map (Sum.inr b) = P.rightMap b.val := rfl
 
 theorem map_injective (P : VertexWedgePresentation K G H x y) :
     Function.Injective P.map := by
@@ -114,13 +114,13 @@ theorem map_injective (P : VertexWedgePresentation K G H x y) :
       cases q with
       | inl b => exact congrArg Sum.inl (P.left_injective hpq)
       | inr b =>
-          obtain ⟨ha, hb⟩ := P.only_overlap a b.1 hpq
-          exact False.elim (b.2 hb)
+          obtain ⟨ha, hb⟩ := P.only_overlap a b.val hpq
+          exact False.elim (b.property hb)
   | inr a =>
       cases q with
       | inl b =>
-          obtain ⟨hb, ha⟩ := P.only_overlap b a.1 hpq.symm
-          exact False.elim (a.2 ha)
+          obtain ⟨hb, ha⟩ := P.only_overlap b a.val hpq.symm
+          exact False.elim (a.property ha)
       | inr b => exact congrArg Sum.inr (Subtype.ext (P.right_injective hpq))
 
 theorem map_surjective (P : VertexWedgePresentation K G H x y) :
@@ -143,7 +143,7 @@ noncomputable def vertexEquiv (P : VertexWedgePresentation K G H x y) :
 
 @[simp] theorem vertexEquiv_right (P : VertexWedgePresentation K G H x y)
     (b : { b : H.V // b ≠ y }) :
-    P.vertexEquiv (Sum.inr b) = P.rightMap b.1 := rfl
+    P.vertexEquiv (Sum.inr b) = P.rightMap b.val := rfl
 
 /-- The whole right-factor vertex map, including the identified vertex, is
 carried to the advertised ambient map. -/
@@ -166,28 +166,28 @@ noncomputable def graphIso (P : VertexWedgePresentation K G H x y) :
     | inl a =>
         cases q with
         | inl b => simpa [vertexEquiv, map] using P.num_edges_left a b
-        | inr b => simpa [vertexEquiv, map] using P.num_edges_cross a b.1 b.2
+        | inr b => simpa [vertexEquiv, map] using P.num_edges_cross a b.val b.property
     | inr a =>
         cases q with
         | inl b =>
             calc
-              numEdges K (P.rightMap a.1) (P.leftMap b) =
-                  numEdges K (P.leftMap b) (P.rightMap a.1) :=
+              numEdges K (P.rightMap a.val) (P.leftMap b) =
+                  numEdges K (P.leftMap b) (P.rightMap a.val) :=
                 num_edges_symmetric K _ _
-              _ = if b = x then numEdges H y a.1 else 0 :=
-                P.num_edges_cross b a.1 a.2
+              _ = if b = x then numEdges H y a.val else 0 :=
+                P.num_edges_cross b a.val a.property
               _ = numEdges (vertexWedge G H x y) (Sum.inl b) (Sum.inr a) :=
                 (num_edges_vertexWedge_left_right G H x y b a).symm
               _ = numEdges (vertexWedge G H x y) (Sum.inr a) (Sum.inl b) :=
                 num_edges_symmetric _ _ _
-        | inr b => simpa [vertexEquiv, map] using P.num_edges_right a.1 b.1
+        | inr b => simpa [vertexEquiv, map] using P.num_edges_right a.val b.val
 
 @[simp] theorem graphIso_apply_left (P : VertexWedgePresentation K G H x y) (a : G.V) :
     P.graphIso.vertexEquiv (Sum.inl a) = P.leftMap a := rfl
 
 @[simp] theorem graphIso_apply_right (P : VertexWedgePresentation K G H x y)
     (b : { b : H.V // b ≠ y }) :
-    P.graphIso.vertexEquiv (Sum.inr b) = P.rightMap b.1 := rfl
+    P.graphIso.vertexEquiv (Sum.inr b) = P.rightMap b.val := rfl
 
 @[simp] theorem graphIso_apply_wedgeRightVertex
     (P : VertexWedgePresentation K G H x y) (b : H.V) :

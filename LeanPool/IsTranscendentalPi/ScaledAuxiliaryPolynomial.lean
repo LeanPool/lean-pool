@@ -60,7 +60,7 @@ lemma eval_MvPolynomialSumX_at_roots_eq_int
     ∃ Q : MvPolynomial (Fin n) ℤ,
       MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := S) a (MvPolynomialSumX T n)
         = algebraMap R S (MvPolynomial.aeval (σ := Fin n) (R := ℤ) (S₁ := R)
-            (fun i : Fin n => (-1) ^ (i.1 + 1) * B.coeff (n - (i.1 + 1))) Q) :=
+            (fun i : Fin n => (-1) ^ (i.val + 1) * B.coeff (n - (i.val + 1))) Q) :=
   symmetric_poly_at_roots_eq_poly_of_esymm B a hmonic hroots
     (MvPolynomialSumX T n) (MvPolynomialSumX_isSymmetric T n)
 
@@ -123,7 +123,8 @@ lemma ScaledCoeffDerivFp_from_Sp
   rw [Int.cast_div (by exact_mod_cast Nat.factorial_dvd_factorial hpi)
     (by exact_mod_cast Nat.factorial_ne_zero p)]
   field_simp
-  simp [div_eq_mul_inv, mul_assoc, mul_left_comm]
+  simp only [Int.cast_natCast]
+  ring
 
 /-- Evaluating ``∑ₖ (cₖ / cᵏ) (x₁ᵏ + ⋯ + xₙᵏ)` at `(c a₀, …, c aₙ₋₁)` gives the scaled sum
 `(cˢ / p!) ∑ⱼ₌₀ⁿ⁻¹ Fₚ⁽ⁱ⁾(aⱼ)`. -/
@@ -178,7 +179,7 @@ lemma RpolyFp_at_c_mul_eq_poly_of_monicRescaleOf
       MvPolynomial.aeval (σ := Fin d) (R := ℤ) (S₁ := ℂ)
         (fun j : Fin d => (c : ℂ) * a j) (RpolyFp T c p s i d)
       = algebraMap ℤ ℂ (MvPolynomial.aeval (σ := Fin d) (R := ℤ) (S₁ := ℤ)
-        (fun j : Fin d => (-1) ^ (j.1 + 1) * (monicRescaleOf T d c).coeff (d - (j.1 + 1))) Q) :=
+        (fun j : Fin d => (-1) ^ (j.val + 1) * (monicRescaleOf T d c).coeff (d - (j.val + 1))) Q) :=
   symmetric_poly_at_roots_eq_poly_of_esymm
     (B := monicRescaleOf T d c)
     (a := fun j : Fin d => (c : ℂ) * a j)
@@ -196,7 +197,7 @@ def intAevalRpoly
     (hroots' : T'.aroots ℂ = valuesFin a) :
     ℕ → ℤ := fun i =>
       MvPolynomial.aeval (σ := Fin d) (R := ℤ) (S₁ := ℤ)
-        (fun j : Fin d => (-1) ^ (j.1 + 1) * (monicRescaleOf T d c).coeff (d - (j.1 + 1)))
+        (fun j : Fin d => (-1) ^ (j.val + 1) * (monicRescaleOf T d c).coeff (d - (j.val + 1)))
         (Classical.choose
           (RpolyFp_at_c_mul_eq_poly_of_monicRescaleOf T T' c p s i d a hc hmonic hd hT hroots'))
 

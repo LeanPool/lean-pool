@@ -126,7 +126,7 @@ theorem drop [Finite E] (compatible : S.Compatible g b base idx d) :
     exact ⟨S.A.base z, lab z⟩
   let epath (e : D.R) : C(I, S.A.stage.carrier) :=
     ⟨fun t => (S.A.base (S.G.path e.val t)).val,
-      continuous_subtype_val.comp (S.A.base.continuous.comp (S.G.path e.val).continuous)⟩
+      continuous_subtypeVal.comp (S.A.base.continuous.comp (S.G.path e.val).continuous)⟩
   have on_erased (e : D.R) (s t : I) : q (epath e s) = q (epath e t) := by
     rw [fibres]
     exact .inr ⟨S.A.base (S.G.path e.val s), S.A.base (S.G.path e.val t),

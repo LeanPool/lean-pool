@@ -281,43 +281,43 @@ theorem se_slice_hMinus {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → Ve
     exact (amnr_flowGrad_joint_contDiff_infty I hΦ m (lIdx β I.Λ m k) i j).comp
       (by fun_prop : ContDiff ℝ (⊤ : ℕ∞) (fun y : Vec 2 => (t, y)))
   have hcont : ∀ (q : {k : ℤ // Odd k}) (j : Fin 2), Continuous (fun x =>
-      section5SlowChoice1 I hΦ m κm Tn q.1 t j x * I.chiTilde hΦ m κm q.1 t x j) := by
+      section5SlowChoice1 I hΦ m κm Tn q.val t j x * I.chiTilde hΦ m κm q.val t x j) := by
     intro q j
-    have h1 : section5SlowChoice1 I hΦ m κm Tn q.1 t j =
-        slowFactorChoice1 (I.xiMK m q.1 t) (I.flowGrad hΦ m (lIdx β I.Λ m q.1) t)
+    have h1 : section5SlowChoice1 I hΦ m κm Tn q.val t j =
+        slowFactorChoice1 (I.xiMK m q.val t) (I.flowGrad hΦ m (lIdx β I.Λ m q.val) t)
           (fun x => I.Kmat κm m t + I.sMat hΦ m κm t x) (Tn t) j :=
-      section5SlowChoice1_eq I hΦ m κm Tn q.1 t j
-    have h2 : Continuous (fun x => I.chiTilde hΦ m κm q.1 t x j) :=
-      (se_chi_continuous I m κm q.1 t j).comp
-        (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m q.1) t).contDiff_invFun.continuous
+      section5SlowChoice1_eq I hΦ m κm Tn q.val t j
+    have h2 : Continuous (fun x => I.chiTilde hΦ m κm q.val t x j) :=
+      (se_chi_continuous I m κm q.val t j).comp
+        (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m q.val) t).contDiff_invFun.continuous
     refine Continuous.mul ?_ h2
     rw [h1]
-    exact (se_choice1_smooth (hQ · · q.1) hB hT j).continuous
+    exact (se_choice1_smooth (hQ · · q.val) hB hT j).continuous
   set sI : Finset ({k : ℤ // Odd k} × Fin 2) := s ×ˢ (Finset.univ : Finset (Fin 2)) with hsI
-  have hsum : (fun x => ∑ q ∈ s, ∑ j : Fin 2, section5SlowChoice1 I hΦ m κm Tn q.1 t j x *
-      I.chiTilde hΦ m κm q.1 t x j) = fun x => ∑ i ∈ sI, section5SlowChoice1 I hΦ m κm Tn i.1.1 t
-        i.2 x * I.chiTilde hΦ m κm i.1.1 t x i.2 := by
+  have hsum : (fun x => ∑ q ∈ s, ∑ j : Fin 2, section5SlowChoice1 I hΦ m κm Tn q.val t j x *
+      I.chiTilde hΦ m κm q.val t x j) = fun x => ∑ i ∈ sI,
+        section5SlowChoice1 I hΦ m κm Tn i.1.val t i.2 x * I.chiTilde hΦ m κm i.1.val t x i.2 := by
     funext x
     rw [hsI, Finset.sum_product]
   rw [hsum]
   have hcard' : sI.card ≤ 6 := by
     rw [hsI, Finset.card_product]; simp; omega
   have hfin := frozen_hMinusOneNorm_sum_le_of_centered_bounds sI
-    (fun i x => section5SlowChoice1 I hΦ m κm Tn i.1.1 t i.2 x *
-      I.chiTilde hΦ m κm i.1.1 t x i.2) (fun _ => ENNReal.ofReal c)
+    (fun i x => section5SlowChoice1 I hΦ m κm Tn i.1.val t i.2 x *
+      I.chiTilde hΦ m κm i.1.val t x i.2) (fun _ => ENNReal.ofReal c)
     (fun i _ => se_memL2On_of_continuous (hcont i.1 i.2))
     (fun i _ => (hcont i.1 i.2).locallyIntegrable)
     (by
       rw [← LeftToShow.spaceAvg_eq_cellAverage]
       have htw : twistie1 I hΦ m κm Tn t = fun x => ∑ i ∈ sI, section5SlowChoice1 I hΦ m κm Tn
-          i.1.1 t i.2 x * I.chiTilde hΦ m κm i.1.1 t x i.2 :=
+          i.1.val t i.2 x * I.chiTilde hΦ m κm i.1.val t x i.2 :=
         (se_twistie1_eq_sum I hΦ m κm Tn t s hszero).trans hsum
       have h0 := hmean
       rw [htw] at h0
       exact h0)
     (fun i hi => by
       rw [hsI, Finset.mem_product] at hi
-      exact se_term_bound I hΦ hm hκm Tn i.1.1 (hsmem i.1 hi.1) hsmall hB hBper hT hTper hCB hM hL
+      exact se_term_bound I hΦ hm hκm Tn i.1.val (hsmem i.1 hi.1) hsmall hB hBper hT hTper hCB hM hL
         hBb hTb hsep i.2)
   refine hfin.trans ?_
   rw [Finset.sum_const, nsmul_eq_mul]

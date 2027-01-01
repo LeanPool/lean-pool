@@ -77,11 +77,11 @@ theorem Iso.exists_equivariant_gluing (σ : EquivariantStructure G E)
     let A := {z : TotalSpace Unit E | z.proj ∈ S}
     let base : A → S := fun z ↦ ⟨z.val.proj, z.property⟩
     have hbase : Continuous base :=
-      ((continuous_proj (E := E)).comp continuous_subtype_val).subtype_mk _
+      ((continuous_proj (E := E)).comp continuous_subtypeVal).subtype_mk _
     let lift (z : A) : TotalSpace Unit (Restrict E S) := ⟨base z, z.val.snd⟩
     have hlift : Continuous lift := by
       rw [(inducing_pullbackTotalSpaceEmbedding Unit E (Subtype.val : S → X)).continuous_iff]
-      exact hbase.prodMk continuous_subtype_val
+      exact hbase.prodMk continuous_subtypeVal
     have hout := (Pullback.continuous_lift Unit F (Subtype.val : S → X)).comp
       (j.continuous_total.comp hlift)
     rw [continuousOn_iff_continuous_domRestrict]
@@ -193,7 +193,7 @@ theorem exists_open_extension_eq_const
     ∃ q : C(Y, T), (∀ x : L, q (f x) = p x) ∧ ∀ y ∉ f '' U, q y = c := by
   classical
   let : CompactSpace L := isCompact_iff_compactSpace.mp hL
-  let g : C(L, Y) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtype_val⟩
+  let g : C(L, Y) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtypeVal⟩
   have hge : IsEmbedding g := hf.isEmbedding.comp IsEmbedding.subtypeVal
   let e := hge.toHomeomorph
   let q (y : Y) : T := if hy : y ∈ Set.range g then p (e.symm ⟨y, hy⟩) else c
@@ -272,8 +272,8 @@ theorem Hom.exists_equivariant_image_of_idempotent (κ : FiniteContinuousReprese
     exact (continuous_apply i).comp
       ((continuous_induced_rng.mp (p.continuous_total.comp hsection)).snd)
   have hAA (x : X) : A x * A x = A x := by
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+    apply Matrix.mulVecLin_injective
+    rw [Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix']
     exact LinearMap.ext (hp x)
   let P : IdempotentMatrix C(X, ℂ) := {
     size := κ.dimension
@@ -522,7 +522,7 @@ theorem Iso.exists_descend_embedding (f : C(X, Y)) (hf : IsEmbedding f)
   by
   classical
   let R := Set.range f
-  let p : C(R, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let p : C(R, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(R, X) := ⟨hf.toHomeomorph.symm, hf.toHomeomorph.symm.continuous⟩
   have hq (x : X) : q ⟨f x, ⟨x, rfl⟩⟩ = x := hf.toHomeomorph_symm_apply x
   have hcomp : f.comp q = p := by
@@ -629,7 +629,7 @@ theorem exists_invariant_time_cutoff_in_openImage
     ComplexBundle.exists_invariant_time_cutoff (G := G) (f ⁻¹' K) hpK
   obtain ⟨V, hV, hLV, _, M, hM, hVM, _, _, _, _, _⟩ :=
     ComplexBundle.exists_invariant_time_cutoff (G := G) L hL
-  let j : C(M, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(M, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   obtain ⟨q, hqin, hqout⟩ := exists_open_extension_eq_const f hf M V hM hV hVM
     (ρ.comp j) (1 : I) (fun x hx ↦ hρone x (fun h ↦ hx (hLV h)))
   -- Extending by one retains every source value, including points outside the compact window.

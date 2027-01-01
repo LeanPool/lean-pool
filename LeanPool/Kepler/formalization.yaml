@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Kepler conjecture
+  description: Proves the sharp density bound for congruent sphere packings in three
+    dimensions and realizes the bound with a face-centered cubic packing. The development
+    proves Flyspeck's finite-radius counting bound and derives two formulations of
+    the optimal asymptotic density. The proof checks the graph enumeration, linear
+    programming, and nonlinear inequality certificates in the Lean kernel.
+  authors:
+  - Zhang Zhuo
+  license: MIT
+classification:
+  msc2020:
+  - 52C17
+  - 68V20
+sources:
+- title: A Single-Kernel Lean 4 Formalization of the Kepler Conjecture
+  relationship: formalizes
+  id: https://github.com/lispc/kepler-lean4/blob/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2/paper/kepler_lean4.pdf
+  authors:
+  - Zhang Zhuo
+related_formalizations:
+- name: lispc/kepler-lean4
+  id: https://github.com/lispc/kepler-lean4/tree/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2
+  relationship: adapts
+  note: 'Source revision recorded on import: a39b1d6fab61e38b9704a11701a5c4b9d022b3b2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Kepler.Spec.the_kepler_conjecture_e2e
+  - declaration: Kepler.Spec.spherePackingConstant_three_eq
+  - declaration: Kepler.Spec.leanEval_delta_three_eq
+automation:
+  methods:
+  - method: other
+  notes: Zhang Zhuo directed a mostly AI-written Lean development. The upstream
+    decision log describes LLM workers filling Phase 5 Lean proofs, and the December
+    9 handoff records coding agents delivering Lean proof modules and mathematical
+    bridges. Section 7.4 of the release paper also reports AI assistance with
+    refactoring, Mathlib porting, and certificate emitter scripting.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

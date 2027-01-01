@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Density-dependent frequency and the scalar Gross–Pitaevskii obstruction
+  description: >-
+    The live centered C19 action determines the carrier frequency as a function of matter
+    occupancy, and its density coupling has a nonzero derivative at the restoring threshold.
+    The near-threshold limit preserves different phase and amplitude gradient
+    coefficients. A scalar cubic equation fixed by the density and phase readouts matches the
+    native sound term and falls strictly short of the native quartic term. The two-gradient
+    linear response recovers both coefficients.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+  - 39A30
+  - 35Q55
+sources:
+- title: LeanGrossPitaevskiiDerivation
+  id: https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/33524ff89b73a29a612d34523403aa634bd8b79f
+  relationship: other
+  note: Original MIT-licensed owner formalization.
+- title: Yvan Castin, Bose–Einstein condensates in atomic gases
+  id: https://arxiv.org/pdf/cond-mat/0105058v1#page=74
+  relationship: other
+  note: Section 6.2.1, equation (261), gives the homogeneous continuum Bogoliubov spectrum.
+related_formalizations:
+- name: Live density modes and Bogoliubov dispersion
+  id: https://github.com/gpartin/LeanBogoliubovDerivation
+  relationship: other
+  note: Exact live critical histories, measured lattice phase, and fixed-resolved-axis limit.
+- name: Live density modes of the cubic-lattice Jeans problem
+  id: https://github.com/LeanPool/lean-pool/pull/1766
+  relationship: other
+  note: General occupied history and native four-coordinate linearization.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19GrossPitaevskii.density_frequency_derivative
+  - declaration: C19GrossPitaevskii.density_frequency_curvature
+  - declaration: C19GrossPitaevskii.sound_matches
+  - declaration: C19GrossPitaevskii.live_grid_eventually_above_cubic
+  - declaration: C19GrossPitaevskii.two_gradient_recovers_native
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the mathematical target.
+review:
+  status: Local Lean build and axiom audit completed
+  notes: Independent LeanPool review is pending.

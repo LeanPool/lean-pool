@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.Sources.DavisKahan1970.TanTwoThetaUnboundedGramMiddle
@@ -300,19 +302,18 @@ def complexifyBoundedCutoff (Ω : TauCeti.BoundedCutoff A U τ) :
         rwa [mul_pow] at this
       rw [← sq_le_sq₀ (norm_nonneg _) (mul_nonneg hτ (norm_nonneg _)), mul_pow, hsplit,
         hwsq, mul_add]
-      linarith
+      exact add_le_add s1 s2
     · have hzre : Ω.toProj (re v) = 0 := by
         by_contra hne
         have hpos : 0 < ‖Ω.toProj (re v)‖ := norm_pos_iff.2 hne
-        nlinarith [h1, norm_nonneg (A ⟨Ω.toProj (re v), hdre⟩)]
+        exact (not_lt_of_ge ((norm_nonneg _).trans h1)) (mul_neg_of_neg_of_pos hτ hpos)
       have hzim : Ω.toProj (im v) = 0 := by
         by_contra hne
         have hpos : 0 < ‖Ω.toProj (im v)‖ := norm_pos_iff.2 hne
-        nlinarith [h2, norm_nonneg (A ⟨Ω.toProj (im v), hdim⟩)]
+        exact (not_lt_of_ge ((norm_nonneg _).trans h2)) (mul_neg_of_neg_of_pos hτ hpos)
       have hw0 : w = 0 := by
         have hsq : ‖w‖ ^ 2 = 0 := by rw [hwsq, hzre, hzim]; simp
-        have hn : ‖w‖ = 0 := by nlinarith [norm_nonneg w]
-        exact norm_eq_zero.mp hn
+        exact norm_eq_zero.mp ((pow_eq_zero_iff (Nat.succ_ne_zero 1)).mp hsq)
       have hdomzero : (⟨w, hmem⟩ : (TauCeti.LinearPMap.complexifyReal A).domain) = 0 :=
         Subtype.ext hw0
       rw [hdomzero, (TauCeti.LinearPMap.complexifyReal A).map_zero, ← hwdef, hw0]
@@ -470,7 +471,7 @@ theorem re_inner_complexifyReal_le_of_forall_mem {a : ℝ}
   intro y hy
   rw [mem_complexifySubmodule] at hy
   have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-    (y : RealComplexification E)).mp y.2
+    (y : RealComplexification E)).mp y.property
   have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
   have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
   have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -494,7 +495,7 @@ theorem le_re_inner_complexifyReal_of_forall_mem_orthogonal {b : ℝ}
   intro y hy
   rw [← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
   have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-    (y : RealComplexification E)).mp y.2
+    (y : RealComplexification E)).mp y.property
   have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
   have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
   have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -602,7 +603,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
         complexify Z (complexify B (x : RealComplexification E)) := by
     intro x
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     refine RealComplexification.ext ?_ ?_
     · exact hZcomm ⟨re (x : RealComplexification E), hcoord.1⟩
     · exact hZcomm ⟨im (x : RealComplexification E), hcoord.2⟩
@@ -614,7 +615,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
     intro x hx
     rw [mem_complexifySubmodule] at hx
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     have h1 := hUa ⟨re (x : RealComplexification E), hcoord.1⟩ hx.1
     have h2 := hUa ⟨im (x : RealComplexification E), hcoord.2⟩ hx.2
     have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A x,
@@ -633,7 +634,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
     intro x hx
     rw [← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hx
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     have h1 := hUb ⟨re (x : RealComplexification E), hcoord.1⟩ hx.1
     have h2 := hUb ⟨im (x : RealComplexification E), hcoord.2⟩ hx.2
     have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A x,
@@ -854,7 +855,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
         complexify Z (complexify B (x : RealComplexification E)) := by
     intro y
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     refine RealComplexification.ext ?_ ?_
     · exact hZcomm ⟨re (y : RealComplexification E), hcoord.1⟩
     · exact hZcomm ⟨im (y : RealComplexification E), hcoord.2⟩
@@ -867,7 +868,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
     intro y hy
     rw [← hUeq, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -887,7 +888,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
     intro y hy
     rw [← hUeq, ← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,

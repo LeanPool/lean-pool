@@ -59,7 +59,7 @@ theorem isPreconnected_ball_sdiff_line_of_singleton_boundary
     exact mem_connectedComponentIn hy.2
   have hLc : IsCompact L := by
     obtain ⟨e⟩ := hL
-    exact (show IsLineWithEnds L (e 0).1 (e 1).1 from ⟨e, rfl, rfl⟩).isCompact
+    exact (show IsLineWithEnds L (e 0).val (e 1).val from ⟨e, rfl, rfl⟩).isCompact
   have hsame := janiszewski (isCompact_sphere c ρ) hLc
     (hinter.symm ▸ isConnected_singleton.isPreconnected) hxout hyout hsameCircle hsameLine
   let C := connectedComponentIn (sphere c ρ ∪ L)ᶜ x

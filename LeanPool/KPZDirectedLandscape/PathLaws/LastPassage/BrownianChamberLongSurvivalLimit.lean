@@ -24,24 +24,25 @@ namespace PathLaws
 /-- The actual killed standard Wiener law has positive mass eventually, by
 `brownian_chamber_killed_total_mass_long_time_explicit` (DOV `SS:brownian`). -/
 theorem brownianChamberKernel_mass_eventually_pos {n : ℕ} (x : BrownianChamber n) :
-    ∀ᶠ T : ℝ≥0 in atTop, 0 < (brownianChamberKernel n T x.1 Set.univ).toReal := by
+    ∀ᶠ T : ℝ≥0 in atTop, 0 < (brownianChamberKernel n T x.val Set.univ).toReal := by
   -- The normalized mass tends to the strictly positive rank constant.
   have h := brownian_chamber_killed_total_mass_long_time_explicit
     (fun _ : Fin n => DL.standardWienerPathLaw)
-    (fun _ => DL.standardWienerPathLaw_isBrownian) x.1 x.2
+    (fun _ => DL.standardWienerPathLaw_isBrownian) x.val x.property
   have ht := h.2.2.eventually (eventually_gt_nhds h.2.1)
   filter_upwards [ht, eventually_gt_atTop (0 : ℝ≥0)] with T hT hpos
   -- At positive time the Vandermonde normalization is strictly positive.
   have hd : 0 < ((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) *
-      (Matrix.vandermonde x.1).det :=
+      (Matrix.vandermonde x.val).det :=
     mul_pos (pow_pos (inv_pos.mpr (Real.sqrt_pos.mpr (show (0 : ℝ) < T from hpos))) _)
-      (vandermonde_det_pos_of_strictMono x.1 x.2)
-  have hk : 0 < (brownianChamberKernel n T x.1 Set.univ).toReal /
-      (((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) * (Matrix.vandermonde x.1).det) := by
+      (vandermonde_det_pos_of_strictMono x.val x.property)
+  have hk : 0 < (brownianChamberKernel n T x.val Set.univ).toReal /
+      (((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) * (Matrix.vandermonde x.val).det) := by
     rw [brownianChamberKernel_apply]
-    change 0 < ((Measure.map (fun X i => X i ⟨T, T.2, le_rfl⟩)
+    change 0 < ((Measure.map (fun X i => X i ⟨T, T.val_nonneg, le_rfl⟩)
       ((Measure.pi (fun i : Fin n => (DL.standardWienerPathLaw : Measure C(ℝ≥0, ℝ)).map
-        (brownianChamberPath T (x.1 i)))).restrict (brownianChamberSurvival T))) Set.univ).toReal /
+        (brownianChamberPath T (x.val i)))).restrict (brownianChamberSurvival T))) Set.univ).toReal
+            /
           _
     exact hT
   exact (div_pos_iff_of_pos_right hd).mp hk
@@ -59,7 +60,7 @@ theorem brownianChamber_compact_suffix_survival {n : ℕ} (q : ℝ≥0)
   let F := brownianVectorPathOn (ι := Fin n) q
   -- Reparameterize the compact nonnegative-time suffix as a real interval path.
   let g : (Fin n → C(Set.Iic q, ℝ)) → Fin n → C(Set.Icc (0 : ℝ) q, ℝ) :=
-    fun z i => ⟨fun t => y i + z i ⟨⟨t.1, t.2.1⟩, t.2.2⟩, by fun_prop⟩
+    fun z i => ⟨fun t => y i + z i ⟨⟨t.val, t.property.1⟩, t.property.2⟩, by fun_prop⟩
   have hg : Measurable g := by
     apply Measurable.of_eval
     intro i
@@ -72,13 +73,13 @@ theorem brownianChamber_compact_suffix_survival {n : ℕ} (q : ℝ≥0)
     ext z
     constructor
     · intro hz t
-      exact hz ⟨t.1, t.2.1⟩ t.2.2
+      exact hz ⟨t.val, t.property.1⟩ t.property.2
     · intro hz t ht
-      exact hz ⟨t, t.2, ht⟩
+      exact hz ⟨t, t.val_nonneg, ht⟩
   have hF : Measurable F := by
     let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
     exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-      (ContinuousMap.measurable_eval u.1).comp (measurable_pi_apply i)
+      (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply i)
   have he : Measurable (fun w : Fin n → C(ℝ≥0, ℝ) => fun i => y i + w i q) :=
     Measurable.of_eval fun i =>
       ((ContinuousMap.measurable_eval q).comp (measurable_pi_apply i)).const_add (y i)
@@ -107,7 +108,7 @@ theorem brownianChamber_restart_survival {n : ℕ} (s q : ℝ≥0)
   -- Compact suffix survival is a Borel event in position and increment.
   let f : ((Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) →
       Fin n → C(Set.Icc (0 : ℝ) q, ℝ) := fun p i =>
-    ⟨fun t => p.1 i + p.2 i ⟨⟨t.1, t.2.1⟩, t.2.2⟩, by fun_prop⟩
+    ⟨fun t => p.1 i + p.2 i ⟨⟨t.val, t.property.1⟩, t.property.2⟩, by fun_prop⟩
   have hf : Measurable f := by
     apply Measurable.of_eval
     intro i
@@ -120,15 +121,15 @@ theorem brownianChamber_restart_survival {n : ℕ} (s q : ℝ≥0)
     ext p
     constructor
     · intro h t
-      exact h ⟨t.1, t.2.1⟩ t.2.2
+      exact h ⟨t.val, t.property.1⟩ t.property.2
     · intro h t ht
-      exact h ⟨t, t.2, ht⟩
+      exact h ⟨t, t.val_nonneg, ht⟩
   have hU : Measurable U := Measurable.of_eval fun i =>
     ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x i)
   have hinc : Measurable (brownianVectorIncrementPathOn (ι := Fin n) q s) := by
     let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
     exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-      ((ContinuousMap.measurable_eval (s + u.1)).comp (measurable_pi_apply i)).sub
+      ((ContinuousMap.measurable_eval (s + u.val)).comp (measurable_pi_apply i)).sub
         ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i))
   have hJ : Measurable J := hU.prodMk hinc
   have hwhole : P (A ∩ {w | ∀ t : ℝ≥0, t ≤ s + q →
@@ -185,7 +186,7 @@ suffix is eventually positive, by `brownianChamberKernel_mass_eventually_pos`. -
 theorem brownianChamberKernel_suffix_mass_eventually_pos {n : ℕ}
     (s : ℝ≥0) (x : BrownianChamber n) :
     ∀ᶠ q : ℝ≥0 in atTop,
-      0 < (brownianChamberKernel n (s + q) x.1 Set.univ).toReal := by
+      0 < (brownianChamberKernel n (s + q) x.val Set.univ).toReal := by
   -- Adding a fixed nonnegative prefix preserves divergence to infinity.
   have ht : Tendsto (fun q : ℝ≥0 => s + q) atTop atTop :=
     tendsto_atTop_mono (fun _ => le_add_self) tendsto_id
@@ -337,15 +338,15 @@ theorem brownianChamberKernel_normalized_mass_tendsto {n : ℕ} (x : BrownianCha
     IntegrableOn (fun y : Fin n → ℝ =>
       ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det) /
         (∏ k : Fin n, (k.val.factorial : ℝ))) {y | StrictMono y} ∧
-    Tendsto (fun T : ℝ≥0 => (brownianChamberKernel n T x.1 Set.univ).toReal /
-      (((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) * (Matrix.vandermonde x.1).det))
+    Tendsto (fun T : ℝ≥0 => (brownianChamberKernel n T x.val Set.univ).toReal /
+      (((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) * (Matrix.vandermonde x.val).det))
       atTop (𝓝 (∫ y in {y : Fin n → ℝ | StrictMono y},
         ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det) /
           (∏ k : Fin n, (k.val.factorial : ℝ)))) := by
   -- Identify the theorem's endpoint pushforward with the literal killed kernel.
   have h := (brownian_chamber_killed_total_mass_long_time_explicit
     (fun _ : Fin n => DL.standardWienerPathLaw)
-    (fun _ => DL.standardWienerPathLaw_isBrownian) x.1 x.2)
+    (fun _ => DL.standardWienerPathLaw_isBrownian) x.val x.property)
   refine ⟨h.1, ?_⟩
   apply h.2.2.congr'
   filter_upwards with T
@@ -357,16 +358,16 @@ Vandermonde ratio, by `brownianChamberKernel_normalized_mass_tendsto` and
 `brownianChamber_sqrt_time_ratio_tendsto` (DOV `SS:brownian`). -/
 theorem brownianChamber_survival_ratio_tendsto {n : ℕ} (s : ℝ≥0)
     (x y : BrownianChamber n) :
-    Tendsto (fun q : ℝ≥0 => (brownianChamberKernel n q y.1 Set.univ).toReal /
-      (brownianChamberKernel n (s + q) x.1 Set.univ).toReal) atTop
-      (𝓝 ((Matrix.vandermonde y.1).det / (Matrix.vandermonde x.1).det)) := by
+    Tendsto (fun q : ℝ≥0 => (brownianChamberKernel n q y.val Set.univ).toReal /
+      (brownianChamberKernel n (s + q) x.val Set.univ).toReal) atTop
+      (𝓝 ((Matrix.vandermonde y.val).det / (Matrix.vandermonde x.val).det)) := by
   let C := ∫ z in {z : Fin n → ℝ | StrictMono z},
     ((∏ j : Fin n, gaussianPDFReal 0 1 (z j)) * (Matrix.vandermonde z).det) /
       (∏ k : Fin n, (k.val.factorial : ℝ))
   let d := ∑ k : Fin n, k.val
   let a := fun (z : BrownianChamber n) (T : ℝ≥0) =>
-    (brownianChamberKernel n T z.1 Set.univ).toReal /
-      (((Real.sqrt T)⁻¹) ^ d * (Matrix.vandermonde z.1).det)
+    (brownianChamberKernel n T z.val Set.univ).toReal /
+      (((Real.sqrt T)⁻¹) ^ d * (Matrix.vandermonde z.val).det)
   -- Both normalized masses approach the same positive rank constant.
   have hC : 0 < C := (integral_arbitrary_ray_gaussian_pos n).2
   have hy : Tendsto (a y) atTop (𝓝 C) := (brownianChamberKernel_normalized_mass_tendsto y).2
@@ -376,16 +377,16 @@ theorem brownianChamber_survival_ratio_tendsto {n : ℕ} (s : ℝ≥0)
     (brownianChamberKernel_normalized_mass_tendsto x).2.comp hshift
   -- Cancel the common constant and compare suffix time q with full time s + q.
   have hr := (hy.div hx (ne_of_gt hC)).mul (brownianChamber_sqrt_time_ratio_tendsto s d)
-  have hvx : (Matrix.vandermonde x.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono x.1 x.2)
-  have hvy : (Matrix.vandermonde y.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono y.1 y.2)
-  have hlim := hr.mul_const ((Matrix.vandermonde y.1).det / (Matrix.vandermonde x.1).det)
+  have hvx : (Matrix.vandermonde x.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono x.val x.property)
+  have hvy : (Matrix.vandermonde y.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono y.val y.property)
+  have hlim := hr.mul_const ((Matrix.vandermonde y.val).det / (Matrix.vandermonde x.val).det)
   have hlim' : Tendsto (fun q : ℝ≥0 =>
       (a y q / a x (s + q)) *
       (Real.sqrt ((s + q : ℝ≥0) : ℝ) / Real.sqrt (q : ℝ)) ^ d *
-      ((Matrix.vandermonde y.1).det / (Matrix.vandermonde x.1).det)) atTop
-      (𝓝 ((Matrix.vandermonde y.1).det / (Matrix.vandermonde x.1).det)) := by
+      ((Matrix.vandermonde y.val).det / (Matrix.vandermonde x.val).det)) atTop
+      (𝓝 ((Matrix.vandermonde y.val).det / (Matrix.vandermonde x.val).det)) := by
     simpa only [Pi.div_apply, div_self (ne_of_gt hC), one_mul] using hlim
   -- The normalizations cancel pointwise once the time and survival are positive.
   apply hlim'.congr'
@@ -408,7 +409,7 @@ theorem brownianChamber_killed_prefix_endpoint_ae {n : ℕ} (s : ℝ≥0)
   -- Prefix survival includes its terminal time, including at zero.
   filter_upwards [ae_restrict_mem (show MeasurableSet (brownianChamberSurvival (n := n) s)
     from measurableSet_ordered_paths)] with X hX
-  exact hX ⟨s, s.2, le_rfl⟩
+  exact hX ⟨s, s.val_nonneg, le_rfl⟩
 
 /-- On the killed compact prefix law, the survival-ratio density converges
 pointwise almost everywhere to the Doob density, by
@@ -416,14 +417,14 @@ pointwise almost everywhere to the Doob density, by
 `brownianChamber_killed_prefix_endpoint_ae` (DOV `SS:brownian`). -/
 theorem brownianChamber_prefix_density_ae_tendsto {n : ℕ} (s : ℝ≥0)
     (x : BrownianChamber n) :
-    ∀ᵐ X ∂((brownianChamberPathsKernel n s x.1).restrict (brownianChamberSurvival s)),
+    ∀ᵐ X ∂((brownianChamberPathsKernel n s x.val).restrict (brownianChamberSurvival s)),
       Tendsto (fun q : ℝ≥0 =>
         (brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ).toReal /
-          (brownianChamberKernel n (s + q) x.1 Set.univ).toReal) atTop
+          (brownianChamberKernel n (s + q) x.val Set.univ).toReal) atTop
         (𝓝 ((Matrix.vandermonde (brownianChamberEndpoint s X)).det /
-          (Matrix.vandermonde x.1).det)) := by
+          (Matrix.vandermonde x.val).det)) := by
   -- Every terminal vector on the killed support is an ordered starting vector.
-  filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.1] with X hX
+  filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.val] with X hX
   exact brownianChamber_survival_ratio_tendsto s x ⟨brownianChamberEndpoint s X, hX⟩
 
 private theorem integrable_of_density_mass_one {X : Type*} [MeasurableSpace X]
@@ -450,20 +451,20 @@ theorem brownianChamber_conditioned_prefix_totalVariation_tendsto {n : ℕ}
     (s : ℝ≥0) (x : BrownianChamber n) :
     let Q : ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) :=
       ⟨brownianChamberDoobPathLaw s x, ⟨brownianChamberDoobPathLaw_mass s x⟩⟩
-    let P : {q : ℝ≥0 // 0 < brownianChamberKernel n (s + q) x.1 Set.univ} →
+    let P : {q : ℝ≥0 // 0 < brownianChamberKernel n (s + q) x.val Set.univ} →
         ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun q =>
-      ⟨(brownianChamberKernel n (s + q.1) x.1 Set.univ)⁻¹ •
-        (((brownianChamberPathsKernel n (s + q.1) x.1).restrict
-          (brownianChamberSurvival (s + q.1))).map (brownianChamberPathRestrict s q.1)),
-        ⟨(brownianChamber_conditioned_prefix_density s q.1 x.1 q.2).1⟩⟩
+      ⟨(brownianChamberKernel n (s + q.val) x.val Set.univ)⁻¹ •
+        (((brownianChamberPathsKernel n (s + q.val) x.val).restrict
+          (brownianChamberSurvival (s + q.val))).map (brownianChamberPathRestrict s q.val)),
+        ⟨(brownianChamber_conditioned_prefix_density s q.val x.val q.property).1⟩⟩
     Tendsto (fun q => (((P q : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))).toSignedMeasure -
       (Q : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))).toSignedMeasure).totalVariation Set.univ))
       (comap Subtype.val atTop) (𝓝 0) := by
   -- Work against the killed prefix law and normalize its Doob density.
   dsimp only
-  let μ := (brownianChamberPathsKernel n s x.1).restrict (brownianChamberSurvival s)
+  let μ := (brownianChamberPathsKernel n s x.val).restrict (brownianChamberSurvival s)
   let g := fun (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) =>
-    (Matrix.vandermonde (brownianChamberEndpoint s X)).det / (Matrix.vandermonde x.1).det
+    (Matrix.vandermonde (brownianChamberEndpoint s X)).det / (Matrix.vandermonde x.val).det
   have he : Measurable (brownianChamberEndpoint (n := n) s) :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hg : Measurable g := by
@@ -475,9 +476,9 @@ theorem brownianChamber_conditioned_prefix_totalVariation_tendsto {n : ℕ}
       fun_prop
     exact (hv.measurable.comp he).div_const _
   have hgn : 0 ≤ᵐ[μ] g := by
-    filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.1] with X hX
+    filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.val] with X hX
     exact le_of_lt (div_pos (vandermonde_det_pos_of_strictMono _ hX)
-      (vandermonde_det_pos_of_strictMono _ x.2))
+      (vandermonde_det_pos_of_strictMono _ x.property))
   have hgm : (μ.withDensity (fun X => ENNReal.ofReal (g X))) Set.univ = 1 :=
     brownianChamberDoobPathLaw_mass s x
   have hgI := integrable_of_density_mass_one μ g hg hgn hgm
@@ -486,15 +487,15 @@ theorem brownianChamber_conditioned_prefix_totalVariation_tendsto {n : ℕ}
   -- Test arbitrary diverging sequences in the positive-mass domain.
   apply tendsto_of_seq_tendsto
   intro q hq
-  have hqt : Tendsto (fun k => (q k).1) atTop atTop :=
+  have hqt : Tendsto (fun k => (q k).val) atTop atTop :=
     (tendsto_comap).comp hq
   let f := fun k X =>
-    (brownianChamberKernel n (q k).1 (brownianChamberEndpoint s X) Set.univ).toReal /
-      (brownianChamberKernel n (s + (q k).1) x.1 Set.univ).toReal
-  let L := fun k => (brownianChamberKernel n (s + (q k).1) x.1 Set.univ)⁻¹ •
-    (((brownianChamberPathsKernel n (s + (q k).1) x.1).restrict
-      (brownianChamberSurvival (s + (q k).1))).map (brownianChamberPathRestrict s (q k).1))
-  have hL k := brownianChamber_conditioned_prefix_density s (q k).1 x.1 (q k).2
+    (brownianChamberKernel n (q k).val (brownianChamberEndpoint s X) Set.univ).toReal /
+      (brownianChamberKernel n (s + (q k).val) x.val Set.univ).toReal
+  let L := fun k => (brownianChamberKernel n (s + (q k).val) x.val Set.univ)⁻¹ •
+    (((brownianChamberPathsKernel n (s + (q k).val) x.val).restrict
+      (brownianChamberSurvival (s + (q k).val))).map (brownianChamberPathRestrict s (q k).val))
+  have hL k := brownianChamber_conditioned_prefix_density s (q k).val x.val (q k).property
   let P : ℕ → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) :=
     fun k => ⟨L k, ⟨(hL k).1⟩⟩
   have hfn k : 0 ≤ᵐ[μ] f k := by
@@ -513,7 +514,7 @@ theorem brownianChamber_conditioned_prefix_totalVariation_tendsto {n : ℕ}
     rw [← ENNReal.toReal_div, ENNReal.ofReal_toReal]
     exact ENNReal.div_ne_top
       (ne_top_of_le_ne_top ENNReal.one_ne_top
-        (brownianChamberKernel_subprobability n (q k).1 _)) (q k).2.ne'
+        (brownianChamberKernel_subprobability n (q k).val _)) (q k).property.ne'
   have hfI k : Integrable (f k) μ :=
     integrable_of_density_mass_one μ (f k) (hf k) (hfn k)
       (by rw [← hP k]; exact (P k).property.measure_univ)

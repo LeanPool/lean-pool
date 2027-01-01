@@ -128,24 +128,24 @@ theorem regularizedGlobalMildCurve_isTrajectory
     (T : ℝ) :
     IsRegularizedMildTrajectory ρ ε hε b T
       ⟨fun t : RegularizedMildTimeInterval T =>
-          regularizedGlobalMildCurve ρ ε hε b hb t.1,
+          regularizedGlobalMildCurve ρ ε hε b hb t.val,
         (regularizedGlobalMildCurve_continuous ρ ε hε b hb).comp
-          continuous_subtype_val⟩ := by
+          continuous_subtypeVal⟩ := by
   intro t
-  have hmild := regularizedGlobalMildCurve_mild ρ ε hε b hb t.1 t.2.1
-  change regularizedGlobalMildCurve ρ ε hε b hb t.1 =
+  have hmild := regularizedGlobalMildCurve_mild ρ ε hε b hb t.val t.property.1
+  change regularizedGlobalMildCurve ρ ε hε b hb t.val =
     regularizedMildRightHandSide b
       (fun s => if hs : s ∈ RegularizedMildTimeInterval T then
         regularizedMildTensor ρ ε hε
           (regularizedGlobalMildCurve ρ ε hε b hb (⟨s, hs⟩ :
-            RegularizedMildTimeInterval T).1) else 0) t.1 t.2.1
+            RegularizedMildTimeInterval T).val) else 0) t.val t.property.1
   rw [hmild]
   unfold regularizedMildRightHandSide
   congr 1
   apply regularizedMildStokesIntegral_congr_Icc
   intro s hs
   have hsT : s ∈ RegularizedMildTimeInterval T :=
-    ⟨hs.1, hs.2.trans t.2.2⟩
+    ⟨hs.1, hs.2.trans t.property.2⟩
   simp only [regularizedMildTensorTrajectory, dite_eq_left hsT]
 
 end CKN.Leray

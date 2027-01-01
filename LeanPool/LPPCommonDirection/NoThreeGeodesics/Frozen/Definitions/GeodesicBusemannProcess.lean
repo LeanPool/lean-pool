@@ -56,7 +56,7 @@ structure GeodesicBusemannProcess
   ordered_on_event :
     ∀ ω ∈ event, ∀ ξ : Direction,
       cocycleSoutheastLE (minus ξ ω) (plus ξ ω) ∧
-      ∀ ζ : Direction, ξ.1.1 < ζ.1.1 →
+      ∀ ζ : Direction, ξ.val.1 < ζ.val.1 →
         cocycleSoutheastLE (plus ξ ω) (minus ζ ω)
   /-- Theorem 3.5(b), `eq:face-const`, `eq:bus-cont`: each branch is
   constant when the face is unchanged. -/
@@ -87,14 +87,14 @@ structure GeodesicBusemannProcess
     ∀ ω ∈ event, ∀ (ξ : Direction) (x y : Lattice) (right : Bool),
       Tendsto
         (fun ζ : Direction => if right then plus ζ ω x y else minus ζ ω x y)
-        (𝓝[{ζ : Direction | ζ.1.1 < ξ.1.1}] ξ)
+        (𝓝[{ζ : Direction | ζ.val.1 < ξ.val.1}] ξ)
         (𝓝 (minus ξ ω x y))
   /-- Theorem 3.5(c), `eq:bus-cont`: the right limit at a direction. -/
   right_limit_on_event :
     ∀ ω ∈ event, ∀ (ξ : Direction) (x y : Lattice) (right : Bool),
       Tendsto
         (fun ζ : Direction => if right then plus ζ ω x y else minus ζ ω x y)
-        (𝓝[{ζ : Direction | ξ.1.1 < ζ.1.1}] ξ)
+        (𝓝[{ζ : Direction | ξ.val.1 < ζ.val.1}] ξ)
         (𝓝 (plus ξ ω x y))
   /-- Theorem 3.5(d), `eq:axes`: the four axis limits for each branch. -/
   axes_on_event :
@@ -102,12 +102,12 @@ structure GeodesicBusemannProcess
       let B : Direction → LatticeField :=
         fun ζ => if right then plus ζ ω else minus ζ ω
       (Tendsto (fun ζ => B ζ x (x + e₁))
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 1)) (𝓝 (ω x))) ∧
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 1)) (𝓝 (ω x))) ∧
       (Tendsto (fun ζ => B ζ x (x + e₂))
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 1)) atTop) ∧
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 1)) atTop) ∧
       (Tendsto (fun ζ => B ζ x (x + e₂))
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 0)) (𝓝 (ω x))) ∧
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 0)) (𝓝 (ω x))) ∧
       (Tendsto (fun ζ => B ζ x (x + e₁))
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 0)) atTop)
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 0)) atTop)
 
 end LPP.NoThreeGeodesics

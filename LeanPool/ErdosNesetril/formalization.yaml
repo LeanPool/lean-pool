@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Erdős–Nešetřil conjecture for large maximum degree
+  description: For sufficiently large maximum degree, every finite simple graph has
+    a strong edge-colouring with at most Δ² + floor(Δ/2)² colours. The proof uses
+    an exact rational flag-algebra certificate for the weighted loss inequality and
+    formalizes the accompanying fractional strong edge-colouring and clique bounds.
+  authors:
+  - Abhishek Methuku
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C35
+sources:
+- title: A proof of the Erdős–Nešetřil conjecture for large Δ
+  relationship: formalizes
+  id: https://hexagonmath.org/pdf/2612.03776v1
+  authors:
+  - Ramon I. Garcia
+  - Bernard Lidický
+  - Abhishek Methuku
+related_formalizations:
+- name: methuku-git-hub/erdos-nesetril-lean
+  id: https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/2928ef5789f42bd9859f6dc562f6d54288f79431
+  relationship: adapts
+  note: 'Source revision recorded on import: 2928ef5789f42bd9859f6dc562f6d54288f79431.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EN.erdosNesetrilLarge
+  - declaration: EN.fractionalStrongColouring
+  - declaration: EN.strongCliqueBound
+  - declaration: EN.mainInequality
+automation:
+  methods:
+  - method: agent
+  notes: The upstream metadata credits Codex for the Lean work under Abhishek Methuku’s direction.
+review:
+  status: unchecked

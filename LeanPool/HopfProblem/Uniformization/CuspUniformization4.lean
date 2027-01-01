@@ -53,24 +53,24 @@ private theorem CuspUniformization.exponentialPoint_zero (t : ℂ) :
 
 private theorem
     CuspUniformization.totalExponentialLift_eq_sectionLift_of_zero (r : ℝ) (x : LogCover r)
-    (hx : x.1.2 = 0) (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.1.1) :
+    (hx : x.val.2 = 0) (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.val.1) :
     totalExponentialLift r x = CuspQuotient.sectionLift r t := by
   apply Subtype.ext
   change
-    exponentialPoint (exponential x.1.1) x.1.2 =
+    exponentialPoint (exponential x.val.1) x.val.2 =
       ToricSpace.inclusion ToricSpace.referenceTriangle (CuspQuotient.sectionCoordinates t)
   rw [hx, exponentialPoint_zero, ← ht]
 
 private theorem CuspUniformization.totalCuspCover_eq_zeroSection_of_zero
-    (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (x : LogCover r) (hx : x.1.2 = 0)
-    (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.1.1) :
+    (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (x : LogCover r) (hx : x.val.2 = 0)
+    (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.val.1) :
     totalCuspCover C r x = CuspQuotient.zeroSection C r t :=
   congrArg (CuspQuotient.quotientMap C r)
     (totalExponentialLift_eq_sectionLift_of_zero r x hx t ht)
 
 private theorem CuspUniformization.puncturedCuspCover_eq_zeroSection_of_zero
-    (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (x : LogCover r) (hx : x.1.2 = 0)
-    (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.1.1) :
+    (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (x : LogCover r) (hx : x.val.2 = 0)
+    (t : CuspQuotient.disc r) (ht : (t : ℂ) = exponential x.val.1) :
     (puncturedCuspCover C r x : CuspQuotient.QuotientSpace C r) =
       CuspQuotient.zeroSection C r t :=
   totalCuspCover_eq_zeroSection_of_zero C r x hx t ht

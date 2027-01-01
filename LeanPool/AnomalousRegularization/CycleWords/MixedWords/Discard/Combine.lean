@@ -165,8 +165,8 @@ theorem level_deg_of_st_eq {i i' : B1WIndex ι h Nw m Ks} (hs : b1wSt i = b1wSt 
   omega
 
 theorem mom_le (i : B1WIndex ι h Nw m Ks) :
-    i.2.2.1.1.1 + i.2.2.1.1.2 ≤ b1wLevelMoments m Ks i.1 := by
-  have := i.2.2.1.2
+    i.2.2.1.val.1 + i.2.2.1.val.2 ≤ b1wLevelMoments m Ks i.1 := by
+  have := i.2.2.1.property
   simp only [momentIndices, Finset.mem_filter] at this
   exact this.2
 
@@ -174,7 +174,7 @@ theorem ladder_eq_of_st_eq (Kf : ℕ) (d : Fin Nw → ℕ) {i i' : B1WIndex ι h
     (hs : b1wSt i = b1wSt i') : b1wPosLadder Kf d i = b1wPosLadder Kf d i' := by
   obtain ⟨hl, hd⟩ := level_deg_of_st_eq hs
   have e0 : b1wPrefix Ks i.1 = b1wPrefix Ks i'.1 := by rw [hl]
-  have hmom : i.2.2.1.1.1 + i.2.2.1.1.2 = i'.2.2.1.1.1 + i'.2.2.1.1.2 := by
+  have hmom : i.2.2.1.val.1 + i.2.2.1.val.2 = i'.2.2.1.val.1 + i'.2.2.1.val.2 := by
     unfold b1wDeg at hd
     omega
   have e1 : (∑ l : Fin Nw, if i.1.val ≤ l.val then d l else 0) =
@@ -207,7 +207,7 @@ theorem ladder_same (Kf : ℕ) (d : Fin Nw → ℕ) {i i' : B1WIndex ι h Nw m K
     have h3 : i.1.val ≤ i'.1.val := by rw [hl]
     omega
   have e0 : b1wPrefix Ks i'.1 = b1wPrefix Ks i.1 := by rw [hl]
-  have hmom : i'.2.2.1.1.1 + i'.2.2.1.1.2 < i.2.2.1.1.1 + i.2.2.1.1.2 := by
+  have hmom : i'.2.2.1.val.1 + i'.2.2.1.val.2 < i.2.2.1.val.1 + i.2.2.1.val.2 := by
     unfold b1wDeg at hdeg
     omega
   have hle := mom_le i
@@ -257,7 +257,7 @@ theorem ladder_letter (Kf : ℕ) (d : Fin Nw → ℕ) {i i' : B1WIndex ι h Nw m
       (∑ l' : Fin Nw, if i.1.val ≤ l'.val then d l' else 0) + d l := by
     rw [hi, hi']
     exact levelSum_castSucc d l
-  have hmom : i'.2.2.1.1.1 + i'.2.2.1.1.2 ≤ i.2.2.1.1.1 + i.2.2.1.1.2 + Ks l := by
+  have hmom : i'.2.2.1.val.1 + i'.2.2.1.val.2 ≤ i.2.2.1.val.1 + i.2.2.1.val.2 + Ks l := by
     unfold b1wDeg at hdeg
     omega
   have hle := mom_le i

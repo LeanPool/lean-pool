@@ -137,7 +137,7 @@ theorem resH1_indep (τ τ' : Fin 𝒱.n → Fin 𝒰.n) (hτ : IsRefIdx 𝒰 �
   apply LinearMap.ext
   intro ξ
   obtain ⟨f, rfl⟩ := H1Cover.mk_surjective D 𝒰 ξ
-  have hmem : (f : C1 D 𝒰) ∈ Z1 D 𝒰 := f.2
+  have hmem : (f : C1 D 𝒰) ∈ Z1 D 𝒰 := f.property
   -- The connecting `0`-cochain `h_k := restrict (f (τ k, τ' k))` (D3/§6.6).
   let h : C0 D 𝒱 :=
     fun k => LinSysOn.restrictL D (le_inf (hτ k) (hτ' k)) ((f : C1 D 𝒰) (τ k, τ' k))

@@ -26,12 +26,12 @@ open scoped InnerProductSpace ComplexConjugate
 
 /-- Spacetime translate. -/
 def spacetimeTranslate (a : Spacetime) (F : RealTestFunction) : RealTestFunction :=
-  ⟨fun x => F.1 (x - a), F.2.1.comp (contDiff_id.sub contDiff_const),
-    F.2.2.comp_homeomorph (Homeomorph.subRight a)⟩
+  ⟨fun x => F.val (x - a), F.property.1.comp (contDiff_id.sub contDiff_const),
+    F.property.2.comp_homeomorph (Homeomorph.subRight a)⟩
 
 theorem tsupport_spacetimeTranslate (a : Spacetime) (F : RealTestFunction) :
-    tsupport (spacetimeTranslate a F).1 = (fun x => x - a) ⁻¹' tsupport F.1 :=
-  tsupport_comp_eq_preimage F.1 (Homeomorph.subRight a)
+    tsupport (spacetimeTranslate a F).val = (fun x => x - a) ⁻¹' tsupport F.val :=
+  tsupport_comp_eq_preimage F.val (Homeomorph.subRight a)
 
 theorem spacetimeTranslate_add (a : Spacetime) (F G : RealTestFunction) :
     spacetimeTranslate a (F + G) = spacetimeTranslate a F + spacetimeTranslate a G := by
@@ -72,13 +72,13 @@ theorem oneParticle_spacetimeTranslate (m : ℝ) (a : Spacetime)
   rw [← integral_add_right_eq_self
     (fun x : Spacetime =>
       Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) *
-        ((spacetimeTranslate a F).1 x : ℂ)) a]
+        ((spacetimeTranslate a F).val x : ℂ)) a]
   rw [← integral_const_mul]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
   change Complex.exp (Complex.I *
       ((dispersion m p * (x + a).1 - ⟪p, (x + a).2⟫_ℝ : ℝ) : ℂ)) *
-      (F.1 ((x + a) - a) : ℂ) = _
+      (F.val ((x + a) - a) : ℂ) = _
   rw [add_sub_cancel_right, harg, Complex.ofReal_add, mul_add, Complex.exp_add]
   unfold spacetimeTranslationPhase
   ring

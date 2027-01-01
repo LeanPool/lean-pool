@@ -35,7 +35,7 @@ theorem orbPosCode_snd {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I
   simp
 
 theorem orbPosCode_fst {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I) (z : I)
-    (m : P) : (orbPosCode P z).1 = some m ↔ (z ≤ m.1 ∧ ∀ p ∈ P, z ≤ p → m.1 ≤ p) := by
+    (m : P) : (orbPosCode P z).1 = some m ↔ (z ≤ m.val ∧ ∀ p ∈ P, z ≤ p → m.val ≤ p) := by
   classical
   unfold orbPosCode
   split_ifs with hS
@@ -49,10 +49,10 @@ theorem orbPosCode_fst {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I
       exact ⟨hmem.2, hle⟩
     · rintro ⟨hzm, hm⟩
       apply Subtype.ext
-      exact le_antisymm (hle m.1 m.2 hzm) (hm _ hmem.1 hmem.2)
+      exact le_antisymm (hle m.val m.property hzm) (hm _ hmem.1 hmem.2)
   · simp only [false_iff, not_and, not_forall]
     intro hzm
-    exact absurd ⟨m.1, m.2, hzm⟩ hS
+    exact absurd ⟨m.val, m.property, hzm⟩ hS
 
 /-- Equal codes over `P` give the same comparisons with the elements of `P`. -/
 theorem orbPosCode_cmp {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I) {z z' : I}
@@ -82,11 +82,11 @@ theorem orbPosCode_cmp {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I
     obtain ⟨m, hm⟩ := hS
     have hmz := (orbPosCode_fst P z m).1 hm
     have hmz' := (orbPosCode_fst P z' m).1 (hfst ▸ hm)
-    have hmp : m.1 ≤ p := hmz.2 p hp hzp.le
+    have hmp : m.val ≤ p := hmz.2 p hp hzp.le
     rcases hmz'.1.lt_or_eq with hlt | heq
     · exact hlt.trans_le hmp
     · -- `z' = m ∈ P`, so `z ∈ P` and `z = z'`
-      have hz'P : z' ∈ P := heq ▸ m.2
+      have hz'P : z' ∈ P := heq ▸ m.property
       have := hin h.symm hz'P
       rw [this]
       exact hzp
@@ -131,8 +131,8 @@ theorem infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemSha
   have hfix : ∀ q, X q ∈ P → Y q = X q := fun q hq => ((hP q _ hq).2.1 rfl)
   let U : Set I := P ∪ orbTermPositions tx
   let g : U → I := fun u =>
-    if hu : ∃ q : ι × ℕ, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ X q = u.1 then
-      Y (Classical.choose hu) else u.1
+    if hu : ∃ q : ι × ℕ, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ X q = u.val then
+      Y (Classical.choose hu) else u.val
   have hg_pos : ∀ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label → ∀ (hu : X q ∈ U),
       g ⟨X q, hu⟩ = Y q := by
     intro q hq hu
@@ -148,8 +148,8 @@ theorem infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemSha
       rw [hfix _ (by rw [hs.2]; exact hp), hs.2]
     · rfl
   -- every element of `U` is a parameter position or a position of `tx`
-  have hcases : ∀ u : U, (u.1 ∈ P ∧ g u = u.1) ∨
-      ∃ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ u.1 = X q ∧ g u = Y q := by
+  have hcases : ∀ u : U, (u.val ∈ P ∧ g u = u.val) ∨
+      ∃ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ u.val = X q ∧ g u = Y q := by
     rintro ⟨u, hu⟩
     rcases hu with hp | ⟨i, a, rfl⟩
     · exact Or.inl ⟨hp, hg_P u hp _⟩
@@ -158,7 +158,7 @@ theorem infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemSha
       simpa only [← hpos i a] using this
   have hmono : StrictMono g := by
     intro u v huv
-    change u.1 < v.1 at huv
+    change u.val < v.val at huv
     rcases hcases u with ⟨hu, gu⟩ | ⟨q, -, hu, gu⟩ <;>
       rcases hcases v with ⟨hv, gv⟩ | ⟨r, -, hv, gv⟩ <;> rw [gu, gv]
     · exact huv

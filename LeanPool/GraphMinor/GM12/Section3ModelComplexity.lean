@@ -37,7 +37,7 @@ theorem isSphere_model_zero : IsSphere (SurfaceModel 0 0 0) := by
     intro x y h
     cases h <;> omega
   let f : SurfaceModel 0 0 0 → OnePoint EuclideanPlane := Quot.lift Subtype.val hr
-  have hf : Continuous f := continuous_quot_lift hr continuous_subtype_val
+  have hf : Continuous f := continuous_quot_lift hr continuous_subtypeVal
   have hi : Function.Injective f := by
     intro x y
     refine Quot.inductionOn x ?_

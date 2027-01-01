@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: "Powers of the radius of curvature: Euler's curves and the rectangular elastica"
+  description: >-
+    For a graph y = y(x) with a continuous second derivative over [a, b], where a < b, E_m is the
+    integral of an unsigned curvature density. Where y'' is nonzero, the density agrees with that
+    of the radius-power integral ∫ r^m ds. At zero curvature the Lean density for positive m is
+    zero by the convention for real powers. E_(−2) is the elastic (one-dimensional Willmore)
+    energy. In E99 § 8 Euler derives the curve equation (1 + y'²)^((3m+1)/(2m)) = A y''. In § 9
+    he sets aside m = −1 because his integral depends only on the end tangents, and in § 10 he
+    calls the curves maxima for the other negative exponents. For m < −1 the least E_m at
+    prescribed end slopes is (b − a)^(m+1) |U(y'(b)) − U(y'(a))|^(−m), where U(p) = ∫₀ᵖ (1 +
+    t²)^(−(3m+1)/(2m)) dt. Euler's curve attains this value, with a straight line when the end
+    slopes agree. The minimizer is unique up to vertical translation. Near any graph, in
+    ordinates and slopes and with the same ends and end slopes, the energy is unbounded above. If
+    the second derivative is nowhere zero on the closed interval, there are graphs of greater
+    energy arbitrarily close also in second derivative. For −1 < m < 0 the curve is the unique
+    maximizer up to vertical translation among graphs with the same end slopes and the same weak
+    curvature sign, allowing zero. For −1/2 < m < 0 the energy is unbounded above when the sign
+    restriction is dropped. For m > 0 the curve is the unique minimizer up to vertical
+    translation among graphs with the same end slopes and the same strict curvature sign
+    throughout the interval. On the branch 0 < y < c, the rectangular elastica dx = y² dy/√(c⁴ −
+    y⁴) gives E_(−2) = 4(b − a)/c², the least value for its end slopes. The extremum comparisons
+    prescribe end slopes and leave the end heights free.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 49J05
+  - 49K15
+  - 53A04
+  - 74K10
+  - 01A50
+sources:
+- title: Solutio problematis cuiusdam a Celeberrimo Daniele Bernoullio propositi (L. Euler, E99)
+  relationship: formalizes
+  id: https://scholarlycommons.pacific.edu/euler-works/99/
+  note: Section 5 gives the density used in unsigned form here and Section 8 gives the curve
+    equation. The result for all positive exponents with prescribed end slopes is a
+    fixed-slope variant. Section 9 sets aside m = −1 because Euler’s integral depends only
+    on the end tangents. Section 10 gives the elastica and its value and describes the
+    curves for the other negative exponents as maxima. The formalization proves that
+    they are minima for m < −1.
+- title: Willmore obstacle problems under Dirichlet boundary conditions (H.-C. Grunau, S. Okabe)
+  relationship: other
+  id: https://arxiv.org/abs/2103.15382
+  note: The function G of (1.6) is the function of the slope used here, for m = −2.
+related_formalizations:
+- name: Commutator-IO/EulerArchivesProofs
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 0eb73990721c5459f1255cbe3981a42b80e0f37f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CurvaturePower.leastEnergy_le_energy
+  - declaration: CurvaturePower.exists_energy_eq_leastEnergy
+  - declaration: CurvaturePower.IsExtremal.minimum
+  - declaration: CurvaturePower.IsExtremal.maximum
+  - declaration: CurvaturePower.IsExtremal.minimum_of_pos
+  - declaration: CurvaturePower.exists_near_energy_gt
+  - declaration: CurvaturePower.exists_near_energy_gt_of_ne_zero
+  - declaration: CurvaturePower.exists_energy_gt_of_neg
+  - declaration: CurvaturePower.IsElastica.energy_eq
+  - declaration: CurvaturePower.IsElastica.le_energy
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

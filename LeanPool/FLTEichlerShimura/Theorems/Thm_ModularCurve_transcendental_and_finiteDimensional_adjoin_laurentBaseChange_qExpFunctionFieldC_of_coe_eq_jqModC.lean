@@ -217,7 +217,7 @@ theorem solution
     exact ModularCurve.transcendental_jqModC K
   · have hEE : laurentBaseChange K (qExpFunctionFieldC ℚ Γ) = qExpFunctionFieldC K Γ :=
       laurentBaseChange_qExpFunctionFieldC_eq K Γ
-    have hjE' : jqModC K ∈ laurentBaseChange K (qExpFunctionFieldC ℚ Γ) := hy ▸ y.2
+    have hjE' : jqModC K ∈ laurentBaseChange K (qExpFunctionFieldC ℚ Γ) := hy ▸ y.property
     have hjE : jqModC K ∈ qExpFunctionFieldC K Γ := hEE ▸ hjE'
     obtain ⟨hfin, -⟩ :=
       ModularCurve.finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index K

@@ -75,8 +75,8 @@ theorem exists_punctured_nbhd (hS : IsClosedSurface S) {O : Set S} (hO : IsOpen 
     (hx : x ∈ O) :
     ∃ Z : Set S, IsOpen Z ∧ x ∈ Z ∧ Z ⊆ O ∧ IsPreconnected (Z \ {x}) ∧ x ∈ closure (Z \ {x}) := by
   obtain ⟨V, hV, hxV, ⟨h⟩⟩ := hS.2.2 x
-  let T : OpenUnitDisc → S := fun y => (h.symm y).1
-  have hT : Continuous T := continuous_subtype_val.comp h.symm.continuous
+  let T : OpenUnitDisc → S := fun y => (h.symm y).val
+  have hT : Continuous T := continuous_subtypeVal.comp h.symm.continuous
   have hTinj : Function.Injective T := fun p q hpq => h.symm.injective (Subtype.ext hpq)
   have hTopen : IsOpenMap T := hV.isOpenEmbedding_subtypeVal.isOpenMap.comp h.symm.isOpenMap
   let c : OpenUnitDisc := h ⟨x, hxV⟩
@@ -91,7 +91,7 @@ theorem exists_punctured_nbhd (hS : IsClosedSurface S) {O : Set S} (hO : IsOpen 
   have hsub : Metric.ball (c : EuclideanPlane) δ ⊆ OpenUnitDisc := by
     intro y hy
     obtain ⟨z, -, rfl⟩ := hball hy
-    exact z.2
+    exact z.property
   let B : Set OpenUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) δ
   have hdiff : T '' B \ {x} = T '' (Subtype.val ⁻¹' (Metric.ball (c : EuclideanPlane) δ \ {(c :
     EuclideanPlane)})) := by
@@ -107,7 +107,7 @@ theorem exists_punctured_nbhd (hS : IsClosedSurface S) {O : Set S} (hO : IsOpen 
       have : y = c := hTinj (hq.trans hTc.symm)
       rw [this]
       rfl
-  refine ⟨T '' B, hTopen _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+  refine ⟨T '' B, hTopen _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
     ⟨c, by simp [B, hδ], hTc⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩
     obtain ⟨z, hz, hzy⟩ := hball hy

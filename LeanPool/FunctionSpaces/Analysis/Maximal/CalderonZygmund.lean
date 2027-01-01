@@ -182,8 +182,8 @@ theorem czMaximal_pairwiseDisjoint :
 /-- Every point lies in **at most one maximal big cube**, since these cubes are disjoint
 (Mathlib's `Set.PairwiseDisjoint.elim_set`). -/
 theorem subsingleton_czMaximal_mem_zcell (x : V) :
-    {km : czMaximal G t | x ∈ zcell (V := V) km.1.1 km.1.2}.Subsingleton :=
-  fun a ha b hb => Subtype.ext (czMaximal_pairwiseDisjoint.elim_set a.2 b.2 x ha hb)
+    {km : czMaximal G t | x ∈ zcell (V := V) km.val.1 km.val.2}.Subsingleton :=
+  fun a ha b hb => Subtype.ext (czMaximal_pairwiseDisjoint.elim_set a.property b.property x ha hb)
 
 /-- There are countably many maximal big cubes. -/
 theorem czMaximal_countable : (czMaximal G t).Countable :=
@@ -257,9 +257,9 @@ theorem czSet_subset_czEnlarged : czSet G t ⊆ czEnlarged G t :=
 theorem cz_volume_le : volume (czSet G t) ≤ t⁻¹ * ∫⁻ x, G x := by
   rw [czSet, measure_biUnion czMaximal_countable czMaximal_pairwiseDisjoint
     fun _ _ => measurableSet_zcell _ _]
-  calc ∑' km : czMaximal G t, volume (zcell (V := V) km.1.1 km.1.2)
-      ≤ ∑' km : czMaximal G t, t⁻¹ * ∫⁻ y in zcell km.1.1 km.1.2, G y :=
-        tsum_le_tsum fun km => cz_volume_zcell_le km.2
+  calc ∑' km : czMaximal G t, volume (zcell (V := V) km.val.1 km.val.2)
+      ≤ ∑' km : czMaximal G t, t⁻¹ * ∫⁻ y in zcell km.val.1 km.val.2, G y :=
+        tsum_le_tsum fun km => cz_volume_zcell_le km.property
     _ = t⁻¹ * ∫⁻ y in czSet G t, G y := by
         rw [ENNReal.tsum_mul_left, czSet, lintegral_biUnion czMaximal_countable
           (fun _ _ => measurableSet_zcell _ _) czMaximal_pairwiseDisjoint]

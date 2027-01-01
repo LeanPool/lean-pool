@@ -114,20 +114,20 @@ theorem ansatz_sub_T_sub_Hm_abs_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 �
   set B := 4 * chiSup I κm m * (|spaceGrad (T t) x 0| + |spaceGrad (T t) x 1|) with hB
   have hfun := congrFun (ansatz_eq_finset_sum I hΦ hm1 κm T t) x
   have hsum : I.ansatz hΦ m κm T t x - T t x - I.Hm hΦ m κm T t x =
-      ∑ q ∈ U, I.xiMK m q.1 t * ansatzPairing I hΦ m κm T q.1 t x := by
+      ∑ q ∈ U, I.xiMK m q.val t * ansatzPairing I hΦ m κm T q.val t x := by
     rw [hfun]
     ring
-  have hone : ∑ q ∈ U, I.xiMK m q.1 t = 1 := Infra.Section3.xiMK_odd_partition_finset I hm1 t
+  have hone : ∑ q ∈ U, I.xiMK m q.val t = 1 := Infra.Section3.xiMK_odd_partition_finset I hm1 t
   rw [hsum]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  calc ∑ q ∈ U, |I.xiMK m q.1 t * ansatzPairing I hΦ m κm T q.1 t x|
-      ≤ ∑ q ∈ U, I.xiMK m q.1 t * B := by
+  calc ∑ q ∈ U, |I.xiMK m q.val t * ansatzPairing I hΦ m κm T q.val t x|
+      ≤ ∑ q ∈ U, I.xiMK m q.val t * B := by
         refine Finset.sum_le_sum fun q _ => ?_
-        rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m q.1 t)]
-        by_cases hq : I.xiMK m q.1 t = 0
+        rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m q.val t)]
+        by_cases hq : I.xiMK m q.val t = 0
         · simp [hq]
-        · exact mul_le_mul_of_nonneg_left (ansatzPairing_abs_le I hΦ hm hκ hTt q.1 hq x)
-            (xiMK_nonneg' I m q.1 t)
+        · exact mul_le_mul_of_nonneg_left (ansatzPairing_abs_le I hΦ hm hκ hTt q.val hq x)
+            (xiMK_nonneg' I m q.val t)
     _ = B := by rw [← Finset.sum_mul, hone, one_mul]
 
 end AVenhance.Infra.Section5.Integration

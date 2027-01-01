@@ -32,9 +32,11 @@ namespace AVenhance.Infra.Heat
 theorem FrozenEstimates.summable_sq_mFourierCoeff (f : TorusL2 2) :
     Summable fun k : Frequency => ‖UnitAddTorus.mFourierCoeff f k‖ ^ 2 := by
   have hpow : (2 : ENNReal).toReal = 2 := by norm_num
-  simpa only [hpow, Real.rpow_two, UnitAddTorus.mFourierBasis_repr] using
-    ((UnitAddTorus.mFourierBasis.repr f).2).summable
-      (by norm_num : 0 < (2 : ENNReal).toReal)
+  have hcoeff (k : Frequency) :
+      (UnitAddTorus.mFourierBasis.repr f).toFun k = UnitAddTorus.mFourierCoeff f k :=
+    UnitAddTorus.mFourierBasis_repr f k
+  simpa only [hpow, Real.rpow_two, hcoeff] using
+    (UnitAddTorus.mFourierBasis.repr f).memℓp'.summable (by norm_num : 0 < (2 : ENNReal).toReal)
 
 theorem FrozenEstimates.normSq_heatWeakGradientMultiplier (m : ℤ) (z : ℂ) :
     ‖(2 * Real.pi * Complex.I * (m : ℂ)) * z‖ ^ 2 =

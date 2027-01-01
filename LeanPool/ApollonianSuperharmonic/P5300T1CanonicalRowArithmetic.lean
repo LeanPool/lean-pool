@@ -35,14 +35,14 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
     let q := DiamondRecursiveQuadruple K
     let b : Bool := decide (s.val % 2 = 1)
     let j := if Even s.val then i - 1 else i + 1
-    let M := P5260T1PlacementLedger K.1 i b
-    let C : GaussianInt := ⟨0, 2 * (K.1 : Int)⟩
+    let M := P5260T1PlacementLedger K.val i b
+    let C : GaussianInt := ⟨0, 2 * (K.val : Int)⟩
     let c : Fin 3 → GaussianInt :=
-      ![⟨1, 4 * (K.1 : Int) + 1⟩,
-        ⟨-2 * (K.1 : Int) - 1, 2 * (K.1 : Int) - 1⟩,
-        ⟨2 * (K.1 : Int), 0⟩]
-    let P := fun t => P5124T1ParentModel K.1 t true
-    (1 < K.1 ∨ (i = 1 ∧ b = false) ∨ (i = 0 ∧ b = true)) ∧
+      ![⟨1, 4 * (K.val : Int) + 1⟩,
+        ⟨-2 * (K.val : Int) - 1, 2 * (K.val : Int) - 1⟩,
+        ⟨2 * (K.val : Int), 0⟩]
+    let P := fun t => P5124T1ParentModel K.val t true
+    (1 < K.val ∨ (i = 1 ∧ b = false) ∨ (i = 0 ∧ b = true)) ∧
     (⟨0, 1⟩ : GaussianInt) ^ s.val *
         (if Even s.val then BandVectors.1 (q 0) (q i.succ)
          else BandVectors.1 (q i.succ) (q 0)) =
@@ -56,14 +56,14 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
       M.1.2.cells = (TileTranslation (P j) tZ).cells ∧
       TileCentroid (TileTranslation (P i)
           (if s.val < 2 then tW else C - tW - c i)) -
-        TileCentroid (DiamondTile K.1) =
+        TileCentroid (DiamondTile K.val) =
           (1 / 2 : Real) • GaussianRealPoint
             ((⟨0, 1⟩ : GaussianInt) ^ s.val *
               (BandVectors.1 (q i.succ) (q 0) +
                 BandVectors.1 (q 0) (q i.succ))) ∧
       TileCentroid (TileTranslation (P j)
           (if s.val < 2 then tZ else C - tZ - c j)) -
-        TileCentroid (DiamondTile K.1) =
+        TileCentroid (DiamondTile K.val) =
           (1 / 2 : Real) • GaussianRealPoint
             ((⟨0, 1⟩ : GaussianInt) ^ s.val *
               (if Even s.val then
@@ -76,36 +76,36 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
   dsimp only
   let b : Bool := decide (s.val % 2 = 1)
   let j : Fin 3 := if Even s.val then i - 1 else i + 1
-  let M := P5260T1PlacementLedger K.1 i b
-  let C : GaussianInt := ⟨0, 2 * (K.1 : Int)⟩
+  let M := P5260T1PlacementLedger K.val i b
+  let C : GaussianInt := ⟨0, 2 * (K.val : Int)⟩
   let c : Fin 3 → GaussianInt :=
-    ![⟨1, 4 * (K.1 : Int) + 1⟩,
-      ⟨-2 * (K.1 : Int) - 1, 2 * (K.1 : Int) - 1⟩,
-      ⟨2 * (K.1 : Int), 0⟩]
-  let P := fun t => P5124T1ParentModel K.1 t true
+    ![⟨1, 4 * (K.val : Int) + 1⟩,
+      ⟨-2 * (K.val : Int) - 1, 2 * (K.val : Int) - 1⟩,
+      ⟨2 * (K.val : Int), 0⟩]
+  let P := fun t => P5124T1ParentModel K.val t true
   let tW : GaussianInt := if b then
-    ![⟨-(K.1 : Int) - 1, -(K.1 : Int)⟩,
-      ⟨(K.1 : Int) + 1, -(K.1 : Int)⟩, ⟨0, 2 * (K.1 : Int)⟩] i else 0
+    ![⟨-(K.val : Int) - 1, -(K.val : Int)⟩,
+      ⟨(K.val : Int) + 1, -(K.val : Int)⟩, ⟨0, 2 * (K.val : Int)⟩] i else 0
   let tZ : GaussianInt := if b then 0 else
-    ![⟨0, 2 * (K.1 : Int)⟩, ⟨-(K.1 : Int) - 1, -(K.1 : Int)⟩,
-      ⟨(K.1 : Int) + 1, -(K.1 : Int)⟩] i
-  have hk : 1 ≤ K.1 := K.2
+    ![⟨0, 2 * (K.val : Int)⟩, ⟨-(K.val : Int) - 1, -(K.val : Int)⟩,
+      ⟨(K.val : Int) + 1, -(K.val : Int)⟩] i
+  have hk : 1 ≤ K.val := K.property
   obtain ⟨_, hproper, hv0, hv1, hv2, _⟩ := DiamondCoordinateConfiguration K
   have flip := (VectorRecursionLaws _ hproper.1).2.2.2.2 hproper
   have hv (t : Fin 3) : BandVectors.1 ((DiamondRecursiveQuadruple K) t.succ)
       ((DiamondRecursiveQuadruple K) 0) =
-      ![⟨(K.1 : Int) + 1, (K.1 : Int)⟩,
-        ⟨-(K.1 : Int) - 1, (K.1 : Int)⟩,
-        ⟨0, -2 * (K.1 : Int)⟩] t := by
+      ![⟨(K.val : Int) + 1, (K.val : Int)⟩,
+        ⟨-(K.val : Int) - 1, (K.val : Int)⟩,
+        ⟨0, -2 * (K.val : Int)⟩] t := by
     fin_cases t
     · exact hv0
     · exact hv1
     · exact hv2
   have hv' (t : Fin 3) : BandVectors.1 ((DiamondRecursiveQuadruple K) 0)
       ((DiamondRecursiveQuadruple K) t.succ) =
-      ![⟨-(K.1 : Int), (K.1 : Int) + 1⟩,
-        ⟨-(K.1 : Int), -(K.1 : Int) - 1⟩,
-        ⟨2 * (K.1 : Int), 0⟩] t := by
+      ![⟨-(K.val : Int), (K.val : Int) + 1⟩,
+        ⟨-(K.val : Int), -(K.val : Int) - 1⟩,
+        ⟨2 * (K.val : Int), 0⟩] t := by
     rw [(flip t).1, hv]
     fin_cases t <;> ext <;> simp [Zsqrtd.re_mul, Zsqrtd.im_mul]
   have centroid (n : Nat) : TileCentroid (DiamondTile n) = (0, (n : Real)) := by
@@ -120,9 +120,9 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
   have ht (T : ProtoTile) (v : GaussianInt) :=
     (TileTranslationFormulas T v).2.2.2.2.1
   have hpc (t : Fin 3) : TileCentroid (P t) =
-      ![((1 / 2 : Real), 2 * (K.1 : Real) + 1 / 2),
-        (-(K.1 : Real) - 1 / 2, (K.1 : Real) - 1 / 2),
-        ((K.1 : Real), 0)] t := by
+      ![((1 / 2 : Real), 2 * (K.val : Real) + 1 / 2),
+        (-(K.val : Real) - 1 / 2, (K.val : Real) - 1 / 2),
+        ((K.val : Real), 0)] t := by
     fin_cases t <;>
       simp only [P5124T1ParentModel, ↓reduceIte, Nat.succ_eq_add_one, Nat.reduceAdd,
           Int.reduceNeg, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero,
@@ -150,9 +150,9 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
   have hn1 : (1 : Fin 3) + 1 = 2 := by decide
   have hn2 : (2 : Fin 3) + 1 = 0 := by decide
   refine ⟨?_, ?_, ?_, tW, tZ, ?_, ?_, ?_, ?_⟩
-  · by_cases h : 1 < K.1
+  · by_cases h : 1 < K.val
     · exact Or.inl h
-    · have heq : K.1 = 1 := by omega
+    · have heq : K.val = 1 := by omega
       fin_cases i <;> fin_cases s <;>
         simp_all [DiamondRecursiveQuadruple, Nat.even_iff,
           ]
@@ -190,7 +190,7 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
       ring_nf
   · change TileCentroid (TileTranslation (P i)
         (if s.val < 2 then tW else C - tW - c i)) -
-      TileCentroid (DiamondTile K.1) = _
+      TileCentroid (DiamondTile K.val) = _
     rw [ht, hpc, centroid]
     simp only [hv, hv']
     fin_cases i <;> fin_cases s <;>
@@ -199,7 +199,7 @@ theorem P5300T1CanonicalRowArithmetic (K : DiamondParameter)
       first | ring1 | (constructor <;> ring1)
   · change TileCentroid (TileTranslation (P j)
         (if s.val < 2 then tZ else C - tZ - c j)) -
-      TileCentroid (DiamondTile K.1) = _
+      TileCentroid (DiamondTile K.val) = _
     rw [ht, hpc, centroid]
     simp only [hv, hv']
     fin_cases i <;> fin_cases s <;>

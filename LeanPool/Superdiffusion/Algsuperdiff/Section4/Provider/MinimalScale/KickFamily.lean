@@ -163,7 +163,7 @@ rate of the §4.1 `𝒢₂` lane, because §4.2 Step 1 does not square. -/
 def annularKickE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   ∑' i : {i : ℤ // i ≤ j - 1},
-    ENNReal.ofReal (weightThird ((s : ℝ) / 2) (j - i.1).toNat * kickAnnMax M s j i.1 omega)
+    ENNReal.ofReal (weightThird ((s : ℝ) / 2) (j - i.val).toNat * kickAnnMax M s j i.val omega)
 
 /-- The real-valued inner-scale sum; at the sample points where the `ℝ≥0∞` sum is
 infinite this is `0`, which only strengthens every upper-tail statement about
@@ -182,8 +182,8 @@ theorem annularKickE_eq_wsumE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j : ℤ
         (fun p => weightThird ((s : ℝ) / 2) (p + 1)) omega := by
   rw [annularKickE, ← (innerScaleEquiv j).tsum_eq
       (fun i : {i : ℤ // i ≤ j - 1} =>
-        ENNReal.ofReal (weightThird ((s : ℝ) / 2) (j - i.1).toNat *
-          kickAnnMax M s j i.1 omega)), wsumE]
+        ENNReal.ofReal (weightThird ((s : ℝ) / 2) (j - i.val).toNat *
+          kickAnnMax M s j i.val omega)), wsumE]
   refine tsum_congr fun p => ?_
   have htn : (j - (j - 1 - (p : ℤ))).toNat = p + 1 := by omega
   change ENNReal.ofReal (weightThird ((s : ℝ) / 2) (j - (j - 1 - (p : ℤ))).toNat *

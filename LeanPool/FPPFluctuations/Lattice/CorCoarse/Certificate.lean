@@ -29,11 +29,11 @@ open CurvatureVariance
 noncomputable def corLowerTest (μ : PtNorm 1) (ω : Config 1)
     (A B : Set (Edge 1)) (k : ℤ) (p : Vertex 1) (r s : ℕ) (u : ℝ) : Prop :=
   (∀ x ∈ corBox k p r, ∀ y ∈ corBox k p r,
-    ((μ.1 (point (y - x)) - u : ℝ) : EReal) ≤
+    ((μ.val (point (y - x)) - u : ℝ) : EReal) ≤
       (corTimeIn B ω x y : EReal)) ∧
   ∀ x ∈ corBox k p r, ∀ y : Vertex 1, corRadius k (y - p) = s →
     (∀ z ∈ corBox k p r, ∀ w ∈ corBox k p r,
-      (μ.1 (point (w - z)) : EReal) ≤ (corTimeIn A ω x y : EReal))
+      (μ.val (point (w - z)) : EReal) ≤ (corTimeIn A ω x y : EReal))
 
 /-- Coarse regularity certificate using the strip edges inside the enlarged box. -/
 noncomputable def corCoarse (μ : PtNorm 1) (k N : ℤ) (ε C : ℝ) (K : ℕ)

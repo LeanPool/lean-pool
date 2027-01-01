@@ -164,11 +164,11 @@ lemma inessential_iff_fill : InessentialIn V V ↔ SphereExtensionProperty ↥V 
    have u : ContinuousOn k V := (IsEmbedding.subtypeVal.continuousOn_iff).mpr
      (continuousOn_id.congr fun x s => congr_arg Subtype.val (q ⟨x, s⟩))
    have t := h _ (j.pullback u (mapsTo_univ _ _))
-      (m.comp continuous_subtype_val.continuousOn (fun a _ => a.prop)) (congr_arg Subtype.val l)
+      (m.comp continuous_subtypeVal.continuousOn (fun a _ => a.prop)) (congr_arg Subtype.val l)
    exact Eq.trans (congr_arg J (funext fun x => (q (f x)).symm)) t
  intro h G _ J j f m l
  exact h.trivialForAllTransports (m.continuous.subtype_mk m.mapsInto) (Subtype.ext l) _
-   (j.pullback continuous_subtype_val.continuousOn (fun z _ => z.prop))
+   (j.pullback continuous_subtypeVal.continuousOn (fun z _ => z.prop))
 
 variable {G : Type} [Group G] {H : (timeParameter → M) → G}
 omit [CompactSpace M] in

@@ -66,12 +66,12 @@ noncomputable def complexifySubmoduleLinearEquiv (Z : Submodule ℝ E) :
   toFun w :=
     ⟨mk ((re w).val) ((im w).val), by
       rw [mem_complexifySubmodule]
-      exact ⟨(re w).2, (im w).2⟩⟩
+      exact ⟨(re w).property, (im w).property⟩⟩
   invFun z :=
     mk ⟨re (z : RealComplexification E),
-        ((mem_complexifySubmodule).1 z.2).1⟩
+        ((mem_complexifySubmodule).1 z.property).1⟩
       ⟨im (z : RealComplexification E),
-        ((mem_complexifySubmodule).1 z.2).2⟩
+        ((mem_complexifySubmodule).1 z.property).2⟩
   map_add' w w' := by
     apply Subtype.ext
     apply TauCeti.RealComplexification.ext <;> simp

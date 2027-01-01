@@ -127,12 +127,12 @@ theorem exists_measurable_mppFiltration_eq_tsum_indicator
       ∀ ω ∈ mppIncreasing seqTime, g ω = ∑' n, (mppStratum seqTime n t).indicator
         (fun ω => f n (mppHist seqTime seqMark n ω)) ω := by
   set S := mppIncreasing (seqTime (E := E)) with hS
-  have hval : Measurable (Subtype.val : S → (ℕ → ℝ≥0∞ × E)) := measurable_subtype_coe
+  have hval : Measurable (Subtype.val : S → (ℕ → ℝ≥0∞ × E)) := measurable_subtypeVal
   have h := measurable_tsum_indicator_mppStratum
     (T := fun n => seqTime n ∘ (Subtype.val : S → (ℕ → ℝ≥0∞ × E)))
     (Z := fun n => seqMark n ∘ (Subtype.val : S → (ℕ → ℝ≥0∞ × E)))
     (fun n => (measurable_seqTime n).comp hval) (fun n => (measurable_seqMark n).comp hval)
-    (fun ω n => ω.2 n) hf t
+    (fun ω n => ω.property n) hf t
   rw [mppFiltration_comp measurable_seqTime measurable_seqMark hval] at h
   obtain ⟨g, hg, hgeq⟩ := Measurable.exists_eq_measurable_comp
     (mY := mppFiltration (measurable_seqTime (E := E)) measurable_seqMark t) h
@@ -186,7 +186,7 @@ theorem exists_martingale_mppGirsanovDensityAt [∀ n, IsMarkovKernel (G n)]
     rw [integral_toReal (hLm' t).aemeasurable.restrict
       (ae_restrict_of_ae (ae_lt_top (hLm' t) (hfin t)))]
     exact congrArg ENNReal.toReal (lintegral_congr_ae (ae_restrict_of_ae (hae t)))
-  refine ⟨L, hae, fun t => (hLm t).ennreal_toReal.stronglyMeasurable, fun i j hij => ?_⟩
+  refine ⟨L, hae, fun t => (hLm t).ennreal_toReal.stronglyMeasurable, fun {i j} hij => ?_⟩
   refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le i) (hI j)
     (fun s _ _ => (hI i).integrableOn) (fun s hs _ => ?_)
     (hLm i).ennreal_toReal.stronglyMeasurable.aestronglyMeasurable).symm

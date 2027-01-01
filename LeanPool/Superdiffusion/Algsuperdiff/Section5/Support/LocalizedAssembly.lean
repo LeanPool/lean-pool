@@ -117,7 +117,7 @@ theorem measurable_localizedRegularity (M : ABKModel d) (n : ℤ) (y : Vec d) :
   have := htc.to_subtype
   have hGn : ∀ G : ↥t, HolderSeminormBoundOn (cubeSetAt y n) (1 / 2)
       (Real.rpow 3 (-(n : ℝ) / 2)) (extendVec y n (G : C(closedCubeAt y n, Vec d))) :=
-    fun G => htmem _ G.2
+    fun G => htmem _ G.property
   have hGL2 : ∀ G : ↥t,
       MemVectorL2 (cubeSetAt y n) (extendVec y n (G : C(closedCubeAt y n, Vec d))) :=
     fun G => memVectorL2_of_holderSeminormBoundOn_cubeSetAt hKn.le (by norm_num) (hGn G)
@@ -201,7 +201,7 @@ theorem measurable_localizedRegularity (M : ABKModel d) (n : ℤ) (y : Vec d) :
         _ = _ := ENNReal.mul_iSup _ _
     · refine iSup_le fun G => ?_
       refine le_iSup_of_le (extendVec y n (G : C(closedCubeAt y n, Vec d)))
-        (le_iSup_of_le (htmem _ G.2) (le_iSup_of_le (solutionAt M n n y omega (hGn G))
+        (le_iSup_of_le (htmem _ G.property) (le_iSup_of_le (solutionAt M n n y omega (hGn G))
           (le_iSup_of_le (isDirichletSolutionAt_solutionAt M n n y omega (hGn G)) ?_)))
       exact (iInf_isCubeRepresentative_eq_ballAverageHolderOn hDd _ hcX).ge
   rw [hEq]
@@ -220,7 +220,7 @@ theorem measurable_localizedError (M : ABKModel d) (n : ℤ) (y : Vec d) :
   have := htc.to_subtype
   have hGn : ∀ G : ↥t, HolderSeminormBoundOn (cubeSetAt y n) (1 / 2)
       (Real.rpow 3 (-(n : ℝ) / 2)) (extendVec y n (G : C(closedCubeAt y n, Vec d))) :=
-    fun G => htmem _ G.2
+    fun G => htmem _ G.property
   have hGL2 : ∀ G : ↥t,
       MemVectorL2 (cubeSetAt y n) (extendVec y n (G : C(closedCubeAt y n, Vec d))) :=
     fun G => memVectorL2_of_holderSeminormBoundOn_cubeSetAt hKn.le (by norm_num) (hGn G)
@@ -309,7 +309,7 @@ theorem measurable_localizedError (M : ABKModel d) (n : ℤ) (y : Vec d) :
     · refine iSup_le fun G => ?_
       rw [← eLpNorm_top_sub_eq_ballAverageSupNormOn hDd
         (solutionAt M n n y omega (hGn G)) (Vsol G)]
-      exact le_localizedError M n y omega (htmem _ G.2)
+      exact le_localizedError M n y omega (htmem _ G.property)
         (isDirichletSolutionAt_solutionAt M n n y omega (hGn G)) (hVsol G)
   rw [hEq]
   exact Measurable.iSup fun G =>

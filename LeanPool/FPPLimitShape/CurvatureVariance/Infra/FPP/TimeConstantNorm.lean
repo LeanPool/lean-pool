@@ -62,23 +62,23 @@ theorem exists_seminorm_le (μ : Seminorm ℝ (Pt m)) :
 
 /-- Every norm on `ℝ^d` is equivalent to the Euclidean norm. -/
 theorem PtNorm.exists_bounds (μ : PtNorm m) :
-    ∃ lo hi : ℝ, 0 < lo ∧ 0 < hi ∧ ∀ x : Pt m, lo * ‖x‖ ≤ μ.1 x ∧ μ.1 x ≤ hi * ‖x‖ := by
-  obtain ⟨hi, hhi, hle⟩ := exists_seminorm_le μ.1
-  have hcont : Continuous μ.1 := by
+    ∃ lo hi : ℝ, 0 < lo ∧ 0 < hi ∧ ∀ x : Pt m, lo * ‖x‖ ≤ μ.val x ∧ μ.val x ≤ hi * ‖x‖ := by
+  obtain ⟨hi, hhi, hle⟩ := exists_seminorm_le μ.val
+  have hcont : Continuous μ.val := by
     refine (LipschitzWith.of_dist_le_mul (K := ⟨hi, hhi.le⟩) fun x y => ?_).continuous
     rw [Real.dist_eq, dist_eq_norm]
-    calc |μ.1 x - μ.1 y| ≤ μ.1 (x - y) := abs_sub_map_le_sub μ.1 x y
+    calc |μ.val x - μ.val y| ≤ μ.val (x - y) := abs_sub_map_le_sub μ.val x y
       _ ≤ hi * ‖x - y‖ := hle _
   have hmem : point ((1, 0) : Vertex m) ∈ Metric.sphere (0 : Pt m) 1 := by
     rw [mem_sphere_zero_iff_norm]; exact norm_point_longitudinal
   obtain ⟨x₀, hx₀, hmin⟩ :=
     (isCompact_sphere (0 : Pt m) 1).exists_isMinOn ⟨_, hmem⟩ hcont.continuousOn
   have hn0 : ‖x₀‖ = 1 := by simpa using hx₀
-  have hpos : 0 < μ.1 x₀ := by
+  have hpos : 0 < μ.val x₀ := by
     refine lt_of_le_of_ne (apply_nonneg _ _) fun h => ?_
-    have := μ.2 x₀ h.symm
+    have := μ.property x₀ h.symm
     rw [this, norm_zero] at hn0; exact zero_ne_one hn0
-  refine ⟨μ.1 x₀, hi, hpos, hhi, fun x => ⟨?_, hle x⟩⟩
+  refine ⟨μ.val x₀, hi, hpos, hhi, fun x => ⟨?_, hle x⟩⟩
   by_cases hx : x = 0
   · simp [hx]
   · have hnx : 0 < ‖x‖ := norm_pos_iff.mpr hx
@@ -118,34 +118,34 @@ theorem exists_point_near (y : Pt m) : ∃ z : Vertex m, ‖point z - y‖ ≤ (
 
 /-- Two norms on `ℝ^d` that agree at the lattice points are equal. -/
 theorem ptNorm_ext_of_point {μ μ' : PtNorm m}
-    (h : ∀ z : Vertex m, μ.1 (point z) = μ'.1 (point z)) : μ = μ' := by
+    (h : ∀ z : Vertex m, μ.val (point z) = μ'.val (point z)) : μ = μ' := by
   obtain ⟨_, hi, _, hhi, hb⟩ := PtNorm.exists_bounds μ
   obtain ⟨_, hi', _, hhi', hb'⟩ := PtNorm.exists_bounds μ'
   refine Subtype.ext (Seminorm.ext fun x => ?_)
   set K : ℝ := (hi + hi') * ((m : ℝ) + 1) with hK
-  have hN : ∀ N : ℕ, (N : ℝ) * |μ.1 x - μ'.1 x| ≤ K := fun N => by
+  have hN : ∀ N : ℕ, (N : ℝ) * |μ.val x - μ'.val x| ≤ K := fun N => by
     obtain ⟨z, hz⟩ := exists_point_near ((N : ℝ) • x)
-    have e1 : |μ.1 ((N : ℝ) • x) - μ.1 (point z)| ≤ hi * ((m : ℝ) + 1) := by
-      refine (abs_sub_map_le_sub μ.1 _ _).trans ?_
-      calc μ.1 ((N : ℝ) • x - point z) ≤ hi * ‖(N : ℝ) • x - point z‖ := hb _ |>.2
+    have e1 : |μ.val ((N : ℝ) • x) - μ.val (point z)| ≤ hi * ((m : ℝ) + 1) := by
+      refine (abs_sub_map_le_sub μ.val _ _).trans ?_
+      calc μ.val ((N : ℝ) • x - point z) ≤ hi * ‖(N : ℝ) • x - point z‖ := hb _ |>.2
         _ ≤ hi * ((m : ℝ) + 1) := by rw [norm_sub_rev]; exact mul_le_mul_of_nonneg_left hz hhi.le
-    have e2 : |μ'.1 ((N : ℝ) • x) - μ'.1 (point z)| ≤ hi' * ((m : ℝ) + 1) := by
-      refine (abs_sub_map_le_sub μ'.1 _ _).trans ?_
-      calc μ'.1 ((N : ℝ) • x - point z) ≤ hi' * ‖(N : ℝ) • x - point z‖ := hb' _ |>.2
+    have e2 : |μ'.val ((N : ℝ) • x) - μ'.val (point z)| ≤ hi' * ((m : ℝ) + 1) := by
+      refine (abs_sub_map_le_sub μ'.val _ _).trans ?_
+      calc μ'.val ((N : ℝ) • x - point z) ≤ hi' * ‖(N : ℝ) • x - point z‖ := hb' _ |>.2
         _ ≤ hi' * ((m : ℝ) + 1) := by rw [norm_sub_rev]; exact mul_le_mul_of_nonneg_left hz hhi'.le
-    have e3 : (N : ℝ) * |μ.1 x - μ'.1 x| = |μ.1 ((N : ℝ) • x) - μ'.1 ((N : ℝ) • x)| := by
+    have e3 : (N : ℝ) * |μ.val x - μ'.val x| = |μ.val ((N : ℝ) • x) - μ'.val ((N : ℝ) • x)| := by
       rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_natCast, ← mul_sub, abs_mul,
         Nat.abs_cast]
     rw [e3]
-    have e4 : μ.1 ((N : ℝ) • x) - μ'.1 ((N : ℝ) • x) =
-        (μ.1 ((N : ℝ) • x) - μ.1 (point z)) - (μ'.1 ((N : ℝ) • x) - μ'.1 (point z)) := by
+    have e4 : μ.val ((N : ℝ) • x) - μ'.val ((N : ℝ) • x) =
+        (μ.val ((N : ℝ) • x) - μ.val (point z)) - (μ'.val ((N : ℝ) • x) - μ'.val (point z)) := by
       rw [h z]; ring
     rw [e4, hK]
     refine (abs_sub _ _).trans ?_
     linarith only [e1, e2]
   by_contra hne
-  have hd : 0 < |μ.1 x - μ'.1 x| := abs_pos.mpr (sub_ne_zero.mpr hne)
-  obtain ⟨N, hNK⟩ := exists_nat_gt (K / |μ.1 x - μ'.1 x|)
+  have hd : 0 < |μ.val x - μ'.val x| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨N, hNK⟩ := exists_nat_gt (K / |μ.val x - μ'.val x|)
   have := (div_lt_iff₀ hd).mp hNK
   linarith only [this, hN N]
 
@@ -367,7 +367,7 @@ theorem exists_ptNorm_extend {g : Vertex m → ℝ} {a A : ℝ} (ha : 0 < a)
     (hsmul : ∀ (n : ℕ) (z : Vertex m), g (n • z) = n * g z)
     (hadd : ∀ z w, g (z + w) ≤ g z + g w) (hneg : ∀ z, g (-z) = g z)
     (hlo : ∀ z, a * ‖point z‖ ≤ g z) (hhi : ∀ z, g z ≤ A * ‖point z‖) :
-    ∃ μ : PtNorm m, ∀ z : Vertex m, μ.1 (point z) = g z := by
+    ∃ μ : PtNorm m, ∀ z : Vertex m, μ.val (point z) = g z := by
   have ha' := ha.le
   refine ⟨⟨Seminorm.of (hullFun g) (hullFun_add_le ha' hneg hlo) (hullFun_smul ha' hneg hlo),
     fun x hx => ?_⟩, fun z => ?_⟩

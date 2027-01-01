@@ -41,16 +41,16 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 /-- The pair of paths `(p, q)` on `[0, L]`, as an element of `Π_L` with `k = 2`. -/
 def pairOn (L : ℝ≥0) (p q : ℝ≥0 → Fin d → ℤ) : PathsOn d 2 L :=
-  fun s => ![p s.1, q s.1]
+  fun s => ![p s.val, q s.val]
 
 /-- The pair of coordinate paths of a record, on `[0, L]`. -/
 def recPairOn (L : ℝ≥0) (junk : CycEntry Unit d) (ρ : CycRec Unit d) : PathsOn d 2 L :=
-  fun s i => (ρ.coord junk i.val).path.fn s.1
+  fun s i => (ρ.coord junk i.val).path.fn s.val
 
 theorem measurable_recPairOn (L : ℝ≥0) (junk : CycEntry Unit d) :
     Measurable (recPairOn L junk) :=
   measurable_pi_iff.2 fun s => measurable_pi_iff.2 fun i =>
-    (CPath.measurable_eval s.1).comp (measurable_entry_path.comp
+    (CPath.measurable_eval s.val).comp (measurable_entry_path.comp
       (CycRec.measurable_coord junk i.val))
 
 /-- The pair of driving paths as a path with values in `ℤ^d × ℤ^d`. -/
@@ -68,11 +68,11 @@ theorem pairOn_measurable {L : ℝ≥0} {Ω : Type*} [MeasurableSpace Ω] {p q :
     Measurable fun ω => pairOn L (p ω) (q ω) := by
   refine measurable_pi_iff.2 fun s => measurable_pi_iff.2 fun i => ?_
   fin_cases i
-  · exact hp s.1
-  · exact hq s.1
+  · exact hp s.val
+  · exact hq s.val
 
 theorem srwPath_fn_zero {J : Type} [MeasurableSpace J]
-    (Ñ : Measure ((Dir d × J) × ℝ)) (j : J) : (srwPath Ñ j).1.fn 0 = 0 :=
+    (Ñ : Measure ((Dir d × J) × ℝ)) (j : J) : (srwPath Ñ j).val.fn 0 = 0 :=
   (walkPath_isDriving _).zero
 
 theorem measurable_trajProc_slice (a : Fin d → ℤ) (r : ℝ) (s : ℝ≥0) :
@@ -102,8 +102,8 @@ theorem one_lap_b {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {Pe
   let A : Measure (Unit × RingSpace d β) → PathsOn d 2 L := fun N =>
     pairOn L (trajProc (cycSlice () N) a r) (trajProc (cycSlice () N) b r)
   let B : Measure ((Dir d × Fin 2) × ℝ) → PathsOn d 2 L := fun Ñ =>
-    pairOn L (fun s => a + (srwPath Ñ 0).1.fn s)
-      (solQ a b (pairCPath (srwPath Ñ 0).1 (srwPath Ñ 1).1))
+    pairOn L (fun s => a + (srwPath Ñ 0).val.fn s)
+      (solQ a b (pairCPath (srwPath Ñ 0).val (srwPath Ñ 1).val))
   have hA : Measurable A := pairOn_measurable (measurable_trajProc_slice a r)
     (measurable_trajProc_slice b r)
   have hB : Measurable B := by
@@ -117,25 +117,25 @@ theorem one_lap_b {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {Pe
     intro N hN
     funext s i
     fin_cases i
-    · change ((P.envFinal N).coord P.junk 0).path.fn s.1 = trajProc (cycSlice () N) a r s.1
-      rw [envFinal_coord_zero a b r r L hN P.junk s.1, min_eq_left s.2.2]
-      exact cycWalk_eq_trajProc (hN ()) a r s.1
-    · change ((P.envFinal N).coord P.junk 1).path.fn s.1 = trajProc (cycSlice () N) b r s.1
-      rw [envFinal_coord_one a b r r L hN P.junk s.1, min_eq_left s.2.2]
-      exact cycWalk_eq_trajProc (hN ()) b r s.1
+    · change ((P.envFinal N).coord P.junk 0).path.fn s.val = trajProc (cycSlice () N) a r s.val
+      rw [envFinal_coord_zero a b r r L hN P.junk s.val, min_eq_left s.property.2]
+      exact cycWalk_eq_trajProc (hN ()) a r s.val
+    · change ((P.envFinal N).coord P.junk 1).path.fn s.val = trajProc (cycSlice () N) b r s.val
+      rw [envFinal_coord_one a b r r L hN P.junk s.val, min_eq_left s.property.2]
+      exact cycWalk_eq_trajProc (hN ()) b r s.val
   have hBd : ∀ᵐ Ñ' ∂(Pd.map Ñ), recPairOn L P.junk
       (P.drivenFinal pairJx (fun j => srwPath Ñ' j)) = B Ñ' := by
     refine Filter.Eventually.of_forall fun Ñ' => ?_
     funext s i
     fin_cases i
-    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 0).path.fn s.1 =
-        a + (srwPath Ñ' 0).1.fn s.1
-      rw [hP, drivenFinal_coord_zero a b r r L _ (srwPath_fn_zero Ñ' 0) hL P.junk s.1,
-        min_eq_left s.2.2]
-    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 1).path.fn s.1 =
-        solQ a b (pairCPath (srwPath Ñ' 0).1 (srwPath Ñ' 1).1) s.1
+    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 0).path.fn s.val =
+        a + (srwPath Ñ' 0).val.fn s.val
+      rw [hP, drivenFinal_coord_zero a b r r L _ (srwPath_fn_zero Ñ' 0) hL P.junk s.val,
+        min_eq_left s.property.2]
+    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 1).path.fn s.val =
+        solQ a b (pairCPath (srwPath Ñ' 0).val (srwPath Ñ' 1).val) s.val
       rw [hP, drivenFinal_coord_one a b r L _ (srwPath_fn_zero Ñ' 0) (srwPath_fn_zero Ñ' 1) hL
-        P.junk s.1, min_eq_left s.2.2]
+        P.junk s.val, min_eq_left s.property.2]
       exact congrFun (twoParticle_eq_solQ_pairPath a b _ _) _
   have hgood : ∀ᵐ ω ∂Pe, CycGood ((ν ω).map (Prod.mk ())) :=
     (ae_good hν).mono fun ω hω => cycGood_map_unit hω
@@ -171,7 +171,7 @@ theorem one_lap_c {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {Pe
       Pd.map (fun ω => pairOn L (fun s => a + drvX Ñ 0 ω s) (fun s => b + drvX Ñ 1 ω s)) := by
   classical
   have hL : (L : ℝ) < β := by
-    have := L.2
+    have := L.val_nonneg
     linarith
   set P := pairPlan d β a b ra rb L with hP
   have hK : 0 < P.K := by
@@ -180,7 +180,7 @@ theorem one_lap_c {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {Pe
   let A : Measure (Unit × RingSpace d β) → PathsOn d 2 L := fun N =>
     pairOn L (trajProc (cycSlice () N) a ra) (trajProc (cycSlice () N) b rb)
   let B : Measure ((Dir d × Fin 2) × ℝ) → PathsOn d 2 L := fun Ñ =>
-    pairOn L (fun s => a + (srwPath Ñ 0).1.fn s) (fun s => b + (srwPath Ñ 1).1.fn s)
+    pairOn L (fun s => a + (srwPath Ñ 0).val.fn s) (fun s => b + (srwPath Ñ 1).val.fn s)
   have hA : Measurable A := pairOn_measurable (measurable_trajProc_slice a ra)
     (measurable_trajProc_slice b rb)
   have hB : Measurable B := by
@@ -194,25 +194,25 @@ theorem one_lap_c {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {Pe
     intro N hN
     funext s i
     fin_cases i
-    · change ((P.envFinal N).coord P.junk 0).path.fn s.1 = trajProc (cycSlice () N) a ra s.1
-      rw [envFinal_coord_zero a b ra rb L hN P.junk s.1, min_eq_left s.2.2]
-      exact cycWalk_eq_trajProc (hN ()) a ra s.1
-    · change ((P.envFinal N).coord P.junk 1).path.fn s.1 = trajProc (cycSlice () N) b rb s.1
-      rw [envFinal_coord_one a b ra rb L hN P.junk s.1, min_eq_left s.2.2]
-      exact cycWalk_eq_trajProc (hN ()) b rb s.1
+    · change ((P.envFinal N).coord P.junk 0).path.fn s.val = trajProc (cycSlice () N) a ra s.val
+      rw [envFinal_coord_zero a b ra rb L hN P.junk s.val, min_eq_left s.property.2]
+      exact cycWalk_eq_trajProc (hN ()) a ra s.val
+    · change ((P.envFinal N).coord P.junk 1).path.fn s.val = trajProc (cycSlice () N) b rb s.val
+      rw [envFinal_coord_one a b ra rb L hN P.junk s.val, min_eq_left s.property.2]
+      exact cycWalk_eq_trajProc (hN ()) b rb s.val
   have hBd : ∀ᵐ Ñ' ∂(Pd.map Ñ), recPairOn L P.junk
       (P.drivenFinal pairJx (fun j => srwPath Ñ' j)) = B Ñ' := by
     refine Filter.Eventually.of_forall fun Ñ' => ?_
     funext s i
     fin_cases i
-    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 0).path.fn s.1 =
-        a + (srwPath Ñ' 0).1.fn s.1
-      rw [hP, drivenFinal_coord_zero a b ra rb L _ (srwPath_fn_zero Ñ' 0) hL P.junk s.1,
-        min_eq_left s.2.2]
-    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 1).path.fn s.1 =
-        b + (srwPath Ñ' 1).1.fn s.1
+    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 0).path.fn s.val =
+        a + (srwPath Ñ' 0).val.fn s.val
+      rw [hP, drivenFinal_coord_zero a b ra rb L _ (srwPath_fn_zero Ñ' 0) hL P.junk s.val,
+        min_eq_left s.property.2]
+    · change ((P.drivenFinal pairJx (fun j => srwPath Ñ' j)).coord P.junk 1).path.fn s.val =
+        b + (srwPath Ñ' 1).val.fn s.val
       rw [hP, drivenFinal_coord_one_far a b ra rb L _ (srwPath_fn_zero Ñ' 0)
-        (srwPath_fn_zero Ñ' 1) hL h1 h2 P.junk s.1, min_eq_left s.2.2]
+        (srwPath_fn_zero Ñ' 1) hL h1 h2 P.junk s.val, min_eq_left s.property.2]
   have hgood : ∀ᵐ ω ∂Pe, CycGood ((ν ω).map (Prod.mk ())) :=
     (ae_good hν).mono fun ω hω => cycGood_map_unit hω
   have key := law_transfer (jx := pairJx) (0 : Fin 2) P pairJx_measurable hK

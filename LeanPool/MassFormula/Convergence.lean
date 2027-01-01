@@ -43,8 +43,8 @@ variable (K : Type*) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGr
 /-- The series with general term `1 / (q K : ℝ) ^ c L.1` is convergent, derived from Theorem 1
 ([Serre 1978, Remark 1°, p.1031][Serre1978]). -/
 theorem summable_one_div_q_pow_c (n : ℕ) (hn : 0 < n) :
-    Summable fun L : sigma K n => 1 / (q K : ℝ) ^ c L.1 := by
-  have h : ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.1 ≠ ⊤ := by
+    Summable fun L : sigma K n => 1 / (q K : ℝ) ^ c L.val := by
+  have h : ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.val ≠ ⊤ := by
     rw [tsum_one_div_q_pow_c K n hn]
     exact ENNReal.natCast_ne_top n
   refine (ENNReal.summable_toReal h).congr fun L => ?_

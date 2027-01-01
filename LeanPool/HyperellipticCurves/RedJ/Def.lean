@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Curve.BaseChange
 public import LeanPool.HyperellipticCurves.RedJ.RedIdealPrincipal
@@ -107,10 +108,10 @@ theorem isPrincipal_redIdealBar_span (hf : f.Monic) (hdeg : 0 < f.natDegree)
       rw [hre, him, ← map_algebraMap_integralClosure_eq f L] at h0
       obtain ⟨b, hb⟩ := hsq x (isIntegral_trans x hx) h0
       exact ⟨b, by rwa [← map_algebraMap_integralClosure_eq f L]⟩
-  obtain ⟨a, ha⟩ := hprin.principal
-  refine ⟨fromClosureResidue f L a, ?_⟩
-  rw [redIdealBar, Ideal.map_span, Set.image_singleton, ← hw'def, ha,
-    Ideal.submodule_span_eq, Ideal.map_span, Set.image_singleton]
+  have spanMap : (Ideal.span {w}).map (toClosureIndex f L) = Ideal.span {w'} := by
+    rw [Ideal.map_span, Set.image_singleton, hw'def]
+  rw [redIdealBar, spanMap]
+  exact hprin.map_ringHom (fromClosureResidue f L)
 
 open nonZeroDivisors in
 /-- The graph of the reduction map on the Jacobian: `r` is a reduction of `c` if some
@@ -120,9 +121,9 @@ def IsRedJPair (c : HypJac K (f.map (algebraMap O K)))
     (r : HypJac (ResidueField O) (f.map (residue O))) : Prop :=
   ∃ (L : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K L)
     (I : (Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L))))⁰),
-      SplitSupported I.1 ∧
+      SplitSupported I.val ∧
       HypJac.map (f.map (algebraMap O K)) c = ClassGroup.mk0 I ∧
-      r = ClassGroup.mk0 ⟨redIdealBar f L I.1,
+      r = ClassGroup.mk0 ⟨redIdealBar f L I.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L _)⟩
 
 open nonZeroDivisors in
@@ -133,7 +134,7 @@ theorem exists_isRedJPair (c : HypJac K (f.map (algebraMap O K))) :
   classical
   obtain ⟨I₀, hI₀⟩ := ClassGroup.mk0_surjective c
   obtain ⟨u, v, hu, hdvd, hmum⟩ := exists_mk0_eq_mk0_mumfordIdeal
-    (f.map (algebraMap O K)) I₀.1 I₀.2
+    (f.map (algebraMap O K)) I₀.val I₀.property
   obtain ⟨L, hL, hsplit⟩ := exists_intermediateField_splits_base u
   have hu' := (Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr hu
   have hdvd' : u.map (algebraMap K L) ∣ (v.map (algebraMap K L)) ^ 2

@@ -20,7 +20,7 @@ open scoped SchwartzMap InnerProductSpace
 theorem jointUnitCutoffTest_eq_ite (c : Fin 2 → EuclideanSpace ℝ (Fin 3))
     (hc : 5 ≤ dist (c 0) (c 1)) (a i : Fin 2) (x : EuclideanSpace ℝ (Fin 3))
     (hx : x ∈ closedBall (c a) 1) :
-    (jointUnitCutoffTest (c i)).1 x = if i = a then 1 else 0 := by
+    (jointUnitCutoffTest (c i)).val x = if i = a then 1 else 0 := by
   by_cases hia : i = a
   · subst i
     rw [ite_eq_left rfl]
@@ -51,16 +51,16 @@ theorem jointKernel_four_integrals_on_component
     (hK : ∀ x, x.fst ∈ closedBall p 1 → x.snd ∈ closedBall q 1 →
       (∑ i : Fin 2, ∑ j : Fin 2, K i j x) = H x)
     (f g : SpatialTestFunction)
-    (hf : Function.support f.1 ⊆ closedBall p 1) (hg : Function.support g.1 ⊆ closedBall q 1) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * H x) =
+    (hf : Function.support f.val ⊆ closedBall p 1) (hg : Function.support g.val ⊆ closedBall q 1) :
+    (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * H x) =
       ∑ i : Fin 2, ∑ j : Fin 2,
-        ∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * K i j x := by
+        ∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * K i j x := by
   have he (x : JointKernelSpace) :
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * H x =
-        ∑ i : Fin 2, ∑ j : Fin 2, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * K i j x := by
-    by_cases hx : f.1 x.fst = 0
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * H x =
+        ∑ i : Fin 2, ∑ j : Fin 2, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * K i j x := by
+    by_cases hx : f.val x.fst = 0
     · simp only [hx, Complex.ofReal_zero, zero_mul, Finset.sum_const_zero]
-    by_cases hy : g.1 x.snd = 0
+    by_cases hy : g.val x.snd = 0
     · simp only [hy, Complex.ofReal_zero, mul_zero, zero_mul, Finset.sum_const_zero]
     rw [← hK x (hf hx) (hg hy)]
     simp only [Finset.mul_sum]
@@ -77,12 +77,12 @@ theorem jointFourFieldKernelOperator_pairing_component {μ : ℝ} (hμ : 0 < μ)
     (hK : ∀ x, x.fst ∈ closedBall p 1 → x.snd ∈ closedBall q 1 →
       (∑ i : Fin 2, ∑ j : Fin 2, K i j x) = H x)
     (u v : SourceTestSpace hμ U)
-    (hu : Function.support u.1.1.1 ⊆ closedBall p 1)
-    (hv : Function.support v.1.1.1 ⊆ closedBall q 1) :
+    (hu : Function.support u.val.1.val ⊆ closedBall p 1)
+    (hv : Function.support v.val.1.val ⊆ closedBall q 1) :
     inner ℝ (u : SourceHilbert hμ U)
       (jointFourFieldKernelOperator hμ U K (v : SourceHilbert hμ U)) =
-        (∫ x : JointKernelSpace, (u.1.1.1 x.fst : ℂ) * (v.1.1.1 x.snd : ℂ) * H x).re := by
-  rw [jointKernel_four_integrals_on_component p q K H hK u.1.1 v.1.1 hu hv]
+        (∫ x : JointKernelSpace, (u.val.1.val x.fst : ℂ) * (v.val.1.val x.snd : ℂ) * H x).re := by
+  rw [jointKernel_four_integrals_on_component p q K H hK u.val.1 v.val.1 hu hv]
   simp only [jointFourFieldKernelOperator, sum_apply, inner_sum,
     jointFieldKernelOperator_pairing, Complex.re_sum]
 
@@ -92,13 +92,13 @@ theorem jointFourMomentumKernelOperator_pairing_component {μ : ℝ} (hμ : 0 < 
     (hK : ∀ x, x.fst ∈ closedBall p 1 → x.snd ∈ closedBall q 1 →
       (∑ i : Fin 2, ∑ j : Fin 2, K i j x) = H x)
     (u v : SourceTestSpace hμ (ball c₀ 1 ∪ ball c₁ 1))
-    (hu : Function.support u.1.2.1 ⊆ closedBall p 1)
-    (hv : Function.support v.1.2.1 ⊆ closedBall q 1) :
+    (hu : Function.support u.val.2.val ⊆ closedBall p 1)
+    (hv : Function.support v.val.2.val ⊆ closedBall q 1) :
     inner ℝ (u : SourceHilbert hμ (ball c₀ 1 ∪ ball c₁ 1))
       (jointFourMomentumKernelOperator hμ c₀ c₁ K
         (v : SourceHilbert hμ (ball c₀ 1 ∪ ball c₁ 1))) =
-        (∫ x : JointKernelSpace, (u.1.2.1 x.fst : ℂ) * (v.1.2.1 x.snd : ℂ) * H x).re := by
-  rw [jointKernel_four_integrals_on_component p q K H hK u.1.2 v.1.2 hu hv]
+        (∫ x : JointKernelSpace, (u.val.2.val x.fst : ℂ) * (v.val.2.val x.snd : ℂ) * H x).re := by
+  rw [jointKernel_four_integrals_on_component p q K H hK u.val.2 v.val.2 hu hv]
   simp only [jointFourMomentumKernelOperator, sum_apply, inner_sum,
     jointMomentumKernelOperator_pairing, Complex.re_sum]
 

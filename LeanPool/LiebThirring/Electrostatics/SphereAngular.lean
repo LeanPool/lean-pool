@@ -41,7 +41,7 @@ theorem unitSphereMeasure_inner_uniform (e : Position) (he : ‖e‖ = 1) :
   let Q : Position ≃ₗᵢ[ℝ] Position := (Submodule.span ℝ {v - e})ᗮ.reflection
   have hQ : Q v = e := Submodule.reflection_sub (hv.trans he.symm)
   have hm : Measurable (fun ω : sphere (0 : Position) 1 => inner ℝ (ω : Position) e) :=
-    (continuous_subtype_val.inner continuous_const).measurable
+    (continuous_subtypeVal.inner continuous_const).measurable
   have hc : (fun ω : sphere (0 : Position) 1 => inner ℝ (ω : Position) e) ∘ unitSphereRotation Q =
       (fun ω : sphere (0 : Position) 1 => (ω : Position) 2) := by
     funext ω

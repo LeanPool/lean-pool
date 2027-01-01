@@ -80,7 +80,7 @@ theorem coulombPotential_shell_angular (a : Position) {r : ℝ} (hr : 0 < r) (x 
       (ENNReal.measurable_ofReal.comp
         (continuous_norm.comp (continuous_const.sub continuous_id)).measurable).inv
     have hm : Measurable (fun ω : sphere (0 : Position) 1 => inner ℝ (ω : Position) e) :=
-      (continuous_subtype_val.inner continuous_const).measurable
+      (continuous_subtypeVal.inner continuous_const).measurable
     unfold coulombPotential shell
     rw [lintegral_map hk (measurable_shellMap a r)]
     calc

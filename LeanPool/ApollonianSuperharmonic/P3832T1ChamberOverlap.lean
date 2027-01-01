@@ -37,9 +37,9 @@ private def sectorChamber : Fin 3 → Fin 3 → Fin 3 → Set (Fin 3 → ℝ) :=
   {s | s j ≤ s i ∧ s k ≤ s j}
 private abbrev SectorOrder := {t : Fin 3 × Fin 3 × Fin 3 //
   t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2}
-private def sectorI : SectorOrder → Fin 3 := fun o => o.1.1
-private def sectorJ : SectorOrder → Fin 3 := fun o => o.1.2.1
-private def sectorK : SectorOrder → Fin 3 := fun o => o.1.2.2
+private def sectorI : SectorOrder → Fin 3 := fun o => o.val.1
+private def sectorJ : SectorOrder → Fin 3 := fun o => o.val.2.1
+private def sectorK : SectorOrder → Fin 3 := fun o => o.val.2.2
 private def sectorCh (o : SectorOrder) := sectorChamber (sectorI o) (sectorJ o) (sectorK o)
 
 private theorem sectorIndexCover (o : SectorOrder) (n : Fin 3) :
@@ -47,7 +47,7 @@ private theorem sectorIndexCover (o : SectorOrder) (n : Fin 3) :
   classical
   let t : Finset (Fin 3) := {sectorI o, sectorJ o, sectorK o}
   have hcard : t.card = Fintype.card (Fin 3) := by
-    simp [t, sectorI, sectorJ, sectorK, o.2.1, o.2.2.1, o.2.2.2]
+    simp [t, sectorI, sectorJ, sectorK, o.property.1, o.property.2.1, o.property.2.2]
   have huniv := Finset.eq_univ_of_card t hcard
   have hn : n ∈ t := by rw [huniv]; simp
   simpa [t] using hn
@@ -88,7 +88,7 @@ private theorem sectorOrdersTie (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
               exact hmax
             exact False.elim ((ne_of_gt (hkj.trans hji)) hx)
         have hj'ne : sectorJ o' ≠ sectorI o := by
-          rw [← hii']; exact o'.2.1.symm
+          rw [← hii']; exact o'.property.1.symm
         have hj' : sectorJ o' = sectorJ o := by
           rcases sectorIndexCover o (sectorJ o') with h | h | h
           · exact False.elim (hj'ne h)
@@ -96,17 +96,17 @@ private theorem sectorOrdersTie (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
           · have hk'j : sectorK o' = sectorJ o := by
               rcases sectorIndexCover o (sectorK o') with hI | hJ | hK
               · have : sectorI o' = sectorK o' := hii'.trans hI.symm
-                exact False.elim (o'.2.2.1 this)
+                exact False.elim (o'.property.2.1 this)
               · exact hJ
               · have : sectorJ o' = sectorK o' := h.trans hK.symm
-                exact False.elim (o'.2.2.2 this)
+                exact False.elim (o'.property.2.2 this)
             have hbad : s (sectorJ o) ≤ s (sectorK o) := by
               simpa [h, hk'j] using ho'.2
             exact False.elim ((not_le_of_gt hkj) hbad)
         have hk'neI : sectorK o' ≠ sectorI o := by
-          rw [← hii']; exact o'.2.2.1.symm
+          rw [← hii']; exact o'.property.2.1.symm
         have hk'neJ : sectorK o' ≠ sectorJ o := by
-          rw [← hj']; exact o'.2.2.2.symm
+          rw [← hj']; exact o'.property.2.2.symm
         have hk' : sectorK o' = sectorK o := by
           rcases sectorIndexCover o (sectorK o') with h | h | h
           · exact False.elim (hk'neI h)
@@ -177,7 +177,7 @@ private theorem sectorOrderedRBottom (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
           have heqik : s i = s k := by
             simpa only [i', h, ht] using hmax
           exact (ne_of_gt hlt) heqik
-      have hj'ne : j' ≠ i := by rw [← hii']; exact o'.2.1.symm
+      have hj'ne : j' ≠ i := by rw [← hii']; exact o'.property.1.symm
       rcases sectorIndexCover o j' with h | h | h
       · exact False.elim (hj'ne h)
       · rw [h]; exact ht
@@ -201,7 +201,7 @@ private theorem sectorOrderedRBottom (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
         · exfalso
           have hx : s i = s k := by simpa only [i', h, ht] using hmax
           exact (ne_of_gt hlt) hx
-      have hk'ne : k' ≠ i := by rw [← hii']; exact o'.2.2.1.symm
+      have hk'ne : k' ≠ i := by rw [← hii']; exact o'.property.2.1.symm
       rcases sectorIndexCover o k' with h | h | h
       · exact False.elim (hk'ne h)
       · rw [h]; exact ht
@@ -284,10 +284,10 @@ private theorem sectorTopTieOther (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
       · have hk'j : sectorK o'=sectorJ o := by
           rcases sectorIndexCover o (sectorK o') with hI | hJ | hK'
           · have : sectorI o'=sectorK o' := hi.trans hI.symm
-            exact False.elim (o'.2.2.1 this)
+            exact False.elim (o'.property.2.1 this)
           · exact hJ
           · have : sectorJ o'=sectorK o' := hK.trans hK'.symm
-            exact False.elim (o'.2.2.2 this)
+            exact False.elim (o'.property.2.2 this)
         have hbad : s (sectorJ o)≤s (sectorK o) := by
           simpa [hK, hk'j] using ho'.2
         rw [← ht] at hbad
@@ -296,9 +296,9 @@ private theorem sectorTopTieOther (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
           rcases sectorIndexCover o (sectorK o') with hI | hJ | hK'
           · exact hI
           · have : sectorI o'=sectorK o' := hi.trans hJ.symm
-            exact False.elim (o'.2.2.1 this)
+            exact False.elim (o'.property.2.1 this)
           · have : sectorJ o'=sectorK o' := hK.trans hK'.symm
-            exact False.elim (o'.2.2.2 this)
+            exact False.elim (o'.property.2.2 this)
         have hbad : s (sectorI o)≤s (sectorK o) := by
           simpa [hK, hk'i] using ho'.2
         exact False.elim ((not_le_of_gt hki) hbad)
@@ -310,9 +310,9 @@ private theorem sectorBottomTieOther (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
   classical
   rcases sectorBottomSameTop s o o' ho ho' ht with htop | hall
   · have hj'ne : sectorJ o' ≠ sectorI o := by
-      rw [htop]; exact o'.2.1.symm
+      rw [htop]; exact o'.property.1.symm
     have hk'ne : sectorK o' ≠ sectorI o := by
-      rw [htop]; exact o'.2.2.1.symm
+      rw [htop]; exact o'.property.2.1.symm
     have hv (n : Fin 3) (hn : n ≠ sectorI o) : s n = s (sectorJ o) := by
       rcases sectorIndexCover o n with hI | hJ | hK
       · exact False.elim (hn hI)
@@ -363,7 +363,7 @@ private theorem sectorTopPairClassify (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
     · have hj' : sectorJ o'=sectorJ o := by
         rcases sectorIndexCover o (sectorJ o') with hI | hJ | hK
         · have : sectorI o'=sectorJ o' := hi.trans hI.symm
-          exact False.elim (o'.2.1 this)
+          exact False.elim (o'.property.1 this)
         · exact hJ
         · have hx : s (sectorI o') = s (sectorJ o') := ht'
           rw [hi, hK] at hx
@@ -371,9 +371,9 @@ private theorem sectorTopPairClassify (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
       have hk' : sectorK o'=sectorK o := by
         rcases sectorIndexCover o (sectorK o') with hI | hJ | hK
         · have : sectorI o'=sectorK o' := hi.trans hI.symm
-          exact False.elim (o'.2.2.1 this)
+          exact False.elim (o'.property.2.1 this)
         · have : sectorJ o'=sectorK o' := hj'.trans hJ.symm
-          exact False.elim (o'.2.2.2 this)
+          exact False.elim (o'.property.2.2 this)
         · exact hK
       left
       exact ⟨hi.symm,hj'.symm,hk'.symm⟩
@@ -381,16 +381,16 @@ private theorem sectorTopPairClassify (s : (Fin 3 → ℝ)) (o o' : SectorOrder)
         rcases sectorIndexCover o (sectorJ o') with hI | hJ | hK
         · exact hI
         · have : sectorI o'=sectorJ o' := hi.trans hJ.symm
-          exact False.elim (o'.2.1 this)
+          exact False.elim (o'.property.1 this)
         · have hx : s (sectorI o') = s (sectorJ o') := ht'
           rw [hi, hK] at hx
           exact False.elim ((ne_of_gt hki) (ht.trans hx))
       have hk' : sectorK o'=sectorK o := by
         rcases sectorIndexCover o (sectorK o') with hI | hJ | hK
         · have : sectorJ o'=sectorK o' := hj'.trans hI.symm
-          exact False.elim (o'.2.2.2 this)
+          exact False.elim (o'.property.2.2 this)
         · have : sectorI o'=sectorK o' := hi.trans hJ.symm
-          exact False.elim (o'.2.2.1 this)
+          exact False.elim (o'.property.2.1 this)
         · exact hK
       right; left
       exact ⟨hj'.symm,hi.symm,hk'.symm⟩
@@ -402,22 +402,22 @@ open ChamberOverlap in
 theorem P3832T1ChamberOverlap (x : Fin 3 → ℝ)
     (o o' : {t : Fin 3 × Fin 3 × Fin 3 //
       t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2})
-    (ho : x o.1.2.1 ≤ x o.1.1 ∧ x o.1.2.2 ≤ x o.1.2.1)
-    (ho' : x o'.1.2.1 ≤ x o'.1.1 ∧ x o'.1.2.2 ≤ x o'.1.2.1) :
-    (o = o' ∨ x (o.1.1) = x (o.1.2.1) ∨ x (o.1.2.1) = x (o.1.2.2)) ∧
-      (x (o.1.1) = x (o.1.2.1) →
-        x (o'.1.1) = x (o'.1.2.1) ∧
-        2 * (x (o.1.2.1) - x (o.1.2.2)) =
-          2 * (x (o'.1.2.1) - x (o'.1.2.2)) ∧
-        ((o.1.1 = o'.1.1 ∧ o.1.2.1 = o'.1.2.1 ∧ o.1.2.2 = o'.1.2.2) ∨
-          (o.1.1 = o'.1.2.1 ∧ o.1.2.1 = o'.1.1 ∧ o.1.2.2 = o'.1.2.2) ∨
-          (x (o.1.1) = x (o.1.2.1) ∧ x (o.1.2.1) = x (o.1.2.2)))) ∧
-      (x (o.1.2.1) = x (o.1.2.2) →
-        x (o'.1.2.1) = x (o'.1.2.2) ∧
-        2 * (x (o.1.2.1) - x (o.1.2.2)) + 3 * x (o.1.2.2) =
-          2 * (x (o'.1.2.1) - x (o'.1.2.2)) + 3 * x (o'.1.2.2) ∧
-        (o.1.1 = o'.1.1 ∨
-          (x (o.1.1) = x (o.1.2.1) ∧ x (o.1.2.1) = x (o.1.2.2)))) := by
+    (ho : x o.val.2.1 ≤ x o.val.1 ∧ x o.val.2.2 ≤ x o.val.2.1)
+    (ho' : x o'.val.2.1 ≤ x o'.val.1 ∧ x o'.val.2.2 ≤ x o'.val.2.1) :
+    (o = o' ∨ x (o.val.1) = x (o.val.2.1) ∨ x (o.val.2.1) = x (o.val.2.2)) ∧
+      (x (o.val.1) = x (o.val.2.1) →
+        x (o'.val.1) = x (o'.val.2.1) ∧
+        2 * (x (o.val.2.1) - x (o.val.2.2)) =
+          2 * (x (o'.val.2.1) - x (o'.val.2.2)) ∧
+        ((o.val.1 = o'.val.1 ∧ o.val.2.1 = o'.val.2.1 ∧ o.val.2.2 = o'.val.2.2) ∨
+          (o.val.1 = o'.val.2.1 ∧ o.val.2.1 = o'.val.1 ∧ o.val.2.2 = o'.val.2.2) ∨
+          (x (o.val.1) = x (o.val.2.1) ∧ x (o.val.2.1) = x (o.val.2.2)))) ∧
+      (x (o.val.2.1) = x (o.val.2.2) →
+        x (o'.val.2.1) = x (o'.val.2.2) ∧
+        2 * (x (o.val.2.1) - x (o.val.2.2)) + 3 * x (o.val.2.2) =
+          2 * (x (o'.val.2.1) - x (o'.val.2.2)) + 3 * x (o'.val.2.2) ∧
+        (o.val.1 = o'.val.1 ∨
+          (x (o.val.1) = x (o.val.2.1) ∧ x (o.val.2.1) = x (o.val.2.2)))) := by
 -- BODY
   classical
   refine ⟨sectorOrdersTie x o o' ho ho', ?_, ?_⟩

@@ -85,19 +85,19 @@ section GlueIn
 
 variable {nA : ℕ} (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
 
 theorem lineSplitIn_left_fermion (f : FermionLine C₁) :
     (lineSplitIn C₁ C₂ ha hc he).equiv (.inl (.inl f)) =
-      .inl ⟨fvSplit κ e (.inl f.1), (fermionLineIn C₁ C₂ ha hc (.inl f)).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inl f.val), (fermionLineIn C₁ C₂ ha hc (.inl f)).property⟩ := rfl
 
 theorem lineSplitIn_right_fermion (f : FermionLine C₂) :
     (lineSplitIn C₁ C₂ ha hc he).equiv (.inr (.inl (.inl f))) =
-      .inl ⟨fvSplit κ e (.inr f.1), (fermionLineIn C₁ C₂ ha hc (.inr (.inl f))).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inr f.val), (fermionLineIn C₁ C₂ ha hc (.inr (.inl f))).property⟩ := rfl
 
 theorem lineSplitIn_bridge :
     (lineSplitIn C₁ C₂ ha hc he).equiv (.inr (.inr ())) =
-      .inl ⟨fvSplit κ e (.inl a), (fermionLineIn C₁ C₂ ha hc (.inr (.inr ()))).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inl a), (fermionLineIn C₁ C₂ ha hc (.inr (.inr ()))).property⟩ := rfl
 
 theorem lineSplitIn_left_photon (g : PhotonLine C₁) :
     (lineSplitIn C₁ C₂ ha hc he).equiv (.inl (.inr g)) =
@@ -115,20 +115,20 @@ theorem psiMomentum₂_glueIn_left (pIn : Fin 1 → Fin 4 → ℝ)
         (fvSplit κ e (.inl s)) = psiMomentum₂ C₁ ![r] k₁ s := by
   by_cases hs : s = a
   · subst hs
-    have hG : ((glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
+    have hG : ((glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
       rw [glueIn_bridge C₁ C₂ ha hc]; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_inl ha, QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
     have h := LineSplit.splitMom_bridge (lineSplitIn C₁ C₂ ha hc he) k₁ k₂ r
     rw [lineSplitIn_bridge] at h
     exact h
-  · obtain ⟨s', hs'⟩ : ∃ s', C₁.1.1 (.inr s) = .inr s' := by
-      rcases h : C₁.1.1 (.inr s) with i | s'
+  · obtain ⟨s', hs'⟩ : ∃ s', C₁.val.1 (.inr s) = .inr s' := by
+      rcases h : C₁.val.1 (.inr s) with i | s'
       · refine absurd ?_ hs
         have := h.trans ((congrArg Sum.inl (Subsingleton.elim i 0)).trans ha.symm)
-        exact Sum.inr_injective (C₁.1.1.injective this)
+        exact Sum.inr_injective (C₁.val.1.injective this)
       · exact ⟨s', rfl⟩
-    have hf : (C₁.1.1 (.inr s)).isRight := by rw [hs']; rfl
-    have hG : ((glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
+    have hf : (C₁.val.1 (.inr s)).isRight := by rw [hs']; rfl
+    have hG : ((glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
       rw [glueIn_left' C₁ C₂ hs']; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
       QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
@@ -140,12 +140,12 @@ theorem psiMomentum₂_glueIn_right (pIn : Fin 1 → Fin 4 → ℝ)
     (s : Wick.FermionVertex (rightKinds κ e)) :
     psiMomentum₂ (glueIn e C₁ C₂) pIn ((lineSplitIn C₁ C₂ ha hc he).splitMom k₁ k₂ r)
         (fvSplit κ e (.inr s)) = psiMomentum₂ C₂ pIn k₂ s := by
-  rcases h : C₂.1.1 (.inr s) with i | s'
+  rcases h : C₂.val.1 (.inr s) with i | s'
   · rw [QED.TwoLoop.Relabel.psiMomentum₂_of_inl h,
-      QED.TwoLoop.Relabel.psiMomentum₂_of_inl (show (glueIn e C₁ C₂).1.1
+      QED.TwoLoop.Relabel.psiMomentum₂_of_inl (show (glueIn e C₁ C₂).val.1
         (.inr (fvSplit κ e (.inr s))) = .inl i by rw [glueIn_right, h]; rfl)]
-  · have hf : (C₂.1.1 (.inr s)).isRight := by rw [h]; rfl
-    have hG : ((glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
+  · have hf : (C₂.val.1 (.inr s)).isRight := by rw [h]; rfl
+    have hG : ((glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
       rw [glueIn_right' C₁ C₂ h]; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
       QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]

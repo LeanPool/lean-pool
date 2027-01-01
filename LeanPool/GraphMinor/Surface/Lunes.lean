@@ -652,7 +652,7 @@ end IsAngles
 theorem isLineWithEnds_segment {a b : ℂ} (hab : a ≠ b) : IsLineWithEnds (segment ℝ a b) a b := by
   let f : unitInterval → ℂ := fun t => AffineMap.lineMap a b (t : ℝ)
   have hc : Continuous f := by
-    apply AffineMap.lineMap_continuous.comp continuous_subtype_val
+    apply AffineMap.lineMap_continuous.comp continuous_subtypeVal
   have hi : Function.Injective f := fun x y he => by
     have := (AffineMap.lineMap_injective ℝ hab) he
     exact Subtype.ext this
@@ -661,7 +661,7 @@ theorem isLineWithEnds_segment {a b : ℂ} (hab : a ≠ b) : IsLineWithEnds (seg
     ext z
     constructor
     · rintro ⟨t, rfl⟩
-      exact ⟨t.1, t.2, rfl⟩
+      exact ⟨t.val, t.property, rfl⟩
     · rintro ⟨t, ht, rfl⟩
       exact ⟨⟨t, ht⟩, rfl⟩
   have hem := hc.isClosedEmbedding hi
@@ -678,11 +678,11 @@ noncomputable def extAngle {k : ℕ} (hk : 0 < k) (s : Fin k → ℝ) (n : ℤ) 
     have h2 := Int.emod_lt_of_pos n (show (0 : ℤ) < k by omega)
     omega⟩ + 2 * Real.pi * ((n / k : ℤ) : ℝ)
 
-theorem extAngle_fin {k : ℕ} (hk : 0 < k) (s : Fin k → ℝ) (i : Fin k) : extAngle hk s (i.1 : ℤ)
+theorem extAngle_fin {k : ℕ} (hk : 0 < k) (s : Fin k → ℝ) (i : Fin k) : extAngle hk s (i.val : ℤ)
   = s i := by
-  have h1 : ((i.1 : ℤ) % k) = i.1 := Int.emod_eq_of_lt (by omega) (by omega)
-  have h2 : ((i.1 : ℤ) / k) = 0 := Int.ediv_eq_zero_of_lt (by omega) (by omega)
-  have : (⟨((i.1 : ℤ) % k).toNat, by rw [h1]; simp⟩ : Fin k) = i := Fin.ext (by simp [h1])
+  have h1 : ((i.val : ℤ) % k) = i.val := Int.emod_eq_of_lt (by omega) (by omega)
+  have h2 : ((i.val : ℤ) / k) = 0 := Int.ediv_eq_zero_of_lt (by omega) (by omega)
+  have : (⟨((i.val : ℤ) % k).toNat, by rw [h1]; simp⟩ : Fin k) = i := Fin.ext (by simp [h1])
   rw [extAngle]
   simp only [h2, Int.cast_zero, mul_zero, add_zero]
   exact congrArg s this
@@ -733,7 +733,7 @@ points and one lune for each side. Each lune is a closed disc that meets the pol
 and two lunes meet only in the given points. -/
 theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : StrictMono s)
   (hl : ∀ i, s i < s ⟨0, by omega⟩ + 2 * Real.pi)
-    (nx : Fin k → Fin k) (hnx : ∀ i, (nx i).1 = (i.1 + 1) % k) :
+    (nx : Fin k → Fin k) (hnx : ∀ i, (nx i).val = (i.val + 1) % k) :
     ∃ (P : Set ℂ) (L F : Fin k → Set ℂ), IsClosedDisc P ∧ P ⊆ closedBall 0 1 ∧ discBd P = ⋃ i, F i ∧
       closedBall 0 1 = P ∪ ⋃ i, L i ∧
       (∀ i, IsClosedDisc (L i) ∧ L i ⊆ closedBall 0 1 ∧ L i ∩ P = F i ∧ F i ⊆ discBd (L i) ∧
@@ -743,23 +743,24 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
   have hk0 : 0 < k := by omega
   have A := isAngles_extAngle hk s hs hl
   set θ := extAngle hk0 s with hθ
-  have hfin : ∀ i : Fin k, θ i.1 = s i := extAngle_fin hk0 s
-  have hnode : ∀ i : Fin k, eC (θ (i.1 + 1)) = eC (s (nx i)) := fun i => by
-    have hnx' : ((nx i).1 : ℤ) + k * ((i.1 + 1) / k : ℕ) = i.1 + 1 := by
+  have hfin : ∀ i : Fin k, θ i.val = s i := extAngle_fin hk0 s
+  have hnode : ∀ i : Fin k, eC (θ (i.val + 1)) = eC (s (nx i)) := fun i => by
+    have hnx' : ((nx i).val : ℤ) + k * ((i.val + 1) / k : ℕ) = i.val + 1 := by
       rw [hnx]
-      have := Nat.mod_add_div (i.1 + 1) k
+      have := Nat.mod_add_div (i.val + 1) k
       exact_mod_cast this
     rw [← hnx', A.node_shift, hfin]
-  have hcov : ∀ i : ℤ, ∃ (j : Fin k) (m : ℤ), i + k * m = j.1 := fun i => by
+  have hcov : ∀ i : ℤ, ∃ (j : Fin k) (m : ℤ), i + k * m = j.val := fun i => by
     obtain ⟨m, h1, h2⟩ := A.exists_shift i (-1)
     obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ i + k * m by omega)
     exact ⟨⟨j, by omega⟩, m, hj⟩
-  have hne : ∀ {i j : Fin k}, i ≠ j → ∀ m : ℤ, (j.1 : ℤ) + k * m ≠ i.1 + k := fun {i j} hij m he
+  have hne : ∀ {i j : Fin k}, i ≠ j → ∀ m : ℤ, (j.val : ℤ) + k * m ≠ i.val + k := fun {i j} hij m he
     => by
-    have : (j.1 : ℤ) = i.1 := IsAngles.same_class (k := k) (m := m) (m' := 1) (by rw [he, mul_one])
+    have : (j.val : ℤ) = i.val := IsAngles.same_class (k := k) (m := m) (m' := 1) (by rw [he,
+        mul_one])
       (abs_lt.mpr ⟨by omega, by omega⟩)
     exact hij (Fin.ext (by omega)).symm
-  refine ⟨hull θ, fun i => lune θ i.1, fun i => segment ℝ (eC (s i)) (eC (s
+  refine ⟨hull θ, fun i => lune θ i.val, fun i => segment ℝ (eC (s i)) (eC (s
     (nx i))), A.isClosedDisc_hull.1, IsAngles.hull_subset, ?_, ?_, fun i => ?_, fun i j hij
       => ?_, fun i j => ?_⟩
   · rw [A.isClosedDisc_hull.2]
@@ -772,7 +773,7 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
       rw [← A.seg_shift i m, hjm, hnode, hfin] at hw
       exact hw
     · rintro ⟨i, hw⟩
-      refine ⟨i.1, ?_⟩
+      refine ⟨i.val, ?_⟩
       rw [hnode, hfin]
       exact hw
   · apply subset_antisymm
@@ -784,23 +785,24 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
         obtain ⟨i, hi⟩ := h
         obtain ⟨j, m, hjm⟩ := hcov i
         refine Or.inr (mem_iUnion.2 ⟨j, ?_⟩)
-        show w ∈ lune θ j.1
+        show w ∈ lune θ j.val
         rw [← hjm, A.lune_shift]
         exact ⟨hw1, hi.le⟩
     · exact union_subset IsAngles.hull_subset (iUnion_subset fun i => IsAngles.lune_subset _)
-  · have hseg := A.lune_inter_hull i.1
+  · have hseg := A.lune_inter_hull i.val
     rw [hnode, hfin] at hseg
-    have hd := A.isClosedDisc_lune i.1
+    have hd := A.isClosedDisc_lune i.val
     rw [hnode, hfin] at hd
     refine ⟨hd.1, IsAngles.lune_subset _, hseg, hd.2, isLineWithEnds_segment ?_⟩
     rw [← hnode, ← hfin]
     exact A.node_ne (by omega) (by have := A.three; omega)
   · rintro w ⟨hi, hj⟩
-    have h1 : gf (midAngle θ i.1) w = halfCos θ i.1 := le_antisymm (A.lune_le (hne hij) hj) hi.2
-    have h2 : gf (midAngle θ j.1) w = halfCos θ j.1 := le_antisymm (A.lune_le
+    have h1 : gf (midAngle θ i.val) w = halfCos θ i.val := le_antisymm (A.lune_le (hne hij) hj) hi.2
+    have h2 : gf (midAngle θ j.val) w = halfCos θ j.val := le_antisymm (A.lune_le
       (hne hij.symm) hi) hj.2
     have hseg := A.chord_eq hi.1 h1
-    rcases gf_segment_eq (A.node_le i.1 j.1) (A.node_le (i.1 + 1) j.1) hseg h2 with rfl | rfl |
+    rcases gf_segment_eq (A.node_le i.val j.val) (A.node_le (i.val +
+        1) j.val) hseg h2 with rfl | rfl |
       ⟨e1, e2⟩
     · exact ⟨i, by simp only [← hfin i]⟩
     · exact ⟨nx i, by simp only [← hfin (nx i), hnode i]⟩
@@ -808,8 +810,8 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
       obtain ⟨m₁, c₁⟩ := A.node_eq e1
       obtain ⟨m₂, c₂⟩ := A.node_eq e2
       have hk' := A.three
-      have hij' : (i.1 : ℤ) ≠ j.1 := fun h => hij (Fin.ext (by omega))
-      have hcl : ∀ m m' : ℤ, (i.1 : ℤ) + k * m ≠ j.1 + k * m' := fun m m' he =>
+      have hij' : (i.val : ℤ) ≠ j.val := fun h => hij (Fin.ext (by omega))
+      have hcl : ∀ m m' : ℤ, (i.val : ℤ) + k * m ≠ j.val + k * m' := fun m m' he =>
         hij' (IsAngles.same_class (k := k) he (abs_lt.mpr ⟨by omega, by omega⟩))
       rcases c₁ with c₁ | c₁ <;> rcases c₂ with c₂ | c₂
       · exact hcl m₂ 0 (by linarith)
@@ -820,7 +822,7 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
       · exact hcl m₁ 1 (by linarith)
   · constructor
     · intro hm
-      have h1 : gf (midAngle θ i.1) (eC (s j)) = halfCos θ i.1 := by
+      have h1 : gf (midAngle θ i.val) (eC (s j)) = halfCos θ i.val := by
         rw [← hfin j]
         exact le_antisymm (A.node_le _ _) (hfin j ▸ hm.2)
       rw [← hfin j] at h1
@@ -830,14 +832,14 @@ theorem exists_polygon_lunes {k : ℕ} (hk : 3 ≤ k) (s : Fin k → ℝ) (hs : 
       · right
         apply Fin.ext
         rw [hnx]
-        have h2 : ((j.1 : ℤ) + k * m) % k = j.1 % k := Int.add_mul_emod_self_left _ _ _
+        have h2 : ((j.val : ℤ) + k * m) % k = j.val % k := Int.add_mul_emod_self_left _ _ _
         rw [c] at h2
-        have h3 : (j.1 : ℤ) % k = j.1 := Int.emod_eq_of_lt (by omega) (by omega)
+        have h3 : (j.val : ℤ) % k = j.val := Int.emod_eq_of_lt (by omega) (by omega)
         rw [h3] at h2
-        have : ((i.1 + 1 : ℕ) : ℤ) % k = ((j.1 : ℕ) : ℤ) := by push_cast; exact h2
+        have : ((i.val + 1 : ℕ) : ℤ) % k = ((j.val : ℕ) : ℤ) := by push_cast; exact h2
         exact_mod_cast this.symm
       · left
-        have : (j.1 : ℤ) = i.1 := IsAngles.same_class (k := k) (m := m) (m' := 1)
+        have : (j.val : ℤ) = i.val := IsAngles.same_class (k := k) (m := m) (m' := 1)
           (by rw [c, mul_one]) (abs_lt.mpr ⟨by omega, by omega⟩)
         exact Fin.ext (by omega)
     · rintro (rfl | rfl)

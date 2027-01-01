@@ -143,7 +143,7 @@ theorem phase_eq_zero_iff {z : ℂ} (hz : z ∈ unitary ℂ) : phase z = 0 ↔ z
 theorem integrable_phase (U : Operator H) [IsStarNormal U] (ξ : H) :
     Integrable (fun z : spectrum ℂ U => phase z) (vectorMeasure U ξ) := by
   apply Integrable.mono' (integrable_const (1 : ℝ))
-    (measurable_phase.comp measurable_subtype_coe).aestronglyMeasurable
+    (measurable_phase.comp measurable_subtypeVal).aestronglyMeasurable
   filter_upwards [] with z
   simpa only [Function.comp_apply, Real.norm_eq_abs, abs_of_nonneg (phase_nonneg _)] using
     (phase_lt_one z).le
@@ -158,12 +158,12 @@ theorem vectorPhase_nonneg (U : Operator H) [IsStarNormal U] (ξ : H) :
 /-- The continuous squared distance to one on the spectrum. -/
 def distanceSq (U : Operator H) : C(spectrum ℂ U, ℝ) :=
   ⟨fun z => Complex.normSq ((z : ℂ) - 1),
-    Complex.continuous_normSq.comp (continuous_subtype_val.sub continuous_const)⟩
+    Complex.continuous_normSq.comp (continuous_subtypeVal.sub continuous_const)⟩
 
 /-- Its calculus is the positive square of `U - I`. -/
 theorem distanceSq_calculus (U : Operator H) [hU : IsStarNormal U] :
     cfcHom hU (complexify (distanceSq U)) = star (U - 1) * (U - 1) := by
-  let idMap : C(spectrum ℂ U, ℂ) := ⟨Subtype.val, continuous_subtype_val⟩
+  let idMap : C(spectrum ℂ U, ℂ) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hf : complexify (distanceSq U) = star (idMap - 1) * (idMap - 1) := by
     ext z
     exact Complex.normSq_eq_conj_mul_self
@@ -315,7 +315,7 @@ def phaseApprox (U : Operator H) (hU : U ∈ unitary (Operator H)) (n : ℕ) :
     C(spectrum ℂ U, ℝ) := by
   let j : spectrum ℂ U → Circle := fun z => ⟨z.val, mem_sphere_zero_iff_norm.mpr
     (CStarRing.norm_of_mem_unitary (spectrum_subset_unitary_of_mem_unitary hU z.property))⟩
-  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  have hj : Continuous j := continuous_subtypeVal.subtype_mk _
   exact ⟨_, (continuous_clippedPhase n).comp hj⟩
 
 theorem phaseApprox_nonneg (U : Operator H) (hU : U ∈ unitary (Operator H))
@@ -369,7 +369,7 @@ theorem tendsto_calculus (U : Operator H) [hU : IsStarNormal U]
     intro n z
     have hd : ‖f n z - g z‖ ≤ 2 * C :=
       (norm_sub_le _ _).trans (by linarith [hb n z, hgb z])
-    simp only [normSqMap, ContinuousMap.coe_mk, ContinuousMap.sub_apply,
+    simp only [normSqMap, ContinuousMap.coe_mk, sub_apply,
       Complex.normSq_eq_norm_sq, Real.norm_eq_abs, abs_pow, abs_of_nonneg (norm_nonneg _)]
     exact pow_le_pow_left₀ (norm_nonneg _) hd 2
   have hlim : ∀ z, Tendsto (fun n => normSqMap (f n - g) z) atTop (𝓝 0) := by

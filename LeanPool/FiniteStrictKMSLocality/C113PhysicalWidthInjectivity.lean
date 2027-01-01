@@ -83,7 +83,7 @@ theorem physical_forward_tail_injective_left_or_interior {n a k : ℕ}
         simpa only [hsites] using hQ
   apply B.repr.injective
   ext Q
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, _root_.zero_apply]
   by_cases hQ : Q = ∅
   · rw [hQ]
     exact (spin_trace_eq_zero_iff_empty_jwCoord X).mp htr
@@ -95,7 +95,7 @@ private theorem traceless_empty_interval_zero {n a : ℕ} (X : JW.SpinMatrix n)
   let B := jwMonomialBasis n
   apply B.repr.injective
   ext Q
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, _root_.zero_apply]
   by_cases hQ : Q = ∅
   · rw [hQ]
     exact (spin_trace_eq_zero_iff_empty_jwCoord X).mp htr

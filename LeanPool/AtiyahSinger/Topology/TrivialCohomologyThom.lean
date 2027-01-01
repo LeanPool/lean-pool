@@ -94,7 +94,7 @@ theorem singularCohomology_zero_ext (a b : singularCohomology R X 0)
 theorem subsingleton_relativeSingularCohomology_prod_zero (e : E) (he : e ≠ 0) :
     Subsingleton (relativeSingularCohomology R {z : X × E | z.2 ≠ 0} 0) := by
   let P : Set (X × E) := {z | z.2 ≠ 0}
-  let i : C(P, X × E) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(P, X × E) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s : C(X × E, P) := ⟨fun z ↦ ⟨(z.1, e), he⟩, by fun_prop⟩
   let H : (i.comp s).Homotopy (ContinuousMap.id (X × E)) :=
     { toFun z := (z.2.1, (1 - (z.1 : ℝ)) • e + (z.1 : ℝ) • z.2.2)
@@ -132,7 +132,7 @@ def relativeSingularCohomologyProdSuspensionIso (k : ℕ) :
     let : ContractibleSpace V := contractibleSpace_euclideanPuncturedHalfSpace E (-1)
       (by norm_num)
     obtain ⟨v, ⟨H⟩⟩ := id_nullhomotopic V
-    let i : C(L, X × (ℝ × E)) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(L, X × (ℝ × E)) := ⟨Subtype.val, continuous_subtypeVal⟩
     let s : C(X × (ℝ × E), L) := ⟨fun z ↦ ⟨(z.1, v.val), v.property⟩, by fun_prop⟩
     have hsi : (s.comp i).Homotopic (ContinuousMap.id L) := by
       refine ⟨{ toFun z := ⟨(z.2.val.1,
@@ -170,7 +170,7 @@ def relativeSingularCohomologyProdSuspensionIso (k : ℕ) :
   let inc : C(U, P) := ⟨fun z ↦
     ⟨z.val, euclideanPuncturedHalfSpace_subset E 1 z.property⟩, by fun_prop⟩
   have hB : IsOpen B := ((isOpen_euclideanPuncturedHalfSpace E (-1)).preimage
-    continuous_snd).preimage continuous_subtype_val
+    continuous_snd).preimage continuous_subtypeVal
   have hinc : IsOpenEmbedding inc := by
     apply IsOpenEmbedding.of_comp inc
       (isOpen_ne_fun continuous_snd continuous_const).isOpenEmbedding_subtypeVal
@@ -243,7 +243,7 @@ def relativeSingularCohomologyProdSuspensionIso (k : ℕ) :
     have h : f.comp g = ContinuousMap.id (X × E) := rfl
     rw [h]
   let fA : C(A, Q) := ⟨fun z ↦ ⟨f z.val, hf z.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let gA : C(Q, A) := ⟨fun z ↦ ⟨g z.val, Or.inr z.property⟩, by fun_prop⟩
   have hgfA : (gA.comp fA).Homotopic (ContinuousMap.id A) := by
     refine ⟨{ toFun z := ⟨⟨(z.2.val.val.1,
@@ -306,7 +306,7 @@ theorem relativeSingularCohomologyProdSuspensionIso_natural
   -- The two excision maps are the same open-embedding maps used in the suspension.
   have hexc (Z : Type u) [TopologicalSpace Z] : IsIso (exc Z) := by
     have hB : IsOpen (B Z) := ((isOpen_euclideanPuncturedHalfSpace E (-1)).preimage
-      continuous_snd).preimage continuous_subtype_val
+      continuous_snd).preimage continuous_subtypeVal
     have hi : IsOpenEmbedding (inc Z) := by
       apply IsOpenEmbedding.of_comp (inc Z)
         (isOpen_ne_fun continuous_snd continuous_const).isOpenEmbedding_subtypeVal

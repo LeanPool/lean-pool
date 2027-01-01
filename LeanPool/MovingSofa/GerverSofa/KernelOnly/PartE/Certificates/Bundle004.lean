@@ -25,11 +25,11 @@ noncomputable section
 
 @[instance_reducible] private def chooseRectangleByBounds (cell : GerverSofa.PartE.AngleCell)
     [DyadicCell cell] : Decidable (cell.rejected = true) :=
-  decideWithCoverLookup cover coverChecked cell
+  decideWithBoundsCheck cover coverChecked cell
 
 end
 
-attribute [local instance 1300] chooseRectangleByBounds
+attribute [local instance 1400] chooseRectangleByBounds
 
 @[expose] public section
 

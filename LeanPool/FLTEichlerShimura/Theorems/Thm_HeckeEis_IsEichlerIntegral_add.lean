@@ -68,7 +68,7 @@ theorem solution {n : ℕ} {f g : UpperHalfPlane → ℂ}
   have h := (hF d τ).add (hG d τ)
   simp only [← add_mul] at h
   refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => ?_)
-  simp only [Pi.add_apply, Submodule.coe_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  simp only [Pi.add_apply, Submodule.coe_add, AddMonoidAlgebra.coeff_add, add_apply]
 
 end privateSection
 

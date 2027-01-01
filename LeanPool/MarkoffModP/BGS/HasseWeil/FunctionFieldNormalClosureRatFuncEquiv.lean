@@ -50,6 +50,9 @@ variable (K L : Type*) [Field K] [Field L]
   [FiniteDimensional (RatFunc K) L]
   [Algebra.IsSeparable (RatFunc K) L]
 
+-- Find the scalar action of the constants through their algebra structure first.
+attribute [local instance high] Algebra.toSMul
+
 /-- The algebra structure from `(FunctionFieldNormalClosureConstantField K L)` to `(RatFunc
     (FunctionFieldNormalClosureConstantField K L))` used in the function field normal
     closure rat func equiv construction. -/

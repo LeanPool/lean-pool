@@ -1,0 +1,122 @@
+version: v0.4
+project:
+  name: A sharp bound for independent domination after deleting maximum-degree vertices
+  description: Let G be a finite simple undirected graph of order n, and let M consist of all vertices
+    of maximum degree. Suppose M is independent and the independence number of the induced graph G
+    minus M is exactly two. The minimum size i(G) of a maximal independent set satisfies 128 i(G)
+    ≤ 256 + 3 n. For every positive integer t, a connected example on 384 t vertices has i(G) = 9
+    t + 2. For each positive order n, a connected graph in this class attains equality if and only
+    if 384 divides n. The least order with i(G) greater than two in this class is 45. At that order
+    such a graph has nine maximum-degree vertices of degree 24. We include the previously known 45-vertex
+    witness. This addresses a restricted extremal problem motivated by earlier counterexamples to
+    Written on the Wall II 422a. Priority is unknown.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex (GPT-6), with native subagents conducting mathematical exploration, independent
+      derivations, adversarial checks, literature searches, Lean proof development and submission
+      drafting.
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals, organized
+    the work, allocated resources, made project decisions, selected results and took responsibility
+    for maintenance and publication. OpenAI Codex running GPT-6 with native research agents produced
+    the mathematical derivations, Lean implementation, exposition, literature search and automated
+    reviews. No human mathematical verification or human peer review is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), including a separate blind statement review
+  notes: >-
+    The original MIT project underwent AI review and Lean 4.37.1 kernel
+    replay. The port uses Lean 4.36.0 and a different module layout.
+    Its six statements have been compiled with the local Lean toolchain.
+    No human review or upstream acceptance is claimed.
+sources:
+- title: Written on the Wall II, Conjecture 422a
+  type: other
+  authors:
+  - Ermelinda DeLaViña
+  relationship: background
+  note: Source of the conjecture. See item 422a at https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json
+    The original bound on connected graphs of order greater than three reduces to i(G) ≤ 2 in our
+    class and has already been refuted.
+- title: Graffiti.pc on the Independent-Domination Number of a Graph
+  type: paper
+  authors:
+  - E. DeLaViña
+  - R. Pepper
+  - B. Waller
+  relationship: background
+  note: Conjectures 2.3 and 2.4, especially the independent maximum-degree set. https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf
+- title: Counterexamples to three conjectures on independent domination
+  type: paper
+  authors:
+  - Akmal Bakhodirov
+  relationship: adapts
+  note: The two-clique construction with an independent maximum-degree set motivated the extremal
+    question. Its 63-vertex Fano example has i=3. Here cyclic labels in two coordinates yield equality
+    for all 384 t. https://github.com/S0ME2/wow422a/blob/7757cdf563dd96ba34f3cbaffd59bd8ad02d262c/paper/wow422a.tex
+- title: AI Village graffiti-verification, section 7bd, Conjecture 422a
+  type: other
+  relationship: formalizes
+  note: We formalize its 45-vertex instance. Earlier work credited to Claude Opus 5 by AI Village.
+    Its 3 by 3 construction on 45 lambda vertices has i = lambda + 2. This prior family was located
+    during the literature check after the 8 by 8 candidate was derived. We claim no priority for unboundedness
+    or linear growth. Its attained ratio (i-2)/n is 1/45. The present sharp ratio is 3/128, larger
+    by 7/5760. https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/b62664f7ebfa12f180e7f9dce9844726c4849aad/verify/verify_conj422a.py
+related_formalizations:
+- name: Original independent domination project
+  id: https://github.com/Ranbaixin/independent-domination-extremal/tree/dfbc8ee169ab9a63dde2703e1d07599f165ab631
+  relationship: adapts
+- id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000106-v1.json
+  relationship: independent
+  note: Bakhodirov's Lean witness has 63 vertices. No prior code is imported.
+- id: https://github.com/vjdad4m/maths/blob/9c96d9253578281f393288e15a6f2e0dbb90e234/graffiti-422a/Proof422a.lean
+  relationship: independent
+  note: This file checks the 45-vertex instance of the AI Village family.
+- id: https://github.com/levzzz5154/open-problems-lean/blob/5fac952e5ea3aebe76ece3fc5f32999e99a34d87/Graffiti422a.lean
+  relationship: independent
+  note: Its 26-vertex witness has independence number four outside M and lies outside the class studied
+    here.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/800b41d39f40887675bf5d78b617ac7cc8148414/FormalConjectures/WrittenOnTheWallII/GraphConjecture422a.lean
+  relationship: other
+  note: Catalogue statement of the original disproof. Our extremal theorem uses a restricted class.
+scope:
+  compared_claims:
+  - MaxInd.upperBound
+  - MaxInd.attainment
+  - MaxInd.exactOrders
+  - MaxInd.belowFortyFive
+  - MaxInd.firstExample
+  - MaxInd.atFortyFive
+  definitions: The vertex list covers the entire type without repetition. Adjacency is symmetric and
+    irreflexive. An independent set is inclusion-maximal exactly when it dominates every vertex outside
+    it. The minimum is attained. Independence number two requires an independent pair and excludes
+    independent triples. Reachability is by finite walks.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- No classification up to isomorphism and no exact formula at every rounded order are asserted.
+- Minimality concerns only the independent maximum-degree set class with residual independence number
+  exactly two.
+- Priority for the sharp constant and the equality orders remains unconfirmed.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MaxInd.upperBound
+  - declaration: MaxInd.attainment
+  - declaration: MaxInd.exactOrders
+  - declaration: MaxInd.belowFortyFive
+  - declaration: MaxInd.firstExample
+  - declaration: MaxInd.atFortyFive

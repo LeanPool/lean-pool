@@ -209,7 +209,7 @@ variable {b}
 
 private lemma orbit_bijective (hb : b.ModelsLinearization) :
     Bijective (orbit b w) := by
-  have eq : ⇑(orbit b w) = fun x => (b.v (b.l x.1.1), x.1.2) := by
+  have eq : ⇑(orbit b w) = fun x => (b.v (b.l x.val.1), x.val.2) := by
     funext x
     change (b.v (b.l ((LiePullback.fstG i.gaugeTrace w.traceHom).dLie x)),
       (LiePullback.sndG i.gaugeTrace w.traceHom).dLie x) = _
@@ -217,9 +217,10 @@ private lemma orbit_bijective (hb : b.ModelsLinearization) :
   rw [eq]
   constructor
   · intro x y e
-    have e₁ : b.v (b.l x.1.1) = b.v (b.l y.1.1) := congrArg Prod.fst e
-    have e₂ : x.1.2 = y.1.2 := (congrArg Prod.snd e :)
-    have comm (z : Lie (i.Group w)) : i.gaugeTrace.dLie z.1.1 = w.traceHom.dLie z.1.2 := z.2
+    have e₁ : b.v (b.l x.val.1) = b.v (b.l y.val.1) := congrArg Prod.fst e
+    have e₂ : x.val.2 = y.val.2 := (congrArg Prod.snd e :)
+    have comm (z : Lie (i.Group w)) : i.gaugeTrace.dLie z.val.1 = w.traceHom.dLie z.val.2 :=
+        z.property
     refine Subtype.ext (Prod.ext ?_ e₂)
     apply hb.dir.injective
     exact Prod.ext e₁ ((comm x).trans ((congrArg _ e₂).trans (comm y).symm))

@@ -22,7 +22,7 @@ namespace C153.NearbyEigenvalue
 
 /-- A monic complex polynomial of positive degree has an actual root no farther
 from a test point, in the degree-power sense, than its value at that point. -/
-private theorem exists_root_power_distance_le_eval
+theorem exists_root_power_distance_le_eval
     (p : ℂ[X]) (hp : p.Monic) (q : ℕ) (hq : 0 < q)
     (hdeg : p.natDegree = q) (T : ℂ) :
     ∃ μ : ℂ, p.IsRoot μ ∧ ‖μ - T‖ ^ q ≤ ‖p.eval T‖ := by

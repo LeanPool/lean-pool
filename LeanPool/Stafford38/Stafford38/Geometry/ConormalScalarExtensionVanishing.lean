@@ -34,7 +34,7 @@ def groundGradientSpan (I : Ideal (MvPolynomial (Fin n) k))
     (y : Fin n → K) : Submodule K (Fin n → K) :=
   Submodule.span K
     (Set.range fun h : I => fun i =>
-      MvPolynomial.eval₂ (algebraMap k K) y (MvPolynomial.pderiv i h.1))
+      MvPolynomial.eval₂ (algebraMap k K) y (MvPolynomial.pderiv i h.val))
 
 omit [IsAlgClosed k] in
 theorem differential_mem_groundGradientSpan
@@ -88,7 +88,7 @@ theorem conormal_covector_mem_groundGradientSpan
   have hq' := (mem_equationConormalLocus_map_iff I q).mp hq
   obtain ⟨c, hc⟩ := coordinate_mem_affineConormalSpace_exists_finsupp
     y ξ _ hq'.2
-  have heq : ξ = ∑ g ∈ c.support, c g • (fun i => differentialAt y g.1 i) := by
+  have heq : ξ = ∑ g ∈ c.support, c g • (fun i => differentialAt y g.val i) := by
     funext i
     simpa [Finset.sum_apply] using (hc i)
   change ξ ∈ groundGradientSpan I y
@@ -96,7 +96,7 @@ theorem conormal_covector_mem_groundGradientSpan
   apply Submodule.sum_mem
   intro g hg
   exact (groundGradientSpan I y).smul_mem _
-    (differential_mem_groundGradientSpan I y hq'.1 g.1 g.2)
+    (differential_mem_groundGradientSpan I y hq'.1 g.val g.property)
 
 omit [IsAlgClosed k] in
 theorem exists_ground_gradient_finsupp
@@ -106,7 +106,7 @@ theorem exists_ground_gradient_finsupp
     ∃ c : I →₀ K, ∀ i,
       q (.inr i) = ∑ h ∈ c.support, c h *
         MvPolynomial.eval₂ (algebraMap k K) (fun j => q (.inl j))
-          (MvPolynomial.pderiv i h.1) := by
+          (MvPolynomial.pderiv i h.val) := by
   classical
   have hm := conormal_covector_mem_groundGradientSpan I q hq
   rw [groundGradientSpan, Finsupp.mem_span_range_iff_exists_finsupp] at hm
@@ -145,8 +145,8 @@ theorem eval₂_finiteGradientSubstitution {L : Type*} [Field L] [Algebra k L]
       rw [hP]
       rcases i with i | i
       · simp [finiteGradientSubstitution]
-      · simp only [finiteGradientSubstitution, MvPolynomial.eval₂Hom_C_eq_bind₁, RingHom.coe_coe,
-          MvPolynomial.bind₁_X_right, Sum.elim_inr, MvPolynomial.eval₂_sum,
+      · simp only [finiteGradientSubstitution, Sum.elim_inr,
+          MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂_sum,
           MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, MvPolynomial.eval₂_rename,
           mul_eq_mul_left_iff]
         left
@@ -162,10 +162,10 @@ theorem scalarExtension_vanishing
   classical
   obtain ⟨c, hc⟩ := exists_ground_gradient_finsupp I q hq
   let ι := {h : I // h ∈ c.support}
-  let equations : ι → MvPolynomial (Fin n) k := fun a => a.1.1
+  let equations : ι → MvPolynomial (Fin n) k := fun a => a.val.val
   let ρ := finiteGradientSubstitution equations
   let J : Ideal (MvPolynomial (Fin n ⊕ ι) k) :=
-    I.map (MvPolynomial.rename Sum.inl)
+    I.map (MvPolynomial.rename Sum.inl).toRingHom
   have hvan : ρ P ∈ MvPolynomial.vanishingIdeal k
       (MvPolynomial.zeroLocus k J) := by
     rw [MvPolynomial.mem_vanishingIdeal_iff]
@@ -175,7 +175,7 @@ theorem scalarExtension_vanishing
     have hy : y ∈ MvPolynomial.zeroLocus k I := by
       intro f hf
       have hm : MvPolynomial.rename Sum.inl f ∈ J :=
-        Ideal.mem_map_of_mem (MvPolynomial.rename Sum.inl) hf
+        Ideal.mem_map_of_mem (MvPolynomial.rename Sum.inl).toRingHom hf
       have := hz _ hm
       change MvPolynomial.eval₂ (algebraMap k k) z
         (MvPolynomial.rename Sum.inl f) = 0 at this
@@ -199,7 +199,7 @@ theorem scalarExtension_vanishing
       intro a ha
       apply Submodule.smul_mem
       apply Submodule.subset_span
-      exact ⟨a.1, rfl⟩
+      exact ⟨a.val, rfl⟩
     have heval := eval₂_finiteGradientSubstitution equations P z
     have hzero := hP (Sum.elim y ξ) ⟨hy, hξ⟩
     simpa [ρ, y, ξ, MvPolynomial.aeval_def] using heval.trans hzero
@@ -208,10 +208,10 @@ theorem scalarExtension_vanishing
     rw [← MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (K := k) J]
     exact hvan
   obtain ⟨m, hm⟩ := (Ideal.mem_radical_iff.mp hrad)
-  let z : Fin n ⊕ ι → K := Sum.elim (fun i => q (.inl i)) (fun a => c a.1)
+  let z : Fin n ⊕ ι → K := Sum.elim (fun i => q (.inl i)) (fun a => c a.val)
   have hzJ : z ∈ MvPolynomial.zeroLocus K J := by
     change z ∈ MvPolynomial.zeroLocus K
-      (I.map (MvPolynomial.rename Sum.inl))
+      (I.map (MvPolynomial.rename Sum.inl).toRingHom)
     rw [Ideal.map, MvPolynomial.zeroLocus_span]
     rintro _ ⟨f, hf, rfl⟩
     change MvPolynomial.eval₂ (algebraMap k K) z

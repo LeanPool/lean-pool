@@ -53,12 +53,12 @@ def closedUnion {X : Type*} [TopologicalSpace X] (s t : Set X)
       ext x
       exact ⟨fun h h' ↦ hd.notMem_of_mem_left h h', fun h ↦ x.property.resolve_right h⟩
     rw [he]
-    exact (ht.preimage continuous_subtype_val).isOpen_compl
+    exact (ht.preimage continuous_subtypeVal).isOpen_compl
   · have he : (Subtype.val ⁻¹' t : Set ↥(s ∪ t)) = (Subtype.val ⁻¹' s)ᶜ := by
       ext x
       exact ⟨fun h h' ↦ hd.notMem_of_mem_right h h', fun h ↦ x.property.resolve_left h⟩
     rw [he]
-    exact (hs.preimage continuous_subtype_val).isOpen_compl
+    exact (hs.preimage continuous_subtypeVal).isOpen_compl
 
 /-- The complement of two open bounded intervals. -/
 theorem complement_twoOpen : (Ioo (2 : ℝ) 4 ∪ Ioo 5 6)ᶜ =

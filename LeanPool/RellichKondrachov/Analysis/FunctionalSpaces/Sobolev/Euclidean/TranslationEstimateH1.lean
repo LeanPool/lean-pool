@@ -90,8 +90,10 @@ theorem norm_translateL2_sub_h1ToL2_le (a : E) (u : ↥(h1 (μ := μ) (E := E)))
   have hRange : (LinearMap.range (graph (μ := μ) (E := E)) : Set V) ⊆ S := by
     rintro v ⟨f, rfl⟩
     -- Reduce to the `C¹_c` estimate.
-    simpa [S, graph, toL2Linear, toL2GradLinear] using
-      norm_translateL2_sub_toL2_le (μ := μ) (E := E) a f
+    change ‖translateL2 (μ := μ) (F := ℝ) a (toL2 (μ := μ) (E := E) f) -
+        toL2 (μ := μ) (E := E) f‖ ≤
+      ‖a‖ * ‖toL2Grad (μ := μ) (E := E) f‖
+    exact norm_translateL2_sub_toL2_le (μ := μ) (E := E) a f
   have hClosure :
       closure (LinearMap.range (graph (μ := μ) (E := E)) : Set V) ⊆ S :=
     closure_minimal hRange hS_closed
@@ -102,7 +104,7 @@ theorem norm_translateL2_sub_h1ToL2_le (a : E) (u : ↥(h1 (μ := μ) (E := E)))
         (u : V) ∈
           ((LinearMap.range (graph (μ := μ) (E := E))).topologicalClosure :
             Set V) := by
-      have hu0 : (u : V) ∈ h1 (μ := μ) (E := E) := u.2
+      have hu0 : (u : V) ∈ h1 (μ := μ) (E := E) := u.property
       dsimp [h1] at hu0
       exact hu0
     have hu1 :

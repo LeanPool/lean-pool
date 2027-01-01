@@ -151,7 +151,8 @@ theorem periodize_projBump_eq (b : ContDiffBump (0 : ℂ))
       rw [mem_closedBall, dist_eq_norm]
       exact (show ‖(γ : ℂ) + x - a i‖ < b.rOut by
         rw [show (γ : ℂ) + x - a i = (γ : ℂ) + (x - a i) by ring]; exact not_le.1 hlt).le)
-    refine add_notMem_sq_of_mem_interior hmem ((squareLattice N).neg_mem γ.2) (neg_ne_zero.2 h0) ?_
+    refine add_notMem_sq_of_mem_interior hmem ((squareLattice N).neg_mem γ.property)
+        (neg_ne_zero.2 h0) ?_
     rwa [add_neg_cancel_comm]
 
 omit [NeZero N] in

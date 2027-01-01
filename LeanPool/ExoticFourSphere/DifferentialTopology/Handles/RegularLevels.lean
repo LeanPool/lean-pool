@@ -171,7 +171,7 @@ lemma levelSet_size (x : levelSet f s) {l : X → Y}
      inverseSmoothAt := smooth_of_subtype_val (levelSet_immersionAt _) ((SmoothAt.right (e ▸
        b.inverseSmoothAt)).congrOfEqOnNhd z)
      leftInverseNear := by
-       filter_upwards [continuous_subtype_val.continuousAt.eventually b.leftInverseNear] with y w
+       filter_upwards [continuous_subtypeVal.continuousAt.eventually b.leftInverseNear] with y w
        have d : (s, l y.val) = (f y.val, l y.val) := Prod.ext y.prop.symm rfl
        exact (congr_arg _ ((congr_arg r d).trans (show _ = y.val from w))).trans
          (toSubtypeOrDefault_at (K := levelSet f s) y)

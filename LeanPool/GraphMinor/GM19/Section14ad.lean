@@ -140,7 +140,8 @@ theorem march_arc {ε : Set ↥Tᶜ → Bool} (hε : ∀ C ∈ cuffs ↥Tᶜ, ε
   (i : ℕ) :
     arcMarch s.isSurface (flipOf ε (s.arc W i)) (s.arc W i) = [s.vx W i, s.vx W (i + 1)] := by
   obtain ⟨x, hx, -⟩ := s.arc_reg W i
-  rw [flipOf_eq ε (s.cf_mem W.2) ⟨x, hx⟩ (s.arc_cf W i), hε _ (s.cf_mem W.2), s.cuffDir_cf]
+  rw [flipOf_eq ε (s.cf_mem W.property) ⟨x, hx⟩ (s.arc_cf W i), hε _ (s.cf_mem W.property),
+      s.cuffDir_cf]
 
 end Slice
 

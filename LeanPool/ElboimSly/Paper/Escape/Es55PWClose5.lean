@@ -46,19 +46,19 @@ theorem pwc_conSet {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {n : 
     (hring : ¬ ∃ e : Edge (k + 2), e.Mem (escPoint n (escJ n) u i) ∧
       Rings (cycSlice 0 ν) e (β' : ℝ))
     {v w : EscV k} {r : ℝ≥0}
-    (hbw : (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).1.fn r = w)
+    (hbw : (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).val.fn r = w)
     (hbQ : ∀ s : ℝ≥0, 0 < s → s ≤ r →
-      (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).1.left s ∈
+      (envPath ν ((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false)).val.left s ∈
         escQ (escJ n) u)
     {tstar : ℝ} {Pt : CycPath (k + 2)}
     (hts : tstar = cycFloor β ((escXi (escWalk ν) (escBlock (escJ n) u)).toReal + 4 ^ escJ n)
       - r - (escXi (escWalk ν) (escBlock (escJ n) u)).toReal)
     (htspos : 0 < tstar)
-    (hP : PWPath β (escJ n) u v w tstar Pt) (hPt0 : Pt.1.fn 0 = v)
+    (hP : PWPath β (escJ n) u v w tstar Pt) (hPt0 : Pt.val.fn 0 = v)
     (hagree : ∀ s : ℝ≥0, (s : ℝ) < tstar →
       cycWalk (copyEnv ν 0) 0 0
-        ((escXi (escWalk ν) (escBlock (escJ n) u)).toReal + s) = Pt.1.fn s)
-    (hlim : ∃ l : ℝ, l < tstar ∧ ∀ s : ℝ≥0, l < s → (s : ℝ) < tstar → Pt.1.fn s = w) :
+        ((escXi (escWalk ν) (escBlock (escJ n) u)).toReal + s) = Pt.val.fn s)
+    (hlim : ∃ l : ℝ, l < tstar ∧ ∀ s : ℝ≥0, l < s → (s : ℝ) < tstar → Pt.val.fn s = w) :
     ν ∈ escConSet β n u i := by
   classical
   have hβ : 0 < β := Fact.out
@@ -76,7 +76,7 @@ theorem pwc_conSet {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {n : 
   have hWh : ∀ x, 0 ≤ x → cycWalk (cycSlice 0 ν) 0 0 x = fwdTraj hμ 0 0 x := by
     intro x hx
     rw [cycWalk_of_nonneg hμ 0 0 hx, zero_add]
-  have hagree' : ∀ s : ℝ≥0, (s : ℝ) < tstar → fwdTraj hμ 0 0 (ξr + s) = Pt.1.fn s := by
+  have hagree' : ∀ s : ℝ≥0, (s : ℝ) < tstar → fwdTraj hμ 0 0 (ξr + s) = Pt.val.fn s := by
     intro s hs
     rw [← hWh _ (by positivity)]
     exact hagree s hs
@@ -86,7 +86,7 @@ theorem pwc_conSet {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {n : 
     have : cycIntPhase β tp = β' := hphase
     unfold cycIntPhase at this
     linarith
-  have hr0 : 0 ≤ (r : ℝ) := r.2
+  have hr0 : 0 ≤ (r : ℝ) := r.val_nonneg
   have hrt : (r : ℝ) < tp := by linarith
   -- the backward entry
   have hη : ∃ a0 < (β' : ℝ) - r, ∀ τ ∈ Ioo a0 ((β' : ℝ) - r),
@@ -100,7 +100,7 @@ theorem pwc_conSet {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {n : 
     have hs2 : s - ξr < tstar := by linarith [hs.2]
     set s' : ℝ≥0 := (s - ξr).toNNReal with hs'
     have hs'R : (s' : ℝ) = s - ξr := Real.coe_toNNReal _ (le_trans (le_max_right _ _) hs1.le)
-    have h1 : fwdTraj hμ 0 0 (ξr + s') = Pt.1.fn s' := hagree' s' (by rw [hs'R]; exact hs2)
+    have h1 : fwdTraj hμ 0 0 (ξr + s') = Pt.val.fn s' := hagree' s' (by rw [hs'R]; exact hs2)
     rw [hs'R, show ξr + (s - ξr) = s by ring] at h1
     rw [h1]
     exact hlw s' (by rw [hs'R]; exact lt_of_le_of_lt (le_max_left _ _) hs1)
@@ -133,7 +133,7 @@ theorem pwc_conSet {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {n : 
     have hle : cycTreg (cycSlice 0 ν) ≤ ENNReal.ofReal ((N : ℝ) * β) := by
       unfold cycTreg
       exact iInf_le (fun x : {k : ℕ // 1 ≤ k ∧ cycWalk (cycSlice 0 ν) 0 0 ((k : ℝ) * β) = 0} =>
-        ENNReal.ofReal ((x.1 : ℝ) * β)) ⟨N, hN, by rw [hWh _ (by positivity)]; exact hz⟩
+        ENNReal.ofReal ((x.val : ℝ) * β)) ⟨N, hN, by rw [hWh _ (by positivity)]; exact hz⟩
     have := lt_of_lt_of_le hξtreg hle
     exact (ENNReal.lt_ofReal_iff_toReal_lt hξtop).1 this
   have hno := pwc_noZero (j := j) (u := u) (v := v) (w := w) (ξ := ξr) (tp := tp) (r := r)

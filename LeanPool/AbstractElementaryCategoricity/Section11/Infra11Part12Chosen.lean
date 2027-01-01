@@ -66,19 +66,20 @@ theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
       ∃ (R : ∀ s, s ∈ L → Set ((Gd.G Y).vertex s).carrier)
         (b : {a : GLSubext Gd sf f // complementTotal a.extra ≤ max #ι ℵ₀}),
         ((∀ s hs, R s hs ⊆ targetComplement Gd f Q s hs) ∧ (∀ s hs, #(R s hs) ≤ max #ι ℵ₀) ∧
-          a.1.SupportedBy Gd R) ∧ a.1.Le b.1 ∧
-          ∀ s hs y, y ∈ R s hs → ∃ x, b.1.h.onVertex s x = y := by
+          a.val.SupportedBy Gd R) ∧ a.val.Le b.val ∧
+          ∀ s hs y, y ∈ R s hs → ∃ x, b.val.h.onVertex s x = y := by
     intro a
-    obtain ⟨R, hRC, hRκ, hsupp⟩ := infra_11_12_ch_support K S W Gd hD hls0 Q hQ hfQ a.1 hκ a.2
+    obtain ⟨R, hRC, hRκ, hsupp⟩ :=
+      infra_11_12_ch_support K S W Gd hD hls0 Q hQ hfQ a.val hκ a.property
     obtain ⟨b, hab, hb, hreq⟩ := infra_11_12_ch_include K S W Gd T hT hbd μ (hE2.1 hμ2) X Y sf f
-      a.1 R hκ hκμ a.2 hRκ
+      a.val R hκ hκμ a.property hRκ
     exact ⟨R, ⟨b, hb⟩, ⟨hRC, hRκ, hsupp⟩, hab, hreq⟩
   choose R nxt hR using hstep
   let seq : ℕ → {a : GLSubext Gd sf f // complementTotal a.extra ≤ max #ι ℵ₀} :=
     fun m => Nat.rec a0 (fun _ a => nxt a) m
   obtain ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, hcov, htot, hQ'⟩ :=
     infra_11_12_ch_union K S W Gd hD hls0 T2 hT2 hlim μ hμ2 hlam0 X Y sf hsf f hfa Q hQ hfQ hκ hκμ
-      (fun m => (seq m).1) (fun m => R (seq m))
+      (fun m => (seq m).val) (fun m => R (seq m))
       (fun m => (hR (seq m)).2.1) (fun m => (hR (seq m)).1.1) (fun m => (hR (seq m)).1.2.1)
       (fun m => (hR (seq m)).1.2.2) (fun m => (hR (seq m)).2.2)
   refine ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, fun i => ?_, htot, hQ'⟩

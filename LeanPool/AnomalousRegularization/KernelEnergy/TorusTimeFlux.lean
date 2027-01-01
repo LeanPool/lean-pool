@@ -258,7 +258,7 @@ theorem matrix_nonneg (i j : ι) :
   intro d _
   apply div_nonneg
   · exact mul_nonneg ENNReal.toReal_nonneg
-      ((P.hS i j α).2.2.1 (d.1 - 2) (by have := Finset.mem_Icc.1 d.2; omega))
+      ((P.hS i j α).2.2.1 (d.val - 2) (by have := Finset.mem_Icc.1 d.property; omega))
   · exact mul_nonneg P.diffusivity_pos.le (pow_nonneg (P.hr i j α).le _)
 
 theorem theta_nonneg_of_component (i : ι) : 0 ≤ P.θ :=
@@ -514,7 +514,7 @@ theorem coupledIntegratedRhs_sub_flux_forcing (K : ι → ℕ) (D : ℕ) (ν ρ 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -582,13 +582,13 @@ theorem fluxTerm_time_stronglyMeasurable
     (V : Set.Icc a b → ∀ i, TorusHk (k + 1) (h i)) (hV : StronglyMeasurable V)
     (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
     StronglyMeasurable (fun t : Set.Icc a b => P.fluxTerm t t.property (V t) i j α d) := by
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + D - 1 := by
-    have := Finset.mem_Icc.1 d.2
+  have hlow : k + ((d.val - 2) + 1) ≤ k + D - 1 := by
+    have := Finset.mem_Icc.1 d.property
     omega
   have hY := (truncateTorusHk (E := G i j α) hlow).continuous.comp_stronglyMeasurable
     (P.lift_time_stronglyMeasurable V hV i j α)
   exact torusKernelFluxTerm_time_stronglyMeasurable
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j α d) (P.hB_fin i j α d) (P.hB_meas i j α d)
     (P.hB_smooth i j α d) (P.hB_per i j α d) _ hY
 
@@ -794,7 +794,7 @@ theorem noLocalOrders (i j : ι) (d : admissibleOrders (fun _ : ι => k) 0 i j) 
 
 /-- The zero local coefficient for an evolution driven by the separate kernel flux. -/
 def noLocalCoefficient (i j : ι) (d : admissibleOrders (fun _ : ι => k) 0 i j) :
-    ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i) :=
   (noLocalOrders (k := k) i j d).elim
 

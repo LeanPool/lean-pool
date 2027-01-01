@@ -59,7 +59,7 @@ def torusDescend [TopologicalSpace F] (h : (Fin 3 → ℝ) → F) (hc : Continuo
 
 /-- The linear map `ℝ³ → E` with partial derivatives `v`: `k ↦ Σᵢ kᵢ vᵢ`. -/
 def ofPartials : (Fin 3 → E) →L[ℝ] (Fin 3 → ℝ) →L[ℝ] E :=
-  ∑ i : Fin 3, (ContinuousLinearMap.smulRightL ℝ (Fin 3 → ℝ) E
+  ∑ i : Fin 3, (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin 3 → ℝ) E
     (ContinuousLinearMap.proj i)).comp (ContinuousLinearMap.proj i)
 
 /-- `g` has partial derivatives `Dg` on the torus: the periodic lift of `g` has Fréchet derivative
@@ -70,7 +70,7 @@ def HasTorusDeriv (g : C(Torus3, E)) (Dg : C(Torus3, Fin 3 → E)) : Prop :=
 
 /-- Translation `g ↦ g(· + a)` on `C(T³, E)`. -/
 def torusShift (a : Torus3) : C(Torus3, E) →L[ℝ] C(Torus3, E) :=
-  ContinuousMap.compCLM (R := ℝ) E (Homeomorph.addRight a : C(Torus3, Torus3))
+  ContinuousMap.compCLM (R := ℝ) E (Homeomorph.addRight a).toContinuousMap
 
 /-- The directional derivative `x ↦ Σᵢ kᵢ Dg(x)ᵢ` of a function with partial derivatives `Dg`. -/
 def evalAt (k : Fin 3 → ℝ) : C(Torus3, Fin 3 → E) →L[ℝ] C(Torus3, E) :=

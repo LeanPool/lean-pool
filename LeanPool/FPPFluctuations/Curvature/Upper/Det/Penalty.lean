@@ -42,7 +42,7 @@ private theorem upper_det_deriv_bound (μ : PtNorm 1) (mode : ScPenaltyChoice)
     (lam p r : ℝ) (hlam : 0 < lam) (i : Fin 2) (s : ℝ) :
     |deriv (upperPenalty μ mode lam p r i) s| ≤ match mode with
       | .symm M => |M|
-      | .asymm δ => |r| * (|μ.1 (pt2 0 1) - δ| + |p|) := by
+      | .asymm δ => |r| * (|μ.val (pt2 0 1) - δ| + |p|) := by
   have h := upper_det_sqrt_deriv hlam s
   have hp := Real.sqrt_pos.mpr (add_pos_of_pos_of_nonneg (sq_pos_of_pos hlam) (sq_nonneg s))
   have hs : |s / Real.sqrt (lam ^ 2 + s ^ 2)| ≤ 1 := by
@@ -57,7 +57,7 @@ private theorem upper_det_deriv_bound (μ : PtNorm 1) (mode : ScPenaltyChoice)
   | asymm δ =>
       let e : ℝ := if i = 0 then 1 else -1
       have he : |e| = 1 := by dsimp only [e]; split <;> norm_num
-      let m := μ.1 (pt2 0 1)
+      let m := μ.val (pt2 0 1)
       change |deriv (scPenAsym m δ lam p r e) s| ≤ |r| * (|m - δ| + |p|)
       have hsub : HasDerivAt (fun y => (m - δ) * Real.sqrt (lam ^ 2 + y ^ 2) - e * p * y)
           ((m - δ) * (s / Real.sqrt (lam ^ 2 + s ^ 2)) - e * p) s :=
@@ -95,7 +95,7 @@ theorem upper_det_penalty_deriv_uniform (μ : PtNorm 1) (mode : ScPenaltyChoice)
       obtain ⟨C, hC⟩ := hbound
       obtain ⟨B, hB, hp⟩ := upper_det_bounded_of_eventually (hC.mono fun _ h => h.1)
       obtain ⟨D, _, hr⟩ := upper_det_bounded_of_eventually (hC.mono fun _ h => h.2)
-      let m := μ.1 (pt2 0 1)
+      let m := μ.val (pt2 0 1)
       refine ⟨max 1 (D * (|m - δ| + B)), le_max_left _ _, fun j i s => ?_⟩
       exact (upper_det_deriv_bound μ (.asymm δ) lam (p j) (r j) hlam i s).trans
         ((mul_le_mul (hr j) (add_le_add (le_refl |m - δ|) (hp j)) (by positivity)

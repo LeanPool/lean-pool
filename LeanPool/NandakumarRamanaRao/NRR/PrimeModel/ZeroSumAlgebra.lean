@@ -45,7 +45,7 @@ namespace ZeroSum
 def equivKernel (n : ℕ) :
     ZeroSum n ≃ LinearMap.ker (coordinateSum n) where
   toFun v := ⟨fun i => v i, v.sum_coe⟩
-  invFun v := ⟨v.1, v.2⟩
+  invFun v := ⟨v.val, v.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -79,7 +79,7 @@ instance instContinuousNeg : ContinuousNeg (ZeroSum n) where
     refine continuous_induced_rng.2 ?_
     change Continuous (fun a : ZeroSum n => fun i => -a i)
     exact continuous_pi fun i =>
-      ((continuous_apply i).comp continuous_subtype_val).neg
+      ((continuous_apply i).comp continuous_subtypeVal).neg
 
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (ZeroSum n) :=
   IsTopologicalAddGroup.mk
@@ -113,7 +113,7 @@ end ZeroSum
 noncomputable def ZeroSum.linearEquivKer :
     ZeroSum n ≃ₗ[ℝ] LinearMap.ker (coordinateSum n) where
   toFun v := ⟨fun i => v i, v.sum_coe⟩
-  invFun v := ⟨v.1, v.2⟩
+  invFun v := ⟨v.val, v.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

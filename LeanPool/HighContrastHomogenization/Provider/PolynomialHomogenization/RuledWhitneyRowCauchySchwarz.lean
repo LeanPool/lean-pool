@@ -198,7 +198,7 @@ theorem ofReal_abs_volumeAverage_le_whitneyRow_cauchySchwarz
     · intro hx
       obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp hx
       exact Set.mem_iUnion.mpr ⟨i.1,
-        Set.mem_iUnion₂.mpr ⟨i.2.1, i.2.2, hxi⟩⟩
+        Set.mem_iUnion₂.mpr ⟨i.2.val, i.2.property, hxi⟩⟩
     · intro hx
       obtain ⟨a, hx⟩ := Set.mem_iUnion.mp hx
       obtain ⟨w, hw, hxw⟩ := Set.mem_iUnion₂.mp hx

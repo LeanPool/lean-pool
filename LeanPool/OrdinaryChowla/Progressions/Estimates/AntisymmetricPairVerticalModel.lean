@@ -714,7 +714,7 @@ theorem exists_antisymmetric_pair_local_partition (a : ℕ) :
   · simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp ((t + B) ^ B)) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hcard 2
-      _ = Real.exp (2 * (t + B) ^ B) := (Real.exp_nat_mul _ 2).symm
+      _ = Real.exp (2 * (t + B) ^ B) := (Real.exp_natCast_mul 2 _).symm
       _ ≤ _ := Real.exp_le_exp.mpr htwo
   · intro k out
     have hE := cyclicWrapExceptional_density_le (0 : ZMod N) hρ.le

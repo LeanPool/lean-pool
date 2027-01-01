@@ -81,7 +81,8 @@ noncomputable def refl (hp : Nat.Prime p) (F : ZeroFreeMap hp) :
 noncomputable def symm
     {hp : Nat.Prime p} {F₀ F₁ : ZeroFreeMap hp}
     (H : ZeroFreeHomotopy hp F₀ F₁) : ZeroFreeHomotopy hp F₁ F₀ where
-  map := ⟨fun z => H.map (z.1, ⟨1 - z.2.1, by constructor <;> linarith [z.2.2.1, z.2.2.2]⟩), by
+  map := ⟨fun z => H.map (z.1, ⟨1 - z.2.val, by constructor <;> linarith [z.2.property.1,
+                                                  z.2.property.2]⟩), by
     fun_prop⟩
   map_zero := by intro x; simpa using H.map_one x
   map_one := by intro x; simpa using H.map_zero x
@@ -94,32 +95,33 @@ noncomputable def trans
     (H₀₁ : ZeroFreeHomotopy hp F₀ F₁)
     (H₁₂ : ZeroFreeHomotopy hp F₁ F₂) :
     ZeroFreeHomotopy hp F₀ F₂ where
-  map := ⟨fun z => if z.2.1 ≤ 1 / 2 then
-      H₀₁.map (z.1, ⟨min (2 * z.2.1) 1, by
+  map := ⟨fun z => if z.2.val ≤ 1 / 2 then
+      H₀₁.map (z.1, ⟨min (2 * z.2.val) 1, by
         constructor
-        · exact le_min (by nlinarith [z.2.2.1]) zero_le_one
+        · exact le_min (by nlinarith [z.2.property.1]) zero_le_one
         · exact min_le_right _ _⟩)
     else
-      H₁₂.map (z.1, ⟨max (2 * z.2.1 - 1) 0, by
+      H₁₂.map (z.1, ⟨max (2 * z.2.val - 1) 0, by
         constructor
         · exact le_max_right _ _
-        · exact max_le (by nlinarith [z.2.2.2]) zero_le_one⟩), by
+        · exact max_le (by nlinarith [z.2.property.2]) zero_le_one⟩), by
     apply Continuous.if_le
     · fun_prop
     · fun_prop
     · fun_prop
     · fun_prop
     · intro z hz
-      have hleft : (⟨min (2 * z.2.1) 1, by
+      have hleft : (⟨min (2 * z.2.val) 1, by
           constructor
-          · exact le_min (by nlinarith [z.2.2.1]) zero_le_one
+          · exact le_min (by nlinarith [z.2.property.1]) zero_le_one
           · exact min_le_right _ _⟩ : Set.Icc (0 : Real) 1) = 1 := by
         apply Subtype.ext
         simp [hz]
-      have hright : (⟨max (2 * z.2.1 - 1) 0, by
+      have hright : (⟨max (2 * z.2.val - 1) 0, by
           constructor
           · exact le_max_right _ _
-          · exact max_le (by nlinarith [z.2.2.2]) zero_le_one⟩ : Set.Icc (0 : Real) 1) = 0 := by
+          · exact max_le (by nlinarith [z.2.property.2]) zero_le_one⟩ : Set.Icc
+                (0 : Real) 1) = 0 := by
         apply Subtype.ext
         simp [hz]
       rw [hleft, hright]
@@ -128,31 +130,31 @@ noncomputable def trans
   map_one := by intro x; norm_num; exact H₁₂.map_one x
   equivariant := by
     intro g x t
-    change (if t.1 ≤ 1 / 2 then H₀₁.map (g • x, _) else H₁₂.map (g • x, _)) =
-      g • (if t.1 ≤ 1 / 2 then H₀₁.map (x, _) else H₁₂.map (x, _))
-    by_cases h : t.1 ≤ 1 / 2
+    change (if t.val ≤ 1 / 2 then H₀₁.map (g • x, _) else H₁₂.map (g • x, _)) =
+      g • (if t.val ≤ 1 / 2 then H₀₁.map (x, _) else H₁₂.map (x, _))
+    by_cases h : t.val ≤ 1 / 2
     · simp only [ite_eq_left h]
       exact H₀₁.equivariant g x _
     · simp only [ite_eq_right h]
       exact H₁₂.equivariant g x _
   zeroFree := by
     intro x t
-    change (if t.1 ≤ 1 / 2 then H₀₁.map (x, _) else H₁₂.map (x, _)) ≠ 0
+    change (if t.val ≤ 1 / 2 then H₀₁.map (x, _) else H₁₂.map (x, _)) ≠ 0
     split_ifs <;> first | exact H₀₁.zeroFree x _ | exact H₁₂.zeroFree x _
 
 /-- Straight-line homotopy, under a pointwise nonvanishing hypothesis. -/
 noncomputable def segment
     {hp : Nat.Prime p} (F₀ F₁ : ZeroFreeMap hp)
     (hseg : ∀ x (t : Set.Icc (0 : Real) 1),
-      (1 - t.1) • F₀.map x + t.1 • F₁.map x ≠ 0) :
+      (1 - t.val) • F₀.map x + t.val • F₁.map x ≠ 0) :
     ZeroFreeHomotopy hp F₀ F₁ where
-  map := ⟨fun z => (1 - z.2.1) • F₀.map z.1 + z.2.1 • F₁.map z.1, by fun_prop⟩
+  map := ⟨fun z => (1 - z.2.val) • F₀.map z.1 + z.2.val • F₁.map z.1, by fun_prop⟩
   map_zero := by intro x; simp
   map_one := by intro x; simp
   equivariant := by
     intro g x t
-    change (1 - t.1) • F₀.map (g • x) + t.1 • F₁.map (g • x) =
-      g • ((1 - t.1) • F₀.map x + t.1 • F₁.map x)
+    change (1 - t.val) • F₀.map (g • x) + t.val • F₁.map (g • x) =
+      g • ((1 - t.val) • F₀.map x + t.val • F₁.map x)
     rw [F₀.equivariant g x, F₁.equivariant g x]
     funext i
     simp only [PrimeSymmetry.smul_coordinate_apply, Pi.add_apply, Pi.smul_apply]

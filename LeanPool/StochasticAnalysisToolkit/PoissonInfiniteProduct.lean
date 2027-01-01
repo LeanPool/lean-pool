@@ -58,9 +58,9 @@ almost surely. -/
 theorem ae_tendsto_avg_infinitePi_poissonMeasure (r : ℝ≥0) :
     ∀ᵐ ω ∂Measure.infinitePi (fun _ : ℕ => poissonMeasure r),
       Tendsto (fun n : ℕ => (∑ k ∈ range n, (ω k : ℝ)) / n) atTop (𝓝 r) := by
-  have h := ae_tendsto_avg_infinitePi (poissonMeasure r)
-    (TauCeti.Probability.integrable_natCast_rpow_poissonMeasure r zero_le_one |>.congr
-      (by simp))
+  have h := ae_tendsto_avg_infinitePi (poissonMeasure r) (by
+    simpa only [Real.rpow_one] using
+      TauCeti.Probability.integrable_natCast_rpow_poissonMeasure r 1)
   rwa [TauCeti.Probability.integral_natCast_poissonMeasure] at h
 
 /-- **Infinite products of Poisson laws with different intensities are mutually singular.**

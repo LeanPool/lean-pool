@@ -33,16 +33,16 @@ variable {a ι S K R} [Fintype ι] [Fintype S] [Field K] [CommRing R] [Algebra K
 /-- For distinct r₁, …, r_a in a field, ∑ᵢ ∏_{k ≠ i} (X rᵢ − r_k)/(rᵢ − r_k) · s_l(r₁, …, X rᵢ, …,
 r_a) = s_l(r) · ∑ⱼ X^(l j), where s_l(r) = `rootCoeffEval` r (`genericSchur l`). -/
 lemma sum_lagrange_smul_rootCoeffEval (l : Fin a → ℕ) (r : Fin a ↪ K) : ∑ i, aeval (X * C (r i))
-  (Lagrange.basis univ r i) • rootCoeffEval (univ.1.map fun k ↦ ite (k = i) X 1 * C (r k))
-  (genericSchur l) = C (rootCoeffEval (univ.1.map r) (genericSchur l)) * ∑ j, X ^ l j := by
+  (Lagrange.basis univ r i) • rootCoeffEval (univ.val.map fun k ↦ ite (k = i) X 1 * C (r k))
+  (genericSchur l) = C (rootCoeffEval (univ.val.map r) (genericSchur l)) * ∑ j, X ^ l j := by
   erw [← rootCoeffEval_map, Multiset.map_map, ← mul_left_inj' (det_vandermonde_ne_zero_iff'.2
-    (C_injective.comp r.2)), mul_right_comm, rootCoeffEval_genericSchur_mul_det, sum_mul]
+    (C_injective.comp r.inj')), mul_right_comm, rootCoeffEval_genericSchur_mul_det, sum_mul]
   simp_rw [smul_mul_assoc, ← mul_smul_comm]
   refine .trans (sum_congr _ _ fun i ↦ (congrArg _ ?_).trans (rootCoeffEval_genericSchur_mul_det
     ..)) (by simp [← Equiv.eq_symm_apply, det_apply', sum_comm, ← mul_sum, sum_mul,
     -ite_mul, mul_assoc, X_pow_mul, mul_pow, Equiv.sum_comp _ (X ^ l ·)])
   rw [← det_updateRow_sum _ i fun _ ↦ aeval _ _]
-  congr with k j; have := congr(aeval (X * C (r i)) $(eq_interpolate r.2.injOn
+  congr with k j; have := congr(aeval (X * C (r i)) $(eq_interpolate r.inj'.injOn
     (by simp : degree (X ^ ↑j) < #univ))); by_cases k = i <;> simp_all [mul_comm (_ ^ _)]
 
 open MvPolynomial RingOfIntegers Finsupp ComplexConjugate Fint
@@ -53,11 +53,14 @@ omit [Fintype ι] in
 lemma algebraicIndependent_emb {E} [Field E] [NumberField E] : AlgebraicIndependent ℂ
     fun (p : ι × (E →+* ℂ)) (α : ι → _) ↦ p.2 (2 * α p.1 : 𝓞 E) :=
   algebraicIndependent_iff.2 fun P h ↦ funext fun v ↦ let b := canonicalEmbedding.latticeBasis E
-  by simpa [aeval_bind₁, two_mul, by simpa [↓funext_iff] using b.sum_repr] using congr(aeval
-      (fun p ↦ b.repr (v ⟨p.1, ·⟩ / 2) p.2) $((funext_set _ (fun _ ↦ infinite_range_of_injective
-      Nat.cast_injective) (by simpa [← range_piMap, ← aeval_eq_eval, aeval_bind₁, b, two_mul,
+  by simpa [comp_aeval_apply, two_mul,
+    by simpa [↓_root_.funext_iff] using b.sum_repr] using congr(MvPolynomial.aeval
+      (fun (p : ι × _) ↦ b.repr (v ⟨p.1, ·⟩ / 2) p.2)
+      $((funext_set _ (fun _ ↦ infinite_range_of_injective
+      Nat.cast_injective) (by simpa [← range_piMap, ← aeval_eq_eval, comp_aeval_apply, b, two_mul,
       comp_aeval_apply] using fun z : _ × _ → ℕ ↦ (congr(Pi.evalAlgHom ℂ _ (∑ k, z ⟨·, k⟩ *
-      basis E k) $h))) : P.bind₁ (fun (i, σ) ↦ 2 • ∑ k, .X (i, k) * .C (b k σ)) = 0)))
+      basis E k) $h))) : P.aeval (fun (i, σ) ↦
+      2 • ∑ k, .X (i, k) * .C (b k σ)) = (0 : MvPolynomial (ι × _) ℂ))))
 
 /-- Let the functions c(i, σ) be algebraically independent, |ι| ≥ total degree of q σ, and each
 multiset x j σ have a elements. A linear form killing the families j ↦ ∏_{i,σ} ∏_{t ∈ x j σ}
@@ -67,13 +70,13 @@ lemma map_prod_rootCoeffEval_eq_zero {A} {q : S → MvPolynomial (Fin a) ℤ} (h
   card ι) {c : ι × S → A → K} (hc : AlgebraicIndependent K c) {J} {x : J → S → _} (hx : ∀ j σ,
   (x j σ).card = a) (L : _ →ₗ[K] K) (h : ∀ α, L (fun j ↦ ∏ i, ∏ σ, ((x j σ).map (1 - algebraMap
   K R (c (i, σ) α) * ·)).prod) = 0) : L (fun j ↦ ∏ σ, rootCoeffEval (x j σ) (q σ)) = 0 := by
-  let e σ (k : Fin a.succ) j := (-1) ^ k.1 * (x j σ).esymm k
+  let e σ (k : Fin a.succ) j := (-1) ^ k.val * (x j σ).esymm k
   rw [← prod_fn]; refine (show ∏ σ, ∏ _ : ι, span K (.range (e σ)) ≤ L.ker by
     suffices vanishes : ∀ y : ι × S → Fin (a + 1), L (∏ i, e i.2 (y i)) = 0 by
       simpa [↓← prod_prod_type_right', prod_span, span_le, ← image_fintype_prod_pi,
         ← range_piMap] using vanishes
     exact linearIndependent_iff.1 (((basisMonomials _ K).linearIndependent.map_injOn
-      (MvPolynomial.aeval c).toLinearMap hc.injOn).comp _ (equivFunOnFinite.4.injective.comp
+      (MvPolynomial.aeval c).toLinearMap hc.injOn).comp _ (equivFunOnFinite.right_inv.injective.comp
       Fin.val_injective.comp_left)) _ (by
       simpa [funext_iff, ↓← prod_prod_type', prod_univ_sum, prod_smul, ← sum_fn, mul_comm,
         e, ↓← Algebra.smul_def, ← Pi.smul_def, prod_fn, aeval_eq_eval₂Hom,
@@ -88,7 +91,7 @@ lemma map_prod_rootCoeffEval_eq_zero {A} {q : S → MvPolynomial (Fin a) ℤ} (h
     apply subset_span
     exact ⟨0, by ext; simp [e, Multiset.esymm]⟩
   refine sum_mem fun d h ↦ zsmul_mem
-    ((pow_le_pow_right' (Submodule.one_le.mpr oneInSpan) ((le_totalDegree h).trans (hι σ))) ?_) _
+    ((pow_le_pow_right (Submodule.one_le.mpr oneInSpan) ((le_totalDegree h).trans (hι σ))) ?_) _
   simpa [sum_fintype, prod_fn, prod_X_sub_C_coeff, *, e] using prod_pow_mem_graded (span K
     (.range (e σ)) ^ · :) 1 (e σ ·.castSucc.rev) d (by simp [mem_span_of_mem])
 
