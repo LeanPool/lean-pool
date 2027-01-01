@@ -1,0 +1,43 @@
+slug: c19-weyl-law
+title: Ordered spatial Weyl law for the C19 cubic-lattice symbol
+summary: >-
+  At each fixed off-spectrum threshold, the complete native periodic Fourier
+  count eventually agrees with its three-dimensional continuum comparison
+  count. Taking the spatial radius large afterward gives the ball coefficient
+  4 pi/3 for one scalar spatial character per integer label. The refinement
+  threshold may depend on radius; no measured-frequency law is claimed.
+branch: mathematical physics
+entry_module: LeanPool.C19WeylLaw
+authors:
+- G. D. Partin
+source:
+  title: LeanWeylLawDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572
+  github_repo: gpartin/LeanWeylLawDerivation
+  commit: 13063629696e6d0a0c5f9f018037ecb3d1456572
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the choice and scope of the investigation.
+  AI assistants wrote the Lean implementation and downstream port.
+main_declarations:
+- WeylC19.arbitrarily_large_off_spectrum_radius
+- WeylC19.ordered_native_spatial_weyl
+main_results:
+- declaration: WeylC19.arbitrarily_large_off_spectrum_radius
+  informal: Off-spectrum spatial radii occur arbitrarily far out.
+- declaration: WeylC19.ordered_native_spatial_weyl
+  informal: At every sufficiently large off-spectrum radius, the native
+    count divided by the cube of that radius approaches 4 pi/3 after
+    sufficiently fine lattice refinement chosen for that radius.
+tags:
+- mathematical-physics
+- spectral-theory
+- continuum-limit
+- lattice
+msc:
+- 35P20
+- 81Q20
