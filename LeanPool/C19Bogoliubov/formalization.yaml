@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Live density modes and Bogoliubov dispersion on a cubic lattice
+  description: >-
+    Two live density-visible acoustic modes exist on one polarized background. An independent
+    joint near-threshold scaling gives the full Bogoliubov dispersion for fixed resolved axis wave
+    numbers. Each frequency comes from a centered multiplier of the two-field action.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+  - 39A30
+  - 35Q55
+sources:
+- title: LeanBogoliubovDerivation
+  id: https://github.com/gpartin/LeanBogoliubovDerivation/tree/4c2e176f9f5b3abbddf19385f974ada5744729bd
+  relationship: other
+  note: Original MIT-licensed owner formalization.
+- title: Yvan Castin, Bose–Einstein condensates in atomic gases
+  id: https://arxiv.org/pdf/cond-mat/0105058v1#page=74
+  relationship: other
+  note: >-
+    Section 6.2.1, equation (261), gives the continuum Bogoliubov energy spectrum. Its square
+    supplies the quadratic-plus-quartic comparison form for the separately derived lattice
+    squared-frequency limit.
+related_formalizations:
+- name: LeanPool C19Core
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
+  relationship: other
+  note: Native action, reciprocal update, polarized force derivative and spatial stencil.
+- name: Live density modes of the cubic-lattice Jeans problem
+  id: https://github.com/LeanPool/lean-pool/pull/1766
+  relationship: other
+  note: General live history, density derivative, spatial modes and determinant witness.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Bogoliubov.two_matter_sound_speeds
+  - declaration: C19Bogoliubov.critical_density_unique
+  - declaration: C19Bogoliubov.bogoliubov_coefficients_positive
+  - declaration: C19Bogoliubov.bogoliubov_live_limit
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the mathematical target.
+review:
+  status: Local Lean build and axiom audit passed
+  notes: Independent LeanPool review is pending.
