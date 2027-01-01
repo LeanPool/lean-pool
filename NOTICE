@@ -169,10 +169,12 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/DiscreteHudson            https://github.com/zblore/discrete-hudson-lean
   LeanPool/DistanceGeometry          https://github.com/lyfar/distance-geometry-lean
   LeanPool/DistinctDistances         https://github.com/mysticflounder/distinct-distances-general-position
+  LeanPool/DolevYao1983              https://github.com/lean-crypto-proofs/dolev-yao-lean
   LeanPool/DomainTheory              https://github.com/catskillsresearch/domain_theory
   LeanPool/DrossFractionalTriangleDecomposition
                                      https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/Duality                   https://github.com/madvorak/duality
+  LeanPool/DuguePowerDomains         https://github.com/jjtripodo-lgtm/dugue-power-domains-lean
   LeanPool/DynamicMcs                https://github.com/thonmay/mcs-lean
   LeanPool/DynamicalPhi43            https://github.com/scottnarmstrong/RegularityStructures
   LeanPool/ECRuntime                 https://github.com/UAI-VUT-Brno/Runtime-analysis-of-evolutionary-computation-algorithms
@@ -499,6 +501,8 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/QuantumQuery              https://github.com/troyjlee/quantum-query-complexity
   LeanPool/QuantumZeno               https://github.com/zblore/zeno-lean
   LeanPool/QuillenSuslin             https://github.com/mycaule/lean-pool
+  LeanPool/QuotientMultisetObstructions
+                                     https://github.com/Fierthraix/quotient-multiset-obstructions
   LeanPool/Rado                      https://github.com/rkirov/jordan_pick
   LeanPool/RadoNumbersLastException  https://github.com/mathdiscoveries/rado-numbers-last-exception
   LeanPool/RainbowTournaments        https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected
@@ -540,6 +544,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SetsOfUniqueness          https://github.com/peterburton1728/sets-of-uniqueness
   LeanPool/SevenCosines              https://github.com/Tariolle/seven-cosines
   LeanPool/SeveralComplexVariables   https://github.com/bjbraams/lean-scv
+  LeanPool/Shannon1949               https://github.com/lean-crypto-proofs/secrecy-systems-lean
   LeanPool/SharpSingularity          https://github.com/yuhaolei-ctrl/sharp-singularity-lean
   LeanPool/SharpSymmetryBounds       https://github.com/carlok/sharp-symmetry-bounds-lean
   LeanPool/ShelahHalesJewett         https://github.com/gdahia/ShelahHalesJewett
@@ -655,10 +660,16 @@ MIT permission notice that follows them.
   LeanPool/C19Core                   https://github.com/gpartin/C19Core
   LeanPool/C19Ehrenfest              https://github.com/gpartin/LeanEhrenfestDerivation
   LeanPool/C19Exclusion              https://github.com/gpartin/LeanBellDerivation
+  LeanPool/C19FeynmanKac             https://github.com/gpartin/LeanFeynmanKacDerivation
   LeanPool/C19FieldSectors           https://github.com/gpartin/LeanGravityDerivation
   LeanPool/C19FreeWaveLorentz        https://github.com/gpartin/LeanLorentzInvariance
+  LeanPool/C19Goldstone              https://github.com/gpartin/LeanGoldstoneDerivation
+  LeanPool/C19Gouy                   https://github.com/gpartin/LeanGouyDerivation
+  LeanPool/C19GrossPitaevskii        https://github.com/gpartin/LeanGrossPitaevskiiDerivation
   LeanPool/C19Heisenberg             https://github.com/gpartin/leanheisenbergderivation
   LeanPool/C19JeansInstability       https://github.com/gpartin/LeanJeansDerivation
+  LeanPool/C19KortewegDeVries        https://github.com/gpartin/LeanKortewegDeVriesDerivation
+  LeanPool/C19Landau                 https://github.com/gpartin/LeanLandauDerivation
   LeanPool/C19LightDeflection        https://github.com/gpartin/LeanLensingDerivation
   LeanPool/C19Liouville              https://github.com/gpartin/LeanLiouvilleDerivation
   LeanPool/C19Maxwell                https://github.com/gpartin/LeanMaxwellDerivation
@@ -671,9 +682,11 @@ MIT permission notice that follows them.
   LeanPool/C19RadiationRecoil        https://github.com/gpartin/LeanRadiationPressureDerivation
   LeanPool/C19RydbergBinding         https://github.com/gpartin/LeanRydbergDerivation
   LeanPool/C19StressEnergy           https://github.com/gpartin/LeanStressEnergyDerivation
+  LeanPool/C19Superoscillation       https://github.com/gpartin/LeanSuperoscillationDerivation
   LeanPool/C19Talbot                 https://github.com/gpartin/LeanTalbotDerivation
   LeanPool/C19Teleportation          https://github.com/gpartin/LeanTeleportationDerivation
   LeanPool/C19Tunneling              https://github.com/gpartin/LeanTunnelingDerivation
+  LeanPool/C19WardIdentity           https://github.com/gpartin/LeanWardIdentityDerivation
   LeanPool/C19Wigner                 https://github.com/gpartin/LeanWignerDerivation
   LeanPool/C19YoungInterference      https://github.com/gpartin/LeanYoungInterferenceDerivation
   LeanPool/CakeCutting               https://github.com/lollococce/lean-envy-free-cake-cutting
@@ -810,6 +823,7 @@ MIT permission notice that follows them.
   LeanPool/SteinhausThreeGap         https://github.com/dkunert/three-gap-theorem-lean
       Copyright (c) 2026 Dirk Kunert
 
+  LeanPool/SturmianEnergy            https://github.com/LegatronX/sturmian-energy
   LeanPool/SwitchActions             https://github.com/Ranbaixin/three-weight-code-involutions
   LeanPool/TotalDominationError      https://github.com/Ranbaixin/total-domination-error
   LeanPool/TribonacciWindows         https://github.com/Ranbaixin/tribonacci-shift-complexity
