@@ -1,0 +1,38 @@
+version: v0.4
+project:
+  name: C19 Landau spectral receiver bands and fixed-medium limit
+  description: >-
+    Derives receiver phase-speed signs and crossing bands for specified
+    occupied backgrounds. On one fixed critical medium, the positive native
+    phase-speed infimum is zero.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+sources:
+- title: LeanLandauDerivation
+  id: https://github.com/gpartin/LeanLandauDerivation/tree/d8f582ba22f471fa69d6b9102d0a976672d0904a
+  relationship: other
+  note: MIT-licensed owner formalization.
+related_formalizations:
+- name: LeanPool C19Bogoliubov
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Bogoliubov
+  relationship: other
+  note: Imported live dispersion and phase-speed provider.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Landau.critical_native_speed_glb
+  - declaration: C19Landau.receiver_band_trichotomy
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the mathematical target and claim scope.
+review:
+  status: Staged Lean 4.37.0 build passed; official LeanPool precheck pending
+  notes: Spectral phase signs do not establish frictionless flow or dissipation.
