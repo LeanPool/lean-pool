@@ -4,10 +4,11 @@ project:
   name: Slow acoustic steepening and centered energy on an occupied C19 lattice
   description: >-
     The centered C19 update with live matter and regulator fields yields cubic phase dispersion
-    on its slow occupied acoustic branch. The exact axis bond and time-link residual has the
-    independently computed steepening coefficient as its mixed derivative. A coercive energy
-    controls the forced frozen tangent. An independent linearized Lax comparison matches the native cubic phase. Nonlinear packet
-    convergence remains open.
+    on its slow occupied acoustic branch. The mixed derivative of the exact axis bond and
+    time-link residual equals the stationary-current curvature. Normalizing that curvature gives
+    a negative steepening coefficient on the slow interval. A coercive energy controls the
+    forced frozen tangent. A linearized Lax comparison matches the native cubic phase after time
+    rescaling. Nonlinear packet convergence remains open.
   authors:
   - G. D. Partin
   license: MIT
@@ -21,6 +22,14 @@ sources:
   id: https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/5b42ea3a9e1daedccbb44375c7a79a561541055f
   relationship: other
   note: Original MIT-licensed owner formalization.
+- title: >-
+    Native Cubic Dispersion and Steepening on an Occupied Reciprocal Cubic Lattice:
+    A Lean 4 KdV coefficient and frozen-tangent energy checkpoint
+  id: https://doi.org/10.5281/zenodo.25767689
+  relationship: other
+  note: >-
+    Greg D. Partin's preprint describes the native dispersion, steepening coefficient, and
+    frozen-tangent estimate. The later linearized Lax comparison is in the pinned Lean source.
 - title: Gaison, Moskow, Wright and Zhang, Approximation of Polyatomic FPU Lattices by KdV Equations
   id: https://doi.org/10.1137/130941638
   relationship: other

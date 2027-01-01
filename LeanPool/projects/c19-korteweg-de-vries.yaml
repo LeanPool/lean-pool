@@ -2,10 +2,11 @@ slug: c19-korteweg-de-vries
 title: Slow acoustic steepening and centered energy on an occupied C19 lattice
 summary: >-
   The centered C19 update with live matter and regulator fields yields cubic phase dispersion on
-  its slow occupied acoustic branch. The exact axis bond and time-link residual has the
-  independently computed steepening coefficient as its mixed derivative. A coercive energy
-  controls the forced frozen tangent. An independent linearized Lax comparison matches the native cubic phase. Nonlinear packet
-  convergence remains open.
+  its slow occupied acoustic branch. The mixed derivative of the exact axis bond and time-link
+  residual equals the stationary-current curvature. Normalizing that curvature gives a negative
+  steepening coefficient on the slow interval. A coercive energy controls the forced frozen
+  tangent. A linearized Lax comparison matches the native cubic phase after time rescaling.
+  Nonlinear packet convergence remains open.
 branch: mathematical physics
 entry_module: LeanPool.C19KortewegDeVries
 authors:
@@ -35,7 +36,7 @@ main_results:
     The moving-profile phase defect yields the stationary ray curvature.
 - declaration: C19KdV.Packet.native_slow_steepening_nonzero
   informal: >-
-    The projected steepening term is nonzero throughout the slow interval.
+    The mixed derivative of the projected phase defect is positive throughout the slow interval.
 - declaration: C19KdV.Packet.axis_tangent_energy_coercive
   informal: >-
     The exact centered tangent energy controls the increment all along the axis band.
