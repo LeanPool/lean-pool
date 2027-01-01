@@ -24,10 +24,18 @@ provenance_evidence: >-
 main_declarations:
 - C19FeynmanKac.nonzero_killing_control
 main_results:
+- declaration: C19FeynmanKac.periodic_feynman_kac_path
+  informal: >-
+    The finite-lattice payoff semigroup equals the weighted sum over
+    trial lengths and paths from each starting site.
 - declaration: C19FeynmanKac.nonzero_killing_control
   informal: >-
     On an actual period-five lattice, a positive unit potential makes
     every transition row nonnegative with total trial mass exactly two thirds.
+- declaration: C19FeynmanKac.killedKernel_signed_l1_decay
+  informal: >-
+    A positive static killing floor exponentially bounds the total absolute
+    amount of arbitrary signed data.
 tags:
 - mathematical-physics
 - probability
