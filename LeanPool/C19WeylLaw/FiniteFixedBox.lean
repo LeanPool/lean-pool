@@ -36,7 +36,7 @@ def continuumBoxStiffness (L : ℕ)
 
 /-- Core's action-derived quadratic symbol takes the standard box-mode
 form after reading the finite signed label at the declared box length. -/
-theorem physical_quadratic_is_box_stiffness (L : ℕ) [NeZero L]
+theorem physical_quadratic_is_box_stiffness (L : ℕ)
     (boxLength : ℝ) (label : PeriodicCubicMomentum L) :
     c19QuadraticSymbol (physicalSignedMomentum L boxLength label) =
       continuumBoxStiffness L boxLength label := by

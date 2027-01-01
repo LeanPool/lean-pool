@@ -21,7 +21,7 @@ noncomputable section
 
 /-- Embedding the signed representative of any finite Fourier label gives
 back that exact mode, without a low-energy assumption. -/
-theorem embedded_signed_label (L : ℕ) [NeZero L]
+theorem embedded_signed_label (L : ℕ)
     (label : PeriodicCubicMomentum L) :
     embeddedIntegerLabel L (signedIntegerLabel L label) = label := by
   funext axis
@@ -49,7 +49,7 @@ theorem signed_embedded_label_of_cube (L : ℕ) [NeZero L]
 
 /-- The comparison energy in the finite label coordinates is exactly the
 same integer-box quadratic energy after changing labels. -/
-theorem finite_comparison_is_integer_box (L : ℕ) [NeZero L]
+theorem finite_comparison_is_integer_box (L : ℕ)
     (boxLength : ℝ) (label : PeriodicCubicMomentum L) :
     continuumBoxStiffness L boxLength label =
       integerBoxStiffness boxLength (signedIntegerLabel L label) := by

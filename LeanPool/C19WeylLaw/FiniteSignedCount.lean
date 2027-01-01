@@ -25,7 +25,7 @@ def signedIntegerLabel (L : ℕ)
 
 
 /-- Distinct finite Fourier modes have distinct signed integer triples. -/
-theorem signed_integer_label_injective (L : ℕ) [NeZero L] :
+theorem signed_integer_label_injective (L : ℕ) :
     Function.Injective (signedIntegerLabel L) := by
   intro left right heq
   funext axis
