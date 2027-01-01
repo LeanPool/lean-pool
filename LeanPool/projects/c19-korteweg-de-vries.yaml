@@ -1,0 +1,58 @@
+slug: c19-korteweg-de-vries
+title: Slow acoustic steepening and centered energy on an occupied C19 lattice
+summary: >-
+  The centered C19 update with live matter and regulator fields yields cubic phase dispersion on
+  its slow occupied acoustic branch. The exact axis bond and time-link residual has the
+  independently computed steepening coefficient as its mixed derivative. A coercive energy
+  controls the forced frozen tangent. An independent linearized Lax comparison matches the native cubic phase. Nonlinear packet
+  convergence remains open.
+branch: mathematical physics
+entry_module: LeanPool.C19KortewegDeVries
+authors:
+- G. D. Partin
+source:
+  title: LeanKortewegDeVriesDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/5b42ea3a9e1daedccbb44375c7a79a561541055f
+  github_repo: gpartin/LeanKortewegDeVriesDerivation
+  commit: 5b42ea3a9e1daedccbb44375c7a79a561541055f
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the derivation and set the scope.
+  Codex wrote the Lean implementation and port.
+main_declarations:
+- C19KdV.Packet.native_projected_steepening
+- C19KdV.Packet.native_slow_steepening_nonzero
+- C19KdV.Packet.axis_tangent_energy_coercive
+- C19KdV.native_cubic_time_matches_linearized_lax
+- C19KdV.native_slow_linearized_lax_witness
+main_results:
+- declaration: C19KdV.Packet.native_projected_steepening
+  informal: >-
+    The moving-profile phase defect yields the stationary ray curvature.
+- declaration: C19KdV.Packet.native_slow_steepening_nonzero
+  informal: >-
+    The projected steepening term is nonzero throughout the slow interval.
+- declaration: C19KdV.Packet.axis_tangent_energy_coercive
+  informal: >-
+    The exact centered tangent energy controls the increment all along the axis band.
+- declaration: C19KdV.native_cubic_time_matches_linearized_lax
+  informal: >-
+    The limiting reference harmonic time derivative equals the native rescaling of the
+    independently linearized Lax commutator.
+- declaration: C19KdV.native_slow_linearized_lax_witness
+  informal: >-
+    An actual nonzero live slow branch has negative cubic coefficient and a nonzero independent Lax
+    linearization at quadrature.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55

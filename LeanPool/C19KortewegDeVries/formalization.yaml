@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Slow acoustic steepening and centered energy on an occupied C19 lattice
+  description: >-
+    The centered C19 update with live matter and regulator fields yields cubic phase dispersion
+    on its slow occupied acoustic branch. The exact axis bond and time-link residual has the
+    independently computed steepening coefficient as its mixed derivative. A coercive energy
+    controls the forced frozen tangent. An independent linearized Lax comparison matches the native cubic phase. Nonlinear packet
+    convergence remains open.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+  - 39A30
+  - 35Q55
+sources:
+- title: LeanKortewegDeVriesDerivation
+  id: https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/5b42ea3a9e1daedccbb44375c7a79a561541055f
+  relationship: other
+  note: Original MIT-licensed owner formalization.
+- title: Gaison, Moskow, Wright and Zhang, Approximation of Polyatomic FPU Lattices by KdV Equations
+  id: https://doi.org/10.1137/130941638
+  relationship: other
+  note: Reference for the distinct long-time stability step in a KdV lattice limit.
+- title: Tau Ceti KdV Lax pair
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/PDE/KdV/LaxPair.lean
+  relationship: other
+  note: Independent imported commutator and its zero-amplitude linearization only.
+related_formalizations:
+- name: Live density modes and Bogoliubov dispersion
+  id: https://github.com/gpartin/LeanBogoliubovDerivation
+  relationship: other
+  note: Exact live critical histories, measured lattice phase, and fixed-resolved-axis limit.
+- name: Live density modes of the cubic-lattice Jeans problem
+  id: https://github.com/LeanPool/lean-pool/pull/1766
+  relationship: other
+  note: General occupied history and native four-coordinate linearization.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19KdV.Packet.native_projected_steepening
+  - declaration: C19KdV.Packet.native_slow_steepening_nonzero
+  - declaration: C19KdV.Packet.axis_tangent_energy_coercive
+  - declaration: C19KdV.native_cubic_time_matches_linearized_lax
+  - declaration: C19KdV.native_slow_linearized_lax_witness
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the mathematical target.
+review:
+  status: Local Lean build and axiom audit completed
+  notes: Independent LeanPool review is pending.
