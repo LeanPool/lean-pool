@@ -129,9 +129,12 @@ theorem fixed_phase_error {R : ℝ} (hR : 0 ≤ R) (two : Bool) (level n : ℕ)
     (-elapsedSpread level n * resolvedSquare two k)
   have hs (i : Fin 3) : k i ^ 2 ≤ R ^ 2 :=
     sq_le_sq.mpr ((abs_le.mpr (hk i (mem_univ i))).trans (le_abs_self _))
-  have hu0 : 0 ≤ unresolvedSquare two k := by cases two <;> simp [unresolvedSquare] <;> positivity
+  have hu0 : 0 ≤ unresolvedSquare two k := by
+    unfold unresolvedSquare
+    split <;> positivity
   have hu : unresolvedSquare two k ≤ 2 * R ^ 2 := by
-    cases two <;> simp [unresolvedSquare] <;> nlinarith [hs 1, hs 2, sq_nonneg R]
+    unfold unresolvedSquare
+    split <;> nlinarith [hs 1, hs 2, sq_nonneg R]
   have hspread : elapsedSpread level n *
       (unresolvedSquare two k / (resolution level : ℝ) ^ 2) ≤ 2 * r ^ 2 := by
     calc
