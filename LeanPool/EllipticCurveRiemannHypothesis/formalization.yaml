@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Riemann hypothesis for elliptic curves over the rational numbers
+  description: Proves that the completed Hasse-Weil L-function of every elliptic curve
+    over the rational numbers has all its zeros on the line with real part one. The
+    same argument shows that the order of vanishing of the L-function at the central
+    point is finite and is at least the rank of the group of rational points. Modularity,
+    imported from the companion project, supplies the entire continuation.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11G40
+  - 11M26
+  - 11G05
+sources:
+- title: The Riemann hypothesis for elliptic curves over Q and their symmetric powers
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf
+  note: The pinned OpenAI Lean development proves the elliptic Riemann hypothesis
+    and the inequality between the Mordell-Weil rank and the analytic rank as part
+    of its proof of the Birch and Swinnerton-Dyer rank conjecture. The preprint's
+    extension to higher symmetric powers is not formalized.
+  authors:
+  - OpenAI
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Main.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.EllipticRank.riemann_hypothesis
+  - declaration: OAI.NumberTheory.EllipticRank.pointRank_le_analyticOrder
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

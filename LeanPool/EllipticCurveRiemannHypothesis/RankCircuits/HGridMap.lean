@@ -1,0 +1,75 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+-- Modified by Lean Pool for the Lean 4.37.0 and Mathlib port.
+
+module
+public import LeanPool.EllipticCurveRiemannHypothesis.RankCircuits.HGrid
+
+/-!
+Internal grid endomorphisms/automorphisms. Limited notation.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.RankCircuits.EC
+open NSA
+
+/-- The internal object of additive endomorphisms of the grid of side `n`. -/
+@[internal] def HGridEnd (n : ℕˢ) : Obj := ★(Grid n →+ Grid n)
+
+/-- The internal object of additive automorphisms of the grid of side `n`. -/
+@[internal] def HGridAut (n : ℕˢ) : Obj := ★(AddAut (Grid n))
+
+variable {n : ℕˢ}
+
+/-- The internal value of a grid endomorphism at a grid element. -/
+@[internal] def HGridEnd.eval (f : HGridEnd n) (x : HGrid n) : HGrid n := ★(f x)
+/-- The internal value of a grid automorphism at a grid element. -/
+@[internal] def HGridAut.eval (f : HGridAut n) (x : HGrid n) : HGrid n := ★(f x)
+
+instance : CoeFun (HGridEnd n) (fun _ => HGrid n → HGrid n) := ⟨HGridEnd.eval⟩
+instance : CoeFun (HGridAut n) (fun _ => HGrid n → HGrid n) := ⟨HGridAut.eval⟩
+
+instance : Zero (HGridEnd n) := ⟨★(0)⟩
+instance : Add (HGridEnd n) := ⟨fun f g => ★(f + g)⟩
+instance : Neg (HGridEnd n) := ⟨fun f => ★(-f)⟩
+instance : Sub (HGridEnd n) := ⟨fun f g => ★(f - g)⟩
+
+/-- Additive notation as for `AddAut`: addition = composition. -/
+instance : Add (HGridAut n) := ⟨fun f g => ★(f + g)⟩
+instance : Zero (HGridAut n) := ⟨★(0)⟩
+instance : Neg (HGridAut n) := ⟨fun f => ★(-f)⟩
+
+/-- The internal composite of two grid endomorphisms. -/
+@[internal] def gridComp (f g : HGridEnd n) : HGridEnd n := ★(f.comp g)
+
+/-- The internal grid endomorphism underlying an automorphism. -/
+@[internal] def gridEnd (f : HGridAut n) : HGridEnd n := ★(f.toAddMonoidHom)
+
+/-- The internal grid endomorphism multiplication by the integer `k`. -/
+@[internal] def zscale (k : ℤˢ) : HGridEnd n :=
+  ★(k • AddMonoidHom.id (Grid n))
+
+@[simp] theorem zscale_zero : zscale (n:=n) 0 = 0 := by
+  standardize; exact zero_smul ℤ (AddMonoidHom.id (Grid n))
+
+theorem zscale_add (k l : ℤˢ) : zscale (n:=n) (k+l) = zscale k + zscale l := by
+  standardize; exact add_smul k l (AddMonoidHom.id (Grid n))
+
+theorem gridComp_apply (f g : HGridEnd n) (x : HGrid n) : gridComp f g x = f (g x) := by
+  standardize; rfl
+
+theorem gridEnd_apply (f : HGridAut n) (x : HGrid n) : gridEnd f x = f x := by
+  standardize; rfl
+
+theorem HGridAut.add_apply (f g : HGridAut n) (x : HGrid n) :
+    (f+g) x = f (g x) := by standardize; rfl
+
+theorem HGridEnd.add_apply (f g : HGridEnd n) (x : HGrid n) :
+    (f+g) x = f x + g x := by standardize; rfl
+
+end OAI.NumberTheory.RankCircuits.EC
