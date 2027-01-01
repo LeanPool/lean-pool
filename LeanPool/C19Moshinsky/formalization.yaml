@@ -3,14 +3,18 @@ version: v0.4
 project:
   name: Diffraction in time from a cubic lattice
   description: >-
-    Under the stable timestep condition StableBand h, the prepared free transverse first variation
-    of the centered cubic-lattice update approaches the finite shutter Fresnel profile at native
-    ticks, for positive observation time and nonnegative aperture width. The edge intensity tends
-    to one quarter for wide apertures. For a fixed carrier and width, one preparation per tolerance
-    recovers the moving pattern on a bounded detector window over a compact interval of positive
-    times. For each sufficiently large width a preparation gives the quarter-intensity
-    approximation along the moving front. The native finite and moving readouts use the independent Tau Ceti Fresnel C/S
-    functions with exact normalization.
+    Under the stable timestep condition StableBand h, each positive time, nonnegative width,
+    detector position and positive tolerance admits a preparation whose free transverse first
+    variation approximates the finite shutter Fresnel profile at native ticks on sufficiently fine
+    grids. The readout removes the common zero-mode carrier phase. The continuum profile's edge
+    intensity tends to one quarter as the aperture widens at positive time.
+    With fixed incident carrier and width, one preparation per tolerance gives uniform moving
+    approximation for times in [t₀, T] and detector coordinates |x| ≤ X, where t₀ is positive. The
+    moving target retains the incident carrier phase. An empty time or detector window has no
+    observations to check. For each sufficiently large width a preparation approximates quarter
+    intensity on the moving front throughout the time interval. The finite and moving native
+    envelopes are compared with exactly normalized targets expressed using Tau Ceti's independent
+    Fresnel C/S functions.
   authors:
   - G. D. Partin
   license: MIT

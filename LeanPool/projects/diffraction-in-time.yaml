@@ -1,15 +1,18 @@
 slug: diffraction-in-time
 title: Diffraction in time from a cubic lattice
 summary: >-
-  For a timestep satisfying `StableBand h`, the prepared free transverse first variation of the
-  centered cubic-lattice update approaches the finite quantum shutter's Fresnel profile at native
-  ticks, for positive observation time and nonnegative aperture width. At positive time, widening
-  the aperture takes its edge intensity to one quarter, with an oscillatory tail bound relating
-  hard and Gaussian-apodized apertures. For a fixed carrier, width and tolerance, one preparation
-  recovers the moving profile uniformly on a bounded detector window over a compact interval of
-  positive times. For each sufficiently large width, a preparation also gives moving-front
-  intensity within the tolerance of one quarter. Both readouts use the independent Tau Ceti Fresnel C/S functions
-  with exact normalization.
+  Under `StableBand h`, for each positive time, nonnegative aperture width, detector position and
+  positive tolerance, one preparation gives a free transverse first variation whose native tick
+  readouts approximate the finite shutter Fresnel profile on all sufficiently fine grids. The
+  readout removes the common zero-mode carrier phase. The continuum profile's edge intensity tends
+  to one quarter as the aperture widens, with an oscillatory tail bound relating hard and
+  Gaussian-apodized apertures. For a fixed incident carrier, width and tolerance,
+  one preparation works uniformly over `t ∈ [t₀, T]` and `|x| ≤ X`, with `t₀ > 0`. The moving
+  Fresnel target retains the incident phase. The time and detector windows may be empty, in which
+  case there are no observations to bound. For each sufficiently large width, a preparation gives
+  quarter intensity within tolerance along the moving front throughout the same time interval.
+  Both native amplitude readouts are compared with exactly normalized targets expressed using
+  Tau Ceti's independent Fresnel C/S functions.
 branch: mathematical physics
 entry_module: LeanPool.C19Moshinsky
 authors:
@@ -51,34 +54,42 @@ main_results:
   informal: At positive time the edge intensity tends to one quarter as the rear edge recedes.
 - declaration: Moshinsky.native_finite_shutter_fresnel
   informal: >-
-    Under `StableBand h`, at positive time and nonnegative width, the prepared native ticks
-    approximate the finite Fresnel profile on sufficiently fine grids.
+    Under `StableBand h`, for each positive time, nonnegative width, detector position and
+    positive tolerance, one preparation yields native tick readouts within tolerance of the finite
+    Fresnel profile on all sufficiently fine grids. The readout removes the common zero-mode phase.
 - declaration: Moshinsky.native_shutter_quarter_intensity
   informal: >-
     Under `StableBand h` at positive time, every sufficiently large aperture width admits a
-    preparation whose native edge intensity is within the chosen tolerance of one quarter.
+    preparation whose native envelope intensity at the edge is within the tolerance of one quarter.
 - declaration: Moshinsky.movingAperture_translation
   informal: At positive time, the moving Fresnel profile is the shifted stationary field times a unit phase.
 - declaration: Moshinsky.native_moving_shutter_uniform
   informal: >-
-    Under `StableBand h` and nonnegative width, one preparation per tolerance recovers the moving
-    profile uniformly on the chosen bounded detector window and compact interval of positive times.
+    Under `StableBand h`, `t₀ > 0` and nonnegative width, one preparation per positive tolerance
+    makes the native envelope approximate the moving profile uniformly for `t ∈ [t₀, T]` and
+    `|x| ≤ X`. The envelope removes the common zero-mode phase and the target retains the incident
+    phase. There are no observations if `T < t₀` or `X < 0`.
 - declaration: Moshinsky.native_moving_front_quarter_uniform
   informal: >-
-    Under `StableBand h`, for every sufficiently large width, one preparation approximates
-    quarter intensity along the moving front throughout the chosen positive time interval.
+    Under `StableBand h` and `t₀ > 0`, each sufficiently large width admits a preparation giving
+    native envelope intensity within tolerance of one quarter along the moving front `x = 2tp`
+    for `t ∈ [t₀, T]`. There are no front observations if `T < t₀`.
 - declaration: Moshinsky.fresnelArc_eq_tauCeti
   informal: The native chirp integral is the exact oriented difference of independent Fresnel C/S values.
 - declaration: Moshinsky.apertureProfile_eq_tauCeti
   informal: At positive time the finite aperture is the standard Fresnel expression with its native Gaussian prefactor.
 - declaration: Moshinsky.native_finite_shutter_tauCeti
   informal: >-
-    Under `StableBand h`, at positive time and nonnegative width, sufficiently fine grids yield
-    native tick readouts within the chosen tolerance of the independent Fresnel expression.
+    Under `StableBand h`, for each positive time, nonnegative width, detector position and
+    positive tolerance, one preparation gives native envelopes at integer ticks within tolerance of
+    the independent Fresnel expression on sufficiently fine grids. The envelope removes the common
+    zero-mode carrier phase.
 - declaration: Moshinsky.native_moving_shutter_tauCeti
   informal: >-
-    Under `StableBand h` and nonnegative width, one preparation per tolerance approximates the
-    independent moving Fresnel expression on the fixed detector window and positive time interval.
+    Under `StableBand h`, `t₀ > 0` and nonnegative width, one preparation per positive tolerance
+    makes the native envelope approximate the independent moving Fresnel expression uniformly for
+    `t ∈ [t₀, T]` and `|x| ≤ X`. The envelope removes the common zero-mode phase and the target
+    retains the incident phase. There are no observations if `T < t₀` or `X < 0`.
 - declaration: Moshinsky.aperture_tauCeti_exists_positive_ne_zero
   informal: For positive time, some strictly positive aperture has a nonzero independently identified target.
 tags:
