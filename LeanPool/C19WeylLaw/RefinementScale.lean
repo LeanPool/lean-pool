@@ -20,8 +20,6 @@ open Filter
 open scoped Topology
 noncomputable section
 
-#check tendsto_const_div_atTop_nhds_zero_nat
-#check Filter.Tendsto.eventually_lt_const
 
 /-- The three grid-resolution inequalities needed by the exact finite
 count comparison eventually hold at a fixed box length, finite momentum

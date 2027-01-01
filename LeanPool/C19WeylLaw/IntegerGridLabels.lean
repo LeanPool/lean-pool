@@ -17,7 +17,6 @@ namespace WeylC19
 open Pointwise
 noncomputable section
 
-#check BoxIntegral.unitPartition.mem_smul_span_iff
 
 /-- Put an integer triple in the real coordinate grid at scale `N`. -/
 def integerGridPoint (N : ℕ) (label : Fin 3 → ℤ) : Fin 3 → ℝ :=

@@ -23,8 +23,6 @@ def signedIntegerLabel (L : ℕ) [NeZero L]
     (label : PeriodicCubicMomentum L) : Fin 3 → ℤ :=
   fun axis => (label axis).valMinAbs
 
-#check ZMod.injective_valMinAbs
-#check Finset.card_image_of_injective
 
 /-- Distinct finite Fourier modes have distinct signed integer triples. -/
 theorem signed_integer_label_injective (L : ℕ) [NeZero L] :

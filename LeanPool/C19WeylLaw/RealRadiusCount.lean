@@ -18,7 +18,6 @@ open Filter Metric Pointwise
 open scoped Topology
 noncomputable section
 
-#check tendsto_card_div_pow_atTop_volume'
 
 /-- Expanding a positive-radius copy of the unit ball cannot remove a
 point. This discharges the extra hypothesis of the real-radius grid theorem. -/

@@ -18,7 +18,6 @@ namespace WeylC19
 open LeanDirac
 noncomputable section
 
-#check ZMod.coe_valMinAbs
 
 /-- Embedding the signed representative of any finite Fourier label gives
 back that exact mode, without a low-energy assumption. -/

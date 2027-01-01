@@ -23,7 +23,6 @@ def embeddedIntegerLabel (L : ℕ) [NeZero L]
     (integerLabel : Fin 3 → ℤ) : PeriodicCubicMomentum L :=
   fun axis => (integerLabel axis : ZMod L)
 
-#check ZMod.valMinAbs_spec
 
 /-- A period more than twice the magnitude of every integer coordinate puts
 the fixed label in the signed principal Fourier chart. -/

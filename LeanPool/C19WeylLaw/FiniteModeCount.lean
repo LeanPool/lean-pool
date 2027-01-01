@@ -19,8 +19,6 @@ namespace WeylC19
 open LeanDirac
 noncomputable section
 
-#check LeanDirac.periodic_c19_action_hessian_mode_force
-#check LeanDirac.periodic_quantized_add_char_bijective
 
 /-- Compiled action-Hessian application for a quantized periodic character at
 the V3.7 vacuum radius. This reuses the earlier Dirac certificate; it does

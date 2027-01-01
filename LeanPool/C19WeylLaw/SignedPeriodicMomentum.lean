@@ -24,9 +24,6 @@ def signedPeriodicMomentum (L : ℕ) [NeZero L]
     (label : PeriodicCubicMomentum L) : LatticeMomentum :=
   fun axis => 2 * Real.pi * ((label axis).valMinAbs : ℝ) / L
 
-#check ZMod.coe_valMinAbs
-#check ZMod.valMinAbs_mem_Ioc
-#check ZMod.natAbs_valMinAbs_le
 
 /-- Every signed representative lies in the principal momentum chart,
 including the possible Nyquist boundary. -/

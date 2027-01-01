@@ -21,11 +21,6 @@ open MeasureTheory Metric Pointwise
 open scoped Topology
 noncomputable section
 
-#check tendsto_card_div_pow_atTop_volume
-#check PiLp.volume_preserving_toLp
-#check WithLp.toLp
-#check PiLp.homeomorph
-#check EuclideanSpace.volume_closedBall_fin_three
 
 /-- The Euclidean unit ball in the coordinate space used by integer triples. -/
 def unitIntegerBall : Set (Fin 3 → ℝ) :=

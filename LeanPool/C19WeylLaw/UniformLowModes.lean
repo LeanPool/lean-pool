@@ -32,8 +32,6 @@ def integerBoxStiffness (boxLength : ℝ) (integerLabel : Fin 3 → ℤ) : ℝ :
       ((integerLabel 1 : ℤ) : ℝ) ^ 2 +
       ((integerLabel 2 : ℤ) : ℝ) ^ 2)
 
-#check Fintype.mem_piFinset
-#check abs_le_of_sq_le_sq'
 
 /-- One refinement-independent integer cube contains every native
 low-energy signed label when its radius exceeds the proven C19 bound. -/
