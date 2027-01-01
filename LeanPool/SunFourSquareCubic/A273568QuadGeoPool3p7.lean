@@ -1766,6 +1766,7 @@ noncomputable abbrev gPool3p7_pool7_part_0509 : BasePool := (.node gPool3p7_pool
 noncomputable abbrev gPool3p7_pool7_part_0510 : BasePool := (.node gPool3p7_pool7_part_0254
     gPool3p7_pool7_part_0509)
 
+/-- Generated certificate root. -/
 noncomputable def pool7 : BasePool := gPool3p7_pool7_part_0510
 
 theorem pool7_ok : poolValid 17 29 dirs17 dirs29 pool7 = true := by

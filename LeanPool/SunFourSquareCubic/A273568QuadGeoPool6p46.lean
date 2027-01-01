@@ -1705,6 +1705,7 @@ noncomputable abbrev gPool6p46_pool46_part_0509 : BasePool := (.node gPool6p46_p
 noncomputable abbrev gPool6p46_pool46_part_0510 : BasePool := (.node gPool6p46_pool46_part_0254
     gPool6p46_pool46_part_0509)
 
+/-- Generated certificate root. -/
 noncomputable def pool46 : BasePool := gPool6p46_pool46_part_0510
 
 theorem pool46_ok : poolValid 19 29 dirs19 dirs29 pool46 = true := by
