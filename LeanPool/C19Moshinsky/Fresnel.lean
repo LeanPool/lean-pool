@@ -125,7 +125,7 @@ theorem spectralParameter_tendsto (t : ℝ) :
 
 /-- The Abel limit of the Fourier fundamental solution is the Fresnel
 kernel, with the branch fixed by the Gaussian identity. -/
-theorem spectralKernel_tendsto_fresnel {t : ℝ} (ht : 0 < t) (x : ℝ) :
+private theorem spectralKernel_tendsto_fresnel {t : ℝ} (ht : 0 < t) (x : ℝ) :
     Tendsto (fun d => spectralKernel d t x) (𝓝[>] (0 : ℝ)) (𝓝 (fresnelKernel t x)) := by
   have he : ContinuousAt (fun b : ℂ => exp (-(x : ℂ)^2 / (4 * b))) (imaginaryParameter t) :=
     Complex.continuous_exp.continuousAt.comp

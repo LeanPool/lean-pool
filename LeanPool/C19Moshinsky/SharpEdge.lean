@@ -181,6 +181,20 @@ private theorem apodizedEdge_finite_error {t u a : ℝ} (ht : 0 < t) (hu : 0 < u
     add_sub_cancel_left]
   exact edge_tail_uniform ht hu hv ha.le
 
+private def hardEdgeIntegrand (t y : ℝ) : ℂ :=
+  gaussianScale (imaginaryParameter t) * chirp (edgeParameter t 0) y
+
+private theorem hardEdgeIntegrand_continuous (t : ℝ) :
+    Continuous (hardEdgeIntegrand t) := by
+  unfold hardEdgeIntegrand chirp
+  fun_prop
+
+private theorem apertureProfile_eq_hardEdgeIntegral {t w : ℝ} (ht : 0 < t) :
+    apertureProfile t w 0 = ∫ y in (0 : ℝ)..w, hardEdgeIntegrand t y := by
+  unfold apertureProfile hardEdgeIntegrand
+  simp_rw [← edge_integrand ht 0]
+  simp
+
 /-- Receding the rear edge of the undamped, unit-amplitude aperture
 gives the same edge field as the spatial Abel preparation. -/
 theorem aperture_edge_tendsto_limit {t : ℝ} (ht : 0 < t) :
@@ -204,15 +218,12 @@ theorem aperture_edge_tendsto_limit {t : ℝ} (ht : 0 < t) :
   have haerr := apodizedEdge_finite_error ht hu ha
   filter_upwards [eventually_ge_atTop u] with v hv
   rw [dist_eq_norm]
-  let F (y : ℝ) := gaussianScale (imaginaryParameter t) * chirp (edgeParameter t 0) y
-  have hF : Continuous F := by unfold F chirp; fun_prop
-  have hform (w : ℝ) : apertureProfile t w 0 = ∫ y in (0 : ℝ)..w, F y := by
-    unfold apertureProfile F
-    simp_rw [← edge_integrand ht 0]
-    simp
   have htail : ‖apertureProfile t v 0 - apertureProfile t u 0‖ ≤ K/u := by
-    rw [hform v, hform u, ← intervalIntegral.integral_add_adjacent_intervals
-      (hF.intervalIntegrable _ _) (hF.intervalIntegrable _ _), add_sub_cancel_left]
+    rw [apertureProfile_eq_hardEdgeIntegral (t := t) (w := v) ht,
+      apertureProfile_eq_hardEdgeIntegral (t := t) (w := u) ht,
+      ← intervalIntegral.integral_add_adjacent_intervals
+      ((hardEdgeIntegrand_continuous t).intervalIntegrable _ _)
+      ((hardEdgeIntegrand_continuous t).intervalIntegrable _ _), add_sub_cancel_left]
     exact edge_tail_uniform ht hu hv le_rfl
   have h1 := norm_sub_le_norm_sub_add_norm_sub (apertureProfile t v 0)
     (apertureProfile t u 0) (edgeLimit t)
@@ -242,17 +253,14 @@ by sending the far endpoint to infinity in the uniform tail estimate. -/
 theorem aperture_edge_width_error {t width : ℝ} (ht : 0 < t) (hw : 0 < width) :
     ‖apertureProfile t width 0 - edgeLimit t‖ ≤
       (‖gaussianScale (imaginaryParameter t)‖ * (4 * t)) / width := by
-  let F (y : ℝ) := gaussianScale (imaginaryParameter t) * chirp (edgeParameter t 0) y
-  have hF : Continuous F := by unfold F chirp; fun_prop
-  have hform (w : ℝ) : apertureProfile t w 0 = ∫ y in (0 : ℝ)..w, F y := by
-    unfold apertureProfile F
-    simp_rw [← edge_integrand ht 0]
-    simp
   rw [norm_sub_rev]
   refine le_of_tendsto ((aperture_edge_tendsto_limit ht).sub_const _).norm ?_
   filter_upwards [eventually_ge_atTop width] with v hv
-  rw [hform v, hform width, ← intervalIntegral.integral_add_adjacent_intervals
-    (hF.intervalIntegrable _ _) (hF.intervalIntegrable _ _), add_sub_cancel_left]
+  rw [apertureProfile_eq_hardEdgeIntegral (t := t) (w := v) ht,
+    apertureProfile_eq_hardEdgeIntegral (t := t) (w := width) ht,
+    ← intervalIntegral.integral_add_adjacent_intervals
+    ((hardEdgeIntegrand_continuous t).intervalIntegrable _ _)
+    ((hardEdgeIntegrand_continuous t).intervalIntegrable _ _), add_sub_cancel_left]
   exact edge_tail_uniform ht hw hv le_rfl
 
 end

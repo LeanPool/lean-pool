@@ -3,12 +3,11 @@ title: Diffraction in time from a cubic lattice
 summary: >-
   For a timestep satisfying `StableBand h`, the prepared free transverse first variation of the
   centered cubic-lattice update approaches the finite quantum shutter's Fresnel profile at native
-  ticks, for positive observation time and nonnegative aperture width. At positive time, widening
+  ticks after removing the common zero-mode carrier phase, for positive observation time and nonnegative aperture width. At positive time, widening
   the aperture takes its edge intensity to one quarter, with an oscillatory tail bound relating
   hard and Gaussian-apodized apertures. For a fixed carrier, width and tolerance, one preparation
-  recovers the moving profile uniformly on a bounded detector window over a compact interval of
-  positive times. For each sufficiently large width, a preparation also gives moving-front
-  intensity within the tolerance of one quarter. Both readouts use the independent Tau Ceti Fresnel C/S functions
+  recovers the moving profile uniformly on a nonnegative bounded detector window over a nonempty compact interval with `t₀ ≤ T` and positive times. The moving target restores its incident carrier phase explicitly. For each sufficiently large width, a preparation also gives moving-front
+  intensity within the tolerance of one quarter. Both carrier-removed readouts use the independent Tau Ceti Fresnel C/S functions
   with exact normalization.
 branch: mathematical physics
 entry_module: LeanPool.C19Moshinsky
@@ -51,7 +50,7 @@ main_results:
   informal: At positive time the edge intensity tends to one quarter as the rear edge recedes.
 - declaration: Moshinsky.native_finite_shutter_fresnel
   informal: >-
-    Under `StableBand h`, at positive time and nonnegative width, the prepared native ticks
+    Under `StableBand h`, at positive time and nonnegative width, the carrier-removed prepared native ticks
     approximate the finite Fresnel profile on sufficiently fine grids.
 - declaration: Moshinsky.native_shutter_quarter_intensity
   informal: >-
@@ -62,7 +61,7 @@ main_results:
 - declaration: Moshinsky.native_moving_shutter_uniform
   informal: >-
     Under `StableBand h` and nonnegative width, one preparation per tolerance recovers the moving
-    profile uniformly on the chosen bounded detector window and compact interval of positive times.
+    profile uniformly on the chosen nonnegative bounded detector window and nonempty compact interval of positive times with `t₀ ≤ T`.
 - declaration: Moshinsky.native_moving_front_quarter_uniform
   informal: >-
     Under `StableBand h`, for every sufficiently large width, one preparation approximates
@@ -74,11 +73,11 @@ main_results:
 - declaration: Moshinsky.native_finite_shutter_tauCeti
   informal: >-
     Under `StableBand h`, at positive time and nonnegative width, sufficiently fine grids yield
-    native tick readouts within the chosen tolerance of the independent Fresnel expression.
+    carrier-removed native tick readouts within the chosen tolerance of the independent Fresnel expression.
 - declaration: Moshinsky.native_moving_shutter_tauCeti
   informal: >-
-    Under `StableBand h` and nonnegative width, one preparation per tolerance approximates the
-    independent moving Fresnel expression on the fixed detector window and positive time interval.
+    Under `StableBand h` and nonnegative width, with `t₀ ≤ T` and `0 ≤ X`, one preparation per tolerance approximates the
+    independent moving Fresnel expression on the fixed nonnegative detector window and nonempty positive time interval. The target includes the incident carrier phase because the native readout is carrier-removed.
 - declaration: Moshinsky.aperture_tauCeti_exists_positive_ne_zero
   informal: For positive time, some strictly positive aperture has a nonzero independently identified target.
 tags:

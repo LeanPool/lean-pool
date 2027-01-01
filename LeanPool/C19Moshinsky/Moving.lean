@@ -59,7 +59,7 @@ theorem movingAperture_intensity {t : ℝ} (ht : 0 < t) (p width x : ℝ) :
 
 /-- At x = 2tp the moving beam has the same hard-aperture widening
 benchmark. Replacing p by −p changes the sign of that front coordinate. -/
-theorem moving_front_quarter {t : ℝ} (ht : 0 < t) (p : ℝ) :
+private theorem moving_front_quarter {t : ℝ} (ht : 0 < t) (p : ℝ) :
     Tendsto (fun width => intensity (movingAperture p t width (2 * t*p))) atTop (𝓝 (1 / 4)) := by
   simp_rw [movingAperture_intensity ht, frontCoordinate, sub_self]
   exact aperture_intensity_tendsto_quarter ht
@@ -83,7 +83,7 @@ theorem movingSpectrum_shift (width p k : ℝ) :
 same shifted wave number as that of the aperture spectrum. -/
 def movingDensity (d width p k : ℝ) : ℂ := spectralDensity d width (k+p)
 
-theorem movingDensity_from_preparation (d width p k : ℝ) :
+private theorem movingDensity_from_preparation (d width p k : ℝ) :
     movingDensity d width p k =
       angularNormalization * exp (-(d : ℂ) * ((k+p : ℝ) : ℂ)^2) * movingSpectrum width p k := by
   rw [movingSpectrum_shift]
@@ -119,7 +119,7 @@ theorem dampedMovingAperture_translation (d p t width x : ℝ) :
     rw [sub_add_cancel]
     ring
 
-theorem dampedMovingAperture_tendsto {t width : ℝ} (ht : 0 < t) (hw : 0 ≤ width) (p x : ℝ) :
+private theorem dampedMovingAperture_tendsto {t width : ℝ} (ht : 0 < t) (hw : 0 ≤ width) (p x : ℝ) :
     Tendsto (fun d => dampedMovingAperture d p t width x) (𝓝[>] (0 : ℝ))
       (𝓝 (movingAperture p t width x)) := by
   simp_rw [dampedMovingAperture_translation, movingAperture_translation ht]

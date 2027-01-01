@@ -63,17 +63,20 @@ private theorem intensity_near_half {z w : ℂ} (hw : ‖w‖ = 1 / 2)
 the quarter-intensity benchmark along the moving front throughout a
 compact positive-time interval, with one error tolerance at actual ticks. -/
 theorem native_moving_front_quarter_uniform {h p t₀ T : ℝ} (hs : StableBand h)
-    (ht₀ : 0 < t₀) {ε : ℝ} (hε : 0 < ε) :
+    (ht₀ : 0 < t₀) (htT : t₀ ≤ T) {ε : ℝ} (hε : 0 < ε) :
     ∃ W > 0, ∀ width ≥ W, ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L → ∀ t ∈ Icc t₀ T, ∀ j : Fin 2,
         |intensity (packetObservation L h (movingDensity d width p)
           (R / M) (-(M : ℤ)) (2 * M) t (2 * t*p) j) - 1 / 4| < ε := by
   let δ := min 1 (ε / 2)
   have hδ : 0 < δ / 2 := div_pos (lt_min zero_lt_one (by positivity)) (by norm_num)
+  have hT : 0 ≤ T := ht₀.le.trans htT
+  have hX : 0 ≤ 2 * T * |p| :=
+    mul_nonneg (mul_nonneg (by norm_num) hT) (abs_nonneg p)
   obtain ⟨W,hW,hE⟩ := width_error_uniform (T := T) ht₀ hδ
   refine ⟨W,hW,fun width hw => ?_⟩
   obtain ⟨d,R,M,N,hd,hR,hM,hU⟩ := native_moving_shutter_uniform
-    (p := p) (T := T) (X := 2 * T*|p|) hs ht₀ (hW.trans_le hw).le hδ
+    (p := p) (T := T) (X := 2 * T*|p|) hs ht₀ htT hX (hW.trans_le hw).le hδ
   refine ⟨d,R,M,N,hd,hR,hM,fun L _ hL t ht j => ?_⟩
   let x := 2 * t*p
   have htpos := ht₀.trans_le ht.1

@@ -37,7 +37,8 @@ theorem quadrature_position_error (A : ℝ → ℂ) (step : ℝ) (origin : ℤ) 
       node step origin i.val*(x-y) by ring, abs_mul]
 
 /-- Sample a single set of spectral cells with the actual integer-tick
-centered action response. Time and position enter only the readout. -/
+centered action response after removing the common zero-mode carrier phase.
+Time and position enter only the readout. -/
 def packetObservation (L : ℕ) [NeZero L] (h : ℝ) (A : ℝ → ℂ)
     (step : ℝ) (origin : ℤ) (n : ℕ) (t x : ℝ) (j : Fin 2) : ℂ :=
   nativeEnvelope L h (fun i : Fin n => origin + i.val) (cellWeight A step origin)
@@ -117,7 +118,7 @@ and compact positive time interval can be read from one family of finite
 native preparations. The damping, frequency cutoff, cell weights and
 grid threshold are fixed before any observation is selected. -/
 theorem native_moving_shutter_uniform {h p width t₀ T X : ℝ} (hs : StableBand h)
-    (ht₀ : 0 < t₀) (hw : 0 ≤ width) {ε : ℝ} (hε : 0 < ε) :
+    (ht₀ : 0 < t₀) (_htT : t₀ ≤ T) (_hX : 0 ≤ X) (hw : 0 ≤ width) {ε : ℝ} (hε : 0 < ε) :
     ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L →
         ∀ t ∈ Icc t₀ T, ∀ x : ℝ, |x| ≤ X → ∀ j : Fin 2,

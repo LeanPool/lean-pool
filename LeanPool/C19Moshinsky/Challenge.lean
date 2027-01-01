@@ -70,7 +70,7 @@ public theorem problem_movingAperture_translation :
 and positive times. -/
 public theorem problem_native_moving_shutter_uniform :
     ∀ {h p width t₀ T X : ℝ} (_ : StableBand h)
-    (_ : 0 < t₀) (_ : 0 ≤ width) {ε : ℝ} (_ : 0 < ε),
+    (_ : 0 < t₀) (_ : t₀ ≤ T) (_ : 0 ≤ X) (_ : 0 ≤ width) {ε : ℝ} (_ : 0 < ε),
     ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L →
         ∀ t ∈ Icc t₀ T, ∀ x : ℝ, |x| ≤ X → ∀ j : Fin 2,
@@ -82,7 +82,7 @@ public theorem problem_native_moving_shutter_uniform :
 time interval. -/
 public theorem problem_native_moving_front_quarter_uniform :
     ∀ {h p t₀ T : ℝ} (_ : StableBand h)
-    (_ : 0 < t₀) {ε : ℝ} (_ : 0 < ε),
+    (_ : 0 < t₀) (_ : t₀ ≤ T) {ε : ℝ} (_ : 0 < ε),
     ∃ W > 0, ∀ width ≥ W, ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L → ∀ t ∈ Icc t₀ T, ∀ j : Fin 2,
         |intensity (packetObservation L h (movingDensity d width p)
@@ -137,7 +137,7 @@ public theorem problem_native_finite_shutter_tauCeti :
 uniformly. -/
 public theorem problem_native_moving_shutter_tauCeti :
     ∀ {h p width t₀ T X : ℝ} (_ : StableBand h)
-    (_ : 0 < t₀) (_ : 0 ≤ width) {ε : ℝ} (_ : 0 < ε),
+    (_ : 0 < t₀) (_ : t₀ ≤ T) (_ : 0 ≤ X) (_ : 0 ≤ width) {ε : ℝ} (_ : 0 < ε),
     ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L →
         ∀ t ∈ Icc t₀ T, ∀ x : ℝ, |x| ≤ X → ∀ j : Fin 2,

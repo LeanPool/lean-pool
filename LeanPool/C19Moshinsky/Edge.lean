@@ -108,7 +108,7 @@ theorem edgeLimit_quarter {t : ℝ} (ht : 0 < t) : intensity (edgeLimit t) = 1 /
   field_simp [hπ.ne', hp]
   norm_num
 
-theorem apodizedEdge_intensity_tendsto_quarter {t : ℝ} (ht : 0 < t) :
+private theorem apodizedEdge_intensity_tendsto_quarter {t : ℝ} (ht : 0 < t) :
     Tendsto (fun a => intensity (apodizedEdge t a)) (𝓝[>] (0 : ℝ)) (𝓝 (1 / 4)) := by
   rw [← edgeLimit_quarter ht]
   exact ((continuous_norm.pow 2).continuousAt (x := edgeLimit t)).tendsto.comp

@@ -203,7 +203,7 @@ theorem quadrature_eq_quadraticPacket {h step : ℝ} (hs : StableBand h) (hp : s
 /-- Actual integer-tick C19 error against the Fourier integral of a
 frequency window. The two bounds are inherited dispersion and clock error,
 plus the independently controlled spectral quadrature error. -/
-theorem native_fourier_window_error {h step t : ℝ} (hs : StableBand h) (hp : 0 < step)
+private theorem native_fourier_window_error {h step t : ℝ} (hs : StableBand h) (hp : 0 < step)
     (ht : 0 ≤ t) (L : ℕ) [NeZero L] (n : ℕ) (origin x : ℤ) (j : Fin 2)
     {A : ℝ → ℂ} (hA : Continuous A) (R : ℝ)
     (hr : ∀ i : Fin n, ∀ k ∈ Icc (node step origin i.val) (node step origin (i.val+1)), |k| ≤ R) :

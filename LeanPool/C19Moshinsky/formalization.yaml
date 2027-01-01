@@ -5,11 +5,11 @@ project:
   description: >-
     Under the stable timestep condition StableBand h, the prepared free transverse first variation
     of the centered cubic-lattice update approaches the finite shutter Fresnel profile at native
-    ticks, for positive observation time and nonnegative aperture width. The edge intensity tends
+    ticks after removing the common zero-mode carrier phase, for positive observation time and nonnegative aperture width. The edge intensity tends
     to one quarter for wide apertures. For a fixed carrier and width, one preparation per tolerance
-    recovers the moving pattern on a bounded detector window over a compact interval of positive
-    times. For each sufficiently large width a preparation gives the quarter-intensity
-    approximation along the moving front. The native finite and moving readouts use the independent Tau Ceti Fresnel C/S
+    recovers the moving pattern on a nonnegative bounded detector window over a nonempty compact interval of positive
+    times with `t₀ ≤ T`. The moving target restores its incident carrier phase explicitly. For each sufficiently large width a preparation gives the quarter-intensity
+    approximation along the moving front. The native finite and moving carrier-removed readouts use the independent Tau Ceti Fresnel C/S
     functions with exact normalization.
   authors:
   - G. D. Partin

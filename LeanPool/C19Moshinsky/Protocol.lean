@@ -28,7 +28,8 @@ def shutterWeights (d width R : ℝ) (M : ℕ) (i : Fin (2 * M)) : ℂ :=
 /-- Signed angular frequency label of a shutter cell. -/
 def shutterMode (M : ℕ) (i : Fin (2 * M)) : ℤ := -(M : ℤ) + i.val
 
-/-- The actual sampled response of the prepared shutter packet. -/
+/-- The actual sampled response of the prepared shutter packet, represented by
+the common-zero-mode-carrier-removed native envelope. -/
 def shutterReadout (L : ℕ) [NeZero L] (h d width R : ℝ) (M : ℕ)
     (t x : ℝ) (j : Fin 2) : ℂ :=
   nativeEnvelope L h (shutterMode M) (shutterWeights d width R M)
@@ -36,7 +37,7 @@ def shutterReadout (L : ℕ) [NeZero L] (h d width R : ℝ) (M : ℕ)
 
 /-- The prepared shutter packet is propagated by the first variation of
 both equations of the actual synchronous action-derived update. -/
-theorem shutter_native_action_step (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBand h)
+private theorem shutter_native_action_step (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBand h)
     (d width R : ℝ) (M n : ℕ) (x : ℤ) :
     let a := gridPacket L (axisMode ∘ shutterMode M) (shutterWeights d width R M)
     let y := gridLabel L (axisMode x)

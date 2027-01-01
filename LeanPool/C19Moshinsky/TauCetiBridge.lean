@@ -133,9 +133,10 @@ theorem apertureProfile_eq_tauCeti {t : ℝ} (ht : 0 < t) (width x : ℝ) :
   dsimp only
   rw [apertureProfile_eq_fresnelArc ht, fresnelArc_eq_tauCeti]
 
-/-- The actual centered-update shutter observation approaches the independently
-implemented C/S expression on all sufficiently fine grids at committed native ticks.
-The aperture, detector position and tolerance are fixed before preparing the packet. -/
+/-- The actual centered-update, carrier-removed shutter envelope approaches the
+independently implemented C/S expression on all sufficiently fine grids at committed
+native ticks. The aperture, detector position and tolerance are fixed before preparing
+the packet. -/
 theorem native_finite_shutter_tauCeti {h t width : ℝ} (hs : StableBand h) (ht : 0 < t)
     (hw : 0 ≤ width) (x : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
@@ -155,10 +156,12 @@ theorem native_finite_shutter_tauCeti {h t width : ℝ} (hs : StableBand h) (ht 
   rw [← apertureProfile_eq_tauCeti ht width x]
   exact hN L hL j
 
-/-- The moving-window theorem also ends directly in the independent Fresnel integrals,
-with carrier phase and front coordinate fixed by the native dispersion relation. -/
+/-- The moving-window theorem also ends directly in the independent Fresnel integrals.
+The native readout is the common-zero-mode-carrier-removed envelope, while
+`incidentPhase` restores the moving carrier in the target. The front coordinate is
+fixed by the native dispersion relation. -/
 theorem native_moving_shutter_tauCeti {h p width t₀ T X : ℝ} (hs : StableBand h)
-    (ht₀ : 0 < t₀) (hw : 0 ≤ width) {ε : ℝ} (hε : 0 < ε) :
+    (ht₀ : 0 < t₀) (htT : t₀ ≤ T) (hX : 0 ≤ X) (hw : 0 ≤ width) {ε : ℝ} (hε : 0 < ε) :
     ∃ (d R : ℝ) (M N : ℕ), 0 < d ∧ 0 < R ∧ 0 < M ∧
       ∀ (L : ℕ) [NeZero L], N ≤ L →
         ∀ t ∈ Icc t₀ T, ∀ x : ℝ, |x| ≤ X → ∀ j : Fin 2,
@@ -173,7 +176,8 @@ theorem native_moving_shutter_tauCeti {h p width t₀ T X : ℝ} (hs : StableBan
                     TauCeti.fresnelC ((fresnelArgumentScale * a : ℝ) : ℂ)) -
                     I * (TauCeti.fresnelS ((fresnelArgumentScale * b : ℝ) : ℂ) -
                       TauCeti.fresnelS ((fresnelArgumentScale * a : ℝ) : ℂ)))))‖ < ε := by
-  obtain ⟨d, R, M, N, hd, hR, hM, hN⟩ := native_moving_shutter_uniform hs ht₀ hw hε
+  obtain ⟨d, R, M, N, hd, hR, hM, hN⟩ :=
+    native_moving_shutter_uniform hs ht₀ htT hX hw hε
   refine ⟨d, R, M, N, hd, hR, hM, fun L _ hL t ht x hx j => ?_⟩
   have htpos := ht₀.trans_le ht.1
   dsimp only
