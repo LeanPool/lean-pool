@@ -28,6 +28,10 @@ main_results:
   informal: >-
     On the fixed critical occupied medium, the native phase-speed set
     is nonnegative and has greatest lower bound zero.
+- declaration: C19Landau.receiver_band_trichotomy
+  informal: >-
+    Each positive pitch has exactly one receiver sign, with zero confined
+    to the unique crossing on the specified medium.
 tags:
 - mathematical-physics
 - spectral-theory
