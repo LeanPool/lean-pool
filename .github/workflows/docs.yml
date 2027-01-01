@@ -254,3 +254,5 @@ jobs:
           PYTHONPATH=python python3 -m lean_pool.documentation prepare
           PYTHONPATH=python python3 -m lean_pool.documentation batch --seconds 1200 --lake /home/runner/.elan/bin/lake
           PYTHONPATH=python python3 -m lean_pool.documentation render --lake /home/runner/.elan/bin/lake
+          # The daily run may leave a project out. Here that would leave no page to check.
+          PYTHONPATH=python python3 -m lean_pool.documentation validate --every-project

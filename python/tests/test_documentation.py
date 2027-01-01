@@ -1921,8 +1921,16 @@ def test_preflight_publishes_one_project_with_the_commands_of_the_daily_run() ->
     # The links of a page depend on these, so the trial must render as the run does.
     assert publish["env"] == stage["env"]
     assert set(publish["env"]) == set(documentation.LINK_POLICY)
-    commands = [line.split() for line in publish["run"].splitlines()[1:]]
-    assert [command[4] for command in commands] == ["prepare", "batch", "render"]
+    lines = [line for line in publish["run"].splitlines()[1:] if "#" not in line]
+    commands = [line.split() for line in lines]
+    assert [command[4] for command in commands] == [
+        "prepare",
+        "batch",
+        "render",
+        "validate",
+    ]
+    # The daily run may leave a project out; a pool of one project may not.
+    assert commands.pop()[5:] == ["--every-project"]
     for command, name in zip(
         commands[1:],
         ("Analyze a bounded batch", "Render and validate the complete local API"),
@@ -1935,6 +1943,37 @@ def test_preflight_publishes_one_project_with_the_commands_of_the_daily_run() ->
             command[position] = expected[position]
         assert command == expected
     assert commands[0] == daily["Verify documentation workspace"]["run"].split()
+
+
+def test_preflight_refuses_a_site_without_its_one_project(
+    repository: Path, monkeypatch
+) -> None:
+    """A sample that doc-gen could not analyze would leave no page to check."""
+    modules = add_project(repository, "Large", 2)
+    recorder = UnanalyzableAnalyzer(
+        repository, {modules[1]: exhausted(modules[1], 13.2)}
+    )
+    monkeypatch.setattr(documentation, "prepare_analysis", lambda root, lake: recorder)
+    assert documentation.build_batches(repository, "lake", 60, 8, workers=1)
+    site = repository / "docbuild" / ".lake" / "build" / "doc"
+    for name in ("index.html", *documentation.PARTS, "LeanPool.html"):
+        (site / name).parent.mkdir(parents=True, exist_ok=True)
+        (site / name).write_text("content")
+    (site / "LeanPool").mkdir()
+    for name in ("A", "Z"):
+        (site / "LeanPool" / f"{name}.html").write_text("content")
+    command = ["documentation", "validate", "--repo", str(repository)]
+    monkeypatch.setattr(sys, "argv", command)
+    documentation.main()
+    monkeypatch.setattr(sys, "argv", [*command, "--every-project"])
+    with pytest.raises(ValueError, match="left out of the documentation: Large: "):
+        documentation.main()
+    # With every project analyzed the same command passes.
+    state = site.parent / documentation.STATE
+    record = json.loads(state.read_text())
+    assert list(record.pop("undocumented")) == ["Large"]
+    state.write_text(json.dumps(record))
+    documentation.require_every_project(repository)
 
 
 def test_preflight_leaves_exactly_the_sample_project_in_the_working_tree(

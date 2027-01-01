@@ -912,6 +912,24 @@ def validate_site(root: Path) -> None:
             raise ValueError(f"unexpected dependency documentation: {name}")
 
 
+def require_every_project(root: Path) -> None:
+    """Refuse a site that leaves any project out.
+
+    The daily run may publish without a few projects. `Documentation preflight`
+    publishes a single one: left out, it would leave a site with no module page,
+    and every check of the pages would pass over nothing.
+
+    Raises:
+        ValueError: The checkpoint leaves a project out.
+    """
+    if left_out := undocumented_projects(root):
+        reasons = "; ".join(
+            f"{project}: {record['reason']}"
+            for project, record in sorted(left_out.items())
+        )
+        raise ValueError(f"projects left out of the documentation: {reasons}")
+
+
 def main() -> None:
     """Expose preparation, bounded analysis and complete-site rendering commands."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -923,6 +941,11 @@ def main() -> None:
     parser.add_argument("--seconds", type=float, default=5400)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--workers", type=int, default=ANALYZERS)
+    parser.add_argument(
+        "--every-project",
+        action="store_true",
+        help="with validate: fail if the site leaves a project out",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     root = arguments.repo.resolve()
@@ -958,6 +981,8 @@ def main() -> None:
     else:
         require_complete(root)
         validate_site(root)
+        if arguments.every_project:
+            require_every_project(root)
 
 
 if __name__ == "__main__":
