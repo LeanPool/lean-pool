@@ -1,0 +1,60 @@
+slug: gaussian-matter-wave-gouy-phase
+title: Gouy phase of a freely diffracting Gaussian wave packet
+summary: A fixed free cubic-lattice Gaussian packet has a certified principal-phase
+  error throughout a window of exact centered updates. The one-axis and two-axis preparations
+  resolve the Gaussian Gouy phase at the same explicit tick. The native one-axis
+  centered amplitude and phase also approach the unique continuous representative
+  of the independent Tau Ceti L2 Gaussian Schrodinger evolution at dimensionless
+  spreading time 4*c*T in (0,1]. General propagator convergence remains open.
+branch: mathematical physics
+entry_module: LeanPool.C19Gouy
+authors:
+- G. D. Partin
+source:
+  title: LeanGouyDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanGouyDerivation/tree/c3575d0d4851de013b227e7c23e6bcc2e58c912f
+  github_repo: gpartin/LeanGouyDerivation
+  commit: c3575d0d4851de013b227e7c23e6bcc2e58c912f
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the
+  Lean proofs and port. The independent Tau Ceti Gaussian Schrodinger theorem
+  is directly imported at 8da081f38942c3b2b4930ac863f772106d6ef9d8; its L2 class is
+  evaluated only through its unique continuous representative.
+main_declarations:
+- Gouy.native_gouy_limit
+- Gouy.certified_window_angle
+- Gouy.explicit_one_axis_tick
+- Gouy.explicit_two_axis_tick
+- Gouy.tauGaussianRepresentative_existsUnique
+- Gouy.native_gouy_to_tauceti_center
+- Gouy.native_gouy_to_tauceti_angle
+- Gouy.native_tauceti_one_spreading_witness
+main_results:
+- declaration: Gouy.native_gouy_limit
+  informal: The exact native Gaussian readout converges with integer tick timing.
+- declaration: Gouy.certified_window_angle
+  informal: One fixed orbit has uniform phase and nonvanishing amplitude through every
+    certified tick.
+- declaration: Gouy.explicit_one_axis_tick
+  informal: The one-axis endpoint resolves minus pi over eight.
+- declaration: Gouy.explicit_two_axis_tick
+  informal: The two-axis endpoint resolves minus pi over four.
+- declaration: Gouy.tauGaussianRepresentative_existsUnique
+  informal: The actual independent Gaussian evolution has a unique continuous representative.
+- declaration: Gouy.native_gouy_to_tauceti_center
+  informal: Native normalized Gaussian center converges to the independent propagator center.
+- declaration: Gouy.native_gouy_to_tauceti_angle
+  informal: The principal phase matches the actual independent Gaussian representative.
+- declaration: Gouy.native_tauceti_one_spreading_witness
+  informal: At one spreading time a nonzero native integer-tick witness approaches the independent center.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

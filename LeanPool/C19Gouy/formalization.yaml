@@ -1,0 +1,52 @@
+version: v0.4
+project:
+  name: Gouy phase of a freely diffracting Gaussian wave packet
+  description: A fixed free cubic-lattice Gaussian packet has a certified principal-phase
+    error throughout a window of exact centered updates. The one-axis and two-axis
+    preparations resolve the Gaussian Gouy phase at the same explicit tick.
+    The centered one-axis readout also converges to the independent Tau Ceti
+    Gaussian propagator center via its unique continuous representative.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: Experimental proposal for measuring the Gouy phase of matter waves
+  id: https://doi.org/10.1088/1367-2630/13/12/125005
+  relationship: other
+  note: Matter-wave Gouy phase and interferometer context.
+- title: LeanGouyDerivation
+  id: https://github.com/gpartin/LeanGouyDerivation/tree/c3575d0d4851de013b227e7c23e6bcc2e58c912f
+  relationship: other
+  note: Exact owner source.
+- title: Tau Ceti Gaussian Schrodinger propagator
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/PDE/Schrodinger/Gaussian.lean
+  relationship: other
+  note: Independent evolved L2 Gaussian and its explicit almost-everywhere representative.
+related_formalizations:
+- name: gpartin/LeanGouyDerivation
+  id: https://github.com/gpartin/LeanGouyDerivation/tree/c3575d0d4851de013b227e7c23e6bcc2e58c912f
+  relationship: adapts
+  note: Port of the verified owner development.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Gouy.native_gouy_limit
+  - declaration: Gouy.certified_window_angle
+  - declaration: Gouy.explicit_one_axis_tick
+  - declaration: Gouy.explicit_two_axis_tick
+  - declaration: Gouy.tauGaussianRepresentative_existsUnique
+  - declaration: Gouy.native_gouy_to_tauceti_center
+  - declaration: Gouy.native_gouy_to_tauceti_angle
+  - declaration: Gouy.native_tauceti_one_spreading_witness
+automation:
+  methods:
+  - method: other
+  notes: The proofs were predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Verification status recorded in the project card.
