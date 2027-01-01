@@ -1,8 +1,10 @@
 slug: c19-ward-identity
-title: Classical C19 Ward identities for two phase rotations
+title: Classical C19 force Ward identity for two phase rotations
 summary: >-
-  The exact two-field V3.7 action is invariant under independent global
-  phase rotations, with covariant force and occupied-seed responses.
+  The full native force of the exact two-field V3.7 action transforms
+  covariantly under independent unit phase rotations. The action-angle
+  invariance and first Ward identities are supporting consequences of the
+  pooled Noether action theorem.
 branch: mathematical physics
 entry_module: LeanPool.C19WardIdentity
 authors:
@@ -21,16 +23,12 @@ provenance_evidence: >-
   G. D. Partin directed the mathematical target and claim scope. Codex
   implemented the Lean proofs and downstream port.
 main_declarations:
-- C19Ward.action_angle_invariant
+- C19Ward.full_force_two_phase_ward
 main_results:
-- declaration: C19Ward.action_angle_invariant
+- declaration: C19Ward.full_force_two_phase_ward
   informal: >-
-    The complete native V3.7 Lagrangian is constant on the two-angle
-    orbit for arbitrary state, velocity, and directed C19 bonds.
-- declaration: C19Ward.action_two_angle_first_ward
-  informal: >-
-    Both full-action directional phase responses vanish at every pair of
-    angles without an equilibrium assumption.
+    The full native force transforms covariantly under two independent unit
+    phase rotations for every lattice and vector layer.
 tags:
 - mathematical-physics
 - symmetry

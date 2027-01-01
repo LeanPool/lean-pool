@@ -1,10 +1,11 @@
 version: v0.4
 project:
-  name: Classical C19 Ward identities for two global phase rotations
+  name: Classical C19 force Ward identity for two global phase rotations
   description: >-
-    The exact two-field V3.7 action is constant along two independent global
-    phase rotations, and the full force transforms covariantly. Occupied seed
-    responses are proved on a specified rotating background.
+    The full native force of the exact two-field V3.7 action transforms
+    covariantly under two independent unit phase rotations. The action-angle
+    invariance and first Ward identities are supporting consequences of the
+    pooled Noether action theorem.
   authors:
   - G. D. Partin
   license: MIT
@@ -25,8 +26,7 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
-  - declaration: C19Ward.action_angle_invariant
-  - declaration: C19Ward.action_two_angle_first_ward
+  - declaration: C19Ward.full_force_two_phase_ward
 automation:
   methods:
   - method: agent

@@ -6,6 +6,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19WardIdentity.ActionAngle
+public import LeanPool.C19WardIdentity.TwoPhaseWard
 
 /-!
 # Classical C19 Ward identities for two phase rotations
@@ -13,7 +14,9 @@ public import LeanPool.C19WardIdentity.ActionAngle
 Source: url:https://github.com/gpartin/LeanWardIdentityDerivation/tree/f49a071383f3e1624d65a6c0f62f0aa3fb6af53b
 Authors: G. D. Partin
 Status: verified
-Main declarations: `C19Ward.action_angle_invariant`
+Main declarations: `C19Ward.full_force_two_phase_ward`
+The action-angle invariance and first Ward identities are supporting
+consequences of the pooled Noether action theorem.
 Tags: mathematical-physics, symmetry, dynamical-systems
 MSC: 70H33
 -/

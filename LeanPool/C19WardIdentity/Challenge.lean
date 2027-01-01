@@ -12,14 +12,14 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-open LeanDirac Complex C19Ward
+open LeanDirac Complex C19Core.CoarseGraining C19Ward
 
-/-- The complete V3.7 action is invariant under both independent global phase angles. -/
-public theorem problem_action_angle_invariant :
-    ∀ {Site Edge : Type} [Fintype Site] [Fintype Edge]
-    (s : State Site) (v : Velocity Site)
-    (bond : Edge → Bond Site) (t u : ℝ),
-    substrateLagrangian 19 1 (angleState t u s)
-      (angleVelocity t u v) bond =
-      substrateLagrangian 19 1 s v bond :=
+/-- The full native force transforms covariantly under two unit phases. -/
+public theorem problem_full_force_two_phase_ward :
+    ∀ {Site : Type}
+    (g : C19Lattice Site) (zPsi zChi : ℂ)
+    (_hzPsi : normSq zPsi = 1) (_hzChi : normSq zChi = 1)
+    (q : VectorLayer Site),
+    vectorForce g (twoPhaseRotate zPsi zChi ∘ q) =
+      twoPhaseRotate zPsi zChi ∘ vectorForce g q :=
   sorry
