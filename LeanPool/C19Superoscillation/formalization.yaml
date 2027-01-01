@@ -1,0 +1,38 @@
+version: v0.4
+project:
+  name: Finite-window C19 superoscillation and intensity cost
+  description: >-
+    Bounded action-derived free harmonics approximate a faster phase in a
+    prepared detector window. The formalization bounds native-tick duration,
+    profile error, intensity and preparation cost.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 42A05
+sources:
+- title: LeanSuperoscillationDerivation
+  id: https://github.com/gpartin/LeanSuperoscillationDerivation/tree/36323ac9fb434f7b49a30c01b11ef4904e3a318a
+  relationship: other
+  note: MIT-licensed owner formalization.
+related_formalizations:
+- name: LeanPool C19Moshinsky
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Moshinsky
+  relationship: other
+  note: Imported packet-arrival provider, with Talbot as an upstream dependency.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Superoscillation.general_intensity_of_error
+  - declaration: Superoscillation.general_native_lifetime_intensity
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the mathematical target and claim scope.
+review:
+  status: Staged Lean 4.37.0 build passed; official LeanPool precheck pending
+  notes: A prepared finite-window packet is not a persistent nonlinear particle.
