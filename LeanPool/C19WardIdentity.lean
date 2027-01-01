@@ -9,7 +9,7 @@ public import LeanPool.C19WardIdentity.ActionAngle
 public import LeanPool.C19WardIdentity.TwoPhaseWard
 
 /-!
-# Classical C19 Ward identities for two phase rotations
+# Classical C19 force Ward identity for two phase rotations
 
 Source: url:https://github.com/gpartin/LeanWardIdentityDerivation/tree/f49a071383f3e1624d65a6c0f62f0aa3fb6af53b
 Authors: G. D. Partin
