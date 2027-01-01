@@ -1,0 +1,101 @@
+slug: diffraction-in-time
+title: Diffraction in time from a cubic lattice
+summary: >-
+  Under `StableBand h`, for each positive time, nonnegative aperture width, detector position and
+  positive tolerance, one preparation gives a free transverse first variation whose native tick
+  readouts approximate the finite shutter Fresnel profile on all sufficiently fine grids. The
+  readout removes the common zero-mode carrier phase. The continuum profile's edge intensity tends
+  to one quarter as the aperture widens, with an oscillatory tail bound relating hard and
+  Gaussian-apodized apertures. For a fixed incident carrier, width and tolerance,
+  one preparation works uniformly over `t ∈ [t₀, T]` and `|x| ≤ X`, with `t₀ > 0`. The moving
+  Fresnel target retains the incident phase. The time and detector windows may be empty, in which
+  case there are no observations to bound. For each sufficiently large width, a preparation gives
+  quarter intensity within tolerance along the moving front throughout the same time interval.
+  Both native amplitude readouts are compared with exactly normalized targets expressed using
+  Tau Ceti's independent Fresnel C/S functions.
+branch: mathematical physics
+entry_module: LeanPool.C19Moshinsky
+authors:
+- G. D. Partin
+source:
+  title: LeanMoshinskyDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanMoshinskyDerivation/tree/021f80f4ee09cf002152bd35468110eed6839964
+  github_repo: gpartin/LeanMoshinskyDerivation
+  commit: 021f80f4ee09cf002152bd35468110eed6839964
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean proofs,
+  verification, and downstream port. The original native proof is retained; Tau Ceti Fresnel
+  functions at 8da081f38942c3b2b4930ac863f772106d6ef9d8 are independently implemented and
+  used as the final mathematical target, with no target equality assumed.
+main_declarations:
+- Moshinsky.apertureProfile_eq_fresnelArc
+- Moshinsky.dampedAperture_tendsto_profile
+- Moshinsky.aperture_intensity_tendsto_quarter
+- Moshinsky.native_finite_shutter_fresnel
+- Moshinsky.native_shutter_quarter_intensity
+- Moshinsky.movingAperture_translation
+- Moshinsky.native_moving_shutter_uniform
+- Moshinsky.native_moving_front_quarter_uniform
+- Moshinsky.fresnelArc_eq_tauCeti
+- Moshinsky.apertureProfile_eq_tauCeti
+- Moshinsky.native_finite_shutter_tauCeti
+- Moshinsky.native_moving_shutter_tauCeti
+- Moshinsky.aperture_tauCeti_exists_positive_ne_zero
+main_results:
+- declaration: Moshinsky.apertureProfile_eq_fresnelArc
+  informal: At positive time, the finite shutter field is the chirp integral between its Fresnel endpoints.
+- declaration: Moshinsky.dampedAperture_tendsto_profile
+  informal: At positive time and nonnegative width, removing spectral damping recovers the finite Fresnel profile.
+- declaration: Moshinsky.aperture_intensity_tendsto_quarter
+  informal: At positive time the edge intensity tends to one quarter as the rear edge recedes.
+- declaration: Moshinsky.native_finite_shutter_fresnel
+  informal: >-
+    Under `StableBand h`, for each positive time, nonnegative width, detector position and
+    positive tolerance, one preparation yields native tick readouts within tolerance of the finite
+    Fresnel profile on all sufficiently fine grids. The readout removes the common zero-mode phase.
+- declaration: Moshinsky.native_shutter_quarter_intensity
+  informal: >-
+    Under `StableBand h` at positive time, every sufficiently large aperture width admits a
+    preparation whose native envelope intensity at the edge is within the tolerance of one quarter.
+- declaration: Moshinsky.movingAperture_translation
+  informal: At positive time, the moving Fresnel profile is the shifted stationary field times a unit phase.
+- declaration: Moshinsky.native_moving_shutter_uniform
+  informal: >-
+    Under `StableBand h`, `t₀ > 0` and nonnegative width, one preparation per positive tolerance
+    makes the native envelope approximate the moving profile uniformly for `t ∈ [t₀, T]` and
+    `|x| ≤ X`. The envelope removes the common zero-mode phase and the target retains the incident
+    phase. There are no observations if `T < t₀` or `X < 0`.
+- declaration: Moshinsky.native_moving_front_quarter_uniform
+  informal: >-
+    Under `StableBand h` and `t₀ > 0`, each sufficiently large width admits a preparation giving
+    native envelope intensity within tolerance of one quarter along the moving front `x = 2tp`
+    for `t ∈ [t₀, T]`. There are no front observations if `T < t₀`.
+- declaration: Moshinsky.fresnelArc_eq_tauCeti
+  informal: The native chirp integral is the exact oriented difference of independent Fresnel C/S values.
+- declaration: Moshinsky.apertureProfile_eq_tauCeti
+  informal: At positive time the finite aperture is the standard Fresnel expression with its native Gaussian prefactor.
+- declaration: Moshinsky.native_finite_shutter_tauCeti
+  informal: >-
+    Under `StableBand h`, for each positive time, nonnegative width, detector position and
+    positive tolerance, one preparation gives native envelopes at integer ticks within tolerance of
+    the independent Fresnel expression on sufficiently fine grids. The envelope removes the common
+    zero-mode carrier phase.
+- declaration: Moshinsky.native_moving_shutter_tauCeti
+  informal: >-
+    Under `StableBand h`, `t₀ > 0` and nonnegative width, one preparation per positive tolerance
+    makes the native envelope approximate the independent moving Fresnel expression uniformly for
+    `t ∈ [t₀, T]` and `|x| ≤ X`. The envelope removes the common zero-mode phase and the target
+    retains the incident phase. There are no observations if `T < t₀` or `X < 0`.
+- declaration: Moshinsky.aperture_tauCeti_exists_positive_ne_zero
+  informal: For positive time, some strictly positive aperture has a nonzero independently identified target.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

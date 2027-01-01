@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Diffraction in time from a cubic lattice
+  description: >-
+    Under the stable timestep condition StableBand h, each positive time, nonnegative width,
+    detector position and positive tolerance admits a preparation whose free transverse first
+    variation approximates the finite shutter Fresnel profile at native ticks on sufficiently fine
+    grids. The readout removes the common zero-mode carrier phase. The continuum profile's edge
+    intensity tends to one quarter as the aperture widens at positive time.
+    With fixed incident carrier and width, one preparation per tolerance gives uniform moving
+    approximation for times in [t₀, T] and detector coordinates |x| ≤ X, where t₀ is positive. The
+    moving target retains the incident carrier phase. An empty time or detector window has no
+    observations to check. For each sufficiently large width a preparation approximates quarter
+    intensity on the moving front throughout the time interval. The finite and moving native
+    envelopes are compared with exactly normalized targets expressed using Tau Ceti's independent
+    Fresnel C/S functions.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanMoshinskyDerivation
+  id: https://github.com/gpartin/LeanMoshinskyDerivation/tree/021f80f4ee09cf002152bd35468110eed6839964
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: Diffraction in Time
+  id: https://doi.org/10.1103/PhysRev.88.625
+  relationship: other
+  note: Moshinsky's original quantum shutter calculation.
+- title: Tau Ceti independently implemented Fresnel functions
+  id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: other
+  note: Standard Fresnel C/S functions and derivative theorems used as the external endpoint.
+related_formalizations:
+- name: gpartin/LeanMoshinskyDerivation
+  id: https://github.com/gpartin/LeanMoshinskyDerivation/tree/021f80f4ee09cf002152bd35468110eed6839964
+  relationship: adapts
+  note: 'Source revision recorded on import: 7377f0b6339c162465942cb3a3fd36e4ec5dd297.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Moshinsky.apertureProfile_eq_fresnelArc
+  - declaration: Moshinsky.dampedAperture_tendsto_profile
+  - declaration: Moshinsky.aperture_intensity_tendsto_quarter
+  - declaration: Moshinsky.native_finite_shutter_fresnel
+  - declaration: Moshinsky.native_shutter_quarter_intensity
+  - declaration: Moshinsky.movingAperture_translation
+  - declaration: Moshinsky.native_moving_shutter_uniform
+  - declaration: Moshinsky.native_moving_front_quarter_uniform
+  - declaration: Moshinsky.fresnelArc_eq_tauCeti
+  - declaration: Moshinsky.apertureProfile_eq_tauCeti
+  - declaration: Moshinsky.native_finite_shutter_tauCeti
+  - declaration: Moshinsky.native_moving_shutter_tauCeti
+  - declaration: Moshinsky.aperture_tauCeti_exists_positive_ne_zero
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
