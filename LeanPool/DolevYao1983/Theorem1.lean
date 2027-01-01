@@ -299,7 +299,7 @@ def SymBalanced (T : Protocol) : Prop :=
     ∀ (i : ℕ) (hi : i < T.β.length), Sym.decY ∈ T.β[i] → Sym.encY ∈ T.β[i]
 
 theorem balanced_iff {T : Protocol} {x y : U} (hxy : x ≠ y) : T.Balanced x y ↔ T.SymBalanced := by
-  simp [Balanced, SymBalanced, Balancing, D_mem_word, E_mem_word, hxy, hxy.symm]
+  simp [Balanced, RepliesBalanced, SymBalanced, Balancing, D_mem_word, E_mem_word, hxy, hxy.symm]
 
 /-- A word of `Σ₁(Z) ∪ Σ₂ ∪ Σ₃`. -/
 def Gen (T : Protocol) (z : U) (w : List (Op U)) : Prop :=

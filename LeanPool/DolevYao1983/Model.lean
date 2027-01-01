@@ -129,11 +129,15 @@ def Balancing (π : List (Op U)) (a : U) : Prop := D a ∈ π → E a ∈ π
 
 namespace Protocol
 
+/-- Condition 2 of Theorem 6: every `βₖ(X, Y)` has the balancing property with respect to `Y`. -/
+def RepliesBalanced (T : Protocol) (x y : U) : Prop :=
+  ∀ (i : ℕ) (hi : i < T.β.length), Balancing (word T.β[i] x y) y
+
 /-- Definition 5: `αᵢ(X, Y)`, `i ≥ 2`, is balanced with respect to `X`, and `βᵢ(X, Y)`, `i ≥ 1`,
 with respect to `Y`. -/
 def Balanced (T : Protocol) (x y : U) : Prop :=
   (∀ (i : ℕ) (hi : i < T.α.length), 1 ≤ i → Balancing (word T.α[i] x y) x) ∧
-    ∀ (i : ℕ) (hi : i < T.β.length), Balancing (word T.β[i] x y) y
+    RepliesBalanced T x y
 
 /-- Condition 1 of Theorem 1: `lt(α₁(X, Y)) ∩ {E_X, E_Y} ≠ ∅`. -/
 def InitialCondition (T : Protocol) (x y : U) : Prop :=
@@ -167,10 +171,6 @@ def ImpatientSecure (T : Protocol) (x y z : U) : Prop :=
 def MessagesEncrypted [DecidableEq U] (T : Protocol) (x y : U) : Prop :=
   ∀ (m : ℕ) (hm : m < T.size),
     E x ∈ FreeGroup.reduce (T.N x y m hm) ∨ E y ∈ FreeGroup.reduce (T.N x y m hm)
-
-/-- Condition 2 of Theorem 6: every `βₖ(X, Y)` has the balancing property with respect to `Y`. -/
-def RepliesBalanced (T : Protocol) (x y : U) : Prop :=
-  ∀ (i : ℕ) (hi : i < T.β.length), Balancing (word T.β[i] x y) y
 
 end Protocol
 
