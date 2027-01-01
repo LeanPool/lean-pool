@@ -1,0 +1,47 @@
+slug: c19-goldstone-phase-modes
+title: Classical gapless phase modes of an occupied cubic lattice
+summary: >-
+  Global phase tangents and two finite-pitch acoustic branches are linked to
+  derivatives of exact live C19 histories on a prepared occupied orbit. For
+  positive spatial symbols below 48, every real root of the four-row tangent
+  determinant has a unit centered-step multiplier. Nearby exact occupied states
+  rule out unrestricted attraction to one seed; the established long-wave
+  sequence is a growing native cycle, not fixed measured-scale refinement.
+branch: mathematical physics
+entry_module: LeanPool.C19Goldstone
+authors:
+- G. D. Partin
+source:
+  title: LeanGoldstoneDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanGoldstoneDerivation/tree/e57581e88807c57e4f5d9735671dd72531716955
+  github_repo: gpartin/LeanGoldstoneDerivation
+  commit: e57581e88807c57e4f5d9735671dd72531716955
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the target and scope; AI assistants wrote the Lean proof.
+main_declarations:
+- C19Goldstone.two_classical_phase_branches
+- C19Goldstone.all_real_temporal_roots_unit
+- C19Goldstone.periodic_cycle_cells_diverge
+main_results:
+- declaration: C19Goldstone.two_classical_phase_branches
+  informal: Two distinct phase branches are exact-history derivatives and become
+    gapless with a nonzero matter-phase direction as periodic boxes enlarge.
+- declaration: C19Goldstone.all_real_temporal_roots_unit
+  informal: Every real temporal root in the scoped occupied tangent lies in the
+    native unit-multiplier band for positive spatial symbols below 48.
+- declaration: C19Goldstone.periodic_cycle_cells_diverge
+  informal: The certified periodic wavelength grows without bound in native cells.
+tags:
+- mathematical-physics
+- symmetry
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55
