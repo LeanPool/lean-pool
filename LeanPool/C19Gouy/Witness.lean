@@ -67,7 +67,8 @@ theorem certified_window_angle (two : Bool) (n : ℕ) (hn : n ≤ beamTick 99900
   have hw := windowComparator_re_lower two h0 h1
   have hwi : |w.im| ≤ 1 := (Complex.abs_im_le_norm w).trans (windowComparator_norm_le _ _)
   have he : ‖z - w‖ ≤ 1 / 10000 := certified_window_complex two n hn
-  have hzr : |z.re - w.re| ≤ ‖z - w‖ := Complex.abs_re_le_norm _
+  have hzr : |z.re - w.re| ≤ ‖z - w‖ := by
+    simpa only [Complex.sub_re] using Complex.abs_re_le_norm (z - w)
   have hz : z.re ≤ ‖z‖ := Complex.re_le_norm _
   have harg := detector_angle_error hw hwi he
   change ‖z‖ ≥ 49 / 100 ∧ |z.arg - windowAngle two t| ≤ 1 / 500

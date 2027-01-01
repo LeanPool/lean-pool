@@ -108,7 +108,7 @@ theorem gaussian_relative_tail {R : ℝ} (hR : 0 ≤ R) :
 theorem radius_eight_tail : gaussianTail 8 ≤ envelopeMass / 1000000 := by
   have he : (2 : ℝ) ^ 32 ≤ Real.exp 32 := by
     have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) Real.exp_one_gt_two.le 32
-    rwa [← Real.exp_nat_mul, mul_one] at h
+    rwa [← Real.exp_natCast_mul, mul_one] at h
   have hsmall : 3 * Real.exp (-(8 : ℝ) ^ 2 / 2) ≤ 1 / 1000000 := by
     norm_num [Real.exp_neg, ← div_eq_mul_inv]
     apply (div_le_iff₀ (Real.exp_pos _)).2
@@ -182,8 +182,10 @@ theorem arg_eq_arctan_ratio {z : ℂ} (hz : 0 < z.re) :
 /-- A quantitative argument bound inside the right half plane. -/
 theorem detector_angle_error {z w : ℂ} (hw : 1 / 2 ≤ w.re) (hwim : |w.im| ≤ 1)
     (he : ‖z - w‖ ≤ 1 / 10000) : |z.arg - w.arg| ≤ 20 * ‖z - w‖ := by
-  have hre : |z.re - w.re| ≤ ‖z - w‖ := Complex.abs_re_le_norm _
-  have him : |z.im - w.im| ≤ ‖z - w‖ := Complex.abs_im_le_norm _
+  have hre : |z.re - w.re| ≤ ‖z - w‖ := by
+    simpa only [Complex.sub_re] using Complex.abs_re_le_norm (z - w)
+  have him : |z.im - w.im| ≤ ‖z - w‖ := by
+    simpa only [Complex.sub_im] using Complex.abs_im_le_norm (z - w)
   have hz : 1 / 4 ≤ z.re := by linarith [(abs_le.mp (hre.trans he)).1]
   have hpz : 0 < z.re := by linarith
   have hpw : 0 < w.re := by linarith
