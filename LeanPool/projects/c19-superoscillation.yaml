@@ -28,6 +28,10 @@ main_results:
   informal: >-
     A uniform complex-amplitude approximation error gives a two-sided
     bound on normalized detector intensity with preparation cost retained.
+- declaration: Superoscillation.general_native_lifetime_intensity
+  informal: >-
+    A prepared native packet has a certified finite detector window with
+    explicit intensity and preparation-cost bounds.
 tags:
 - mathematical-physics
 - Fourier-analysis
