@@ -1,0 +1,31 @@
+slug: dolev-yao-cascade
+title: Dolev–Yao cascade protocols
+summary: Formalizes Dolev and Yao's characterization of secure two-party cascade protocols, including the impatient-saboteur theorem and explicit attacks exposing gaps in the original paper.
+branch: theoretical computer science and cryptography
+entry_module: LeanPool.DolevYao1983
+authors:
+- Rodrigo Nogueira
+source:
+  doi: 10.1109/TIT.1983.1056650
+  github_repo: lean-crypto-proofs/dolev-yao-lean
+license: Apache-2.0
+status: verified
+provenance: human
+main_declarations:
+- DolevYao1983.theorem1
+- DolevYao1983.theorem2
+- DolevYao1983.theorem6
+main_results:
+- declaration: DolevYao1983.theorem1
+  informal: Characterizes secure cascade protocols by an initial-encryption condition and balance.
+- declaration: DolevYao1983.theorem2
+  informal: Proves doubly verified protocols are insecure.
+- declaration: DolevYao1983.theorem6
+  informal: Characterizes protocols secure against an impatient saboteur.
+tags:
+- cryptography
+- protocol-security
+- formal-languages
+msc:
+- 68P25
+- 94A60

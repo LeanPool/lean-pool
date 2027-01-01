@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Shannon's Communication Theory of Secrecy Systems
+  description: >-
+    A Lean 4 formalization of Shannon's 1949 theorems on pure ciphers, perfect
+    secrecy, equivocation, and product systems, including a counterexample to the
+    paper's false Theorem 2.
+  authors:
+  - Rodrigo Nogueira
+  license: Apache-2.0
+sources:
+- title: Communication Theory of Secrecy Systems
+  authors:
+  - Claude E. Shannon
+  id: https://doi.org/10.1002/j.1538-7305.1949.tb00928.x
+  type: article
+  location: Theorems 1 through 13 as listed in the repository README
+  relationship: formalizes
+- title: Shannon's Communication Theory of Secrecy Systems in Lean 4
+  id: https://github.com/lean-crypto-proofs/secrecy-systems-lean/tree/11ce9a676943e17d89dfc5984c7e88f6e9c83570
+  type: repository
+  relationship: other
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: independent
+  note: Tau Ceti contains related perfect-secrecy infrastructure. This project adds corrected and extended paper-specific results.
+- id: https://github.com/cslib-community/cslib-frontier/tree/main/CslibFrontier/Crypto/Protocols/PerfectSecrecy
+  relationship: independent
+  note: Earlier formalization of overlapping secrecy results.
+classification:
+  msc2020:
+  - 94A60
+  - 68P25
+automation:
+  methods:
+  - method: manual
+    notes: The upstream repository attributes the formalization to Rodrigo Nogueira.
+status:
+  scope: >-
+    Seven Lean source files formalizing Shannon's secrecy-system model, entropy,
+    pure ciphers, products, equivocation, perfect secrecy, and the paper's counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Shannon1949.SecrecySystem.theorem1
+    file: LeanPool/Shannon1949/Pure.lean
+    sorry_count: 0
+  - declaration: Shannon1949.SecrecySystem.theorem2
+    file: LeanPool/Shannon1949/Product.lean
+    sorry_count: 0
+  - declaration: Shannon1949.theorem2_counterexample
+    file: LeanPool/Shannon1949/Product.lean
+    sorry_count: 0
+  - declaration: Shannon1949.SecrecySystem.theorem6
+    file: LeanPool/Shannon1949/Secrecy.lean
+    sorry_count: 0
+fidelity:
+  divergences: >-
+    The formalization corrects the paper's false Theorem 2 and records its missing
+    hypotheses and other gaps in the repository documentation.
+review:
+  status: self-assessed
+  reviewers:
+  - Codex
+  notes: >-
+    Lean Pool targeted build, linter, style, generated-index, and trust checks
+    passed for the imported project.
+acknowledgements: Lean 4, Mathlib, and the cited earlier formalizations.
