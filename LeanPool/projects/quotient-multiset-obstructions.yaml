@@ -1,0 +1,66 @@
+slug: quotient-multiset-obstructions
+title: Quotient multiset obstructions in finite groups
+entry_module: LeanPool.QuotientMultisetObstructions
+authors:
+  - Fierthraix
+source:
+  title: "Quotient-realizable multisets in finite groups: Enumeration and product-one obstructions"
+  authors:
+    - Mohsen Aliabadi
+  url: https://github.com/Fierthraix/quotient-multiset-obstructions/tree/1c95c959295b7dbbbf933d80e64a29d5371efca8
+  github_repo: Fierthraix/quotient-multiset-obstructions
+  doi: 10.61091/um129-06
+  paper: https://combinatorialpress.com/um-articles/vol-129/quotient-realizable-multisets-in-finite-groups-enumeration-and-product-one-obstructions/
+license: Apache-2.0
+status: verified
+provenance: AI
+summary: >-
+  Formalizes the two-value quotient-multiset obstructions for finite nonabelian groups, including
+  exact support criteria and sharp support bounds.
+branch: >-
+  Problem 5.5 gives a product-one obstruction for every finite nonabelian group, while Problem
+  5.6 gives a group-level two-value equivalence for every finite group. A separate fixed-pair
+  converse is proved under nilpotence, together with Sylow reductions, support classifications
+  and the universal support-at-most-three bound.
+main_declarations:
+  - QuotientWords.problem5_5
+  - QuotientWords.problem5_6
+  - QuotientWords.support_two_iff
+  - QuotientWords.support_upper
+  - QuotientWords.support_squarefree
+  - QuotientWords.support_prime_exponent
+  - QuotientWords.local_classification
+main_results:
+  - declaration: QuotientWords.problem5_5
+    informal: >-
+      Every finite nonabelian group has a product-one multiset that is not the quotient multiset
+      of two bijections, with only two exceptional entries.
+  - declaration: QuotientWords.problem5_6
+    informal: >-
+      The two-value obstruction is characterized through a nonidentity power in the commutator
+      subgroup of the generated two-element subgroup.
+  - declaration: QuotientWords.support_two_iff
+    informal: >-
+      A finite group has a two-support obstruction exactly when the associated commutator
+      criterion holds.
+  - declaration: QuotientWords.support_upper
+    informal: >-
+      Every finite nonabelian group has a product-one obstruction with support at most three.
+  - declaration: QuotientWords.support_squarefree
+    informal: >-
+      Squarefree-order hypotheses force the stated minimum-support obstruction.
+  - declaration: QuotientWords.support_prime_exponent
+    informal: >-
+      Prime-exponent nonabelian groups have the stated exact minimum support.
+  - declaration: QuotientWords.local_classification
+    informal: >-
+      The local two-value classification follows from the fixed-pair group criterion.
+msc:
+  - 20D05
+  - 20D25
+  - 05A15
+tags:
+  - finite-groups
+  - multisets
+  - commutators
+  - combinatorics

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quotient multiset obstructions in finite groups
+  description: >-
+    Formalizes quotient multisets of two bijections in finite groups. Every finite nonabelian
+    group has a product-one multiset with two exceptional entries that is not realizable as a
+    quotient multiset. The development proves the exact two-value criterion in terms of a
+    commutator power, the universal support-at-most-three bound, squarefree and prime-exponent
+    consequences, Sylow reductions, and a local fixed-pair classification for nilpotent groups.
+  authors:
+  - Fierthraix
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20D05
+  - 20D25
+  - 05A15
+sources:
+- title: "Quotient-realizable multisets in finite groups: Enumeration and product-one obstructions"
+  authors:
+  - Mohsen Aliabadi
+  id: https://doi.org/10.61091/um129-06
+  relationship: formalizes
+related_formalizations:
+- name: Fierthraix/quotient-multiset-obstructions
+  id: https://github.com/Fierthraix/quotient-multiset-obstructions
+  relationship: adapts
+  note: 'Source revision recorded on import: 1c95c959295b7dbbbf933d80e64a29d5371efca8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuotientWords.problem5_5
+  - declaration: QuotientWords.problem5_6
+  - declaration: QuotientWords.support_two_iff
+  - declaration: QuotientWords.support_upper
+  - declaration: QuotientWords.support_squarefree
+  - declaration: QuotientWords.support_prime_exponent
+  - declaration: QuotientWords.local_classification
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
