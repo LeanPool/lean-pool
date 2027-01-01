@@ -1,11 +1,15 @@
 slug: diffraction-in-time
 title: Diffraction in time from a cubic lattice
-summary: Prepared free transverse packets of the centered cubic-lattice update approach the finite
-  quantum shutter's Fresnel profile at actual observation ticks. The widened aperture edge intensity
-  tends to one quarter, with a uniform oscillatory tail estimate connecting hard and Gaussian-apodized
-  apertures. A single nonzero-carrier preparation recovers the moving pattern uniformly on a compact
-  observation window and certifies quarter intensity along its front. The finite and moving tick
-  limits now end in the independent Tau Ceti Fresnel C/S functions with exact normalization.
+summary: >-
+  For a timestep satisfying `StableBand h`, the prepared free transverse first variation of the
+  centered cubic-lattice update approaches the finite quantum shutter's Fresnel profile at native
+  ticks, for positive observation time and nonnegative aperture width. At positive time, widening
+  the aperture takes its edge intensity to one quarter, with an oscillatory tail bound relating
+  hard and Gaussian-apodized apertures. For a fixed carrier, width and tolerance, one preparation
+  recovers the moving profile uniformly on a bounded detector window over a compact interval of
+  positive times. For each sufficiently large width, a preparation also gives moving-front
+  intensity within the tolerance of one quarter. Both readouts use the independent Tau Ceti Fresnel C/S functions
+  with exact normalization.
 branch: mathematical physics
 entry_module: LeanPool.C19Moshinsky
 authors:
@@ -40,31 +44,41 @@ main_declarations:
 - Moshinsky.aperture_tauCeti_exists_positive_ne_zero
 main_results:
 - declaration: Moshinsky.apertureProfile_eq_fresnelArc
-  informal: The finite shutter field is the chirp integral between its two Fresnel endpoints.
+  informal: At positive time, the finite shutter field is the chirp integral between its Fresnel endpoints.
 - declaration: Moshinsky.dampedAperture_tendsto_profile
-  informal: Removing positive spectral damping recovers the finite Fresnel profile.
+  informal: At positive time and nonnegative width, removing spectral damping recovers the finite Fresnel profile.
 - declaration: Moshinsky.aperture_intensity_tendsto_quarter
-  informal: The edge intensity tends to one quarter as the rear edge recedes.
+  informal: At positive time the edge intensity tends to one quarter as the rear edge recedes.
 - declaration: Moshinsky.native_finite_shutter_fresnel
-  informal: Actual centered lattice ticks approximate the finite Fresnel profile.
+  informal: >-
+    Under `StableBand h`, at positive time and nonnegative width, the prepared native ticks
+    approximate the finite Fresnel profile on sufficiently fine grids.
 - declaration: Moshinsky.native_shutter_quarter_intensity
-  informal: The native edge intensity approaches the quarter-intensity benchmark.
+  informal: >-
+    Under `StableBand h` at positive time, every sufficiently large aperture width admits a
+    preparation whose native edge intensity is within the chosen tolerance of one quarter.
 - declaration: Moshinsky.movingAperture_translation
-  informal: The moving Fresnel profile is the shifted stationary field times a unit phase.
+  informal: At positive time, the moving Fresnel profile is the shifted stationary field times a unit phase.
 - declaration: Moshinsky.native_moving_shutter_uniform
-  informal: One fixed preparation recovers the moving profile uniformly over bounded detector
-    locations and positive times.
+  informal: >-
+    Under `StableBand h` and nonnegative width, one preparation per tolerance recovers the moving
+    profile uniformly on the chosen bounded detector window and compact interval of positive times.
 - declaration: Moshinsky.native_moving_front_quarter_uniform
-  informal: One fixed preparation approximates quarter intensity along the moving front throughout
-    the time interval.
+  informal: >-
+    Under `StableBand h`, for every sufficiently large width, one preparation approximates
+    quarter intensity along the moving front throughout the chosen positive time interval.
 - declaration: Moshinsky.fresnelArc_eq_tauCeti
   informal: The native chirp integral is the exact oriented difference of independent Fresnel C/S values.
 - declaration: Moshinsky.apertureProfile_eq_tauCeti
-  informal: The finite aperture is the standard Fresnel expression with its native Gaussian prefactor.
+  informal: At positive time the finite aperture is the standard Fresnel expression with its native Gaussian prefactor.
 - declaration: Moshinsky.native_finite_shutter_tauCeti
-  informal: Actual centered native readouts approach the independent Fresnel expression at committed ticks.
+  informal: >-
+    Under `StableBand h`, at positive time and nonnegative width, sufficiently fine grids yield
+    native tick readouts within the chosen tolerance of the independent Fresnel expression.
 - declaration: Moshinsky.native_moving_shutter_tauCeti
-  informal: One fixed prepared native packet approaches the independent moving Fresnel expression uniformly.
+  informal: >-
+    Under `StableBand h` and nonnegative width, one preparation per tolerance approximates the
+    independent moving Fresnel expression on the fixed detector window and positive time interval.
 - declaration: Moshinsky.aperture_tauCeti_exists_positive_ne_zero
   informal: For positive time, some strictly positive aperture has a nonzero independently identified target.
 tags:

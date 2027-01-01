@@ -2,13 +2,15 @@
 version: v0.4
 project:
   name: Diffraction in time from a cubic lattice
-  description: Prepared free transverse packets of the centered cubic-lattice update approach
-    the finite quantum shutter's Fresnel profile at actual observation ticks. The widened aperture
-    edge intensity tends to one quarter, with a uniform oscillatory tail estimate connecting hard
-    and Gaussian-apodized apertures. A single nonzero-carrier preparation recovers the moving
-    pattern uniformly on a compact observation window and certifies quarter intensity along its
-    front. The native finite and moving readouts explicitly derive the independent Tau Ceti
-    Fresnel C/S endpoint with exact normalization.
+  description: >-
+    Under the stable timestep condition StableBand h, the prepared free transverse first variation
+    of the centered cubic-lattice update approaches the finite shutter Fresnel profile at native
+    ticks, for positive observation time and nonnegative aperture width. The edge intensity tends
+    to one quarter for wide apertures. For a fixed carrier and width, one preparation per tolerance
+    recovers the moving pattern on a bounded detector window over a compact interval of positive
+    times. For each sufficiently large width a preparation gives the quarter-intensity
+    approximation along the moving front. The native finite and moving readouts use the independent Tau Ceti Fresnel C/S
+    functions with exact normalization.
   authors:
   - G. D. Partin
   license: MIT
