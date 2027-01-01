@@ -36,7 +36,8 @@ main_results:
     measured phase.
 - declaration: C19GrossPitaevskii.density_frequency_curvature
   informal: >-
-    The density-dependent carrier frequency has a second derivative at the restoring threshold.
+    The density coupling, which is the local derivative of the carrier frequency, has a
+    nonzero derivative at the restoring threshold.
 - declaration: C19GrossPitaevskii.sound_matches
   informal: >-
     The density shift and phase gradient give exactly the native sound coefficient.

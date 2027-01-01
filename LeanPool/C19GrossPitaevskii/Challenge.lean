@@ -22,8 +22,8 @@ public theorem problem_density_frequency_derivative :
       HasDerivAt densityFrequency (orbitCoupling b) (occupation b) :=
   sorry
 
-/-- The density-dependent carrier frequency has a second derivative at the restoring
-threshold. -/
+/-- The density coupling, which is the local derivative of the carrier frequency,
+has a nonzero derivative at the restoring threshold. -/
 public theorem problem_density_frequency_curvature :
     HasDerivAt densityCoupling thresholdFrequencyCurvature
       (occupation (criticalDensity 0)) :=

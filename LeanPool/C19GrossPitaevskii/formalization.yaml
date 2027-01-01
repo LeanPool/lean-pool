@@ -4,7 +4,8 @@ project:
   name: Density-dependent frequency and the scalar Gross–Pitaevskii obstruction
   description: >-
     The live centered C19 action determines the carrier frequency as a function of matter
-    occupancy. The near-threshold limit preserves different phase and amplitude gradient
+    occupancy, and its density coupling has a nonzero derivative at the restoring threshold.
+    The near-threshold limit preserves different phase and amplitude gradient
     coefficients. A scalar cubic equation fixed by the density and phase readouts matches the
     native sound term and falls strictly short of the native quartic term. The two-gradient
     linear response recovers both coefficients.
