@@ -71,7 +71,8 @@ theorem threshold_frequency_curvature_pos : 0 < thresholdFrequencyCurvature :=
   div_pos (neg_pos.mpr critical_well_curvature_negative)
     (phase_time_weight_pos critical_background)
 
-/-- The local density coupling has positive curvature at the restoring threshold. -/
+/-- At the restoring threshold, the derivative of the local density coupling equals the
+positive threshold frequency curvature. -/
 theorem density_frequency_curvature :
     HasDerivAt densityCoupling thresholdFrequencyCurvature (occupation (criticalDensity 0)) := by
   let b := criticalDensity 0
