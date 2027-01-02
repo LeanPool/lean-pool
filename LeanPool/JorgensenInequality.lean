@@ -6,7 +6,7 @@ Authors: Wen Yang, Michel Hua
 
 module
 
-public import LeanPool.JorgensenInequality.Inequality
+public import LeanPool.JorgensenInequality.Criterion
 
 /-!
 # Jørgensen's inequality for discrete subgroups of SL(2, C)
@@ -15,7 +15,8 @@ Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32
 Authors: Wen Yang, Michel Hua
 Status: verified
 Main declarations: `LeanPool.JorgensenInequality.one_le_defect`,
-  `LeanPool.JorgensenInequality.shimizu`, `LeanPool.JorgensenInequality.defect_modular`
+  `LeanPool.JorgensenInequality.shimizu`, `LeanPool.JorgensenInequality.defect_modular`,
+  `LeanPool.JorgensenInequality.discreteTopology_iff_closure_pair`
 Tags: kleinian-groups, discrete-groups, mobius-transformations, hyperbolic-geometry
 MSC: 30F40, 20H10, 22E40
 -/
@@ -33,6 +34,9 @@ two points of the Riemann sphere is stable under both. Jørgensen's inequality (
 * `LeanPool.JorgensenInequality.Inequality`: the inequality (`one_le_defect`), Shimizu's lemma on
   the discrete groups which contain `z ↦ z + 1` (`shimizu`), and the equality case of the modular
   group (`defect_modular`).
+* `LeanPool.JorgensenInequality.Criterion`: Jørgensen's criterion. A subgroup of `SL(2, ℂ)` without
+  invariant set of one or two points on the sphere is discrete if and only if all its subgroups
+  with two generators are discrete (`discreteTopology_iff_closure_pair`).
 
 The hypothesis on `A` and `B` is weaker than the usual one, that `A` and `B` generate a
 non-elementary group. Mathlib supplies the action of `GL(2, ℂ)` on `OnePoint ℂ`.
