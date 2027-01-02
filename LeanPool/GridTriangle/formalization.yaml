@@ -9,11 +9,13 @@ classification:
   msc2020: ['52B10', '52C05']
 sources:
 - title: The largest triangle cut out by three grid lines
-  authors: [Fierthraix, Giovanni Resta]
+  authors: [Fierthraix]
   id: https://github.com/Fierthraix/grid-triangle-maximum/blob/91d2ed877c8d24ba433962b5e3b108d89110dc09/GridTriangle.lean
   type: original-proof
   relationship: formalizes
+  note: OpenAI Codex developed the proof and Lean formalization. Giovanni Resta proposed the mathematical result and supplied the attaining construction.
 - title: OEIS A234566
+  authors: [Giovanni Resta]
   id: https://oeis.org/A234566
   type: background
   relationship: background
