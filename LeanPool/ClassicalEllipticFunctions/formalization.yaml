@@ -61,6 +61,10 @@ related_formalizations:
   note: Supplies the Weierstrass ζ and σ functions, ζ' = −℘, σ'/σ = ζ, the quasi-periods η₁, η₂
     and the quasi-periodicity of ζ in ω₁ and ω₂, from which this project derives that in every
     period.
+- name: Tau Ceti, heat equation for the Jacobi theta function
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/NumberTheory/ModularForms/JacobiTheta/HeatEquation.lean
+  relationship: builds-on
+  note: Supplies the heat equations of θ and of its shifts, from which that of θ₁ is deduced.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

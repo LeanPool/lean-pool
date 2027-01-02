@@ -48,6 +48,10 @@ related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
+- name: Tau Ceti, Levi ben Gershon's theorem
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/NumberTheory/ExponentialEquation/LeviBenGershon.lean
+  relationship: builds-on
+  note: Supplies the solutions of 2^p + 1 = 3^q.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
