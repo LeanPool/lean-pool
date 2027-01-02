@@ -31,7 +31,8 @@ That these hypergraphons are the limits of the corresponding random hypergraphs 
 
 * Y. Zhao, *Hypergraph limits: a regularity approach*, Random Structures Algorithms 47 (2015),
   205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Section 3, for the
-  comparison of the triangles of `G(n, p)` with independent triples.
+  comparison of the triangles of `G(n, p)` with independent triples, as finite 3-uniform
+  hypergraphs.
 -/
 
 @[expose] public section
@@ -41,6 +42,11 @@ open MeasureTheory unitInterval
 namespace HypergraphLimits
 
 variable {V : Type*} {k : ℕ}
+
+theorem integral_indicator_Iic (p : I) :
+    ∫ y : I, (Set.Iic p).indicator (fun _ => (1 : ℝ)) y = p := by
+  rw [integral_indicator_const _ measurableSet_Iic]
+  simp [measureReal_def, p.property.1]
 
 /-- The pairs of vertices contained in an edge of `F`, as faces. -/
 def coveredPairs [Fintype V] [DecidableEq V] (F : TauCeti.UniformHypergraph k V) :
@@ -127,15 +133,12 @@ theorem homDensity_clique [Fintype V] [DecidableEq V] (F : TauCeti.UniformHyperg
   simp_rw [hpt]
   rw [integral_fintype_prod_volume_eq_prod (fun t (y : I) =>
     if t ∈ coveredPairs F then (Set.Iic p).indicator (fun _ => (1 : ℝ)) y else 1)]
-  have hI : ∫ y : I, (Set.Iic p).indicator (fun _ => (1 : ℝ)) y = p := by
-    rw [integral_indicator_const _ measurableSet_Iic]
-    simp [measureReal_def, p.property.1]
   have ht : ∀ t, (∫ y : I, if t ∈ coveredPairs F then
       (Set.Iic p).indicator (fun _ => (1 : ℝ)) y else 1) =
       if t ∈ coveredPairs F then (p : ℝ) else 1 := by
     intro t
     split_ifs
-    · exact hI
+    · exact integral_indicator_Iic p
     · simp
   simp_rw [ht]
   rw [Finset.prod_ite_mem, Finset.univ_inter, Finset.prod_const]

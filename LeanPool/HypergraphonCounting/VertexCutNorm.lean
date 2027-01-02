@@ -24,6 +24,12 @@ The norm is `vertexCutNorm`, in `LeanPool.CutNormSampling.VertexCutNorm`.
 
 * `vertexCutNorm_clique_sub_const`: the two hypergraphons are at distance `0`.
 * `not_exists_counting_vertexCutNorm`: no constant gives a counting lemma for this norm.
+
+## References
+
+* Y. Zhao, *Hypergraph limits: a regularity approach*, Random Structures Algorithms 47 (2015),
+  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Section 3, for this example with finite 3-uniform
+  hypergraphs. The statements here are for hypergraphons.
 -/
 
 @[expose] public section
@@ -45,11 +51,6 @@ theorem clique_apply_eq_prod (p : I) (x : LowerFace (Fin k) k → I) :
   change ((if ∀ s : LowerFace (Fin k) k, s.val.card = 2 → x s ≤ p then (1 : I) else 0 : I) : ℝ) = _
   simp only [pairFaces, Finset.mem_filter, Finset.mem_univ, true_and]
   split_ifs <;> simp
-
-theorem integral_indicator_Iic (p : I) :
-    ∫ y : I, (Set.Iic p).indicator (fun _ => (1 : ℝ)) y = p := by
-  rw [integral_indicator_const _ measurableSet_Iic]
-  simp [measureReal_def, p.property.1]
 
 /-- Against functions of the vertices, the clique hypergraphon is its mean. -/
 theorem integral_clique_mul_prod (hk : 1 < k) (p : I)

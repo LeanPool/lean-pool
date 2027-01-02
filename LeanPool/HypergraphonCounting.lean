@@ -33,12 +33,14 @@ MSC: 05C65, 05C80, 60C05
 * `LeanPool.HypergraphonCounting.CliqueHypergraphon`: the cliques of a random graph.
 * `LeanPool.HypergraphonCounting.VertexCutNorm`: this norm does not separate these cliques from
   independent edges.
-* `LeanPool.HypergraphonCounting.LinearPatterns`: the patterns that the vertex cut norm counts.
+* `LeanPool.HypergraphonCounting.LinearPatterns`: the patterns that the vertex cut norm counts, for
+  every `k`. Section 3 of the source treats linear patterns and `K₄⁽³⁾` for finite 3-uniform
+  hypergraphs.
 * `LeanPool.HypergraphonCounting.WeakRegularity`: averages on a partition and the weak regularity
-  lemma.
+  lemma. Lemma 5.2 of the source assumes `k ≥ 2`; the case `k = 1` is an extension.
 
 The coordinates and the vertex cut norm come from `LeanPool.CutNormSampling`. Tau Ceti has the
-counting lemma of graphons and the weak regularity lemma of finite graphs, in the graphon language.
-Here `k` is arbitrary, and for `k ≥ 3` a hypergraphon also reads the coordinates of the larger
-proper subsets.
+counting lemma and the Frieze--Kannan weak regularity lemma of graphons, which correspond
+to `k = 2`. Here `k` is arbitrary, and for `k ≥ 3` a hypergraphon also reads the coordinates of
+the larger proper subsets.
 -/

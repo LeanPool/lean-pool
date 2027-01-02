@@ -24,9 +24,10 @@ pair.
 ## References
 
 * Y. Zhao, *Hypergraph limits: a regularity approach*, Random Structures Algorithms 47 (2015),
-  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Section 3, for the
-  statement on linear patterns and the failure for `K₄⁽³⁾`. The converse for every pattern that is
-  not linear is not stated there.
+  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Section 3, which states,
+  for finite 3-uniform hypergraphs, the counting lemma for linear patterns and the failure for
+  `K₄⁽³⁾`. The characterization here is for hypergraphons of every uniformity `k`. This extension
+  and the converse for every pattern that is not linear are not stated there.
 -/
 
 @[expose] public section

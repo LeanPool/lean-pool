@@ -25,10 +25,14 @@ sources:
   id: https://doi.org/10.1002/rsa.20537
   relationship: formalizes
   note: >-
-    Definition 1.2, Section 3, Definition 4.3, Lemma 5.2 and a variant of Lemma 5.3, in the
-    numbering of arXiv:1302.1634. For the symmetric test functions of the source, the counting
-    lemma proved here has the constant k^k times the number of edges, and not the number of edges.
-    The converse for patterns that are not linear is not stated in the source.
+    Definition 1.2, Definition 4.3, Lemma 5.2 and a variant of Lemma 5.3, in the numbering of
+    arXiv:1302.1634. Lemma 5.2 assumes k >= 2; the case k = 1 of the weak regularity theorem is an
+    extension, where a hypergraphon is a constant and equals its average. Section 3 gives, for
+    finite 3-uniform hypergraphs, the counting lemma for linear patterns and the failure for the
+    complete 3-uniform hypergraph on 4 vertices. For the symmetric test functions of the source,
+    the counting lemma proved here has the constant k^k times the number of edges, and not the
+    number of edges. The characterization of linear patterns proved here holds for every
+    uniformity k; this extension and the converse are not stated in the source.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

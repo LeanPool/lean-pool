@@ -22,12 +22,13 @@ source:
   doi: 10.1002/rsa.20537
   github_repo: chris-cleyr/lean-pool
   mathematical_source: >-
-    Definition 1.2 (hypergraphons), Section 3 (vertex cut norm, linear patterns, and the failure
-    for the complete 3-uniform hypergraph on 4 vertices), Definition 4.3 (the (k-1)-cut norm),
-    Lemma 5.2 (weak regularity) and Lemma 5.3 (counting), in the numbering of arXiv:1302.1634. The
-    counting lemmas are variants of Lemma 5.3: one has test functions without symmetry, the other
-    has the extra factor k^k. The converse for patterns that are not linear is not stated in the
-    source.
+    Definition 1.2 (hypergraphons), Section 3 (for finite 3-uniform hypergraphs: vertex cut norm,
+    counting for linear patterns, and the failure for the complete 3-uniform hypergraph on 4
+    vertices), Definition 4.3 (the (k-1)-cut norm), Lemma 5.2 (weak regularity, for k >= 2) and
+    Lemma 5.3 (counting), in the numbering of arXiv:1302.1634. The counting lemmas are variants of
+    Lemma 5.3: one has test functions without symmetry, the other has the extra factor k^k. The
+    characterization of linear patterns for every uniformity k, with its converse, is not stated
+    in the source, and the case k = 1 of weak regularity is an extension.
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -59,9 +60,10 @@ main_results:
     real C such that the homomorphism densities of F in U and W differ by at most C times the
     vertex cut norm of U - W for all k-uniform hypergraphons U and W, if and only if two distinct
     edges of F share at most one vertex. The vertex cut norm uses products of k test functions,
-    each of the coordinate of one vertex. Section 3 of Zhao states the implication from right to
-    left and the failure for the complete 3-uniform hypergraph on 4 vertices; the converse for
-    every F is not stated there.
+    each of the coordinate of one vertex. Section 3 of Zhao states, for finite 3-uniform
+    hypergraphs, the implication from right to left and the failure for the complete 3-uniform
+    hypergraph on 4 vertices. The extension to hypergraphons of every uniformity k and the
+    converse for every F are not stated there.
 - declaration: HypergraphLimits.Hypergraphon.exists_symmCutNorm_sub_step_le
   informal: >-
     Weak regularity lemma. Let k = n + 1 be at least 1, let W_1, ..., W_m be k-uniform
@@ -70,7 +72,9 @@ main_results:
     0. There is another such partition r, with at most ceil(2^(k m / eps^2)) parts, such that for
     every i the (k-1)-cut norm of Zhao of the difference between W_i and its average on the cells
     is at most eps. A cell is given by the parts of c and r that contain each of the k faces with
-    k - 1 vertices. This is Lemma 5.2 of Zhao, with parts that may be empty.
+    k - 1 vertices. For k >= 2 this is Lemma 5.2 of Zhao, where parts may also be empty. The
+    source does not include k = 1, which is an extension: there are no nonempty proper subsets, so
+    a hypergraphon is a constant and equals its average.
 tags:
 - hypergraph-limits
 - hypergraphons

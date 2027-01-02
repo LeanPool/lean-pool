@@ -40,7 +40,9 @@ The uniformity is written `n + 1`, so that the face opposite to the vertex `i` i
 ## References
 
 * Y. Zhao, *Hypergraph limits: a regularity approach*, Random Structures Algorithms 47 (2015),
-  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Lemma 5.2.
+  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Lemma 5.2, which assumes
+  `k ≥ 2`. The case `k = 1`, that is `n = 0`, is an extension: there are no nonempty proper subsets,
+  so a hypergraphon is a constant and equals its average.
 -/
 
 @[expose] public section
@@ -483,7 +485,8 @@ theorem step_congr [Finite κ] [Finite κ'] (W : Hypergraphon (n + 1))
 
 /-- **The weak regularity lemma.** For `m` hypergraphons and a symmetric partition `c`, each part of
 `c` can be cut in at most `⌈2 ^ (k m / ε²)⌉` parts, `k = n + 1`, so that every hypergraphon is
-within `ε` of its averages on the cells, in Zhao's `(k-1)`-cut norm. -/
+within `ε` of its averages on the cells, in Zhao's `(k-1)`-cut norm. Zhao's Lemma 5.2 is the case
+`k ≥ 2`; the case `k = 1` is an extension, where the averages are exact. -/
 theorem exists_symmCutNorm_sub_step_le [Finite κ] {m : ℕ} (W : Fin m → Hypergraphon (n + 1))
     {c : (LowerFace (Fin n) (n + 1) → I) → κ} (hc : IsSymmPartition c) {ε : ℝ} (hε : 0 < ε) :
     ∃ (r : (LowerFace (Fin n) (n + 1) → I) → Fin ⌈(2 : ℝ) ^ ((n + 1) * m / ε ^ 2)⌉₊)
