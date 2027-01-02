@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: SignalProcessingLib
+  description: A Mathlib-based Lean 4 library formalizing reusable signal, system,
+    convolution, and continuous and discrete Fourier-analysis results from Signals
+    and Systems.
+  authors:
+  - Junchi Wang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A38
+  - 94A12
+  - 68W30
+sources:
+- title: SignalProcessingLib
+  id: https://github.com/wjc1207/signalprocessinglib
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: wjc1207/signalprocessinglib
+  id: https://github.com/wjc1207/signalprocessinglib
+  relationship: adapts
+  note: 'Source revision recorded on import: 9a8592f4eec889e1bf472a72257afa2c05820202.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SignalProcessingLib.ctFourierTransform_parseval
+  - declaration: SignalProcessingLib.shifted_impulse_energy
+  - declaration: SignalProcessingLib.dtFourierTransform_parseval
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
