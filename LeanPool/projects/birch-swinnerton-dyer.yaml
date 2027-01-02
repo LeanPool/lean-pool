@@ -1,0 +1,51 @@
+slug: birch-swinnerton-dyer
+title: Birch and Swinnerton-Dyer rank conjecture over the rational numbers
+summary: >-
+  Proves that for every elliptic curve over the rational numbers the L-series continues
+  meromorphically to the complex plane and its order at s = 1 equals the rank of the group
+  of rational points. Modularity and the upper bound for the rank come from two companion
+  projects. This project proves the lower bound for the rank.
+branch: number theory
+entry_module: LeanPool.BirchSwinnertonDyer
+authors:
+- OpenAI
+source:
+  title: "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+  authors:
+  - OpenAI
+  url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean
+  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+  mathematical_source: >-
+    The pinned OpenAI Lean development proves the rank part of the Birch and
+    Swinnerton-Dyer conjecture over the rational numbers. The statement is adapted
+    from Formal Conjectures. The refined formula for the leading coefficient is not
+    part of this project.
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream OpenAI Math Release attributes the manuscripts and Lean formalizations to its models.
+main_declarations:
+- WeierstrassCurve.Affine.Rat.weakBSD
+- OAI.NumberTheory.BSD.RADCOM.main
+main_results:
+- declaration: WeierstrassCurve.Affine.Rat.weakBSD
+  informal: >-
+    For every elliptic curve over the rational numbers, the Hasse-Weil L-series has a
+    meromorphic continuation to the complex plane, and the order of this continuation at
+    s = 1 equals the rank of the Mordell-Weil group.
+- declaration: OAI.NumberTheory.BSD.RADCOM.main
+  informal: >-
+    Every elliptic curve over the rational numbers has exactly one entire L-function that
+    agrees with its Euler product. Its order of vanishing at s = 1 is a natural number, and
+    the Mordell-Weil rank is that number.
+tags:
+- elliptic-curves
+- birch-swinnerton-dyer
+- l-functions
+- mordell-weil-rank
+msc:
+- 11G40
+- 11G05
+- 11F67
