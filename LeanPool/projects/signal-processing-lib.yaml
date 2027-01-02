@@ -1,0 +1,39 @@
+slug: signal-processing-lib
+title: SignalProcessingLib
+authors:
+- Junchi Wang
+source:
+  title: SignalProcessingLib
+  authors:
+  - Junchi Wang
+  url: https://github.com/wjc1207/signalprocessinglib
+  github_repo: wjc1207/signalprocessinglib
+  commit: 9a8592f4eec889e1bf472a72257afa2c05820202
+license: Apache-2.0
+status: verified
+provenance: human
+main_declarations:
+- SignalProcessingLib.ctFourierTransform_parseval
+summary: A Mathlib-based Lean 4 library formalizing reusable signal, system, convolution, and continuous and discrete Fourier-analysis results from Signals and Systems.
+branch: signal processing and harmonic analysis
+entry_module: LeanPool.SignalProcessingLib
+main_results:
+- declaration: SignalProcessingLib.shifted_impulse_energy
+  informal: Delaying a discrete unit impulse preserves its total energy.
+- declaration: SignalProcessingLib.ctFourierTransform_parseval
+  informal: >-
+    For a continuous integrable signal with integrable angular-frequency Fourier transform,
+    the integral of the squared signal norm equals (2π)⁻¹ times the integral of the squared
+    transform norm.
+- declaration: SignalProcessingLib.dtFourierTransform_parseval
+  informal: The discrete-time Fourier transform preserves Parseval energy for absolutely summable signals under the stated hypotheses.
+tags:
+- signal-processing
+- Fourier-analysis
+- systems
+- convolution
+- Mathlib
+msc:
+- 42A38
+- 94A12
+- 68W30
