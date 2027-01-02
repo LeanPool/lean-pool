@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Girsanov's theorem under Novikov's condition
+  description: Girsanov's theorem for a Brownian motion and a strongly predictable drift u
+    under Novikov's condition E exp(½∫_0^T |u|²) < ∞, in dimension one and in finite
+    dimension. The exponential exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) has expectation one
+    and satisfies the martingale integral identity on past events on [0, T]. Under the
+    measure with this density, the increments of W - ∫_0^· u on [0, T] are Gaussian and
+    independent of the past. The drift is
+    not assumed bounded or continuous, the stochastic integral is the predictable
+    L² integral of Tau Ceti, and the filtration need not satisfy the usual conditions.
+    For bounded drifts in dimension one, the relative entropy of the Girsanov measure
+    Q is half the mean energy of the drift under Q (Föllmer), and the law of the shifted
+    path W - ∫_0^· u has entropy at most half the mean energy under P (Üstünel), with
+    equality exactly when the density is a measurable function of the shifted path.
+    The last part builds the Tanaka map g(W) = ∫ sgn(W) dW as a measurable functional
+    of the path. It is a Brownian motion for the same filtration, and W_t is not a
+    measurable function of g(W) for any t > 0. Brownian motion means pre-Brownian
+    motion, with no continuity of paths, except for the Tanaka map, where W is predictable
+    with almost surely continuous paths.
+  authors:
+  - C. Vuong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H05
+  - 60J65
+  - 60G44
+  - 94A17
+sources:
+- title: On an identity for stochastic integrals
+  relationship: formalizes
+  id: https://doi.org/10.1137/1117088
+  authors:
+  - A. A. Novikov
+  note: Theorem under the condition E exp(½∫_0^T |u|²) < ∞, in dimension one and in finite dimension.
+- title: On transforming a certain class of stochastic processes by absolutely continuous substitution of measures
+  id: https://doi.org/10.1137/1105027
+  relationship: formalizes
+  authors:
+  - I. V. Girsanov
+  note: The change of drift, proved in Lean for strongly predictable drifts under Novikov's
+    condition, on a finite horizon and for a filtration without the usual conditions.
+- title: Brownian Motion and Stochastic Calculus
+  id: https://doi.org/10.1007/978-1-4612-0949-2
+  relationship: background
+  authors:
+  - Ioannis Karatzas
+  - Steven E. Shreve
+  note: Section 3.5 gives the finite-dimensional theorem and the proof of Novikov's condition.
+    Lean uses truncated drifts at a fixed horizon in place of stopping times.
+- title: Time reversal on Wiener space
+  id: https://doi.org/10.1007/BFb0080212
+  relationship: formalizes
+  authors:
+  - Hans Föllmer
+  note: The relative entropy of the Girsanov measure is half the mean energy of the drift. Lean
+    treats bounded drifts on a finite horizon.
+- title: Entropy, invertibility and variational calculus of adapted shifts on Wiener space
+  id: https://doi.org/10.1016/j.jfa.2009.03.015
+  relationship: background
+  authors:
+  - Ali Süleyman Üstünel
+  note: The entropy of the law of a shifted path is at most half the mean squared drift
+    integrated over the horizon. Lean proves the inequality for bounded drifts and
+    characterizes equality by sufficiency of the
+    shifted path. The equivalence with invertibility (Theorem 7) is not formalized.
+- title: On Information and Sufficiency
+  id: https://doi.org/10.1214/aoms/1177729694
+  relationship: background
+  authors:
+  - Solomon Kullback
+  - Richard A. Leibler
+  note: Equality in the data processing inequality.
+- title: Continuous Martingales and Brownian Motion
+  id: https://doi.org/10.1007/978-3-662-06400-9
+  relationship: background
+  authors:
+  - Daniel Revuz
+  - Marc Yor
+  note: Chapter IX, Section 2, Exercise A.19 treats Tanaka's equation. Lean proves the
+    law-preservation and nonrecoverability statements for the Tanaka map on the product
+    measurable path space.
+related_formalizations:
+- name: MathFinLib scalar Girsanov theorem under Novikov’s condition
+  id: https://github.com/formal-applied-math/mathfinlib/blob/1c02e5d953da1c98c319920a475fce7af62e324a/MathFinLib/Probability/Brownian/Girsanov/NovikovGirsanov.lean#L307
+  relationship: other
+  note: Upstream MathFinLib proves the scalar predictable-drift theorem. This project uses
+    Tau Ceti’s stochastic integral and additionally develops the finite-vector theorem.
+- name: Contribution branch
+  id: https://github.com/chris-cleyr/lean-pool/tree/chris-cleyr/girsanov-novikov/LeanPool/GirsanovNovikov
+  relationship: other
+  note: Branch of the contributor's fork from which this project was submitted.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ProbabilityTheory.integral_wienerDriftDensity_of_novikov
+  - declaration: ProbabilityTheory.setIntegral_wienerDriftDensity_eq_of_novikov
+  - declaration: ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensity_of_novikov
+  - declaration: ProbabilityTheory.indep_sub_withDensity_wienerDriftDensity_of_novikov
+  - declaration: ProbabilityTheory.integral_wienerDriftDensityVec_of_novikov
+  - declaration: ProbabilityTheory.setIntegral_wienerDriftDensityVec_eq_of_novikov
+  - declaration: ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensityVec_of_novikov
+  - declaration: ProbabilityTheory.indep_sub_withDensity_wienerDriftDensityVec_of_novikov
+  - declaration: ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_left
+  - declaration: ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_right
+  - declaration: ProbabilityTheory.isFilteredPreBrownianReal_withDensity_wienerDriftDensity
+  - declaration: ProbabilityTheory.klDiv_map_wienerDriftPath_le
+  - declaration: ProbabilityTheory.klDiv_map_wienerDriftPath_eq_iff
+  - declaration: ProbabilityTheory.exists_tendsto_signRiemannSum
+  - declaration: ProbabilityTheory.isFilteredPreBrownianReal_tanakaMap
+  - declaration: ProbabilityTheory.not_exists_measurable_ae_eq_tanakaMap
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

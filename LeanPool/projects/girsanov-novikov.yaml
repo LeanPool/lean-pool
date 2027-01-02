@@ -1,0 +1,183 @@
+slug: girsanov-novikov
+title: Girsanov's theorem under Novikov's condition
+summary: 'Girsanov''s theorem for a Brownian motion and a strongly predictable drift u under Novikov''s
+  condition E exp(½∫_0^T |u|²) < ∞, in dimension one and in finite dimension. The exponential
+  exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) has expectation one and satisfies the martingale integral
+  identity on past events. Under the measure with this density, the increments of W - ∫_0^· u
+  on [0, T] are Gaussian and
+  independent of the past. The drift is not assumed bounded or continuous, the stochastic integral
+  is the predictable L² integral of Tau Ceti, and the filtration need not satisfy the usual
+  conditions. For bounded drifts in dimension one, the relative entropy of the Girsanov measure Q
+  is half the mean energy of the drift under Q (Föllmer), and the law of the shifted path W -
+  ∫_0^· u has entropy at most half the mean energy under P (Üstünel), with equality exactly when
+  the density is a measurable function of the shifted path. The last part builds the Tanaka map
+  g(W) = ∫ sgn(W) dW as a measurable functional of the path. It is a Brownian motion for the same
+  filtration, and W_t is not a measurable function of g(W) for any t > 0. Brownian motion means
+  pre-Brownian motion, with no continuity of paths, except for the Tanaka map, where W is
+  predictable with almost surely continuous paths.'
+branch: probability theory
+entry_module: LeanPool.GirsanovNovikov
+authors:
+- C. Vuong
+source:
+  title: On an identity for stochastic integrals
+  authors:
+  - A. A. Novikov
+  doi: 10.1137/1117088
+  github_repo: chris-cleyr/lean-pool
+  note: >-
+    The public code reference is the contribution branch itself,
+    https://github.com/chris-cleyr/lean-pool/tree/chris-cleyr/girsanov-novikov/LeanPool/GirsanovNovikov.
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ProbabilityTheory.integral_wienerDriftDensity_of_novikov
+- ProbabilityTheory.setIntegral_wienerDriftDensity_eq_of_novikov
+- ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensity_of_novikov
+- ProbabilityTheory.indep_sub_withDensity_wienerDriftDensity_of_novikov
+- ProbabilityTheory.integral_wienerDriftDensityVec_of_novikov
+- ProbabilityTheory.setIntegral_wienerDriftDensityVec_eq_of_novikov
+- ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensityVec_of_novikov
+- ProbabilityTheory.indep_sub_withDensity_wienerDriftDensityVec_of_novikov
+- ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_left
+- ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_right
+- ProbabilityTheory.isFilteredPreBrownianReal_withDensity_wienerDriftDensity
+- ProbabilityTheory.klDiv_map_wienerDriftPath_le
+- ProbabilityTheory.klDiv_map_wienerDriftPath_eq_iff
+- ProbabilityTheory.exists_tendsto_signRiemannSum
+- ProbabilityTheory.isFilteredPreBrownianReal_tanakaMap
+- ProbabilityTheory.not_exists_measurable_ae_eq_tanakaMap
+main_results:
+- declaration: ProbabilityTheory.integral_wienerDriftDensity_of_novikov
+  informal: 'Let W be a real pre-Brownian motion relative to a filtration (ℱ_t), with no path
+    continuity and no usual conditions, and u a strongly predictable drift with almost surely
+    square integrable paths on (0, T] and E exp(½∫_0^T u²) < ∞. Then E exp(∫_0^T u dW - ½∫_0^T u²)
+    = 1.'
+  source_ref: 'A. A. Novikov, On an identity for stochastic integrals, Theory Probab. Appl. 17
+    (1973), 717–720, doi:10.1137/1117088. The proof follows I. Karatzas and S. E. Shreve, Brownian
+    Motion and Stochastic Calculus, 2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section
+    3.5, Corollary 3.5.13, with truncated drifts in place of stopping times.'
+- declaration: ProbabilityTheory.setIntegral_wienerDriftDensity_eq_of_novikov
+  informal: 'Under the same hypotheses on W and u, for s ≤ r ≤ T and A in ℱ_s, the densities
+    exp(∫_0^r u dW - ½∫_0^r u²) and exp(∫_0^s u dW - ½∫_0^s u²) have the same integral on A. This
+    is the martingale property on [0, T].'
+  source_ref: 'A. A. Novikov, On an identity for stochastic integrals, Theory Probab. Appl. 17
+    (1973), 717–720, doi:10.1137/1117088; I. Karatzas and S. E. Shreve, Brownian Motion and
+    Stochastic Calculus, 2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5.'
+- declaration: ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensity_of_novikov
+  informal: 'Under the same hypotheses on W and u, let Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. For s
+    ≤ t ≤ T the increment over (s, t] of W - ∫_0^· u has the law N(0, t - s) under Q.'
+  source_ref: 'I. V. Girsanov, On transforming a certain class of stochastic processes by
+    absolutely continuous substitution of measures, Theory Probab. Appl. 5 (1960), 285–301,
+    doi:10.1137/1105027; I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus,
+    2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Theorem 3.5.1 and
+    Corollary 3.5.13.'
+- declaration: ProbabilityTheory.indep_sub_withDensity_wienerDriftDensity_of_novikov
+  informal: 'Under the same hypotheses on W and u, let Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. For s
+    ≤ t ≤ T the increment over (s, t] of W - ∫_0^· u is independent of ℱ_s under Q.'
+  source_ref: 'I. V. Girsanov, On transforming a certain class of stochastic processes by
+    absolutely continuous substitution of measures, Theory Probab. Appl. 5 (1960), 285–301,
+    doi:10.1137/1105027; I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus,
+    2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Theorem 3.5.1 and
+    Corollary 3.5.13.'
+- declaration: ProbabilityTheory.integral_wienerDriftDensityVec_of_novikov
+  informal: 'Let W be a pre-Brownian motion relative to (ℱ_t) with finitely many coordinates, and
+    u a drift with strongly predictable coordinates, almost surely square integrable on (0, T],
+    with E exp(½∫_0^T |u|²) < ∞. Then E exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) = 1.'
+  source_ref: 'I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed.,
+    Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Corollary 3.5.13.'
+- declaration: ProbabilityTheory.setIntegral_wienerDriftDensityVec_eq_of_novikov
+  informal: 'Under the same hypotheses on the vector processes W and u, for s ≤ r ≤ T and A in
+    ℱ_s, the vector densities on the horizons r and s have the same integral on A.'
+  source_ref: 'I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed.,
+    Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Corollary 3.5.13.'
+- declaration: ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensityVec_of_novikov
+  informal: 'Under the same hypotheses on the vector processes W and u, let Q = exp(∫_0^T ⟨u, dW⟩
+    - ½∫_0^T |u|²) · P. For s ≤ t ≤ T the vector increment over (s, t] of W - ∫_0^· u has, under
+    Q, the product law of independent N(0, t - s) variables.'
+  source_ref: 'I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed.,
+    Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Theorem 3.5.1 and Corollary
+    3.5.13.'
+- declaration: ProbabilityTheory.indep_sub_withDensity_wienerDriftDensityVec_of_novikov
+  informal: 'Under the same hypotheses on the vector processes W and u, let Q = exp(∫_0^T ⟨u, dW⟩
+    - ½∫_0^T |u|²) · P. For s ≤ t ≤ T the vector increment over (s, t] of W - ∫_0^· u is
+    independent of ℱ_s under Q.'
+  source_ref: 'I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed.,
+    Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Theorem 3.5.1 and Corollary
+    3.5.13.'
+- declaration: ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_left
+  informal: 'Let W be a real pre-Brownian motion relative to (ℱ_t), u a strongly predictable drift
+    with |u| ≤ K, and Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. Then the relative entropy KL(Q | P)
+    equals ½ E_Q ∫_0^T u².'
+  source_ref: 'H. Föllmer, Time reversal on Wiener space, Lecture Notes in Math. 1158, Springer
+    1986, 119–129, doi:10.1007/BFb0080212. The Lean statement is for a bounded drift on a finite
+    horizon.'
+- declaration: ProbabilityTheory.klDiv_withDensity_wienerDriftDensity_right
+  informal: 'Let W be a real pre-Brownian motion relative to (ℱ_t), u a strongly predictable drift
+    with |u| ≤ K, and Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. Then the reverse relative entropy KL(P
+    | Q) equals ½ E_P ∫_0^T u².'
+  source_ref: 'A companion of the identity of H. Föllmer, Time reversal on Wiener space, Lecture
+    Notes in Math. 1158, Springer 1986, 119–129, doi:10.1007/BFb0080212, obtained from the same
+    density with the mean taken under P.'
+- declaration: ProbabilityTheory.isFilteredPreBrownianReal_withDensity_wienerDriftDensity
+  informal: 'Let W be a real pre-Brownian motion relative to (ℱ_t), u a strongly predictable drift
+    with |u| ≤ K, and Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. Then, under Q, the process W_t - ∫_0^(t
+    ∧ T) u is a pre-Brownian motion relative to (ℱ_t) on the whole half-line.'
+  source_ref: 'I. V. Girsanov, On transforming a certain class of stochastic processes by
+    absolutely continuous substitution of measures, Theory Probab. Appl. 5 (1960), 285–301,
+    doi:10.1137/1105027; I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus,
+    2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5, Theorem 3.5.1. The Lean
+    statement stops a bounded drift at T.'
+- declaration: ProbabilityTheory.klDiv_map_wienerDriftPath_le
+  informal: 'Let W be a real pre-Brownian motion relative to (ℱ_t), u a strongly predictable drift
+    with |u| ≤ K, and Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. The law of the path t ↦ W_t - ∫_0^(t ∧
+    T) u under P has relative entropy at most ½ E_P ∫_0^T u² with respect to the law of the path
+    of W.'
+  source_ref: 'A. S. Üstünel, Entropy, invertibility and variational calculus of adapted shifts on
+    Wiener space, J. Funct. Anal. 257 (2009), 3655–3689, doi:10.1016/j.jfa.2009.03.015. The Lean
+    statement is for a bounded drift on a finite horizon.'
+- declaration: ProbabilityTheory.klDiv_map_wienerDriftPath_eq_iff
+  informal: 'In the setting of klDiv_map_wienerDriftPath_le, equality holds if and only if ½∫_0^T
+    u² - ∫_0^T u dW is almost surely a measurable function of the shifted path.'
+  source_ref: 'A variant of the equality case of A. S. Üstünel, Entropy, invertibility and
+    variational calculus of adapted shifts on Wiener space, J. Funct. Anal. 257 (2009), 3655–3689,
+    doi:10.1016/j.jfa.2009.03.015, Theorem 7, where equality is equivalent to the invertibility of
+    the shift. The Lean statement gives sufficiency of the shifted path and does not prove
+    invertibility. For equality in data processing, see S. Kullback and R. A. Leibler, On
+    information and sufficiency, Ann. Math. Statist. 22 (1951), 79–86,
+    doi:10.1214/aoms/1177729694.'
+- declaration: ProbabilityTheory.exists_tendsto_signRiemannSum
+  informal: 'Let W be a strongly predictable real pre-Brownian motion relative to (ℱ_t) with
+    almost surely continuous paths. For every t there is a subsequence along which the left-point
+    dyadic Riemann sums of sgn(W) against W on [0, t] converge almost surely to ∫_0^t sgn(W) dW.'
+  source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, for the integral of sgn(W). The convergence
+    along subsequences is the usual approximation of the L² integral, recorded to define a
+    functional of the path.'
+- declaration: ProbabilityTheory.isFilteredPreBrownianReal_tanakaMap
+  informal: 'Under the same hypotheses on W, and for subsequences φ as given by
+    exists_tendsto_signRiemannSum, the process g(W)_t, the limit of these Riemann sums and a
+    version of ∫_0^t sgn(W) dW, is a pre-Brownian motion relative to (ℱ_t).'
+  source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 2, Exercise A.19. The Lean proof uses exponential
+    martingales and not Lévy''s characterization.'
+- declaration: ProbabilityTheory.not_exists_measurable_ae_eq_tanakaMap
+  informal: 'Let W be a real pre-Brownian motion with every W_t measurable, φ any choice of
+    subsequences and t > 0. No measurable function of the process g(W) is almost surely equal to
+    W_t.'
+  source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 2, Exercise A.19 uses this fact to show that
+    Tanaka''s equation has no strong solution. The Lean statement concerns the map g and not the
+    equation.'
+tags:
+- brownian-motion
+- girsanov-theorem
+- novikov-condition
+- relative-entropy
+- stochastic-integral
+msc:
+- 60H05
+- 60J65
+- 60G44
+- 94A17
