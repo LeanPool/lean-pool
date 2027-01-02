@@ -13,7 +13,7 @@ project:
     with other constants. The proof finds near-optimal boxes from a few random positions, after
     Alon, Fernandez de la Vega, Kannan and Karpinski.
   authors:
-  - Christophe Vuong
+  - C. Vuong
   license: Apache-2.0
 classification:
   msc2020:

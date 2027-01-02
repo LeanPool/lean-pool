@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Christophe Vuong. All rights reserved.
+Copyright (c) 2026 C. Vuong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Christophe Vuong
+Authors: C. Vuong
 -/
 module
 
@@ -11,7 +11,7 @@ public import LeanPool.CutNormSampling.SamplingLemma
 # The first sampling lemma for the vertex cut norm of k-uniform kernels
 
 Source: arxiv:math/0702004, doi:10.1016/j.aim.2008.07.008
-Authors: Christophe Vuong
+Authors: C. Vuong
 Status: verified
 Main declarations: `HypergraphLimits.vertexCutNorm_le_integral_arrayCutNorm_add`,
   `HypergraphLimits.abs_integral_arrayCutNorm_sub_le`,

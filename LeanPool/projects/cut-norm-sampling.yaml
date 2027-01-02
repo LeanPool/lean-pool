@@ -13,7 +13,7 @@ summary: >-
 branch: combinatorics
 entry_module: LeanPool.CutNormSampling
 authors:
-- Christophe Vuong
+- C. Vuong
 source:
   title: 'Convergent sequences of dense graphs I: Subgraph frequencies, metric properties and testing'
   authors:
