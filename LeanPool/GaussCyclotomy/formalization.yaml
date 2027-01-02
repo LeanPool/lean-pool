@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Gauss's division of the circle and the constructible polygons
+  description: 'Section VII of Gauss''s Disquisitiones Arithmeticae (1801), on the
+    equations that divide the circle. The main result is the Gauss–Wantzel theorem
+    for ruler and compass. Starting from 0 and 1, they construct every Nth root of
+    unity for N ≥ 1 exactly when N is a power of 2 times a product of distinct
+    Fermat primes. Gauss stated the necessity of the condition without proof. The rest is
+    his theory of periods of roots of unity of prime order n. Each period indexed by a nonzero
+    residue generates the other periods of its length. The theory gives affine relations for
+    symmetric functions of periods, the equations of the two and three longest periods, the identity
+    4(x^n − 1)/(x − 1) = Y² ∓ nZ², and the reduction to pure equations by resolvents, with a proof that
+    the resolvents do not vanish, which Gauss left out because of its length. The
+    equations of the periods for n = 17 give his expression of cos(2π/17) by square
+    roots. The sign of the quadratic Gauss sum is not determined. Some proofs differ
+    from Gauss''s, and use Mathlib''s Galois theory and quadratic Gauss sums; the
+    module documentation says where.'
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R18
+  - 12F05
+  - 51M15
+  - 11L05
+  - 01A55
+sources:
+- title: Disquisitiones Arithmeticae (C. F. Gauss, 1801), section VII, in Werke I
+    (Göttingen, 1863)
+  relationship: formalizes
+  id: https://gdz.sub.uni-goettingen.de/de/id/PPN235993352?tify=%7B%22pages%22%3A%5B416%5D%7D
+  note: The link opens the scan of printed page 412 in Werke I, where section VII begins. Some proofs
+    differ from Gauss's, as the module documentation says.
+- title: Recherches sur les moyens de reconnaître si un Problème de Géométrie peut se résoudre
+    avec la règle et le compas (P. L. Wantzel, 1837)
+  relationship: background
+  id: https://www.numdam.org/item/JMPA_1837_1_2__366_0/
+  note: The first published proof that the condition on the number of sides is necessary.
+related_formalizations:
+- name: Commutator-IO/GaussArchivesProofs
+  id: https://github.com/Commutator-IO/GaussArchivesProofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 24df682b6e2459b4d21cfa03d2be3a84ae8614d4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GaussCyclotomy.regular_polygon_iff
+  - declaration: GaussCyclotomy.rulerCompassConstructible_iff
+  - declaration: GaussCyclotomy.constructible_iff
+  - declaration: GaussCyclotomy.cos_17
+  - declaration: GaussCyclotomy.per_polynomial
+  - declaration: GaussCyclotomy.symmetric_periods
+  - declaration: GaussCyclotomy.two_periods
+  - declaration: GaussCyclotomy.four_X
+  - declaration: GaussCyclotomy.cubic
+  - declaration: GaussCyclotomy.resolvent_power
+  - declaration: GaussCyclotomy.resolvent_ne_zero
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.6
+  notes: Claude Code generated the Lean proofs. Michel Hua submitted the formalization.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
