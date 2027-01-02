@@ -79,6 +79,7 @@ public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
 public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
 public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
 public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetConditionalLaw
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1374,3 +1375,57 @@ public theorem problem_variance_le_variance_add :
       (_hA : Monotone A) (_hB : Monotone B) (_hA2 : MemLp A 2 μ) (_hB2 : MemLp B 2 μ),
       Var[A; μ] ≤ Var[fun x => A x + B x; μ] :=
   _root_.ProbabilityTheory.IsHarris.variance_le_variance_add
+
+public theorem problem_condExp_stoppingSet :
+    ∀ {X : Type*} [MeasurableSpace X] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+      {N : Ω → Measure X} {Λ : Measure X} [MeasurableSpace.CountablyGenerated X] [SigmaFinite Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {B : ℕ → Set X}
+      (_hB : ∀ n, MeasurableSet (B n)) (_hBm : Monotone B) (_hBU : ⋃ n, B n = Set.univ)
+      (_hN : ∀ ω, N ω ∈ TauCeti.Probability.PoissonStoppingSet.configurations B)
+      {Z : Measure X → Set X} (_hZ : TauCeti.Probability.IsStoppingSetOn
+        (TauCeti.Probability.PoissonStoppingSet.configurations B) Z)
+      {A : Set (Measure X)} (_hA : MeasurableSet A),
+      P[((fun ω => (N ω).restrict (Z (N ω))ᶜ) ⁻¹' A).indicator (fun _ => (1 : ℝ)) |
+        MeasurableSpace.comap (fun ω => (N ω).restrict (Z (N ω))) inferInstance] =ᵐ[P]
+      fun ω => (Λ.restrict (Z (N ω))ᶜ).poissonLaw.real A :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
+
+public theorem problem_lintegral_restrict_stoppingSet :
+    ∀ {X : Type*} [MeasurableSpace X] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+      {N : Ω → Measure X} {Λ : Measure X} [SigmaFinite Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {C : Set (Measure X)}
+      (_hC : MeasurableSet C) (_hNC : ∀ᵐ ω ∂P, N ω ∈ C)
+      (_hCadd : ∀ μ ∈ C, ∀ x, μ + Measure.dirac x ∈ C) {Z : Measure X → Set X}
+      (_hZ : TauCeti.Probability.IsStoppingSetOn C Z) {F : Measure X → ℝ≥0∞} (_hF : Measurable F)
+      {f : X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+        (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, f x ∂N ω) : ℝ≥0∞) ∂P =
+      ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+        (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, 1 - (ENNReal.expNeg (f x) : ℝ≥0∞) ∂Λ) : ℝ≥0∞) ∂P :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+
+public theorem problem_lintegral_factorialMeasure_mecke :
+    ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω} {N : Ω → Measure X}
+      {Λ : Measure X} [SigmaFinite Λ] [MeasurableEq X]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (k : ℕ)
+      {f : (Fin k → X) × Measure X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, ∫⁻ x, f (x, N ω) ∂TauCeti.Probability.PoissonMecke.factorialMeasure (N ω) k ∂P =
+        ∫⁻ x, ∫⁻ ω, f (x, N ω + ∑ i, Measure.dirac (x i)) ∂P ∂Measure.pi fun _ => Λ :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke
+
+public theorem problem_lintegral_pi_injective_mecke_of_diffuse :
+    ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω} {N : Ω → Measure X}
+      {Λ : Measure X} [SigmaFinite Λ] [MeasurableEq X]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (_hdiff : ∀ x, Λ {x} = 0) (k : ℕ)
+      {f : (Fin k → X) × Measure X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, ∫⁻ x in {x | Function.Injective x}, f (x, N ω) ∂Measure.pi (fun _ => N ω) ∂P =
+        ∫⁻ x, ∫⁻ ω, f (x, N ω + ∑ i, Measure.dirac (x i)) ∂P ∂Measure.pi fun _ => Λ :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse
+
+public theorem problem_factorialMeasure_sum_dirac :
+    ∀ {X : Type*} [MeasurableSpace X] [MeasurableEq X] {ι : Type*} (x : ι → X)
+      [SigmaFinite (Measure.sum fun i => Measure.dirac (x i))] (k : ℕ),
+      TauCeti.Probability.PoissonMecke.factorialMeasure
+          (Measure.sum fun i => Measure.dirac (x i)) k =
+        Measure.sum fun e : Fin k ↪ ι => Measure.dirac (x ∘ e) :=
+  _root_.TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac

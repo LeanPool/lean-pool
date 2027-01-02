@@ -1,0 +1,802 @@
+version: v0.4
+project:
+  name: Counting common zeros of spherical harmonics
+  description: Two real spherical harmonics of the same positive degree n on the two-sphere can
+    have just two common zeros. For a finite intersection, weighting each common zero by the gcd
+    of the two vanishing orders gives a sharp lower bound of 2n. This implies Gichev’s conjecture
+    with product weights. The project also classifies local indices of harmonic germs and gives
+    transverse minima for pairs on the two-sphere and equal-degree systems in higher dimensions.
+    Independent harmonics of the same degree on the two-sphere can have common zeros outside every
+    finite union of circles exactly in degrees n ≥ 5.
+  authors:
+  - Artur Arslanov
+  responsible_maintainers:
+  - Artur Arslanov
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CA
+  - math.DG
+  msc2020:
+  - 33C55
+  - 58J50
+sources:
+- title: Counting common zeros of spherical harmonics
+  type: paper
+  authors:
+  - Artur Arslanov
+  id: https://hexagonmath.org/2701.01024v2
+  location: Sections 1–5 and the statement table in Section 6
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The article and the original Lean development were written together. Section 6 maps the
+    formal statements to the paper and explains their scope.
+- title: A note on common zeroes of Laplace–Beltrami eigenfunctions
+  type: paper
+  authors:
+  - V. M. Gichev
+  id: https://doi.org/10.1023/B:AGAG.0000031091.61435.a5
+  location: Journal article of 2004, pages 3–4 in arXiv math/0511688
+  relationship: background
+  note: Counting problem and an example on the three-sphere.
+- title: Some remarks on spherical harmonics
+  type: paper
+  authors:
+  - V. M. Gichev
+  id: https://arxiv.org/abs/0705.2547v3
+  location: Pages 9–10 of the preprint
+  relationship: background
+  note: The conjectured weight counts all pairs of nodal branches at a common zero.
+- title: Completely reducible factors of harmonic polynomials of three variables
+  type: paper
+  authors:
+  - V. M. Gichev
+  id: https://www.mathnet.ru/eng/mt648
+  location: Section 4, especially Theorem 4.1
+  relationship: background
+  note: Earlier restrictions on common factors and the question about circles.
+- title: Index of a polynomial field
+  type: paper
+  authors:
+  - A. G. Khovanskii
+  id: https://doi.org/10.1007/BF01076438
+  relationship: background
+  note: The sign-counting method at simple points in Section 4.
+- title: An algebraic formula for the degree of a C^∞ map germ
+  type: paper
+  authors:
+  - D. Eisenbud
+  - H. I. Levine
+  id: https://doi.org/10.2307/1971156
+  relationship: background
+  note: The classical signature formula for local degree.
+- title: Some remarks on cubature formulas with linear operators
+  type: paper
+  authors:
+  - M. Hirao
+  - T. Okuda
+  - M. Sawa
+  id: https://doi.org/10.2969/jmsj/06820711
+  relationship: background
+  note: Positivity and dimension estimates for cubature in Theorem 3.2.
+- title: Quadratic divisors of harmonic polynomials in Rⁿ
+  type: paper
+  authors:
+  - M. L. Agranovsky
+  - Y. Krasnov
+  id: https://doi.org/10.1007/BF02791236
+  relationship: background
+  note: Previous work on quadratic factors of harmonic polynomials.
+- title: Quadratic cones on which few harmonic functions vanish
+  type: paper
+  authors:
+  - J. E. Greilhuber
+  id: https://arxiv.org/abs/2407.07039
+  location: Sections 3 and 4
+  relationship: background
+  note: Background on higher-degree harmonic multiples of quadratic forms.
+- title: On common zeros of eigenfunctions of the Laplace operator
+  type: paper
+  authors:
+  - D. Akhiezer
+  - B. Kazarnovskii
+  id: https://doi.org/10.1007/s12188-016-0138-1
+  location: Section 4 and Section 5, Remark 2
+  relationship: background
+  note: Question about distinct points and the complex finiteness condition.
+- title: Using the Borsuk–Ulam Theorem
+  type: book
+  authors:
+  - J. Matoušek
+  id: https://doi.org/10.1007/978-3-540-76649-0
+  relationship: background
+  note: The odd-map zero principle used for the lower bound in odd degree.
+related_formalizations:
+- id: https://github.com/arturfse/math/tree/e92198fd7755efd1a29034ee3ba0377fe7859601/02-gichev/formal
+  name: arturfse/math, 02-gichev/formal
+  relationship: adapts
+  note: This port includes the 45 comparison targets at the pinned revision and the proof modules
+    they depend on.
+status:
+  scope: The 45 declarations correspond to the 23 rows of the table in Section 6. They include supporting
+    lemmas and two proofs of the same bound. The proof library excludes the separate exercise statements
+    in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+    file: LeanPool/Gichev/Final/FinalGichev.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+    file: LeanPool/Gichev/Arcs/SphereGCD.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+    file: LeanPool/Gichev/Arcs/SignatureSphere.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+    file: LeanPool/Gichev/Arcs/SphereGCD.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+    file: LeanPool/Gichev/Arcs/EuclidWinding.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+    file: LeanPool/Gichev/Arcs/Rigidity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+    file: LeanPool/Gichev/Arcs/SharpSphere.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+    file: LeanPool/Gichev/Three/PairRange.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+    file: LeanPool/Gichev/Three/PairRange.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+    file: LeanPool/Gichev/Three/FixedForms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+    file: LeanPool/Gichev/Three/PairRange.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.not_circles
+    file: LeanPool/Gichev/Final/Conic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.line_count
+    file: LeanPool/Gichev/Arcs/GichevAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.branches_order
+    file: LeanPool/Gichev/Gichev/Geometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_minimum
+    file: LeanPool/Gichev/Arcs/Minimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.signed_bound
+    file: LeanPool/Gichev/Gichev/SignedBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula
+    file: LeanPool/Gichev/Arcs/ELKFormula.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature
+    file: LeanPool/Gichev/Arcs/SignatureBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff
+    file: LeanPool/Gichev/Arcs/Rigidity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: sphere_two_distinct
+    file: LeanPool/Gichev/Final/ReviewCheck.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SplitRoots.sphere_table
+    file: LeanPool/Gichev/Three/Table.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Extremal.sphere_min
+    file: LeanPool/Gichev/Three/Extrema.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OddZero.odd_zero
+    file: LeanPool/Gichev/Three/Odd.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing
+    file: LeanPool/Gichev/Extension/SignedCrossing.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate
+    file: LeanPool/Gichev/Extension/Intermediate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.equality_signs
+    file: LeanPool/Gichev/Extension/Saturation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.circles_iff
+    file: LeanPool/Gichev/Extension/CircleIff.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.quintic_isolated
+    file: LeanPool/Gichev/Extension/Isolated.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.Five.necessary
+    file: LeanPool/Gichev/Extension/TwoCones.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.Five.basis
+    file: LeanPool/Gichev/Extension/TwoCones.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Conic.Five.distinct
+    file: LeanPool/Gichev/Extension/Inequivalent.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign
+    file: LeanPool/Gichev/Extension/GermSign.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum
+    file: LeanPool/Gichev/Extension/SingleMode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index
+    file: LeanPool/Gichev/Extension/SurfIsothermal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index
+    file: LeanPool/Gichev/Extension/SurfChart.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared
+    file: LeanPool/Gichev/Extension/SurfSpectrum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated
+    file: LeanPool/Gichev/Extension/SurfSpectrum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials
+    file: LeanPool/Gichev/Extension/SurfSpectrum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd
+    file: LeanPool/Gichev/Extension/ProjectiveGCD.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff
+    file: LeanPool/Gichev/Extension/ProjectiveGCD.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example
+    file: LeanPool/Gichev/Extension/ExampleTwelve.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices
+    file: LeanPool/Gichev/Extension/MetricIndex.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SplitRoots.Joint.full_list
+    file: LeanPool/Gichev/Extension/FullList.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SplitRoots.Joint.sphere_table_complex
+    file: LeanPool/Gichev/Extension/CxTable.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Extremal.Cx.sphere_min_complex
+    file: LeanPool/Gichev/Extension/CxHigher.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Codex developed most arguments, prepared the manuscript, verification programs and
+      original Lean proofs, and adapted the project to the Lean Pool toolchain.
+    prompting_notes: The human contributor chose the problem, coordinated the work and requested
+      separate AI reviews.
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    tool_setup: During a review, this assistant supplied the explicit quintic counterexample and
+      its original Lean proof.
+  notes: Artur Arslanov selected the problem and coordinated the work. OpenAI Codex developed the
+    main arguments, wrote the Lean proofs and prepared this port. Claude Opus 5.6 supplied the explicit
+    quintic example and its original Lean proof.
+review:
+  status: agent-reviewed
+  notes: AI reviewers examined the arguments and formal statements. The coordinator has not independently
+    checked the proofs or code. No independent human peer review is claimed.
+fidelity:
+  divergences: Branches are unoriented tangent lines to regular smooth nodal arcs. Lean proves that
+    their count equals the vanishing order. The product counts pairs of branches, which may be tangent.
+    The signed arguments use a finite affine chart and share lemmas. The signature theorem concerns
+    a plane section with explicit deformation data. It does not formalize the general smooth local
+    theorem. The surface classification assumes an oriented isothermal chart and concerns germs,
+    without global realization on a prescribed surface. Complex finiteness refers to the affine
+    quadric given by the sum of squares equal to one. The general perturbation argument after Theorem
+    3.8, the local-algebra steps of the alternative proof of Proposition 3.2 and the additive-weight
+    remark in Section 4 remain on paper.
+  notes: The product and minimum weights follow from classical signature and positivity arguments.
+    The paper develops the gcd refinement, the index classification, the sphere minima and the circle
+    criterion. Priority is unknown. The two global proofs share the angular bound and the analysis
+    of nearby simple intersections. The two-sphere construction for unequal degrees does not assume
+    a result on common roots of Legendre polynomials.
+alignment:
+  statements:
+  - source: Theorem 1.1 and the branch-product consequence
+    lean: ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+    module: LeanPool.Gichev.Final.FinalGichev
+    status: proved
+    note: For any two real spherical harmonics of the same degree n > 0 on the two-sphere, either
+      infinitely many common zeros occur or the branch counts at every common zero lie in [1,n]
+      and the sum of branch products is at least the sum of gcd weights, itself at least 2n. A zero
+      polynomial is allowed.
+  - source: Theorem 1.1, simple fibres
+    lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+    module: LeanPool.Gichev.Arcs.SphereGCD
+    status: proved
+    note: When the common zero set on the two-sphere is finite, the gcd weights of the tangent-line
+      counts sum to at least twice the common positive degree. Both antipodes count. This proof
+      works with nearby simple intersections.
+  - source: Theorem 1.1, signature proof
+    lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+    module: LeanPool.Gichev.Arcs.SignatureSphere
+    status: proved
+    note: For a finite intersection of two real spherical harmonics of equal positive degree n on
+      the two-sphere, the gcd sum is at least 2n. This proof uses a bilinear form at the original
+      intersection.
+  - source: Corollary 1.2
+    lean: ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+    module: LeanPool.Gichev.Arcs.SphereGCD
+    status: proved
+    note: For a finite intersection on the two-sphere in equal positive degree n, coprime branch
+      counts at every common zero force at least 2n distinct points.
+  - source: Theorem 2.2
+    lean: ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+    module: LeanPool.Gichev.Arcs.EuclidWinding
+    status: proved
+    note: Consider two jointly C¹ profiles of scale and angle whose endpoint values agree at every
+      sufficiently small positive scale. If at scale zero each is a nonzero sinusoid of positive
+      integral frequency, any winding at sufficiently small positive scale has magnitude at most
+      the gcd of the frequencies.
+  - source: Theorem 1.1, sharpness
+    lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+    module: LeanPool.Gichev.Arcs.Rigidity
+    status: proved
+    note: In each degree n > 0 there is a pair on the two-sphere with exactly two common zeros and
+      gcd sum exactly 2n.
+  - source: Theorem 2.4
+    lean: ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+    module: LeanPool.Gichev.Arcs.SharpSphere
+    status: proved
+    note: Any two prescribed positive orders occur at the north pole for two spherical harmonics
+      of some common positive degree. Their winding on every sufficiently small polar circle is
+      the negative gcd.
+  - source: Theorem 2.6, shared ray
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+    module: LeanPool.Gichev.Three.PairRange
+    status: proved
+    note: Fix nonzero harmonic leading forms of positive orders on the plane. If they share a zero
+      ray, the possible local indices at an isolated common zero of harmonic germs are exactly zero
+      and the signed divisors of the gcd of the orders.
+  - source: Theorem 2.6, separated rays
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+    module: LeanPool.Gichev.Three.PairRange
+    status: proved
+    note: For planar harmonic germs with fixed leading forms of positive orders and no common zero
+      ray, any realized index is zero or has magnitude equal to the gcd of the orders.
+  - source: Theorem 2.6, uniqueness
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+    module: LeanPool.Gichev.Three.FixedForms
+    status: proved
+    note: For fixed nonzero harmonic leading forms of positive orders on the plane with no common
+      zero ray, exactly one index occurs for planar harmonic germs.
+  - source: Consequence of Theorem 2.6, varying the leading forms
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+    module: LeanPool.Gichev.Three.PairRange
+    status: proved
+    note: When only the two positive orders are fixed, planar harmonic germs at an isolated common
+      zero realize exactly zero and the signed divisors of their gcd.
+  - source: Theorem 5.1, degree five
+    lean: Conic.not_circles
+    module: LeanPool.Gichev.Final.Conic
+    status: proved
+    note: A fixed pair of independent real harmonic quintics has a common zero on the two-sphere
+      outside any given finite collection of proper affine planes.
+  - source: Lemma 2.1, tangent lines
+    lean: ForgetDB.Harmonics.Signed.Gichev.line_count
+    module: LeanPool.Gichev.Arcs.GichevAudit
+    status: proved
+    note: At a zero of a nonzero spherical harmonic on the two-sphere, the unoriented tangent lines
+      spanned by nonzero velocities of smooth nodal arcs form a finite set. Its size equals the
+      number of polar branch directions modulo a half turn.
+  - source: Lemma 2.1, order
+    lean: ForgetDB.Harmonics.Signed.Gichev.branches_order
+    module: LeanPool.Gichev.Gichev.Geometry
+    status: proved
+    note: At a zero of a nonzero spherical harmonic on the two-sphere, consider the directions in
+      [0,π) where the local nodal set for nonzero signed radii is an angular graph differentiable
+      at radius zero. Their number is finite and equals the order of vanishing in the affine chart
+      centered there.
+  - source: Proposition 3.2
+    lean: ForgetDB.Harmonics.Signed.Gichev.sphere_minimum
+    module: LeanPool.Gichev.Arcs.Minimum
+    status: proved
+    note: For a finite intersection on the two-sphere in equal positive degree n, weighting each
+      common zero by the smaller of its two tangent-line counts gives a sum of at least 2n.
+  - source: Proposition 3.4
+    lean: ForgetDB.Harmonics.Signed.Gichev.signed_bound
+    module: LeanPool.Gichev.Gichev.SignedBound
+    status: proved
+    note: Take a finite affine chart for a pair of harmonics of the same degree n > 0 with no real
+      common zero at infinity. Sum the absolute local indices, subtracting twice each term whose
+      index times its moment is nonpositive. This gives at least n and at most the unpenalized sum,
+      in turn bounded by the sums of minimum and product orders in the chart. The sphere product
+      sum is at least 2n.
+  - source: Lemma 3.5, signature identity
+    lean: ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula
+    module: LeanPool.Gichev.Arcs.ELKFormula
+    status: proved
+    note: For two homogeneous forms of equal positive degree, take a finite chart, nearby simple
+      fibres with the prescribed local degree sums, and compatible continuous quotient reductions,
+      lifts and product data. If a functional gives a nonsingular product pairing and nonzero weights
+      on the local determinants, the signature is the sum of the local indices multiplied by the
+      signs of those weights.
+  - source: Lemmas 3.5 and 3.6 and the first proof of Proposition 3.4
+    lean: ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature
+    module: LeanPool.Gichev.Arcs.SignatureBound
+    status: proved
+    note: For nonzero coprime harmonics of degree n > 0, assume a finite affine chart, nearby simple
+      fibres with the prescribed local degree sums, compatible reductions, lifts and product data,
+      and a linear form z + ax + by regular modulo (f,g). Some functional gives a pairing with the
+      signed moment count as signature and a positive subspace of dimension n(n+1)/2.
+  - source: Theorem 3.8
+    lean: ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff
+    module: LeanPool.Gichev.Arcs.Rigidity
+    status: proved
+    note: Two harmonics of degree n > 0 on the two-sphere have exactly two common points precisely
+      when, in suitable orthonormal coordinates, they form a basis of the span of the real and imaginary
+      parts of (x+iy)^n.
+  - source: Theorems 3.8 and 4.1
+    lean: sphere_two_distinct
+    module: LeanPool.Gichev.Final.ReviewCheck
+    status: proved
+    note: In equal positive degree on the two-sphere, any pair has at least two distinct common
+      points, and some pair has exactly two. Singular and infinite intersections are allowed in
+      the lower bound.
+  - source: Theorem 4.1, two-sphere, extended to m = 0
+    lean: SplitRoots.sphere_table
+    module: LeanPool.Gichev.Three.Table
+    status: proved
+    note: For degrees n > 0 and m ≥ 0, the minimum for finite transverse pairs on the two-sphere
+      is 2n if n=m, two for unequal odd degrees and zero otherwise. The proof gives a minimizing
+      pair and a universal lower bound.
+  - source: Theorem 4.1, higher dimensions
+    lean: Extremal.sphere_min
+    module: LeanPool.Gichev.Three.Extrema
+    status: proved
+    note: For s ≥ 3 and s harmonics of one positive degree on the s-sphere, some system has no common
+      point in even degree. In odd degree every system has an antipodal pair and some system has
+      exactly two points, both simple. Real harmonics are represented by real parts of complex harmonic
+      forms.
+  - source: Odd-map lemma used in the proof of Theorem 4.1
+    lean: OddZero.odd_zero
+    module: LeanPool.Gichev.Three.Odd
+    status: proved
+    note: Every continuous odd map from real (m+1)-space to real m-space, for m > 0, vanishes at
+      some nonzero vector. In the application, homogeneity permits normalization to the sphere.
+  - source: Section 2, crossing formula
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing
+    module: LeanPool.Gichev.Extension.SignedCrossing
+    status: proved
+    note: For a positive integer k and a continuous second coordinate V closing at 2π, twice the
+      winding of the nonvanishing loop (sin(kt), V(t)) equals the negative alternating sum of the
+      signs of V(jπ/k) for j from 0 to 2k−1.
+  - source: Section 2, polynomial remainders
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate
+    module: LeanPool.Gichev.Extension.Intermediate
+    status: proved
+    note: For k,l > 0 and a nonzero real B, keep Im(z^k) fixed and add |z|^(2l) times a real polynomial
+      in x,y to B Im(z^l). The leading terms stay fixed and every integer of magnitude at most gcd(k,l)
+      occurs as the index. The correction need not be harmonic.
+  - source: Corollary 3.7
+    lean: ForgetDB.Harmonics.Signed.Gichev.equality_signs
+    module: LeanPool.Gichev.Extension.Saturation
+    status: proved
+    note: If the sphere gcd sum is 2n for a pair of degree n > 0 in a finite chart with no real
+      common zero at infinity, then at each chart point the absolute index equals the local gcd
+      and the signed index times the moment is strictly positive.
+  - source: Theorem 5.1, including the vacuous case n = 0
+    lean: Conic.circles_iff
+    module: LeanPool.Gichev.Extension.CircleIff
+    status: proved
+    note: Every independent pair of real spherical harmonics of degree n on the two-sphere has a
+      common zero set equal to finitely many plane sections together with finitely many points if
+      and only if n ≤ 4. The universal statement at degree zero is vacuous.
+  - source: Section 5, explicit quintics
+    lean: Conic.quintic_isolated
+    module: LeanPool.Gichev.Extension.Isolated
+    status: proved
+    note: There is an independent pair of harmonic quintics whose common set on the two-sphere has
+      exactly fourteen topologically isolated points and cannot be covered by finitely many proper
+      affine planes.
+  - source: Proposition 5.3, necessary condition
+    lean: Conic.Five.necessary
+    module: LeanPool.Gichev.Extension.TwoCones
+    status: proved
+    note: A nonzero real homogeneous quadratic form dividing two independent harmonic quintics can
+      be diagonalized orthogonally. If its three eigenvalues are nonzero and distinct, their ratios
+      up to permutation are (a,b,1), where a and b are the two values (s ± √(s²+28s+52))/2 for s
+      equal to 1+2√2 or 1−2√2.
+  - source: Proposition 5.3, sufficiency
+    lean: Conic.Five.basis
+    module: LeanPool.Gichev.Extension.TwoCones
+    status: proved
+    note: For s = 1 ± 2√2 let a > b be the roots of t² − st − 7s − 13 = 0. The diagonal form ax²+by²+z²
+      has distinct nonzero coefficients with a positive and b negative. Its harmonic quintic multiples
+      have the two explicit polynomials U and V as a basis.
+  - source: Proposition 5.3, inequivalence
+    lean: Conic.Five.distinct
+    module: LeanPool.Gichev.Extension.Inequivalent
+    status: proved
+    note: No orthogonal change of variables takes the quadratic for s = 1+2√2 to any scalar multiple
+      of the quadratic for s = 1−2√2.
+  - source: Proof of Theorem 2.6, paragraph “No common ray”
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign
+    module: LeanPool.Gichev.Extension.GermSign
+    status: proved
+    note: Take planar harmonic germs with separated leading angular terms sin(kt) and b cos(lt−u),
+      for positive integers k and l and a positive real b. Write g=gcd(k,l), a=k/g, c=l/g. Unless
+      a and c are both odd the index is zero. Otherwise it is −g times (−1)^((a−1)/2) times the
+      sign of cos(au).
+  - source: Corollary 2.7
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum
+    module: LeanPool.Gichev.Extension.SingleMode
+    status: proved
+    note: Fix two nonzero planar harmonic leading forms of positive orders at the north pole. In
+      every sufficiently large common degree, spherical pairs with those leading forms, a single
+      angular mode in the first component and a finite common zero set realize exactly the planar
+      harmonic indices.
+  - source: Section 2, common principal part
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index
+    module: LeanPool.Gichev.Extension.SurfIsothermal
+    status: proved
+    note: At an isolated common zero of smooth planar solutions of two homogeneous linear second-order
+      equations, suppose the coefficients are continuous at the point, the principal matrices there
+      are nonzero multiples of one positive definite matrix, and the orders are finite and positive.
+      The local index exists uniquely and its magnitude is bounded by the gcd of the orders.
+  - source: Section 2, surface eigenfunctions
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index
+    module: LeanPool.Gichev.Extension.SurfChart
+    status: proved
+    note: In a local surface chart with a C¹ positive definite metric, two smooth Laplace–Beltrami
+      eigenfunctions of possibly different eigenvalues and finite positive orders at an isolated
+      common zero have a unique local index bounded in magnitude by the gcd of the orders.
+  - source: Theorem 2.6, surface germs with a shared ray
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared
+    module: LeanPool.Gichev.Extension.SurfSpectrum
+    status: proved
+    note: Given compatible oriented isothermal coordinates, fix two nonzero leading harmonic forms
+      of positive orders sharing a zero ray. For germs harmonic in the same metric the possible
+      indices at an isolated common zero are exactly zero and the signed divisors of the gcd.
+  - source: Theorem 2.6, surface germs with separated rays
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated
+    module: LeanPool.Gichev.Extension.SurfSpectrum
+    status: proved
+    note: Given compatible oriented isothermal coordinates and fixed nonzero leading harmonic forms
+      of positive orders with no common zero ray, just one index occurs for harmonic germs. It is
+      zero or has magnitude equal to the gcd.
+  - source: Theorem 2.6, polynomial realization
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials
+    module: LeanPool.Gichev.Extension.SurfSpectrum
+    status: proved
+    note: Given compatible oriented isothermal coordinates, every index attainable by harmonic germs
+      with the prescribed nonzero leading forms of positive orders can also be attained by imaginary
+      parts of complex polynomials in the isothermal coordinate.
+  - source: Section 3, projective plane
+    lean: ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd
+    module: LeanPool.Gichev.Extension.ProjectiveGCD
+    status: proved
+    note: For a finite intersection of two harmonics of the same positive even degree n on the real
+      projective plane, the gcd sum is at least n. Each antipodal pair contributes once, using the
+      tangent-line counts at a representative.
+  - source: Section 3, projective rigidity
+    lean: ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff
+    module: LeanPool.Gichev.Extension.ProjectiveGCD
+    status: proved
+    note: For two harmonics of the same positive even degree n there is exactly one projective common
+      point precisely when, in suitable orthonormal coordinates, their lifts form a basis of the
+      sectoral plane spanned by the real and imaginary parts of (x+iy)^n.
+  - source: Section 2, orders twelve and eighteen
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example
+    module: LeanPool.Gichev.Extension.ExampleTwelve
+    status: proved
+    note: The pair Im(z^12), Im(z^18)+Im(z^21)+Re(z^24) has index −3. No planar harmonic pair with
+      leading terms Im(z^12) and Im(z^18) has index 4, although their orders have gcd six.
+  - source: Section 2, examples beyond a common principal part
+    lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices
+    module: LeanPool.Gichev.Extension.MetricIndex
+    status: proved
+    note: Pair Re(z^3) first with |z|² Im(z^3), then with Im((x+i√3 y)^5). The indices are 3 and
+      −3 respectively. This declaration computes those indices. It does not assert that the two
+      components satisfy the same elliptic equation.
+  - source: Theorem 4.3
+    lean: SplitRoots.Joint.full_list
+    module: LeanPool.Gichev.Extension.FullList
+    status: proved
+    note: For any finite list of positive degrees on the two-sphere, harmonics can be chosen with
+      regular nodal sets, all pairwise transverse minima attained and no triple intersection. A
+      degree-n group is independent if it has at most 2n+1 members and spans the whole degree-n
+      space when it has exactly 2n+1.
+  - source: Section 4, complex finiteness on the two-sphere
+    lean: SplitRoots.Joint.sphere_table_complex
+    module: LeanPool.Gichev.Extension.CxTable
+    status: proved
+    note: For two positive degrees, requiring finitely many complex common zeros on the affine unit
+      quadric preserves the lower bound for real transverse pairs. Independent forms attain the
+      same minimum under this condition.
+  - source: Section 4, complex finiteness in higher dimensions
+    lean: Extremal.Cx.sphere_min_complex
+    module: LeanPool.Gichev.Extension.CxHigher
+    status: proved
+    note: For s ≥ 3 and s harmonics of one positive degree on the s-sphere, independent real restrictions
+      can attain zero points in even degree or exactly two simple points in odd degree with finite
+      complex intersection on the affine unit quadric. The antipodal lower bound in odd degree holds
+      for every system.

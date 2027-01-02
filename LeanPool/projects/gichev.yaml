@@ -1,0 +1,310 @@
+slug: gichev
+title: Counting common zeros of spherical harmonics
+summary: Two real spherical harmonics of the same positive degree n on the two-sphere can have just
+  two common zeros. For a finite intersection, weighting each common zero by the gcd of the two
+  vanishing orders gives a sharp lower bound of 2n. This implies Gichev’s conjecture with product
+  weights. The project also classifies local indices of harmonic germs and gives transverse minima
+  for pairs on the two-sphere and equal-degree systems in higher dimensions. Independent harmonics
+  of the same degree on the two-sphere can have common zeros outside every finite union of circles
+  exactly in degrees n ≥ 5.
+branch: analysis
+entry_module: LeanPool.Gichev
+authors:
+- Artur Arslanov
+source:
+  title: Counting common zeros of spherical harmonics
+  url: https://hexagonmath.org/2701.01024v2
+  github_repo: arturfse/math
+  commit: e92198fd7755efd1a29034ee3ba0377fe7859601
+  paper_url: https://hexagonmath.org/2701.01024v2
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Artur Arslanov selected the problem and coordinated the work. OpenAI Codex
+  developed the main arguments, wrote the Lean proofs and prepared this port. Claude Opus 5.6 supplied
+  the explicit quintic example and its original Lean proof.
+main_declarations:
+- ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+- ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+- ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+- ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+- ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+- ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+- ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+- Conic.not_circles
+- ForgetDB.Harmonics.Signed.Gichev.line_count
+- ForgetDB.Harmonics.Signed.Gichev.branches_order
+- ForgetDB.Harmonics.Signed.Gichev.sphere_minimum
+- ForgetDB.Harmonics.Signed.Gichev.signed_bound
+- ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula
+- ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature
+- ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff
+- sphere_two_distinct
+- SplitRoots.sphere_table
+- Extremal.sphere_min
+- OddZero.odd_zero
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate
+- ForgetDB.Harmonics.Signed.Gichev.equality_signs
+- Conic.circles_iff
+- Conic.quintic_isolated
+- Conic.Five.necessary
+- Conic.Five.basis
+- Conic.Five.distinct
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials
+- ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd
+- ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example
+- ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices
+- SplitRoots.Joint.full_list
+- SplitRoots.Joint.sphere_table_complex
+- Extremal.Cx.sphere_min_complex
+main_results:
+- declaration: ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+  informal: For any two real spherical harmonics of the same degree n > 0 on the two-sphere, either
+    infinitely many common zeros occur or the branch counts at every common zero lie in [1,n] and
+    the sum of branch products is at least the sum of gcd weights, itself at least 2n. A zero polynomial
+    is allowed.
+  source_ref: Theorem 1.1 and the branch-product consequence
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+  informal: When the common zero set on the two-sphere is finite, the gcd weights of the tangent-line
+    counts sum to at least twice the common positive degree. Both antipodes count. This proof works
+    with nearby simple intersections.
+  source_ref: Theorem 1.1, simple fibres
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+  informal: For a finite intersection of two real spherical harmonics of equal positive degree n
+    on the two-sphere, the gcd sum is at least 2n. This proof uses a bilinear form at the original
+    intersection.
+  source_ref: Theorem 1.1, signature proof
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+  informal: For a finite intersection on the two-sphere in equal positive degree n, coprime branch
+    counts at every common zero force at least 2n distinct points.
+  source_ref: Corollary 1.2
+- declaration: ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+  informal: Consider two jointly C¹ profiles of scale and angle whose endpoint values agree at every
+    sufficiently small positive scale. If at scale zero each is a nonzero sinusoid of positive integral
+    frequency, any winding at sufficiently small positive scale has magnitude at most the gcd of
+    the frequencies.
+  source_ref: Theorem 2.2
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+  informal: In each degree n > 0 there is a pair on the two-sphere with exactly two common zeros
+    and gcd sum exactly 2n.
+  source_ref: Theorem 1.1, sharpness
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+  informal: Any two prescribed positive orders occur at the north pole for two spherical harmonics
+    of some common positive degree. Their winding on every sufficiently small polar circle is the
+    negative gcd.
+  source_ref: Theorem 2.4
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+  informal: Fix nonzero harmonic leading forms of positive orders on the plane. If they share a
+    zero ray, the possible local indices at an isolated common zero of harmonic germs are exactly
+    zero and the signed divisors of the gcd of the orders.
+  source_ref: Theorem 2.6, shared ray
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+  informal: For planar harmonic germs with fixed leading forms of positive orders and no common
+    zero ray, any realized index is zero or has magnitude equal to the gcd of the orders.
+  source_ref: Theorem 2.6, separated rays
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+  informal: For fixed nonzero harmonic leading forms of positive orders on the plane with no common
+    zero ray, exactly one index occurs for planar harmonic germs.
+  source_ref: Theorem 2.6, uniqueness
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+  informal: When only the two positive orders are fixed, planar harmonic germs at an isolated common
+    zero realize exactly zero and the signed divisors of their gcd.
+  source_ref: Consequence of Theorem 2.6, varying the leading forms
+- declaration: Conic.not_circles
+  informal: A fixed pair of independent real harmonic quintics has a common zero on the two-sphere
+    outside any given finite collection of proper affine planes.
+  source_ref: Theorem 5.1, degree five
+- declaration: ForgetDB.Harmonics.Signed.Gichev.line_count
+  informal: At a zero of a nonzero spherical harmonic on the two-sphere, the unoriented tangent
+    lines spanned by nonzero velocities of smooth nodal arcs form a finite set. Its size equals
+    the number of polar branch directions modulo a half turn.
+  source_ref: Lemma 2.1, tangent lines
+- declaration: ForgetDB.Harmonics.Signed.Gichev.branches_order
+  informal: At a zero of a nonzero spherical harmonic on the two-sphere, consider the directions
+    in [0,π) where the local nodal set for nonzero signed radii is an angular graph differentiable
+    at radius zero. Their number is finite and equals the order of vanishing in the affine chart
+    centered there.
+  source_ref: Lemma 2.1, order
+- declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_minimum
+  informal: For a finite intersection on the two-sphere in equal positive degree n, weighting each
+    common zero by the smaller of its two tangent-line counts gives a sum of at least 2n.
+  source_ref: Proposition 3.2
+- declaration: ForgetDB.Harmonics.Signed.Gichev.signed_bound
+  informal: Take a finite affine chart for a pair of harmonics of the same degree n > 0 with no
+    real common zero at infinity. Sum the absolute local indices, subtracting twice each term whose
+    index times its moment is nonpositive. This gives at least n and at most the unpenalized sum,
+    in turn bounded by the sums of minimum and product orders in the chart. The sphere product sum
+    is at least 2n.
+  source_ref: Proposition 3.4
+- declaration: ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula
+  informal: For two homogeneous forms of equal positive degree, take a finite chart, nearby simple
+    fibres with the prescribed local degree sums, and compatible continuous quotient reductions,
+    lifts and product data. If a functional gives a nonsingular product pairing and nonzero weights
+    on the local determinants, the signature is the sum of the local indices multiplied by the signs
+    of those weights.
+  source_ref: Lemma 3.5, signature identity
+- declaration: ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature
+  informal: For nonzero coprime harmonics of degree n > 0, assume a finite affine chart, nearby
+    simple fibres with the prescribed local degree sums, compatible reductions, lifts and product
+    data, and a linear form z + ax + by regular modulo (f,g). Some functional gives a pairing with
+    the signed moment count as signature and a positive subspace of dimension n(n+1)/2.
+  source_ref: Lemmas 3.5 and 3.6 and the first proof of Proposition 3.4
+- declaration: ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff
+  informal: Two harmonics of degree n > 0 on the two-sphere have exactly two common points precisely
+    when, in suitable orthonormal coordinates, they form a basis of the span of the real and imaginary
+    parts of (x+iy)^n.
+  source_ref: Theorem 3.8
+- declaration: sphere_two_distinct
+  informal: In equal positive degree on the two-sphere, any pair has at least two distinct common
+    points, and some pair has exactly two. Singular and infinite intersections are allowed in the
+    lower bound.
+  source_ref: Theorems 3.8 and 4.1
+- declaration: SplitRoots.sphere_table
+  informal: For degrees n > 0 and m ≥ 0, the minimum for finite transverse pairs on the two-sphere
+    is 2n if n=m, two for unequal odd degrees and zero otherwise. The proof gives a minimizing pair
+    and a universal lower bound.
+  source_ref: Theorem 4.1, two-sphere, extended to m = 0
+- declaration: Extremal.sphere_min
+  informal: For s ≥ 3 and s harmonics of one positive degree on the s-sphere, some system has no
+    common point in even degree. In odd degree every system has an antipodal pair and some system
+    has exactly two points, both simple. Real harmonics are represented by real parts of complex
+    harmonic forms.
+  source_ref: Theorem 4.1, higher dimensions
+- declaration: OddZero.odd_zero
+  informal: Every continuous odd map from real (m+1)-space to real m-space, for m > 0, vanishes
+    at some nonzero vector. In the application, homogeneity permits normalization to the sphere.
+  source_ref: Odd-map lemma used in the proof of Theorem 4.1
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing
+  informal: For a positive integer k and a continuous second coordinate V closing at 2π, twice the
+    winding of the nonvanishing loop (sin(kt), V(t)) equals the negative alternating sum of the
+    signs of V(jπ/k) for j from 0 to 2k−1.
+  source_ref: Section 2, crossing formula
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate
+  informal: For k,l > 0 and a nonzero real B, keep Im(z^k) fixed and add |z|^(2l) times a real polynomial
+    in x,y to B Im(z^l). The leading terms stay fixed and every integer of magnitude at most gcd(k,l)
+    occurs as the index. The correction need not be harmonic.
+  source_ref: Section 2, polynomial remainders
+- declaration: ForgetDB.Harmonics.Signed.Gichev.equality_signs
+  informal: If the sphere gcd sum is 2n for a pair of degree n > 0 in a finite chart with no real
+    common zero at infinity, then at each chart point the absolute index equals the local gcd and
+    the signed index times the moment is strictly positive.
+  source_ref: Corollary 3.7
+- declaration: Conic.circles_iff
+  informal: Every independent pair of real spherical harmonics of degree n on the two-sphere has
+    a common zero set equal to finitely many plane sections together with finitely many points if
+    and only if n ≤ 4. The universal statement at degree zero is vacuous.
+  source_ref: Theorem 5.1, including the vacuous case n = 0
+- declaration: Conic.quintic_isolated
+  informal: There is an independent pair of harmonic quintics whose common set on the two-sphere
+    has exactly fourteen topologically isolated points and cannot be covered by finitely many proper
+    affine planes.
+  source_ref: Section 5, explicit quintics
+- declaration: Conic.Five.necessary
+  informal: A nonzero real homogeneous quadratic form dividing two independent harmonic quintics
+    can be diagonalized orthogonally. If its three eigenvalues are nonzero and distinct, their ratios
+    up to permutation are (a,b,1), where a and b are the two values (s ± √(s²+28s+52))/2 for s equal
+    to 1+2√2 or 1−2√2.
+  source_ref: Proposition 5.3, necessary condition
+- declaration: Conic.Five.basis
+  informal: For s = 1 ± 2√2 let a > b be the roots of t² − st − 7s − 13 = 0. The diagonal form ax²+by²+z²
+    has distinct nonzero coefficients with a positive and b negative. Its harmonic quintic multiples
+    have the two explicit polynomials U and V as a basis.
+  source_ref: Proposition 5.3, sufficiency
+- declaration: Conic.Five.distinct
+  informal: No orthogonal change of variables takes the quadratic for s = 1+2√2 to any scalar multiple
+    of the quadratic for s = 1−2√2.
+  source_ref: Proposition 5.3, inequivalence
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign
+  informal: Take planar harmonic germs with separated leading angular terms sin(kt) and b cos(lt−u),
+    for positive integers k and l and a positive real b. Write g=gcd(k,l), a=k/g, c=l/g. Unless
+    a and c are both odd the index is zero. Otherwise it is −g times (−1)^((a−1)/2) times the sign
+    of cos(au).
+  source_ref: Proof of Theorem 2.6, paragraph “No common ray”
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum
+  informal: Fix two nonzero planar harmonic leading forms of positive orders at the north pole.
+    In every sufficiently large common degree, spherical pairs with those leading forms, a single
+    angular mode in the first component and a finite common zero set realize exactly the planar
+    harmonic indices.
+  source_ref: Corollary 2.7
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index
+  informal: At an isolated common zero of smooth planar solutions of two homogeneous linear second-order
+    equations, suppose the coefficients are continuous at the point, the principal matrices there
+    are nonzero multiples of one positive definite matrix, and the orders are finite and positive.
+    The local index exists uniquely and its magnitude is bounded by the gcd of the orders.
+  source_ref: Section 2, common principal part
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index
+  informal: In a local surface chart with a C¹ positive definite metric, two smooth Laplace–Beltrami
+    eigenfunctions of possibly different eigenvalues and finite positive orders at an isolated common
+    zero have a unique local index bounded in magnitude by the gcd of the orders.
+  source_ref: Section 2, surface eigenfunctions
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared
+  informal: Given compatible oriented isothermal coordinates, fix two nonzero leading harmonic forms
+    of positive orders sharing a zero ray. For germs harmonic in the same metric the possible indices
+    at an isolated common zero are exactly zero and the signed divisors of the gcd.
+  source_ref: Theorem 2.6, surface germs with a shared ray
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated
+  informal: Given compatible oriented isothermal coordinates and fixed nonzero leading harmonic
+    forms of positive orders with no common zero ray, just one index occurs for harmonic germs.
+    It is zero or has magnitude equal to the gcd.
+  source_ref: Theorem 2.6, surface germs with separated rays
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials
+  informal: Given compatible oriented isothermal coordinates, every index attainable by harmonic
+    germs with the prescribed nonzero leading forms of positive orders can also be attained by imaginary
+    parts of complex polynomials in the isothermal coordinate.
+  source_ref: Theorem 2.6, polynomial realization
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd
+  informal: For a finite intersection of two harmonics of the same positive even degree n on the
+    real projective plane, the gcd sum is at least n. Each antipodal pair contributes once, using
+    the tangent-line counts at a representative.
+  source_ref: Section 3, projective plane
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff
+  informal: For two harmonics of the same positive even degree n there is exactly one projective
+    common point precisely when, in suitable orthonormal coordinates, their lifts form a basis of
+    the sectoral plane spanned by the real and imaginary parts of (x+iy)^n.
+  source_ref: Section 3, projective rigidity
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example
+  informal: The pair Im(z^12), Im(z^18)+Im(z^21)+Re(z^24) has index −3. No planar harmonic pair
+    with leading terms Im(z^12) and Im(z^18) has index 4, although their orders have gcd six.
+  source_ref: Section 2, orders twelve and eighteen
+- declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices
+  informal: Pair Re(z^3) first with |z|² Im(z^3), then with Im((x+i√3 y)^5). The indices are 3 and
+    −3 respectively. This declaration computes those indices. It does not assert that the two components
+    satisfy the same elliptic equation.
+  source_ref: Section 2, examples beyond a common principal part
+- declaration: SplitRoots.Joint.full_list
+  informal: For any finite list of positive degrees on the two-sphere, harmonics can be chosen with
+    regular nodal sets, all pairwise transverse minima attained and no triple intersection. A degree-n
+    group is independent if it has at most 2n+1 members and spans the whole degree-n space when
+    it has exactly 2n+1.
+  source_ref: Theorem 4.3
+- declaration: SplitRoots.Joint.sphere_table_complex
+  informal: For two positive degrees, requiring finitely many complex common zeros on the affine
+    unit quadric preserves the lower bound for real transverse pairs. Independent forms attain the
+    same minimum under this condition.
+  source_ref: Section 4, complex finiteness on the two-sphere
+- declaration: Extremal.Cx.sphere_min_complex
+  informal: For s ≥ 3 and s harmonics of one positive degree on the s-sphere, independent real restrictions
+    can attain zero points in even degree or exactly two simple points in odd degree with finite
+    complex intersection on the affine unit quadric. The antipodal lower bound in odd degree holds
+    for every system.
+  source_ref: Section 4, complex finiteness in higher dimensions
+msc:
+- 33C55
+- 58J50
+tags:
+- spherical-harmonics
+- nodal-sets
+- winding-number
+- harmonic-polynomials
