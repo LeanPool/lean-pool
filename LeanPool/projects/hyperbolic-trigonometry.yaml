@@ -3,13 +3,14 @@ title: Hyperbolic trigonometry and the congruence of hyperbolic triangles
 summary: Let a, b, c be the sides and alpha, beta, gamma the angles of a triangle of the
   hyperbolic plane, in the upper half-plane with its Mathlib metric and the interior angles of Tau
   Ceti. The project proves the two cosine rules and the sine rule. It deduces that two triangles
-  are congruent as soon as they have the same three angles, or two sides and the angle between
+  are congruent when their vertices are pairwise distinct, their three interior angles are positive,
+  and the corresponding angles agree, or when two sides and the angle between
   them in common, and that there is a triangle with three given sides if and only if they satisfy
   the triangle inequalities.
 branch: geometry
 entry_module: LeanPool.HyperbolicTrigonometry
 authors:
-- Wan Yang
+- Wen Yang
 - Michel Hua
 source:
   title: Low-dimensional topology and geometry in Lean, hyperbolic trigonometry
@@ -33,7 +34,8 @@ main_results:
   informal: The second cosine rule, cos(gamma) + cos(alpha) cos(beta) = sin(alpha) sin(beta) cosh
     c.
 - declaration: LeanPool.HyperbolicTrigonometry.congruent_of_interiorAngle_eq
-  informal: Two hyperbolic triangles with the same positive angles are congruent.
+  informal: Two hyperbolic triangles with pairwise-distinct vertices and the same three positive
+    angles are congruent.
 - declaration: LeanPool.HyperbolicTrigonometry.exists_dist_eq_iff
   informal: Three positive numbers are the sides of a triangle of the hyperbolic plane if and only
     if each of them is at most the sum of the other two.

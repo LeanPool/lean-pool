@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2027 Wan Yang, Michel Hua. All rights reserved.
+Copyright (c) 2027 Wen Yang, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Wan Yang, Michel Hua
+Authors: Wen Yang, Michel Hua
 -/
 module
 
@@ -19,8 +19,8 @@ The cosine rules determine a triangle of the hyperbolic plane from three of its 
 * `interiorAngle_eq_of_congruent`: congruent triangles have the same angles;
 * `congruent_of_dist_eq_of_interiorAngle_eq`: two sides and the angle between them determine the
   triangle up to congruence;
-* `congruent_of_interiorAngle_eq`: the three angles determine the triangle up to congruence, which
-  is false in the Euclidean plane;
+* `congruent_of_interiorAngle_eq`: pairwise-distinct vertices and three positive interior angles
+  determine the triangle up to congruence, which is false in the Euclidean plane;
 * `exists_dist_eq_interiorAngle_eq`: there is a triangle with two given sides and a given angle
   between them;
 * `exists_dist_eq_iff`: there is a triangle with three given sides if and only if each of them is at
@@ -105,8 +105,8 @@ private lemma dist_eq_of_interiorAngle_eq {z w u z' w' u' : ℍ}
   rw [← e1, ← e2, ← e3, h] at h'
   exact eq_of_cosh_eq dist_nonneg dist_nonneg (mul_left_cancel₀ hs.ne' h')
 
-/-- **The angles determine the triangle**: two hyperbolic triangles with the same angles are
-congruent. -/
+/-- **The angles determine the triangle**: pairwise-distinct vertices and three positive interior
+angles determine a hyperbolic triangle up to congruence. -/
 theorem congruent_of_interiorAngle_eq {z w u z' w' u' : ℍ}
     (hzw : z ≠ w) (hwu : w ≠ u) (huz : u ≠ z) (hzw' : z' ≠ w') (hwu' : w' ≠ u') (huz' : u' ≠ z')
     (hα : 0 < interiorAngle z w u) (hβ : 0 < interiorAngle w u z) (hγ : 0 < interiorAngle u z w)

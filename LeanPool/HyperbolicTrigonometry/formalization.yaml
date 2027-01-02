@@ -5,11 +5,12 @@ project:
   description: Let a, b, c be the sides and alpha, beta, gamma the angles of a triangle of the
     hyperbolic plane, in the upper half-plane with its Mathlib metric and the interior angles of
     Tau Ceti. The project proves the two cosine rules and the sine rule. It deduces that two
-    triangles are congruent as soon as they have the same three angles, or two sides and the angle
+    triangles are congruent when their vertices are pairwise distinct, their three interior angles
+    are positive, and the corresponding angles agree, or when two sides and the angle
     between them in common, and that there is a triangle with three given sides if and only if
     they satisfy the triangle inequalities.
   authors:
-  - Wan Yang
+  - Wen Yang
   - Michel Hua
   license: Apache-2.0
 classification:
@@ -22,13 +23,23 @@ sources:
   relationship: formalizes
   note: Chapter 7, on hyperbolic geometry, contains the cosine rules and the sine rule.
 related_formalizations:
-- name: Low-dimensional topology and geometry in Lean (Wan Yang)
+- name: Low-dimensional topology and geometry in Lean (Wen Yang), Triangle Cosine Rule
   id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleCosineRule.lean
   relationship: adapts
-  note: Source of the tangent vector of a side, of its norm and inner products, and of the deduction
-    of the sine rule, the second cosine rule and the congruence from the first rule, with the
-    agreement of the author. The angles are there those of its own rays; here they are the interior
-    angles of Tau Ceti.
+  note: Source of the tangent vector of a side, its norm and inner products, and the first cosine
+    rule, with the agreement of the author. The angles are there those of its own rays; here they
+    are the interior angles of Tau Ceti.
+- name: Low-dimensional topology and geometry in Lean (Wen Yang), Triangle Sine Rules
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleSineRules.lean
+  relationship: adapts
+  note: Pinned upstream source for the sine-rule development and its deduction from the first cosine
+    rule. The angles are here the interior angles of Tau Ceti.
+- name: Low-dimensional topology and geometry in Lean (Wen Yang), Triangle Congruence
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleCongruence.lean
+  relationship: adapts
+  note: Pinned upstream source for the second cosine rule and the congruence and side-realization
+    developments. The angle-congruence result here assumes pairwise-distinct vertices and positive
+    interior angles.
 - name: Tau Ceti, hyperbolic triangles with prescribed angles
   id: https://github.com/TauCetiProject/TauCeti/blob/v4.37.0/TauCeti/Analysis/Complex/UpperHalfPlane/Polygon/Convex/Triangle/Basic.lean
   relationship: builds-on
