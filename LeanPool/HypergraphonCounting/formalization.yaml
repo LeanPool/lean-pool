@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counting lemmas and weak regularity for k-uniform hypergraphons
+  description: >-
+    A k-uniform hypergraphon is a symmetric measurable function to [0, 1] of one coordinate in [0,
+    1] for each nonempty proper subset of {1, ..., k}. Its homomorphism densities are Lipschitz
+    for the (k-1)-cut norm, whose i-th test function reads every coordinate that avoids i. With
+    test functions that are not assumed symmetric the constant is the number of edges of the
+    pattern; with the symmetric test functions of Zhao the constant proved here is k^k times that
+    number. The vertex cut norm, whose test functions read one vertex each, has such a counting
+    lemma for exactly the linear patterns, those where two distinct edges share at most one
+    vertex. The weak regularity lemma approximates finitely many hypergraphons, in the symmetric
+    (k-1)-cut norm, by averages on a common partition that refines a given one.
+  authors:
+  - C. Vuong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C65
+  - 05C80
+  - 60C05
+sources:
+- title: 'Y. Zhao, Hypergraph limits: a regularity approach, Random Structures Algorithms 47 (2015), 205-226'
+  id: https://doi.org/10.1002/rsa.20537
+  relationship: formalizes
+  note: >-
+    Definition 1.2, Section 3, Definition 4.3, Lemma 5.2 and a variant of Lemma 5.3, in the
+    numbering of arXiv:1302.1634. For the symmetric test functions of the source, the counting
+    lemma proved here has the constant k^k times the number of edges, and not the number of edges.
+    The converse for patterns that are not linear is not stated in the source.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HypergraphLimits.Hypergraphon.abs_homDensity_sub_le
+  - declaration: HypergraphLimits.Hypergraphon.abs_homDensity_sub_le_symmCutNorm
+  - declaration: HypergraphLimits.exists_counting_vertexCutNorm_iff
+  - declaration: HypergraphLimits.Hypergraphon.exists_symmCutNorm_sub_step_le
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
