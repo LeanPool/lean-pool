@@ -88,7 +88,7 @@ solution (Revuz–Yor, Chapter IX); the equation itself is not treated here.
 ## References
 
 * D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, 3rd ed., Springer, 1999,
-  doi:10.1007/978-3-662-06400-9, Chapter IX, §1, Exercise A.19 (Tanaka's equation), and
+  doi:10.1007/978-3-662-06400-9, Chapter IX, §2, Exercise A.19 (Tanaka's equation), and
   Chapter VI, §1, Theorem (1.2) (Tanaka's formula).
 * I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
   Springer, 1991, §3.2 (the `L²` integral as a limit of simple integrals).

@@ -79,7 +79,7 @@ sources:
   authors:
   - Daniel Revuz
   - Marc Yor
-  note: Chapter IX, Section 1, Exercise A.19 treats Tanaka's equation. Lean proves the
+  note: Chapter IX, Section 2, Exercise A.19 treats Tanaka's equation. Lean proves the
     law-preservation and nonrecoverability statements for the Tanaka map on the product
     measurable path space.
 related_formalizations:

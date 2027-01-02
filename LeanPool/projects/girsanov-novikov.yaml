@@ -160,14 +160,14 @@ main_results:
     exists_tendsto_signRiemannSum, the process g(W)_t, the limit of these Riemann sums and a
     version of ∫_0^t sgn(W) dW, is a pre-Brownian motion relative to (ℱ_t).'
   source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
-    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1, Exercise A.19. The Lean proof uses exponential
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 2, Exercise A.19. The Lean proof uses exponential
     martingales and not Lévy''s characterization.'
 - declaration: ProbabilityTheory.not_exists_measurable_ae_eq_tanakaMap
   informal: 'Let W be a real pre-Brownian motion with every W_t measurable, φ any choice of
     subsequences and t > 0. No measurable function of the process g(W) is almost surely equal to
     W_t.'
   source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
-    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1, Exercise A.19 uses this fact to show that
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 2, Exercise A.19 uses this fact to show that
     Tanaka''s equation has no strong solution. The Lean statement concerns the map g and not the
     equation.'
 tags:
