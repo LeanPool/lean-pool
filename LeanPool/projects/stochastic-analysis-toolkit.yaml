@@ -189,6 +189,11 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
   has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
   Hermite polynomials with its explicit integer coefficients.
+  For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
+  diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
+  distinct points. For a σ-finite intensity and a stopping set with measurable graph, defined on
+  all measures of the space, the strong Markov property is proved in Laplace form. The stopping
+  set may contain infinitely many points.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -322,6 +327,9 @@ main_declarations:
 - ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
 - ProbabilityTheory.IsHarris.lintegral_exp_centered_le
 - ProbabilityTheory.IsHarris.variance_le_variance_add
+- TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+- TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
+- TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -1458,6 +1466,37 @@ main_results:
   source_ref: 'The coarse form of the product formula in I. Nourdin and G. Peccati, Normal
     Approximations with Malliavin Calculus, Cambridge University Press 2012,
     doi:10.1017/CBO9781139084659.'
+- declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+  informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space X, and
+    let Z map measures on X to subsets of X, with a measurable graph and with
+    Z(μ|_{Z(μ)} + ψ|_{Z(μ)ᶜ}) = Z(μ) for all measures μ and ψ on X. Then, for all measurable F and f
+    with values in [0, ∞], E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} f dN)] =
+    E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)].'
+  source_ref: 'G. Last and I. Molchanov, Efron type identities for stopping sets and Poisson hulls,
+    arXiv:2608.06038v2, Corollary 2.3; A. Khezeli, On Stopping Sets and Continuous-Time Decision
+    Trees, arXiv:2610.22011v2, Theorem 1.4. These give the conditional law on a Borel space with
+    locally finite intensity, for Z defined on integer-valued locally finite measures. Lean proves
+    the Laplace form on any measurable space with σ-finite intensity, but asks the two conditions on
+    Z for all measures, which is a stronger hypothesis on Z. The stopping sets are those of G. Last,
+    G. Peccati and D. Yogeshwaran, arXiv:2101.07180v3, (A.1).'
+- declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
+  informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space with a
+    measurable diagonal, and let every point have Λ-mass zero. For every k and every measurable f
+    with values in [0, ∞], the expected iterated integral of f(x₁, …, x_k, N) against N over pairwise
+    distinct points equals ∫ E f(x₁, …, x_k, N + δ_{x₁} + ⋯ + δ_{x_k}) dΛ^k.'
+  source_ref: 'G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
+    2017, doi:10.1017/9781316104477, Theorem 4.4. The theorem allows every s-finite intensity and uses
+    factorial measures that count multiplicities. Lean treats diffuse σ-finite intensities and
+    integrates over pairwise distinct points.'
+- declaration: TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
+  informal: 'For a σ-finite measure μ on a measurable space with a measurable diagonal, a natural
+    number k and a measurable f with values in [0, ∞], the iterated integral of f against μ over
+    k-tuples of pairwise distinct points is the integral of f against the product measure μ^k
+    restricted to the injective k-tuples.'
+  source_ref: 'For factorial measures, see G. Last and M. Penrose, Lectures on the Poisson Process,
+    Cambridge University Press 2017, doi:10.1017/9781316104477, Section 4.2, (4.4). The iterated
+    integral over pairwise distinct points is the definition used in Lean. It agrees with the
+    factorial measure of a simple counting measure, not with that of a measure with multiple points.'
 tags:
 - malliavin-calculus
 - steins-method

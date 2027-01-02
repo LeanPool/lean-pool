@@ -122,6 +122,7 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessWatanabePoisson
 public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphism
 public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphismGluing
+public import LeanPool.StochasticAnalysisToolkit.MeckeInsertion
 public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
 public import LeanPool.StochasticAnalysisToolkit.MonotoneRearrangement
 public import LeanPool.StochasticAnalysisToolkit.OneJump
@@ -136,11 +137,14 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonGirsanovMapping
 public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
 public import LeanPool.StochasticAnalysisToolkit.PoissonLocalDependence
+public import LeanPool.StochasticAnalysisToolkit.PoissonMultivariateMecke
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSet
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetMarkov
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
 public import LeanPool.StochasticAnalysisToolkit.PredictableJump
@@ -274,7 +278,10 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `MeasureTheory.exists_predictable_comp_ae_eq`,
   `ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale`,
   `ProbabilityTheory.IsHarris.lintegral_exp_centered_le`,
-  `ProbabilityTheory.IsHarris.variance_le_variance_add`
+  `ProbabilityTheory.IsHarris.variance_le_variance_add`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke`,
+  `TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40, 60G51, 28A33, 49Q22
 -/

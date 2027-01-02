@@ -79,6 +79,7 @@ public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
 public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
 public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
 public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetMarkov
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1374,3 +1375,31 @@ public theorem problem_variance_le_variance_add :
       (_hA : Monotone A) (_hB : Monotone B) (_hA2 : MemLp A 2 μ) (_hB2 : MemLp B 2 μ),
       Var[A; μ] ≤ Var[fun x => A x + B x; μ] :=
   _root_.ProbabilityTheory.IsHarris.variance_le_variance_add
+
+public theorem problem_lintegral_restrict_stoppingSet :
+    ∀ {X : Type*} [MeasurableSpace X] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+      {N : Ω → Measure X} {Λ : Measure X} [SigmaFinite Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {Z : Measure X → Set X}
+      (_hZ : TauCeti.Probability.IsGraphStoppingSet Z) {F : Measure X → ℝ≥0∞} (_hF : Measurable F)
+      {f : X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+        (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, f x ∂N ω) : ℝ≥0∞) ∂P =
+      ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+        (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, 1 - (ENNReal.expNeg (f x) : ℝ≥0∞) ∂Λ) : ℝ≥0∞) ∂P :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+
+public theorem problem_lintegral_factorialLIntegral_mecke :
+    ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω} {N : Ω → Measure X}
+      {Λ : Measure X} [SigmaFinite Λ] [MeasurableEq X]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (_hdiff : ∀ x, Λ {x} = 0) (k : ℕ)
+      {f : (Fin k → X) × Measure X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, TauCeti.Probability.PoissonMecke.factorialLIntegral (N ω) k (fun x => f (x, N ω)) ∂P =
+        ∫⁻ x, ∫⁻ ω, f (x, N ω + ∑ i, Measure.dirac (x i)) ∂P ∂Measure.pi fun _ => Λ :=
+  _root_.TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
+
+public theorem problem_factorialLIntegral_eq_setLIntegral_pi :
+    ∀ {X : Type*} [MeasurableSpace X] [MeasurableEq X] (μ : Measure X) [SigmaFinite μ] (k : ℕ)
+      {f : (Fin k → X) → ℝ≥0∞} (_hf : Measurable f),
+      TauCeti.Probability.PoissonMecke.factorialLIntegral μ k f =
+        ∫⁻ x in {x : Fin k → X | Function.Injective x}, f x ∂Measure.pi fun _ => μ :=
+  _root_.TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi

@@ -204,6 +204,11 @@ project:
     jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
     has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
     Hermite polynomials with its explicit integer coefficients.
+    For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
+    diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
+    distinct points. For a σ-finite intensity and a stopping set with measurable graph, defined
+    on all measures of the space, the strong Markov property is proved in Laplace form. The
+    stopping set may contain infinitely many points.
   authors:
   - Michel Hua
   - C. Vuong
@@ -293,7 +298,9 @@ sources:
   - Günter Last
   - Mathew Penrose
   note: Proposition 1.1 gives the scalar identity for nonnegative tests. The Lean
-    statement uses Bochner integrals of signed tests.
+    statement uses Bochner integrals of signed tests. Theorem 4.4 is the multivariate Mecke
+    equation for every s-finite intensity. Lean proves it for diffuse σ-finite intensities, with
+    iterated integrals over pairwise distinct points in place of the factorial measures of (4.4).
 - title: Normal Approximation by Stein’s Method
   id: https://doi.org/10.1007/978-3-642-15007-4
   relationship: formalizes
@@ -762,6 +769,33 @@ sources:
   - Giovanni Peccati
   note: Hermite polynomials and their product formula. Lean proves the formula over the integers
     by induction from the three-term recurrence.
+- title: Efron type identities for stopping sets and Poisson hulls
+  id: https://arxiv.org/abs/2608.06038v2
+  relationship: adapts
+  authors:
+  - Günter Last
+  - Ilya Molchanov
+  note: Corollary 2.3 gives the Markov property of a Poisson process at every stopping set of a
+    Borel space, for locally finite intensity. Lean proves the Laplace form for σ-finite intensity
+    on any measurable space, with another proof. It asks the stopping set conditions for all
+    measures, not only for integer-valued locally finite ones, which is a stronger hypothesis.
+- title: On Stopping Sets and Continuous-Time Decision Trees
+  id: https://arxiv.org/abs/2610.22011v2
+  relationship: background
+  authors:
+  - Ali Khezeli
+  note: Theorem 1.4 gives the same Markov property with another proof, which Lean does not follow.
+- title: Phase transitions and noise sensitivity on the Poisson space via stopping sets and decision
+    trees
+  id: https://arxiv.org/abs/2101.07180v3
+  relationship: background
+  authors:
+  - Günter Last
+  - Giovanni Peccati
+  - D. Yogeshwaran
+  note: Appendix A gives the definition (A.1) of stopping sets. Theorem A.3 gives the Markov property
+    on the event of finitely many points, and Theorem A.6 for increasing limits of stopping sets
+    with almost surely finitely many points. Equation (1.9) is the multivariate Mecke equation.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -903,6 +937,9 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
   - declaration: Polynomial.hermite_mul_hermite
   - declaration: Polynomial.exists_hermite_mul_hermite_eq_sum
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
+  - declaration: TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
 automation:
   methods:
   - method: other
