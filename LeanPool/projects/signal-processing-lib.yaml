@@ -21,7 +21,10 @@ main_results:
 - declaration: SignalProcessingLib.shifted_impulse_energy
   informal: Delaying a discrete unit impulse preserves its total energy.
 - declaration: SignalProcessingLib.ctFourierTransform_parseval
-  informal: The continuous-time Fourier transform preserves the inner-product energy identity under the stated integrability hypotheses.
+  informal: >-
+    For a continuous integrable signal with integrable angular-frequency Fourier transform,
+    the integral of the squared signal norm equals (2π)⁻¹ times the integral of the squared
+    transform norm.
 - declaration: SignalProcessingLib.dtFourierTransform_parseval
   informal: The discrete-time Fourier transform preserves Parseval energy for absolutely summable signals under the stated hypotheses.
 tags:
