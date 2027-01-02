@@ -11,6 +11,6 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-public theorem resta_maximum (n : ℕ) (hn : 4 ≤ n) :
-    IsGreatest (Grid.areas n) ((((n : ℚ) - 2)^2 + 1)^2) := by
-  exact Grid.resta_maximum n hn
+public theorem resta_maximum :
+    ∀ n : ℕ, 4 ≤ n → IsGreatest (Grid.areas n) ((((n : ℚ) - 2)^2 + 1)^2) :=
+  sorry
