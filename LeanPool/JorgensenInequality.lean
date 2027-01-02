@@ -37,9 +37,11 @@ two points of the Riemann sphere is stable under both. Jørgensen's inequality (
 The hypothesis on `A` and `B` is weaker than the usual one, that `A` and `B` generate a
 non-elementary group. Mathlib supplies the action of `GL(2, ℂ)` on `OnePoint ℂ`.
 
-The iteration and its limits are adapted from the library *Low-dimensional topology and geometry in
-Lean* of Wan Yang, with the agreement of its author. There the inequality is stated for Möbius
-transformations; here it is stated and proved for matrices, without the theory of Möbius groups.
+The iteration and its limits are adapted from Wan Yang's *Low-dimensional topology and geometry in
+Lean*, with the author's agreement. That library proves the inequality both for determinant-one
+complex matrices and for Möbius transformations. This port uses Mathlib's matrix groups and
+projective-line action directly. Its hypothesis excludes invariant sets of one or two boundary
+points. Tau Ceti proves real Fuchsian versions of the inequality and Shimizu's lemma.
 
 References: T. Jørgensen, *On discrete groups of Möbius transformations*, Amer. J. Math. 98 (1976),
 739–749; H. Shimizu, *On discontinuous groups operating on the product of the upper half planes*,

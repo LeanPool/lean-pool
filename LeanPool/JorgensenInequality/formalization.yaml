@@ -36,9 +36,10 @@ related_formalizations:
 - name: Low-dimensional topology and geometry in Lean (Wan Yang)
   id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
   relationship: adapts
-  note: Source of the iteration, of the recurrences and of their limits, with the agreement of the
-    author. The statement is there for Möbius transformations; here it is stated and proved for
-    matrices.
+  note: Source of the iteration, recurrences and convergence arguments, with the author's agreement.
+    The upstream library proves both complex matrix and Möbius versions. This port uses Mathlib's
+    matrix groups and projective-line action directly and excludes invariant sets of one or two
+    boundary points in its main hypothesis.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
