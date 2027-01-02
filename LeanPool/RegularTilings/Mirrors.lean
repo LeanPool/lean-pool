@@ -30,7 +30,7 @@ half-plane.
 * `isSpherical_of_normals`, `isEuclidean_of_normals`: conversely, if three great circles without a
   common point, or three lines, make these angles, the symbol is spherical, or Euclidean.
 
-The converse is not proved for the upper half-plane.
+The converse for the upper half-plane is in `LeanPool.RegularTilings.Uniqueness`.
 -/
 
 @[expose] public section

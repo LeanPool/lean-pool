@@ -14,7 +14,9 @@ project:
     is the full group of isometries preserving the edge set and vertex set, except for p = 2 and
     q = 0. In the three cases W is finite, infinite and solvable, or contains a free group on two
     generators, respectively. The chamber theorem applies to Coxeter matrices with finitely many
-    generators and tame reflection systems on proper metric spaces. These results are classical.
+    generators and tame reflection systems on proper metric spaces. Two tilings of type {p, q} by
+    reflections in geodesics differ by an isometry of the sphere or of the upper half-plane, or by
+    a similarity of the plane. These results are classical.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -74,6 +76,9 @@ status:
   - declaration: LeanPool.RegularTilings.isSpherical_iff
   - declaration: LeanPool.RegularTilings.isEuclidean_iff
   - declaration: LeanPool.RegularTilings.evenHom_injective_and_range
+  - declaration: LeanPool.RegularTilings.tiling_unique
+  - declaration: LeanPool.RegularTilings.HalfPlane.isHyperbolic_of_normals
+  - declaration: LeanPool.RegularTilings.HalfPlane.cosh_edge
 automation:
   methods:
   - method: other
