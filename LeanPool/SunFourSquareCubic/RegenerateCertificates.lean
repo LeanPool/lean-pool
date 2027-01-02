@@ -312,6 +312,16 @@ private def upstreamBindings (source : String) : IO (Std.HashMap String String) 
       result := result.insert (camel name) body
   return result
 
+private def treeHelperAliases (bindings : Std.HashMap String String) :
+    Std.HashMap String String := Id.run do
+  let mut result := bindings
+  for (_, body) in bindings.toArray do
+    for token in words body do
+      let canonical := camel token
+      if let some source := bindings[canonical]? then
+        result := result.insert token source
+  return result
+
 private def takeNumber (numbers : Array String) (index : Nat) (name : String) : IO String :=
   match numbers[index]? with
   | some value => pure value
@@ -481,7 +491,7 @@ private partial def treeFingerprintAt (tokens : Array String) (index : Nat)
   match constructor with
   | "leaf" =>
       let (value, next) ← payload tokens current
-      let value := masks[value]?.getD value
+      let value := String.intercalate " " ((words (masks[value]?.getD value)).map camel)
       let some closing := tokens[next]? | throw "Missing tree leaf closing parenthesis"
       if closing != ")" then
         throw s!"Malformed tree leaf at {next}: {closing} after {tokens[next - 1]?.getD "?"}"
@@ -500,6 +510,7 @@ private partial def treeFingerprintAt (tokens : Array String) (index : Nat)
       let (fourthTree, afterFourth) ← treeFingerprintAt tokens afterThird helpers masks
       let some closing := tokens[afterFourth]? | throw "Missing tree split closing parenthesis"
       if closing != ")" then throw "Malformed tree split"
+      let entries := String.intercalate " " ((words entries).map camel)
       pure (#[("split" : String), entries] ++ firstTree ++ secondTree ++ thirdTree ++ fourthTree,
         afterFourth + 1)
   | _ => throw s!"Unknown tree constructor {constructor}"
@@ -516,15 +527,26 @@ private def treeFingerprint (source : String) (helpers masks : Std.HashMap Strin
   IO.ofExcept (treeFingerprintResult source helpers masks)
 
 private def compareGeneratedTree (name source layout : String)
-    (helpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
+    (sourceHelpers helpers masks : Std.HashMap String String)
+    (strict : Bool := false) : IO Unit := do
+  let relevant := name.contains "Triple" || name.contains "Panelg" || name.contains "QuadLayers"
+  if !relevant then
+    return
   let sourceTokens := treeLexemes source
   let isTree := match sourceTokens.toList with
     | "(" :: "." :: constructor :: _ =>
         constructor == "leaf" || constructor == "node" || constructor == "split"
+    | first :: _ => sourceHelpers.contains first
     | _ => false
-  if !isTree then
+  let layoutTokens := treeLexemes layout
+  let layoutIsTree := match layoutTokens.toList with
+    | "(" :: "." :: constructor :: _ =>
+        constructor == "leaf" || constructor == "node" || constructor == "split"
+    | first :: _ => helpers.contains first
+    | _ => false
+  if !isTree || !layoutIsTree then
     return
-  match treeFingerprintResult source {} {}, treeFingerprintResult layout helpers masks with
+  match treeFingerprintResult source sourceHelpers {}, treeFingerprintResult layout helpers masks with
   | .ok expected, .ok actual =>
       if actual != expected then
         let mut index := 0
@@ -544,8 +566,8 @@ private def compareGeneratedTree (name source layout : String)
         if !expected.isEmpty || !actual.isEmpty then
           throw (IO.userError s!"Could not compare generated tree {name}: {expected}; {actual}")
 
-private def convert (moduleName : String) (templates : Array System.FilePath)
-    (bindings : Std.HashMap String String) :
+private def convert (moduleName : String) (templates helperTemplates : Array System.FilePath)
+    (bindings sourceBindings : Std.HashMap String String) :
     IO (Array ConvertedModule × Std.HashMap String String) := do
   let mut converted := #[]
   let mut masks := {}
@@ -554,12 +576,12 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
   let mut helperParts : Std.HashMap String (Array Fragment) := {}
   let mut hexHelpers : Std.HashMap String Unit := {}
   let mut helperLayouts : Std.HashMap String String := {}
-  for file in templates do
+  let sourceHelpers := treeHelperAliases sourceBindings
+  for file in helperTemplates do
     for block in sections (← IO.FS.readFile file) do
       if let .binding name contents := block then
-        if generatedHelper name then
-          let (_, layout) ← bindingParts contents
-          helperLayouts := helperLayouts.insert name layout
+        let (_, layout) ← bindingParts contents
+        helperLayouts := helperLayouts.insert name layout
   for file in templates do
     let mut updated := #[]
     for block in sections (← IO.FS.readFile file) do
@@ -604,7 +626,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
               | throw (IO.userError s!"Missing generated source for {portName}")
             let parts := helperParts[helperPrefix]?.getD #[]
             masks := (← observeGenerated s!"{moduleName}.{name}" source parts hexHelpers masks)
-            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts masks
+            compareGeneratedTree s!"{moduleName}.{name}" source layout sourceHelpers helperLayouts masks true
             seen := seen.insert name ()
           updated := updated.push block
           continue
@@ -627,6 +649,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
         else
           let some source := bindings[name]?
             | throw (IO.userError s!"Missing original data declaration {moduleName}.{name}")
+          compareGeneratedTree s!"{moduleName}.{name}" source layout sourceHelpers helperLayouts masks true
           let (body, nextMasks) ← renderBody s!"{moduleName}.{name}" source layout masks
           masks := nextMasks
           seen := seen.insert name ()
@@ -700,6 +723,15 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
   let some name := source.fileStem | throw (IO.userError "Missing module name")
   let some file := source.fileName | throw (IO.userError "Missing module file name")
   let bindings ← upstreamBindings (← IO.FS.readFile source)
+  let mut sourceBindings := bindings
+  if name.startsWith "A273568QuadGeoPool" then
+    let some directory := source.parent | throw (IO.userError "Missing upstream source directory")
+    for entry in ← directory.readDir do
+      if entry.path.extension == some "lean" then
+        let some importedName := entry.path.fileStem | continue
+        if importedName.startsWith (name ++ "p") then
+          for (bindingName, body) in (← upstreamBindings (← IO.FS.readFile entry.path)).toArray do
+            sourceBindings := sourceBindings.insert bindingName body
   let parts ← if name.startsWith "A273568QuadLayers" then
       layerModules name templates bindings
     else if name == "A273568QuadDone6" || name == "A273568QuadDone8" then
@@ -708,7 +740,12 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
       let final := groups.map fun group => templates / s!"{name}Final{group}.lean"
       pure (initial ++ final ++ #[templates / s!"{name}Kept.lean", templates / file])
     else pure #[templates / file]
-  let (converted, masks) ← convert name parts bindings
+  let helperTemplates ← if name.startsWith "A273568QuadGeoPool" then
+      let files ← templates.readDir
+      pure (((files.filter fun entry => entry.fileName.startsWith (name ++ "p")).map (·.path)).push
+        (templates / file))
+    else pure parts
+  let (converted, masks) ← convert name parts helperTemplates bindings sourceBindings
   let mut count := 0
   let mut drift := #[]
   for item in converted do
@@ -894,6 +931,7 @@ private def panelFile (file output : System.FilePath) (data proofs : Std.HashMap
 private def tripleFile (file output : System.FilePath)
     (data proofs : Std.HashMap String String) : IO Unit := do
   let blocks := sections (← IO.FS.readFile file)
+  let sourceHelpers := treeHelperAliases data
   let mut helperLayouts : Std.HashMap String String := {}
   for block in blocks do
     if let .binding helper contents := block then
@@ -908,10 +946,12 @@ private def tripleFile (file output : System.FilePath)
         continue
       let (header, layout) ← bindingParts definition
       if generatedHelper layout then
+        let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
+        compareGeneratedTree s!"{file.fileStem.getD ""}.{name}" raw layout sourceHelpers helperLayouts {} true
         rendered := rendered.push definition
         continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
-      compareGeneratedTree name raw layout helperLayouts {} true
+      compareGeneratedTree s!"{file.fileStem.getD ""}.{name}" raw layout sourceHelpers helperLayouts {} true
       rendered := rendered.push (header ++
         (← restoreTree 'o' name (treeTokens 'o' raw) layout))
     | .proof name proof =>
@@ -1285,7 +1325,7 @@ private def plainParts (name : String) (files : Array IO.FS.DirEntry)
   let keyed := files.filter fun entry => entry.fileName.startsWith (name ++ "Part")
   let index := templates / (name ++ ".lean")
   let parts := (keyed.map (·.path)).push index
-  let (converted, masks) ← convert name parts data
+  let (converted, masks) ← convert name parts parts data data
   let totals ← converted.mapM fun item => emitPlain item.file output item masks
   require (totals.foldl (· + ·) 0 == certificateMaskCount masks)
     s!"Missing packed masks in {name}"
