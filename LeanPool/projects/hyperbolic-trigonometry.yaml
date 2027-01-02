@@ -1,0 +1,72 @@
+slug: hyperbolic-trigonometry
+title: Hyperbolic trigonometry, right-angled hexagons and pairs of pants
+summary: The project proves the trigonometry of the hyperbolic plane that builds surfaces. For
+  triangles, the two cosine rules, the sine rule and the four criteria of congruence. For
+  right-angled hexagons, that there is one with three alternate sides of any given lengths, that it
+  is unique up to isometry, and the rule which gives the other sides. The reflections in these
+  three sides then give the hyperbolic pairs of pants, as free groups on two generators which act
+  freely and properly on the half-plane. Any three lengths are those of the boundary curves of a
+  pair of pants, and the three lengths determine it up to isometry.
+branch: geometry
+entry_module: LeanPool.HyperbolicTrigonometry
+authors:
+- Wen Yang
+- Michel Hua
+source:
+  title: Low-dimensional topology and geometry in Lean, hyperbolic trigonometry
+  url: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd
+  github_repo: shuxuezhuyi/lean-low-dimensional-topology
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.HyperbolicTrigonometry.cosh_dist_eq
+- LeanPool.HyperbolicTrigonometry.sinh_mul_sin_eq
+- LeanPool.HyperbolicTrigonometry.cos_add_cos_mul_cos
+- LeanPool.HyperbolicTrigonometry.congruent_of_interiorAngle_eq
+- LeanPool.HyperbolicTrigonometry.exists_dist_eq_iff
+- LeanPool.HyperbolicTrigonometry.Hexagon.cosh_side
+- LeanPool.HyperbolicTrigonometry.exists_hexagon
+- LeanPool.HyperbolicTrigonometry.Hexagon.existsUnique_isometry
+- LeanPool.HyperbolicTrigonometry.exists_pants
+- LeanPool.HyperbolicTrigonometry.Hexagon.pants_conj_iff
+main_results:
+- declaration: LeanPool.HyperbolicTrigonometry.cosh_dist_eq
+  informal: The first cosine rule, cosh a = cosh b cosh c - sinh b sinh c cos(alpha).
+- declaration: LeanPool.HyperbolicTrigonometry.sinh_mul_sin_eq
+  informal: The sine rule, sinh b sin(alpha) = sinh a sin(beta).
+- declaration: LeanPool.HyperbolicTrigonometry.cos_add_cos_mul_cos
+  informal: The second cosine rule, cos(gamma) + cos(alpha) cos(beta) = sin(alpha) sin(beta) cosh
+    c.
+- declaration: LeanPool.HyperbolicTrigonometry.congruent_of_interiorAngle_eq
+  informal: Two hyperbolic triangles with the same positive angles are congruent.
+- declaration: LeanPool.HyperbolicTrigonometry.exists_dist_eq_iff
+  informal: Three positive numbers are the sides of a triangle of the hyperbolic plane if and only
+    if each of them is at most the sum of the other two.
+- declaration: LeanPool.HyperbolicTrigonometry.Hexagon.cosh_side
+  informal: The rule of the right-angled hexagon, cosh s2 sinh s1 sinh s3 = cosh s1 cosh s3
+    + cosh s5.
+- declaration: LeanPool.HyperbolicTrigonometry.exists_hexagon
+  informal: There is a right-angled hexagon with three alternate sides of any given positive
+    lengths.
+- declaration: LeanPool.HyperbolicTrigonometry.Hexagon.existsUnique_isometry
+  informal: Two right-angled hexagons with the same three alternate sides correspond to
+    each other by a unique isometry.
+- declaration: LeanPool.HyperbolicTrigonometry.exists_pants
+  informal: For all positive a, b, c there is a free group on x and y which acts freely and
+    properly on the hyperbolic plane, such that x, y and y x^-1 are translations of lengths a, b and
+    c.
+- declaration: LeanPool.HyperbolicTrigonometry.Hexagon.pants_conj_iff
+  informal: Two hyperbolic pairs of pants are conjugate under an isometry, with their
+    generators, if and only if their boundary curves have the same lengths.
+tags:
+- hyperbolic-geometry
+- hyperbolic-trigonometry
+- triangles
+- right-angled-hexagons
+- pair-of-pants
+msc:
+- 51M10
+- 51M09
+- 57K20
+- 20H10

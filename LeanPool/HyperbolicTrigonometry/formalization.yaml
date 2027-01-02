@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Hyperbolic trigonometry, right-angled hexagons and pairs of pants
+  description: The project proves the trigonometry of the hyperbolic plane that builds surfaces. For
+    triangles, the two cosine rules, the sine rule and the four criteria of congruence. For
+    right-angled hexagons, that there is one with three alternate sides of any given lengths, that it
+    is unique up to isometry, and the rule which gives the other sides. The reflections in these
+    three sides then give the hyperbolic pairs of pants, as free groups on two generators which act
+    freely and properly on the half-plane. Any three lengths are those of the boundary curves of a
+    pair of pants, and the three lengths determine it up to isometry.
+  authors:
+  - Wen Yang
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51M10
+  - 51M09
+  - 57K20
+  - 20H10
+sources:
+- title: A. F. Beardon, The Geometry of Discrete Groups, Springer, 1983
+  id: https://doi.org/10.1007/978-1-4612-1146-4
+  relationship: formalizes
+  note: Chapter 7, on hyperbolic geometry, contains the cosine rules, the sine rule and the
+    right-angled hexagons.
+- title: P. Buser, Geometry and Spectra of Compact Riemann Surfaces, Birkhauser, 1992
+  id: https://doi.org/10.1007/978-0-8176-4992-0
+  relationship: background
+  note: Chapters 2 and 3 treat the right-angled hexagons and the pairs of pants, and give any
+    three lengths to the boundary by gluing two hexagons.
+related_formalizations:
+- name: Low-dimensional topology and geometry in Lean (Wen Yang)
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleCosineRule.lean
+  relationship: adapts
+  note: Source of the tangent vector of a side, of its norm and inner products, and of the deduction
+    of the sine rule, the second cosine rule and the congruence from the first rule, with the
+    agreement of the author. The angles are there those of its own rays; here they are the interior
+    angles of Tau Ceti.
+- name: Tau Ceti, hyperbolic triangles with prescribed angles
+  id: https://github.com/TauCetiProject/TauCeti/blob/v4.37.0/TauCeti/Analysis/Complex/UpperHalfPlane/Polygon/Convex/Triangle/Basic.lean
+  relationship: builds-on
+  note: Tau Ceti supplies the interior angles. It also proves that there is a triangle with three
+    given angles if and only if their sum is less than pi, which is not repeated here.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.HyperbolicTrigonometry.cosh_dist_eq
+  - declaration: LeanPool.HyperbolicTrigonometry.sinh_mul_sin_eq
+  - declaration: LeanPool.HyperbolicTrigonometry.cos_add_cos_mul_cos
+  - declaration: LeanPool.HyperbolicTrigonometry.congruent_of_interiorAngle_eq
+  - declaration: LeanPool.HyperbolicTrigonometry.exists_dist_eq_iff
+  - declaration: LeanPool.HyperbolicTrigonometry.Hexagon.cosh_side
+  - declaration: LeanPool.HyperbolicTrigonometry.exists_hexagon
+  - declaration: LeanPool.HyperbolicTrigonometry.Hexagon.existsUnique_isometry
+  - declaration: LeanPool.HyperbolicTrigonometry.exists_pants
+  - declaration: LeanPool.HyperbolicTrigonometry.Hexagon.pants_conj_iff
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
