@@ -72,6 +72,13 @@ public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMoments
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessSuperposition
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphismGluing
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphism
+public import LeanPool.StochasticAnalysisToolkit.MonotoneRearrangement
+public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
+public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
+public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
+public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1231,3 +1238,139 @@ public theorem problem_integral_apply_path_of_growth :
               lam ((ENNReal.ofReal q.1, ω), q.2)
           ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
   _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
+
+public theorem problem_exists_measurableEquiv_of_ae_leftInverse :
+    ∀ {A X Y : Type*} [MeasurableSpace A] [MeasurableSpace X] [StandardBorelSpace X]
+      [MeasurableSpace Y] [StandardBorelSpace Y] (_hX : ¬ Countable X) (_hY : ¬ Countable Y)
+      {κ : A → Measure X} {ρ : A → Measure Y} {μ : Measure X} {μ' : Measure Y} [SFinite μ]
+      [SFinite μ'] (_hκ : ∀ a, κ a ≪ μ) (_hρ : ∀ a, ρ a ≪ μ') {u : A × X → Y} {v : A × Y → X}
+      (_hu : Measurable u) (_hv : Measurable v) (_huρ : ∀ a, (κ a).map (fun x => u (a, x)) = ρ a)
+      (_hvu : ∀ a, ∀ᵐ x ∂κ a, v (a, u (a, x)) = x),
+      ∃ T : A × X ≃ᵐ A × Y, (∀ p, (T p).1 = p.1) ∧ (∀ a, ∀ᵐ x ∂κ a, (T (a, x)).2 = u (a, x)) ∧
+        ∀ a, (κ a).map (fun x => (T (a, x)).2) = ρ a :=
+  _root_.MeasureTheory.exists_measurableEquiv_of_ae_leftInverse
+
+public theorem problem_exists_measurableEquiv_map_kernel :
+    ∀ {A X Y : Type*} [MeasurableSpace A] [MeasurableSpace X] [StandardBorelSpace X]
+      [MeasurableSpace Y] [StandardBorelSpace Y] (_hX : ¬ Countable X) (_hY : ¬ Countable Y)
+      {κ : Kernel A X} [IsSFiniteKernel κ] {ρ : Kernel A Y} [IsSFiniteKernel ρ] {μ : Measure X}
+      [SFinite μ] [NullSingletonClass μ] {μ' : Measure Y} [SFinite μ'] [NullSingletonClass μ']
+      (_hκ : ∀ a, κ a ≪ μ) (_hρ : ∀ a, ρ a ≪ μ') {s : A × X → ℕ} (_hs : Measurable s)
+      (_hsκ : ∀ a n, κ a {x | s (a, x) ≤ n} ≠ ∞) {s' : A × Y → ℕ} (_hs' : Measurable s')
+      (_hsρ : ∀ a n, ρ a {y | s' (a, y) ≤ n} ≠ ∞) (_h : ∀ a, κ a Set.univ = ρ a Set.univ),
+      ∃ T : A × X ≃ᵐ A × Y, (∀ p, (T p).1 = p.1) ∧
+        ∀ a, (κ a).map (fun x => (T (a, x)).2) = ρ a :=
+  _root_.MeasureTheory.exists_measurableEquiv_map_kernel
+
+public theorem problem_exists_measurableEquiv_map_withDensity :
+    ∀ {A X : Type*} [MeasurableSpace A] [MeasurableSpace X] [StandardBorelSpace X] {ν : Measure X}
+      [SigmaFinite ν] [NullSingletonClass ν] {J : A × X → ℝ≥0} (_hJ : Measurable J)
+      (_h : ∀ a, ∫⁻ x, J (a, x) ∂ν = ν Set.univ),
+      ∃ T : A × X ≃ᵐ A × X, (∀ p, (T p).1 = p.1) ∧
+        ∀ a, (ν.withDensity fun x => (J (a, x) : ℝ≥0∞)).map (fun x => (T (a, x)).2) = ν :=
+  _root_.MeasureTheory.exists_measurableEquiv_map_withDensity
+
+public theorem problem_exists_measurableEquiv_map_eq :
+    ∀ {X Y : Type*} [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y]
+      [StandardBorelSpace Y] (_hX : ¬ Countable X) (_hY : ¬ Countable Y) {μ : Measure X}
+      [SigmaFinite μ] [NullSingletonClass μ] {ν : Measure Y} [SigmaFinite ν]
+      [NullSingletonClass ν] (_h : μ Set.univ = ν Set.univ),
+      ∃ e : X ≃ᵐ Y, μ.map e = ν :=
+  _root_.MeasureTheory.exists_measurableEquiv_map_eq
+
+public theorem problem_lintegral_ofReal_comp_sub_le_of_monotone :
+    ∀ {μ : Measure ℝ} [SFinite μ] {c : ℝ → ℝ} (_hc : ConvexOn ℝ Set.univ c) (_hc0 : c 0 = 0)
+      (_hcnn : ∀ z, 0 ≤ c z) {T₀ T : ℝ → ℝ} (_hT₀ : Monotone T₀) (_hT : Measurable T)
+      (_hlaw : μ.map T = μ.map T₀) (_hμ : ∀ s, μ (Set.Ici s) = ∞ → μ (Set.Iio s) = 0)
+      (_hν : ∀ s, μ.map T₀ (Set.Ici s) = ∞ → μ.map T₀ (Set.Iio s) = 0),
+      ∫⁻ x, ENNReal.ofReal (c (x - T₀ x)) ∂μ ≤ ∫⁻ x, ENNReal.ofReal (c (x - T x)) ∂μ :=
+  _root_.MeasureTheory.lintegral_ofReal_comp_sub_le_of_monotone
+
+public theorem problem_ae_eq_of_lintegral_ofReal_comp_sub_le :
+    ∀ {μ : Measure ℝ} [SFinite μ] [NullSingletonClass μ] {c : ℝ → ℝ}
+      (_hc : StrictConvexOn ℝ Set.univ c) (_hc0 : c 0 = 0) (_hcnn : ∀ z, 0 ≤ c z) {T₀ T : ℝ → ℝ}
+      (_hT₀ : Monotone T₀) (_hT : Measurable T) (_hlaw : μ.map T = μ.map T₀)
+      (_hμ : ∀ s, μ (Set.Ici s) = ∞ → μ (Set.Iio s) = 0)
+      (_hν : ∀ s, μ.map T₀ (Set.Ici s) = ∞ → μ.map T₀ (Set.Iio s) = 0)
+      (_hle : ∫⁻ x, ENNReal.ofReal (c (x - T x)) ∂μ ≤ ∫⁻ x, ENNReal.ofReal (c (x - T₀ x)) ∂μ)
+      (_hfin : ∫⁻ x, ENNReal.ofReal (c (x - T₀ x)) ∂μ ≠ ∞),
+      T =ᵐ[μ] T₀ :=
+  _root_.MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le
+
+public theorem problem_ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le :
+    ∀ {P : Type*} [MeasurableSpace P] {κ : Measure P} {μ : Kernel P ℝ} [IsSFiniteKernel μ]
+      {c : ℝ → ℝ} (_hc : StrictConvexOn ℝ Set.univ c) (_hc0 : c 0 = 0) (_hcnn : ∀ z, 0 ≤ c z)
+      {T₀ T : P → ℝ → ℝ} (_hT₀ : ∀ p, Monotone (T₀ p)) (_hT₀m : Measurable (Function.uncurry T₀))
+      (_hT : Measurable (Function.uncurry T))
+      (_hlaw : ∀ᵐ p ∂κ, (μ p).map (T p) = (μ p).map (T₀ p))
+      (_hμ : ∀ᵐ p ∂κ, ∀ s, μ p (Set.Ici s) = ∞ → μ p (Set.Iio s) = 0)
+      (_hν : ∀ᵐ p ∂κ, ∀ s, (μ p).map (T₀ p) (Set.Ici s) = ∞ → (μ p).map (T₀ p) (Set.Iio s) = 0)
+      (_hdiff : ∀ᵐ p ∂κ, ∀ x, μ p {x} = 0)
+      (_hle : ∫⁻ p, ∫⁻ x, ENNReal.ofReal (c (x - T p x)) ∂μ p ∂κ ≤ ∫⁻ p, ∫⁻ x, ENNReal.ofReal
+          (c (x - T₀ p x)) ∂μ p ∂κ)
+      (_hfin : ∫⁻ p, ∫⁻ x, ENNReal.ofReal (c (x - T₀ p x)) ∂μ p ∂κ ≠ ∞),
+      ∀ᵐ p ∂κ, T p =ᵐ[μ p] T₀ p :=
+  _root_.MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le
+
+public theorem problem_lintegral_klFun_eq_add_klGap :
+    ∀ {α : Type*} {m m₀ : MeasurableSpace α} {μ : Measure[m₀] α} (hm : m ≤ m₀)
+      [SigmaFinite (μ.trim hm)] {J : α → ℝ≥0∞} (_hJ : Measurable[m₀] J) (_hJt : ∀ᵐ x ∂μ, J x ≠ ∞)
+      (_hKt : ∀ᵐ x ∂μ, μ⁻[J | m] x ≠ ∞),
+      ∫⁻ x, ENNReal.ofReal (InformationTheory.klFun (J x).toReal) ∂μ =
+        ∫⁻ x, ENNReal.ofReal (InformationTheory.klFun (μ⁻[J | m] x).toReal) ∂μ +
+        ∫⁻ x, klGap (J x) (μ⁻[J | m] x) ∂μ :=
+  _root_.MeasureTheory.lintegral_klFun_eq_add_klGap
+
+public theorem problem_lintegral_klGap_eq_zero_iff :
+    ∀ {α : Type*} {m m₀ : MeasurableSpace α} {μ : Measure[m₀] α} (hm : m ≤ m₀)
+      [SigmaFinite (μ.trim hm)] {J : α → ℝ≥0∞} (_hJ : Measurable[m₀] J) (_hJt : ∀ᵐ x ∂μ, J x ≠ ∞)
+      (_hKt : ∀ᵐ x ∂μ, μ⁻[J | m] x ≠ ∞),
+      ∫⁻ x, klGap (J x) (μ⁻[J | m] x) ∂μ = 0 ↔ J =ᵐ[μ] μ⁻[J | m] :=
+  _root_.MeasureTheory.lintegral_klGap_eq_zero_iff
+
+public theorem problem_measurable_eventually_of_ae_inverse :
+    ∀ {Ω : Type*} {m m' mΩ : MeasurableSpace Ω} {P Q : Measure Ω} [IsProbabilityMeasure Q]
+      (_hPQ : P ≪ Q) (_hQP : Q ≪ P) {U V : Ω → Ω} (_hU : Measurable U) (_hV : Measurable V)
+      (_hUP : P.map U ≪ P) (_hVP : P.map V ≪ P) (_hUV : ∀ᵐ ω ∂P, U (V ω) = ω)
+      (_hVU : ∀ᵐ ω ∂P, V (U ω) = ω) (_hm : m ≤ mΩ) (_hm' : m' ≤ mΩ)
+      (_hgen : mΩ ≤ eventuallyMeasurableSpace (m ⊔ m') (ae P))
+      (_hUm : Measurable[eventuallyMeasurableSpace m (ae P), m] U)
+      (_hind : Indep m (m'.comap U) Q),
+      Measurable[eventuallyMeasurableSpace m (ae P), m] V :=
+  _root_.MeasureTheory.measurable_eventually_of_ae_inverse
+
+public theorem problem_exists_predictable_comp_ae_eq :
+    ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ} {V : Ω → Ω}
+      (_hV : ∀ t, Measurable[eventuallyMeasurableSpace (ℱ t) (ae P), ℱ t] V) {X : ℝ≥0 × Ω → ℝ}
+      (_hX : Measurable[ℱ.predictable] X),
+      ∃ Z : ℝ≥0 × Ω → ℝ, Measurable[ℱ.predictable] Z ∧
+        ∀ᵐ ω ∂P, ∀ s, Z (s, ω) = X (s, V ω) :=
+  _root_.MeasureTheory.exists_predictable_comp_ae_eq
+
+public theorem problem_exists_measure_eq_setLIntegral_of_martingale :
+    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      {D : ℕ → (ℕ → Ω) → ℝ≥0∞} (_hD : ∀ n, Measurable[firstCoordinates Ω n] (D n))
+      (_h1 : ∫⁻ y, D 0 y ∂(Measure.infinitePi fun _ : ℕ => P) = 1)
+      (_hmart : ∀ n A, MeasurableSet[firstCoordinates Ω n] A → ∫⁻ y in A, D (n + 1) y
+          ∂(Measure.infinitePi fun _ : ℕ => P) = ∫⁻ y in A, D n y
+          ∂(Measure.infinitePi fun _ : ℕ => P)),
+      ∃ Q : Measure (ℕ → Ω), IsProbabilityMeasure Q ∧ ∀ n A,
+        MeasurableSet[firstCoordinates Ω n] A →
+        Q A = ∫⁻ y in A, D n y ∂(Measure.infinitePi fun _ : ℕ => P) :=
+  _root_.ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
+
+public theorem problem_lintegral_exp_centered_le :
+    ∀ {X : Type*} [MeasurableSpace X] [Preorder X] {μ : Measure X} [IsProbabilityMeasure μ]
+      {A B : X → ℝ} (_hμ : IsHarris μ) (_hAm : Measurable A) (_hBm : Measurable B)
+      (_hA : Monotone A) (_hB : Monotone B) (_hAi : Integrable A μ) (_hBi : Integrable B μ)
+      (s : ℝ),
+      ∫⁻ x, ENNReal.ofReal (Real.exp (s * (A x - ∫ y, A y ∂μ))) ∂μ ≤
+        ∫⁻ x, ENNReal.ofReal (Real.exp (s * (A x + B x - ∫ y, A y + B y ∂μ))) ∂μ :=
+  _root_.ProbabilityTheory.IsHarris.lintegral_exp_centered_le
+
+public theorem problem_variance_le_variance_add :
+    ∀ {X : Type*} [MeasurableSpace X] [Preorder X] {μ : Measure X} [IsProbabilityMeasure μ]
+      {A B : X → ℝ} (_hμ : IsHarris μ) (_hAm : Measurable A) (_hBm : Measurable B)
+      (_hA : Monotone A) (_hB : Monotone B) (_hA2 : MemLp A 2 μ) (_hB2 : MemLp B 2 μ),
+      Var[A; μ] ≤ Var[fun x => A x + B x; μ] :=
+  _root_.ProbabilityTheory.IsHarris.variance_le_variance_add

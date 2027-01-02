@@ -8,8 +8,10 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.StochasticAnalysisToolkit
 public import LeanPool.StochasticAnalysisToolkit.Accessible
+public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
 public import LeanPool.StochasticAnalysisToolkit.CentredBernoulliMoments
 public import LeanPool.StochasticAnalysisToolkit.Compensator
+public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
@@ -34,6 +36,7 @@ public import LeanPool.StochasticAnalysisToolkit.HoeffdingHasSum
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProjectionL2
 public import LeanPool.StochasticAnalysisToolkit.InfinitePiKernel
+public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
 public import LeanPool.StochasticAnalysisToolkit.IntegrableVariation
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
@@ -119,6 +122,10 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTimeChangeFil
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessWatanabePoisson
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphism
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphismGluing
+public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
+public import LeanPool.StochasticAnalysisToolkit.MonotoneRearrangement
 public import LeanPool.StochasticAnalysisToolkit.OneJump
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
