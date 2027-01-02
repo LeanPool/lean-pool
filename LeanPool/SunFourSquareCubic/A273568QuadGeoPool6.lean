@@ -142,324 +142,325 @@ namespace Sun273568.Quad.Geo6
 open Sun273568.Quad Sun273568.Field
 
 /-- Indexed geometric entry pool `pool` for the quad geo pool6 case. -/
-noncomputable abbrev gPool6_poolPart0000 : BasePool := (.node pool0 pool1)
+noncomputable abbrev gPool6PoolPart0000 : BasePool := (.node pool0 pool1)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0001 : BasePool := (.node pool2 pool3)
+noncomputable abbrev gPool6PoolPart0001 : BasePool := (.node pool2 pool3)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0002 : BasePool := (.node gPool6_poolPart0000
-    gPool6_poolPart0001)
+noncomputable abbrev gPool6PoolPart0002 : BasePool := (.node gPool6PoolPart0000
+    gPool6PoolPart0001)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0003 : BasePool := (.node pool4 pool5)
+noncomputable abbrev gPool6PoolPart0003 : BasePool := (.node pool4 pool5)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0004 : BasePool := (.node pool6 pool7)
+noncomputable abbrev gPool6PoolPart0004 : BasePool := (.node pool6 pool7)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0005 : BasePool := (.node gPool6_poolPart0003
-    gPool6_poolPart0004)
+noncomputable abbrev gPool6PoolPart0005 : BasePool := (.node gPool6PoolPart0003
+    gPool6PoolPart0004)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0006 : BasePool := (.node gPool6_poolPart0002
-    gPool6_poolPart0005)
+noncomputable abbrev gPool6PoolPart0006 : BasePool := (.node gPool6PoolPart0002
+    gPool6PoolPart0005)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0007 : BasePool := (.node pool8 pool9)
+noncomputable abbrev gPool6PoolPart0007 : BasePool := (.node pool8 pool9)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0008 : BasePool := (.node pool10 pool11)
+noncomputable abbrev gPool6PoolPart0008 : BasePool := (.node pool10 pool11)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0009 : BasePool := (.node gPool6_poolPart0007
-    gPool6_poolPart0008)
+noncomputable abbrev gPool6PoolPart0009 : BasePool := (.node gPool6PoolPart0007
+    gPool6PoolPart0008)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0010 : BasePool := (.node pool12 pool13)
+noncomputable abbrev gPool6PoolPart0010 : BasePool := (.node pool12 pool13)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0011 : BasePool := (.node pool14 pool15)
+noncomputable abbrev gPool6PoolPart0011 : BasePool := (.node pool14 pool15)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0012 : BasePool := (.node gPool6_poolPart0010
-    gPool6_poolPart0011)
+noncomputable abbrev gPool6PoolPart0012 : BasePool := (.node gPool6PoolPart0010
+    gPool6PoolPart0011)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0013 : BasePool := (.node gPool6_poolPart0009
-    gPool6_poolPart0012)
+noncomputable abbrev gPool6PoolPart0013 : BasePool := (.node gPool6PoolPart0009
+    gPool6PoolPart0012)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0014 : BasePool := (.node gPool6_poolPart0006
-    gPool6_poolPart0013)
+noncomputable abbrev gPool6PoolPart0014 : BasePool := (.node gPool6PoolPart0006
+    gPool6PoolPart0013)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0015 : BasePool := (.node pool16 pool17)
+noncomputable abbrev gPool6PoolPart0015 : BasePool := (.node pool16 pool17)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0016 : BasePool := (.node pool18 pool19)
+noncomputable abbrev gPool6PoolPart0016 : BasePool := (.node pool18 pool19)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0017 : BasePool := (.node gPool6_poolPart0015
-    gPool6_poolPart0016)
+noncomputable abbrev gPool6PoolPart0017 : BasePool := (.node gPool6PoolPart0015
+    gPool6PoolPart0016)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0018 : BasePool := (.node pool20 pool21)
+noncomputable abbrev gPool6PoolPart0018 : BasePool := (.node pool20 pool21)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0019 : BasePool := (.node pool22 pool23)
+noncomputable abbrev gPool6PoolPart0019 : BasePool := (.node pool22 pool23)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0020 : BasePool := (.node gPool6_poolPart0018
-    gPool6_poolPart0019)
+noncomputable abbrev gPool6PoolPart0020 : BasePool := (.node gPool6PoolPart0018
+    gPool6PoolPart0019)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0021 : BasePool := (.node gPool6_poolPart0017
-    gPool6_poolPart0020)
+noncomputable abbrev gPool6PoolPart0021 : BasePool := (.node gPool6PoolPart0017
+    gPool6PoolPart0020)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0022 : BasePool := (.node pool24 pool25)
+noncomputable abbrev gPool6PoolPart0022 : BasePool := (.node pool24 pool25)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0023 : BasePool := (.node pool26 pool27)
+noncomputable abbrev gPool6PoolPart0023 : BasePool := (.node pool26 pool27)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0024 : BasePool := (.node gPool6_poolPart0022
-    gPool6_poolPart0023)
+noncomputable abbrev gPool6PoolPart0024 : BasePool := (.node gPool6PoolPart0022
+    gPool6PoolPart0023)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0025 : BasePool := (.node pool28 pool29)
+noncomputable abbrev gPool6PoolPart0025 : BasePool := (.node pool28 pool29)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0026 : BasePool := (.node pool30 pool31)
+noncomputable abbrev gPool6PoolPart0026 : BasePool := (.node pool30 pool31)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0027 : BasePool := (.node gPool6_poolPart0025
-    gPool6_poolPart0026)
+noncomputable abbrev gPool6PoolPart0027 : BasePool := (.node gPool6PoolPart0025
+    gPool6PoolPart0026)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0028 : BasePool := (.node gPool6_poolPart0024
-    gPool6_poolPart0027)
+noncomputable abbrev gPool6PoolPart0028 : BasePool := (.node gPool6PoolPart0024
+    gPool6PoolPart0027)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0029 : BasePool := (.node gPool6_poolPart0021
-    gPool6_poolPart0028)
+noncomputable abbrev gPool6PoolPart0029 : BasePool := (.node gPool6PoolPart0021
+    gPool6PoolPart0028)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0030 : BasePool := (.node gPool6_poolPart0014
-    gPool6_poolPart0029)
+noncomputable abbrev gPool6PoolPart0030 : BasePool := (.node gPool6PoolPart0014
+    gPool6PoolPart0029)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0031 : BasePool := (.node pool32 pool33)
+noncomputable abbrev gPool6PoolPart0031 : BasePool := (.node pool32 pool33)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0032 : BasePool := (.node pool34 pool35)
+noncomputable abbrev gPool6PoolPart0032 : BasePool := (.node pool34 pool35)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0033 : BasePool := (.node gPool6_poolPart0031
-    gPool6_poolPart0032)
+noncomputable abbrev gPool6PoolPart0033 : BasePool := (.node gPool6PoolPart0031
+    gPool6PoolPart0032)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0034 : BasePool := (.node pool36 pool37)
+noncomputable abbrev gPool6PoolPart0034 : BasePool := (.node pool36 pool37)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0035 : BasePool := (.node pool38 pool39)
+noncomputable abbrev gPool6PoolPart0035 : BasePool := (.node pool38 pool39)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0036 : BasePool := (.node gPool6_poolPart0034
-    gPool6_poolPart0035)
+noncomputable abbrev gPool6PoolPart0036 : BasePool := (.node gPool6PoolPart0034
+    gPool6PoolPart0035)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0037 : BasePool := (.node gPool6_poolPart0033
-    gPool6_poolPart0036)
+noncomputable abbrev gPool6PoolPart0037 : BasePool := (.node gPool6PoolPart0033
+    gPool6PoolPart0036)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0038 : BasePool := (.node pool40 pool41)
+noncomputable abbrev gPool6PoolPart0038 : BasePool := (.node pool40 pool41)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0039 : BasePool := (.node pool42 pool43)
+noncomputable abbrev gPool6PoolPart0039 : BasePool := (.node pool42 pool43)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0040 : BasePool := (.node gPool6_poolPart0038
-    gPool6_poolPart0039)
+noncomputable abbrev gPool6PoolPart0040 : BasePool := (.node gPool6PoolPart0038
+    gPool6PoolPart0039)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0041 : BasePool := (.node pool44 pool45)
+noncomputable abbrev gPool6PoolPart0041 : BasePool := (.node pool44 pool45)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0042 : BasePool := (.node pool46 pool47)
+noncomputable abbrev gPool6PoolPart0042 : BasePool := (.node pool46 pool47)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0043 : BasePool := (.node gPool6_poolPart0041
-    gPool6_poolPart0042)
+noncomputable abbrev gPool6PoolPart0043 : BasePool := (.node gPool6PoolPart0041
+    gPool6PoolPart0042)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0044 : BasePool := (.node gPool6_poolPart0040
-    gPool6_poolPart0043)
+noncomputable abbrev gPool6PoolPart0044 : BasePool := (.node gPool6PoolPart0040
+    gPool6PoolPart0043)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0045 : BasePool := (.node gPool6_poolPart0037
-    gPool6_poolPart0044)
+noncomputable abbrev gPool6PoolPart0045 : BasePool := (.node gPool6PoolPart0037
+    gPool6PoolPart0044)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0046 : BasePool := (.node pool48 pool49)
+noncomputable abbrev gPool6PoolPart0046 : BasePool := (.node pool48 pool49)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0047 : BasePool := (.node pool50 pool51)
+noncomputable abbrev gPool6PoolPart0047 : BasePool := (.node pool50 pool51)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0048 : BasePool := (.node gPool6_poolPart0046
-    gPool6_poolPart0047)
+noncomputable abbrev gPool6PoolPart0048 : BasePool := (.node gPool6PoolPart0046
+    gPool6PoolPart0047)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0049 : BasePool := (.node pool52 pool53)
+noncomputable abbrev gPool6PoolPart0049 : BasePool := (.node pool52 pool53)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0050 : BasePool := (.node pool54 pool55)
+noncomputable abbrev gPool6PoolPart0050 : BasePool := (.node pool54 pool55)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0051 : BasePool := (.node gPool6_poolPart0049
-    gPool6_poolPart0050)
+noncomputable abbrev gPool6PoolPart0051 : BasePool := (.node gPool6PoolPart0049
+    gPool6PoolPart0050)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0052 : BasePool := (.node gPool6_poolPart0048
-    gPool6_poolPart0051)
+noncomputable abbrev gPool6PoolPart0052 : BasePool := (.node gPool6PoolPart0048
+    gPool6PoolPart0051)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0053 : BasePool := (.node pool56 pool57)
+noncomputable abbrev gPool6PoolPart0053 : BasePool := (.node pool56 pool57)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0054 : BasePool := (.node pool58 pool59)
+noncomputable abbrev gPool6PoolPart0054 : BasePool := (.node pool58 pool59)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0055 : BasePool := (.node gPool6_poolPart0053
-    gPool6_poolPart0054)
+noncomputable abbrev gPool6PoolPart0055 : BasePool := (.node gPool6PoolPart0053
+    gPool6PoolPart0054)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0056 : BasePool := (.node pool60 pool61)
+noncomputable abbrev gPool6PoolPart0056 : BasePool := (.node pool60 pool61)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0057 : BasePool := (.node pool62 pool63)
+noncomputable abbrev gPool6PoolPart0057 : BasePool := (.node pool62 pool63)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0058 : BasePool := (.node gPool6_poolPart0056
-    gPool6_poolPart0057)
+noncomputable abbrev gPool6PoolPart0058 : BasePool := (.node gPool6PoolPart0056
+    gPool6PoolPart0057)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0059 : BasePool := (.node gPool6_poolPart0055
-    gPool6_poolPart0058)
+noncomputable abbrev gPool6PoolPart0059 : BasePool := (.node gPool6PoolPart0055
+    gPool6PoolPart0058)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0060 : BasePool := (.node gPool6_poolPart0052
-    gPool6_poolPart0059)
+noncomputable abbrev gPool6PoolPart0060 : BasePool := (.node gPool6PoolPart0052
+    gPool6PoolPart0059)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0061 : BasePool := (.node gPool6_poolPart0045
-    gPool6_poolPart0060)
+noncomputable abbrev gPool6PoolPart0061 : BasePool := (.node gPool6PoolPart0045
+    gPool6PoolPart0060)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0062 : BasePool := (.node gPool6_poolPart0030
-    gPool6_poolPart0061)
+noncomputable abbrev gPool6PoolPart0062 : BasePool := (.node gPool6PoolPart0030
+    gPool6PoolPart0061)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0063 : BasePool := (.node pool64 pool65)
+noncomputable abbrev gPool6PoolPart0063 : BasePool := (.node pool64 pool65)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0064 : BasePool := (.node pool66 pool67)
+noncomputable abbrev gPool6PoolPart0064 : BasePool := (.node pool66 pool67)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0065 : BasePool := (.node gPool6_poolPart0063
-    gPool6_poolPart0064)
+noncomputable abbrev gPool6PoolPart0065 : BasePool := (.node gPool6PoolPart0063
+    gPool6PoolPart0064)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0066 : BasePool := (.node pool68 pool69)
+noncomputable abbrev gPool6PoolPart0066 : BasePool := (.node pool68 pool69)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0067 : BasePool := (.node pool70 pool71)
+noncomputable abbrev gPool6PoolPart0067 : BasePool := (.node pool70 pool71)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0068 : BasePool := (.node gPool6_poolPart0066
-    gPool6_poolPart0067)
+noncomputable abbrev gPool6PoolPart0068 : BasePool := (.node gPool6PoolPart0066
+    gPool6PoolPart0067)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0069 : BasePool := (.node gPool6_poolPart0065
-    gPool6_poolPart0068)
+noncomputable abbrev gPool6PoolPart0069 : BasePool := (.node gPool6PoolPart0065
+    gPool6PoolPart0068)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0070 : BasePool := (.node pool72 pool73)
+noncomputable abbrev gPool6PoolPart0070 : BasePool := (.node pool72 pool73)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0071 : BasePool := (.node pool74 pool75)
+noncomputable abbrev gPool6PoolPart0071 : BasePool := (.node pool74 pool75)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0072 : BasePool := (.node gPool6_poolPart0070
-    gPool6_poolPart0071)
+noncomputable abbrev gPool6PoolPart0072 : BasePool := (.node gPool6PoolPart0070
+    gPool6PoolPart0071)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0073 : BasePool := (.node pool76 pool77)
+noncomputable abbrev gPool6PoolPart0073 : BasePool := (.node pool76 pool77)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0074 : BasePool := (.node pool78 pool79)
+noncomputable abbrev gPool6PoolPart0074 : BasePool := (.node pool78 pool79)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0075 : BasePool := (.node gPool6_poolPart0073
-    gPool6_poolPart0074)
+noncomputable abbrev gPool6PoolPart0075 : BasePool := (.node gPool6PoolPart0073
+    gPool6PoolPart0074)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0076 : BasePool := (.node gPool6_poolPart0072
-    gPool6_poolPart0075)
+noncomputable abbrev gPool6PoolPart0076 : BasePool := (.node gPool6PoolPart0072
+    gPool6PoolPart0075)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0077 : BasePool := (.node gPool6_poolPart0069
-    gPool6_poolPart0076)
+noncomputable abbrev gPool6PoolPart0077 : BasePool := (.node gPool6PoolPart0069
+    gPool6PoolPart0076)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0078 : BasePool := (.node pool80 pool81)
+noncomputable abbrev gPool6PoolPart0078 : BasePool := (.node pool80 pool81)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0079 : BasePool := (.node pool82 pool83)
+noncomputable abbrev gPool6PoolPart0079 : BasePool := (.node pool82 pool83)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0080 : BasePool := (.node gPool6_poolPart0078
-    gPool6_poolPart0079)
+noncomputable abbrev gPool6PoolPart0080 : BasePool := (.node gPool6PoolPart0078
+    gPool6PoolPart0079)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0081 : BasePool := (.node pool84 pool85)
+noncomputable abbrev gPool6PoolPart0081 : BasePool := (.node pool84 pool85)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0082 : BasePool := (.node pool86 pool87)
+noncomputable abbrev gPool6PoolPart0082 : BasePool := (.node pool86 pool87)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0083 : BasePool := (.node gPool6_poolPart0081
-    gPool6_poolPart0082)
+noncomputable abbrev gPool6PoolPart0083 : BasePool := (.node gPool6PoolPart0081
+    gPool6PoolPart0082)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0084 : BasePool := (.node gPool6_poolPart0080
-    gPool6_poolPart0083)
+noncomputable abbrev gPool6PoolPart0084 : BasePool := (.node gPool6PoolPart0080
+    gPool6PoolPart0083)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0085 : BasePool := (.node pool88 pool89)
+noncomputable abbrev gPool6PoolPart0085 : BasePool := (.node pool88 pool89)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0086 : BasePool := (.node pool90 pool91)
+noncomputable abbrev gPool6PoolPart0086 : BasePool := (.node pool90 pool91)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0087 : BasePool := (.node gPool6_poolPart0085
-    gPool6_poolPart0086)
+noncomputable abbrev gPool6PoolPart0087 : BasePool := (.node gPool6PoolPart0085
+    gPool6PoolPart0086)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0088 : BasePool := (.node pool92 pool93)
+noncomputable abbrev gPool6PoolPart0088 : BasePool := (.node pool92 pool93)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0089 : BasePool := (.node pool94 pool95)
+noncomputable abbrev gPool6PoolPart0089 : BasePool := (.node pool94 pool95)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0090 : BasePool := (.node gPool6_poolPart0088
-    gPool6_poolPart0089)
+noncomputable abbrev gPool6PoolPart0090 : BasePool := (.node gPool6PoolPart0088
+    gPool6PoolPart0089)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0091 : BasePool := (.node gPool6_poolPart0087
-    gPool6_poolPart0090)
+noncomputable abbrev gPool6PoolPart0091 : BasePool := (.node gPool6PoolPart0087
+    gPool6PoolPart0090)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0092 : BasePool := (.node gPool6_poolPart0084
-    gPool6_poolPart0091)
+noncomputable abbrev gPool6PoolPart0092 : BasePool := (.node gPool6PoolPart0084
+    gPool6PoolPart0091)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0093 : BasePool := (.node gPool6_poolPart0077
-    gPool6_poolPart0092)
+noncomputable abbrev gPool6PoolPart0093 : BasePool := (.node gPool6PoolPart0077
+    gPool6PoolPart0092)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0094 : BasePool := (.node pool96 pool97)
+noncomputable abbrev gPool6PoolPart0094 : BasePool := (.node pool96 pool97)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0095 : BasePool := (.node pool98 pool99)
+noncomputable abbrev gPool6PoolPart0095 : BasePool := (.node pool98 pool99)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0096 : BasePool := (.node gPool6_poolPart0094
-    gPool6_poolPart0095)
+noncomputable abbrev gPool6PoolPart0096 : BasePool := (.node gPool6PoolPart0094
+    gPool6PoolPart0095)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0097 : BasePool := (.node pool100 pool101)
+noncomputable abbrev gPool6PoolPart0097 : BasePool := (.node pool100 pool101)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0098 : BasePool := (.node pool102 pool103)
+noncomputable abbrev gPool6PoolPart0098 : BasePool := (.node pool102 pool103)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0099 : BasePool := (.node gPool6_poolPart0097
-    gPool6_poolPart0098)
+noncomputable abbrev gPool6PoolPart0099 : BasePool := (.node gPool6PoolPart0097
+    gPool6PoolPart0098)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0100 : BasePool := (.node gPool6_poolPart0096
-    gPool6_poolPart0099)
+noncomputable abbrev gPool6PoolPart0100 : BasePool := (.node gPool6PoolPart0096
+    gPool6PoolPart0099)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0101 : BasePool := (.node pool104 pool105)
+noncomputable abbrev gPool6PoolPart0101 : BasePool := (.node pool104 pool105)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0102 : BasePool := (.node pool106 pool107)
+noncomputable abbrev gPool6PoolPart0102 : BasePool := (.node pool106 pool107)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0103 : BasePool := (.node gPool6_poolPart0101
-    gPool6_poolPart0102)
+noncomputable abbrev gPool6PoolPart0103 : BasePool := (.node gPool6PoolPart0101
+    gPool6PoolPart0102)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0104 : BasePool := (.node pool108 pool109)
+noncomputable abbrev gPool6PoolPart0104 : BasePool := (.node pool108 pool109)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0105 : BasePool := (.node pool110 pool111)
+noncomputable abbrev gPool6PoolPart0105 : BasePool := (.node pool110 pool111)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0106 : BasePool := (.node gPool6_poolPart0104
-    gPool6_poolPart0105)
+noncomputable abbrev gPool6PoolPart0106 : BasePool := (.node gPool6PoolPart0104
+    gPool6PoolPart0105)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0107 : BasePool := (.node gPool6_poolPart0103
-    gPool6_poolPart0106)
+noncomputable abbrev gPool6PoolPart0107 : BasePool := (.node gPool6PoolPart0103
+    gPool6PoolPart0106)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0108 : BasePool := (.node gPool6_poolPart0100
-    gPool6_poolPart0107)
+noncomputable abbrev gPool6PoolPart0108 : BasePool := (.node gPool6PoolPart0100
+    gPool6PoolPart0107)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0109 : BasePool := (.node pool112 pool113)
+noncomputable abbrev gPool6PoolPart0109 : BasePool := (.node pool112 pool113)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0110 : BasePool := (.node pool114 pool115)
+noncomputable abbrev gPool6PoolPart0110 : BasePool := (.node pool114 pool115)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0111 : BasePool := (.node gPool6_poolPart0109
-    gPool6_poolPart0110)
+noncomputable abbrev gPool6PoolPart0111 : BasePool := (.node gPool6PoolPart0109
+    gPool6PoolPart0110)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0112 : BasePool := (.node pool116 pool117)
+noncomputable abbrev gPool6PoolPart0112 : BasePool := (.node pool116 pool117)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0113 : BasePool := (.node pool118 pool119)
+noncomputable abbrev gPool6PoolPart0113 : BasePool := (.node pool118 pool119)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0114 : BasePool := (.node gPool6_poolPart0112
-    gPool6_poolPart0113)
+noncomputable abbrev gPool6PoolPart0114 : BasePool := (.node gPool6PoolPart0112
+    gPool6PoolPart0113)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0115 : BasePool := (.node gPool6_poolPart0111
-    gPool6_poolPart0114)
+noncomputable abbrev gPool6PoolPart0115 : BasePool := (.node gPool6PoolPart0111
+    gPool6PoolPart0114)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0116 : BasePool := (.node pool120 pool121)
+noncomputable abbrev gPool6PoolPart0116 : BasePool := (.node pool120 pool121)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0117 : BasePool := (.node pool122 pool123)
+noncomputable abbrev gPool6PoolPart0117 : BasePool := (.node pool122 pool123)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0118 : BasePool := (.node gPool6_poolPart0116
-    gPool6_poolPart0117)
+noncomputable abbrev gPool6PoolPart0118 : BasePool := (.node gPool6PoolPart0116
+    gPool6PoolPart0117)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0119 : BasePool := (.node pool124 pool125)
+noncomputable abbrev gPool6PoolPart0119 : BasePool := (.node pool124 pool125)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0120 : BasePool := (.node pool126 pool127)
+noncomputable abbrev gPool6PoolPart0120 : BasePool := (.node pool126 pool127)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0121 : BasePool := (.node gPool6_poolPart0119
-    gPool6_poolPart0120)
+noncomputable abbrev gPool6PoolPart0121 : BasePool := (.node gPool6PoolPart0119
+    gPool6PoolPart0120)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0122 : BasePool := (.node gPool6_poolPart0118
-    gPool6_poolPart0121)
+noncomputable abbrev gPool6PoolPart0122 : BasePool := (.node gPool6PoolPart0118
+    gPool6PoolPart0121)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0123 : BasePool := (.node gPool6_poolPart0115
-    gPool6_poolPart0122)
+noncomputable abbrev gPool6PoolPart0123 : BasePool := (.node gPool6PoolPart0115
+    gPool6PoolPart0122)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0124 : BasePool := (.node gPool6_poolPart0108
-    gPool6_poolPart0123)
+noncomputable abbrev gPool6PoolPart0124 : BasePool := (.node gPool6PoolPart0108
+    gPool6PoolPart0123)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0125 : BasePool := (.node gPool6_poolPart0093
-    gPool6_poolPart0124)
+noncomputable abbrev gPool6PoolPart0125 : BasePool := (.node gPool6PoolPart0093
+    gPool6PoolPart0124)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool6_poolPart0126 : BasePool := (.node gPool6_poolPart0062
-    gPool6_poolPart0125)
+noncomputable abbrev gPool6PoolPart0126 : BasePool := (.node gPool6PoolPart0062
+    gPool6PoolPart0125)
 
-noncomputable def pool : BasePool := gPool6_poolPart0126
+/-- Generated certificate declaration `pool`. -/
+noncomputable def pool : BasePool := gPool6PoolPart0126
 
 theorem pool_ok : poolValid 19 29 dirs19 dirs29 pool = true := by
   simp only [pool, poolValid, pool0_ok, pool1_ok, pool2_ok, pool3_ok, pool4_ok, pool5_ok,

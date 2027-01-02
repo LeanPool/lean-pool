@@ -297,6 +297,7 @@ def layer0Part002 : Layer := [
     "22z26/2z19/1z29/4z105/"]))
 ]
 
+/-- Generated certificate declaration `layer0`. -/
 def layer0 : Layer := layer0Part000 ++ layer0Part001 ++ layer0Part002
 /-- Pruning layer `layer1` for the prune19layers case. -/
 def layer1 : Layer := [((0,1,3),(sunMask% [

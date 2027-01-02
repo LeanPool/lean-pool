@@ -279,6 +279,31 @@ private def camel (source : String) : String :=
   | first :: rest => first ++ String.join (rest.map fun piece =>
     if (piece.toList.headD ' ').isDigit then "x" ++ piece else piece.capitalize)
 
+private def normalizeResidualName (source : String) : String :=
+  if source.startsWith "geoUnion" || source.startsWith "geoFlag" then
+    camel source
+  else if source.startsWith "gPool" && source.contains "_pool" then
+    camel source
+  else if source.startsWith "layer" && source.contains "_" && source.contains "Part" then
+    camel source
+  else source
+
+private def normalizeGeneratedText (source : String) : String :=
+  Id.run do
+    let mut parts := #[]
+    let mut current := ""
+    for character in source do
+      if wordCharacter character then
+        current := current.push character
+      else
+        if !current.isEmpty then
+          parts := parts.push (normalizeResidualName current)
+          current := ""
+        parts := parts.push character.toString
+    if !current.isEmpty then
+      parts := parts.push (normalizeResidualName current)
+    String.join parts.toList
+
 private def generatedSuffix (source : String) : Bool :=
   match source.toList with
   | character :: _ => character.isDigit
@@ -712,7 +737,8 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
   let mut count := 0
   let mut drift := #[]
   for item in converted do
-    let (contents, renderedMasks) ← render item masks
+    let (rawContents, renderedMasks) ← render item masks
+    let contents := normalizeGeneratedText rawContents
     let some name := item.file.fileName | throw (IO.userError "Missing output file name")
     IO.FS.writeFile (output / name) contents
     if contents != (← IO.FS.readFile item.file) then
