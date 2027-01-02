@@ -515,15 +515,84 @@ private def treeFingerprint (source : String) (helpers masks : Std.HashMap Strin
     IO (Array String) := do
   IO.ofExcept (treeFingerprintResult source helpers masks)
 
+private def treeExpression (source : String) : Bool :=
+  match treeLexemes source |>.toList with
+  | "(" :: "." :: constructor :: _ =>
+      constructor == "leaf" || constructor == "node" || constructor == "split"
+  | _ => false
+
+private def hexDigit (character : Char) : Option Nat :=
+  if character.isDigit then some (character.toNat - '0'.toNat)
+  else if character ≥ 'a' && character ≤ 'f' then some (10 + character.toNat - 'a'.toNat)
+  else if character ≥ 'A' && character ≤ 'F' then some (10 + character.toNat - 'A'.toNat)
+  else none
+
+private def parseNatural (token : String) : Option Nat :=
+  if token.startsWith "0x" then
+    token.drop 2 |>.toString.toList |>.mapM hexDigit |>.map (List.foldl (fun value digit => 16 * value + digit) 0)
+  else token.toNat?
+
+private def helperValue (layout : String) : Option Nat := Id.run do
+  let numbers := originalNumbers layout
+  if numbers.size < 3 || (numbers.size - 1) % 2 != 0 then return none
+  let some initial := parseNatural numbers[0]! | return none
+  let mut value := initial
+  let mut index := 1
+  while index < numbers.size do
+    let some shift := parseNatural numbers[index]! | return none
+    let some chunk := parseNatural numbers[index + 1]! | return none
+    value := (value <<< shift) ||| chunk
+    index := index + 2
+  return some value
+
+private def validateHelperValues (name : String)
+    (helpers masks : Std.HashMap String String) : IO Unit := do
+  for (helper, expectedText) in masks.toArray do
+    let some layout := helpers[helper]? | continue
+    let some expected := parseNatural expectedText | continue
+    let some actual := helperValue layout | continue
+    require (actual == expected) s!"Changed generated helper body in {name}: {helper}"
+
+private def validateHelperReferences (name : String) (fuel : Nat) (source : String)
+    (helpers : Std.HashMap String String) : IO Unit := do
+  match fuel with
+  | 0 => throw (IO.userError s!"Generated helper expansion exceeded its bound in {name}")
+  | fuel + 1 =>
+    for token in treeLexemes source do
+      let canonical := camel token
+      if generatedHelper canonical then
+        if let some helper := helpers[canonical]? then
+          validateHelperReferences name fuel helper helpers
+        else
+          throw (IO.userError s!"Unknown generated helper in {name}: {canonical}")
+
+private def expandTreeTokens (fuel : Nat) (source : String)
+    (helpers : Std.HashMap String String) : IO (Array String) := do
+  match fuel with
+  | 0 => throw (IO.userError "Generated tree expansion exceeded its bound")
+  | fuel + 1 =>
+    let mut result := #[]
+    for token in treeLexemes source do
+      let canonical := camel token
+      if let some helper := helpers[canonical]? then
+        result := result ++ (← expandTreeTokens fuel helper helpers)
+      else
+        result := result.push canonical
+    return result
+
+private def compareExpandedTree (name source layout : String)
+    (helpers : Std.HashMap String String) : IO Unit := do
+  require (treeExpression source) s!"Expected a generated tree in {name}"
+  let expected ← expandTreeTokens 100000 source {}
+  let actual ← expandTreeTokens 100000 layout helpers
+  require (actual == expected) s!"Generated tree order differs in {name}"
+
 private def compareGeneratedTree (name source layout : String)
     (helpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
-  let sourceTokens := treeLexemes source
-  let isTree := match sourceTokens.toList with
-    | "(" :: "." :: constructor :: _ =>
-        constructor == "leaf" || constructor == "node" || constructor == "split"
-    | _ => false
-  if !isTree then
+  validateHelperReferences name 100000 layout helpers
+  if !treeExpression source then
     return
+  validateHelperValues name helpers masks
   match treeFingerprintResult source {} {}, treeFingerprintResult layout helpers masks with
   | .ok expected, .ok actual =>
       if actual != expected then
@@ -908,9 +977,13 @@ private def tripleFile (file output : System.FilePath)
         continue
       let (header, layout) ← bindingParts definition
       if generatedHelper layout then
+        if let some raw := data[name]? then
+          if treeExpression raw then
+            compareExpandedTree name raw layout helperLayouts
         rendered := rendered.push definition
         continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
+      compareExpandedTree name raw layout helperLayouts
       compareGeneratedTree name raw layout helperLayouts {} true
       rendered := rendered.push (header ++
         (← restoreTree 'o' name (treeTokens 'o' raw) layout))
