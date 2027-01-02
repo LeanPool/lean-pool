@@ -3,10 +3,11 @@ title: Hyperbolic trigonometry, right-angled hexagons and pairs of pants
 summary: The project proves the trigonometry of the hyperbolic plane that builds surfaces. For
   triangles, the two cosine rules, the sine rule and the four criteria of congruence. For
   right-angled hexagons, that there is one with three alternate sides of any given lengths, that it
-  is unique up to isometry, and the rule which gives the other sides. The reflections in these
-  three sides then give the hyperbolic pairs of pants, as free groups on two generators which act
-  freely and properly on the half-plane. Any three lengths are those of the boundary curves of a
-  pair of pants, and the three lengths determine it up to isometry.
+  is unique up to isometry, and the rule which gives the other sides. Reflections in alternate
+  sides yield a free and proper action of a free group on two generators on the half-plane.
+  Every positive triple occurs as the least displacements of the three marked elements, and
+  these ordered displacements classify the hexagon-derived actions up to conjugation by an
+  isometry. The quotient topology and its boundary geodesics are outside the formal scope.
 branch: geometry
 entry_module: LeanPool.HyperbolicTrigonometry
 authors:
@@ -39,7 +40,8 @@ main_results:
   informal: The second cosine rule, cos(gamma) + cos(alpha) cos(beta) = sin(alpha) sin(beta) cosh
     c.
 - declaration: LeanPool.HyperbolicTrigonometry.congruent_of_interiorAngle_eq
-  informal: Two hyperbolic triangles with the same positive angles are congruent.
+  informal: Two hyperbolic triangles with pairwise distinct vertices and the same positive
+    angles are congruent.
 - declaration: LeanPool.HyperbolicTrigonometry.exists_dist_eq_iff
   informal: Three positive numbers are the sides of a triangle of the hyperbolic plane if and only
     if each of them is at most the sum of the other two.
@@ -50,15 +52,16 @@ main_results:
   informal: There is a right-angled hexagon with three alternate sides of any given positive
     lengths.
 - declaration: LeanPool.HyperbolicTrigonometry.Hexagon.existsUnique_isometry
-  informal: Two right-angled hexagons with the same three alternate sides correspond to
-    each other by a unique isometry.
+  informal: For two right-angled hexagons with the same three labelled alternate side lengths,
+    a unique isometry sends each vertex to the vertex with the same label.
 - declaration: LeanPool.HyperbolicTrigonometry.exists_pants
-  informal: For all positive a, b, c there is a free group on x and y which acts freely and
-    properly on the hyperbolic plane, such that x, y and y x^-1 are translations of lengths a, b and
-    c.
+  informal: For every positive a, b, c, a right-angled hexagon gives a faithful, free, and
+    proper action of the free group on x and y on the half-plane. The least displacements
+    of x, y, and y x^-1 are a, b, and c, respectively, and each minimum is attained.
 - declaration: LeanPool.HyperbolicTrigonometry.Hexagon.pants_conj_iff
-  informal: Two hyperbolic pairs of pants are conjugate under an isometry, with their
-    generators, if and only if their boundary curves have the same lengths.
+  informal: Two marked free-group actions obtained from right-angled hexagons are conjugate
+    under an isometry if and only if their three corresponding alternate side lengths
+    agree, equivalently their three ordered least displacements agree.
 tags:
 - hyperbolic-geometry
 - hyperbolic-trigonometry

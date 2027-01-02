@@ -5,10 +5,11 @@ project:
   description: The project proves the trigonometry of the hyperbolic plane that builds surfaces. For
     triangles, the two cosine rules, the sine rule and the four criteria of congruence. For
     right-angled hexagons, that there is one with three alternate sides of any given lengths, that it
-    is unique up to isometry, and the rule which gives the other sides. The reflections in these
-    three sides then give the hyperbolic pairs of pants, as free groups on two generators which act
-    freely and properly on the half-plane. Any three lengths are those of the boundary curves of a
-    pair of pants, and the three lengths determine it up to isometry.
+    is unique up to isometry, and the rule which gives the other sides. Reflections in alternate
+    sides yield a free and proper action of a free group on two generators on the half-plane.
+    Every positive triple occurs as the least displacements of the three marked elements, and
+    these ordered displacements classify the hexagon-derived actions up to conjugation by an
+    isometry. The quotient topology and its boundary geodesics are outside the formal scope.
   authors:
   - Wen Yang
   - Michel Hua
@@ -38,6 +39,21 @@ related_formalizations:
     of the sine rule, the second cosine rule and the congruence from the first rule, with the
     agreement of the author. The angles are there those of its own rays; here they are the interior
     angles of Tau Ceti.
+- name: Wen Yang, prescribed right-angled hexagons
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Polygon/Hexagon/PrescribedRightHexagon.lean
+  relationship: other
+  note: Related existence theorem for arbitrary positive alternate lengths in the upstream
+    polygon model. The construction here uses normals in the Mathlib half-plane metric.
+- name: Wen Yang, annular pants existence
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Reflection/AnnularOriginalPantsExistence.lean
+  relationship: other
+  note: Related existence result that includes a quotient, closed geodesic lengths, and a compact
+    pants core. The result here concerns the marked action and its least displacements.
+- name: Wen Yang, intrinsic cuff length uniqueness
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/OriginalPantsLengthUniqueness.lean
+  relationship: other
+  note: Related uniqueness result for intrinsic lengths in supplied surface models. Here
+    uniqueness concerns conjugacy of marked actions constructed from hexagons.
 - name: Tau Ceti, hyperbolic triangles with prescribed angles
   id: https://github.com/TauCetiProject/TauCeti/blob/v4.37.0/TauCeti/Analysis/Complex/UpperHalfPlane/Polygon/Convex/Triangle/Basic.lean
   relationship: builds-on

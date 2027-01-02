@@ -13,18 +13,17 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Hyperbolic pairs of pants
 
-The reflections in three alternate sides of a right-angled hexagon generate a group, whose elements
-of even length form a free group on two generators. The quotient of the half-plane by this free
-group is a pair of pants: two copies of the domain bounded by the three geodesics, glued along them.
-Cut along the three other sides of the hexagon and their images, it is the double of the hexagon,
-and its three boundary curves are twice as long as these sides.
+The even subgroup of the reflections in three alternate sides of a right-angled hexagon acts
+freely and properly on the half-plane and is free on two generators. This is the marked action
+used in the classical pants construction. The results here concern the action and its least
+displacements. The quotient topology and boundary geodesics are outside the formal scope.
 
 ## Main results
 
-* `Hexagon.translation_length`: the lengths of the three boundary curves;
-* `exists_pants`: any three positive numbers are the lengths of the boundary of a pair of pants;
-* `Hexagon.pants_conj_iff`: two pairs of pants are conjugate under an isometry if and only if their
-  boundary curves have the same lengths.
+* `Hexagon.translation_length`: the least displacements of the three marked elements.
+* `exists_pants`: every positive triple occurs as those least displacements.
+* `Hexagon.pants_conj_iff`: two hexagon-derived marked actions are conjugate by an isometry
+  exactly when their ordered least displacements agree.
 -/
 
 @[expose] public section
@@ -212,8 +211,8 @@ theorem pants_two : H.pants (.of 1 * (.of 0)⁻¹) =
     inv_eq_of_mul_eq_one_left (H.family.r_mul_self _), mul_assoc, ← mul_assoc (H.family.r none),
     Family.r_mul_self, one_mul]
 
-/-- **The lengths of the boundary of the pair of pants**: the three boundary elements are
-translations, whose lengths are twice the three other sides of the hexagon. -/
+/-- The least displacements of the three marked elements are twice the lengths of the
+corresponding alternate sides of the hexagon. -/
 theorem translation_length :
     IsLeast (Set.range fun z => dist z (H.pants (.of 0) z)) (2 * H.side 1) ∧
       IsLeast (Set.range fun z => dist z (H.pants (.of 1) z)) (2 * H.side 3) ∧
@@ -255,8 +254,8 @@ theorem bil_map {H H' : Hexagon} {φ : ℍ ≃ᵢ ℍ} (h : ∀ i, φ (H.P i) = 
   rw [h1, ← h, ← h, φ.dist_eq, φ.dist_eq, ← sinh_mul_bil] at h2
   exact mul_left_cancel₀ (sinh_pos_iff.2 (H.side_pos (i + 1))).ne' h2
 
-/-- **The classification of the hyperbolic pairs of pants**: two of them are conjugate under an
-isometry, with the generators, if and only if the three boundary curves have the same lengths. -/
+/-- Two hexagon-derived marked actions are conjugate by an isometry exactly when the three
+corresponding alternate side lengths agree. -/
 theorem pants_conj_iff (H' : Hexagon) :
     (∃ φ : ℍ ≃ᵢ ℍ, ∀ g, H'.pants g = φ * H.pants g * φ⁻¹) ↔
       H.side 1 = H'.side 1 ∧ H.side 3 = H'.side 3 ∧ H.side 5 = H'.side 5 := by
@@ -291,10 +290,9 @@ theorem pants_conj_iff (H' : Hexagon) :
 
 end Hexagon
 
-/-- **Three lengths and a pair of pants**: for all positive `a`, `b`, `c` there is a pair of pants
-whose boundary curves have the lengths `a`, `b`, `c`. The group is free on two generators, it acts
-freely and properly on the half-plane, and the lengths are those of the translations `x`, `y` and
-`y x⁻¹`. -/
+/-- Every positive triple `a`, `b`, `c` arises as the attained least displacements of `x`, `y`,
+and `y x⁻¹` in a hexagon-derived faithful, free, proper action of the free group on two
+generators on the half-plane. -/
 theorem exists_pants {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     ∃ H : Hexagon, Function.Injective H.pants ∧ (∀ g z, H.pants g z = z → g = 1) ∧
       (∀ K L : Set ℍ, Bornology.IsBounded K → Bornology.IsBounded L →
