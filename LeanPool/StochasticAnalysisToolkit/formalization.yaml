@@ -187,7 +187,8 @@ project:
     marks gives intensity λ + 1_D λ'. Bounded intensity and a finite reference measure give finite
     count moments of every natural order under a finite outcome measure. With bounded predictable
     jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
-    has polynomial growth.
+    has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
+    Hermite polynomials with its explicit integer coefficients.
   authors:
   - Michel Hua
   - C. Vuong
@@ -681,6 +682,14 @@ sources:
     of the relative entropy for nontrivial subcritical Hawkes laws. It proves positive linear
     lower bounds when the mean baseline exceeds one on a positive-measure mark set or the
     subcritical upper-rate bound is below one.
+- title: 'Normal Approximations with Malliavin Calculus: From Stein''s Method to Universality'
+  id: https://doi.org/10.1017/CBO9781139084659
+  relationship: background
+  authors:
+  - Ivan Nourdin
+  - Giovanni Peccati
+  note: Hermite polynomials and their product formula. Lean proves the formula over the integers
+    by induction from the three-term recurrence.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -806,6 +815,8 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
+  - declaration: Polynomial.hermite_mul_hermite
+  - declaration: Polynomial.exists_hermite_mul_hermite_eq_sum
 automation:
   methods:
   - method: other

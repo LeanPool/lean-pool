@@ -172,7 +172,8 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   marks gives intensity λ + 1_D λ'. Bounded intensity and a finite reference measure give finite
   count moments of every natural order under a finite outcome measure. With bounded predictable
   jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
-  has polynomial growth.
+  has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
+  Hermite polynomials with its explicit integer coefficients.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -1294,6 +1295,19 @@ main_results:
     doi:10.1007/978-3-662-00031-1, for Markov processes. The Lean statement extends
     integral_apply_path_of_ae_finite from a bounded derivative to polynomial growth, for a bounded
     intensity.'
+- declaration: Polynomial.hermite_mul_hermite
+  informal: 'For all natural numbers m and n, the probabilists'' Hermite polynomials with integer
+    coefficients satisfy He_m He_n = ∑_{r=0}^{n} r! C(m, r) C(n, r) He_{m+n-2r}. The terms with
+    r > m vanish, because C(m, r) = 0.'
+  source_ref: 'I. Nourdin and G. Peccati, Normal Approximations with Malliavin Calculus, Cambridge
+    University Press 2012, doi:10.1017/CBO9781139084659, for Hermite polynomials and their product
+    formula. The Lean proof is an induction on m from the three-term recurrence.'
+- declaration: Polynomial.exists_hermite_mul_hermite_eq_sum
+  informal: 'For all natural numbers m and n, there are integers c_k with He_m He_n = ∑ c_k He_k,
+    where the sum runs over the k ≤ m + n of the same parity as m + n.'
+  source_ref: 'The coarse form of the product formula in I. Nourdin and G. Peccati, Normal
+    Approximations with Malliavin Calculus, Cambridge University Press 2012,
+    doi:10.1017/CBO9781139084659.'
 tags:
 - malliavin-calculus
 - steins-method
