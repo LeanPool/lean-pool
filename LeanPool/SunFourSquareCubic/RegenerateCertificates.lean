@@ -494,11 +494,16 @@ private partial def treeFingerprintAt (tokens : Array String) (index : Nat)
     Except String (Array String × Nat) := do
   let some first := tokens[index]? | throw s!"Missing tree expression at {index}/{tokens.size}"
   if first != "(" then
-    let some helper := helpers[first]? | throw s!"Unknown generated tree helper {first}"
-    let helperTokens := treeLexemes helper
-    let (result, after) ← treeFingerprintAt helperTokens 0 helpers masks
-    if after != helperTokens.size then throw "Unparsed generated tree helper"
-    return (result, index + 1)
+    match helpers[first]? with
+    | some helper =>
+        let helperTokens := treeLexemes helper
+        let (result, after) ← treeFingerprintAt helperTokens 0 helpers masks
+        if after != helperTokens.size then throw "Unparsed generated tree helper"
+        return (result, index + 1)
+    | none =>
+        if generatedHelper first then
+          throw s!"Unknown generated tree helper {first}"
+        return (#["leaf", first], index + 1)
   let mut current := index + 1
   if tokens[current]? == some "." then current := current + 1
   let some constructor := tokens[current]? | throw "Missing tree constructor"
@@ -615,8 +620,8 @@ private def compareExpandedTree (name source layout : String)
   require (actual == expected) s!"Generated tree order differs in {name}"
 
 private def compareGeneratedTree (name source layout : String)
-    (helpers knownHelpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
-  validateHelperReferences name 100000 layout knownHelpers
+    (helpers _knownHelpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
+  validateHelperReferences name 100000 layout helpers
   if !treeExpression source then
     return
   match treeFingerprintResult source {} {}, treeFingerprintResult layout helpers masks with
@@ -711,7 +716,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
               | throw (IO.userError s!"Missing generated source for {portName}")
             let parts := helperParts[helperPrefix]?.getD #[]
             masks := (← observeGenerated s!"{moduleName}.{name}" source parts hexHelpers masks)
-            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts knownHelpers masks
+            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts knownHelpers masks true
             seen := seen.insert name ()
           updated := updated.push block
           continue
