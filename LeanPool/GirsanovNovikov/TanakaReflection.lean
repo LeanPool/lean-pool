@@ -30,17 +30,19 @@ solution (Revuz–Yor, Chapter IX); the equation itself is not treated here.
 * **The map `g`.** The Itô integral is an `L²` class at each time, not a functional of the path.
   `tanakaMap φ : (ℝ≥0 → ℝ) → (ℝ≥0 → ℝ)` is one: `g(w)_t` is the limit along the subsequence `φ t`
   of the left-point Riemann sums `∑_j sgn(w τ_j) (w τ_{j+1} - w τ_j)` on the dyadic grid of
-  `[0, t]`, and `0` where the limit does not exist. `exists_tendsto_signRiemannSum` gives
-  subsequences along which the sums converge almost surely to `∫_0^t sgn(W) dW`, at every `t`;
-  they are chosen for the given `W` and `P`. For such `φ` the process `g(W)` is an adapted version
-  of `∫_0^· sgn(W) dW`.
+  `[0, t]`, using `limUnder` with an unspecified value if the limit does not exist.
+  `exists_tendsto_signRiemannSum` gives subsequences along which the sums converge almost
+  surely to `∫_0^t sgn(W) dW` for each `t`. They are chosen for the given `W` and `P`.
+  For such `φ` the process `g(W)` is adapted and agrees with the integral almost surely
+  at each time.
 * Path spaces carry the product σ-algebra; "no left inverse" is for measurable maps on it.
 
 ## Main results
 
 * `tanakaMap_ae_eq`: `g(W)_t = ∫_0^t sgn(W) dW` almost surely, for every `t`;
   `adapted_tanakaMap` and `tanakaMap_congr`: `g` is adapted, and causal path by path.
-* `wienerDriftEnergy_sign_ae_eq`: `∫_0^t sgn(W_s)² ds = t` almost surely (zero energy).
+* `wienerDriftEnergy_sign_ae_eq`: `∫_0^t sgn(W_s)² ds = t` almost surely, because the zero
+  set of `W` has zero occupation time.
 * `setIntegral_exp_tanakaMap_sub`: `E[1_A exp(θ (M_t - M_s))] = exp(θ² (t - s) / 2) P(A)` for
   `M = g(W)` and `A ∈ ℱ_s`; `hasLaw_tanakaMap_sub`, `indep_tanakaMap_sub` and
   `isFilteredPreBrownianReal_tanakaMap`: **`M` is a pre-Brownian motion for `ℱ`**;
@@ -86,8 +88,8 @@ solution (Revuz–Yor, Chapter IX); the equation itself is not treated here.
 ## References
 
 * D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, 3rd ed., Springer, 1999,
-  doi:10.1007/978-3-662-06400-9, Chapter IX, §1 (Tanaka's equation) and Chapter VI, §1
-  (Tanaka's formula).
+  doi:10.1007/978-3-662-06400-9, Chapter IX, §1, Exercise A.19 (Tanaka's equation), and
+  Chapter VI, §1, Theorem (1.2) (Tanaka's formula).
 * I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
   Springer, 1991, §3.2 (the `L²` integral as a limit of simple integrals).
 -/
@@ -119,7 +121,8 @@ def signRiemannSum (n : ℕ) (t : ℝ≥0) (w : ℝ≥0 → ℝ) : ℝ :=
     (w (tanakaGrid t n (j + 1)) - w (tanakaGrid t n j))
 
 /-- **The Tanaka map** along the subsequences `φ t`: `g(w)_t` is the limit in `k` of the Riemann
-sums with `2 ^ (φ t k)` cells, and `0` where this limit does not exist. -/
+sums with `2 ^ (φ t k)` cells, using `limUnder` with an unspecified value if the limit
+does not exist. -/
 def tanakaMap (φ : ℝ≥0 → ℕ → ℕ) (w : ℝ≥0 → ℝ) (t : ℝ≥0) : ℝ :=
   limUnder atTop fun k ↦ signRiemannSum (φ t k) t w
 

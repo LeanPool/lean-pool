@@ -2,11 +2,12 @@
 version: v0.4
 project:
   name: Girsanov's theorem under Novikov's condition
-  description: Girsanov's theorem for a Brownian motion and a predictable drift u
+  description: Girsanov's theorem for a Brownian motion and a strongly predictable drift u
     under Novikov's condition E exp(½∫_0^T |u|²) < ∞, in dimension one and in finite
     dimension. The exponential exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) has expectation one
-    and is a martingale on [0, T], and under the measure with this density the increments
-    of W - ∫_0^· u on [0, T] are Gaussian and independent of the past. The drift is
+    and satisfies the martingale integral identity on past events on [0, T]. Under the
+    measure with this density, the increments of W - ∫_0^· u on [0, T] are Gaussian and
+    independent of the past. The drift is
     not assumed bounded or continuous, the stochastic integral is the predictable
     L² integral of Tau Ceti, and the filtration need not satisfy the usual conditions.
     For bounded drifts in dimension one, the relative entropy of the Girsanov measure
@@ -61,8 +62,9 @@ sources:
   relationship: background
   authors:
   - Ali Süleyman Üstünel
-  note: The entropy of the law of a shifted path is at most the kinetic energy of the shift. Lean
-    proves the inequality for bounded drifts and characterizes equality by sufficiency of the
+  note: The entropy of the law of a shifted path is at most half the mean squared drift
+    integrated over the horizon. Lean proves the inequality for bounded drifts and
+    characterizes equality by sufficiency of the
     shifted path. The equivalence with invertibility (Theorem 7) is not formalized.
 - title: On Information and Sufficiency
   id: https://doi.org/10.1214/aoms/1177729694
@@ -77,10 +79,15 @@ sources:
   authors:
   - Daniel Revuz
   - Marc Yor
-  note: Chapter IX, Section 1 treats Tanaka's equation. Lean proves that the map given by the
-    integral of sgn(W) preserves the law and has no measurable left inverse. The equation is not
-    formalized.
+  note: Chapter IX, Section 1, Exercise A.19 treats Tanaka's equation. Lean proves the
+    law-preservation and nonrecoverability statements for the Tanaka map on the product
+    measurable path space.
 related_formalizations:
+- name: MathFinLib scalar Girsanov theorem under Novikov’s condition
+  id: https://github.com/formal-applied-math/mathfinlib/blob/1c02e5d953da1c98c319920a475fce7af62e324a/MathFinLib/Probability/Brownian/Girsanov/NovikovGirsanov.lean#L307
+  relationship: other
+  note: Upstream MathFinLib proves the scalar predictable-drift theorem. This project uses
+    Tau Ceti’s stochastic integral and additionally develops the finite-vector theorem.
 - name: Contribution branch
   id: https://github.com/chris-cleyr/lean-pool/tree/chris-cleyr/girsanov-novikov/LeanPool/GirsanovNovikov
   relationship: other

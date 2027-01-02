@@ -338,9 +338,9 @@ private theorem integrable_wienerDriftEnergy_of_bound [IsFiniteMeasure P]
 
 /-- **Föllmer's identity** on a finite horizon, for a bounded drift. For
 `Q = exp(∫_0^T u dW - ½ ∫_0^T u²) · P`, `KL(Q | P) = ½ E_Q ∫_0^T u²`. Under `Q`, `W` is
-`X + ∫_0^· u` with `X` Brownian on `[0, T]` (`hasLaw_sub_withDensity_wienerDriftDensity`): the
-entropy of the law of a drifted Brownian motion is half the energy of the drift **under that
-law**, along the drifted path. -/
+`X + ∫_0^· u` with `X` Brownian on `[0, T]` (`hasLaw_sub_withDensity_wienerDriftDensity`).
+The relative entropy is computed on the underlying probability space and the energy
+is averaged under `Q`. -/
 theorem klDiv_withDensity_wienerDriftDensity_left (hW : IsFilteredPreBrownianReal ℱ W P)
     (hu : IsStronglyPredictable ℱ u) (hK : ∀ x ω, |u x ω| ≤ K) (T : ℝ≥0) :
     klDiv (P.withDensity fun ω ↦ ENNReal.ofReal (wienerDriftDensity hW T u ω)) P =

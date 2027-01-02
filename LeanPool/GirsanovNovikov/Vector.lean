@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 C. Vuong. All rights reserved.
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: C. Vuong
+Authors: C. Vuong, The Tau Ceti contributors
 -/
 module
 
@@ -43,7 +44,7 @@ condition.
 * `exists_simpleHolding_common_grid`, `exists_simpleHolding_common_bounded_eLpNorm_sub_lt`:
   finitely many simple holdings live on one common grid; bounded approximation on it.
 * `setIntegral_wienerDriftDensityVec_eq`, `integral_wienerDriftDensityVec`: the density of a
-  bounded vector drift is a martingale with expectation one.
+  bounded vector drift has expectation one and satisfies the martingale integral identity.
 * `setIntegral_wienerDriftDensityVec_mul_exp`: the joint conditional moment generating function
   `∫_A Z_T e^{⟨c, ΔX⟩} = e^{|c|² (t - s) / 2} ∫_A Z_T`.
 * `withDensity_wienerDriftDensityVec_inter_preimage`,
@@ -95,8 +96,9 @@ variable {ι Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filt
 /-- `W` is a **coordinate vector pre-Brownian motion relative to the filtration `ℱ`**: its
 coordinates are independent pre-Brownian motions adapted to `ℱ`, and for `s ≤ t` the vector
 increment `(W i t - W i s)ᵢ` is independent of `ℱ s`. This copies the Tau Ceti predicate
-`TauCeti.Probability.IsFilteredPreBrownianVector` (`Vector/Filtered.lean`), with the same fields;
-that predicate is not in Tau Ceti v4.37.0, the pinned revision. -/
+`TauCeti.Probability.IsFilteredPreBrownianVector` in `Vector/Filtered.lean` from commit
+`d3e01b8dddab765838b0ec4d912805a6d919cc28`, with the same fields and an explicit measure
+argument. The predicate is absent from the pinned Tau Ceti v4.37.0. -/
 structure IsFilteredPreBrownianVector' (ℱ : Filtration ℝ≥0 mΩ) (W : ι → ℝ≥0 → Ω → ℝ)
     (P : Measure Ω) : Prop extends IsPreBrownianVector W P where
   /-- Each coordinate is adapted to `ℱ`. -/

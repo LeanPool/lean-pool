@@ -1,9 +1,10 @@
 slug: girsanov-novikov
 title: Girsanov's theorem under Novikov's condition
-summary: 'Girsanov''s theorem for a Brownian motion and a predictable drift u under Novikov''s
+summary: 'Girsanov''s theorem for a Brownian motion and a strongly predictable drift u under Novikov''s
   condition E exp(½∫_0^T |u|²) < ∞, in dimension one and in finite dimension. The exponential
-  exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) has expectation one and is a martingale on [0, T], and under
-  the measure with this density the increments of W - ∫_0^· u on [0, T] are Gaussian and
+  exp(∫_0^T ⟨u, dW⟩ - ½∫_0^T |u|²) has expectation one and satisfies the martingale integral
+  identity on past events. Under the measure with this density, the increments of W - ∫_0^· u
+  on [0, T] are Gaussian and
   independent of the past. The drift is not assumed bounded or continuous, the stochastic integral
   is the predictable L² integral of Tau Ceti, and the filtration need not satisfy the usual
   conditions. For bounded drifts in dimension one, the relative entropy of the Girsanov measure Q
@@ -54,7 +55,7 @@ main_results:
     square integrable paths on (0, T] and E exp(½∫_0^T u²) < ∞. Then E exp(∫_0^T u dW - ½∫_0^T u²)
     = 1.'
   source_ref: 'A. A. Novikov, On an identity for stochastic integrals, Theory Probab. Appl. 17
-    (1972), 717–720, doi:10.1137/1117088. The proof follows I. Karatzas and S. E. Shreve, Brownian
+    (1973), 717–720, doi:10.1137/1117088. The proof follows I. Karatzas and S. E. Shreve, Brownian
     Motion and Stochastic Calculus, 2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section
     3.5, Corollary 3.5.13, with truncated drifts in place of stopping times.'
 - declaration: ProbabilityTheory.setIntegral_wienerDriftDensity_eq_of_novikov
@@ -62,7 +63,7 @@ main_results:
     exp(∫_0^r u dW - ½∫_0^r u²) and exp(∫_0^s u dW - ½∫_0^s u²) have the same integral on A. This
     is the martingale property on [0, T].'
   source_ref: 'A. A. Novikov, On an identity for stochastic integrals, Theory Probab. Appl. 17
-    (1972), 717–720, doi:10.1137/1117088; I. Karatzas and S. E. Shreve, Brownian Motion and
+    (1973), 717–720, doi:10.1137/1117088; I. Karatzas and S. E. Shreve, Brownian Motion and
     Stochastic Calculus, 2nd ed., Springer 1991, doi:10.1007/978-1-4612-0949-2, Section 3.5.'
 - declaration: ProbabilityTheory.hasLaw_sub_withDensity_wienerDriftDensity_of_novikov
   informal: 'Under the same hypotheses on W and u, let Q = exp(∫_0^T u dW - ½∫_0^T u²) · P. For s
@@ -159,14 +160,14 @@ main_results:
     exists_tendsto_signRiemannSum, the process g(W)_t, the limit of these Riemann sums and a
     version of ∫_0^t sgn(W) dW, is a pre-Brownian motion relative to (ℱ_t).'
   source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
-    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1. The Lean proof uses exponential
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1, Exercise A.19. The Lean proof uses exponential
     martingales and not Lévy''s characterization.'
 - declaration: ProbabilityTheory.not_exists_measurable_ae_eq_tanakaMap
   informal: 'Let W be a real pre-Brownian motion with every W_t measurable, φ any choice of
     subsequences and t > 0. No measurable function of the process g(W) is almost surely equal to
     W_t.'
   source_ref: 'D. Revuz and M. Yor, Continuous Martingales and Brownian Motion, 3rd ed., Springer
-    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1, where this fact shows that
+    1999, doi:10.1007/978-3-662-06400-9, Chapter IX, Section 1, Exercise A.19 uses this fact to show that
     Tanaka''s equation has no strong solution. The Lean statement concerns the map g and not the
     equation.'
 tags:

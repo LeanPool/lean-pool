@@ -87,8 +87,12 @@ Tau Ceti treats a constant drift (`BrownianMotion/Girsanov.lean`) and drifts on 
 (`BrownianMotion/GridExponential`), which are used here. In Lean Pool, `LeanPool.MathFin` treats
 constant, deterministic and simple drifts, `LeanPool.GinibrePoincare` bounded continuous adapted
 drifts, and `LeanPool.KPZDirectedLandscape` a positive density that solves the exponential equation
-with a continuous drift. Here the drift is only predictable, and the density is the exponential of
-the stochastic integral.
+with a continuous drift. Here the drift is strongly predictable, and the density is the
+exponential of the stochastic integral. Upstream MathFinLib also proves scalar Girsanov
+under Novikov’s condition. That result is absent from the MathFin snapshot in Lean Pool.
+See `MathFinLib.girsanov_of_novikov` in commit
+`1c02e5d953da1c98c319920a475fce7af62e324a`. This project uses Tau Ceti’s predictable integral
+and develops vector and entropy results alongside the scalar theorem.
 
 ## References
 

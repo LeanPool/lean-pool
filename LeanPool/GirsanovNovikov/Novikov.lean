@@ -71,7 +71,7 @@ time and no Kazamaki criterion.
 
 ## References
 
-* A. A. Novikov, *On an identity for stochastic integrals*, Theory Probab. Appl. **17** (1972),
+* A. A. Novikov, *On an identity for stochastic integrals*, Theory Probab. Appl. **17** (1973),
   717–720, doi:10.1137/1117088.
 * I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
   Springer, 1991, doi:10.1007/978-1-4612-0949-2, §3.5.D (Proposition 3.5.12 and Corollary
