@@ -10,6 +10,7 @@ public import LeanPool.RegularTilings
 public import LeanPool.RegularTilings.Cells
 public import LeanPool.RegularTilings.CellsGeometry
 public import LeanPool.RegularTilings.Geometries
+public import LeanPool.RegularTilings.Hyperboloid
 public import LeanPool.RegularTilings.Isometries
 public import LeanPool.RegularTilings.IsometriesIdeal
 public import LeanPool.RegularTilings.MirrorSystem
@@ -21,3 +22,4 @@ public import LeanPool.RegularTilings.Submission
 public import LeanPool.RegularTilings.Symmetries
 public import LeanPool.RegularTilings.Tiling
 public import LeanPool.RegularTilings.Trichotomy
+public import LeanPool.RegularTilings.Uniqueness

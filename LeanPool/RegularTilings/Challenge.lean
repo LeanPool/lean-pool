@@ -7,6 +7,7 @@ module
 
 public import LeanPool.RegularTilings.Symmetries
 public import LeanPool.RegularTilings.Trichotomy
+public import LeanPool.RegularTilings.Uniqueness
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -129,4 +130,33 @@ public theorem problem_evenHom_injective_and_range.{u} :
     ∀ {p q : ℕ} {hp : p ≠ 1} {hq : q ≠ 1} {W : Type u} [Group W]
       (cs : CoxeterSystem (schlafliMatrix hp hq) W),
       Function.Injective (evenHom cs) ∧ (evenHom cs).range = (sign cs).ker :=
+  sorry
+
+public theorem problem_tiling_unique.{u} :
+    ∀ {p q : ℕ} {hp : p ≠ 1} {hq : q ≠ 1} {W : Type u} [Group W]
+      (cs : CoxeterSystem (schlafliMatrix hp hq) W),
+      (∀ S S' : MirrorSystem (schlafliMatrix hp hq) Sphere.S2, S.IsTame → Sphere.IsGeodesic S →
+        S'.IsTame → Sphere.IsGeodesic S' →
+          ∃ φ : Sphere.S2 ≃ᵢ Sphere.S2, CarriesTiling cs S S' φ.toEquiv) ∧
+      (∀ S S' : MirrorSystem (schlafliMatrix hp hq) ℂ, S.IsTame → Plane.IsGeodesic S →
+        S'.IsTame → Plane.IsGeodesic S' → ∃ r > 0, ∃ φ : ℂ ≃ ℂ,
+          (∀ z w, dist (φ z) (φ w) = r * dist z w) ∧ CarriesTiling cs S S' φ) ∧
+      ∀ S S' : MirrorSystem (schlafliMatrix hp hq) UpperHalfPlane, S.IsTame →
+        HalfPlane.IsGeodesic S → S'.IsTame → HalfPlane.IsGeodesic S' →
+          ∃ φ : UpperHalfPlane ≃ᵢ UpperHalfPlane, CarriesTiling cs S S' φ.toEquiv :=
+  sorry
+
+public theorem problem_isHyperbolic_of_normals :
+    ∀ {p q : ℕ} (hp : p ≠ 1) (hq : q ≠ 1) (m n k : Fin 3 → ℝ),
+      (∀ i j, m i * m j + (n i * k j + k i * n j) / 2 =
+        -Real.cos (Real.pi / schlafliMatrix hp hq i j)) →
+      (∀ z : UpperHalfPlane, ∃ i, HalfPlane.form (m i) (n i) (k i) z ≠ 0) → IsHyperbolic p q :=
+  sorry
+
+public theorem problem_cosh_edge :
+    ∀ {p q : ℕ} {hp : p ≠ 1} {hq : q ≠ 1}
+      {S : MirrorSystem (schlafliMatrix hp hq) UpperHalfPlane}, S.IsTame →
+      HalfPlane.IsGeodesic S → ∀ {x : UpperHalfPlane}, S.f 1 x = 0 → S.f 2 x = 0 →
+      (Real.cosh (dist x (S.r 0 x)) + 1) * Real.sin (Real.pi / q) ^ 2 =
+        2 * Real.cos (Real.pi / p) ^ 2 :=
   sorry
