@@ -1,0 +1,32 @@
+slug: grid-triangle-maximum
+title: The largest triangle cut out by three grid lines
+summary: >-
+  For every integer n ≥ 4, three lines through pairs of points in the n-by-n
+  grid enclose a triangle of area at most (((n - 2)^2 + 1)^2), and this bound is attained.
+branch: discrete geometry
+entry_module: LeanPool.GridTriangle
+authors:
+- Giovanni Resta
+source:
+  title: The largest triangle cut out by three grid lines
+  url: https://github.com/Fierthraix/grid-triangle-maximum/tree/91d2ed877c8d24ba433962b5e3b108d89110dc09
+  github_repo: Fierthraix/grid-triangle-maximum
+  commit: 91d2ed877c8d24ba433962b5e3b108d89110dc09
+  announcement_url: https://github.com/Fierthraix/grid-triangle-maximum/commit/91d2ed877c8d24ba433962b5e3b108d89110dc09
+  announcement_date: '2026-12-26T01:55:34Z'
+  provenance_url: https://github.com/Fierthraix/grid-triangle-maximum/blob/91d2ed877c8d24ba433962b5e3b108d89110dc09/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: Fierthraix directed the research and credits OpenAI Codex with developing the proof and formalization.
+main_declarations:
+- Grid.resta_maximum
+main_results:
+- declaration: Grid.resta_maximum
+  informal: For every integer n ≥ 4, the greatest area of a triangle cut out by three grid lines is (((n - 2)^2 + 1)^2).
+tags:
+- discrete-geometry
+- extremal-geometry
+msc:
+- 52B10
+- 52C05

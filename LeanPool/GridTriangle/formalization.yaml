@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The largest triangle cut out by three grid lines
+  description: A sharp maximum-area theorem for triangles formed by three grid lines through an integer square grid.
+  authors: [Giovanni Resta]
+  license: MIT
+classification:
+  msc2020: ['52B10', '52C05']
+sources:
+- title: The largest triangle cut out by three grid lines
+  authors: [Giovanni Resta]
+  id: https://github.com/Fierthraix/grid-triangle-maximum/blob/91d2ed877c8d24ba433962b5e3b108d89110dc09/GridTriangle.lean
+  type: original-proof
+  relationship: formalizes
+- title: OEIS A234566
+  id: https://oeis.org/A234566
+  type: background
+  relationship: studies
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Grid.resta_maximum
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+review:
+  status: 'Lean Pool: verified'
