@@ -561,7 +561,9 @@ private def validateHelperReferences (name : String) (fuel : Nat) (source : Stri
     for token in treeLexemes source do
       let canonical := camel token
       if generatedHelper canonical then
-        if let some helper := helpers[canonical]? then
+        if let some helper := helpers[token]? then
+          validateHelperReferences name fuel helper helpers
+        else if let some helper := helpers[canonical]? then
           validateHelperReferences name fuel helper helpers
         else
           throw (IO.userError s!"Unknown generated helper in {name}: {canonical}")
@@ -588,8 +590,8 @@ private def compareExpandedTree (name source layout : String)
   require (actual == expected) s!"Generated tree order differs in {name}"
 
 private def compareGeneratedTree (name source layout : String)
-    (helpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
-  validateHelperReferences name 100000 layout helpers
+    (helpers knownHelpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
+  validateHelperReferences name 100000 layout knownHelpers
   if !treeExpression source then
     return
   validateHelperValues name helpers masks
@@ -613,8 +615,20 @@ private def compareGeneratedTree (name source layout : String)
         if !expected.isEmpty || !actual.isEmpty then
           throw (IO.userError s!"Could not compare generated tree {name}: {expected}; {actual}")
 
+private def allGeneratedHelperLayouts (directory : System.FilePath) : IO (Std.HashMap String String) := do
+  let mut result : Std.HashMap String String := {}
+  for entry in ← directory.readDir do
+    if entry.path.extension != some "lean" then
+      continue
+    for block in sections (← IO.FS.readFile entry.path) do
+      if let .binding name contents := block then
+        if generatedHelper name then
+          let (_, layout) ← bindingParts contents
+          result := result.insert name layout
+  return result
+
 private def convert (moduleName : String) (templates : Array System.FilePath)
-    (bindings : Std.HashMap String String) :
+    (bindings knownHelpers : Std.HashMap String String) :
     IO (Array ConvertedModule × Std.HashMap String String) := do
   let mut converted := #[]
   let mut masks := {}
@@ -673,7 +687,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
               | throw (IO.userError s!"Missing generated source for {portName}")
             let parts := helperParts[helperPrefix]?.getD #[]
             masks := (← observeGenerated s!"{moduleName}.{name}" source parts hexHelpers masks)
-            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts masks
+            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts knownHelpers masks
             seen := seen.insert name ()
           updated := updated.push block
           continue
@@ -764,7 +778,8 @@ private def writeLayerIndex (name : String) (count : Nat)
   IO.FS.writeFile output contents
   require (contents == original) s!"Regenerated layer index differs: {name}"
 
-private def regenerateModule (source : System.FilePath) (templates output : System.FilePath) :
+private def regenerateModule (source : System.FilePath) (templates output : System.FilePath)
+    (knownHelpers : Std.HashMap String String) :
     IO (Nat × Nat) := do
   let some name := source.fileStem | throw (IO.userError "Missing module name")
   let some file := source.fileName | throw (IO.userError "Missing module file name")
@@ -777,7 +792,7 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
       let final := groups.map fun group => templates / s!"{name}Final{group}.lean"
       pure (initial ++ final ++ #[templates / s!"{name}Kept.lean", templates / file])
     else pure #[templates / file]
-  let (converted, masks) ← convert name parts bindings
+  let (converted, masks) ← convert name parts bindings knownHelpers
   let mut count := 0
   let mut drift := #[]
   for item in converted do
@@ -961,7 +976,7 @@ private def panelFile (file output : System.FilePath) (data proofs : Std.HashMap
   writeReplay file output (String.intercalate "\n" result.toList)
 
 private def tripleFile (file output : System.FilePath)
-    (data proofs : Std.HashMap String String) : IO Unit := do
+    (data proofs knownHelpers : Std.HashMap String String) : IO Unit := do
   let blocks := sections (← IO.FS.readFile file)
   let mut helperLayouts : Std.HashMap String String := {}
   for block in blocks do
@@ -984,7 +999,7 @@ private def tripleFile (file output : System.FilePath)
         continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
       compareExpandedTree name raw layout helperLayouts
-      compareGeneratedTree name raw layout helperLayouts {} true
+      compareGeneratedTree name raw layout helperLayouts knownHelpers {} true
       rendered := rendered.push (header ++
         (← restoreTree 'o' name (treeTokens 'o' raw) layout))
     | .proof name proof =>
@@ -1354,11 +1369,12 @@ private def emitPlain (file output : System.FilePath) (converted : ConvertedModu
   return maskCount
 
 private def plainParts (name : String) (files : Array IO.FS.DirEntry)
-    (data : Std.HashMap String String) (templates output : System.FilePath) : IO Nat := do
+    (data : Std.HashMap String String) (templates output : System.FilePath)
+    (knownHelpers : Std.HashMap String String) : IO Nat := do
   let keyed := files.filter fun entry => entry.fileName.startsWith (name ++ "Part")
   let index := templates / (name ++ ".lean")
   let parts := (keyed.map (·.path)).push index
-  let (converted, masks) ← convert name parts data
+  let (converted, masks) ← convert name parts data knownHelpers
   let totals ← converted.mapM fun item => emitPlain item.file output item masks
   require (totals.foldl (· + ·) 0 == certificateMaskCount masks)
     s!"Missing packed masks in {name}"
@@ -1378,7 +1394,8 @@ private def filterFiles (files : Array IO.FS.DirEntry) (name segment : String) :
   files.filter fun entry => entry.fileName.startsWith (name ++ segment)
 
 private def faceModules (name : String) (files : Array IO.FS.DirEntry)
-    (upstream : String) (templates output : System.FilePath) (isPanel : Bool) : IO Nat := do
+    (upstream : String) (templates output : System.FilePath)
+    (knownHelpers : Std.HashMap String String) (isPanel : Bool) : IO Nat := do
   let faces := filterFiles files name "Face"
   let data ← upstreamBindings upstream
   let proofs := proofSources upstream
@@ -1388,7 +1405,7 @@ private def faceModules (name : String) (files : Array IO.FS.DirEntry)
   require (faces.size ≥ 6) s!"Missing face templates for {name}"
   for file in faces do
     if isPanel then panelFile file.path output data proofs
-    else tripleFile file.path output data proofs
+    else tripleFile file.path output data proofs knownHelpers
   let path := templates / (name ++ ".lean")
   let template ← IO.FS.readFile path
   let imports := (Array.range 6).map fun index =>
@@ -1418,7 +1435,8 @@ private def upstreamCuts (source : String) (bindings : Std.HashMap String String
   return cuts
 
 private def pruningModules (name row : String) (files : Array IO.FS.DirEntry)
-    (source : String) (templates output : System.FilePath) : IO Nat := do
+    (source : String) (templates output : System.FilePath)
+    (knownHelpers : Std.HashMap String String) : IO Nat := do
   let bindings ← upstreamBindings source
   let some original := bindings[row]? | throw (IO.userError s!"Missing original cuts for {name}")
   let cuts ← upstreamCuts original bindings
@@ -1426,7 +1444,7 @@ private def pruningModules (name row : String) (files : Array IO.FS.DirEntry)
   let groups := filterFiles files name "Group"
   let target := templates / (name ++ ".lean")
   if batches.isEmpty then
-    plainParts name #[] bindings templates output
+    plainParts name #[] bindings templates output knownHelpers
   else
     let mut used : Std.HashMap Nat Unit := {}
     for batch in batches do
@@ -1494,7 +1512,8 @@ private def isPlainReplay (name : String) : Bool :=
   ["PanelMoves", "TripleMoves", "PruneLayers", "Prune19Layers", "Prune23Layers", "Prune29Layers",
     "StripData", "Heads", "Moves"].any fun keyword => name.startsWith ("A273568" ++ keyword)
 
-private def remainingFiles (upstream templates output : System.FilePath) : IO Nat := do
+private def remainingFiles (upstream templates output : System.FilePath)
+    (knownHelpers : Std.HashMap String String) : IO Nat := do
   let files ← templates.readDir
   let data ← (upstream / "src").readDir
   let mut count := 0
@@ -1503,13 +1522,13 @@ private def remainingFiles (upstream templates output : System.FilePath) : IO Na
     let some name := entry.path.fileStem | continue
     if treeFamily name "Panelg" || treeFamily name "Tripleq" then
       let source ← IO.FS.readFile entry.path
-      count := count + (← faceModules name files source templates output (treeFamily name "Panelg"))
+      count := count + (← faceModules name files source templates output knownHelpers (treeFamily name "Panelg"))
     else if let some row := pruningName name then
       let source ← IO.FS.readFile entry.path
-      count := count + (← pruningModules name row files source templates output)
+      count := count + (← pruningModules name row files source templates output knownHelpers)
     else if isPlainReplay name then
       let bindings ← upstreamBindings (← IO.FS.readFile entry.path)
-      count := count + (← plainParts name files bindings templates output)
+      count := count + (← plainParts name files bindings templates output knownHelpers)
   for prime in [17, 19, 23, 29] do
     tripleMaskFile (upstream / "src") templates output prime
   count := count + 4 + (← rangeFiles (upstream / "src") templates output)
@@ -1528,17 +1547,18 @@ public def regenerate (upstream output : System.FilePath) : IO Unit := do
   let modules := files.filter fun entry =>
     entry.path.extension == some "lean" && familyModules entry.fileName
   require (modules.size == 1601) s!"Expected 1601 generated upstream modules, found {modules.size}"
+  let knownHelpers ← allGeneratedHelperLayouts templates
   IO.FS.createDir output
   let mut outputCount := 0
   let mut bindingCount := 0
   for entry in modules do
-    let (written, bindings) ← regenerateModule entry.path templates output
+    let (written, bindings) ← regenerateModule entry.path templates output knownHelpers
     outputCount := outputCount + written
     bindingCount := bindingCount + bindings
   require (outputCount == 1650 && bindingCount == 67354) "Incomplete certificate regeneration"
   IO.println s!"Regenerated {outputCount} four-prime modules and six layer indexes"
   IO.println s!"Replayed {bindingCount} upstream data declarations with no source drift"
-  let remaining ← remainingFiles upstream templates output
+  let remaining ← remainingFiles upstream templates output knownHelpers
   require (remaining == 2127)
     s!"Incomplete regeneration outside the four-prime families: {remaining}"
   IO.println s!"Regenerated {remaining} additional certificate and partition modules"
