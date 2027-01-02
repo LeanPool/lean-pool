@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.JorgensenInequality
+public import LeanPool.JorgensenInequality.Criterion
 public import LeanPool.JorgensenInequality.Inequality
 public import LeanPool.JorgensenInequality.Iteration
 public import LeanPool.JorgensenInequality.Submission

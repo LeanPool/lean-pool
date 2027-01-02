@@ -8,7 +8,8 @@ project:
     B_{n+1} = B_n A B_n^{-1}, whose coefficients satisfy explicit recurrences when A is upper
     triangular. The project also gives Shimizu's lemma on the discrete groups which contain the
     translation z -> z + 1, and the equality in Jørgensen's inequality for the generators of the
-    modular group.
+    modular group, and deduces Jørgensen's criterion, by which the discreteness of a subgroup
+    without invariant set of one or two points is decided by its subgroups with two generators.
   authors:
   - Wen Yang
   - Michel Hua
@@ -22,7 +23,7 @@ sources:
 - title: T. Jørgensen, On discrete groups of Möbius transformations, Amer. J. Math. 98 (1976), 739-749
   id: https://doi.org/10.2307/2373814
   relationship: formalizes
-  note: The inequality.
+  note: The inequality, and the criterion of discreteness by the subgroups with two generators.
 - title: H. Shimizu, On discontinuous groups operating on the product of the upper half planes, Ann. of
     Math. 77 (1963), 33-71
   id: https://doi.org/10.2307/1970201
@@ -47,6 +48,7 @@ status:
   - declaration: LeanPool.JorgensenInequality.one_le_defect
   - declaration: LeanPool.JorgensenInequality.shimizu
   - declaration: LeanPool.JorgensenInequality.defect_modular
+  - declaration: LeanPool.JorgensenInequality.discreteTopology_iff_closure_pair
 automation:
   methods:
   - method: other
