@@ -80,23 +80,35 @@ def elabDeriveBus : CommandElab := fun stx => do
     let t ← instantiateMVars t
     let bus ← Meta.synthInstance (mkApp (mkConst ``Bus) t)
     let used ← (collectFVars (collectFVars {} t) bus).addDependencies
-    let mut os := []
-    for (uid, var) in (← read).sectionFVars do
-      unless used.fvarSet.contains var.fvarId! do os := uid :: os
-    return os
-  withScope (fun sc => { sc with omittedVars := omitVars, includedVars := [] }) do
-    elabCommand (← `(
-      @[oom_hint] lemma $(named "bus_width"):ident :
-        width $ty = width $prod := rfl))
-    elabCommand (← `(
-      @[wire_rule] lemma $(named "bus_mk"):ident :
-        Gates $dec 0 := Cost.own $prod))
-    for f in fields, pf in proofs do
-      elabCommand (← `(
-        @[wire_rule] lemma $(named ("bus_proj_" ++ toString f.getId)):ident :
-          Gates (fun $p:ident : $ty => ($p).$f:ident) 0 :=
-          let $h:ident : Cost (.own $ty) $enc 0 := Cost.own $ty
-          $pf))
+    let mut binders : Array (TSyntax [`ident, ``Parser.Term.instBinder]) := #[]
+    for (_, var) in (← read).sectionFVars do
+      unless used.fvarSet.contains var.fvarId! do
+        let decl ← var.fvarId!.getDecl
+        let binder ← if decl.binderInfo.isInstImplicit then do
+          let type ← PrettyPrinter.delab decl.type
+          pure (← `(Parser.Term.instBinder| [$type])).raw
+        else
+          pure (mkIdent decl.userName).raw
+        binders := binders.push ⟨binder⟩
+    return binders
+  let elabLemma (declaration : TSyntax `command) := do
+    if omitVars.isEmpty then
+      elabCommand declaration
+    else
+      elabCommand (← `(command| omit $omitVars* in
+        $declaration:command))
+  elabLemma (← `(
+    @[oom_hint] lemma $(named "bus_width"):ident :
+      width $ty = width $prod := rfl))
+  elabLemma (← `(
+    @[wire_rule] lemma $(named "bus_mk"):ident :
+      Gates $dec 0 := Cost.own $prod))
+  for f in fields, pf in proofs do
+    elabLemma (← `(
+      @[wire_rule] lemma $(named ("bus_proj_" ++ toString f.getId)):ident :
+        Gates (fun $p:ident : $ty => ($p).$f:ident) 0 :=
+        let $h:ident : Cost (.own $ty) $enc 0 := Cost.own $ty
+        $pf))
   if mode != `bus then
     elabCommand (← `(
       instance $(named "bus_pin"):ident : Finite (Pin $ty) :=
