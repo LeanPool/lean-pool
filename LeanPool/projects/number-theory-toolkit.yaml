@@ -178,6 +178,13 @@ main_results:
 - declaration: ZMod.natCard_sq_eq_one_mul
   informal: For coprime m and n, the number of square roots of one in ℤ/mn is the product of the
     numbers of square roots of one in ℤ/m and in ℤ/n.
+- declaration: ZMod.natCard_sqrts_eq_prod_jacobiSym_add_one
+  informal: For odd N and an integer a coprime to N, the number of square roots of a in ℤ/N is the
+    product of 1 + (a/p) over the primes p dividing N, where (a/p) is the Legendre symbol.
+- declaration: ZMod.natCard_sqrts_of_odd
+  informal: For odd N, an integer a coprime to N that is a square modulo N has 2^ω(N) square roots
+    in ℤ/N, where ω(N) is the number of distinct prime factors of N.
+  source_ref: C. F. Gauss, Disquisitiones Arithmeticae (1801), art. 333.
 - declaration: ZMod.natCard_sq_eq_one_of_odd
   informal: For odd N, the number of square roots of one in ℤ/N is 2^ω(N), where ω(N) is the
     number of distinct prime factors of N.

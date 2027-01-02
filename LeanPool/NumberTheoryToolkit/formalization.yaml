@@ -215,6 +215,8 @@ status:
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
+  - declaration: ZMod.natCard_sqrts_eq_prod_jacobiSym_add_one
+  - declaration: ZMod.natCard_sqrts_of_odd
   - declaration: ZMod.natCard_sq_eq_one_of_odd
   - declaration: ZMod.natCard_isIdempotentElem_of_odd
   - declaration: IsLocalRing.sq_eq_one_iff

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.Logic.Equiv.Prod
@@ -16,15 +17,21 @@ import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
 
 /-!
-# Square roots of one and idempotents modulo `N`
+# Square roots and idempotents modulo an odd `N`
 
-Adapted and generalized from GrothendieckArchivesProofs.
+Adapted and generalized from GrothendieckArchivesProofs. The count of the square roots of any
+residue prime to `N` generalizes the GaussArchivesProofs module `WerkeI_388` (C. F. Gauss,
+*Disquisitiones Arithmeticae*, art. 333).
+
+For odd `N` and an integer `a` prime to `N`, the number of square roots of `a` in `ℤ/N` is the
+product of `1 + (a | p)` over the primes `p ∣ N`. This combines Tau Ceti's count modulo prime
+powers with the Chinese remainder theorem. So if `a` is a square modulo `N`, it has `2^ω(N)` square
+roots, where `ω(N)` is the number of distinct prime factors of `N`.
 
 In a local ring where `2` is a unit, the only square roots of one are `±1`: the factors `u − 1`
 and `u + 1` of `u² − 1` differ by `2`, so one of them is a unit. This applies to `ℤ/pᵏ` for an odd
-prime `p`. By the Chinese remainder theorem the number of square roots of one in `ℤ/N` is
-multiplicative in `N`, so for odd `N` it is `2^ω(N)`, where `ω(N)` is the number of distinct prime
-factors of `N`. When `2` is a unit, `e ↦ 2e − 1` is a bijection from the idempotents onto the
+prime `p`. The case `a = 1` of the count gives `2^ω(N)` square roots of one for odd `N`. When `2`
+is a unit, `e ↦ 2e − 1` is a bijection from the idempotents onto the
 square roots of one; hence `ℤ/N` also has `2^ω(N)` idempotents for odd `N`. Finally `2^ω(N) = 2`
 exactly when `N` is a prime power.
 
@@ -40,6 +47,9 @@ exactly when `N` is a prime power.
 * `ZMod.natCard_sq_eq_one_mul`: the number of square roots of one in `ℤ/mn`, for `m` and `n`
   coprime, is the product of the numbers in `ℤ/m` and in `ℤ/n`.
 * `ZMod.natCard_sq_eq_one_prime_pow`: `ℤ/pᵏ` has two square roots of one, `p` odd and `k ≠ 0`.
+* `ZMod.natCard_sqrts_eq_prod_jacobiSym_add_one`: for odd `N` and `a` prime to `N`, the number of
+  square roots of `a` in `ℤ/N` is the product of `1 + (a | p)` over the primes `p ∣ N`.
+* `ZMod.natCard_sqrts_of_odd`: if moreover `a` is a square in `ℤ/N`, this number is `2^ω(N)`.
 * `ZMod.natCard_sq_eq_one_of_odd`: `ℤ/N` has `2^ω(N)` square roots of one for odd `N`.
 * `ZMod.natCard_isIdempotentElem_of_odd`: `ℤ/N` has `2^ω(N)` idempotents for odd `N`.
 * `ArithmeticFunction.two_pow_cardDistinctFactors_eq_two_iff`: `2^ω(N) = 2 ↔ N` is a prime power.
@@ -147,25 +157,58 @@ theorem natCard_sq_eq_one_prime_pow {p k : ℕ} [Fact p.Prime] (hp : p ≠ 2) (h
   rw [e] at h
   exact_mod_cast h
 
-/-- **Square roots of one modulo an odd number.** For odd `N`, there are `2^ω(N)` square roots of
-one modulo `N`, where `ω(N)` is the number of distinct prime factors of `N`. -/
-theorem natCard_sq_eq_one_of_odd {N : ℕ} (hN : Odd N) :
-    Nat.card {u : ZMod N // u ^ 2 = 1} = 2 ^ ω N := by
+/-- An integer prime to `N` is not zero modulo a prime factor of `N`. -/
+private theorem intCast_ne_zero_of_isCoprime {p N : ℕ} (hp : p.Prime) (hpN : p ∣ N) {a : ℤ}
+    (ha : IsCoprime a (N : ℤ)) : (a : ZMod p) ≠ 0 := fun h ↦
+  (Nat.prime_iff_prime_int.1 hp).not_isUnit <|
+    ha.isUnit_of_dvd' ((ZMod.intCast_zmod_eq_zero_iff_dvd a p).1 h) (Int.natCast_dvd_natCast.2 hpN)
+
+/-- **Square roots modulo an odd number.** For odd `N` and an integer `a` prime to `N`, the number
+of square roots of `a` modulo `N` is the product of `1 + (a | p)` over the primes `p ∣ N`. -/
+theorem natCard_sqrts_eq_prod_jacobiSym_add_one {N : ℕ} (hN : Odd N) {a : ℤ}
+    (ha : IsCoprime a (N : ℤ)) :
+    (Nat.card {x : ZMod N // x ^ 2 = a} : ℤ) = ∏ p ∈ N.primeFactors, (jacobiSym a p + 1) := by
   have hN0 : N ≠ 0 := by rintro rfl; exact Nat.not_odd_zero hN
-  have hroots : ∀ n : ℕ, Nat.card {u : ZMod n // u ^ 2 = 1} =
-      Nat.card {u : ZMod n // Polynomial.aeval u (Polynomial.X ^ 2 - 1 : Polynomial ℤ) = 0} :=
-    fun n ↦ Nat.card_congr (Equiv.subtypeEquivRight fun u ↦ by simp [sub_eq_zero])
-  rw [hroots, ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors hN0,
-    cardDistinctFactors_eq_card_primeFactors, ← Finset.prod_const]
+  have hroots : ∀ n : ℕ, Nat.card {x : ZMod n // x ^ 2 = a} =
+      Nat.card {x : ZMod n //
+        Polynomial.aeval x (Polynomial.X ^ 2 - Polynomial.C a : Polynomial ℤ) = 0} :=
+    fun n ↦ Nat.card_congr (Equiv.subtypeEquivRight fun x ↦ by simp [sub_eq_zero])
+  rw [hroots, ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors hN0, Nat.cast_prod]
   refine Finset.prod_congr rfl fun p hp ↦ ?_
   have hpp := Nat.prime_of_mem_primeFactors hp
+  have hpN := Nat.dvd_of_mem_primeFactors hp
   have : Fact p.Prime := ⟨hpp⟩
   have hp2 : p ≠ 2 := by
     rintro rfl
-    exact Nat.not_even_iff_odd.2 hN (even_iff_two_dvd.2 (Nat.dvd_of_mem_primeFactors hp))
-  rw [← hroots]
-  exact natCard_sq_eq_one_prime_pow hp2
-    (hpp.factorization_pos_of_dvd hN0 (Nat.dvd_of_mem_primeFactors hp)).ne'
+    exact Nat.not_even_iff_odd.2 hN (even_iff_two_dvd.2 hpN)
+  have hap := intCast_ne_zero_of_isCoprime hpp hpN ha
+  rw [← hroots, ← jacobiSym.legendreSym.to_jacobiSym]
+  exact TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one hp2
+    (hpp.factorization_pos_of_dvd hN0 hpN).ne' hap
+
+/-- **Square roots of a quadratic residue modulo an odd number** (Gauss, *Disquisitiones
+Arithmeticae*, art. 333). For odd `N`, an integer `a` prime to `N` which is a square modulo `N` has
+`2^ω(N)` square roots modulo `N`, where `ω(N)` is the number of distinct prime factors of `N`. -/
+theorem natCard_sqrts_of_odd {N : ℕ} (hN : Odd N) {a : ℤ} (ha : IsCoprime a (N : ℤ))
+    (h : IsSquare (a : ZMod N)) : Nat.card {x : ZMod N // x ^ 2 = a} = 2 ^ ω N := by
+  have key := natCard_sqrts_eq_prod_jacobiSym_add_one hN ha
+  rw [Finset.prod_congr rfl (g := fun _ ↦ (2 : ℤ)) fun p hp ↦ ?_, Finset.prod_const,
+    ← cardDistinctFactors_eq_card_primeFactors] at key
+  · exact_mod_cast key
+  have hpp := Nat.prime_of_mem_primeFactors hp
+  have hpN := Nat.dvd_of_mem_primeFactors hp
+  have : Fact p.Prime := ⟨hpp⟩
+  have hap := intCast_ne_zero_of_isCoprime hpp hpN ha
+  have hsq : IsSquare (a : ZMod p) := by simpa using h.map (ZMod.castHom hpN (ZMod p))
+  rw [← jacobiSym.legendreSym.to_jacobiSym, (legendreSym.eq_one_iff p hap).2 hsq,
+    one_add_one_eq_two]
+
+/-- **Square roots of one modulo an odd number.** For odd `N`, there are `2^ω(N)` square roots of
+one modulo `N`, where `ω(N)` is the number of distinct prime factors of `N`. This is the case
+`a = 1` of `ZMod.natCard_sqrts_of_odd`. -/
+theorem natCard_sq_eq_one_of_odd {N : ℕ} (hN : Odd N) :
+    Nat.card {u : ZMod N // u ^ 2 = 1} = 2 ^ ω N := by
+  simpa using natCard_sqrts_of_odd hN (a := 1) isCoprime_one_left (by simp)
 
 /-- **Idempotents modulo an odd number.** For odd `N`, there are `2^ω(N)` idempotents in `ℤ/N`. -/
 theorem natCard_isIdempotentElem_of_odd {N : ℕ} (hN : Odd N) :
