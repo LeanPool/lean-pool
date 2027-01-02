@@ -105,17 +105,6 @@ theorem finite_boost_product_01
       standardCubicalGamma, cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
     ring_nf
 
-/-- The C19-derived oriented plane generator squares to minus the identity. -/
-theorem finite_boost_plane_square (z : CubicalCell4) :
-    standardCubicalPlaneBivector 2
-        (standardCubicalPlaneBivector 2 z) =
-      fun component => -z component := by
-  funext component
-  fin_cases component <;>
-    simp [standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> simp [Complex.I_sq]
-
 /-- Scalar part of the product of two perpendicular inherited boosts. -/
 def finiteBoostScalar (a b : ℝ) : ℝ :=
   Real.cosh (a / 2) * Real.cosh (b / 2)
@@ -131,30 +120,6 @@ def finiteBoostEven (a b : ℝ) (z : CubicalCell4) : CubicalCell4 :=
     (finiteBoostScalar a b : ℂ) * z component +
       (finiteBoostPlane a b : ℂ) *
         standardCubicalPlaneBivector 2 z component
-
-/-- Reversing the oriented plane term gives the algebraic conjugate. -/
-def finiteBoostEvenConj (a b : ℝ) (z : CubicalCell4) : CubicalCell4 :=
-  fun component =>
-    (finiteBoostScalar a b : ℂ) * z component -
-      (finiteBoostPlane a b : ℂ) *
-        standardCubicalPlaneBivector 2 z component
-
-/-- The even part has the scalar norm dictated by the inherited boost
-coefficients. In particular its inverse exists because the cosh term is
-positive; that positivity is proved separately. -/
-theorem finite_boost_even_conj_mul
-    (a b : ℝ) (z : CubicalCell4) :
-    finiteBoostEvenConj a b (finiteBoostEven a b z) =
-      fun component =>
-        ((finiteBoostScalar a b ^ 2 + finiteBoostPlane a b ^ 2 : ℝ) : ℂ) *
-          z component := by
-  funext component
-  fin_cases component <;>
-    simp [finiteBoostEven, finiteBoostEvenConj, finiteBoostScalar,
-      finiteBoostPlane, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaY,
-      cubicalStandardAlphaZ] <;>
-    ring_nf <;> simp [Complex.I_sq]
 
 theorem finite_boost_scalar_pos (a b : ℝ) :
     0 < finiteBoostScalar a b :=
@@ -199,30 +164,6 @@ inherited cubical rotor and coefficients calculated from the two boosts. -/
 def finiteWignerRotor (a b : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   standardCubicalRotorCoefficients
     (finiteWignerCosHalf a b) (finiteWignerSinHalf a b) 2 z
-
-theorem finite_wigner_rotor_preserves_density
-    (a b : ℝ) (z : CubicalCell4) :
-    cubicalCell4Density (finiteWignerRotor a b z) =
-      cubicalCell4Density z := by
-  exact standard_cubical_rotor_coefficients_preserves_density
-    _ _ _ _ (finite_wigner_half_coordinates_unit a b)
-
-theorem finite_boost_plane_gamma_0 (z : CubicalCell4) :
-    standardCubicalPlaneBivector 2 (standardCubicalGamma 0 z) =
-      fun component => -standardCubicalGamma 1 z component := by
-  funext component
-  fin_cases component <;>
-    simp [standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ]
-
-theorem finite_boost_plane_gamma_1 (z : CubicalCell4) :
-    standardCubicalPlaneBivector 2 (standardCubicalGamma 1 z) =
-      standardCubicalGamma 0 z := by
-  funext component
-  fin_cases component <;>
-    simp [standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> simp [Complex.I_sq]
 
 /-- Coefficients of the two odd terms in the exact finite-boost product. -/
 def finiteBoostX (a b : ℝ) : ℝ :=

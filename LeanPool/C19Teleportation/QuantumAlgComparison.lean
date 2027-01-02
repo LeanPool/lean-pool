@@ -48,10 +48,6 @@ def externalPhase (a : Fin 4) : ℂ := ![-1, I, 1, -I] a
 def externalFactor (z y : ℂ) (a : Fin 4) : ℂ :=
   externalPhase a * (conj z * y)
 
-private theorem externalVector_smul (c : ℂ) (v : UniformCell2) :
-    externalVector (c • v) = c • externalVector v := by
-  simp [externalVector, teleportInput, Pi.smul_apply, smul_eq_mul, smul_add, smul_smul]
-
 /-- Every actual native branch equals the independently defined branch
 gate applied to the same input, with explicit phase and normalization. -/
 theorem native_branch_eq_external (z y : ℂ) (v : UniformCell2) (a : Fin 4) :

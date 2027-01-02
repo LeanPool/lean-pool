@@ -69,11 +69,6 @@ theorem read_norm_sq (p : Packet) (u : Field) :
   simp only [read_apply, Complex.sq_norm, massSq, Finset.univ_eq_attach]
   exact Finset.sum_attach p.s (fun x => Complex.normSq (u x))
 
-theorem normalized_state (p : Packet) : ‖read p p.f‖ = 1 := by
-  have h := read_norm_sq p p.f
-  rw [massSq, p.unit] at h
-  nlinarith [norm_nonneg (read p p.f)]
-
 /-- Select the native momentum or position operator on the chosen axis. -/
 def observable (a : Axis) (isMomentum : Bool) : Field → Field :=
   if isMomentum then momentum a else position a
@@ -132,12 +127,6 @@ theorem read_sub (p : Packet) (f g : Field) :
     read p (fun x => f x - g x) = read p f - read p g := by
   ext x
   rfl
-
-/-- Actual native means are the real Hilbert expectation with the actual
-compressed observable on the normalized prepared packet. -/
-theorem mean_inner_eq (p : Packet) (a : Axis) (b : Bool) :
-    (⟪read p p.f, compressed p a b (state p a b)⟫_ℂ).re = p.mean (observable a b) := by
-  rw [image_eq, read_inner, Packet.mean]
 
 /-- The centered independent-domain Hilbert vector is exactly the centered
 native observable readout; real means come from the actual prepared packet. -/
