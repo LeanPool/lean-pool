@@ -24,6 +24,7 @@ public import LeanPool.C19RydbergBinding.RadialTailCutoff
 public import LeanPool.C19RydbergBinding.RadialResidual
 public import LeanPool.C19RydbergBinding.RadialLaunchNorm
 public import LeanPool.C19RydbergBinding.RadialLivePreparation
+public import LeanPool.C19RydbergBinding.TauCetiCoulomb
 
 /-!
 # Two live binding frequencies on a cubic lattice point source
@@ -31,7 +32,8 @@ public import LeanPool.C19RydbergBinding.RadialLivePreparation
 Source: url:https://github.com/gpartin/LeanRydbergDerivation
 Authors: G. D. Partin
 Status: verified
-Main declarations: `Rydberg.Quiet.quiet_point_source_live_binding`
+Main declarations: `Rydberg.Quiet.quiet_point_source_live_binding`,
+  `Rydberg.Quiet.quiet_point_source_coulomb_profiles`
 Tags: mathematical-physics, continuum-limit, difference-equations, discrete-green-function
 MSC: 39A12, 81Q05, 35Q55
 -/

@@ -9,6 +9,7 @@ public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.Radiation
 public import LeanPool.C19Maxwell.Balance
 public import LeanPool.C19Maxwell.BalancePackage
+public import LeanPool.C19Maxwell.TauCetiComparison
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -77,4 +78,49 @@ public theorem problem_prepared_balance_polarization :
         inner3 f.x (electric m θ) * inner3 f.y (electric m (θ + Real.pi / 2)) -
           inner3 f.y (electric m θ) * inner3 f.x (electric m (θ + Real.pi / 2)) =
             freq (scale r d) ^ 2 * a * b) :=
+  sorry
+
+open LeanEinstein LeanEinstein.Stage2.CorkscrewMaxwell Stage1Native Stage1Native.SharedAction
+  LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison Matrix MvPolynomial
+
+public theorem problem_tauceti_native_history_to_independent_symbol :
+    ∀ (p : ApprovedLight.Probe) (k t z : ℝ),
+      Stage1.FreelyEvolves h (Corkscrew.history 1 p.hand (Real.sqrt 360) k (phaseAdvance k)) ∧
+      (∀ j, MeasuredFields p k t z j) ∧
+      (∀ j, -deriv (fun s => potential p k s z j) t = electricField p k t z j) ∧
+      axialCurl (potential p k t) z = magneticField p k t z ∧
+      residual k (fun i => C (nativeAmplitude p k t z i)) = 0 :=
+  sorry
+
+public theorem problem_tauceti_native_symbol_gauge_shift :
+    ∀ (p : ApprovedLight.Probe) (k t z r : ℝ),
+      residual k ((fun i => C (nativeAmplitude p k t z i)) +
+      (C r : MvPolynomial (Fin 4) ℝ) • TauCeti.raisedCovector inverseMetric) = 0 :=
+  sorry
+
+public theorem problem_tauceti_native_symbol_nonzero :
+    nativeAmplitude ApprovedLight.Probe.right 1 0 0 1 = 1 ∧
+      0 < electricField ApprovedLight.Probe.right 1 0 0 1 :=
+  sorry
+
+public theorem problem_tauceti_trial_symbol_iff_vacuum_laws :
+    ∀ (p : ApprovedLight.Probe) (ω k t z : ℝ),
+      (∀ i : Fin 4, MvPolynomial.eval (trialCovector ω k)
+      ((TauCeti.maxwellSymbol inverseMetric *ᵥ
+        (fun j => C (trialAmplitude p ω k t z j))) i) = 0) ↔
+    (deriv (fun s => trialE p ω k t s 2) z = 0 ∧
+      deriv (fun s => trialB p ω k t s 2) z = 0 ∧
+      (∀ j, deriv (fun s => trialB p ω k s z j) t = -axialCurl (trialE p ω k t) z j) ∧
+      (∀ j, deriv (fun s => trialE p ω k s z j) t = 12 * axialCurl (trialB p ω k t) z j)) :=
+  sorry
+
+public theorem problem_tauceti_trial_offshell_nonzero :
+    MvPolynomial.eval (trialCovector 1 0)
+      ((TauCeti.maxwellSymbol inverseMetric *ᵥ
+        (fun j => C (trialAmplitude ApprovedLight.Probe.right 1 0 0 0 j))) 1) = 1 :=
+  sorry
+
+public theorem problem_tauceti_native_symbol_implies_four_laws :
+    ∀ (p : ApprovedLight.Probe) (k t z : ℝ),
+      ContinuumMaxwell p k t z :=
   sorry

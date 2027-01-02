@@ -9,7 +9,9 @@ project:
     density need not determine the signed current moment, and the fixed-amplitude phase family is not
     closed under one native update. The material acceleration limit is conditional on a separately supplied
     positive response coefficient. No universal inverse-square matter force or gravitational trajectory
-    is asserted.
+    is asserted. The native prepared point-source derivative converges to the independently
+    defined TauCeti Newtonian kernel, with an explicit positive nonzero unit-axis refinement witness.
+    Its two-radius contrast and successive short-baseline limit have the inverse-square sign.
   authors:
   - G. D. Partin
   license: MIT
@@ -19,11 +21,11 @@ classification:
   - 81T25
 sources:
 - title: LeanNewtonDerivation
-  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/efbbd369ba485559e8657b9c556250c38c4c6f6b
   relationship: other
 related_formalizations:
 - name: gpartin/LeanNewtonDerivation
-  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/efbbd369ba485559e8657b9c556250c38c4c6f6b
   relationship: adapts
 status:
   sorry_count: 0
@@ -38,6 +40,10 @@ status:
   - declaration: LeanNewton.two_site_phase_family_not_closed_one_step
   - declaration: LeanNewton.two_site_action_update_inward_current_witness
   - declaration: LeanNewton.center_acceleration_inverse_square_of_clock_response
+  - declaration: LeanNewton.native_point_readout_to_independent_kernel
+  - declaration: LeanNewton.native_clock_contrast_to_independent_kernel
+  - declaration: LeanNewton.independent_clock_short_baseline_limit
+  - declaration: LeanNewton.unit_axis_native_independent_witness
 automation:
   methods:
   - method: other

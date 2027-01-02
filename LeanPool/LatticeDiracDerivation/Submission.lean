@@ -37,6 +37,12 @@ public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
 public import LeanPool.LatticeDiracDerivation.Gauge.OperationalCharge
 public import LeanPool.LatticeDiracDerivation.Metric.OperationalBridge
 public import LeanPool.LatticeDiracDerivation.Metric.Echo
+public import LeanPool.LatticeDiracDerivation.Gauge.TauCetiHolonomy
+public import LeanPool.LatticeDiracDerivation.TauCetiComparison
+public import LeanPool.LatticeDiracDerivation.Zitterbewegung
+public import LeanPool.LatticeDiracDerivation.FiniteStepPacketRecovery
+public import LeanPool.LatticeDiracDerivation.PhaseHarmonyAndVelocityVariance
+public import LeanPool.LatticeDiracDerivation.ZitterProjectiveCycle
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -476,3 +482,407 @@ public theorem problem_twoLegs :
       readClock h (a.psi y 2) (b.psi y 2) = |r| / 19 ∧
       readClock h (b.psi x 2) (c.psi x 2) = |r| / 19 :=
   _root_.LeanMetric.Echo.twoLegs
+
+
+open LeanGauge.TauCetiHolonomy
+
+/-- The native right frame phase change multiplies the actual nonzero projected link cochain
+by the independently defined vertex coboundary on the same graph. -/
+public theorem problem_tauceti_gauge_native_phase_coboundary :
+    ∀ {V : Type*} (G : SimpleGraph V) (f u : V → LeanGauge.Q)
+      (hu : ∀ v, LeanGauge.Phase (u v))
+      (h : ∀ d : G.Dart, LeanGauge.overlap (f d.fst) (f d.snd) ≠ 0),
+    nativeCochain G (fun v => f v * u v) (rotated_nonzero G f u hu h) =
+      nativeCochain G f h * G.coboundary Circle (fun v => phaseCircle (u v) (hu v)) :=
+  native_phase_coboundary
+
+/-- The resulting projected graph cohomology class is unchanged under native right site
+phases on the nonzero-overlap domain. -/
+public theorem problem_tauceti_gauge_native_phase_class_invariant :
+    ∀ {V : Type*} (G : SimpleGraph V) (f u : V → LeanGauge.Q)
+      (hu : ∀ v, LeanGauge.Phase (u v))
+      (h : ∀ d : G.Dart, LeanGauge.overlap (f d.fst) (f d.snd) ≠ 0),
+    SimpleGraph.FirstCohomology.mk G Circle
+        (nativeCochain G (fun v => f v * u v) (rotated_nonzero G f u hu h)) =
+      SimpleGraph.FirstCohomology.mk G Circle (nativeCochain G f h) :=
+  native_phase_class_invariant
+
+/-- Every closed-walk holonomy of the projected cochain is preserved under the same native
+phase change, via Tau Ceti class criterion. -/
+public theorem problem_tauceti_gauge_native_phase_closed_holonomy :
+    ∀ {V : Type*} (G : SimpleGraph V) (f u : V → LeanGauge.Q)
+      (hu : ∀ v, LeanGauge.Phase (u v))
+      (h : ∀ d : G.Dart, LeanGauge.overlap (f d.fst) (f d.snd) ≠ 0)
+      {v : V} (p : G.Walk v v),
+    p.holonomy (nativeCochain G (fun v => f v * u v) (rotated_nonzero G f u hu h)) =
+      p.holonomy (nativeCochain G f h) :=
+  native_phase_closed_holonomy
+
+/-- The actual original curved native cycle has nonidentity holonomy in the independent
+graph cochain group. -/
+public theorem problem_tauceti_gauge_curved_holonomy_nonidentity :
+    curvedWalk.holonomy curvedCochain ≠ 1 :=
+  curved_holonomy_nonidentity
+
+/-- The original native projected cycle defines a nontrivial external first cohomology class
+and hence cannot be flattened by arbitrary vertex phases on that graph. -/
+public theorem problem_tauceti_gauge_curved_class_nontrivial :
+    SimpleGraph.FirstCohomology.mk curvedGraph Circle curvedCochain ≠ 1 :=
+  curved_class_nontrivial
+
+
+open LeanDirac.TauCetiComparison Complex Matrix
+
+public theorem problem_tauceti_dirac_finite_native_fields :
+    ∀ {Mode : Type} [Fintype Mode] (momentum :
+  Mode → LatticeMomentum)
+    (phase : Mode → UniformTwoChannelPhase) (site : InfiniteCubicSite),
+      externalResidual chi0 (toWeyl (finiteDiracField chi0 momentum phase site))
+      (toWeyl (finiteDiracTimeDerivative chi0 momentum phase site))
+      (fun a => toWeyl (finiteDiracSpatialDerivative a chi0 momentum phase site)) = 0 :=
+  _root_.LeanDirac.TauCetiComparison.finite_native_fields
+
+public theorem problem_tauceti_dirac_positive_phase_preimage :
+    ∀ (e px py pz : ℝ) (q : UniformCell2)
+    (_ : 0 < e) (_ : e ^ 2 = chi0 ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2),
+      ∃ phase : UniformTwoChannelPhase,
+      cubicalPhaseReadout (chi0 : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+        positiveReadout e px py pz q ∧
+      uniformTwoChannelKleinGordonVector (chi0 : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+        uniformTwoChannelScale (-I * (e : ℂ)) phase :=
+  _root_.LeanDirac.TauCetiComparison.positive_phase_preimage
+
+public theorem problem_tauceti_dirac_positive_slash :
+    ∀ (e px py pz : ℝ) (q : UniformCell2)
+    (_ : 0 < e) (_ : e ^ 2 = chi0 ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2),
+      externalSlash e px py pz (toWeyl (positiveReadout e px py pz q)) =
+      fun j => (chi0 : ℂ) * toWeyl (positiveReadout e px py pz q) j :=
+  _root_.LeanDirac.TauCetiComparison.positive_slash
+
+public theorem problem_tauceti_dirac_both_native_hamiltonians :
+    ∀ (m px py pz : ℂ) (w : WeylCell),
+      cubicalNativeHamiltonian m px py pz (cubicalDiracEmbedPlus (fromWeyl w)) =
+      cubicalDiracEmbedPlus (fromWeyl (externalHamiltonian m px py pz w)) ∧
+    cubicalNativeHamiltonian m px py pz (cubicalDiracEmbedMinus (fromWeyl w)) =
+      cubicalDiracEmbedMinus (fromWeyl (externalHamiltonian m px py pz w)) :=
+  _root_.LeanDirac.TauCetiComparison.both_native_hamiltonians
+
+public theorem problem_tauceti_dirac_moving_native_witness :
+    ∃ e px : ℝ, 0 < px ∧ 0 < e ∧ e ^ 2 = chi0 ^ 2 + px ^ 2 + 0 ^ 2 + 0 ^ 2 ∧
+      ∃ q : UniformCell2, toWeyl (positiveReadout e px 0 0 q) ≠ 0 ∧
+        externalSlash e px 0 0 (toWeyl (positiveReadout e px 0 0 q)) =
+          fun j => (chi0 : ℂ) * toWeyl (positiveReadout e px 0 0 q) j :=
+  _root_.LeanDirac.TauCetiComparison.moving_native_witness
+
+public theorem problem_zitterbewegung_periodic_rest_action :
+    ∀ {L : ℕ} [NeZero L]
+    (mode : PeriodicC19FourierMode L (fun _ => 0)) (t : ℝ),
+      periodicNativeTransverseTangentGenerator chi0
+        (periodicFullNativeTangentEmbed mode (Zitterbewegung.nativePhase t)) =
+      periodicFullNativeTangentEmbed mode
+        (uniformVacuumNativeGenerator chi0 (fun _ => 0) (Zitterbewegung.nativePhase t)) :=
+  _root_.LeanDirac.Zitterbewegung.periodic_rest_action
+
+public theorem problem_zitterbewegung_rest_eigenbranches :
+    ∀ (t : ℝ),
+      cubicalStandardHamiltonian (chi0 : ℂ) 0 0 0 (Zitterbewegung.positiveBranch t) =
+       (fun j => (chi0 : ℂ) * Zitterbewegung.positiveBranch t j) ∧
+    cubicalStandardHamiltonian (chi0 : ℂ) 0 0 0 (Zitterbewegung.negativeBranch t) =
+       (fun j => -(chi0 : ℂ) * Zitterbewegung.negativeBranch t j) :=
+  _root_.LeanDirac.Zitterbewegung.rest_eigenbranches
+
+public theorem problem_zitterbewegung_density_one :
+    ∀ (t : ℝ),
+      cubicalCell4Density (Zitterbewegung.coherentState t) = 1 :=
+  _root_.LeanDirac.Zitterbewegung.density_one
+
+public theorem problem_zitterbewegung_pure_branch_currents_zero :
+    ∀ (t : ℝ),
+      (∀ axis : Fin 3, cubicalDiracCurrent axis (Zitterbewegung.positiveBranch t) = 0) ∧
+    (∀ axis : Fin 3, cubicalDiracCurrent axis (Zitterbewegung.negativeBranch t) = 0) :=
+  _root_.LeanDirac.Zitterbewegung.pure_branch_currents_zero
+
+public theorem problem_zitterbewegung_velocity_cross_term :
+    ∀ (t : ℝ),
+      Zitterbewegung.velocity t = c19ContinuumSpeed * Real.cos (2 * chi0 * t) :=
+  _root_.LeanDirac.Zitterbewegung.velocity_cross_term
+
+public theorem problem_zitterbewegung_trajectory_derivative :
+    ∀ (t : ℝ) (j : Fin 4),
+      let flow := canonicalSpectralMomentumReadout chi0 chi0 (fun _ => 0)
+        (uniformVacuumNativeGenerator chi0 (fun _ => 0) (Zitterbewegung.nativePhase t))
+      HasDerivAt (fun s => (Zitterbewegung.coherentState s j).re) (flow j).re t ∧
+        HasDerivAt (fun s => (Zitterbewegung.coherentState s j).im) (flow j).im t :=
+  _root_.LeanDirac.Zitterbewegung.trajectory_derivative
+
+public theorem problem_zitterbewegung_position_derivative :
+    ∀ (t : ℝ),
+      HasDerivAt Zitterbewegung.positionReadout (Zitterbewegung.velocity t) t :=
+  _root_.LeanDirac.Zitterbewegung.position_derivative
+
+public theorem problem_zitterbewegung_frequency_and_amplitude :
+    2 * chi0 = 38 ∧ c19ContinuumSpeed / (2 * chi0) = Real.sqrt 12 / 38 ∧
+      c19ContinuumSpeed / (2 * chi0) = freeFermionNativeComptonLength / 2 :=
+  _root_.LeanDirac.Zitterbewegung.frequency_and_amplitude
+
+open LeanDirac
+
+
+public theorem problem_historical_normalized_finite_fourier_basis_orthonormal :
+    ∀ {G : Type} [AddCommGroup G] [Fintype G]
+    (first second : AddChar G ℂ),
+    (∑ site, starRingEnd ℂ (LeanDirac.FiniteStepPacketRecovery.normalizedFiniteFourierBasis first
+      site) *
+      LeanDirac.FiniteStepPacketRecovery.normalizedFiniteFourierBasis second site) =
+      if first = second then 1 else 0 :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal
+
+public theorem problem_historical_normalized_finite_fourier_basis_translation_phase :
+    ∀ {G : Type} [AddCommGroup G] [Fintype G]
+    (axisStep : Fin 3 → G) (mode : AddChar G ℂ)
+    (site : G) (axis : Fin 3),
+    LeanDirac.FiniteStepPacketRecovery.normalizedFiniteFourierBasis mode (site + axisStep axis) =
+      Complex.exp (Complex.I *
+          ((LeanDirac.FiniteStepPacketRecovery.characterMomentum axisStep mode axis : ℝ) : ℂ)) *
+        LeanDirac.FiniteStepPacketRecovery.normalizedFiniteFourierBasis mode site :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_translation_phase
+
+public theorem problem_historical_character_packet_current_preserved :
+    ∀ {G : Type} [AddCommGroup G] [Fintype G]
+    (axisStep : Fin 3 → G) (q : AddChar G ℂ → UniformCell2) (dt : ℝ) (n : ℕ) (axis : Fin 3),
+    (∑ site, cubicalDiracCurrent axis (LeanDirac.FiniteStepPacketRecovery.framedTangentPacket
+      (LeanDirac.FiniteStepPacketRecovery.finiteFourierSpatialFrame G)
+      (LeanDirac.FiniteStepPacketRecovery.characterMomentum axisStep) q dt n site)) =
+      ∑ mode, c19ContinuumSpeed^2 * LeanDirac.FiniteStepPacketRecovery.characterMomentum axisStep
+        mode axis *
+        uniformCell2Density (q mode) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.character_packet_current_preserved
+
+public theorem problem_historical_native_mode_recurrence :
+    ∀ (dt : ℝ) (k : LatticeMomentum)
+    (_ : uniformVerletStable 19 dt k) (a : ℂ) (n : ℕ),
+    uniformVerletCharacteristicRoot 19 dt k ^ (n + 2) * a =
+      (2 - uniformVerletStabilityParameter 19 dt k : ℝ) *
+        (uniformVerletCharacteristicRoot 19 dt k ^ (n + 1) * a) -
+      uniformVerletCharacteristicRoot 19 dt k ^ n * a :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence
+
+public theorem problem_historical_native_phase_finite_step_error :
+    ∀ (dt : ℝ) (k : LatticeMomentum) (n : ℕ)
+    (r : ℝ) (_ : 0 ≤ r) (_ : ∀ j, |k j| ≤ r) (_ : 2 * r ≤ 1),
+    ‖uniformVerletCharacteristicRoot 19 dt k ^ n -
+      LeanDirac.FiniteStepPacketRecovery.continuumStepPhase dt k ^ n‖ ≤
+      (n : ℝ) * (|dt| *
+        (|uniformVerletAngularFrequency 19 dt k - uniformVacuumModalFrequency 19 k| +
+          40 * r^4 / 38)) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
+
+public theorem problem_historical_native_mode_component_error :
+    ∀ (dt : ℝ) (k : LatticeMomentum)
+    (n : ℕ) (a b : ℂ) (r : ℝ) (_ : 0 ≤ r)
+    (_ : ∀ j, |k j| ≤ r) (_ : 2 * r ≤ 1),
+    ‖uniformVerletCharacteristicRoot 19 dt k ^ n * a -
+      LeanDirac.FiniteStepPacketRecovery.continuumStepPhase dt k ^ n * b‖ ≤
+      ‖a-b‖ + ‖b‖ * ((n : ℝ) * (|dt| *
+        (|uniformVerletAngularFrequency 19 dt k - uniformVacuumModalFrequency 19 k| +
+          40 * r^4 / 38))) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
+
+public theorem problem_historical_periodic_packet_pointwise_error :
+    ∀ (L : ℕ) [NeZero L]
+    (a b : PeriodicCubicMomentum L → ℂ) (dt : ℝ) (n : ℕ) (site : PeriodicCubicSite L)
+    (r : ℝ) (_ : 0 ≤ r)
+    (_ : ∀ mode, a mode ≠ 0 ∨ b mode ≠ 0 →
+      ∀ j, |periodicQuantizedMomentum L mode j| ≤ r)
+    (_ : 2 * r ≤ 1),
+    ‖LeanDirac.FiniteStepPacketRecovery.nativeScalarPacket (fun mode site =>
+      periodicQuantizedAddChar L mode site)
+        (periodicQuantizedMomentum L) a dt n site -
+      LeanDirac.FiniteStepPacketRecovery.tangentScalarPacket (fun mode site =>
+        periodicQuantizedAddChar L mode site)
+        (periodicQuantizedMomentum L) b dt n site‖ ≤
+      ∑ mode, LeanDirac.FiniteStepPacketRecovery.componentErrorBound dt (periodicQuantizedMomentum L
+        mode) n (a mode) (b mode) r :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+
+public theorem problem_historical_periodic_packet_moving_occupied_mode :
+    ∃ (mode : PeriodicCubicMomentum 16) (a b : PeriodicCubicMomentum 16 → ℂ),
+      a mode ≠ 0 ∧ b mode ≠ 0 ∧
+      0 < c19ContinuumSpeed ^ 2 * periodicQuantizedMomentum 16 mode 0 /
+        tangentEnergy (periodicQuantizedMomentum 16 mode) ∧
+      ∀ m, a m ≠ 0 ∨ b m ≠ 0 →
+        ∀ j, |periodicQuantizedMomentum 16 m j| ≤ (1 / 2 : ℝ) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.periodic_packet_moving_occupied_mode
+
+public theorem problem_historical_framed_tangent_density_preserved :
+    ∀ {Mode Site : Type} [Fintype Mode] [Fintype Site]
+    [DecidableEq Mode] (frame : LeanDirac.FiniteStepPacketRecovery.FiniteSpatialFrame Mode Site) (k
+      : Mode → LatticeMomentum)
+    (q : Mode → UniformCell2) (dt : ℝ) (n : ℕ),
+    (∑ site, cubicalCell4Density (LeanDirac.FiniteStepPacketRecovery.framedTangentPacket frame k q
+      dt n site)) =
+      ∑ mode, tangentEnergy (k mode) * uniformCell2Density (q mode) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
+
+public theorem problem_historical_framed_current_is_velocity_moment :
+    ∀ {Mode Site : Type} [Fintype Mode] [Fintype Site]
+    [DecidableEq Mode] (frame : LeanDirac.FiniteStepPacketRecovery.FiniteSpatialFrame Mode Site) (k
+      : Mode → LatticeMomentum)
+    (q : Mode → UniformCell2) (dt : ℝ) (n : ℕ) (axis : Fin 3),
+    (∑ site, cubicalDiracCurrent axis (LeanDirac.FiniteStepPacketRecovery.framedTangentPacket frame
+      k q dt n site)) =
+      ∑ mode, (c19ContinuumSpeed^2 * k mode axis / tangentEnergy (k mode)) *
+        (tangentEnergy (k mode) * uniformCell2Density (q mode)) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
+
+public theorem problem_historical_periodic_native_scalar_packet_position :
+    ∀ (L : ℕ) [NeZero L]
+    (dt : ℝ) (n : ℕ) (q : PeriodicCubicMomentum L → UniformCell2)
+    (site : PeriodicCubicSite L) (component : Fin 2),
+    LeanDirac.FiniteStepPacketRecovery.nativeScalarPacket (fun mode site => periodicQuantizedAddChar
+      L mode site)
+      (periodicQuantizedMomentum L) (fun mode => q mode component) dt n site =
+      periodicPositiveNativePosition L (LeanDirac.FiniteStepPacketRecovery.amplitudesAtTick L dt n
+        q) site component :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position
+
+public theorem problem_historical_periodic_amplitudes_follow_recurrence :
+    ∀ (L : ℕ) (dt : ℝ) (n : ℕ)
+    (q : PeriodicCubicMomentum L → UniformCell2) (mode : PeriodicCubicMomentum L)
+    (_ : uniformVerletStable 19 dt (periodicQuantizedMomentum L mode))
+    (component : Fin 2),
+    LeanDirac.FiniteStepPacketRecovery.amplitudesAtTick L dt (n+2) q mode component =
+      (2 - uniformVerletStabilityParameter 19 dt (periodicQuantizedMomentum L mode) : ℝ) *
+        LeanDirac.FiniteStepPacketRecovery.amplitudesAtTick L dt (n+1) q mode component -
+          LeanDirac.FiniteStepPacketRecovery.amplitudesAtTick L dt n q mode component :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence
+
+public theorem problem_historical_tangent_readout_current_preserved :
+    ∀ (L : ℕ) [NeZero L] (dt : ℝ) (n : ℕ)
+    (q : PeriodicCubicMomentum L → UniformCell2) (axis : Fin 3),
+    periodicAveragedDiracCurrent axis (LeanDirac.FiniteStepPacketRecovery.tangentReadoutAtTick L dt
+      n q) =
+      ∑ mode, c19ContinuumSpeed^2 * periodicQuantizedMomentum L mode axis *
+        uniformCell2Density (q mode) :=
+  _root_.LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved
+
+public theorem problem_historical_transport_phase_rate_eq_mass_sq_div_energy :
+    ∀ (k : LatticeMomentum),
+    LeanDirac.PhaseHarmony.transportPhaseRate k = 19 ^ 2 / tangentEnergy k :=
+  _root_.LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy
+
+public theorem problem_historical_transport_clock_ratio_sqrt :
+    ∀ (k : LatticeMomentum),
+    LeanDirac.PhaseHarmony.transportClockRatio k = Real.sqrt (1 -
+      LeanDirac.PhaseHarmony.transportSpeedSq k / c19ContinuumSpeed ^ 2) :=
+  _root_.LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt
+
+public theorem problem_historical_transport_energy_clock_reciprocity :
+    ∀ (k : LatticeMomentum),
+    (tangentEnergy k / 19) * LeanDirac.PhaseHarmony.transportClockRatio k = 1 :=
+  _root_.LeanDirac.PhaseHarmony.transport_energy_clock_reciprocity
+
+public theorem problem_historical_directional_group_phase_reciprocity :
+    ∀ (k : LatticeMomentum) (j : Fin 3) (_ : k j ≠ 0),
+    LeanDirac.PhaseHarmony.groupVelocity k j * LeanDirac.PhaseHarmony.directionalPhaseVelocity k j =
+      c19ContinuumSpeed ^ 2 :=
+  _root_.LeanDirac.PhaseHarmony.directional_group_phase_reciprocity
+
+public theorem problem_historical_three_four_five_clock_control :
+    ∀ (k : LatticeMomentum)
+    (_ : LeanDirac.PhaseHarmony.transportSpeedSq k / c19ContinuumSpeed ^ 2 = 9 / 25),
+    LeanDirac.PhaseHarmony.transportClockRatio k = 4 / 5 :=
+  _root_.LeanDirac.PhaseHarmony.three_four_five_clock_control
+
+public theorem problem_historical_longitudinal_operator_square :
+    ∀ (k : LatticeMomentum) (_ : k ≠ 0) (z : CubicalCell4),
+    LeanDirac.PhaseHarmony.longitudinalOperator k (LeanDirac.PhaseHarmony.longitudinalOperator k z)
+      =
+      fun j => ((c19ContinuumSpeed ^ 2 : ℝ) : ℂ) * z j :=
+  _root_.LeanDirac.PhaseHarmony.longitudinal_operator_square
+
+public theorem problem_historical_longitudinal_variance_is_clock_square :
+    ∀ (k : LatticeMomentum) (_ : k ≠ 0)
+    (z : CubicalCell4) (_ : cubicalCell4Density z ≠ 0)
+    (_ : cubicalStandardHamiltonian 19 (uniformContinuumPx k) (uniformContinuumPy k)
+      (uniformContinuumPz k) z = fun j => (tangentEnergy k : ℂ) * z j),
+    LeanDirac.PhaseHarmony.longitudinalVariance k z = c19ContinuumSpeed ^ 2 *
+      LeanDirac.PhaseHarmony.transportClockRatio k ^ 2 :=
+  _root_.LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square
+
+public theorem problem_historical_normalized_longitudinal_rms_is_clock_ratio :
+    ∀ (k : LatticeMomentum) (_ : k ≠ 0)
+    (z : CubicalCell4) (_ : cubicalCell4Density z ≠ 0)
+    (_ : cubicalStandardHamiltonian 19 (uniformContinuumPx k) (uniformContinuumPy k)
+      (uniformContinuumPz k) z = fun j => (tangentEnergy k : ℂ) * z j),
+    Real.sqrt (LeanDirac.PhaseHarmony.longitudinalVariance k z) / c19ContinuumSpeed =
+      LeanDirac.PhaseHarmony.transportClockRatio k :=
+  _root_.LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio
+
+public theorem problem_historical_normalized_native_readout_rms_is_clock :
+    ∀ (k : LatticeMomentum) (_ : k ≠ 0)
+    (q : UniformCell2) (_ : cubicalCell4Density (LeanDirac.PhaseHarmony.positiveReadout k q) ≠ 0),
+    Real.sqrt (LeanDirac.PhaseHarmony.longitudinalVariance k (LeanDirac.PhaseHarmony.positiveReadout
+      k q)) / c19ContinuumSpeed =
+      LeanDirac.PhaseHarmony.transportClockRatio k :=
+  _root_.LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock
+
+public theorem problem_historical_one_cycle_negates :
+    ∀ (t : ℝ),
+    LeanDirac.Zitterbewegung.coherentState (t + LeanDirac.Zitterbewegung.period) = fun j =>
+      -LeanDirac.Zitterbewegung.coherentState t j :=
+  _root_.LeanDirac.Zitterbewegung.one_cycle_negates
+
+public theorem problem_historical_two_cycles_return :
+    ∀ (t : ℝ),
+    LeanDirac.Zitterbewegung.coherentState (t + 2 * LeanDirac.Zitterbewegung.period) =
+      LeanDirac.Zitterbewegung.coherentState t :=
+  _root_.LeanDirac.Zitterbewegung.two_cycles_return
+
+public theorem problem_historical_observables_return :
+    ∀ (t : ℝ),
+    LeanDirac.Zitterbewegung.velocity (t + LeanDirac.Zitterbewegung.period) =
+      LeanDirac.Zitterbewegung.velocity t ∧
+    LeanDirac.Zitterbewegung.positionReadout (t + LeanDirac.Zitterbewegung.period) =
+      LeanDirac.Zitterbewegung.positionReadout t ∧
+    cubicalCell4Density (LeanDirac.Zitterbewegung.coherentState (t +
+      LeanDirac.Zitterbewegung.period)) =
+      cubicalCell4Density (LeanDirac.Zitterbewegung.coherentState t) :=
+  _root_.LeanDirac.Zitterbewegung.observables_return
+
+public theorem problem_historical_half_cycle_not_return :
+    LeanDirac.Zitterbewegung.velocity (LeanDirac.Zitterbewegung.period / 2) ≠
+      LeanDirac.Zitterbewegung.velocity 0 :=
+  _root_.LeanDirac.Zitterbewegung.half_cycle_not_return
+
+public theorem problem_historical_both_copy_two_pi_endpoints :
+    ∀ (axis : Fin 3) (t : ℝ),
+    cubicalContinuousTurn (2 * Real.pi) axis
+        (cubicalDiracEmbedMinus (LeanDirac.Zitterbewegung.coherentState t)) =
+      cubicalDiracEmbedMinus (LeanDirac.Zitterbewegung.coherentState (t +
+        LeanDirac.Zitterbewegung.period)) ∧
+    cubicalContinuousTurn (2 * Real.pi) axis
+        (cubicalDiracEmbedPlus (LeanDirac.Zitterbewegung.coherentState t)) =
+      cubicalDiracEmbedPlus (LeanDirac.Zitterbewegung.coherentState (t +
+        LeanDirac.Zitterbewegung.period)) :=
+  _root_.LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints
+
+public theorem problem_historical_both_copy_four_pi_endpoints :
+    ∀ (axis : Fin 3) (t : ℝ),
+    cubicalContinuousTurn (4 * Real.pi) axis
+        (cubicalDiracEmbedMinus (LeanDirac.Zitterbewegung.coherentState t)) =
+      cubicalDiracEmbedMinus (LeanDirac.Zitterbewegung.coherentState (t + 2 *
+        LeanDirac.Zitterbewegung.period)) ∧
+    cubicalContinuousTurn (4 * Real.pi) axis
+        (cubicalDiracEmbedPlus (LeanDirac.Zitterbewegung.coherentState t)) =
+      cubicalDiracEmbedPlus (LeanDirac.Zitterbewegung.coherentState (t + 2 *
+        LeanDirac.Zitterbewegung.period)) :=
+  _root_.LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints
+
+public theorem problem_historical_same_spatial_spin_on_rest_branches :
+    ∀ (t : ℝ),
+    standardCubicalSpin 0 (LeanDirac.Zitterbewegung.positiveBranch t) =
+      (fun j => (-1 / 2 : ℂ) * LeanDirac.Zitterbewegung.positiveBranch t j) ∧
+    standardCubicalSpin 0 (LeanDirac.Zitterbewegung.negativeBranch t) =
+      (fun j => (-1 / 2 : ℂ) * LeanDirac.Zitterbewegung.negativeBranch t j) :=
+  _root_.LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches

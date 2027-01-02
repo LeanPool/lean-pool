@@ -18,6 +18,7 @@ public import LeanPool.C19FeynmanKac.Reversibility
 public import LeanPool.C19FeynmanKac.Semigroup
 public import LeanPool.C19FeynmanKac.Submission
 public import LeanPool.C19FeynmanKac.Survival
+public import LeanPool.C19FeynmanKac.TauCetiBridge
 public import LeanPool.C19FeynmanKac.TotalMass
 public import LeanPool.C19FeynmanKac.Uniformization
 public import LeanPool.C19FeynmanKac.WeightedBounds

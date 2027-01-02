@@ -31,6 +31,9 @@ main_declarations:
 - C19Wigner.phaseSpace_reversal
 - C19Wigner.native_wigner_overlap_conserved
 - C19Wigner.native_two_mode_negativity
+- C19Wigner.native_wigner_eq_hudson
+- C19Wigner.native_wigner_nonneg_iff_stabilizer
+- C19Wigner.period_three_nonstabilizer
 main_results:
 - declaration: C19Wigner.wigner_closed_native_tick
   informal: >-
@@ -61,6 +64,18 @@ main_results:
   informal: >-
     At a stable native timestep, two distinct occupied modes force a strictly negative
     Wigner value at every tick while both marginals are nonnegative.
+- declaration: C19Wigner.native_wigner_eq_hudson
+  informal: >-
+    The native readout equals the independent odd-dimensional Wigner function of the actual
+    synthesized component in the momentum-position convention.
+- declaration: C19Wigner.native_wigner_nonneg_iff_stabilizer
+  informal: >-
+    The native Wigner readout is everywhere nonnegative exactly when the synthesized component is
+    an independent discrete stabilizer state.
+- declaration: C19Wigner.period_three_nonstabilizer
+  informal: >-
+    For each stable timestep, a single period-three native packet has a first synthesized
+    component outside the independent stabilizer class at every committed tick.
 tags:
 - mathematical-physics
 - quantum-dynamics

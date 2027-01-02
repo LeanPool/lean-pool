@@ -28,6 +28,12 @@ main_declarations:
 - LeanEinstein.Stage2.massive_ball_clock
 - LeanEinstein.Stage2.measuredWeakSourceResponse
 - LeanEinstein.Stage2.NewtonShell.newton_shell
+- LeanEinstein.Stage2.NewtonShell.native_shell_to_tau_integral
+- LeanEinstein.Stage2.NewtonShell.native_tau_shell_regimes
+- LeanEinstein.Stage2.NewtonShell.native_ball_to_tau_integral
+- LeanEinstein.Stage2.NewtonShell.native_tau_ball_interior
+- LeanEinstein.Stage2.NewtonShell.native_tau_ball_center_positive
+- LeanEinstein.Stage2.NewtonShell.native_tau_ball_exterior
 main_results:
 - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   informal: A decaying tangent on the admitted rotating family has its magnitude-clock perturbation
@@ -45,6 +51,25 @@ main_results:
     For a prepared positive uniform shell on the V3.7 weak-source family, all interior
     differential clock readings tend to zero under refinement. At every exterior
     detector the limiting clock matches the separately evolved equal-energy point source.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_shell_to_tau_integral
+  informal: Positive measured shell energy on every mesh and the native refined clock readout converge
+    to the independently defined integrated Newtonian shell potential with exact reference-clock
+    normalization.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_tau_shell_regimes
+  informal: Independent shell integration supplies the interior and exterior limits on the separated
+    native detector preparations.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_ball_to_tau_integral
+  informal: Positive measured solid-ball energy and the native refinement give the independently
+    defined volume potential, with the null spherical boundary reconciled.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_interior
+  informal: Actual prepared solid-ball clock readout approaches the externally integrated quadratic
+    interior Newtonian potential.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_center_positive
+  informal: The native solid-ball centre has an explicit positive finite limiting readout for every
+    positive radius.
+- declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_exterior
+  informal: Exterior prepared native solid-ball readout approaches the imported potential with its
+    actual measured mass; no acceleration or general-relativity conclusion is asserted.
 tags:
 - mathematical-physics
 - discrete-green-function

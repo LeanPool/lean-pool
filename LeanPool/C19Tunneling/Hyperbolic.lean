@@ -9,6 +9,7 @@ module
 
 public import LeanPool.C19Tunneling.Decay
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 
 /-! # Hyperbolic form of the finite rectangular transmission coefficient -/
 
@@ -16,20 +17,33 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 namespace Tunneling
 
 noncomputable section
+open Polynomial Polynomial.Chebyshev
+
+/-- The native strip coefficient is precisely Mathlib's second-kind Chebyshev
+ polynomial at the scalar recurrence coefficient divided by two. This includes
+ the zero-width case via the independently defined index −1 polynomial. -/
+theorem strip_chebyshev (b : ℝ) (n : ℕ) :
+    stripPoly b n = (U ℝ ((n : ℤ)-1)).eval (b/2) := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [stripPoly]
+  | one => norm_num [stripPoly]
+  | more n ih₀ ih₁ =>
+    rw [stripPoly, ih₀, ih₁]
+    rw [show ((n+2 : ℕ) : ℤ)-1 = (n : ℤ)-1+2 by omega, U_add_two]
+    rw [show ((n+1 : ℕ) : ℤ)-1 = (n : ℤ)-1+1 by omega]
+    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X]
+    rw [show (2 : ℝ[X]).eval (b/2) = 2 by norm_num]
+    ring
 
 theorem strip_sinh_scaled (g : ℝ) (n : ℕ) :
     Real.sinh g * stripPoly (2 * Real.cosh g) n = Real.sinh ((n : ℝ) * g) := by
-  have hinv : Real.exp g * Real.exp (-g) = 1 := by
-    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have h := strip_closed hinv n
-  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul] at h
-  rw [show (n : ℝ) * (-g) = -((n : ℝ) * g) by ring] at h
-  have hcosh : Real.exp g + Real.exp (-g) = 2 * Real.cosh g := by
-    rw [Real.cosh_eq]
+  rw [strip_chebyshev, show 2 * Real.cosh g / 2 = Real.cosh g by ring]
+  have h := U_real_cosh g ((n : ℤ)-1)
+  have he : (((n : ℤ)-1 : ℤ) : ℝ)+1 = (n : ℝ) := by
+    push_cast
     ring
-  rw [hcosh] at h
-  rw [Real.sinh_eq, Real.sinh_eq]
-  linarith only [h]
+  rw [he] at h
+  simpa only [mul_comm] using h
 
 /-- The unit spatial phase of an exterior wave at site-to-site angle theta. -/
 def leadPhase (θ : ℝ) : ℂ := ⟨Real.cos θ, Real.sin θ⟩

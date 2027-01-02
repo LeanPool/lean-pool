@@ -20,7 +20,8 @@ open Set Filter Complex LeanDirac C19Core.CoarseGraining Stage1Native.SharedActi
 open scoped Topology
 noncomputable section
 
-private theorem bond_bound_scale {f : Profile CubicSite} {N : ℕ} {M : ℝ}
+/-- Scaling a native bond bound by the magnitude of a constant complex factor. -/
+theorem bond_bound_scale {f : Profile CubicSite} {N : ℕ} {M : ℝ}
     (z : ℂ) (h : BondBound N f M) :
     BondBound N (fun i => z * f i) (‖z‖ * M) := by
   intro j

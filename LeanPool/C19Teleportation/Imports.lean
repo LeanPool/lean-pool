@@ -12,6 +12,7 @@ public import LeanPool.C19Teleportation.Expansion
 public import LeanPool.C19Teleportation.History
 public import LeanPool.C19Teleportation.Messages
 public import LeanPool.C19Teleportation.Privacy
+public import LeanPool.C19Teleportation.QuantumAlgComparison
 public import LeanPool.C19Teleportation.Recovery
 public import LeanPool.C19Teleportation.Reference
 public import LeanPool.C19Teleportation.Resolution

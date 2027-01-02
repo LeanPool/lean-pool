@@ -8,6 +8,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.C19Liouville
 public import LeanPool.C19Liouville.Consequences
+public import LeanPool.C19Liouville.MathlibSymplectic
 public import LeanPool.C19Liouville.Native
 public import LeanPool.C19Liouville.Staggered
 public import LeanPool.C19Liouville.Submission

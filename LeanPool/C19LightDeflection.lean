@@ -8,6 +8,7 @@ module
 
 public import LeanPool.C19LightDeflection.CarrierEnergy
 public import LeanPool.C19LightDeflection.FlightReturn
+public import LeanPool.C19LightDeflection.GlobalImpulse
 
 /-
 Upstream license for the imported material
@@ -38,13 +39,16 @@ SOFTWARE.
 /-!
 # Finite-time transverse energy transport in a nonlinear C19 lattice
 
-Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
+Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/6081d477354a97e768dcfc0b87b9c3df13c734ec
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LightDeflection.Dynamic.behindTip`, `LightDeflection.Dynamic.allSitesTest`,
   `LightDeflection.Dynamic.noUniversalLimit`, `LightDeflection.Dynamic.cannotReverseAlone`,
   `LightDeflection.Dynamic.weakPassage`, `LightDeflection.Dynamic.Flyby.complete`,
-  `LightDeflection.Dynamic.Flyby.Carrier.balance`
+  `LightDeflection.Dynamic.Flyby.Carrier.balance`,
+  `LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse`,
+  `LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw`,
+  `LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse`
 Tags: mathematical-physics, lattice-dynamics, energy-transport, waves
 MSC: 39A14, 78A25
 -/

@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.KleinGordonDerivation.Core.IndependentTauCetiTarget
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
@@ -170,4 +171,40 @@ public theorem problem_native_rotating_integrated_tail :
         (∑' x, p x ^ 2) - ∑ x ∈ coreWindow S n, p x ^ 2 ≤
           6859 * S.card * (M / 9) ^ 2 * (12 / 17 : ℝ) ^ (n + 1)) ∧
       Tendsto (fun n => ∑ x ∈ coreWindow S n, p x ^ 2) atTop (𝓝 (∑' x, p x ^ 2)) :=
+  sorry
+
+open scoped Laplacian
+
+public theorem problem_native_sampled_energy_to_independent_target :
+    ∀ (ξ : FourierSpace),
+    Tendsto (fun h => sampledEnergySq h (fourierWaveVector ξ)) (𝓝[≠] 0)
+      (𝓝 (361 - 12 * TauCeti.laplacianSymbol ξ)) :=
+  sorry
+
+public theorem problem_native_kg_solves_independent_laplacian :
+    ∀ (positive : Bool) (ξ x : FourierSpace) (t : ℝ),
+    deriv (deriv (fun s => independentKGReadout positive ξ s x)) t -
+      12 * Δ (independentKGReadout positive ξ t) x +
+      361 * independentKGReadout positive ξ t x = 0 :=
+  sorry
+
+public theorem problem_native_rest_envelope_to_independent_phase :
+    ∀ (ξ : FourierSpace) (t : ℝ),
+    Tendsto (fun h => Complex.exp (((-t * scaledEnvelopeFrequency h
+      (fourierWaveVector ξ) : ℝ) : ℂ) * Complex.I)) (𝓝[≠] 0)
+      (𝓝 (TauCeti.phaseSymbol TauCeti.laplacianSymbol ((6 / 19 : ℝ) * t) ξ)) :=
+  sorry
+
+public theorem problem_independent_native_mode_witness :
+    ∀ (h : ℝ) (_hh : h ≠ 0),
+    ∃ ξ : FourierSpace,
+      ξ ≠ 0 ∧
+      (∀ phase s, scalarNext chi0 (sampleStep h (fourierWaveVector ξ))
+        (mode (scaleWave h (fourierWaveVector ξ)) (phase +
+          sampleStep h (fourierWaveVector ξ) * sampledOmega h (fourierWaveVector ξ)))
+        (mode (scaleWave h (fourierWaveVector ξ)) phase) s =
+        mode (scaleWave h (fourierWaveVector ξ)) (phase -
+          sampleStep h (fourierWaveVector ξ) * sampledOmega h (fourierWaveVector ξ)) s) ∧
+      independentKGReadout true ξ 0 0 = 1 ∧
+      0 < modeKineticSq (fourierWaveVector ξ) :=
   sorry

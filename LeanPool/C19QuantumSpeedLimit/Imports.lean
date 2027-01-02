@@ -12,6 +12,7 @@ public import LeanPool.C19QuantumSpeedLimit.Centered
 public import LeanPool.C19QuantumSpeedLimit.Earliest
 public import LeanPool.C19QuantumSpeedLimit.Fidelity
 public import LeanPool.C19QuantumSpeedLimit.FreeOrbit
+public import LeanPool.C19QuantumSpeedLimit.FubiniStudyBridge
 public import LeanPool.C19QuantumSpeedLimit.MandelstamTamm
 public import LeanPool.C19QuantumSpeedLimit.NativeOrbit
 public import LeanPool.C19QuantumSpeedLimit.PeriodicBasis

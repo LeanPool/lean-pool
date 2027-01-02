@@ -27,6 +27,11 @@ main_declarations:
 - LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
 - LeanNoether.canonical_momentum_is_kinetic_directional_derivative
 - LeanNoether.phaseLinkCharge_conserved
+- LeanNoether.TauCetiComparison.native_euler_lagrange
+- LeanNoether.TauCetiComparison.native_lagrangianVariation_zero
+- LeanNoether.TauCetiComparison.charge_identification
+- LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved
+- LeanNoether.TauCetiComparison.uniform_unit_charge
 main_results:
 - declaration: LeanNoether.substrate_potential_phase_contraction_zero
   informal: The complete finite potential has zero real directional derivative along the common
@@ -42,6 +47,21 @@ main_results:
   informal: At a nonzero time step, every centered solution of the full two-field
     Euler–Lagrange equation preserves both canonical phase charges from the incoming time
     link to the outgoing time link.
+- declaration: LeanNoether.TauCetiComparison.native_euler_lagrange
+  informal: Continuous real coordinates that solve the native force equation satisfy TauCeti’s independent
+    Fréchet Euler–Lagrange condition.
+- declaration: LeanNoether.TauCetiComparison.native_lagrangianVariation_zero
+  informal: The complete native common phase tangent has zero independent first-prolongation Lagrangian
+    variation.
+- declaration: LeanNoether.TauCetiComparison.charge_identification
+  informal: The independent Noether charge exactly equals the native canonical kinetic phase pairing.
+- declaration: LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved
+  informal: The independent TauCeti Noether theorem proves constancy of the native common phase charge
+    along every continuous trajectory satisfying the complete native force equation on an open preconnected
+    interval.
+- declaration: LeanNoether.TauCetiComparison.uniform_unit_charge
+  informal: The explicitly defined uniform one-site rotation has native phase charge one at
+    every time.
 tags:
 - symmetry
 - conservation-law

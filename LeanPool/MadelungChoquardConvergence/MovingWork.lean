@@ -49,50 +49,6 @@ structure MovingTemporalBudget (h eps : ℝ) (z : ℂ) (ref : History)
   regulatorChange : ∀ i,
     ‖centeredAlignedIncrement 1 (fun j i => (ref j).2 i - 19) n i‖ ≤ h * eps ^ 4 * B
 
-private theorem middle_force_budget (h eps : ℝ) (hh : h ≠ 0) (he : 0 < eps) (he₁ : eps ≤ 1)
-    (z : ℂ) (live ref : History) (n : ℕ) {K D : ℝ} (hK : 0 < K) (hS : 15 * K ≤ eps ^ 2)
-    (href : SlowSpatialReference h eps ref n D) :
-    let u := fun j i => (live j).1 i - (ref j).1 i
-    let v := fun j i => (live j).2 i - (ref j).2 i
-    let p := (ref (n + 1)).1
-    let b := fun i => (ref (n + 1)).2 i - 19
-    IncomingEnergyBounds h eps z u v n K →
-    Tendsto (u (n + 1)) cofinite (𝓝 0) → Tendsto (v (n + 1)) cofinite (𝓝 0) →
-    SpatialBound 2 (fun i => matterErrorInput h live ref n i / (h : ℂ) ^ 2-
-      leadingMatterForce (p i) (b i) (u (n + 1) i) (v (n + 1) i)) (2000 * eps ^ 2 * K + D) ∧
-    SpatialBound 2 (fun i => regulatorErrorInput h live ref n i / (h : ℂ) ^ 2-
-      leadingRegulatorForce (p i) (u (n + 1) i)) (2000 * eps ^ 2 * K + D) := by
-  intro u v p b hin hfu hfv
-  have hP : eps ^ 2 ≤ 1 := by simpa using pow_le_pow_left₀ he.le he₁ 2
-  have hA : SpatialBound 3 (stencil infiniteC19 (fun i => (19 + b i) * p i)) (eps ^ 2) := by
-    have h (i : CubicSite) : 19 + b i = (ref (n + 1)).2 i := by dsimp only [b]; ring
-    simpa only [h] using href.area
-  have heq : (15 * K / 3) ^ 2 = (5 * K) ^ 2 := by ring
-  obtain ⟨hm, hc⟩ := live_middle_force_from_bonds h hh live ref n
-    (P := eps ^ 2) (A := eps) (B := 1) (U := 2 * K / eps) (K := 15 * K) (Dp := D) (Dc := D)
-    (sq_pos_of_pos he) hP he zero_lt_one (by positivity) hS href.matterPointwise
-      href.regulatorPointwise
-    href.matterBonds href.regulatorBonds hA href.matterThird href.regulatorSixth hin.matterMiddle
-      hfu hfv
-    hin.matterBonds.1 hin.regulatorBonds.1 (heq ▸ hin.matterBonds.2) (heq ▸ hin.regulatorBonds.2)
-    href.matterDefect href.regulatorDefect
-  have hε₃ : eps ^ 3 ≤ eps ^ 2 := by rw [pow_succ]; exact mul_le_of_le_one_right (sq_nonneg eps) he₁
-  have hS₀ : 0 ≤ 15 * K := by positivity
-  have hS₁ : 15 * K ≤ 1 := hS.trans hP
-  have hS₂ : (15 * K) ^ 2 ≤ 1 := by simpa using pow_le_pow_left₀ hS₀ hS₁ 2
-  have hP4 : eps ^ 4 ≤ eps ^ 2 := by
-    rw [show eps ^ 4 = eps ^ 2 * eps ^ 2 by ring]
-    exact mul_le_of_le_one_right (sq_nonneg eps) hP
-  have hwell₀ := mul_le_mul_of_nonneg_right hS₂ (show 0 ≤ 20 * eps ^ 4 * (15 * K) by positivity)
-  have hwell₁ := mul_le_mul_of_nonneg_right hP4 (show 0 ≤ 600 * K by positivity)
-  have h₃ := mul_le_mul_of_nonneg_right hε₃ hK.le
-  have h₀ : 0 ≤ eps ^ 2 * K := by positivity
-  have hdiv (r : ℝ) : r * (eps ^ 2) ^ 2 * (2 * K / eps) = r * (2 * eps ^ 3 * K) := by
-    field_simp [he.ne']
-  refine ⟨hm.mono (by rw [hdiv 11]; nlinarith only [h₃, h₀]), hc.mono ?_⟩
-  rw [hdiv 6]
-  nlinarith only [h₃, h₀, hwell₀, hwell₁]
-
 /-- One native slow-time energy inequality with a time-varying comparison.
 The outgoing error norms used to bound work are derived from the incoming
 link. No outgoing small-energy assumption is used. -/
@@ -193,7 +149,8 @@ theorem Launch.moving_relative_work (u₀ : Launch) (ref : History) (n : ℕ)
   rw [show 38 * (2 * eps ^ 2 * (B / eps) + eps * B) = 114 * eps * B by
     field_simp [he.ne']
     ring] at hL
-  obtain ⟨hm, hχ⟩ := middle_force_budget h eps hh.ne' he he₁ z live ref n hK hsmall href hin hfu hfv
+  obtain ⟨hm, hχ⟩ := C19SchrodingerPoisson.slow_middle_remainders h eps hh.ne' he he₁
+    z live ref n hK hsmall href hin hfu hfv
   obtain ⟨hmc, hχc⟩ := leading_force_centering_spatial P b (u (n + 1)) (v (n + 1)) a ba U V
     (P := 2 * eps ^ 2) (Db := eps ^ 3 * K) (by positivity) (by positivity) hin.matterMiddle
       htime.matterCentering

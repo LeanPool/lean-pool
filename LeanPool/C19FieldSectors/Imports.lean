@@ -18,6 +18,7 @@ public import LeanPool.C19FieldSectors.NewtonShell.Native
 public import LeanPool.C19FieldSectors.NewtonShell.Observers
 public import LeanPool.C19FieldSectors.NewtonShell.Potential
 public import LeanPool.C19FieldSectors.NewtonShell.Surface
+public import LeanPool.C19FieldSectors.NewtonShell.TauCetiPotential
 public import LeanPool.C19FieldSectors.NewtonShell.Theorem
 public import LeanPool.C19FieldSectors.Stage1
 public import LeanPool.C19FieldSectors.Stage1.Equations

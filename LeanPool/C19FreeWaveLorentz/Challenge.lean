@@ -26,6 +26,8 @@ public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
 public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
 public import LeanPool.C19FreeWaveLorentz.CommonClock
 public import LeanPool.C19FreeWaveLorentz.MovingFringe
+public import LeanPool.C19FreeWaveLorentz.TauCetiBridge
+public import LeanPool.C19FreeWaveLorentz.ThomasWigner
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -321,4 +323,110 @@ public theorem problem_signed_record :
       |p m j - offset m - power k m j| ≤ 2 * ε)
     (_margin : 4 * ε + 2 * ε ^ 2 < sin slip),
     (0 < observedTurn p n ↔ k = π / 2) ∧ (observedTurn p n < 0 ↔ k = -(π / 2)) :=
+  sorry
+
+open LeanLorentz.TauCetiBridge
+
+/-- The selected native continuum shell readout transforms under the independent Lorentzian Spin
+group action in each of the three signed axial charts. -/
+public theorem problem_native_observed_shell_tauCeti :
+    ∀ (branch : PropagatingBranch) (axis : Fin 3)
+    (r : ℝ) (k : LeanDirac.LatticeMomentum),
+      coordinates axis (observedMomentum branch (boostedWaveMomentum branch axis r k)) =
+      spinLift (signedRapidity axis r) • coordinates axis (observedMomentum branch k) :=
+  sorry
+
+/-- For prepared native input and output packet charts satisfying the imported spin action on their
+observed mode and event coordinates, finite-spacing phase error remains bounded by the two
+existing native chart errors. -/
+public theorem problem_native_packet_tauCeti_phase_bound :
+    ∀ {J : Type*} [Fintype J] {branch :
+  PropagatingBranch}
+    (a b : PacketChart J branch) (amplitude : J → ℂ) (t t' : ℝ) (x x' : Fin 3 → ℝ)
+    (axis : Fin 3) (r : ℝ)
+    (_ : ∀ i, coordinates axis (observedMomentum branch (b.k i)) =
+      spinLift (signedRapidity axis r) • coordinates axis (observedMomentum branch (a.k i)))
+    (_ : coordinates axis (observedEvent t' x') =
+      spinLift (signedRapidity axis r) • coordinates axis (observedEvent t x)),
+      ‖chartPacket a amplitude t x - chartPacket b amplitude t' x'‖ ≤
+      chartError a amplitude t + chartError b amplitude t' :=
+  sorry
+
+/-- A genuinely nonzero massive boost connects prepared rest and moving charts with native axial
+momenta 0 and 1/8, exact imported shell action and unit input packet amplitude. -/
+public theorem problem_native_nonzero_tauCeti_matter_boost :
+    ∃ (r : ℝ) (a b : PacketChart Unit .matter), r ≠ 0 ∧
+      a.k () = axialMomentum 0 ∧ b.k () = axialMomentum (1/8) ∧
+      coordinates 0 (observedMomentum .matter (b.k ())) =
+        spinLift (signedRapidity 0 r) • coordinates 0 (observedMomentum .matter (a.k ())) ∧
+      chartPacket a (fun _ => 1) 0 (fun _ => 0) = 1 :=
+  sorry
+
+public theorem problem_inherited_half_commutator_01 :
+    ∀ (z : CubicalCell4),
+    (fun component => (1 / 2 : ℂ) *
+      (standardCubicalBoost 0 (standardCubicalBoost 1 z) component -
+       standardCubicalBoost 1 (standardCubicalBoost 0 z) component)) =
+      fun component => (-Complex.I / 2) * standardCubicalSpin 2 z component :=
+  sorry
+
+public theorem problem_inherited_half_commutator_12 :
+    ∀ (z : CubicalCell4),
+    (fun component => (1 / 2 : ℂ) *
+      (standardCubicalBoost 1 (standardCubicalBoost 2 z) component -
+       standardCubicalBoost 2 (standardCubicalBoost 1 z) component)) =
+      fun component => (-Complex.I / 2) * standardCubicalSpin 0 z component :=
+  sorry
+
+public theorem problem_inherited_half_commutator_20 :
+    ∀ (z : CubicalCell4),
+    (fun component => (1 / 2 : ℂ) *
+      (standardCubicalBoost 2 (standardCubicalBoost 0 z) component -
+       standardCubicalBoost 0 (standardCubicalBoost 2 z) component)) =
+      fun component => (-Complex.I / 2) * standardCubicalSpin 1 z component :=
+  sorry
+
+public theorem problem_finite_boost_order_defect_01 :
+    ∀ (a b : ℝ) (z : CubicalCell4),
+    (fun component =>
+      standardCubicalFiniteBoost 0 a
+          (standardCubicalFiniteBoost 1 b z) component -
+        standardCubicalFiniteBoost 1 b
+          (standardCubicalFiniteBoost 0 a z) component) =
+      fun component =>
+        2 * (Real.sinh (a / 2) : ℂ) * (Real.sinh (b / 2) : ℂ) *
+          standardCubicalPlaneBivector 2 z component :=
+  sorry
+
+public theorem problem_finite_wigner_spinor_factorization :
+    ∀ (a b : ℝ) (z : CubicalCell4),
+    finiteWignerRotor a b (finiteResultantBoost a b z) =
+      standardCubicalFiniteBoost 0 a
+        (standardCubicalFiniteBoost 1 b z) :=
+  sorry
+
+public theorem problem_finite_resultant_boost_mass_shell :
+    ∀ (a b : ℝ),
+    finiteBoostEvenNorm a b ^ 2 -
+      finiteResultantX a b ^ 2 - finiteResultantY a b ^ 2 = 1 :=
+  sorry
+
+public theorem problem_finite_wigner_angle_ratio :
+    ∀ (a b : ℝ),
+    Real.tan (-(finiteWignerAngle a b / 2)) =
+      finiteBoostPlane a b / finiteBoostScalar a b :=
+  sorry
+
+public theorem problem_finite_wigner_rotor_eq_inherited_turn :
+    ∀ (a b : ℝ) (z : CubicalCell4),
+    finiteWignerRotor a b z =
+      standardCubicalContinuousTurn (finiteWignerAngle a b) 2 z :=
+  sorry
+
+public theorem problem_finite_wigner_inherited_turn_factorization :
+    ∀ (a b : ℝ) (z : CubicalCell4),
+    standardCubicalContinuousTurn (finiteWignerAngle a b) 2
+        (finiteResultantBoost a b z) =
+      standardCubicalFiniteBoost 0 a
+        (standardCubicalFiniteBoost 1 b z) :=
   sorry

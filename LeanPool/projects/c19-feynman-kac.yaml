@@ -3,7 +3,8 @@ title: Finite C19 Feynman–Kac path formula and killed-kernel bounds
 summary: >-
   An action-derived finite-periodic imaginary-time generator has a Poisson
   path expansion and quantitative killed-kernel bounds for a declared
-  nonnegative static potential. The port excludes the owner's separate Tau Ceti bridge.
+  nonnegative static potential. The independent Tau Ceti transition and
+  Mathlib Poisson expectation are identified on the same native generator.
 branch: mathematical physics
 entry_module: LeanPool.C19FeynmanKac
 authors:
@@ -23,6 +24,10 @@ provenance_evidence: >-
   implemented the Lean proofs and downstream module-system port.
 main_declarations:
 - C19FeynmanKac.nonzero_killing_control
+- C19FeynmanKac.native_tauUniformized_matrix
+- C19FeynmanKac.native_tauPoisson_integrable
+- C19FeynmanKac.native_tauPoisson_expectation
+- C19FeynmanKac.tauPoisson_nonzero_killing_expectation
 main_results:
 - declaration: C19FeynmanKac.periodic_feynman_kac_path
   informal: >-
@@ -36,6 +41,22 @@ main_results:
   informal: >-
     A positive static killing floor exponentially bounds the total absolute
     amount of arbitrary signed data.
+- declaration: C19FeynmanKac.native_tauUniformized_matrix
+  informal: >-
+    The action-derived finite imaginary-time exponential equals the series of powers of
+    its independently uniformized transition.
+- declaration: C19FeynmanKac.native_tauPoisson_integrable
+  informal: >-
+    The signed terminal path payoff is integrable against the independent Poisson measure
+    for admissible static nonnegative killing.
+- declaration: C19FeynmanKac.native_tauPoisson_expectation
+  informal: >-
+    The native finite generator payoff equals the actual independently defined Poisson
+    integral.
+- declaration: C19FeynmanKac.tauPoisson_nonzero_killing_expectation
+  informal: >-
+    A period-five nonzero unit potential has exact Poisson survival exp(-1) at imaginary
+    time one.
 tags:
 - mathematical-physics
 - probability

@@ -9,9 +9,9 @@ source:
   title: LeanAiryDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
+  url: https://github.com/gpartin/LeanAiryDerivation/tree/4d7c935374fb073deb78da601294351f256fed82
   github_repo: gpartin/LeanAiryDerivation
-  commit: fc6ebb883a2912835c0bf1161ee4070dd4468fab
+  commit: 4d7c935374fb073deb78da601294351f256fed82
 license: MIT
 status: verified
 provenance: AI
@@ -20,6 +20,9 @@ main_declarations:
 - C19Airy.freeTruncation_airy_error
 - C19Airy.witness_cutoff_match
 - C19Airy.explicit_witness
+- C19Airy.airyProfile_eq_tauCeti
+- C19Airy.freeTruncation_tauCeti_error
+- C19Airy.witness_tauCeti_match
 main_results:
 - declaration: C19Airy.freeTruncation_airy_error
   informal: "The truncated cubic Fourier packet approaches a parabolically translated Airy profile with an explicit tail bound."
@@ -27,6 +30,12 @@ main_results:
   informal: "A single prepared spectrum meets a uniform amplitude budget on the fixed scan at three native ticks."
 - declaration: C19Airy.explicit_witness
   informal: "The same centered packet has positive weight, a fixed intensity center, and a positive peak second difference."
+- declaration: C19Airy.airyProfile_eq_tauCeti
+  informal: "Exact symmetric native limit identifies independently defined Ai with the factor 2π."
+- declaration: C19Airy.freeTruncation_tauCeti_error
+  informal: "Native translated finite cutoff retains its explicit error against independent Ai."
+- declaration: C19Airy.witness_tauCeti_match
+  informal: "The certified three-tick native packet matches the independent translated Ai modulus with error at most 1/16."
 tags:
 - mathematical-physics
 - quantum-dynamics

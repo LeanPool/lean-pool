@@ -33,6 +33,27 @@ main_declarations:
 - C19Born.Memory.symmetry_iff
 - C19Born.Memory.two_contacts
 - C19Born.Memory.equal_weights_no_wins
+- C19Born.TauCetiComparison.native_charge_to_ray
+- C19Born.TauCetiComparison.complete_probability_mass
+- C19Born.TauCetiComparison.native_charge_range
+- C19Born.TauCetiComparison.native_charge_zero_iff
+- C19Born.TauCetiComparison.native_charge_one_iff
+- C19Born.TauCetiComparison.unequal_native_ray_weights
+- C19Born.TauCetiComparison.native_ray_angle
+- C19Born.TauCetiComparison.native_charge_to_reference_ray
+- C19Born.TauCetiComparison.complex_reference_witness
+- C19Born.MathlibProjectionComparison.positive_filter_eq
+- C19Born.MathlibProjectionComparison.negative_filter_eq
+- C19Born.MathlibProjectionComparison.independent_projection_pair
+- C19Born.MathlibProjectionComparison.independent_norm_partition
+- C19Born.MathlibProjectionComparison.native_charge_to_projector_norms
+- C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities
+- C19Born.MathlibProjectionComparison.coordinate_native_outcomes
+- C19Born.AxQMComparison.native_measurement_projective
+- C19Born.AxQMComparison.positive_measurement_filter
+- C19Born.AxQMComparison.negative_measurement_filter
+- C19Born.AxQMComparison.native_charge_to_measurement
+- C19Born.AxQMComparison.independent_unequal_measurement_witness
 main_results:
 - declaration: C19Born.Angles.unique_split
   informal: Reconstruction and the two opposite eigenvalues uniquely determine the components.
@@ -55,6 +76,71 @@ main_results:
 - declaration: C19Born.Memory.equal_weights_no_wins
   informal: Positive equal input weights coexist with two responses and zero strict wins at all sampled
     times for the symmetric preparation and sufficiently small nonzero steps.
+- declaration: C19Born.TauCetiComparison.native_charge_to_ray
+  informal: For any nonzero native prepared rest amplitude on the first cube axis, the normalized
+    native action charge equals the imported ray transition probability, with explicit sign convention.
+- declaration: C19Born.TauCetiComparison.complete_probability_mass
+  informal: The two independent coordinate-ray probabilities sum to one for the actual nonzero source
+    amplitudes.
+- declaration: C19Born.TauCetiComparison.native_charge_range
+  informal: The imported probability bounds give the exact native charge fraction range from zero
+    to one.
+- declaration: C19Born.TauCetiComparison.native_charge_zero_iff
+  informal: A native charge fraction is zero exactly when the selected coordinate inner product,
+    equivalently that amplitude, vanishes.
+- declaration: C19Born.TauCetiComparison.native_charge_one_iff
+  informal: A native charge fraction is one precisely when the independent source and selected coordinate
+    rays are equal.
+- declaration: C19Born.TauCetiComparison.unequal_native_ray_weights
+  informal: The actual non-normalized native input (3,4) gives the two imported probabilities 9/25
+    and 16/25 and the same native charge fractions; no physical detector frequency follows.
+- declaration: C19Born.TauCetiComparison.native_ray_angle
+  informal: For arbitrary nonzero native transverse source and reference amplitudes, the imported
+    transition probability is the native polarization half-angle expression, including relative complex
+    phase.
+- declaration: C19Born.TauCetiComparison.native_charge_to_reference_ray
+  informal: Both actual native component action-charge fractions for the analyzer axis determined
+    by an arbitrary nonzero reference amplitude equal its independent ray transition probability
+    and its complement.
+- declaration: C19Born.TauCetiComparison.complex_reference_witness
+  informal: An off-coordinate complex input and reference with distinct native polarizations give
+    exact 9/10 and 1/10 ray and charge weights, without a detector-frequency claim.
+- declaration: C19Born.MathlibProjectionComparison.positive_filter_eq
+  informal: The actual native positive spin filter for any nonzero reference is Mathlib’s independent
+    orthogonal projection onto its complex span, with normalization built in.
+- declaration: C19Born.MathlibProjectionComparison.negative_filter_eq
+  informal: The native negative filter is Mathlib’s orthogonal projection onto the orthogonal complement
+    of the reference line.
+- declaration: C19Born.MathlibProjectionComparison.independent_projection_pair
+  informal: Both independent operators are symmetric idempotent projections on complementary subspaces
+    and sum to the identity.
+- declaration: C19Born.MathlibProjectionComparison.independent_norm_partition
+  informal: The native projected densities sum exactly to the source density by Mathlib’s Pythagorean
+    projection theorem.
+- declaration: C19Born.MathlibProjectionComparison.native_charge_to_projector_norms
+  informal: The two actual normalized component action-charge fractions equal the two independent
+    normalized squared projection norms.
+- declaration: C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities
+  informal: Both normalized independent projector weights are the independent TauCeti ray transition
+    probability and its complement, summing to one.
+- declaration: C19Born.MathlibProjectionComparison.coordinate_native_outcomes
+  informal: For either coordinate outcome, the original native charge fraction equals the independently
+    normalized squared orthogonal projection on the corresponding coordinate basis line.
+- declaration: C19Born.AxQMComparison.native_measurement_projective
+  informal: The actual reference-generated orthonormal basis defines an independent AxQM projective
+    measurement on the finite normalized readout carrier.
+- declaration: C19Born.AxQMComparison.positive_measurement_filter
+  informal: The first independently constructed measurement operator equals the actual native positive
+    spin filter for every complex nonzero reference.
+- declaration: C19Born.AxQMComparison.negative_measurement_filter
+  informal: The independent resolution of identity gives the other actual native spin filter.
+- declaration: C19Born.AxQMComparison.native_charge_to_measurement
+  informal: The two actual normalized native rest action-charge fractions coincide with the independently
+    defined projective measurement probabilities for arbitrary nonzero prepared complex source and
+    reference. No physical outcome or empirical frequency follows.
+- declaration: C19Born.AxQMComparison.independent_unequal_measurement_witness
+  informal: An off-coordinate complex source and reference give two exact independent measurement
+    probabilities 9/10 and 1/10, by the verified native action ratios.
 tags:
 - mathematical-physics
 - polarization

@@ -9,6 +9,7 @@ public import LeanPool.C19YoungInterference.Causality
 public import LeanPool.C19YoungInterference.OutgoingScreen
 public import LeanPool.C19YoungInterference.Propagation
 public import LeanPool.C19YoungInterference.ScreenWitness
+public import LeanPool.C19YoungInterference.HelmholtzComparison
 
 /-!
 # Local Young interference on the C19 lattice
@@ -17,7 +18,12 @@ Source: url:https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/2c31
 Authors: G. D. Partin
 Status: verified
 Main declarations: `YoungInterference.ScreenWitness.live_controls`,
-  `YoungInterference.OutgoingScreen.screen_family`, `YoungInterference.OutgoingScreen.far_family`
+  `YoungInterference.OutgoingScreen.screen_family`, `YoungInterference.OutgoingScreen.far_family`,
+  `YoungInterference.HelmholtzComparison.outgoing_tone_eq_helmholtz`,
+  `YoungInterference.HelmholtzComparison.pair_tone_eq_helmholtz`,
+  `YoungInterference.HelmholtzComparison.kernel_screen_power_eq_native`,
+  `YoungInterference.HelmholtzComparison.native_screen_family_helmholtz`,
+  `YoungInterference.HelmholtzComparison.kernel_screen_midline_controls`
 Tags: mathematical-physics, lattice-waves, wave-optics
 MSC: 78A05, 65M12
 -/

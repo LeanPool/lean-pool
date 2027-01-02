@@ -8,8 +8,8 @@ module
 
 public import LeanPool.C19Talbot.Rational
 public import Mathlib.Data.ZMod.Units
-import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
-import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Basic
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Basic
 
 /-! # Autocorrelation of the finite quadratic phase -/
 
@@ -293,6 +293,27 @@ theorem even_nonzero_weight_count {p : ℤ} {k : ℕ} [NeZero (2 * k)]
     Nat.card {r : ZMod (2 * k) // gaussWeight p (2 * k) r ≠ 0} = k := by
   rw [Nat.card_congr (Equiv.subtypeEquivRight (even_weight_ne_zero_iff hp)),
     ← Nat.card_congr (evenSurvivors k), Nat.card_fin]
+
+open TauCeti.FiniteQuadraticModule in
+/-- New full complex phase, reusing the accepted private square-completion and
+odd cyclic character-sum bridges; no second implementation of those lemmas. -/
+theorem tau_odd_native_weight_phase {p : ℤ} {q : ℕ} [NeZero q]
+    (hp : IsCoprime p (q : ℤ)) (hq : Odd q) (r b : ZMod q)
+    (hb : (2 : ZMod q) * (p : ZMod q) * b = r) :
+    gaussWeight p q r = (q : ℂ)⁻¹ *
+      ((Real.sqrt q : ℂ) * TauCeti.expCircle
+        (ZMod.toRatAddCircle 8 (oddCyclic q hq (2*p)).gaussSign) *
+          ZMod.stdAddChar (-(p : ZMod q)*b^2)) := by
+  have h2 : IsUnit (2 : ZMod q) := by
+    exact_mod_cast (ZMod.isUnit_iff_coprime 2 q).2 hq.coprime_two_left
+  have hunit := h2.mul ((ZMod.isUnit_intCast_iff_isCoprime p q).2 hp.symm)
+  have hnd : (oddCyclic q hq (2*p)).IsNondegenerate := by
+    apply (isNondegenerate_oddCyclic_iff q hq (2*p)).2
+    apply (ZMod.isUnit_intCast_iff_isCoprime (2*p) q).1
+    simpa only [Int.cast_mul, Int.cast_ofNat] using hunit
+  rw [gaussWeight_eq_raw, rawGauss_complete_square hb,
+    ← oddCyclic_gaussSum_eq_chirp p q hq, hnd.gaussSum_eq, natCard_oddCyclic]
+  ring
 
 end
 end C19Talbot

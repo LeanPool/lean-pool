@@ -111,3 +111,4 @@ public import LeanPool.SchrodingerPoissonConvergence.StepTemporal
 public import LeanPool.SchrodingerPoissonConvergence.StepWork
 public import LeanPool.SchrodingerPoissonConvergence.Submission
 public import LeanPool.SchrodingerPoissonConvergence.Synthesis
+public import LeanPool.SchrodingerPoissonConvergence.TauCetiRadialPotential

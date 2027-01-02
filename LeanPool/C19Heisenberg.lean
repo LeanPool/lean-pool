@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Heisenberg.Spin
+public import LeanPool.C19Heisenberg.TauCetiComparison
 
 /-!
 # Sharp long-wave uncertainty on the C19 lattice
@@ -15,7 +16,13 @@ Source: url:https://github.com/gpartin/leanheisenbergderivation/tree/9bdcee18bf3
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Heisenberg.unique_gain`, `C19Heisenberg.four_component`,
-  `C19Heisenberg.optimal`, `C19Heisenberg.dirac_sharp`
+  `C19Heisenberg.optimal`, `C19Heisenberg.dirac_sharp`,
+  `C19Heisenberg.TauCetiComparison.compressed_formalAdjoint`,
+  `C19Heisenberg.TauCetiComparison.composed_image`,
+  `C19Heisenberg.TauCetiComparison.commutator_expectation`,
+  `C19Heisenberg.TauCetiComparison.centered_commutator_from_products`,
+  `C19Heisenberg.TauCetiComparison.robertson_schrodinger`,
+  `C19Heisenberg.TauCetiComparison.nontrivial_witness`
 Tags: mathematical-physics, uncertainty-principle, lattice-waves
 MSC: 81P15, 39A14
 -/

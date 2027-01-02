@@ -50,6 +50,12 @@ status:
       coefficient 12 D / χref.
   - declaration: LeanEinstein.Stage2.NewtonShell.newton_shell
     informal: Prepared exact V3.7 shell and equal-mass point clock comparison in the weak-source limit.
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_shell_to_tau_integral
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_tau_shell_regimes
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_ball_to_tau_integral
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_interior
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_center_positive
+  - declaration: LeanEinstein.Stage2.NewtonShell.native_tau_ball_exterior
 automation:
   methods:
   - method: other

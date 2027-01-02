@@ -6,6 +6,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Newton.ActionCenterBridge
+public import LeanPool.C19Newton.IndependentNewtonianTarget
 public import LeanPool.C19Newton.PacketResponse
 public import LeanPool.C19Newton.Release
 meta import LeanPoolLinters.Challenge
@@ -101,3 +102,37 @@ public theorem problem_center_acceleration_inverse_square_of_clock_response :
       (𝓝 (-K * (coupling * sourceMass) / r ^ 2)) ∧
     ∀ b : ℝ, 0 < b → measuredAcceleration b < 0 :=
   _root_.LeanNewton.center_acceleration_inverse_square_of_clock_response
+
+public theorem problem_native_point_readout_to_independent_kernel :
+    ∀ (n : ℕ) (a : ℕ → ℝ) (offset : ℕ → Site)
+    (_positive : ∀ j, 0 < a j) (_mesh : Tendsto a atTop (𝓝 0))
+    (x : NewtonSpace) (_hx : x ≠ 0)
+    (_sep : Tendsto (fun j => a j * latticeRadius (offset j)) atTop (𝓝 ‖x‖)),
+    Tendsto (fun j => reading n (a j) (offset j)) atTop (𝓝 (independentClockTarget x)) :=
+  _root_.LeanNewton.native_point_readout_to_independent_kernel
+
+public theorem problem_native_clock_contrast_to_independent_kernel :
+    ∀ (n : ℕ) (a : ℕ → ℝ) (inner outer : ℕ → Site)
+    (_positive : ∀ j, 0 < a j) (_mesh : Tendsto a atTop (𝓝 0))
+    {r b : ℝ} (_hr : 0 < r) (_hb : 0 < b)
+    (_hin : Tendsto (fun j => a j * latticeRadius (inner j)) atTop (𝓝 r))
+    (_hout : Tendsto (fun j => a j * latticeRadius (outer j)) atTop (𝓝 (r + b))),
+    Tendsto (fun j => (reading n (a j) (outer j) - reading n (a j) (inner j)) / b)
+      atTop (𝓝 ((independentClockTarget (independentAxis (r + b)) -
+        independentClockTarget (independentAxis r)) / b)) :=
+  _root_.LeanNewton.native_clock_contrast_to_independent_kernel
+
+public theorem problem_independent_clock_short_baseline_limit :
+    ∀ {r : ℝ} (_hr : 0 < r),
+    Tendsto (fun b : ℝ => (independentClockTarget (independentAxis (r + b)) -
+      independentClockTarget (independentAxis r)) / b) (𝓝[>] 0)
+      (𝓝 (-(coupling * sourceMass) / r ^ 2)) ∧
+      -(coupling * sourceMass) / r ^ 2 < 0 :=
+  _root_.LeanNewton.independent_clock_short_baseline_limit
+
+public theorem problem_unit_axis_native_independent_witness :
+    ∀ (n : ℕ),
+    0 < independentClockTarget (independentAxis 1) ∧
+    Tendsto (fun j => reading n (unitAxisSpacing j) (unitAxisOffset j))
+      atTop (𝓝 (independentClockTarget (independentAxis 1))) :=
+  _root_.LeanNewton.unit_axis_native_independent_witness

@@ -8,6 +8,7 @@ module
 
 public import LeanPool.SchrodingerPoissonConvergence.ChoquardLiveConvergence
 public import LeanPool.SchrodingerPoissonConvergence.StandingPhaseReadoutLimit
+public import LeanPool.SchrodingerPoissonConvergence.TauCetiRadialPotential
 meta import LeanPoolLinters.Challenge
 
 /-! # Standing lattice convergence and the continuum phase limit -/
@@ -52,4 +53,27 @@ public theorem problem_standing_uniform_error_tends_to_zero :
     Tendsto (fun x : ℝ × ℝ => C * x.2 +
       T * (‖standingPhaseSlope freq (x.1, x.2 ^ 4) - (-I * (freq : ℂ))‖ + x.1 * x.2 ^ 4 * freq ^ 2))
       (𝓝 (0, 0)) (𝓝 0) :=
+  sorry
+
+open MeasureTheory
+
+public theorem problem_standing_radial_newtonian_kernel :
+    ∀ (f g : ℝ → ℝ) (freq C : ℝ) (_ : 0 ≤ C)
+    (_ : StandingWeightedProfile (radialCartesian f) (radialCartesian g) freq C)
+    (x : EuclideanSpace ℝ (Fin 3)),
+      radialCartesian g (fun i => x i) =
+      -(19 / 12 : ℝ) * ∫ y : EuclideanSpace ℝ (Fin 3),
+        TauCeti.newtonianKernel 3 (x - y) * (radialCartesian f (fun i => y i)) ^ 2 :=
+  sorry
+
+public theorem problem_choquard_native_newtonian_kernel :
+    ∃ a > 0, ∃ t₀ L : ℝ, 1 < L ∧
+      ∃ C ≥ 0,
+      StandingWeightedProfile (choquardMatterProfile a t₀) (choquardRegulatorProfile a t₀ L)
+        (choquardFrequency L) C ∧
+      choquardMatterProfile a t₀ 0 ≠ 0 ∧
+      ∀ x : EuclideanSpace ℝ (Fin 3),
+        choquardRegulatorProfile a t₀ L (fun i => x i) =
+          -(19 / 12 : ℝ) * ∫ y : EuclideanSpace ℝ (Fin 3),
+            TauCeti.newtonianKernel 3 (x - y) * (choquardMatterProfile a t₀ (fun i => y i)) ^ 2 :=
   sorry

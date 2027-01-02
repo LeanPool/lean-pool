@@ -10,6 +10,8 @@ public import LeanPool.C19Bell
 public import LeanPool.C19Bell.Bound
 public import LeanPool.C19Bell.Comparison
 public import LeanPool.C19Bell.Locality
+public import LeanPool.C19Bell.MathlibCHSHBridge
+public import LeanPool.C19Bell.MathlibJointBridge
 public import LeanPool.C19Bell.Modes
 public import LeanPool.C19Bell.Origin
 public import LeanPool.C19Bell.Projection

@@ -8,6 +8,7 @@ module
 public import LeanPool.C19Liouville.Consequences
 public import LeanPool.C19Liouville.Staggered
 public import LeanPool.C19Liouville.Symplectic
+public import LeanPool.C19Liouville.MathlibSymplectic
 
 /-!
 # Finite C19 phase-space volume and symplectic preservation
@@ -20,7 +21,9 @@ Main declarations: `Liouville.native_step_conjugacy`, `Liouville.nativePairStep_
   `Liouville.nativeStaggeredStep_measurePreserving`, `Liouville.pairToStaggered_staggeredToPair`,
   `Liouville.coordAcceleration_eq_neg_nativeGradient`, `Liouville.nativePairStep_symplectic`,
   `Liouville.nativePairStep_iterate_symplectic`, `Liouville.c19_pair_symplectic`,
-  `Liouville.c19_iterate_symplectic`
+  `Liouville.c19_iterate_symplectic`, `Liouville.phaseRead_eq_imp_eq`,
+  `Liouville.phaseRead_symplectic_form`, `Liouville.phaseJacobian_mem_symplecticGroup`,
+  `Liouville.phaseJacobian_det_eq_one`
 Tags: mathematical-physics, dynamical-systems, measure-preservation, symplectic-geometry
 MSC: 37M25, 70H15
 -/

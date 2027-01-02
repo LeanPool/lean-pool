@@ -11,6 +11,7 @@ public import LeanPool.C19Wigner.Negativity
 public import LeanPool.C19Wigner.Overlap
 public import LeanPool.C19Wigner.Controls
 public import LeanPool.C19Wigner.EhrenfestBridge
+public import LeanPool.C19Wigner.HudsonComparison
 
 /-!
 # Wigner transport and interference on a cubic lattice
@@ -21,7 +22,9 @@ Status: verified
 Main declarations: `C19Wigner.wigner_closed_native_tick`,
   `C19Wigner.native_wigner_packet_converges`, `C19Wigner.native_wigner_sampled_shear`,
   `C19Wigner.phaseSpaceInner_wigner_spatial`, `C19Wigner.phaseSpace_reversal`,
-  `C19Wigner.native_wigner_overlap_conserved`, `C19Wigner.native_two_mode_negativity`
+  `C19Wigner.native_wigner_overlap_conserved`, `C19Wigner.native_two_mode_negativity`,
+  `C19Wigner.native_wigner_eq_hudson`, `C19Wigner.native_wigner_nonneg_iff_stabilizer`,
+  `C19Wigner.period_three_nonstabilizer`
 Tags: mathematical-physics, quantum-dynamics, fourier-analysis
 MSC: 81Q05, 39A14
 -/

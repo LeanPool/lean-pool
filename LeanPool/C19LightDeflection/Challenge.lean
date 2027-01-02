@@ -8,6 +8,7 @@ module
 
 public import LeanPool.C19LightDeflection.CarrierEnergy
 public import LeanPool.C19LightDeflection.FlightReturn
+public import LeanPool.C19LightDeflection.GlobalImpulse
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite transfer and criteria for persistence -/
@@ -73,4 +74,22 @@ public theorem problem_balance :
     ∀ {q : History} (_hq : Stage1.FreelyEvolves Wave.tick q)
     (n : ℕ) (i : CubicSite),
     energy q (n+1) i - energy q n i = exchange q n i + ∑ d, flow q n i d :=
+  sorry
+
+public theorem problem_noSpringImpulse :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    let x := GlobalImpulse.launchField r s (n+1)
+    GlobalImpulse.projection a (GlobalImpulse.cloud r (n+1)) x (fun i => bonds i x) = 0 :=
+  sorry
+
+public theorem problem_transferLaw :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    GlobalImpulse.momentum r s a (n+1) - GlobalImpulse.momentum r s a n =
+      GlobalImpulse.transfer r s a n :=
+  sorry
+
+public theorem problem_globalImpulse :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    GlobalImpulse.momentum r s a n = GlobalImpulse.momentum r s a 0 +
+      ∑ k ∈ Finset.range n, GlobalImpulse.transfer r s a k :=
   sorry

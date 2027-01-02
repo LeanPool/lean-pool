@@ -29,6 +29,10 @@ sources:
   id: https://github.com/gpartin/LeanMaxwellDerivation/tree/d955239735a9494d67046ad61108f6151825b402
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: Independent TauCeti comparison (owner source)
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/498272329e5be68c8b23ad309d47144d58b422a3
+  relationship: other
+  note: Exact owner proof source for the new comparison; previous source pins retained.
 related_formalizations:
 - name: gpartin/LeanEinsteinDerivation
   id: https://github.com/gpartin/LeanEinsteinDerivation
@@ -53,6 +57,12 @@ status:
     informal: >-
       A compatibility interface bundles the existing radiation, energy-momentum, stress-traction,
       and polarization-handedness results for the same prepared transverse carrier.
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_history_to_independent_symbol
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_gauge_shift
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_nonzero
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_symbol_iff_vacuum_laws
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_offshell_nonzero
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_implies_four_laws
 automation:
   methods:
   - method: other

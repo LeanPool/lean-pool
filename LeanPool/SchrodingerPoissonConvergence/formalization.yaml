@@ -22,6 +22,10 @@ sources:
   id: https://arxiv.org/abs/0712.3103
   relationship: other
   note: Radial shooting approach of Choquard, Stubbe, and Vuffray.
+- title: Independent Newtonian radial potential extension
+  id: https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/b197dd55e565aa2db92af789351641dcac8d85ac
+  relationship: other
+  note: Exact independently identified Coulomb kernel extension.
 related_formalizations:
 - name: gpartin/LeanSchrodingerPoissonDerivation
   id: https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c3f32afee05230e9efe7eefd585f81a0fec39e6e
@@ -33,6 +37,8 @@ status:
   main_results:
   - declaration: C19SchrodingerPoisson.choquard_live_slow_time_convergence
   - declaration: C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
+  - declaration: C19SchrodingerPoisson.standing_radial_newtonian_kernel
+  - declaration: C19SchrodingerPoisson.choquard_native_newtonian_kernel
 automation:
   methods:
   - method: other

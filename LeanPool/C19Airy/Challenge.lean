@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Airy.WitnessCertificate
+public import LeanPool.C19Airy.TauCetiBridge
 meta import LeanPoolLinters.Challenge
 
 /-! # Airy wave packets with a stationary center on a cubic lattice -/
@@ -45,4 +46,25 @@ public theorem problem_explicit_witness :
         detector witnessDt witnessPacket (j.val * witnessStride) (peaks j)) ∧
       0 < ((peaks 2 (0 : Fin 3) : ℝ) - 2 * (peaks 1 (0 : Fin 3) : ℝ) +
         (peaks 0 (0 : Fin 3) : ℝ)) / ((witnessStride : ℝ) * witnessDt) ^ 2 :=
+  sorry
+
+/-- Exact symmetric native limit identifies independently defined Ai with the factor 2π. -/
+public theorem problem_airyProfile_eq_tauCeti :
+    ∀ (y : ℝ), airyProfile y = ((2 * Real.pi * Real.airyAi y : ℝ) : ℂ) :=
+  sorry
+
+/-- Native translated finite cutoff retains its explicit error against independent Ai. -/
+public theorem problem_freeTruncation_tauCeti_error :
+    ∀ {R t y : ℝ}, 0 ≤ t → t ≤ R → 0 < (R-t)^2+y →
+      ‖freeTruncation R t (y+t^2) - phase (2*t^3/3-t*(y+t^2)) *
+        ((2 * Real.pi * Real.airyAi y : ℝ) : ℂ)‖ ≤ 8/((R-t)^2+y) :=
+  sorry
+
+/-- The certified three-tick native packet matches the independent translated Ai modulus with error
+at most 1/16. -/
+public theorem problem_witness_tauCeti_match :
+    ∀ (j : Fin 3) (i : CubicSite), i ∈ witnessScan →
+      abs (witnessGain*detector witnessDt witnessPacket (j.val*witnessStride) i -
+        2 * Real.pi * |Real.airyAi
+          (markerCoordinate 0 witnessScale i - (airyCadence*j.val)^2)|) ≤ 1/16 :=
   sorry

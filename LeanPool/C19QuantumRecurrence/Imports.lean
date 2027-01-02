@@ -17,4 +17,5 @@ public import LeanPool.C19QuantumRecurrence.Quantitative
 public import LeanPool.C19QuantumRecurrence.Revival
 public import LeanPool.C19QuantumRecurrence.SampledPacket
 public import LeanPool.C19QuantumRecurrence.Submission
+public import LeanPool.C19QuantumRecurrence.TauCetiRecurrence
 public import LeanPool.C19QuantumRecurrence.Witness

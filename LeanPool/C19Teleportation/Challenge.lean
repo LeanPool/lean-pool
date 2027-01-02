@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Teleportation.History
+public import LeanPool.C19Teleportation.QuantumAlgComparison
 meta import LeanPoolLinters.Challenge
 
 /-! # Teleportation algebra from cubical Bell readouts -/
@@ -103,4 +104,42 @@ public theorem problem_teleportation_example_launch :
     FreelyEvolves h (Unequal.path h k l 1 1) ∧
     ∀ v a, weight (recordColumn W v a) = weight v / 4 ∧
       decode (label (bits a)) (recordColumn W v a) = v :=
+  sorry
+
+open QuantumAlg QuantumAlg.PureState QuantumAlg.Gate
+open Complex (I)
+
+public theorem problem_native_branch_eq_external :
+    ∀ (z y : ℂ) (v : UniformCell2) (a : Fin 4),
+    externalVector (branch z y v a) =
+      externalFactor z y a •
+        (teleportBranchGate (externalBits a).1 (externalBits a).2).applyVec
+          (externalVector v) :=
+  sorry
+
+public theorem problem_native_external_factor_norm :
+    ∀ {z y : ℂ} (_hz : balanced z) (_hy : balanced y) (a : Fin 4),
+    Complex.normSq (externalFactor z y a) = 1 / 4 :=
+  sorry
+
+public theorem problem_native_external_correction :
+    ∀ {z y : ℂ} (_hz : balanced z) (_hy : balanced y)
+      (v : UniformCell2) (a : Fin 4),
+    (externalFactor z y a)⁻¹ •
+      (teleportCorrection (externalBits a).1 (externalBits a).2).applyVec
+        (externalVector (branch z y v a)) = externalVector v :=
+  sorry
+
+public theorem problem_native_external_matched_decode :
+    ∀ {z : ℂ} (_hz : balanced z) (v : UniformCell2) (a : Fin 4),
+    (externalFactor z z a)⁻¹ •
+      (teleportCorrection (externalBits a).1 (externalBits a).2).applyVec
+        (externalVector (branch z z v a)) =
+      externalVector (decode a (branch z z v a)) :=
+  sorry
+
+public theorem problem_native_pair_eq_external_bell :
+    ∀ (z : ℂ),
+    externalPair (pair z) = (z / QuantumAlg.PureState.invSqrt2) •
+      (Gate.tensor (1 : Gate 1) (X * Z)).applyVec (QuantumAlg.bell : StateVector 2) :=
   sorry

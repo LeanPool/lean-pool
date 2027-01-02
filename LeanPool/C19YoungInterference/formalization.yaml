@@ -19,6 +19,11 @@ sources:
   id: https://openstax.org/books/college-physics/pages/27-3-youngs-double-slit-experiment
   relationship: other
   note: Reference for the standard fringe law and small-angle screen spacing.
+related_formalizations:
+- name: TauCeti independent outgoing Helmholtz kernel
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/PDE/Helmholtz/Kernel.lean
+  relationship: builds-on
+  note: Direct comparison to the independently formalized three-dimensional outgoing kernel.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -26,6 +31,11 @@ status:
   - declaration: YoungInterference.ScreenWitness.live_controls
   - declaration: YoungInterference.OutgoingScreen.screen_family
   - declaration: YoungInterference.OutgoingScreen.far_family
+  - declaration: YoungInterference.HelmholtzComparison.outgoing_tone_eq_helmholtz
+  - declaration: YoungInterference.HelmholtzComparison.pair_tone_eq_helmholtz
+  - declaration: YoungInterference.HelmholtzComparison.kernel_screen_power_eq_native
+  - declaration: YoungInterference.HelmholtzComparison.native_screen_family_helmholtz
+  - declaration: YoungInterference.HelmholtzComparison.kernel_screen_midline_controls
 automation:
   methods:
   - method: other

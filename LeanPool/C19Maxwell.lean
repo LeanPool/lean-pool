@@ -14,6 +14,7 @@ public import LeanPool.C19Maxwell.Radiation
 public import LeanPool.C19Maxwell.Selection
 public import LeanPool.C19Maxwell.ScalarPacket
 public import LeanPool.C19Maxwell.BalancePackage
+public import LeanPool.C19Maxwell.TauCetiComparison
 
 /-!
 # C19 Maxwell waves, summable packets and local balance laws
@@ -25,7 +26,13 @@ Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,
   `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`, `LeanEinstein.Wave.every_wavevector`,
   `LeanEinstein.Wave.directed_transport`, `LeanEinstein.Wave.energy_limit`,
   `MaxwellPackets.Series.compatible`, `MaxwellPackets.Balance.gap`,
-  `LeanEinstein.Wave.prepared_balance_polarization`
+  `LeanEinstein.Wave.prepared_balance_polarization`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_history_to_independent_symbol`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_gauge_shift`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_nonzero`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_symbol_iff_vacuum_laws`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_offshell_nonzero`,
+  `LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_implies_four_laws`
 Tags: mathematical-physics, maxwell-equations, waves, continuum-limit
 MSC: 78A25, 35L05
 -/

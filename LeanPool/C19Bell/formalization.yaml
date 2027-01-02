@@ -32,6 +32,24 @@ related_formalizations:
   id: https://github.com/LeanPool/lean-pool/blob/7cac3279e727b3fe1b80432a33a603dfe6aea214/LeanPool/C19Born/Readout.lean#L236-L249
   relationship: builds-on
   note: Uses the spin overlap law to evaluate the joint table.
+- name: Mathlib CHSH and Tsirelson inequalities
+  id: https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Algebra/Star/CHSH.lean
+  relationship: builds-on
+  note: Native separated binary readouts and native joint analyzers instantiate the exact independent commutative
+    and noncommutative CHSH tuples.
+- name: Mathlib Loewner matrix order
+  id: https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/Matrix/Order.lean
+  relationship: builds-on
+  note: Transports the independent operator bound through the positive expectation of the actual normalized native
+    word.
+- name: gpartin/LeanBellDerivation classical CHSH bridge
+  id: https://github.com/gpartin/LeanBellDerivation/blob/57c9e02d3c901facca83d10f27afce79ce1af0aa/LeanBellDerivation/MathlibCHSHBridge.lean
+  relationship: adapts
+  note: Exact source of the separate binary local obstruction.
+- name: gpartin/LeanBellDerivation joint CHSH bridge
+  id: https://github.com/gpartin/LeanBellDerivation/blob/cda90ecc65f838b56667e79fb7efd92488f786a7/LeanBellDerivation/MathlibJointBridge.lean
+  relationship: adapts
+  note: Exact source of the normalized joint tensor matrix comparison, without physical measurement identification.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -45,6 +63,10 @@ status:
   - declaration: C19Bell.FixedPair.ceiling
   - declaration: C19Bell.FixedPair.bell
   - declaration: C19Bell.FixedPair.example_family
+  - declaration: C19Bell.binary_ensemble_mathlib_bound
+  - declaration: C19Bell.FixedPair.native_joint_CHSHTuple
+  - declaration: C19Bell.FixedPair.native_expectation_corr
+  - declaration: C19Bell.FixedPair.native_joint_mathlib_score_bound
 alignment:
 - declaration: C19Bell.Trial.separated
   claim: When remote choices leave both starting layers unchanged throughout the local past, the entire
@@ -73,6 +95,18 @@ alignment:
     difference between the square root of two and one.
 - declaration: C19Bell.FixedPair.example_family
   claim: An explicit family of launch momenta realizes the comparison at every positive step.
+- declaration: C19Bell.binary_ensemble_mathlib_bound
+  claim: Binary native local trace outputs satisfying native separation conditions instantiate Mathlib CHSH tuples,
+    with both-sign bound 2 preserved under common normalized weights.
+- declaration: C19Bell.FixedPair.native_joint_CHSHTuple
+  claim: Native analyzer directions define self-adjoint involutions on the two tensor indices, with all cross commutativity
+    established.
+- declaration: C19Bell.FixedPair.native_expectation_corr
+  claim: The matrix expectation on the actual normalized native joint record equals its existing four-channel signed
+    correlation.
+- declaration: C19Bell.FixedPair.native_joint_mathlib_score_bound
+  claim: Mathlib's independent Tsirelson operator upper bound transports to the exact native joint-table score through
+    the normalized positive matrix expectation.
 automation:
   methods:
   - method: other

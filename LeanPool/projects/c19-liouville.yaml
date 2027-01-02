@@ -28,6 +28,10 @@ main_declarations:
 - Liouville.nativePairStep_iterate_symplectic
 - Liouville.c19_pair_symplectic
 - Liouville.c19_iterate_symplectic
+- Liouville.phaseRead_eq_imp_eq
+- Liouville.phaseRead_symplectic_form
+- Liouville.phaseJacobian_mem_symplecticGroup
+- Liouville.phaseJacobian_det_eq_one
 main_results:
 - declaration: Liouville.native_step_conjugacy
   informal: The lossless full two-field coordinate chart conjugates the exact native action-derived update to a position-Verlet shear.
@@ -51,6 +55,18 @@ main_results:
   informal: The native update with the exact directed C19 geometry preserves the canonical symplectic form in one step.
 - declaration: Liouville.c19_iterate_symplectic
   informal: The exact directed C19 update preserves that form after any finite number of unrestricted steps.
+- declaration: Liouville.phaseRead_eq_imp_eq
+  informal: The phase chart retains all real and imaginary coordinates of both fields and both committed
+    layers.
+- declaration: Liouville.phaseRead_symplectic_form
+  informal: The independently defined Mathlib canonical matrix form is precisely the negative of
+    the native canonical bilinear form, with no coordinate omission.
+- declaration: Liouville.phaseJacobian_mem_symplecticGroup
+  informal: The actual Fréchet derivative matrix of every finite native orbit lies in Mathlib’s symplectic
+    group.
+- declaration: Liouville.phaseJacobian_det_eq_one
+  informal: The imported symplectic determinant theorem gives the signed real Jacobian determinant
+    exactly positive one for arbitrary finite native orbits.
 tags:
 - mathematical-physics
 - dynamical-systems

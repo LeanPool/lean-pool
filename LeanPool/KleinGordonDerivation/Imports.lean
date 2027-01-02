@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.KleinGordonDerivation
+public import LeanPool.KleinGordonDerivation.Core.IndependentTauCetiTarget
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon001RootAction
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon002ScalarTangent
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon003LatticeDispersion

@@ -7,15 +7,17 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Airy.WitnessCertificate
+public import LeanPool.C19Airy.TauCetiBridge
 
 /-!
 # Airy wave packets with a stationary center on a cubic lattice
 
-Source: url:https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
+Source: url:https://github.com/gpartin/LeanAiryDerivation/tree/4d7c935374fb073deb78da601294351f256fed82
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Airy.freeTruncation_airy_error`, `C19Airy.witness_cutoff_match`,
-  `C19Airy.explicit_witness`
+  `C19Airy.explicit_witness`, `C19Airy.airyProfile_eq_tauCeti`,
+  `C19Airy.freeTruncation_tauCeti_error`, `C19Airy.witness_tauCeti_match`
 Tags: mathematical-physics, quantum-dynamics, fourier-analysis
 MSC: 81Q05, 39A14
 -/

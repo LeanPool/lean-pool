@@ -29,6 +29,10 @@ related_formalizations:
   id: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
   relationship: adapts
   note: Upstream revision 08d5120fe813f947bc132ff80fb23327c572aada.
+- name: Winston Yin and Frank Koppens, AxQM projective measurement
+  id: https://github.com/LeanPool/lean-pool/blob/a861f6d25d262ad87f6a524b6c299c4786f80e72/LeanPool/AxQM/Postulates/API/ProjectiveMeasurement.lean
+  relationship: builds-on
+  note: Independent accepted provider, Apache-2.0; exact projective measurement API.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -40,6 +44,27 @@ status:
   - declaration: C19Born.Memory.symmetry_iff
   - declaration: C19Born.Memory.two_contacts
   - declaration: C19Born.Memory.equal_weights_no_wins
+  - declaration: C19Born.TauCetiComparison.native_charge_to_ray
+  - declaration: C19Born.TauCetiComparison.complete_probability_mass
+  - declaration: C19Born.TauCetiComparison.native_charge_range
+  - declaration: C19Born.TauCetiComparison.native_charge_zero_iff
+  - declaration: C19Born.TauCetiComparison.native_charge_one_iff
+  - declaration: C19Born.TauCetiComparison.unequal_native_ray_weights
+  - declaration: C19Born.TauCetiComparison.native_ray_angle
+  - declaration: C19Born.TauCetiComparison.native_charge_to_reference_ray
+  - declaration: C19Born.TauCetiComparison.complex_reference_witness
+  - declaration: C19Born.MathlibProjectionComparison.positive_filter_eq
+  - declaration: C19Born.MathlibProjectionComparison.negative_filter_eq
+  - declaration: C19Born.MathlibProjectionComparison.independent_projection_pair
+  - declaration: C19Born.MathlibProjectionComparison.independent_norm_partition
+  - declaration: C19Born.MathlibProjectionComparison.native_charge_to_projector_norms
+  - declaration: C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities
+  - declaration: C19Born.MathlibProjectionComparison.coordinate_native_outcomes
+  - declaration: C19Born.AxQMComparison.native_measurement_projective
+  - declaration: C19Born.AxQMComparison.positive_measurement_filter
+  - declaration: C19Born.AxQMComparison.negative_measurement_filter
+  - declaration: C19Born.AxQMComparison.native_charge_to_measurement
+  - declaration: C19Born.AxQMComparison.independent_unequal_measurement_witness
 automation:
   methods:
   - method: other

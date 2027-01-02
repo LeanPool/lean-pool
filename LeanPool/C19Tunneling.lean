@@ -35,6 +35,7 @@ module
 public import LeanPool.C19Tunneling.OutgoingLead
 public import LeanPool.C19Tunneling.Scattering
 public import LeanPool.C19Tunneling.Hyperbolic
+public import LeanPool.C19Tunneling.IndependentStrip
 
 /-!
 # Finite lattice transmission and a static barrier obstruction
@@ -43,7 +44,12 @@ Source: url:https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7
 Authors: G. D. Partin
 Status: verified
 Main declarations: `Tunneling.transmission_pow_bounds`, `Tunneling.row_transmission_bound`,
-  `Tunneling.sharp_lead_obstruction`
+  `Tunneling.sharp_lead_obstruction`, `Tunneling.IndependentStrip.transmission_chebyshev`,
+  `Tunneling.IndependentStrip.depth_jacobi_basis`,
+  `Tunneling.IndependentStrip.depth_jacobi_boundary`,
+  `Tunneling.IndependentStrip.native_jacobi_green`,
+  `Tunneling.IndependentStrip.native_current_from_jacobi`,
+  `Tunneling.IndependentStrip.imported_strip_witness`
 Tags: mathematical-physics, scattering, lattice-field-theory
 MSC: 81U05, 39A21
 -/

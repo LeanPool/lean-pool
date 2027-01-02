@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Exclusion.Pairs
+public import LeanPool.C19Exclusion.TauCetiBridge
 meta import LeanPoolLinters.Challenge
 
 /-! # Pauli exclusion algebra from cubical Dirac modes -/
@@ -85,3 +86,46 @@ public theorem problem_no_sum_decision :
         Angles.size x = Angles.size u → Angles.size y = Angles.size u →
         (accept (f x y) ↔ pair x y ≠ 0) :=
   _root_.C19Bell.CornerPair.no_sum_decision
+
+open C19Bell.TauCetiExclusion
+open scoped InnerProductSpace ComplexOrder
+
+/-- At fixed native momentum and copy, a composed cubical pair operator is nonzero precisely
+when the independent exterior two-vector of the complete native words is nonzero, for a nonzero
+first input. -/
+public theorem problem_native_pair_iff_full_wedge_nonzero :
+    ∀ (b : Bool) (k : LatticeMomentum)
+    {u : UniformCell2} (_ : u ≠ 0) (v : UniformCell2),
+      pair u v ≠ 0 ↔ fullWedge b k u v ≠ 0 :=
+  _root_.C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
+
+/-- The native two-raise operator vanishes exactly when the independent Gram determinant
+vanishes, for a nonzero first spin input. -/
+public theorem problem_native_pair_zero_iff_fullGram_zero :
+    ∀ (b : Bool) (k : LatticeMomentum)
+    {u : UniformCell2} (_ : u ≠ 0) (v : UniformCell2),
+      pair u v = 0 ↔ fullGram b k u v = 0 :=
+  _root_.C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
+
+/-- At a positive native time step the actual ordered record is nonzero if and only if the
+independent full exterior pair is nonzero; the signed record is not identified with a Gram
+amplitude. -/
+public theorem problem_native_record_iff_full_wedge_nonzero :
+    ∀ {h : ℝ} (_ : 0 < h)
+    (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (_ : u ≠ 0)
+    (v : UniformCell2),
+      SharedCorner.record h u v ≠ 0 ↔ fullWedge b k u v ≠ 0 :=
+  _root_.C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
+
+/-- At the explicit positive native rest-mode time step 1/19 and unit spin input, repeated
+input has zero record and zero Gram pairing while the opposite-spin input freely evolves, has a
+nonzero ordered record and positive Gram pairing. -/
+public theorem problem_explicit_rest_gram_witness :
+    let u : UniformCell2 := ![1, 0]
+    let h : ℝ := 1 / 19
+    LeanEinstein.Stage1.FreelyEvolves h (SharedCorner.flow h u (partner u)) ∧
+      SharedCorner.record h u u = 0 ∧
+      fullGram false (fun _ => 0) u u = 0 ∧
+      SharedCorner.record h u (partner u) ≠ 0 ∧
+      0 < fullGram false (fun _ => 0) u (partner u) :=
+  _root_.C19Bell.TauCetiExclusion.explicit_rest_gram_witness

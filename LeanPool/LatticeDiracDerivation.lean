@@ -84,6 +84,12 @@ public import LeanPool.LatticeDiracDerivation.SpectralTails
 public import LeanPool.LatticeDiracDerivation.Metric.PacketReadout
 public import LeanPool.LatticeDiracDerivation.Metric.Echo
 public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
+public import LeanPool.LatticeDiracDerivation.Gauge.TauCetiHolonomy
+public import LeanPool.LatticeDiracDerivation.TauCetiComparison
+public import LeanPool.LatticeDiracDerivation.Zitterbewegung
+public import LeanPool.LatticeDiracDerivation.FiniteStepPacketRecovery
+public import LeanPool.LatticeDiracDerivation.PhaseHarmonyAndVelocityVariance
+public import LeanPool.LatticeDiracDerivation.ZitterProjectiveCycle
 
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
@@ -117,7 +123,48 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanMetric.LocalTensor.vacuumLimit`, `LeanDirac.positive_packet_convergence`,
   `LeanMetric.Timing.c19_radar`, `LeanMetric.operational_metric_tensor_eq`,
   `LeanMetric.operational_metric_signature`, `LeanMetric.Echo.clock_return`,
-  `LeanMetric.Echo.twoLegs`
+  `LeanMetric.Echo.twoLegs`, `LeanGauge.TauCetiHolonomy.native_phase_coboundary`,
+  `LeanGauge.TauCetiHolonomy.native_phase_class_invariant`,
+  `LeanGauge.TauCetiHolonomy.native_phase_closed_holonomy`,
+  `LeanGauge.TauCetiHolonomy.curved_holonomy_nonidentity`,
+  `LeanGauge.TauCetiHolonomy.curved_class_nontrivial`,
+  `LeanDirac.TauCetiComparison.finite_native_fields`,
+  `LeanDirac.TauCetiComparison.positive_phase_preimage`,
+  `LeanDirac.TauCetiComparison.positive_slash`,
+  `LeanDirac.TauCetiComparison.both_native_hamiltonians`,
+  `LeanDirac.TauCetiComparison.moving_native_witness`,
+  `LeanDirac.Zitterbewegung.periodic_rest_action`, `LeanDirac.Zitterbewegung.rest_eigenbranches`,
+  `LeanDirac.Zitterbewegung.density_one`, `LeanDirac.Zitterbewegung.pure_branch_currents_zero`,
+  `LeanDirac.Zitterbewegung.velocity_cross_term`, `LeanDirac.Zitterbewegung.trajectory_derivative`,
+  `LeanDirac.Zitterbewegung.position_derivative`,
+  `LeanDirac.Zitterbewegung.frequency_and_amplitude`,
+  `LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal`,
+  `LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_translation_phase`,
+  `LeanDirac.FiniteStepPacketRecovery.character_packet_current_preserved`,
+  `LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence`,
+  `LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error`,
+  `LeanDirac.FiniteStepPacketRecovery.native_mode_component_error`,
+  `LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error`,
+  `LeanDirac.FiniteStepPacketRecovery.periodic_packet_moving_occupied_mode`,
+  `LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved`,
+  `LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment`,
+  `LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position`,
+  `LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence`,
+  `LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved`,
+  `LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy`,
+  `LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt`,
+  `LeanDirac.PhaseHarmony.transport_energy_clock_reciprocity`,
+  `LeanDirac.PhaseHarmony.directional_group_phase_reciprocity`,
+  `LeanDirac.PhaseHarmony.three_four_five_clock_control`,
+  `LeanDirac.PhaseHarmony.longitudinal_operator_square`,
+  `LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square`,
+  `LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio`,
+  `LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock`,
+  `LeanDirac.Zitterbewegung.one_cycle_negates`, `LeanDirac.Zitterbewegung.two_cycles_return`,
+  `LeanDirac.Zitterbewegung.observables_return`, `LeanDirac.Zitterbewegung.half_cycle_not_return`,
+  `LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints`,
+  `LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints`,
+  `LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/

@@ -7,6 +7,7 @@ module
 
 public import LeanPool.C19QuantumRecurrence.Quantitative
 public import LeanPool.C19QuantumRecurrence.SampledPacket
+public import LeanPool.C19QuantumRecurrence.TauCetiRecurrence
 meta import LeanPoolLinters.Challenge
 
 /-! # Quantum recurrence and infinite-lattice dephasing -/
@@ -58,3 +59,36 @@ public theorem problem_sampled_revival_escapes :
     ∃ T : ℕ, ∀ H : ℕ, ∀ᶠ L in atTop, ∀ n, T ≤ n → n ≤ H →
       ‖sampledFidelityAmplitude (L + 1) h F n‖ < 3 / 4 :=
   C19Recurrence.sampled_revival_escapes
+
+open C19Recurrence C19SpeedLimit C19Core.CoarseGraining LeanDirac Complex Filter
+open scoped Topology
+
+public theorem problem_packet_return_readout :
+    ∀ (L : ℕ) [NeZero L] {h : ℝ} (_ : C19SpeedLimit.StableBand h)
+    {ε : ℝ} {n : ℕ} (_ : ∀ k : C19SpeedLimit.PacketMode L,
+      ‖C19Core.CoarseGraining.harmonicPhaseStep h (C19SpeedLimit.packetRates L k)^n - 1‖ < ε)
+    (a : C19SpeedLimit.PacketMode L → ℂ) (t : ℕ) (j : Fin 2) (x : LeanDirac.PeriodicCubicSite L),
+      ‖C19SpeedLimit.packet L h a (t+n) j x - C19SpeedLimit.packet L h a t j x‖ ≤
+        ε * ∑ k, ‖a (k,j)‖ :=
+  _root_.C19Recurrence.packet_return_readout
+
+public theorem problem_tau_uniform_native_return :
+    ∀ (L : ℕ) [NeZero L] {ε : ℝ} (_ : 0 < ε)
+    (N : ℕ),
+      ∃ B : ℕ, ∀ {h : ℝ}, C19SpeedLimit.StableBand h → ∃ n : ℕ,
+      N < n ∧ n ≤ (N+1)*B ∧ ∀ (a : C19SpeedLimit.PacketMode L → ℂ) (t : ℕ)
+        (j : Fin 2) (x : LeanDirac.PeriodicCubicSite L),
+      ‖C19SpeedLimit.packet L h a (t+n) j x - C19SpeedLimit.packet L h a t j x‖ ≤
+        ε * ∑ k, ‖a (k,j)‖ :=
+  _root_.C19Recurrence.tau_uniform_native_return
+
+public theorem problem_tau_edge_return_witness :
+    ∀ {ε : ℝ} (_ : 0 < ε) (N : ℕ),
+      ∃ B : ℕ, ∃ h : ℝ, C19SpeedLimit.StableBand h ∧
+        ∑ k, Complex.normSq (C19SpeedLimit.edgePacket k) = 1 ∧
+      ∃ n : ℕ, N < n ∧ n ≤ (N+1)*B ∧ ∀ (t : ℕ)
+        (j : Fin 2) (x : LeanDirac.PeriodicCubicSite 4),
+      ‖C19SpeedLimit.packet 4 h C19SpeedLimit.edgePacket (t+n) j x -
+        C19SpeedLimit.packet 4 h C19SpeedLimit.edgePacket t j x‖ ≤
+        ε * ∑ k, ‖C19SpeedLimit.edgePacket (k,j)‖ :=
+  _root_.C19Recurrence.tau_edge_return_witness

@@ -10,7 +10,8 @@ project:
     at tick four at an analytically selected stable step. The angle bound holds at every
     tick. The cosine survival bound applies when elapsed time times frequency standard
     deviation is at most π/2. The formalization also proves a fixed-step two-mode
-    resonance law.
+    resonance law. The native phase generator realizes the independently defined
+    Fubini–Study metric speed, including the exact native four-tick equality case.
   authors:
   - G. D. Partin
   license: MIT
@@ -23,6 +24,14 @@ sources:
   id: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: LeanQuantumSpeedLimitDerivation exact independent metric extension
+  id: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/df5484528fd9d74d38b1a21d51c130a32d2c9308
+  relationship: other
+  note: Exact checked owner extension; original accepted derivation remains unchanged.
+- title: Tau Ceti homogeneous Fubini–Study Hermitian form
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/InnerProductSpace/FubiniStudy.lean
+  relationship: other
+  note: Imported projective metric with factor 1/π, not a different tight-binding model.
 related_formalizations:
 - name: gpartin/LeanQuantumSpeedLimitDerivation
   id: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
@@ -36,6 +45,9 @@ status:
   - declaration: C19SpeedLimit.four_tick_native_witness
   - declaration: C19SpeedLimit.native_packet_angle
   - declaration: C19SpeedLimit.fixed_tick_pair_zero_iff
+  - declaration: C19SpeedLimit.native_phase_fubiniStudy_variance
+  - declaration: C19SpeedLimit.native_packet_fubiniStudy_angle
+  - declaration: C19SpeedLimit.four_tick_fubiniStudy_witness
 automation:
   methods:
   - method: other

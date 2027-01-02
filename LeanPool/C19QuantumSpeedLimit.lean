@@ -7,16 +7,18 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19QuantumSpeedLimit.Resonance
+public import LeanPool.C19QuantumSpeedLimit.FubiniStudyBridge
 
 /-!
 # The four-tick Mandelstam–Tamm limit on a periodic lattice
 
-Source: url:https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+Source: url:https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/df5484528fd9d74d38b1a21d51c130a32d2c9308
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19SpeedLimit.no_native_orthogonality_before_four`,
   `C19SpeedLimit.four_tick_native_witness`, `C19SpeedLimit.native_packet_angle`,
-  `C19SpeedLimit.fixed_tick_pair_zero_iff`
+  `C19SpeedLimit.fixed_tick_pair_zero_iff`, `C19SpeedLimit.native_phase_fubiniStudy_variance`,
+  `C19SpeedLimit.native_packet_fubiniStudy_angle`, `C19SpeedLimit.four_tick_fubiniStudy_witness`
 Tags: mathematical-physics, quantum-dynamics, fourier-analysis
 MSC: 81Q05, 39A14
 -/

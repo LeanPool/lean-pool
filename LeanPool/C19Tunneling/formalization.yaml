@@ -21,6 +21,18 @@ sources:
   id: https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
   relationship: other
   note: Exact public source of the downstream formalization.
+- title: Independent scalar strip comparison
+  id: https://github.com/gpartin/LeanTunnelingDerivation/tree/8c2bb20260513fb07b69f9d45fe80bd0b6750883
+  relationship: other
+  note: Historical verified owner source for the independent Mathlib and TauCeti comparisons.
+- title: Independent scalar strip comparison, adapted revision
+  id: https://github.com/gpartin/LeanTunnelingDerivation/blob/1bed4b1c7ccda61e948a00f0a8e7e8e23953de65/LeanTunnelingDerivation/IndependentStrip.lean
+  relationship: adapts
+  note: Exact later owner revision adapted by the port, after the Chebyshev proof refactor.
+- title: Chebyshev hyperbolic strip refactor
+  id: https://github.com/gpartin/LeanTunnelingDerivation/blob/1bed4b1c7ccda61e948a00f0a8e7e8e23953de65/LeanTunnelingDerivation/Hyperbolic.lean
+  relationship: adapts
+  note: Exact shared Chebyshev recurrence proof source in the adapted revision.
 related_formalizations:
 - name: gpartin/LeanTunnelingDerivation
   id: https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826
@@ -33,6 +45,12 @@ status:
   - declaration: Tunneling.transmission_pow_bounds
   - declaration: Tunneling.row_transmission_bound
   - declaration: Tunneling.sharp_lead_obstruction
+  - declaration: Tunneling.IndependentStrip.transmission_chebyshev
+  - declaration: Tunneling.IndependentStrip.depth_jacobi_basis
+  - declaration: Tunneling.IndependentStrip.depth_jacobi_boundary
+  - declaration: Tunneling.IndependentStrip.native_jacobi_green
+  - declaration: Tunneling.IndependentStrip.native_current_from_jacobi
+  - declaration: Tunneling.IndependentStrip.imported_strip_witness
 automation:
   methods:
   - method: other

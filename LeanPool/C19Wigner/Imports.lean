@@ -11,6 +11,7 @@ public import LeanPool.C19Wigner.Closure
 public import LeanPool.C19Wigner.Controls
 public import LeanPool.C19Wigner.EhrenfestBridge
 public import LeanPool.C19Wigner.Geometry
+public import LeanPool.C19Wigner.HudsonComparison
 public import LeanPool.C19Wigner.LongWave
 public import LeanPool.C19Wigner.NativeTick
 public import LeanPool.C19Wigner.Negativity

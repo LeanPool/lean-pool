@@ -30,6 +30,10 @@ related_formalizations:
   id: https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2
   relationship: adapts
   note: 'Source revision recorded on import: 85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2.'
+- name: Zayn Blore independent discrete Hudson theorem
+  id: https://github.com/LeanPool/lean-pool/blob/a861f6d25d262ad87f6a524b6c299c4786f80e72/LeanPool/DiscreteHudson.lean
+  relationship: builds-on
+  note: Imports the exact accepted provider for this independent comparison. Apache-2.0.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -41,6 +45,9 @@ status:
   - declaration: C19Wigner.phaseSpace_reversal
   - declaration: C19Wigner.native_wigner_overlap_conserved
   - declaration: C19Wigner.native_two_mode_negativity
+  - declaration: C19Wigner.native_wigner_eq_hudson
+  - declaration: C19Wigner.native_wigner_nonneg_iff_stabilizer
+  - declaration: C19Wigner.period_three_nonstabilizer
 automation:
   methods:
   - method: other

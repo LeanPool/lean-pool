@@ -7,13 +7,14 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Newton.ActionCenterBridge
+public import LeanPool.C19Newton.IndependentNewtonianTarget
 public import LeanPool.C19Newton.PacketResponse
 public import LeanPool.C19Newton.Release
 
 /-!
 # Native C19 clock response, center acceleration and material-current obstructions
 
-Source: url:https://github.com/gpartin/LeanNewtonDerivation/tree/fbc7ec2181f23927fac093c00ab30a5fb9061138
+Source: url:https://github.com/gpartin/LeanNewtonDerivation/tree/efbbd369ba485559e8657b9c556250c38c4c6f6b
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanNewton.action_phase_charge_first_moment_increment`,
@@ -22,7 +23,11 @@ Main declarations: `LeanNewton.action_phase_charge_first_moment_increment`,
   `LeanNewton.two_site_clock_sector_does_not_determine_action_moment`,
   `LeanNewton.two_site_phase_family_not_closed_one_step`,
   `LeanNewton.two_site_action_update_inward_current_witness`,
-  `LeanNewton.center_acceleration_inverse_square_of_clock_response`
+  `LeanNewton.center_acceleration_inverse_square_of_clock_response`,
+  `LeanNewton.native_point_readout_to_independent_kernel`,
+  `LeanNewton.native_clock_contrast_to_independent_kernel`,
+  `LeanNewton.independent_clock_short_baseline_limit`,
+  `LeanNewton.unit_axis_native_independent_witness`
 Tags: mathematical-physics, lattice-dynamics, discrete-continuity
 MSC: 39A14, 81T25
 -/
