@@ -29,8 +29,8 @@ distinct points (`IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse
   doi:10.1017/9781316104477 (numbering of the authors' version of 21 August 2017): Theorem 4.4,
   the multivariate Mecke equation; (4.5) and Proposition 4.3, the factorial measures.
 * G. Last, G. Peccati and D. Yogeshwaran, *Phase transitions and noise sensitivity on the Poisson
-  space via stopping sets and decision trees*, arXiv:2101.07180v3, equation (1.9), for the diffuse
-  case.
+  space via stopping sets and decision trees*, arXiv:2101.07180v3, equation (1.9), with
+  the description of `N^{(k)}` given there for a simple `N`.
 
 ## Differences from the sources
 
@@ -65,7 +65,8 @@ private theorem measurable_sum_dirac_fin {k : ℕ} :
     Measurable fun x : Fin k → X => ∑ i, Measure.dirac (x i) :=
   Finset.measurable_sum _ fun i _ => Measure.measurable_dirac.comp (measurable_pi_apply i)
 
-private theorem IsPoissonRandomMeasure.ae_disjointed_lt_top [SigmaFinite Λ]
+/-- Almost surely, `N` is finite on each piece of the disjointed spanning sequence of `Λ`. -/
+theorem IsPoissonRandomMeasure.ae_disjointed_lt_top [SigmaFinite Λ]
     (h : IsPoissonRandomMeasure P N Λ) :
     ∀ᵐ ω ∂P, ∀ n, N ω (disjointed (spanningSets Λ) n) < ∞ :=
   ae_all_iff.2 fun n => h.ae_lt_top
@@ -176,7 +177,8 @@ theorem PoissonMecke.ae_injective_pi [MeasurableEq X] [SigmaFinite Λ] (hdiff : 
 
 /-- **Multivariate Mecke equation for a diffuse intensity**: the integral against `N^{(k)}` is the
 integral against `N^{⊗k}` over the tuples of pairwise distinct points. This is equation (1.9) of
-Last–Peccati–Yogeshwaran, arXiv:2101.07180v3. -/
+Last–Peccati–Yogeshwaran, arXiv:2101.07180v3, for a diffuse intensity, with the description of
+`N^{(k)}` that they give for a simple `N`. -/
 theorem IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse [SigmaFinite Λ]
     [MeasurableEq X] (h : IsPoissonRandomMeasure P N Λ) (hdiff : ∀ x, Λ {x} = 0) (k : ℕ)
     {f : (Fin k → X) × Measure X → ℝ≥0∞} (hf : Measurable f) :

@@ -33,7 +33,8 @@ The result is known; no novelty is claimed.
   `(N|_{Z(N)}, Λ|_{Z(N)})`; they note that for a stopping set it takes the form (2.4), which is the
   one proved here.
 * A. Khezeli, *On Stopping Sets and Continuous-Time Decision Trees*, arXiv:2610.22011v2,
-  Theorem 1.4. The marked case of that paper is not treated here.
+  Theorem 1.4 (Spatial Markov Property; numbered 1.1 in v1). Its Theorem 2.4, for marked processes,
+  is not treated here.
 
 The papers take a Borel space and an intensity finite on every `B n`. A Borel space is countably
 generated, and such an intensity is σ-finite, so `condExp_stoppingSet` covers their setting.
@@ -148,7 +149,7 @@ theorem poissonLaw_restrict_apply (Λ : Measure X) [SigmaFinite Λ] {S : Set X}
   have hS' := h.restrict hS
   rw [← hS'.hasLaw_poissonLaw.map_eq, Measure.map_apply hS'.measurable hA]
   refine measure_congr ?_
-  filter_upwards [ae_lt_top_disjointed h] with M hM
+  filter_upwards [h.ae_disjointed_lt_top] with M hM
   have e := sfPart_eq_self Λ (μ := M) hM
   change M.restrict S ∈ A ↔ (sfPart Λ M).restrict S ∈ A
   rw [e]
@@ -201,7 +202,7 @@ theorem IsPoissonRandomMeasure.hasCondDistrib_stoppingSet [SigmaFinite Λ]
   have hout : AEMeasurable (fun ω => (N ω).restrict (Z (N ω))ᶜ) P := by
     refine ⟨_, PoissonStoppingSet.measurable_sfPart_restrict Λ h.measurable
       (s := fun ω => (extend C Z (N ω))ᶜ) hgN.compl, ?_⟩
-    filter_upwards [hNC, ae_lt_top_disjointed h] with ω hω hω'
+    filter_upwards [hNC, h.ae_disjointed_lt_top] with ω hω hω'
     rw [PoissonMecke.sfPart_eq_self Λ hω', extend_of_mem Z hω]
   -- the kernel at the configuration inside `Z`
   have hκ : ∀ᵐ ω ∂P, outerPoissonKernel Λ hg ((N ω).restrict (Z (N ω))) =
@@ -268,8 +269,8 @@ set on these configurations. Then, for every measurable set `A` of measures, alm
 
 where `Π_ν` is the law of a Poisson random measure with intensity `ν`. For `X` a Borel space and `Λ`
 finite on every `B n` (hence σ-finite), this is Corollary 2.3 of Last–Molchanov,
-arXiv:2608.06038v2, in the form (2.4), and Theorem 1.4 of Khezeli, arXiv:2610.22011v2, in the
-unmarked case. -/
+arXiv:2608.06038v2, in the form (2.4), and Theorem 1.4 of Khezeli, arXiv:2610.22011v2 (numbered 1.1
+in v1). -/
 theorem IsPoissonRandomMeasure.condExp_stoppingSet [MeasurableSpace.CountablyGenerated X]
     [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) {B : ℕ → Set X}
     (hB : ∀ n, MeasurableSet (B n)) (hBm : Monotone B) (hBU : ⋃ n, B n = univ)

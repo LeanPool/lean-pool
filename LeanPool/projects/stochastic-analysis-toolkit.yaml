@@ -1479,7 +1479,7 @@ main_results:
   source_ref: 'G. Last and I. Molchanov, Efron type identities for stopping sets and Poisson hulls,
     arXiv:2608.06038v2, Corollary 2.3, in the form (2.4) that their Markov property takes for
     stopping sets; A. Khezeli, On Stopping Sets and Continuous-Time Decision Trees,
-    arXiv:2610.22011v2, Theorem 1.4, in the unmarked case. The papers take a Borel space and an
+    arXiv:2610.22011v2, Theorem 1.4 (Theorem 1.1 in v1). The papers take a Borel space and an
     intensity finite on every B_n; such a space is countably generated and such an intensity is
     σ-finite. The stopping sets are those of G. Last, G. Peccati and D. Yogeshwaran,
     arXiv:2101.07180v3, (A.1). The Lean proof uses the univariate Mecke equation.'
@@ -1492,7 +1492,7 @@ main_results:
     E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)].'
   source_ref: 'Laplace form of G. Last and I. Molchanov, Efron type identities for stopping sets and
     Poisson hulls, arXiv:2608.06038v2, Corollary 2.3, and of A. Khezeli, On Stopping Sets and
-    Continuous-Time Decision Trees, arXiv:2610.22011v2, Theorem 1.4, where C is the set of
+    Continuous-Time Decision Trees, arXiv:2610.22011v2, Theorem 1.4 (Theorem 1.1 in v1), where C is the set of
     integer-valued locally finite measures on a Borel space. Lean allows any measurable space and any
     C as above.'
 - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke
@@ -1510,7 +1510,8 @@ main_results:
     over the k-tuples of pairwise distinct points equals
     ∫ E f(x₁, …, x_k, N + δ_{x₁} + ⋯ + δ_{x_k}) dΛ^k.'
   source_ref: 'G. Last, G. Peccati and D. Yogeshwaran, Phase transitions and noise sensitivity on the
-    Poisson space via stopping sets and decision trees, arXiv:2101.07180v3, equation (1.9).'
+    Poisson space via stopping sets and decision trees, arXiv:2101.07180v3, equation (1.9), with the
+    description of the factorial measure given there for a simple configuration.'
 - declaration: TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac
   informal: 'Let μ = ∑ᵢ δ_{xᵢ} be σ-finite on a measurable space with a measurable diagonal, the
     points xᵢ being possibly repeated. The k-th factorial measure of μ, defined in Lean by choosing

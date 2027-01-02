@@ -34,7 +34,8 @@ One use of the Mecke equation removes a point of `W` (`lintegral_count_succ`):
 
 This is an auxiliary computation for `LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetMarkov`;
 the Mecke equation is Theorem 4.1 of G. Last and M. Penrose, *Lectures on the Poisson Process*,
-Cambridge University Press, 2017.
+Cambridge University Press, 2017, doi:10.1017/9781316104477 (numbering of the authors' version of
+21 August 2017).
 -/
 
 @[expose] public section
@@ -202,7 +203,9 @@ theorem factorial_mul_lintegral_count [SFinite P] [SFinite Λ] (hN : Measurable 
     rw [pow_succ]
     ring
 
-/-- `E[G(N) e(∫_W f dN)] = E[G(N) exp(∫_W e(f) dΛ); N(W) = 0]`. -/
+/-- For a measurable multiplicative `e` with `e 0 = 1`, and `R μ = ∫_{W μ} f dμ` on `good`:
+`E[G(N) e(R N)] = E[G(N) expSeries (∫_{W N} e(f) dΛ); c N = 0]`, where `c N = N(W N)` is the number
+of points in the region and `expSeries a = ∑ₖ aᵏ / k!`. -/
 theorem lintegral_eq_lintegral_count_zero [SFinite P] [SFinite Λ] (hN : Measurable N)
     (hM : MeckeEquation P N Λ) (hW : IsInsertionRegion good W c) (hgood : ∀ᵐ ω ∂P, N ω ∈ good)
     (hcount : ∀ᵐ ω ∂P, ∃ k : ℕ, c (N ω) = k)

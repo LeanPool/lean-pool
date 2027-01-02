@@ -202,19 +202,13 @@ theorem measurable_poissonW (hZ : MeasurableSet {q : Measure X × X | q.2 ∈ Z 
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : Ω → Measure X}
 
-theorem ae_lt_top_disjointed (h : IsPoissonRandomMeasure P N Λ) :
-    ∀ᵐ ω ∂P, ∀ n, N ω (disjointed (spanningSets Λ) n) < ∞ :=
-  ae_all_iff.2 fun n => h.ae_lt_top
-    (MeasurableSet.disjointed (fun k => measurableSet_spanningSets Λ k) n)
-    ((measure_mono (disjointed_subset _ n)).trans_lt (measure_spanningSets_lt_top Λ n))
-
 theorem aemeasurable_restrict (h : IsPoissonRandomMeasure P N Λ)
     (hZ : MeasurableSet {q : Measure X × X | q.2 ∈ Z q.1}) :
     AEMeasurable (fun ω => (N ω).restrict (Z (N ω))) P := by
   refine ⟨fun ω => (sfPart Λ (N ω)).restrict (Z (N ω)),
     measurable_sfPart_restrict Λ h.measurable (s := fun ω => Z (N ω))
       ((h.measurable.comp measurable_fst).prodMk measurable_snd hZ), ?_⟩
-  filter_upwards [ae_lt_top_disjointed h] with ω hω
+  filter_upwards [h.ae_disjointed_lt_top] with ω hω
   rw [sfPart_eq_self Λ hω]
 
 theorem aemeasurable_outerW (h : IsPoissonRandomMeasure P N Λ)
@@ -225,7 +219,7 @@ theorem aemeasurable_outerW (h : IsPoissonRandomMeasure P N Λ)
       ((hf.comp measurable_snd).indicator hZ.compl)
   refine ⟨fun ω => (ENNReal.expNeg (∫⁻ y, (Z (N ω))ᶜ.indicator f y ∂sfPart Λ (N ω)) : ℝ≥0∞),
     (measurable_coe_nnreal_ennreal.comp (ENNReal.measurable_expNeg.comp hl)).comp h.measurable, ?_⟩
-  filter_upwards [ae_lt_top_disjointed h] with ω hω
+  filter_upwards [h.ae_disjointed_lt_top] with ω hω
   simp only [outerW, sfPart_eq_self Λ hω, lintegral_indicator (measurableSet_section hZ _).compl]
 
 /-! ### The π-system step -/

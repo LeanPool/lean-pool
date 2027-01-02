@@ -33,7 +33,7 @@ The result is known; no novelty is claimed.
 * G. Last and I. Molchanov, *Efron type identities for stopping sets and Poisson hulls*,
   arXiv:2608.06038v2, Corollary 2.3 with (2.4): every stopping set has the Markov property.
 * A. Khezeli, *On Stopping Sets and Continuous-Time Decision Trees*, arXiv:2610.22011v2,
-  Theorem 1.4: the same result, with another proof.
+  Theorem 1.4 (Spatial Markov Property; numbered 1.1 in v1): the same result, with another proof.
 * G. Last, G. Peccati and D. Yogeshwaran, *Phase transitions and noise sensitivity on the Poisson
   space via stopping sets and decision trees*, arXiv:2101.07180v3, Theorem A.3 (on the event that
   `Z(N)` has finitely many points) and Theorem A.6 (increasing limits of stopping sets with almost
@@ -188,7 +188,7 @@ private theorem lintegral_restrict_of_insertion
   have hB : MeasurableSet B := measurableSet_spanningSets Λ m
   set good : Set (Measure X) := {μ | μ ∈ C ∧ ∀ n, μ (disjointed (spanningSets Λ) n) < ∞}
   have hgood : ∀ᵐ ω ∂P, N ω ∈ good := by
-    filter_upwards [hNC, ae_lt_top_disjointed h] with ω h1 h2 using ⟨h1, h2⟩
+    filter_upwards [hNC, h.ae_disjointed_lt_top] with ω h1 h2 using ⟨h1, h2⟩
   have hadd : ∀ μ ∈ good, ∀ x, μ + Measure.dirac x ∈ good := fun μ hμ x =>
     ⟨hCadd μ hμ.1 x, fun n => by
       rw [add_apply]

@@ -787,8 +787,8 @@ sources:
   relationship: background
   authors:
   - Ali Khezeli
-  note: Theorem 1.4 gives the same Markov property, also for marked processes, with another proof,
-    which Lean does not follow. Lean treats the unmarked case.
+  note: Theorem 1.4 of version 2 (Theorem 1.1 of version 1) is the spatial Markov property, with
+    another proof, which Lean does not follow. Theorem 2.4, for marked processes, is not formalized.
 - title: Phase transitions and noise sensitivity on the Poisson space via stopping sets and decision
     trees
   id: https://arxiv.org/abs/2101.07180v3
