@@ -9,7 +9,7 @@ summary: Let A and B be two elements of a discrete subgroup of SL(2, C) such tha
 branch: complex analysis
 entry_module: LeanPool.JorgensenInequality
 authors:
-- Wan Yang
+- Wen Yang
 - Michel Hua
 source:
   title: Low-dimensional topology and geometry in Lean, Jørgensen's inequality

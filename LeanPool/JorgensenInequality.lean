@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Wan Yang, Michel Hua. All rights reserved.
+Copyright (c) 2026 Wen Yang, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Wan Yang, Michel Hua
+Authors: Wen Yang, Michel Hua
 -/
 
 module
@@ -12,7 +12,7 @@ public import LeanPool.JorgensenInequality.Inequality
 # Jørgensen's inequality for discrete subgroups of SL(2, C)
 
 Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
-Authors: Wan Yang, Michel Hua
+Authors: Wen Yang, Michel Hua
 Status: verified
 Main declarations: `LeanPool.JorgensenInequality.one_le_defect`,
   `LeanPool.JorgensenInequality.shimizu`, `LeanPool.JorgensenInequality.defect_modular`
@@ -37,7 +37,7 @@ two points of the Riemann sphere is stable under both. Jørgensen's inequality (
 The hypothesis on `A` and `B` is weaker than the usual one, that `A` and `B` generate a
 non-elementary group. Mathlib supplies the action of `GL(2, ℂ)` on `OnePoint ℂ`.
 
-The iteration and its limits are adapted from Wan Yang's *Low-dimensional topology and geometry in
+The iteration and its limits are adapted from Wen Yang's *Low-dimensional topology and geometry in
 Lean*, with the author's agreement. That library proves the inequality both for determinant-one
 complex matrices and for Möbius transformations. This port uses Mathlib's matrix groups and
 projective-line action directly. Its hypothesis excludes invariant sets of one or two boundary
