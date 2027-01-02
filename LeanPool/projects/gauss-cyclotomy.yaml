@@ -1,0 +1,122 @@
+slug: gauss-cyclotomy
+title: Gauss's division of the circle and the constructible polygons
+summary: >-
+  Section VII of Gauss's Disquisitiones Arithmeticae (1801), on the equations that divide the
+  circle. The main result is the Gauss–Wantzel theorem for the geometric operations of ruler and
+  compass: from the centre and one vertex they construct the regular polygon with N ≥ 1 sides
+  exactly when N is a power of 2 times a product of different Fermat primes. Gauss stated the
+  necessity of the condition without proof. The rest is his theory of the periods of the roots of
+  unity of prime order n: each period other than the one of 1 generates the others, symmetric
+  functions of periods are linear in the larger periods, the equations of the two and of the three
+  longest periods, the identity 4(x^n − 1)/(x − 1) = Y² ∓ nZ², and the reduction to pure equations
+  by resolvents, with a proof that the resolvents do not vanish, which Gauss left out because of its
+  length. The equations of the periods for n = 17 give his expression of cos(2π/17) by square roots.
+  The sign of the quadratic Gauss sum is not determined. Some proofs differ from Gauss's, and use
+  Mathlib's Galois theory and quadratic Gauss sums; the module documentation says where.
+branch: number theory
+entry_module: LeanPool.GaussCyclotomy
+authors:
+- Michel Hua
+source:
+  title: Disquisitiones Arithmeticae (C. F. Gauss, 1801), section VII, in Werke I (Göttingen, 1863)
+  url: https://goobi.tib.eu/viewer/fulltext/897442172/271
+  github_repo: Commutator-IO/GaussArchivesProofs
+  commit: 24df682b6e2459b4d21cfa03d2be3a84ae8614d4
+  notes: >-
+    The link opens the digital copy of Werke I; section VII begins at p. 412. The repository holds
+    the earlier version of these files. The geometric form of the theorem on polygons was added for
+    Lean Pool, with the definition of ruler and compass and the field of the constructed points of
+    the project MohrMascheroni. The necessity of the condition is due to P. L. Wantzel,
+    https://www.numdam.org/item/JMPA_1837_1_2__366_0/
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Claude Code generated the Lean proofs, and Michel Hua submitted the formalization.
+main_declarations:
+- GaussCyclotomy.regular_polygon_iff
+- GaussCyclotomy.rulerCompassConstructible_iff
+- GaussCyclotomy.constructible_iff
+- GaussCyclotomy.cos_17
+- GaussCyclotomy.per_polynomial
+- GaussCyclotomy.symmetric_periods
+- GaussCyclotomy.two_periods
+- GaussCyclotomy.four_X
+- GaussCyclotomy.cubic
+- GaussCyclotomy.resolvent_power
+- GaussCyclotomy.resolvent_ne_zero
+main_results:
+- declaration: GaussCyclotomy.regular_polygon_iff
+  informal: >-
+    For N ≥ 1, every root of z^N = 1 is constructed with ruler and compass from the points 0 and 1
+    if and only if N = 2^a p₁ ⋯ p_s with different primes p_i of the form 2^(2^v) + 1.
+  source_ref: >-
+    Arts. 365 and 366, Werke I, pp. 461–463. Gauss states the necessity without proof; P. L.
+    Wantzel, J. Math. Pures Appl. 2 (1837), 366–372.
+- declaration: GaussCyclotomy.rulerCompassConstructible_iff
+  informal: >-
+    The points constructed with ruler and compass from 0 and 1 are the complex numbers found from
+    the rational numbers by the four operations and by solving w² = x.
+  source_ref: >-
+    The algebraic notion is the one of art. 365 and of Wantzel (1837). The geometric one is that of
+    the project MohrMascheroni.
+- declaration: GaussCyclotomy.constructible_iff
+  informal: >-
+    For N ≥ 1, the real number cos(2π/N) is found from the rational numbers by the four operations
+    and real square roots if and only if φ(N) is a power of 2.
+  source_ref: Arts. 365 and 366, Werke I, pp. 461–463.
+- declaration: GaussCyclotomy.cos_17
+  informal: >-
+    Gauss's expression of cos(2π/17) by square roots, −1/16 + √17/16 + √(34 − 2√17)/16 +
+    √(17 + 3√17 − √(34 − 2√17) − 2√(34 + 2√17))/8.
+  source_ref: Art. 365, Werke I, p. 462.
+- declaration: GaussCyclotomy.per_polynomial
+  informal: >-
+    In the n-th cyclotomic field, n prime, every period of f terms is a polynomial with rational
+    coefficients in any given period (f, a) with a not divisible by n.
+  source_ref: Art. 346, Werke I, pp. 424–425.
+- declaration: GaussCyclotomy.symmetric_periods
+  informal: >-
+    Let n be prime and n − 1 = e b c. An integral symmetric polynomial in the b periods of c terms
+    that make up a period of b c terms is an integer plus an integral linear combination of the
+    periods of b c terms. The coefficients stay the same when all roots are raised to the power l.
+  source_ref: Arts. 347 and 350, Werke I, pp. 426–430.
+- declaration: GaussCyclotomy.two_periods
+  informal: >-
+    For an odd prime n and a not divisible by n, the two periods of (n − 1)/2 terms have the sum
+    −1, and the square of their difference is n or −n, as n is 1 or 3 modulo 4.
+  source_ref: Art. 356, Werke I, p. 442.
+- declaration: GaussCyclotomy.four_X
+  informal: >-
+    For an odd prime n there are Y and Z with integral coefficients such that
+    4(x^(n−1) + ⋯ + x + 1) = Y² ∓ nZ², with the upper sign for n ≡ 1 and the lower for n ≡ 3
+    modulo 4; Y = 2x^m + x^(m−1) + ⋯ and Z = x^(m−1) + ⋯, where m = (n − 1)/2.
+  source_ref: Art. 357, Werke I, pp. 443–444.
+- declaration: GaussCyclotomy.cubic
+  informal: >-
+    Let n = 3m + 1 be prime and 4n = (3k − 2)² + 27N². The three periods of m terms are the roots of
+    x³ + x² − mx − (m + kn)/9 = 0, whose last coefficient is an integer.
+  source_ref: Art. 358, Werke I, pp. 447–449.
+- declaration: GaussCyclotomy.resolvent_power
+  informal: >-
+    Let n be prime, n − 1 = αβγ and R^β = 1. For the sum t_k of the R^(kj) times the j-th of the β
+    periods of γ terms, with k ≤ β, the product t_1^(β−k) t_k is linear in the periods of βγ terms,
+    with coefficients in ℤ[R]. For k = 1 this is the power t_1^β.
+  source_ref: Art. 360, I and III, Werke I, pp. 451–453.
+- declaration: GaussCyclotomy.resolvent_ne_zero
+  informal: >-
+    In characteristic zero, with R a primitive β-th root of unity, none of the sums t_k vanishes.
+  source_ref: >-
+    Art. 360, III, Werke I, p. 453, where Gauss states it for t and leaves out the proof.
+tags:
+- cyclotomy
+- gaussian-periods
+- constructible-polygons
+- gauss-wantzel
+- history-of-mathematics
+msc:
+- 11R18
+- 12F05
+- 51M15
+- 11L05
+- 01A55
