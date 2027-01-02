@@ -10,7 +10,7 @@ project:
     translation z -> z + 1, and the equality in Jørgensen's inequality for the generators of the
     modular group.
   authors:
-  - shuxuezhuyi
+  - Wan Yang
   - Michel Hua
   license: Apache-2.0
 classification:
@@ -33,7 +33,7 @@ sources:
   relationship: background
   note: Section 5.4 gives the inequality with the iteration used here.
 related_formalizations:
-- name: Low-dimensional topology and geometry in Lean (shuxuezhuyi)
+- name: Low-dimensional topology and geometry in Lean (Wan Yang)
   id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
   relationship: adapts
   note: Source of the iteration, of the recurrences and of their limits, with the agreement of the

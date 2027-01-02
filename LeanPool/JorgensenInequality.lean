@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 shuxuezhuyi, Michel Hua. All rights reserved.
+Copyright (c) 2026 Wan Yang, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: shuxuezhuyi, Michel Hua
+Authors: Wan Yang, Michel Hua
 -/
 
 module
@@ -12,7 +12,7 @@ public import LeanPool.JorgensenInequality.Inequality
 # Jørgensen's inequality for discrete subgroups of SL(2, C)
 
 Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
-Authors: shuxuezhuyi, Michel Hua
+Authors: Wan Yang, Michel Hua
 Status: verified
 Main declarations: `LeanPool.JorgensenInequality.one_le_defect`,
   `LeanPool.JorgensenInequality.shimizu`, `LeanPool.JorgensenInequality.defect_modular`
@@ -38,7 +38,7 @@ The hypothesis on `A` and `B` is weaker than the usual one, that `A` and `B` gen
 non-elementary group. Mathlib supplies the action of `GL(2, ℂ)` on `OnePoint ℂ`.
 
 The iteration and its limits are adapted from the library *Low-dimensional topology and geometry in
-Lean* of shuxuezhuyi, with the agreement of its author. There the inequality is stated for Möbius
+Lean* of Wan Yang, with the agreement of its author. There the inequality is stated for Möbius
 transformations; here it is stated and proved for matrices, without the theory of Möbius groups.
 
 References: T. Jørgensen, *On discrete groups of Möbius transformations*, Amer. J. Math. 98 (1976),
