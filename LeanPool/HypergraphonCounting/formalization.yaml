@@ -25,8 +25,9 @@ sources:
   id: https://doi.org/10.1002/rsa.20537
   relationship: formalizes
   note: >-
-    Definition 1.2, Section 3, Definition 4.3, Lemma 5.2 and a variant of Lemma 5.3, in the
-    numbering of arXiv:1302.1634. For the symmetric test functions of the source, the counting
+    Definition 1.2, Section 3, Definition 4.3, Lemma 5.2 for k ≥ 2, and a variant of Lemma 5.3,
+    in the numbering of arXiv:1302.1634. The k = 1 case of the weak regularity theorem is an
+    extension of the cited Lemma 5.2. For the symmetric test functions of the source, the counting
     lemma proved here has the constant k^k times the number of edges, and not the number of edges.
     The converse for patterns that are not linear is not stated in the source.
 status:

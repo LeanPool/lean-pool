@@ -46,11 +46,6 @@ theorem clique_apply_eq_prod (p : I) (x : LowerFace (Fin k) k → I) :
   simp only [pairFaces, Finset.mem_filter, Finset.mem_univ, true_and]
   split_ifs <;> simp
 
-theorem integral_indicator_Iic (p : I) :
-    ∫ y : I, (Set.Iic p).indicator (fun _ => (1 : ℝ)) y = p := by
-  rw [integral_indicator_const _ measurableSet_Iic]
-  simp [measureReal_def, p.property.1]
-
 /-- Against functions of the vertices, the clique hypergraphon is its mean. -/
 theorem integral_clique_mul_prod (hk : 1 < k) (p : I)
     {u : Fin k → (LowerFace (Fin k) k → I) → ℝ} (hu : IsVertexCutTest u) :

@@ -44,6 +44,12 @@ namespace HypergraphLimits
 
 variable {V V' : Type*} {k : ℕ}
 
+/-- The volume of an initial interval in the unit interval. -/
+theorem integral_indicator_Iic (p : I) :
+    ∫ y : I, (Set.Iic p).indicator (fun _ => (1 : ℝ)) y = p := by
+  rw [integral_indicator_const _ measurableSet_Iic]
+  simp [measureReal_def, p.property.1]
+
 theorem vertexFace_injective (hk : 1 < k) :
     Function.Injective (vertexFace hk : V → LowerFace V k) :=
   fun a b h => by simpa [vertexFace] using congrArg Subtype.val h

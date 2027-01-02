@@ -40,7 +40,8 @@ The uniformity is written `n + 1`, so that the face opposite to the vertex `i` i
 ## References
 
 * Y. Zhao, *Hypergraph limits: a regularity approach*, Random Structures Algorithms 47 (2015),
-  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Lemma 5.2.
+  205-226, doi:10.1002/rsa.20537, arXiv:1302.1634, Lemma 5.2 for `k ≥ 2`; the `k = 1`
+  case proved here is an extension.
 -/
 
 @[expose] public section

@@ -70,7 +70,8 @@ main_results:
     0. There is another such partition r, with at most ceil(2^(k m / eps^2)) parts, such that for
     every i the (k-1)-cut norm of Zhao of the difference between W_i and its average on the cells
     is at most eps. A cell is given by the parts of c and r that contain each of the k faces with
-    k - 1 vertices. This is Lemma 5.2 of Zhao, with parts that may be empty.
+    k - 1 vertices. For k ≥ 2 this is Lemma 5.2 of Zhao, with parts that may be empty. The k = 1
+    case proved here is an extension of the cited result.
 tags:
 - hypergraph-limits
 - hypergraphons
