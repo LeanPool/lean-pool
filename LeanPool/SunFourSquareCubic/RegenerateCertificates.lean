@@ -546,6 +546,11 @@ private def treeExpression (source : String) : Bool :=
       constructor == "leaf" || constructor == "node" || constructor == "split"
   | _ => false
 
+private def generatedAliasTarget (source : String) : Option String :=
+  match words source with
+  | [target] => some (restoreGeneratedName target)
+  | _ => none
+
 private def hexDigit (character : Char) : Option Nat :=
   if character.isDigit then some (character.toNat - '0'.toNat)
   else if character ≥ 'a' && character ≤ 'f' then some (10 + character.toNat - 'a'.toNat)
@@ -1017,6 +1022,13 @@ private def tripleFile (file output : System.FilePath)
         continue
       let (header, layout) ← bindingParts definition
       if generatedHelper layout then
+        let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
+        if treeExpression raw then
+          compareExpandedTree name raw layout helperLayouts
+        else if let some expected := generatedAliasTarget raw then
+          let some actual := generatedAliasTarget layout
+            | throw (IO.userError s!"Changed generated alias in {name}")
+          require (actual == expected) s!"Changed generated alias in {name}: expected {expected}, got {actual}"
         rendered := rendered.push definition
         continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
