@@ -16,7 +16,7 @@ sources:
 - title: OEIS A234566
   id: https://oeis.org/A234566
   type: background
-  relationship: studies
+  relationship: background
 status:
   sorry_count: 0
   sorry_in_definitions: 0
