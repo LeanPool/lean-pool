@@ -165,6 +165,18 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
   bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
   factor as close to one as desired.
+  Analysis and measure theory files complete these tools. Diffuse σ-finite measures of the same
+  total mass, finite or not, on uncountable standard Borel spaces are isomorphic by a bimeasurable
+  bijection, and the bijection can be chosen jointly measurable when the measures depend on a
+  parameter. The monotone map is optimal in the one-dimensional transport problem with convex cost
+  between measures of possibly infinite mass with finite upper tails. It is the only optimal map
+  when the source is diffuse, the cost strictly convex and the total cost finite. Jensen's
+  inequality for x log x + 1 - x and a conditional expectation is given with its exact defect. The
+  almost sure inverse of an adapted map is adapted up to null sets when the future of the map is
+  independent of the past under an equivalent probability. A martingale of mean one on an infinite
+  product is the density process of a probability. For independent variables in linear orders, a
+  nondecreasing function has a smaller centred Laplace transform and a smaller variance than its
+  sum with another nondecreasing function.
   Independent marks add a factor to the reference measure. Keeping a point when its independent
   uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Both results allow
   unbounded λ. Suppose two independent processes almost surely have finitely many points on the
@@ -292,6 +304,20 @@ main_declarations:
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
+- MeasureTheory.exists_measurableEquiv_of_ae_leftInverse
+- MeasureTheory.exists_measurableEquiv_map_kernel
+- MeasureTheory.exists_measurableEquiv_map_withDensity
+- MeasureTheory.exists_measurableEquiv_map_eq
+- MeasureTheory.lintegral_ofReal_comp_sub_le_of_monotone
+- MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le
+- MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le
+- MeasureTheory.lintegral_klFun_eq_add_klGap
+- MeasureTheory.lintegral_klGap_eq_zero_iff
+- MeasureTheory.measurable_eventually_of_ae_inverse
+- MeasureTheory.exists_predictable_comp_ae_eq
+- ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
+- ProbabilityTheory.IsHarris.lintegral_exp_centered_le
+- ProbabilityTheory.IsHarris.variance_le_variance_add
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -1248,6 +1274,127 @@ main_results:
   source_ref: 'For the approximation of symmetric bounded kernels by step functions, see L. Lovász,
     Large Networks and Graph Limits, AMS Colloquium Publications 60, 2012, doi:10.1090/coll/060. The
     simultaneous control of the influences and of the operator norm is stated here for its own sake.'
+- declaration: MeasureTheory.exists_measurableEquiv_of_ae_leftInverse
+  informal: 'Let X and Y be uncountable standard Borel spaces, A any measurable space, κ_a and ρ_a
+    families of measures absolutely continuous with respect to one s-finite measure on X and one
+    on Y. If u(a, ·) carries κ_a to ρ_a and v(a, u(a, x)) = x for κ_a-almost every x, with u and v
+    jointly measurable, then there is a bijection of A × X with A × Y, measurable both ways, that
+    keeps a, equals u(a, ·) κ_a-almost everywhere and carries κ_a to ρ_a, for every a.'
+  source_ref: 'A. S. Kechris, Classical Descriptive Set Theory, Graduate Texts in Mathematics 156,
+    Springer 1995, doi:10.1007/978-1-4612-4190-4, Section 15, for the Borel Schröder–Bernstein
+    theorem. The parameter and the almost everywhere inverse are additions of the Lean statement.'
+- declaration: MeasureTheory.exists_measurableEquiv_map_kernel
+  informal: 'Let κ and ρ be s-finite kernels from a measurable space A to uncountable standard
+    Borel spaces X and Y, with the same total masses, absolutely continuous with respect to one
+    s-finite diffuse measure on X and one on Y. Assume that X and Y are exhausted by increasing
+    measurable sets, depending measurably on a, of finite κ_a-mass and ρ_a-mass. Then a bijection
+    of A × X with A × Y, measurable both ways and keeping a, carries κ_a to ρ_a for every a.'
+  source_ref: 'A. S. Kechris, Classical Descriptive Set Theory, Graduate Texts in Mathematics 156,
+    Springer 1995, doi:10.1007/978-1-4612-4190-4, Section 17, for one pair of continuous
+    probability measures. The infinite masses and the parameter are additions of the Lean
+    statement.'
+- declaration: MeasureTheory.exists_measurableEquiv_map_withDensity
+  informal: 'Let ν be a σ-finite diffuse measure on a standard Borel space X and J : A × X → [0,
+    ∞) measurable with ∫ J(a, x) ν(dx) = ν(X) for every a, finite or not. Then a bijection of A ×
+    X, measurable both ways and keeping a, carries J(a, ·)ν to ν for every a.'
+  source_ref: 'A. S. Kechris, Classical Descriptive Set Theory, Graduate Texts in Mathematics 156,
+    Springer 1995, doi:10.1007/978-1-4612-4190-4, Section 17, for one pair of continuous
+    probability measures. The Lean statement is a version with a density, a parameter and a
+    possibly infinite mass.'
+- declaration: MeasureTheory.exists_measurableEquiv_map_eq
+  informal: 'Two σ-finite diffuse measures with the same total mass, finite or not, on uncountable
+    standard Borel spaces are carried one to the other by a bimeasurable bijection.'
+  source_ref: 'A. S. Kechris, Classical Descriptive Set Theory, Graduate Texts in Mathematics 156,
+    Springer 1995, doi:10.1007/978-1-4612-4190-4, Section 17, where the measures are probability
+    measures. The σ-finite case is an addition of the Lean statement.'
+- declaration: MeasureTheory.lintegral_ofReal_comp_sub_le_of_monotone
+  informal: 'Let μ be an s-finite measure on ℝ, T₀ a monotone map, T a measurable map with the
+    same image measure, and c ≥ 0 convex with c(0) = 0. If the upper tails of μ and of the image
+    measure are finite wherever some mass lies below them (μ[s, ∞) = ∞ implies μ(-∞, s) = 0, and
+    the same for the image), then ∫ c(x - T₀x) μ(dx) ≤ ∫ c(x - Tx) μ(dx) in [0, ∞].'
+  source_ref: 'C. Villani, Topics in Optimal Transportation, Graduate Studies in Mathematics 58,
+    AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures, and S. Cambanis, G.
+    Simons and W. Stout, Inequalities for Ek(X,Y) when the marginals are fixed, Z.
+    Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294, doi:10.1007/BF00532695, for the
+    decomposition of the cost into hinges. The Lean statement is a variant for maps and measures
+    of possibly infinite mass.'
+- declaration: MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le
+  informal: 'Let μ be an s-finite diffuse measure on ℝ, T₀ monotone, T measurable with the same
+    image measure, and c ≥ 0 strictly convex with c(0) = 0. Assume that the upper tails of μ and
+    of the image measure are finite wherever some mass lies below them (μ[s, ∞) = ∞ implies μ(-∞,
+    s) = 0, and the same for the image). If ∫ c(x - Tx) μ(dx) ≤ ∫ c(x - T₀x) μ(dx) < ∞, then T =
+    T₀ μ-almost everywhere.'
+  source_ref: 'C. Villani, Topics in Optimal Transportation, Graduate Studies in Mathematics 58,
+    AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures. The Lean statement is a
+    variant for maps and measures of possibly infinite mass.'
+- declaration: MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le
+  informal: 'The same uniqueness for families. Let μ_p be an s-finite kernel of measures on ℝ, κ a
+    measure on the indices p, T₀ and T jointly measurable families of maps with T₀(p, ·) monotone
+    for every p, and c ≥ 0 strictly convex with c(0) = 0. Assume that, for κ-almost every p, the
+    two maps have the same image of μ_p, μ_p is diffuse, and the upper tails of μ_p and of the
+    image are finite wherever some mass lies below them. If T has an integrated cost at most that
+    of T₀, and the latter is finite, then T(p, ·) = T₀(p, ·) μ_p-almost everywhere, for κ-almost
+    every p.'
+  source_ref: 'C. Villani, Topics in Optimal Transportation, Graduate Studies in Mathematics 58,
+    AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures. The Lean statement is a
+    variant for a measurable family of measures of possibly infinite mass.'
+- declaration: MeasureTheory.lintegral_klFun_eq_add_klGap
+  informal: 'Let h(x) = x log x + 1 - x, let μ be a measure, possibly infinite, that is σ-finite
+    on a sub-σ-field m, and let J ≥ 0 be measurable, almost everywhere finite, with an almost
+    everywhere finite conditional expectation K = E_μ[J | m]. Then ∫ h(J) dμ = ∫ h(K) dμ + ∫ K
+    h(J/K) dμ in [0, ∞].'
+  source_ref: 'A. Banerjee, X. Guo and H. Wang, On the optimality of conditional expectation as a
+    Bregman predictor, IEEE Trans. Inform. Theory 51 (2005), 2664–2669,
+    doi:10.1109/TIT.2005.850145, for probability measures and Bregman divergences. The Lean
+    statement is the case of x log x, for possibly infinite measures and integrals.'
+- declaration: MeasureTheory.lintegral_klGap_eq_zero_iff
+  informal: 'Under the same hypotheses on μ, m and J, the defect ∫ K h(J/K) dμ vanishes if and
+    only if J = K almost everywhere.'
+  source_ref: 'A. Banerjee, X. Guo and H. Wang, On the optimality of conditional expectation as a
+    Bregman predictor, IEEE Trans. Inform. Theory 51 (2005), 2664–2669,
+    doi:10.1109/TIT.2005.850145, for probability measures and Bregman divergences. The Lean
+    statement is the case of x log x, for possibly infinite measures.'
+- declaration: MeasureTheory.measurable_eventually_of_ae_inverse
+  informal: 'Let U and V be measurable maps of a space, almost surely inverse to each other, whose
+    image laws are absolutely continuous with respect to P. Let m and m'' be σ-fields that
+    generate everything up to P-null sets. If U⁻¹m is contained in m up to null sets and U⁻¹m'' is
+    independent of m under a probability equivalent to P, then V⁻¹m is contained in m up to null
+    sets.'
+  source_ref: 'A. S. Üstünel, Entropy, invertibility and variational calculus of adapted shifts on
+    Wiener space, J. Funct. Anal. 257 (2009), 3655–3689, doi:10.1016/j.jfa.2009.03.015,
+    Proposition 1, for adapted shifts of Wiener space. The Lean statement is an abstract variant,
+    for two σ-fields and no Wiener space.'
+- declaration: MeasureTheory.exists_predictable_comp_ae_eq
+  informal: 'Let V be a map with V⁻¹ℱ_t contained in ℱ_t up to P-null sets for every t ≥ 0. For
+    every real predictable process X there is a predictable process Z with Z(s, ω) = X(s, V(ω))
+    for all s, outside one null set of ω. The filtration is not assumed complete.'
+  source_ref: 'An elementary consequence of the monotone class theorem, recorded for use with
+    measurable_eventually_of_ae_inverse. For the setting, see A. S. Üstünel, Entropy,
+    invertibility and variational calculus of adapted shifts on Wiener space, J. Funct. Anal. 257
+    (2009), 3655–3689, doi:10.1016/j.jfa.2009.03.015.'
+- declaration: ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
+  informal: 'Let P be a probability on a measurable space Ω, with no topology, and D_n ≥ 0
+    functions of the first n + 1 coordinates of Ω^ℕ that form a martingale of mean one under the
+    product law P^ℕ. Then there is a probability Q on Ω^ℕ with Q = D_n · P^ℕ on the events of the
+    first n + 1 coordinates, for every n.'
+  source_ref: 'O. Kallenberg, Foundations of Modern Probability, 3rd ed., Springer 2021,
+    doi:10.1007/978-3-030-61871-1, for the theorem of Ionescu-Tulcea. The Lean statement applies
+    it to the kernels of densities D_(n+1)/D_n.'
+- declaration: ProbabilityTheory.IsHarris.lintegral_exp_centered_le
+  informal: 'Let μ be a probability measure for which two nondecreasing, or two nonincreasing,
+    measurable functions with values in [0, ∞] are positively correlated. This holds for finite
+    products of laws on a linear order. If A and B are integrable and nondecreasing, then E
+    exp(s(A - E A)) ≤ E exp(s(A + B - E(A + B))) for every real s, in [0, ∞].'
+  source_ref: 'A consequence of Harris''s inequality and of Jensen''s inequality. For Harris''s
+    inequality, see T. E. Harris, A lower bound for the critical probability in a certain
+    percolation process, Proc. Cambridge Philos. Soc. 56 (1960), 13–20,
+    doi:10.1017/S0305004100034241.'
+- declaration: ProbabilityTheory.IsHarris.variance_le_variance_add
+  informal: 'Under the same positive correlation property, if A and B are square integrable and
+    nondecreasing, then Var A ≤ Var(A + B).'
+  source_ref: 'A consequence of Harris''s inequality. For this inequality, see T. E. Harris, A
+    lower bound for the critical probability in a certain percolation process, Proc. Cambridge
+    Philos. Soc. 56 (1960), 13–20, doi:10.1017/S0305004100034241.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
   informal: 'On a space with an s-finite measure P, let the points (T_n, Z_n) have predictable
     intensity λ on [0, τ] relative to an s-finite ν. Let the ζ_n be independent with probability
@@ -1312,3 +1459,5 @@ msc:
 - 60G07
 - 60G40
 - 60G51
+- 28A33
+- 49Q22

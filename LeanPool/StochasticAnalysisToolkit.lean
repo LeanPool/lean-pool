@@ -6,8 +6,10 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.Accessible
+public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
 public import LeanPool.StochasticAnalysisToolkit.CentredBernoulliMoments
 public import LeanPool.StochasticAnalysisToolkit.Compensator
+public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
@@ -31,6 +33,7 @@ public import LeanPool.StochasticAnalysisToolkit.HoeffdingHasSum
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProjectionL2
 public import LeanPool.StochasticAnalysisToolkit.InfinitePiKernel
+public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
 public import LeanPool.StochasticAnalysisToolkit.IntegrableVariation
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
@@ -116,6 +119,10 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTimeChangeFil
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessWatanabePoisson
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphism
+public import LeanPool.StochasticAnalysisToolkit.MeasureIsomorphismGluing
+public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
+public import LeanPool.StochasticAnalysisToolkit.MonotoneRearrangement
 public import LeanPool.StochasticAnalysisToolkit.OneJump
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
@@ -253,7 +260,20 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin`,
   `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super`,
   `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top`,
-  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth`
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth`,
+  `MeasureTheory.exists_measurableEquiv_of_ae_leftInverse`,
+  `MeasureTheory.exists_measurableEquiv_map_kernel`,
+  `MeasureTheory.exists_measurableEquiv_map_withDensity`,
+  `MeasureTheory.exists_measurableEquiv_map_eq`,
+  `MeasureTheory.lintegral_ofReal_comp_sub_le_of_monotone`,
+  `MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le`,
+  `MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le`,
+  `MeasureTheory.lintegral_klFun_eq_add_klGap`, `MeasureTheory.lintegral_klGap_eq_zero_iff`,
+  `MeasureTheory.measurable_eventually_of_ae_inverse`,
+  `MeasureTheory.exists_predictable_comp_ae_eq`,
+  `ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale`,
+  `ProbabilityTheory.IsHarris.lintegral_exp_centered_le`,
+  `ProbabilityTheory.IsHarris.variance_le_variance_add`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
-MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40, 60G51
+MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40, 60G51, 28A33, 49Q22
 -/

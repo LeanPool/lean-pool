@@ -180,6 +180,18 @@ project:
     symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
     bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
     factor as close to one as desired.
+    Analysis and measure theory files complete these tools. Diffuse σ-finite measures of the same
+    total mass, finite or not, on uncountable standard Borel spaces are isomorphic by a
+    bimeasurable bijection, and the bijection can be chosen jointly measurable when the measures
+    depend on a parameter. The monotone map is optimal in the one-dimensional transport problem
+    with convex cost between measures of possibly infinite mass with finite upper tails. It is the
+    only optimal map when the source is diffuse, the cost strictly convex and the total cost
+    finite. Jensen's inequality for x log x + 1 - x and a conditional expectation is given with
+    its exact defect. The almost sure inverse of an adapted map is adapted up to null sets when
+    the future of the map is independent of the past under an equivalent probability. A martingale
+    of mean one on an infinite product is the density process of a probability. For independent
+    variables in linear orders, a nondecreasing function has a smaller centred Laplace transform
+    and a smaller variance than its sum with another nondecreasing function.
     Independent marks add a factor to the reference measure. Keeping a point when its independent
     uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Both results allow
     unbounded λ. Suppose two independent processes almost surely have finitely many points on the
@@ -205,6 +217,8 @@ classification:
   - 60G07
   - 60G40
   - 60G51
+  - 28A33
+  - 49Q22
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -231,7 +245,8 @@ sources:
   authors:
   - Theodore E. Harris
   note: Harris's inequality for product Bernoulli measures, obtained from Mathlib's FKG
-    inequality.
+    inequality, and for products of laws on a linear order, with its consequences for centred
+    Laplace transforms and variances.
 - title: On Equivalence of Infinite Product Measures
   id: https://doi.org/10.2307/1969123
   relationship: formalizes
@@ -672,6 +687,52 @@ sources:
   - Laurent Decreusefond
   note: Section 3 gives related law-based inversion results for unmarked Poisson processes.
     Lean constructs a pathwise inverse of one adapted clock and a change of marks.
+- title: Classical Descriptive Set Theory
+  id: https://doi.org/10.1007/978-1-4612-4190-4
+  relationship: background
+  authors:
+  - Alexander S. Kechris
+  note: Section 15 gives the Borel Schröder–Bernstein theorem and Section 17 the isomorphism
+    theorem for continuous probability measures. Lean adds infinite masses and a measurable
+    parameter.
+- title: Topics in Optimal Transportation
+  id: https://doi.org/10.1090/gsm/058
+  relationship: background
+  authors:
+  - Cédric Villani
+  note: Section 2.2 treats the monotone rearrangement for probability measures. Lean proves a
+    variant for maps between measures of possibly infinite mass.
+- title: Inequalities for E k(X, Y) when the marginals are fixed
+  id: https://doi.org/10.1007/BF00532695
+  relationship: background
+  authors:
+  - Stamatis Cambanis
+  - Gordon Simons
+  - William Stout
+  note: The decomposition of a convex cost into hinge functions.
+- title: On the optimality of conditional expectation as a Bregman predictor
+  id: https://doi.org/10.1109/TIT.2005.850145
+  relationship: background
+  authors:
+  - Arindam Banerjee
+  - Xin Guo
+  - Hui Wang
+  note: The identity between a Bregman loss and its conditional version, for probability measures.
+    Lean proves the case of x log x for possibly infinite measures.
+- title: Entropy, invertibility and variational calculus of adapted shifts on Wiener space
+  id: https://doi.org/10.1016/j.jfa.2009.03.015
+  relationship: background
+  authors:
+  - Ali Süleyman Üstünel
+  note: Proposition 1 shows that the inverse of an adapted shift of Wiener space is adapted. Lean
+    proves an abstract variant with an independent future.
+- title: Foundations of Modern Probability
+  id: https://doi.org/10.1007/978-3-030-61871-1
+  relationship: background
+  authors:
+  - Olav Kallenberg
+  note: The theorem of Ionescu-Tulcea, applied in Lean to the density martingales on an infinite
+    product.
 - title: On the entropy rate of stationary point processes and its discrete approximation
   id: https://doi.org/10.1007/BF00534210
   relationship: background
@@ -801,6 +862,20 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
   - declaration: MeasureTheory.sq_integral_norm_fourier_le
   - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
+  - declaration: MeasureTheory.exists_measurableEquiv_of_ae_leftInverse
+  - declaration: MeasureTheory.exists_measurableEquiv_map_kernel
+  - declaration: MeasureTheory.exists_measurableEquiv_map_withDensity
+  - declaration: MeasureTheory.exists_measurableEquiv_map_eq
+  - declaration: MeasureTheory.lintegral_ofReal_comp_sub_le_of_monotone
+  - declaration: MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le
+  - declaration: MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le
+  - declaration: MeasureTheory.lintegral_klFun_eq_add_klGap
+  - declaration: MeasureTheory.lintegral_klGap_eq_zero_iff
+  - declaration: MeasureTheory.measurable_eventually_of_ae_inverse
+  - declaration: MeasureTheory.exists_predictable_comp_ae_eq
+  - declaration: ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
+  - declaration: ProbabilityTheory.IsHarris.lintegral_exp_centered_le
+  - declaration: ProbabilityTheory.IsHarris.variance_le_variance_add
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
