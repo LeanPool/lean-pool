@@ -51,10 +51,10 @@ theorem exists_refl {n : V} (hn : bil n n = 2) :
     simp only [hf, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, hn,
       bil_comm u n]
     ring
-  · change bil (f (vec I)) (vec I) < 0
+  · change bil (f (vec .I)) (vec .I) < 0
     simp only [hf, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul,
       bil_vec_self]
-    nlinarith [sq_nonneg (bil n (vec I))]
+    nlinarith [sq_nonneg (bil n (vec .I))]
 
 /-- The reflection in a geodesic. -/
 noncomputable def refl (n : V) (hn : bil n n = 2) : ℍ ≃ᵢ ℍ := (exists_refl hn).choose

@@ -104,17 +104,17 @@ theorem neg_of_bil_neg {v : V} (hv : bil v v = -2) {z : ℍ} (h : bil v (vec z) 
     nlinarith [sq_nonneg v.1]
 
 theorem exists_isometry_of_neg (T : V ≃ₗ[ℝ] V) (hT : ∀ u v, bil (T u) (T v) = bil u v)
-    (h0 : bil (T (vec I)) (vec I) < 0) : ∃ φ : ℍ ≃ᵢ ℍ, ∀ z, vec (φ z) = T (vec z) := by
+    (h0 : bil (T (vec .I)) (vec .I) < 0) : ∃ φ : ℍ ≃ᵢ ℍ, ∀ z, vec (φ z) = T (vec z) := by
   have hsq : ∀ z, bil (vec z) (vec z) = -2 := fun z => by
     rw [bil_vec_vec, dist_self, cosh_zero, mul_one]
   have symm : ∀ u v, bil u v = bil v u := fun u v => by rw [bil_apply, bil_apply]; ring
   have main : ∀ T : V ≃ₗ[ℝ] V, (∀ u v, bil (T u) (T v) = bil u v) →
-      bil (T (vec I)) (vec I) < 0 → ∀ z, (T (vec z)).2.2 < 0 := by
+      bil (T (vec .I)) (vec .I) < 0 → ∀ z, (T (vec z)).2.2 < 0 := by
     intro T hT h0 z
-    have hI : (T (vec I)).2.2 < 0 := neg_of_bil_neg (by rw [hT, hsq]) h0
+    have hI : (T (vec .I)).2.2 < 0 := neg_of_bil_neg (by rw [hT, hsq]) h0
     refine neg_of_bil_neg (z := point _ hI) (by rw [hT, hsq]) ?_
     rw [vec_point hI (by rw [hT, hsq]), hT, bil_vec_vec]
-    nlinarith [one_le_cosh (dist z I)]
+    nlinarith [one_le_cosh (dist z .I)]
   have hS : ∀ u v, bil (T.symm u) (T.symm v) = bil u v := fun u v => by
     rw [← hT, T.apply_symm_apply, T.apply_symm_apply]
   have h1 := main T hT h0
@@ -134,19 +134,19 @@ theorem exists_isometry_of_neg (T : V ≃ₗ[ℝ] V) (hT : ∀ u v, bil (T u) (T
 theorem exists_isometry (T : V ≃ₗ[ℝ] V) (hT : ∀ u v, bil (T u) (T v) = bil u v) :
     (∃ φ : ℍ ≃ᵢ ℍ, ∀ z, vec (φ z) = T (vec z)) ∨
       ∃ φ : ℍ ≃ᵢ ℍ, ∀ z, vec (φ z) = -T (vec z) := by
-  rcases lt_trichotomy (bil (T (vec I)) (vec I)) 0 with h | h | h
+  rcases lt_trichotomy (bil (T (vec .I)) (vec .I)) 0 with h | h | h
   · exact .inl (exists_isometry_of_neg T hT h)
   · exfalso
-    have h1 : bil (T (vec I)) (T (vec I)) = -2 := by
+    have h1 : bil (T (vec .I)) (T (vec .I)) = -2 := by
       rw [hT, bil_vec_vec, dist_self, cosh_zero, mul_one]
     rw [bil_vec] at h
     rw [bil_apply] at h1
-    have h2 : (I : ℍ).re = 0 := rfl
-    have h3 : (I : ℍ).im = 1 := rfl
+    have h2 : (.I : ℍ).re = 0 := rfl
+    have h3 : (.I : ℍ).im = 1 := rfl
     rw [h2, h3] at h
-    have h4 : (T (vec I)).2.1 = (T (vec I)).2.2 := by linarith
+    have h4 : (T (vec .I)).2.1 = (T (vec .I)).2.2 := by linarith
     rw [h4] at h1
-    nlinarith [sq_nonneg (T (vec I)).1, sq_nonneg (T (vec I)).2.2]
+    nlinarith [sq_nonneg (T (vec .I)).1, sq_nonneg (T (vec .I)).2.2]
   · refine .inr ?_
     have := exists_isometry_of_neg (T.trans (LinearEquiv.neg ℝ))
       (fun u v => by simp [hT]) (by simpa using h)
@@ -167,7 +167,7 @@ theorem exists_isometry_of_gram {v w : Fin 3 → V} (hv : LinearIndependent ℝ 
   have hT : ∀ u u', bil (T u) (T u') = bil u u' := by
     have : bil.compl₁₂ T.toLinearMap T.toLinearMap = bil := by
       refine LinearMap.BilinForm.ext_basis bv fun i j => ?_
-      simp only [LinearMap.compl₁₂_apply, LinearEquiv.coe_coe, bv,
+      simp only [LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap, bv,
         coe_basisOfLinearIndependentOfCardEqFinrank, hb]
       exact (h i j).symm
     intro u u'

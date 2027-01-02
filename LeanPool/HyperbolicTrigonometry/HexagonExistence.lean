@@ -41,7 +41,7 @@ theorem bil_cross (u v w : V) : bil (cross u v) u = 0 ∧ bil (cross u v) v = 0 
 theorem exists_triple {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     ∃ u v w : V, (bil u u = 2 ∧ bil v v = 2 ∧ bil w w = 2) ∧
       (bil u v = -2 * cosh a ∧ bil v w = -2 * cosh b ∧ bil w u = -2 * cosh c) ∧
-      bil (cross u v) w < 0 ∧ -(v + cosh a • u) = sinh a • vec I := by
+      bil (cross u v) w < 0 ∧ -(v + cosh a • u) = sinh a • vec .I := by
   have hs := sinh_pos_iff.2 ha
   have hA := one_lt_cosh.2 ha.ne'
   have hB := one_lt_cosh.2 hb.ne'
@@ -56,9 +56,9 @@ theorem exists_triple {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
   have hr2 := sq_sqrt hr.le
   have hr0 := sqrt_pos.2 hr
   set r := √(k ^ 2 + 1 - cosh c ^ 2)
-  have hI : vec I = (0, 1, -1) := by
-    have h1 : (I : ℍ).re = 0 := rfl
-    have h2 : (I : ℍ).im = 1 := rfl
+  have hI : vec .I = (0, 1, -1) := by
+    have h1 : (.I : ℍ).re = 0 := rfl
+    have h2 : (.I : ℍ).im = 1 := rfl
     rw [vec, h1, h2]
     norm_num
   refine ⟨(1, 0, 0), (-cosh a, -sinh a, sinh a), (-cosh c, r - k, r + k), ⟨?_, ?_, ?_⟩,
@@ -209,7 +209,7 @@ theorem exists_frame {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
       hwv, hwu]
     have h4 : 0 < cosh a * cosh c := by positivity
     nlinarith)
-  exact ⟨u, v, w, P0, I, P2, P3, P4, P5, ⟨ha, hb, hc, hu, huv, hwu, h0, hI.symm, h2, h3, h4, h5⟩,
+  exact ⟨u, v, w, P0, .I, P2, P3, P4, P5, ⟨ha, hb, hc, hu, huv, hwu, h0, hI.symm, h2, h3, h4, h5⟩,
     ⟨hv, hw⟩, hvw, hτ⟩
 
 /-- **Existence of the right-angled hexagon** with three alternate sides of given lengths. -/
