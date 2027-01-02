@@ -1,0 +1,52 @@
+slug: elliptic-curve-riemann-hypothesis
+title: Riemann hypothesis for elliptic curves over the rational numbers
+summary: >-
+  Proves that the completed Hasse-Weil L-function of every elliptic curve over the
+  rational numbers has all its zeros on the line with real part one. The same argument
+  shows that the order of vanishing of the L-function at the central point is finite
+  and is at least the rank of the group of rational points. Modularity, imported from
+  the companion project, supplies the entire continuation.
+branch: number theory
+entry_module: LeanPool.EllipticCurveRiemannHypothesis
+authors:
+- OpenAI
+source:
+  title: "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+  authors:
+  - OpenAI
+  url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Main.lean
+  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf
+  mathematical_source: >-
+    The pinned OpenAI Lean development proves the elliptic Riemann hypothesis and the
+    inequality between the Mordell-Weil rank and the analytic rank as part of its proof
+    of the Birch and Swinnerton-Dyer rank conjecture. The preprint's extension to higher
+    symmetric powers is not formalized.
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream OpenAI Math Release attributes the manuscripts and Lean formalizations to its models.
+main_declarations:
+- OAI.NumberTheory.EllipticRank.riemann_hypothesis
+- OAI.NumberTheory.EllipticRank.pointRank_le_analyticOrder
+main_results:
+- declaration: OAI.NumberTheory.EllipticRank.riemann_hypothesis
+  informal: >-
+    Every elliptic curve over the rational numbers has a completed L-function, entire
+    and with a functional equation relating s and 2 - s, and every zero of this function
+    has real part one.
+- declaration: OAI.NumberTheory.EllipticRank.pointRank_le_analyticOrder
+  informal: >-
+    The entire continuation of the Hasse-Weil L-function of an elliptic curve over the
+    rational numbers vanishes to a finite order at s = 1, and this order is at least the
+    rank of the group of rational points.
+tags:
+- elliptic-curves
+- riemann-hypothesis
+- l-functions
+- birch-swinnerton-dyer
+msc:
+- 11G40
+- 11M26
+- 11G05
