@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth"
+  description: >-
+    Exact rational half-line transport with a mirror boundary, a sharp
+    propagation front, finite-segment energy flux, an abstract discriminant
+    criterion, and uniform checkerboard growth at the supplied coupling.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "LatticeTransport original Lean formalization"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport"
+    relationship: "other"
+    note: "Original submitted Lean source under Apache-2.0."
+  - title: "LatticeTransport implementation at the configured review"
+    id: "https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport"
+    type: "software"
+    relationship: "other"
+    note: >-
+      Exact Apache-2.0 source revision reviewed, including the symbol
+      exclusion and the growing checkerboard solution.
+  - title: "The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity, Non-Singular Black Holes, and the Dark Sector"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      CC BY 4.0. The record provides context. The rational recurrence,
+      half-line, mirror boundary and coupling are choices of this project.
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    relationship: "background"
+    note: >-
+      MIT-licensed upstream C19 lattice construction. The Lean Pool port is
+      documented separately in https://github.com/LeanPool/lean-pool/blob/f717ebbe69276d699750e652fbe1a0227409b696/LeanPool/projects/c19-core.yaml.
+      The half-line recurrence is specified independently of C19Core.
+
+classification:
+  msc2020: ["82B20", "35L05"]
+
+status:
+  scope: >-
+    Rational half-line transport with a stipulated coupling and mirror boundary.
+    Rational spatial-factor substitution is an algebraic identity and the
+    abstract discriminant condition on [0,4] is a separate result.
+    Energy is nonnegative and controls squared endpoint velocities on [0,1].
+    The checkerboard growth theorem supplies one solution at the given coupling.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.LatticeTransport.evolve_is_solution"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.solution_unique"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.superposition_reversal"
+      file: "LeanPool/LatticeTransport/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.finite_speed"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.domain_of_dependence"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.front_sharp"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.no_superluminal_signal"
+      file: "LeanPool/LatticeTransport/Propagation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_flux_identity"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_conserved_zero_flux"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.energy_nonneg_stable"
+      file: "LeanPool/LatticeTransport/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.dispersion_relation"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.group_velocity_bound"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.stability_threshold"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.checkerboard_amplitude_growth"
+      file: "LeanPool/LatticeTransport/Dispersion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.falsification_kill_criteria"
+      file: "LeanPool/LatticeTransport/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.LatticeTransport.capstone_lattice_transport"
+      file: "LeanPool/LatticeTransport/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai (AI) assisted with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The even-reflection boundary gives exact constant and checkerboard modes.
+    Energy fluxes carry their signs. The rational expression
+    c(1-A)/(1-cA) uses the independent parameter A; it is not identified with
+    a dispersion derivative here. The nonpositive-discriminant test alone
+    allows repeated roots and does not imply bounded recurrence solutions.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations as pi types
+    with their exact binders and hypotheses. Submission differs from
+    Challenge only in proof terms (single identifier versus sorry)
+    and imports the core modules directly. Imports lists the root,
+    core modules, and Submission, excluding Challenge. The public entry
+    imports the implementation modules directly.

@@ -1,0 +1,136 @@
+slug: lattice-transport
+
+title: "Lattice transport on the half-line: sharp propagation, energy flux, and checkerboard growth"
+
+summary: >-
+  Exact rational solutions of a discrete wave equation on the half-line
+  with mirror boundary and declared coupling c. Initial fields give a
+  unique solution, with support advancing at most one site per step and
+  a spike front attaining that speed for c nonzero. The change in
+  finite-segment leapfrog energy equals two signed boundary flux terms.
+  For 0 <= c <= 1 the energy is nonnegative and bounds a weighted sum
+  of squared endpoint velocities. The temporal discriminant is
+  nonpositive for every abstract symbol in [0,4] exactly for 0 <= c <= 1.
+  Nonzero rational spatial factors give symbols outside (0,4), while
+  constant-in-space affine-in-time solutions illustrate the distinction
+  between the discriminant test and boundedness. The rational expression
+  c(1-A)/(1-cA) is positive and at most c and one for 0 < c <= 1 and
+  0 <= A < 1. Outside the discriminant range, one checkerboard solution
+  at the supplied coupling has an exponential lower bound at every
+  site and time. The model draws context from Bolle's paper and Partin's
+  C19 lattice construction.
+
+branch: mathematical physics
+
+entry_module: LeanPool.LatticeTransport
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: LatticeTransport Lean implementation at the configured review
+  authors:
+    - Joseph Bolle
+  url: https://github.com/malahydeal/lean-pool/tree/af69e6703f864465975f6675c5dd775f2b350650/LeanPool/LatticeTransport
+  commit: af69e6703f864465975f6675c5dd775f2b350650
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original Lean formalization by Joe Bolle with Kai (AI).
+  Joe Bolle directed the research, selected the model, and is responsible
+  for the submission. The original Apache-2.0 submission is pinned at
+  https://github.com/malahydeal/lean-pool/tree/4e1986a23aee798fc899ced5b11ee047e4c9ecc9/LeanPool/LatticeTransport.
+  The source entry identifies the implementation examined in the
+  configured review. Confirmation of the division of original Lean
+  proof writing is pending.
+  Bolle's CC BY 4.0 paper and Partin's MIT-licensed C19Core are background.
+
+main_declarations:
+  - LeanPool.LatticeTransport.evolve_is_solution
+  - LeanPool.LatticeTransport.solution_unique
+  - LeanPool.LatticeTransport.superposition_reversal
+  - LeanPool.LatticeTransport.finite_speed
+  - LeanPool.LatticeTransport.domain_of_dependence
+  - LeanPool.LatticeTransport.front_sharp
+  - LeanPool.LatticeTransport.no_superluminal_signal
+  - LeanPool.LatticeTransport.energy_flux_identity
+  - LeanPool.LatticeTransport.energy_conserved_zero_flux
+  - LeanPool.LatticeTransport.energy_nonneg_stable
+  - LeanPool.LatticeTransport.dispersion_relation
+  - LeanPool.LatticeTransport.group_velocity_bound
+  - LeanPool.LatticeTransport.stability_threshold
+  - LeanPool.LatticeTransport.checkerboard_amplitude_growth
+  - LeanPool.LatticeTransport.falsification_kill_criteria
+  - LeanPool.LatticeTransport.capstone_lattice_transport
+
+main_results:
+  - declaration: LeanPool.LatticeTransport.evolve_is_solution
+    informal: >-
+      The explicit update builds a solution from any initial pair, with the stated initial fields; existence is constructive.
+  - declaration: LeanPool.LatticeTransport.solution_unique
+    informal: >-
+      Initial fields determine the solution uniquely for every coupling; no hidden branch in the update.
+  - declaration: LeanPool.LatticeTransport.superposition_reversal
+    informal: >-
+      Sums, scalings, and differences of solutions are solutions, and each step runs backward exactly with no division.
+  - declaration: LeanPool.LatticeTransport.finite_speed
+    informal: >-
+      Data supported in [a,b] at times 0 and 1 stays inside the expanding support: zero right of b+t and zero where x+t<a. One site per step, every coupling.
+  - declaration: LeanPool.LatticeTransport.domain_of_dependence
+    informal: >-
+      Initial pairs agreeing on the cone |y-x|<=t give the same value at (t,x); changes outside the cone change nothing inside.
+  - declaration: LeanPool.LatticeTransport.front_sharp
+    informal: >-
+      For c nonzero the spike front at time t+1 sits exactly at site t with amplitude c^t nonzero, zero beyond; speed one is attained.
+  - declaration: LeanPool.LatticeTransport.no_superluminal_signal
+    informal: >-
+      Support, arrival-time bounds, and cone independence packaged: no signal outruns one site per step.
+  - declaration: LeanPool.LatticeTransport.energy_flux_identity
+    informal: >-
+      One step changes finite-segment leapfrog energy by exactly the two signed boundary flux terms, mirror origin and right edge.
+  - declaration: LeanPool.LatticeTransport.energy_conserved_zero_flux
+    informal: >-
+      The step conserves energy when both boundary fluxes vanish, when
+      the endpoint differences are flat, or when both initial fields
+      are supported in [a,b] and t + 2 < a and b + t + 3 < N.
+  - declaration: LeanPool.LatticeTransport.energy_nonneg_stable
+    informal: >-
+      For 0 <= c <= 1 the segment energy bounds one quarter of the sum of the squared endpoint velocities, via a per-bond square decomposition.
+  - declaration: LeanPool.LatticeTransport.dispersion_relation
+    informal: >-
+      The symbol takes values 0 and 4 at z = 1 and z = -1. Nonzero rational factors do not realize symbols in (0,4). A negative discriminant rules out a rational temporal root.
+  - declaration: LeanPool.LatticeTransport.group_velocity_bound
+    informal: >-
+      For 0 < c <= 1 and 0 <= A < 1, the rational expression c(1-A)/(1-cA) is positive, at most c and one, and equals c at A = 0.
+  - declaration: LeanPool.LatticeTransport.stability_threshold
+    informal: >-
+      Every abstract symbol kappa in [0,4] has nonpositive discriminant iff 0 <= c <= 1. The checkerboard symbol kappa = 4 forces both bounds.
+  - declaration: LeanPool.LatticeTransport.checkerboard_amplitude_growth
+    informal: >-
+      For the supplied coupling outside [0,1], one exact checkerboard solution has squared magnitude at least (r^t)^2 at every site and time t+1, with r > 1. The proof uses r = 4c-3 for c > 1 and r = 1-4c for c < 0.
+  - declaration: LeanPool.LatticeTransport.falsification_kill_criteria
+    informal: >-
+      The contrapositives give criteria using support, energy balance, values of the rational expression, and the discriminant on the abstract band.
+  - declaration: LeanPool.LatticeTransport.capstone_lattice_transport
+    informal: >-
+      Finite speed, exact energy balance and the nonnegative-energy and
+      nonpositive-discriminant bounds on [0,1], with one growing checkerboard
+      solution outside [0,1]. At nonzero coupling the spike amplitude at
+      site t and time t+1 is exactly c^t and is nonzero.
+
+tags:
+  - mathematical-physics
+  - lattice
+  - causality
+  - falsification
+
+msc:
+  - 82B20
+  - 35L05
