@@ -9,7 +9,7 @@ module
 public import LeanPool.JorgensenInequality.Inequality
 
 /-!
-# Jørgensen's inequality for discrete subgroups of SL(2, ℂ)
+# Jørgensen's inequality for discrete subgroups of SL(2, C)
 
 Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
 Authors: shuxuezhuyi, Michel Hua
