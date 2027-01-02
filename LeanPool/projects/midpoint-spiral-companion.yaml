@@ -1,0 +1,146 @@
+slug: midpoint-spiral-companion
+
+title: A conserved center for sequential quadrilateral midpoint sweeps
+
+summary: >-
+  A four-point window shifts and appends the midpoint of its first edge. Observing this
+  recurrence every four strokes gives the sequential sweep. Exact centroid drift yields
+  the conserved center with vertex weights (1, 2, 2, 2)/7. The sum of squared distances
+  to that center contracts geometrically by the variance bound. The sign-flip example
+  has crossing nonadjacent edges and lies outside the candidate's weakly clockwise setting.
+  The separate simultaneous midpoint update has its own area, variance and diameter estimates.
+
+branch: mathematical physics
+
+entry_module: LeanPool.MidpointSpiralCompanion
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: Original MidpointSpiralCompanion Lean formalization
+  authors:
+    - Joseph Bolle
+  url: https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
+  github_repo: malahydeal/lean-pool
+  commit: 3dca1643ba074ada4759f4f731e3d01339ad31e6
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  The pinned submission credits Joe Bolle with direction and scope and Kai with
+  Lean assistance. The division of original Lean proof writing awaits direct
+  clarification. Codex added the recurrence bridge, invariant and estimate.
+
+main_declarations:
+  - LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
+  - LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps
+  - LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq
+  - LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound
+  - LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing
+  - LeanPool.MidpointSpiralCompanion.centroid_iterSim
+  - LeanPool.MidpointSpiralCompanion.area_iterSim
+  - LeanPool.MidpointSpiralCompanion.variance_sim_slack
+  - LeanPool.MidpointSpiralCompanion.edgeEnergy_sim_diag
+  - LeanPool.MidpointSpiralCompanion.diameter_iterSim_bound
+  - LeanPool.MidpointSpiralCompanion.centroid_seq_drift
+  - LeanPool.MidpointSpiralCompanion.variance_seq_slack
+  - LeanPool.MidpointSpiralCompanion.area_seq_signflip
+  - LeanPool.MidpointSpiralCompanion.fixed_points_iff
+  - LeanPool.MidpointSpiralCompanion.attainment_parallelogram_square
+  - LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact
+  - LeanPool.MidpointSpiralCompanion.segment_collapse
+  - LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball
+  - LeanPool.MidpointSpiralCompanion.nonidentifiability_order
+
+main_results:
+  - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
+    informal: >-
+      The leading vertices of the four-point window obey the constant-half recurrence with a
+      four-stroke lag.
+  - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps
+    informal: >-
+      Observing the moving window every four strokes gives the sequential sweep iteration.
+  - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq
+    informal: >-
+      The vertex-weighted center with weights (1, 2, 2, 2)/7 is conserved at every sequential
+      sweep.
+  - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound
+    informal: >-
+      The sum of squared vertex distances to the conserved center is bounded by 53/49 times the
+      initial centered variance divided by 2^n after n sweeps.
+  - declaration: LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing
+    informal: >-
+      The two nonadjacent edges of the sign-flip seed meet at interior parameters 4/7 and 3/7.
+  - declaration: LeanPool.MidpointSpiralCompanion.centroid_iterSim
+    informal: >-
+      Centroid is invariant through the whole simultaneous midpoint
+      evolution, at every step count.
+  - declaration: LeanPool.MidpointSpiralCompanion.area_iterSim
+    informal: >-
+      Signed area at step n is the starting area over 2^n, with sign
+      preserved exactly: positive, negative, and zero each persist.
+  - declaration: LeanPool.MidpointSpiralCompanion.variance_sim_slack
+    informal: >-
+      Simultaneous variance contraction with exact slack: 8V(sim) = 4V -
+      |a-b+c-d|^2, so variance at least halves, equality exactly for
+      parallelograms.
+  - declaration: LeanPool.MidpointSpiralCompanion.edgeEnergy_sim_diag
+    informal: >-
+      Simultaneous squared edge energy is half the diagonal sum, energy plus
+      diagonals is four times variance, and energy at least halves.
+  - declaration: LeanPool.MidpointSpiralCompanion.diameter_iterSim_bound
+    informal: >-
+      Squared diameter at step n is geometrically bounded through starting
+      variance, and one step never increases it.
+  - declaration: LeanPool.MidpointSpiralCompanion.centroid_seq_drift
+    informal: >-
+      Sequential sweep drifts the centroid by exactly a sixteenth of the
+      first edge displacement; squared drift is squared first edge over 256.
+  - declaration: LeanPool.MidpointSpiralCompanion.variance_seq_slack
+    informal: >-
+      Sequential variance contraction with exact three-term slack; variance
+      at least halves under the sweep too.
+  - declaration: LeanPool.MidpointSpiralCompanion.area_seq_signflip
+    informal: >-
+      Exact sequential area correction identity, with sign flip attained:
+      the self-crossing seed gives area 2 to sequential -1 while simultaneous gives 1.
+  - declaration: LeanPool.MidpointSpiralCompanion.fixed_points_iff
+    informal: >-
+      Fixed points of both steps are exactly the constant quadrilaterals; no
+      nonconstant configuration is at rest.
+  - declaration: LeanPool.MidpointSpiralCompanion.attainment_parallelogram_square
+    informal: >-
+      Parallelograms attain variance and energy equality in one step; the
+      square attains variance 8 to 4, energy 16 to 8, area 4 to 2, squared
+      diameter 8 to 4.
+  - declaration: LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact
+    informal: >-
+      Triangle midpoint step: centroid fixed, signed area quartered,
+      variance quartered, displacement half-turned and halved.
+  - declaration: LeanPool.MidpointSpiralCompanion.segment_collapse
+    informal: >-
+      Segment collapse to the common midpoint is attained in one step and
+      persists at every later step.
+  - declaration: LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball
+    informal: >-
+      Every vertex at step n lies in the shrinking centroid ball; any point
+      outside it is none of the vertices.
+  - declaration: LeanPool.MidpointSpiralCompanion.nonidentifiability_order
+    informal: >-
+      Slanted parallelogram and shifted square share centroid and signed
+      area at every step yet differ; sequential and simultaneous centroids
+      differ on the square.
+
+tags:
+  - geometry
+  - dynamical-systems
+  - identifiability
+
+msc:
+  - 51M04
+  - 37E99

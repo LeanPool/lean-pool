@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A conserved center for sequential quadrilateral midpoint sweeps
+  description: >-
+    The four-vertex constant-half recurrence, its conserved weighted center and geometric
+    error bound, with distinct simultaneous midpoint estimates.
+  authors:
+    - Joe Bolle
+    - Kai
+  responsible_maintainers:
+    - Joe Bolle
+  license: Apache-2.0
+sources:
+  - title: Lean Pool proposal for midpoint spirals
+    authors:
+      - Fierthraix
+    id: https://github.com/LeanPool/lean-pool/issues/1556
+    type: web
+    relationship: background
+  - title: Midpoint spirals Lean release v1.0.0
+    authors:
+      - Fierthraix
+    id: https://github.com/Fierthraix/midpoint-spirals/tree/f460bb99c1478cc6d4fc5927475bb19366fa9232
+    type: software
+    relationship: background
+    license: MIT
+    location: Spiral.lean, the sequential recurrence and window_contraction.
+  - title: Contact laws and sharp thresholds for sequential polygonal spirals
+    authors:
+      - Fierthraix
+    id: https://github.com/Fierthraix/midpoint-spirals/blob/f460bb99c1478cc6d4fc5927475bb19366fa9232/research/contact-laws.pdf
+    type: preprint
+    relationship: background
+    note: The model here specializes the sequential rule to four vertices and weight one half.
+  - title: Original MidpointSpiralCompanion Lean formalization
+    authors:
+      - Joe Bolle
+      - Kai
+    id: https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
+    type: original-proof
+    relationship: adapts
+    license: Apache-2.0
+classification:
+  msc2020:
+    - 51M04
+    - 37E99
+status:
+  scope: >-
+    Four-point midpoint dynamics over the rationals. The error bound is for sequential sweeps.
+    The area-halving and squared-diameter results named for simultaneous dynamics use that
+    separate update.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence
+      file: LeanPool/MidpointSpiralCompanion/Sequential.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps
+      file: LeanPool/MidpointSpiralCompanion/Sequential.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_iterSeq
+      file: LeanPool/MidpointSpiralCompanion/Sequential.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.sweepCenter_error_bound
+      file: LeanPool/MidpointSpiralCompanion/Sequential.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.flipQuad_interior_crossing
+      file: LeanPool/MidpointSpiralCompanion/Sequential.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.centroid_iterSim
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.area_iterSim
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.variance_sim_slack
+      file: LeanPool/MidpointSpiralCompanion/Contraction.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.edgeEnergy_sim_diag
+      file: LeanPool/MidpointSpiralCompanion/Contraction.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.diameter_iterSim_bound
+      file: LeanPool/MidpointSpiralCompanion/Contraction.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.centroid_seq_drift
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.variance_seq_slack
+      file: LeanPool/MidpointSpiralCompanion/Contraction.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.area_seq_signflip
+      file: LeanPool/MidpointSpiralCompanion/Falsification.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.fixed_points_iff
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.attainment_parallelogram_square
+      file: LeanPool/MidpointSpiralCompanion/Attainment.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.triangle_midpoint_exact
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.segment_collapse
+      file: LeanPool/MidpointSpiralCompanion/Evolution.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.no_escape_centroid_ball
+      file: LeanPool/MidpointSpiralCompanion/Falsification.lean
+    - declaration: LeanPool.MidpointSpiralCompanion.nonidentifiability_order
+      file: LeanPool/MidpointSpiralCompanion/Falsification.lean
+automation:
+  methods:
+    - method: agent
+      tool_setup: Kai assisted with the original formalization. Codex added the sequential results and review fixes.
+  notes: >-
+    The pinned submission credits Joe Bolle with direction and selection of scope. The
+    division of original Lean proof writing awaits direct clarification.
+fidelity:
+  divergences: >-
+    These results concern the four-vertex half-weight rule, while the cited contact study
+    treats varying weights and arbitrary window sizes. The example that flips area sign has
+    an interior edge crossing.
+review:
+  status: agent-reviewed
