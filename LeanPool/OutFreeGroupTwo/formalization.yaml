@@ -59,6 +59,10 @@ related_formalizations:
   relationship: builds-on
   note: Supplies the elementary automorphisms; lemmas on cancellation, proper powers and the
     generators of SL(2, Z) come from other files of the library.
+- name: Tau Ceti, presentation and abelianisation of SL(2, Z)
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean
+  relationship: builds-on
+  note: Supplies the presentation of SL(2, Z) from which ours is deduced, and its abelianisation.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -36,6 +36,10 @@ related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
+- name: Tau Ceti, adjoint functor theorems for locally presentable categories
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/CategoryTheory/Presentable/AdjointFunctorTheorems.lean
+  relationship: builds-on
+  note: Supplies the two adjoint functor theorems.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
