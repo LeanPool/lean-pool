@@ -1,0 +1,145 @@
+slug: sector-readout
+
+title: Sector readout identifiability, exact interval precision, and coupled minimizers in readout coordinates
+
+summary: >-
+  In a declared density-coupled rational model with heavy sector
+  mass (511/1000) x, light sector mass (1/10000000)(1 + x/20), and
+  C19 stiffness 12 x / 361, the three readout channels carry one
+  degree of freedom: a triple is realizable iff two explicit
+  consistency relations hold, any one channel determines the
+  density and the whole triple, and heavy exceeds light iff
+  x > 20/102199999. The product alone determines density up to
+  reflection about -10, with two distinct possibilities except
+  at -10. For arbitrary pairs of masses, sum and product determine
+  the unordered pair. An ordering bit distinguishes the arrangements
+  when the masses differ. Interval readout is exact with no widening,
+  precision budgets are if-and-only-if with the channel slopes,
+  and measured pairs off the consistency line beyond an explicit
+  tolerance budget are obstructed. On fields and finite chains,
+  gradients, fluctuation sums, and interface sums scale by exact
+  channel factors, and flatness is readout-invariant. Heavy and
+  stiffness totals scale linearly. The light total scales by
+  1/200000000 and has an offset of 1/10000000 per site.
+  For coupled chain energy with declared coupling kappa, pulling
+  the declared quadratic well back through the heavy-sector
+  channel inverse and rescaling kappa by the inverse squared
+  heavy slope makes heavy-sector coordinate energy equal to
+  density-coordinate energy profile by profile. At fixed length and mean,
+  when both curvature and coupling are nonnegative, the constant
+  heavy-mass profile minimizes the transported energy. For a
+  quadratic well at any fixed mean, the constant readout minimizes
+  energy at every finite chain length exactly when a >= 0 and
+  a + 4 kappa >= 0. This uniform criterion permits either sign of
+  the declared nearest-neighbor coupling. For a
+  nonzero two-site split of the declared quadratic well, the
+  phase-separation threshold kappa = -a/2 transports exactly to
+  heavy-sector coordinates. On a three-site quadratic chain with
+  the first site fixed, no decrease under any rational transfer
+  between the last two sites implies the stated Euler-Lagrange
+  equation in heavy coordinates. The supporting-line minimizer
+  also compares profiles of the same length and mean.
+  The 0.511 calibration, both mass forms, the stiffness form, and
+  kappa are declared inputs, not derived. No measured tie, no
+  derivation from a C19 action, and no claim that nature uses
+  these sectors is proved. The antecedents are DensitySectors for
+  the real-valued mass laws and unit-density calibration, DensityGradient
+  for the rational channels, gradient laws and ordered readout, and
+  PreparedStability for fixed-mean minimization of the compensated well
+  and the two-site threshold. This development adds exact three-channel
+  consistency with explicit equations and a common-density witness,
+  precision, and arbitrary-well energy transport to heavy coordinates.
+  For the quadratic open-chain model, the necessity of both bounds
+  under the fixed-mean constraint is established uniformly over all
+  lengths. The interval, single-channel, and sum/product observations
+  are model-specific instances of general Mathlib results.
+  Joe Bolle developed the model with Kai AI assistance.
+  Joe Bolle,
+  Density-Gradient and Bounce Gate Tests, Planet Y and
+  AGC 322753 Stress Tests: Support Record 2026-12-26, https://doi.org/10.5281/zenodo.25661461
+  (CC BY 4.0), is background only, not the formalized source.
+
+branch: mathematical physics
+
+entry_module: LeanPool.SectorReadout
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: SectorReadout
+  authors:
+    - Joseph Bolle
+  github_repo: malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/5b315c49ce1cc19e2dbf1cd8d3699f04185348b7/LeanPool/SectorReadout
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Original authorship: Joe Bolle directed the research and
+  selected the model, with Kai AI assistance for the Lean
+  formalization, audit, and LeanPool port. The Zenodo record
+  10.5281/zenodo.25661461 (CC BY 4.0) is background only. The
+  review response added the uniform finite-chain criterion.
+
+main_declarations:
+  - LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff
+  - LeanPool.SectorReadout.triple_consistent_iff
+  - LeanPool.SectorReadout.tolerance_pair_obstruction
+  - LeanPool.SectorReadout.varying_profile_all_channels
+  - LeanPool.SectorReadout.coupling_zero_readout_iff
+  - LeanPool.SectorReadout.coupled_energy_transport_sectorA
+  - LeanPool.SectorReadout.constant_readout_profile_minimizes
+  - LeanPool.SectorReadout.readout_phase_threshold_iff
+  - LeanPool.SectorReadout.euler_lagrange_readout_transfer
+  - LeanPool.SectorReadout.constant_readout_minimizes_of_supporting_line
+
+main_results:
+  - declaration: LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff
+    informal: >-
+      Fix a mean and a quadratic well of curvature a. The constant
+      heavy readout minimizes transported energy against profiles
+      of the same length and mean uniformly over all finite open
+      chain lengths exactly when a and a + 4 kappa are nonnegative.
+      Long constant blocks and alternating profiles give witnesses
+      whenever the respective bound fails.
+  - declaration: LeanPool.SectorReadout.triple_consistent_iff
+    informal: >-
+      A triple (a,b,k) is the readout of some density iff b = 1/10000000 + a/102200000 and k = (12000/184471) a: three channels, one degree of freedom, two falsifiable consistency relations.
+  - declaration: LeanPool.SectorReadout.tolerance_pair_obstruction
+    informal: >-
+      A measured pair off the consistency line by more than eb + ea/102200000 has no density within tolerances ea, eb of both measurements.
+  - declaration: LeanPool.SectorReadout.varying_profile_all_channels
+    informal: >-
+      If a density field differs at two sites, every channel field differs there; no constant readout matches a varying profile.
+  - declaration: LeanPool.SectorReadout.coupling_zero_readout_iff
+    informal: >-
+      Chain interface sum vanishes iff it vanishes for every channel profile: flatness is readout-invariant.
+  - declaration: LeanPool.SectorReadout.coupled_energy_transport_sectorA
+    informal: >-
+      Heavy-sector coordinate energy transport: with effective coupling kappa (1000/511)^2 and the declared quadratic well pulled back through the heavy-channel inverse, heavy-sector coordinate coupled energy equals density-coordinate energy for every profile.
+  - declaration: LeanPool.SectorReadout.constant_readout_profile_minimizes
+    informal: >-
+      At fixed length and mean, nonnegative curvature and coupling make the constant heavy-mass profile a minimizer of the transported coupled energy.
+  - declaration: LeanPool.SectorReadout.readout_phase_threshold_iff
+    informal: >-
+      For a declared quadratic well, a nonzero two-site split (delta != 0) of the constant heavy-mass pair lowers transported energy iff a + 2 kappa < 0, and the threshold kappa = -a/2 transports exactly to effective heavy-sector parameters; heavy-sector readout neither creates nor removes phase separation.
+  - declaration: LeanPool.SectorReadout.euler_lagrange_readout_transfer
+    informal: >-
+      For a three-site quadratic chain in heavy coordinates, hold the first site fixed. If energy cannot decrease under any rational transfer between the last two sites, their amplitudes satisfy the stated Euler-Lagrange equation with effective curvature, scaled slope, and effective coupling.
+  - declaration: LeanPool.SectorReadout.constant_readout_minimizes_of_supporting_line
+    informal: >-
+      For a well with a supporting line at the mean and nonnegative declared coupling, the constant heavy-mass profile minimizes the transported energy among profiles with the same length and mean.
+
+tags:
+  - mathematical-physics
+  - density
+  - identifiability
+
+msc:
+  - 81Q05
+  - 35P25

@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Sector readout identifiability, exact interval precision, and coupled minimizers in readout coordinates"
+  description: >-
+    Exact rational formalization of overdetermined sector readout
+    consistency, interval precision, chain readout scaling, and
+    coupled-energy transport into heavy-sector coordinates for a
+    declared density-coupled model, with a sharp stability criterion
+    uniform over finite open quadratic chain lengths.
+  authors: ["Joe Bolle"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joe Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: >-
+      CC BY 4.0. The record supplies model background. The Lean
+      formalization is original work by Joe Bolle with Kai AI
+      assistance, Apache-2.0, at
+      https://github.com/malahydeal/lean-pool/tree/5b315c49ce1cc19e2dbf1cd8d3699f04185348b7/LeanPool/SectorReadout.
+  - title: "Density-dependent sector masses on Greg Partin's lattice"
+    authors: ["Joe Bolle"]
+    id: "https://github.com/malahydeal/density-sectors-lean/blob/9d249ce40c7a9dff9522faa4c55b55b9d861e113/DensitySectors.lean"
+    type: "formalization"
+    relationship: "background"
+    license: "MIT"
+    note: >-
+      The earlier real-valued development supplies both mass formulas
+      and the heavy-channel calibration at unit density.
+  - title: "DensityGradient mass laws and gradient transport"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/Action.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The rational mass laws and their gradients precede the
+      three-channel consistency result.
+  - title: "DensityGradient C19 stiffness law and gradient"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/C19Density.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      This module defines the C19 stiffness 12 times density divided
+      by 361 and proves its gradient law.
+  - title: "DensityGradient interval and ordered-pair readout"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/Critical.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The earlier development supplies stiffness inversion, forward
+      interval bounds, and the ordered sum/product readout proof.
+      SectorReadout gives explicit equations and a common-density witness
+      for realization of all three channels.
+  - title: "PreparedStability fixed-mean chain minimization"
+    id: "https://github.com/LeanPool/lean-pool/blob/bafd5a26f5b79249ebfd70e43f922cbaf6a78892/LeanPool/PreparedStability/Chain.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      PreparedStability sums a supporting line at the mean for a
+      compensated well. SectorReadout treats arbitrary wells and
+      transports the conclusion to heavy-mass coordinates.
+  - title: "PreparedStability two-site Hessian threshold"
+    id: "https://github.com/LeanPool/lean-pool/blob/bafd5a26f5b79249ebfd70e43f922cbaf6a78892/LeanPool/PreparedStability/Hessian.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      The earlier two-site Hessian calculation gives the same
+      density-coordinate threshold for an antisymmetric perturbation.
+      The same file's sumDiffSq_le_four_sumSq and
+      chainQ_ge_gershgorin_of_kappa_nonpos give the four-times bound
+      behind sufficiency. This development also proves necessity
+      under the fixed-mean constraint uniformly over chain lengths.
+  - title: "Mathlib algebra, polynomial roots, and interval preimages"
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      Equal-square factorization and monic-polynomial root recovery
+      are the general counterparts of the product and pair readouts.
+      Order embeddings and positive scalar cancellation give the
+      corresponding general interval and precision laws.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The 0.511
+    calibration, mass forms, stiffness form, and kappa coupling
+    are declared, not derived; no measured tie and no derivation
+    from a C19 action is claimed. Energy transport is in heavy-sector coordinates;
+    both existing minimizers compare profiles at fixed length and mean.
+    The quadratic minimizer requires both nonnegative curvature
+    and nonnegative coupling (supporting-line version:
+    nonnegative coupling); the phase threshold is for a nonzero
+    two-site split of a declared quadratic well. Stationarity compares
+    all rational transfers along the last link of a three-site chain.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff"
+      file: "LeanPool/SectorReadout/ChainStability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.triple_consistent_iff"
+      file: "LeanPool/SectorReadout/Inversion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.tolerance_pair_obstruction"
+      file: "LeanPool/SectorReadout/Intervals.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.varying_profile_all_channels"
+      file: "LeanPool/SectorReadout/Fields.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.coupling_zero_readout_iff"
+      file: "LeanPool/SectorReadout/Fields.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.coupled_energy_transport_sectorA"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.constant_readout_profile_minimizes"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.readout_phase_threshold_iff"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.euler_lagrange_readout_transfer"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.SectorReadout.constant_readout_minimizes_of_supporting_line"
+      file: "LeanPool/SectorReadout/CoupledReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joe Bolle is the original author; he directed the research
+        and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        Kai AI assistance with the Lean formalization, audit, and
+        LeanPool port.
+  notes: >-
+    Mixed provenance: original authorship Joe Bolle with Kai AI
+    assistance. Joe Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra over declared channel
+    forms. Tolerance and precision statements are model-internal
+    budgets from the declared slopes, not measured error bars.
+    Supporting-line convexity at the mean is a stated hypothesis
+    where used, not derived for a general well.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with all
+    arguments in an explicit forall telescope after the colon;
+    Submission differs from Challenge only in proof terms, each a
+    single identifier naming the original theorem. Neither file
+    uses a namespace; both open LeanPool.SectorReadout and keep
+    bare identifiers. Both share the same direct imports
+    (ChainStability, CoupledReadout, and Intervals), not the entry module
+    LeanPool.SectorReadout (which publicly imports the six
+    implementation modules) and not the generated Imports
+    aggregate, which lists the entry, the implementation
+    modules, and Submission, and leaves Challenge out.
+    Pool-toolchain and linter checks remain for the pool
+    checkout if not run locally.
