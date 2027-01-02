@@ -59,13 +59,13 @@ The four parts of the project are the following.
 * **The groups.** The group is finite in the first case, infinite and solvable in the second, and it
   contains a free group on two generators in the third; these are equivalences (`finite_iff`,
   `infinite_and_isSolvable_iff`, `exists_freeGroup_two_iff`).
-* **The uniqueness** (`tiling_unique`). Two tilings of type `{p, q}` by the reflections in great
-  circles of the sphere, or in geodesics of the upper half-plane, differ by an isometry, and two
-  tilings by the reflections in lines of the plane differ by a similarity. Three geodesics of the
-  upper half-plane without a common point make the angles `π / p`, `π / 2`, `π / q` only if
-  `1 / p + 1 / q < 1 / 2` (`HalfPlane.isHyperbolic_of_normals`); the edge and the radii of the two
-  circles of a face are then computed (`HalfPlane.cosh_edge`, `HalfPlane.cosh_dist_centre_mul_sin`,
-  `HalfPlane.cosh_dist_centre_vertex`).
+* **The uniqueness** (`tiling_unique`). For a fixed labelled Coxeter system of type `{p, q}`,
+  two tame geodesic mirror systems differ by an isometry on the sphere or upper half-plane,
+  or by a similarity of the Euclidean plane. A triple of upper half-plane geodesics with the
+  prescribed signed Gram matrix and no common point forces `1 / p + 1 / q < 1 / 2`
+  (`HalfPlane.isHyperbolic_of_normals`). With the stated finite vertices and centres, the
+  formulas give the edge length and face radii (`HalfPlane.cosh_edge`,
+  `HalfPlane.cosh_dist_centre_mul_sin`, `HalfPlane.cosh_dist_centre_vertex`).
 
 **What is left out.** The symbols `{1, q}` and `{p, 1}`, which do not define a Coxeter matrix. The
 triangles without a right angle: the theorem on mirrors is proved for every Coxeter matrix, but the

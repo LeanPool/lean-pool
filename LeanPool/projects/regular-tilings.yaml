@@ -11,8 +11,8 @@ summary: >-
   and solvable, or contains a free group on two generators, exactly in the three cases. The
   theorem on fundamental domains holds for Coxeter matrices with finitely many generators
   and for systems of reflections
-  of a proper metric space satisfying explicit conditions. Two tilings of the same type by
-  reflections in geodesics differ by an isometry, or by a similarity in the plane.
+  of a proper metric space satisfying explicit conditions. Two tame systems of geodesic
+  mirrors of the same type differ by an isometry, or by a similarity in the Euclidean plane.
 branch: group theory
 entry_module: LeanPool.RegularTilings
 authors:
@@ -130,18 +130,19 @@ main_results:
     from the triangle group with exponents 2, p, q.
 - declaration: LeanPool.RegularTilings.tiling_unique
   informal: >-
-    Two tilings of type {p, q} by the reflections in great circles of the sphere, or in geodesics
-    of the upper half-plane, differ by an isometry, and two tilings by the reflections in lines of
-    the plane by a similarity. The map commutes with the Coxeter group and carries the triangle,
-    the edges, the vertices and the centres of the faces to those of the other tiling.
+    For the same labelled Coxeter system of type {p, q}, two tame mirror systems on the sphere
+    or upper half-plane with geodesic mirrors are related by an isometry. In the Euclidean
+    plane the map is a similarity of positive scale. The map commutes with the two Coxeter
+    actions and carries the chamber, edges, vertices, and face centres to their counterparts.
 - declaration: LeanPool.RegularTilings.HalfPlane.isHyperbolic_of_normals
   informal: >-
     If three geodesics of the upper half-plane have the prescribed signed cosine Gram matrix and no
     common point, then 1/p + 1/q < 1/2.
 - declaration: LeanPool.RegularTilings.HalfPlane.cosh_edge
   informal: >-
-    The edge l of a hyperbolic tiling of type {p, q} satisfies
-    (cosh l + 1) sin(pi/q)^2 = 2 cos(pi/p)^2.
+    In a tame geodesic mirror system of type {p, q} in the upper half-plane, let x be a point
+    on mirrors 1 and 2 in the half-plane and let l be its distance to its reflection in mirror 0.
+    Then (cosh l + 1) sin(pi/q)^2 = 2 cos(pi/p)^2.
 tags:
 - coxeter-groups
 - tilings

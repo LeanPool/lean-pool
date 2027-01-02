@@ -632,9 +632,9 @@ theorem CarriesTiling.of_eq {W X Y : Type*} [Group W] [MetricSpace X] [MetricSpa
   vertexSet := MirrorSystem.map_cells cs h hr _
   centreSet := MirrorSystem.map_cells cs h hr _
 
-/-- **Uniqueness of the tiling of type `{p, q}`.** Two tilings of type `{p, q}` by the reflections
-in great circles of the sphere, or in geodesics of the upper half-plane, differ by an isometry; two
-tilings of type `{p, q}` by the reflections in lines of the plane differ by a similarity. -/
+/-- For a fixed labelled Coxeter system of type `{p, q}`, two tame systems of geodesic mirrors
+are related by an isometry on the sphere or upper half-plane, or by a similarity of the
+Euclidean plane. -/
 theorem tiling_unique {W : Type*} [Group W] (cs : CoxeterSystem (schlafliMatrix hp hq) W) :
     (∀ S S' : MirrorSystem (schlafliMatrix hp hq) Sphere.S2, S.IsTame → Sphere.IsGeodesic S →
       S'.IsTame → Sphere.IsGeodesic S' →
