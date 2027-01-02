@@ -4,14 +4,13 @@ project:
   name: Gauss's division of the circle and the constructible polygons
   description: 'Section VII of Gauss''s Disquisitiones Arithmeticae (1801), on the
     equations that divide the circle. The main result is the Gauss–Wantzel theorem
-    for the geometric operations of ruler and compass: from the centre and one vertex
-    they construct the regular polygon with N ≥ 1 sides exactly when N is a power
-    of 2 times a product of different Fermat primes. Gauss stated the necessity of
-    the condition without proof. The rest is his theory of the periods of the roots
-    of unity of prime order n: each period other than the one of 1 generates the others,
-    symmetric functions of periods are linear in the larger periods, the equations
-    of the two and of the three longest periods, the identity 4(x^n − 1)/(x − 1) =
-    Y² ∓ nZ², and the reduction to pure equations by resolvents, with a proof that
+    for ruler and compass. Starting from 0 and 1, they construct every Nth root of
+    unity for N ≥ 1 exactly when N is a power of 2 times a product of distinct
+    Fermat primes. Gauss stated the necessity of the condition without proof. The rest is
+    his theory of periods of roots of unity of prime order n. Each period indexed by a nonzero
+    residue generates the other periods of its length. The theory gives affine relations for
+    symmetric functions of periods, the equations of the two and three longest periods, the identity
+    4(x^n − 1)/(x − 1) = Y² ∓ nZ², and the reduction to pure equations by resolvents, with a proof that
     the resolvents do not vanish, which Gauss left out because of its length. The
     equations of the periods for n = 17 give his expression of cos(2π/17) by square
     roots. The sign of the quadratic Gauss sum is not determined. Some proofs differ
@@ -31,8 +30,8 @@ sources:
 - title: Disquisitiones Arithmeticae (C. F. Gauss, 1801), section VII, in Werke I
     (Göttingen, 1863)
   relationship: formalizes
-  id: https://goobi.tib.eu/viewer/fulltext/897442172/271
-  note: The link opens the digital copy of Werke I; section VII begins at p. 412. Some proofs
+  id: https://gdz.sub.uni-goettingen.de/de/id/PPN235993352?tify=%7B%22pages%22%3A%5B416%5D%7D
+  note: The link opens the scan of printed page 412 in Werke I, where section VII begins. Some proofs
     differ from Gauss's, as the module documentation says.
 - title: Recherches sur les moyens de reconnaître si un Problème de Géométrie peut se résoudre
     avec la règle et le compas (P. L. Wantzel, 1837)

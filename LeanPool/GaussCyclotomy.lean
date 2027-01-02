@@ -11,7 +11,7 @@ public import LeanPool.GaussCyclotomy.Resolvents
 /-!
 # Gauss's division of the circle and the constructible polygons
 
-Source: url:https://goobi.tib.eu/viewer/fulltext/897442172/271
+Source: url:https://gdz.sub.uni-goettingen.de/de/id/PPN235993352?tify=%7B%22pages%22%3A%5B416%5D%7D
 Authors: Michel Hua
 Status: verified
 Main declarations: `GaussCyclotomy.regular_polygon_iff`,

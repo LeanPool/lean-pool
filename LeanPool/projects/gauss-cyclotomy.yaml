@@ -2,14 +2,14 @@ slug: gauss-cyclotomy
 title: Gauss's division of the circle and the constructible polygons
 summary: >-
   Section VII of Gauss's Disquisitiones Arithmeticae (1801), on the equations that divide the
-  circle. The main result is the Gauss–Wantzel theorem for the geometric operations of ruler and
-  compass: from the centre and one vertex they construct the regular polygon with N ≥ 1 sides
-  exactly when N is a power of 2 times a product of different Fermat primes. Gauss stated the
-  necessity of the condition without proof. The rest is his theory of the periods of the roots of
-  unity of prime order n: each period other than the one of 1 generates the others, symmetric
-  functions of periods are linear in the larger periods, the equations of the two and of the three
-  longest periods, the identity 4(x^n − 1)/(x − 1) = Y² ∓ nZ², and the reduction to pure equations
-  by resolvents, with a proof that the resolvents do not vanish, which Gauss left out because of its
+  circle. The main result is the Gauss–Wantzel theorem for ruler and compass. Starting from 0 and 1,
+  they construct every Nth root of unity for N ≥ 1 exactly when N is a power of 2 times a product
+  of distinct Fermat primes. Gauss stated the necessity of the condition without proof. The rest is
+  his theory of periods of roots of unity of prime order n. Each period indexed by a nonzero
+  residue generates the other periods of its length. The theory gives affine relations for
+  symmetric functions of periods, the equations of the two and three longest periods, the identity
+  4(x^n − 1)/(x − 1) = Y² ∓ nZ², and the reduction to pure equations by resolvents, with a proof that
+  the resolvents do not vanish, which Gauss left out because of its
   length. The equations of the periods for n = 17 give his expression of cos(2π/17) by square roots.
   The sign of the quadratic Gauss sum is not determined. Some proofs differ from Gauss's, and use
   Mathlib's Galois theory and quadratic Gauss sums; the module documentation says where.
@@ -19,12 +19,12 @@ authors:
 - Michel Hua
 source:
   title: Disquisitiones Arithmeticae (C. F. Gauss, 1801), section VII, in Werke I (Göttingen, 1863)
-  url: https://goobi.tib.eu/viewer/fulltext/897442172/271
+  url: https://gdz.sub.uni-goettingen.de/de/id/PPN235993352?tify=%7B%22pages%22%3A%5B416%5D%7D
   github_repo: Commutator-IO/GaussArchivesProofs
   commit: 24df682b6e2459b4d21cfa03d2be3a84ae8614d4
   notes: >-
-    The link opens the digital copy of Werke I; section VII begins at p. 412. The repository holds
-    the earlier version of these files. The geometric form of the theorem on polygons was added for
+    The link opens the scan of printed page 412 in Werke I, where section VII begins. The repository
+    holds the earlier version of these files. The geometric form of the theorem on polygons was added for
     Lean Pool, with the definition of ruler and compass and the field of the constructed points of
     the project MohrMascheroni. The necessity of the condition is due to P. L. Wantzel,
     https://www.numdam.org/item/JMPA_1837_1_2__366_0/
@@ -100,8 +100,8 @@ main_results:
 - declaration: GaussCyclotomy.resolvent_power
   informal: >-
     Let n be prime, n − 1 = αβγ and R^β = 1. For the sum t_k of the R^(kj) times the j-th of the β
-    periods of γ terms, with k ≤ β, the product t_1^(β−k) t_k is linear in the periods of βγ terms,
-    with coefficients in ℤ[R]. For k = 1 this is the power t_1^β.
+    periods of γ terms, with k ≤ β, the product t_1^(β−k) t_k is a constant plus a linear combination
+    of the periods of βγ terms, with coefficients in ℤ[R]. For k = 1 this is the power t_1^β.
   source_ref: Art. 360, I and III, Werke I, pp. 451–453.
 - declaration: GaussCyclotomy.resolvent_ne_zero
   informal: >-
