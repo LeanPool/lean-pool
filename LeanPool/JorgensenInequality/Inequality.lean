@@ -6,6 +6,7 @@ Authors: shuxuezhuyi, Michel Hua
 module
 
 public import LeanPool.JorgensenInequality.Iteration
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 
 /-!

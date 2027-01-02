@@ -1,0 +1,44 @@
+slug: jorgensen-inequality
+title: Jørgensen's inequality for discrete subgroups of SL(2, C)
+summary: Let A and B be two elements of a discrete subgroup of SL(2, C) such that no set of one
+  or two points of the Riemann sphere is stable under both. Then |tr(A)^2 - 4| + |tr[A, B] - 2|
+  is at least 1 (Jørgensen, 1976). The proof follows the iteration B_{n+1} = B_n A B_n^{-1},
+  whose coefficients satisfy explicit recurrences when A is upper triangular. The project also
+  gives Shimizu's lemma on the discrete groups which contain the translation z -> z + 1, and the
+  equality in Jørgensen's inequality for the generators of the modular group.
+branch: complex analysis
+entry_module: LeanPool.JorgensenInequality
+authors:
+- shuxuezhuyi
+- Michel Hua
+source:
+  title: Low-dimensional topology and geometry in Lean, Jørgensen's inequality
+  url: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
+  github_repo: shuxuezhuyi/lean-low-dimensional-topology
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.JorgensenInequality.one_le_defect
+- LeanPool.JorgensenInequality.shimizu
+- LeanPool.JorgensenInequality.defect_modular
+main_results:
+- declaration: LeanPool.JorgensenInequality.one_le_defect
+  informal: Jørgensen's inequality. If A and B lie in a discrete subgroup of SL(2, C) and no set
+    of one or two points of the Riemann sphere is stable under both, then
+    |tr(A)^2 - 4| + |tr[A, B] - 2| is at least 1.
+- declaration: LeanPool.JorgensenInequality.shimizu
+  informal: Shimizu's lemma. In a discrete subgroup of SL(2, C) which contains z -> z + 1, every
+    element whose lower left coefficient c is nonzero satisfies |c| >= 1.
+- declaration: LeanPool.JorgensenInequality.defect_modular
+  informal: For A = (1, 1; 0, 1) and B = (0, -1; 1, 0), the left-hand side of Jørgensen's
+    inequality is equal to 1.
+tags:
+- kleinian-groups
+- discrete-groups
+- mobius-transformations
+- hyperbolic-geometry
+msc:
+- 30F40
+- 20H10
+- 22E40
