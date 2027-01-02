@@ -111,6 +111,14 @@ sources:
   type: article
   relationship: other
   note: Proves the irrationality for a wider class of series.
+- title: Disquisitiones Arithmeticae
+  id: https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN235993352:00000412/full/1500,/0/default.jpg
+  authors:
+  - Carl Friedrich Gauss
+  type: book
+  location: Article 333 II, Werke I (1863), p. 408
+  relationship: formalizes
+  note: Counts the square roots of a coprime square residue modulo an odd number.
 related_formalizations:
 - name: Commutator-IO/EulerArchivesProofs
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -141,7 +149,13 @@ related_formalizations:
 - name: Tau Ceti square-root counts at odd prime powers
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/NumberTheory/LegendreSymbol/QuadraticCongruence.lean#L62
   relationship: builds-on
-  note: The prime-power count takes a = 1.
+  note: The earlier count takes a = 1. The product formula uses Tau Ceti's count for a nonzero
+    residue modulo each odd prime factor.
+- name: GaussArchivesProofs, square roots of a quadratic residue
+  id: https://github.com/Commutator-IO/GaussArchivesProofs/blob/49efa87f313129011ea55d1470f52bb73f89db6e/Gauss/NumberTheory/WerkeI_388.lean#L502-L506
+  relationship: other
+  note: Michel Hua's card_roots already gives the count for squares coprime to an odd modulus.
+    This project derives that count from the product formula, which also covers nonsquares.
 - name: Markoff mod p
   id: https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120
   relationship: builds-on
@@ -215,6 +229,8 @@ status:
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
+  - declaration: ZMod.natCard_sqrts_eq_prod_jacobiSym_add_one
+  - declaration: ZMod.natCard_sqrts_of_odd
   - declaration: ZMod.natCard_sq_eq_one_of_odd
   - declaration: ZMod.natCard_isIdempotentElem_of_odd
   - declaration: IsLocalRing.sq_eq_one_iff
