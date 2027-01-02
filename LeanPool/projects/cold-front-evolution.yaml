@@ -1,0 +1,162 @@
+slug: cold-front-evolution
+
+title: "Cold-front evolution: target attainment and observational witnesses"
+
+summary: >-
+  Exact rational cold-front evolution as a specialization of
+  CoupledWaveReflection at left impedance 1 and right impedance c*q,
+  density contrast c times declared rational factor q, reusing the
+  coupled matching, propagation, reversibility, segment balance,
+  packet and steady-state results and the landed BounceInterface
+  cold-front intervals. Under the acoustic interpretation Z=rho*v the
+  factor multiplying density contrast is the speed ratio, and q^2 is
+  the dense to light temperature ratio only as a stated hypothesis.
+  Propagation takes equal one-site steps in lattice coordinates on
+  both half-chains; that discrete assumption is separate from
+  physical wave speeds and needs side-dependent physical spacing or
+  rescaling under the acoustic reading. Additional content: any
+  prescribed outgoing target is attained by an explicit dense-side
+  amplitude including exact cancellation; A3667 (Vikhlinin et al.
+  2001, arXiv:astro-ph/0008496) evolves sign-decisive positive in
+  (362/1000,566/1000); RXCJ0352.9+1941 (Sonkamble et al. 2024,
+  arXiv:2404.19549, spectral errors 90 percent confidence) evolves in
+  (-56/1000,102/1000) with explicit permissible temperature pairs strictly inside the
+  input intervals attaining negative, zero, and positive signs;
+  A3667 reflects above RXCJ0352 on the whole boxes; falsification
+  thresholds are sharp. Published errors are independent symmetric
+  hard intervals around exact printed decimals, no covariance,
+  posterior, or confidence conversion. Candidate model only; bounce
+  predicted, not measured.
+
+branch: mathematical physics
+
+entry_module: LeanPool.ColdFrontEvolution
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: ColdFrontEvolution original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+  url: https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
+  github_repo: malahydeal/lean-pool
+  commit: 42681c437098c5e6e80459059515fe42d8863606
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  Joe Bolle directed the research, designed the model and
+  project scope, selected the declared and observational inputs,
+  reviewed the formalization, and is responsible for the submission.
+  Kai, an AI system, produced the Lean formalization and LeanPool
+  port under that direction and review. Original Lean source by Joe
+  Bolle with Kai on branch malahydeal/cold-front-evolution of
+  malahydeal/lean-pool, Apache-2.0. The background main paper,
+  Zenodo DOI 10.5281/zenodo.24525538, is CC BY 4.0, a distinct
+  record and not the code license. Greg D. Partin's C19/c19-core is
+  MIT-licensed and credited as background only; Partin is not a
+  coauthor and no C19 result is used. Observational inputs are
+  credited to Vikhlinin et al. 2001 (arXiv:astro-ph/0008496) and
+  Sonkamble et al. 2024 (arXiv:2404.19549).
+
+main_declarations:
+  - LeanPool.ColdFrontEvolution.specialization_impedance
+  - LeanPool.ColdFrontEvolution.front_evolution_linear_reversible
+  - LeanPool.ColdFrontEvolution.front_finite_propagation
+  - LeanPool.ColdFrontEvolution.front_segment_energy_balance
+  - LeanPool.ColdFrontEvolution.front_interface_matching_unique
+  - LeanPool.ColdFrontEvolution.front_packet_reflection_attainment
+  - LeanPool.ColdFrontEvolution.front_steady_stream_attainment
+  - LeanPool.ColdFrontEvolution.target_reflection_attainment
+  - LeanPool.ColdFrontEvolution.reflection_sign_attainment
+  - LeanPool.ColdFrontEvolution.a3667_evolved_window
+  - LeanPool.ColdFrontEvolution.rxcj_evolved_window
+  - LeanPool.ColdFrontEvolution.rxcj_temperature_witnesses
+  - LeanPool.ColdFrontEvolution.evolved_front_ordering
+  - LeanPool.ColdFrontEvolution.falsification_thresholds_sharp
+  - LeanPool.ColdFrontEvolution.capstone_cold_front_evolution
+
+main_results:
+
+  - declaration: LeanPool.ColdFrontEvolution.specialization_impedance
+    informal: >-
+      Acoustic impedance ratio is density contrast times speed ratio; front outputs and evolved unit-packet ratio are the coupled and BounceInterface coefficients at zL=1, zR=c*q, with rational q explicit.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_evolution_linear_reversible
+    informal: >-
+      At zL=1 and zR=c*q, the shared evolution is linear and reversible whenever 1+c*q is nonzero.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_finite_propagation
+    informal: >-
+      Finite propagation, exact incoming shifts and outgoing fields, and no outgoing signal before arrival, specialized from CoupledWaveReflection.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_segment_energy_balance
+    informal: >-
+      Segment energy changes by the far-edge boundary terms when c*q and 1+c*q are nonzero. Positive c*q also gives nonnegative segment energy and conservation for supported states before they reach the segment edge.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_interface_matching_unique
+    informal: >-
+      Outgoing pair is the unique pressure and velocity matching pair, specialized from CoupledWaveReflection.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_packet_reflection_attainment
+    informal: >-
+      An evolved incident spike attains the shared reflected and transmitted profile. For positive impedance, the theorem gives the reflected and transmitted energy split and conserves energy in every segment containing the scattered packet.
+
+  - declaration: LeanPool.ColdFrontEvolution.front_steady_stream_attainment
+    informal: >-
+      Steady two-sided stream is a fixed point with continuous pressure, velocity, and flux, specialized from CoupledWaveReflection.
+
+  - declaration: LeanPool.ColdFrontEvolution.target_reflection_attainment
+    informal: >-
+      Any prescribed outgoing light target Y is attained by the explicit dense-side amplitude D=((1+c*q)*Y-(c*q-1)*A)/2 as a steady stream; exact cancellation included, so vanishing reflection alone does not prove matching.
+
+  - declaration: LeanPool.ColdFrontEvolution.reflection_sign_attainment
+    informal: >-
+      Sign of attained reflection is positive, negative, or zero exactly as c*q is above, below, or equal to 1.
+
+  - declaration: LeanPool.ColdFrontEvolution.a3667_evolved_window
+    informal: >-
+      A3667 box (Vikhlinin et al. 2001, arXiv:astro-ph/0008496) evolved ratio in (362/1000,566/1000), sign decisive positive, reflected energy fraction in (131/1000,321/1000), using the BounceInterface interval law.
+
+  - declaration: LeanPool.ColdFrontEvolution.rxcj_evolved_window
+    informal: >-
+      RXCJ0352.9+1941 box (Sonkamble et al. 2024, arXiv:2404.19549, spectral errors 90 percent confidence) evolved ratio in (-56/1000,102/1000), reflected energy fraction below 2601/250000, using the BounceInterface interval law.
+
+  - declaration: LeanPool.ColdFrontEvolution.rxcj_temperature_witnesses
+    informal: >-
+      At centre contrast 137/100, explicit permissible RXCJ0352 temperature pairs strictly inside the input intervals [182/100,220/100] by [295/100,395/100] keV with squared ratios (70/100)^2, (100/137)^2, (80/100)^2 evolve to negative, zero, and positive reflected packets; sign is not determined by the input intervals themselves.
+
+  - declaration: LeanPool.ColdFrontEvolution.evolved_front_ordering
+    informal: >-
+      Every A3667 box point evolves above every RXCJ0352 box point, difference in (260/1000,622/1000).
+
+  - declaration: LeanPool.ColdFrontEvolution.falsification_thresholds_sharp
+    informal: >-
+      Sharp thresholds: evolved ratio at most eps iff c*q at most (1+eps)/(1-eps), and dually; wrong-sign reflection impossible and reflected energy fraction below 1.
+
+  - declaration: LeanPool.ColdFrontEvolution.capstone_cold_front_evolution
+    informal: >-
+      Capstone: target attainment, A3667 sign-decisive window, RXCJ0352 temperature-pair sign witnesses, front ordering, and evolved-ratio identification. Candidate model only; bounce predicted, not measured.
+
+# Overlap note: this project is consolidated with CoupledWaveReflection
+# (generic two-medium dynamics, specialized here at zL=1, zR=c*q) and
+# BounceInterface (sharp-interface law and landed cold-front intervals,
+# reused here). It re-proves none of their mains. Its additional
+# content is the contrast-factor parameterization, prescribed-target
+# attainment with exact cancellation, and measured sign, ordering,
+# temperature-pair witnesses, and falsification for attained packets.
+tags:
+  - mathematical-physics
+  - scattering
+  - discrete-dynamics
+  - attainment
+  - interval-arithmetic
+
+msc:
+  - "81Q05"
+  - "35P25"
