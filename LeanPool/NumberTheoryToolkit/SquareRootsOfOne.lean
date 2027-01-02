@@ -208,7 +208,9 @@ one modulo `N`, where `ω(N)` is the number of distinct prime factors of `N`. Th
 `a = 1` of `ZMod.natCard_sqrts_of_odd`. -/
 theorem natCard_sq_eq_one_of_odd {N : ℕ} (hN : Odd N) :
     Nat.card {u : ZMod N // u ^ 2 = 1} = 2 ^ ω N := by
-  simpa using natCard_sqrts_of_odd hN (a := 1) isCoprime_one_left (by simp)
+  have hsquare : IsSquare ((1 : ℤ) : ZMod N) := by
+    exact ⟨1, by simp only [Int.cast_one, one_mul]⟩
+  simpa only [Int.cast_one] using natCard_sqrts_of_odd hN (a := 1) isCoprime_one_left hsquare
 
 /-- **Idempotents modulo an odd number.** For odd `N`, there are `2^ω(N)` idempotents in `ℤ/N`. -/
 theorem natCard_isIdempotentElem_of_odd {N : ℕ} (hN : Odd N) :
