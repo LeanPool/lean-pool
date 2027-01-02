@@ -551,10 +551,46 @@ private def treeFingerprint (source : String) (helpers masks : Std.HashMap Strin
     IO (Array String) := do
   IO.ofExcept (treeFingerprintResult source helpers masks)
 
+private def hexDigit (character : Char) : Option Nat :=
+  if character.isDigit then some (character.toNat - '0'.toNat)
+  else if character ≥ 'a' && character ≤ 'f' then some (10 + character.toNat - 'a'.toNat)
+  else if character ≥ 'A' && character ≤ 'F' then some (10 + character.toNat - 'A'.toNat)
+  else none
+
+private def parseNatural (token : String) : Option Nat :=
+  if token.startsWith "0x" then
+    token.drop 2 |>.toString.toList |>.mapM hexDigit |>.map
+      (List.foldl (fun value digit => 16 * value + digit) 0)
+  else token.toNat?
+
+private def helperValue (layout : String) : Option Nat := Id.run do
+  let numbers := originalNumbers layout
+  if numbers.size < 3 || (numbers.size - 1) % 2 != 0 then return none
+  let some initial := parseNatural numbers[0]! | return none
+  let mut value := initial
+  let mut index := 1
+  while index < numbers.size do
+    let some shift := parseNatural numbers[index]! | return none
+    let some chunk := parseNatural numbers[index + 1]! | return none
+    value := (value <<< shift) ||| chunk
+    index := index + 2
+  return some value
+
+private def validateHelperValues (name : String)
+    (helpers masks : Std.HashMap String String) : IO Unit := do
+  for (helper, expectedText) in masks.toArray do
+    if !helper.contains "Hex" then continue
+    let some layout := helpers[helper]? | continue
+    let some expected := parseNatural expectedText | continue
+    let some actual := helperValue layout | continue
+    require (actual == expected) s!"Changed generated helper body in {name}: {helper}"
+
 private def compareGeneratedTree (name source layout : String)
     (sourceHelpers helpers masks : Std.HashMap String String)
     (strict : Bool := false) : IO Unit := do
-  let relevant := name.contains "Triple" || name.contains "Panelg" || name.contains "QuadLayers"
+  validateHelperValues name helpers masks
+  let relevant := name.contains "Triple" || name.contains "Panelg" ||
+    name.contains "QuadLayers" || name.contains "QuadGeoPool"
   if !relevant then
     return
   let sourceTokens := treeLexemes source
@@ -567,7 +603,7 @@ private def compareGeneratedTree (name source layout : String)
   let layoutIsTree := match layoutTokens.toList with
     | "(" :: "." :: constructor :: _ =>
         constructor == "leaf" || constructor == "node" || constructor == "split"
-    | first :: _ => helpers.contains first
+    | first :: _ => helpers.contains first || generatedHelper first
     | _ => false
   if !isTree || !layoutIsTree then
     return
@@ -591,7 +627,7 @@ private def compareGeneratedTree (name source layout : String)
         if !expected.isEmpty || !actual.isEmpty then
           throw (IO.userError s!"Could not compare generated tree {name}: {expected}; {actual}")
 
-private def convert (moduleName : String) (templates helperTemplates : Array System.FilePath)
+private def convert (moduleName : String) (templates : Array System.FilePath)
     (bindings sourceBindings : Std.HashMap String String) :
     IO (Array ConvertedModule × Std.HashMap String String) := do
   let mut converted := #[]
@@ -600,15 +636,21 @@ private def convert (moduleName : String) (templates helperTemplates : Array Sys
   let mut cutPositions : Std.HashMap String Nat := {}
   let mut helperParts : Std.HashMap String (Array Fragment) := {}
   let mut hexHelpers : Std.HashMap String Unit := {}
-  let mut helperLayouts : Std.HashMap String String := {}
   let sourceHelpers := treeHelperAliases sourceBindings
-  for file in helperTemplates do
-    for block in sections (← IO.FS.readFile file) do
-      if let .binding name contents := block then
-        let (_, layout) ← bindingParts contents
-        helperLayouts := helperLayouts.insert name layout
   for file in templates do
     let mut updated := #[]
+    let mut helperLayouts : Std.HashMap String String := {}
+    let scopeFiles ← if file.fileStem.getD "" == moduleName &&
+        moduleName.startsWith "A273568QuadGeoPool" then
+      let some directory := file.parent | throw (IO.userError "Missing template directory")
+      let files ← directory.readDir
+      pure (((files.filter fun entry => entry.fileName.startsWith (moduleName ++ "p")) |>.map (·.path)).push file)
+    else pure #[file]
+    for scopeFile in scopeFiles do
+      for block in sections (← IO.FS.readFile scopeFile) do
+        if let .binding name contents := block then
+          let (_, layout) ← bindingParts contents
+          helperLayouts := helperLayouts.insert name layout
     for block in sections (← IO.FS.readFile file) do
       let .binding portName contents := block | do
         updated := updated.push block
@@ -640,6 +682,11 @@ private def convert (moduleName : String) (templates helperTemplates : Array Sys
           helperParts := helperParts.insert helperPrefix (previous ++ parts)
           if (restoreGeneratedName portName).contains "_hex_" then
             hexHelpers := hexHelpers.insert portName ()
+          if let some source := sourceBindings[portName]? then
+            compareGeneratedTree s!"{moduleName}.{portName}" source layout sourceHelpers helperLayouts masks true
+            if portName.contains "Hex" then
+              require (originalNumbers source == originalNumbers layout)
+                s!"Changed generated helper body in {moduleName}.{portName}"
           updated := updated.push block
           continue
         if generatedHelper layout then
@@ -765,12 +812,7 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
       let final := groups.map fun group => templates / s!"{name}Final{group}.lean"
       pure (initial ++ final ++ #[templates / s!"{name}Kept.lean", templates / file])
     else pure #[templates / file]
-  let helperTemplates ← if name.startsWith "A273568QuadGeoPool" then
-      let files ← templates.readDir
-      pure (((files.filter fun entry => entry.fileName.startsWith (name ++ "p")).map (·.path)).push
-        (templates / file))
-    else pure parts
-  let (converted, masks) ← convert name parts helperTemplates bindings sourceBindings
+  let (converted, masks) ← convert name parts bindings sourceBindings
   let mut count := 0
   let mut drift := #[]
   for item in converted do
@@ -1351,7 +1393,7 @@ private def plainParts (name : String) (files : Array IO.FS.DirEntry)
   let keyed := files.filter fun entry => entry.fileName.startsWith (name ++ "Part")
   let index := templates / (name ++ ".lean")
   let parts := (keyed.map (·.path)).push index
-  let (converted, masks) ← convert name parts parts data data
+  let (converted, masks) ← convert name parts data data
   let totals ← converted.mapM fun item => emitPlain item.file output item masks
   require (totals.foldl (· + ·) 0 == certificateMaskCount masks)
     s!"Missing packed masks in {name}"
