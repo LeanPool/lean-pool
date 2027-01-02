@@ -22,6 +22,7 @@ public import LeanPool.StochasticAnalysisToolkit.DoleansMeasure
 public import LeanPool.StochasticAnalysisToolkit.DoleansPredictable
 public import LeanPool.StochasticAnalysisToolkit.DoleansProjection
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.FactorialMeasure
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution

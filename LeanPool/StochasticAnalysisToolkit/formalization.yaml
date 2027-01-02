@@ -204,9 +204,9 @@ project:
     jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
     has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
     Hermite polynomials with its explicit integer coefficients.
-    For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
-    diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
-    distinct points. For a Poisson process of locally finite intensity on a countably generated
+    For a Poisson random measure with σ-finite intensity, possibly with atoms, on a space with a
+    measurable diagonal, the multivariate Mecke equation is proved for the factorial measures, which
+    count multiplicities. For a Poisson process of locally finite intensity on a countably generated
     space, and any stopping set with measurable graph, given the configuration inside the
     stopping set, the configuration outside is Poisson with the restricted intensity. The
     stopping set may contain infinitely many points.
@@ -300,8 +300,9 @@ sources:
   - Mathew Penrose
   note: Proposition 1.1 gives the scalar identity for nonnegative tests. The Lean
     statement uses Bochner integrals of signed tests. Theorem 4.4 is the multivariate Mecke
-    equation for every s-finite intensity. Lean proves it for diffuse σ-finite intensities, with
-    iterated integrals over pairwise distinct points in place of the factorial measures of (4.4).
+    equation, stated for s-finite intensities on any measurable space. Lean proves it for σ-finite
+    intensities, possibly with atoms, on spaces with a measurable diagonal. The factorial measures
+    count multiplicities, and (4.5) is proved for them.
 - title: Normal Approximation by Stein’s Method
   id: https://doi.org/10.1007/978-3-642-15007-4
   relationship: formalizes
@@ -942,8 +943,9 @@ status:
   - declaration: Polynomial.exists_hermite_mul_hermite_eq_sum
   - declaration: TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
   - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
-  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
-  - declaration: TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse
+  - declaration: TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac
 automation:
   methods:
   - method: other

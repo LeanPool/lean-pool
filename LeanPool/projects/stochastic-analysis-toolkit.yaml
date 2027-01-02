@@ -189,9 +189,9 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
   has polynomial growth. The product of two probabilists' Hermite polynomials is expanded in
   Hermite polynomials with its explicit integer coefficients.
-  For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
-  diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
-  distinct points. For a Poisson process of locally finite intensity on a countably generated
+  For a Poisson random measure with σ-finite intensity, possibly with atoms, on a space with a
+  measurable diagonal, the multivariate Mecke equation is proved for the factorial measures, which
+  count multiplicities. For a Poisson process of locally finite intensity on a countably generated
   space, and any stopping set with measurable graph, given the configuration inside the
   stopping set, the configuration outside is Poisson with the restricted intensity. The stopping
   set may contain infinitely many points.
@@ -330,8 +330,9 @@ main_declarations:
 - ProbabilityTheory.IsHarris.variance_le_variance_add
 - TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
 - TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
-- TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
-- TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
+- TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke
+- TauCeti.Probability.IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse
+- TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -1494,24 +1495,29 @@ main_results:
     Continuous-Time Decision Trees, arXiv:2610.22011v2, Theorem 1.4, where C is the set of
     integer-valued locally finite measures on a Borel space. Lean allows any measurable space and any
     C as above.'
-- declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
+- declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke
+  informal: 'Let N be a Poisson random measure with σ-finite intensity Λ, possibly with atoms, on a
+    measurable space with a measurable diagonal. For every k and every measurable f with values in
+    [0, ∞], the expected integral of f(x₁, …, x_k, N) against the k-th factorial measure of N, which
+    counts multiplicities, equals ∫ E f(x₁, …, x_k, N + δ_{x₁} + ⋯ + δ_{x_k}) dΛ^k.'
+  source_ref: 'G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
+    2017, doi:10.1017/9781316104477, Theorem 4.4. The theorem is stated for s-finite intensities on
+    any measurable space. Lean treats σ-finite intensities on spaces with a measurable diagonal.'
+- declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse
   informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space with a
     measurable diagonal, and let every point have Λ-mass zero. For every k and every measurable f
-    with values in [0, ∞], the expected iterated integral of f(x₁, …, x_k, N) against N over pairwise
-    distinct points equals ∫ E f(x₁, …, x_k, N + δ_{x₁} + ⋯ + δ_{x_k}) dΛ^k.'
+    with values in [0, ∞], the expected integral of f(x₁, …, x_k, N) against the product measure N^k
+    over the k-tuples of pairwise distinct points equals
+    ∫ E f(x₁, …, x_k, N + δ_{x₁} + ⋯ + δ_{x_k}) dΛ^k.'
+  source_ref: 'G. Last, G. Peccati and D. Yogeshwaran, Phase transitions and noise sensitivity on the
+    Poisson space via stopping sets and decision trees, arXiv:2101.07180v3, equation (1.9).'
+- declaration: TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac
+  informal: 'Let μ = ∑ᵢ δ_{xᵢ} be σ-finite on a measurable space with a measurable diagonal, the
+    points xᵢ being possibly repeated. The k-th factorial measure of μ, defined in Lean by choosing
+    a point and removing one occurrence of it, is the sum of the Dirac measures at
+    (x_{i₁}, …, x_{i_k}) over the k-tuples of distinct indices.'
   source_ref: 'G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
-    2017, doi:10.1017/9781316104477, Theorem 4.4. The theorem allows every s-finite intensity and uses
-    factorial measures that count multiplicities. Lean treats diffuse σ-finite intensities and
-    integrates over pairwise distinct points.'
-- declaration: TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
-  informal: 'For a σ-finite measure μ on a measurable space with a measurable diagonal, a natural
-    number k and a measurable f with values in [0, ∞], the iterated integral of f against μ over
-    k-tuples of pairwise distinct points is the integral of f against the product measure μ^k
-    restricted to the injective k-tuples.'
-  source_ref: 'For factorial measures, see G. Last and M. Penrose, Lectures on the Poisson Process,
-    Cambridge University Press 2017, doi:10.1017/9781316104477, Section 4.2, (4.4). The iterated
-    integral over pairwise distinct points is the definition used in Lean. It agrees with the
-    factorial measure of a simple counting measure, not with that of a measure with multiple points.'
+    2017, doi:10.1017/9781316104477, Section 4.2, (4.5).'
 tags:
 - malliavin-calculus
 - steins-method

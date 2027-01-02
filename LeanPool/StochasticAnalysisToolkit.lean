@@ -20,6 +20,7 @@ public import LeanPool.StochasticAnalysisToolkit.DoleansMeasure
 public import LeanPool.StochasticAnalysisToolkit.DoleansPredictable
 public import LeanPool.StochasticAnalysisToolkit.DoleansProjection
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.FactorialMeasure
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
@@ -282,8 +283,9 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.IsHarris.variance_le_variance_add`,
   `TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet`,
   `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet`,
-  `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke`,
-  `TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi`
+  `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialMeasure_mecke`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_pi_injective_mecke_of_diffuse`,
+  `TauCeti.Probability.PoissonMecke.factorialMeasure_sum_dirac`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40, 60G51, 28A33, 49Q22
 -/

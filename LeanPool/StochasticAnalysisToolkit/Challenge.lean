@@ -1404,18 +1404,28 @@ public theorem problem_lintegral_restrict_stoppingSet :
         (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, 1 - (ENNReal.expNeg (f x) : ℝ≥0∞) ∂Λ) : ℝ≥0∞) ∂P :=
   sorry
 
-public theorem problem_lintegral_factorialLIntegral_mecke :
+public theorem problem_lintegral_factorialMeasure_mecke :
+    ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω} {N : Ω → Measure X}
+      {Λ : Measure X} [SigmaFinite Λ] [MeasurableEq X]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (k : ℕ)
+      {f : (Fin k → X) × Measure X → ℝ≥0∞} (_hf : Measurable f),
+      ∫⁻ ω, ∫⁻ x, f (x, N ω) ∂TauCeti.Probability.PoissonMecke.factorialMeasure (N ω) k ∂P =
+        ∫⁻ x, ∫⁻ ω, f (x, N ω + ∑ i, Measure.dirac (x i)) ∂P ∂Measure.pi fun _ => Λ :=
+  sorry
+
+public theorem problem_lintegral_pi_injective_mecke_of_diffuse :
     ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω} {N : Ω → Measure X}
       {Λ : Measure X} [SigmaFinite Λ] [MeasurableEq X]
       (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (_hdiff : ∀ x, Λ {x} = 0) (k : ℕ)
       {f : (Fin k → X) × Measure X → ℝ≥0∞} (_hf : Measurable f),
-      ∫⁻ ω, TauCeti.Probability.PoissonMecke.factorialLIntegral (N ω) k (fun x => f (x, N ω)) ∂P =
+      ∫⁻ ω, ∫⁻ x in {x | Function.Injective x}, f (x, N ω) ∂Measure.pi (fun _ => N ω) ∂P =
         ∫⁻ x, ∫⁻ ω, f (x, N ω + ∑ i, Measure.dirac (x i)) ∂P ∂Measure.pi fun _ => Λ :=
   sorry
 
-public theorem problem_factorialLIntegral_eq_setLIntegral_pi :
-    ∀ {X : Type*} [MeasurableSpace X] [MeasurableEq X] (μ : Measure X) [SigmaFinite μ] (k : ℕ)
-      {f : (Fin k → X) → ℝ≥0∞} (_hf : Measurable f),
-      TauCeti.Probability.PoissonMecke.factorialLIntegral μ k f =
-        ∫⁻ x in {x : Fin k → X | Function.Injective x}, f x ∂Measure.pi fun _ => μ :=
+public theorem problem_factorialMeasure_sum_dirac :
+    ∀ {X : Type*} [MeasurableSpace X] [MeasurableEq X] {ι : Type*} (x : ι → X)
+      [SigmaFinite (Measure.sum fun i => Measure.dirac (x i))] (k : ℕ),
+      TauCeti.Probability.PoissonMecke.factorialMeasure
+          (Measure.sum fun i => Measure.dirac (x i)) k =
+        Measure.sum fun e : Fin k ↪ ι => Measure.dirac (x ∘ e) :=
   sorry
