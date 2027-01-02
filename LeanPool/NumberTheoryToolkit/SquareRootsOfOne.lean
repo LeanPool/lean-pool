@@ -19,9 +19,9 @@ import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
 /-!
 # Square roots and idempotents modulo an odd `N`
 
-Adapted and generalized from GrothendieckArchivesProofs. The count of the square roots of any
-residue prime to `N` generalizes the GaussArchivesProofs module `WerkeI_388` (C. F. Gauss,
-*Disquisitiones Arithmeticae*, art. 333).
+The counts for square roots of one and idempotents adapt GrothendieckArchivesProofs. The product
+formula for residues coprime to `N` recovers the count for squares from the GaussArchivesProofs
+module `WerkeI_388` (C. F. Gauss, *Disquisitiones Arithmeticae*, art. 333).
 
 For odd `N` and an integer `a` prime to `N`, the number of square roots of `a` in `ℤ/N` is the
 product of `1 + (a | p)` over the primes `p ∣ N`. This combines Tau Ceti's count modulo prime

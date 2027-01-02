@@ -66,11 +66,11 @@ also gives a logarithmic lower bound with a shifted cutoff.
 
 The conic point count is the rank-two specialization of Tau Ceti's
 `TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two` with weights `![1, d]` and right-hand
-side `1`. At odd prime powers the square-root count is Tau Ceti's
-`TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one`. For general odd `N`,
-`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors` combines those counts. The count for an arbitrary
-quadratic residue generalizes `card_roots` of the GaussArchivesProofs module `WerkeI_388`
-(Gauss, *Disquisitiones Arithmeticae*, art. 333). The local-ring
+side `1`. For odd `N` and an integer `a` coprime to `N`, the product formula combines Tau Ceti's
+`TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one` with
+`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors`. When `a` is a square, the count recovers
+`card_roots` of the GaussArchivesProofs module `WerkeI_388` (Gauss, *Disquisitiones Arithmeticae*,
+art. 333) via the product formula. The local-ring
 classification also applies to noncommutative local rings in which `2` is a unit. The conic and
 square-root counts adapt GrothendieckArchivesProofs'
 `Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`.
