@@ -17,8 +17,14 @@ equations of Tau Ceti for `jacobiTheta₂` and for the shifted functions
 `e^{2ibz + iπb²τ} θ(z/π + c + bτ, τ)`, of which `θ₁(z/π, τ)` is a multiple for
 `b = -1/2`, `c = 1/2`.
 
+The derivatives of `jacobiTheta₂` are also given term by term.
+
 ## Main results
 
+* `hasDerivAt_jacobiTheta₂_snd`: `∂θ/∂τ = Σ πin² e^{2πinz + πin²τ}`;
+* `jacobiTheta₂_fderiv_apply`: the Fréchet derivative of `(z, τ) ↦ θ(z, τ)` in the direction
+  `(a, b)` is `a ∂θ/∂z + b ∂θ/∂τ`;
+* `hasDerivAt_jacobiTheta₂'_fst`: `∂²θ/∂z² = Σ (2πin)² e^{2πinz + πin²τ}`;
 * `jacobiTheta₂_heat`: `∂²θ/∂z² = 4πi ∂θ/∂τ`;
 * `jacobiTheta₁_heat`: `∂²θ₁/∂z² = 4πi ∂θ₁/∂τ`.
 -/
@@ -29,6 +35,46 @@ namespace LeanPool.ClassicalEllipticFunctions
 
 open Complex
 open scoped Real
+
+/-- The `τ`-derivative of Jacobi's `θ`, term by term. -/
+noncomputable def jacobiTheta₂τ (z τ : ℂ) : ℂ :=
+  ∑' n : ℤ, π * I * n ^ 2 * jacobiTheta₂_term n z τ
+
+/-- The second `z`-derivative of Jacobi's `θ`, term by term. -/
+noncomputable def jacobiTheta₂'' (z τ : ℂ) : ℂ :=
+  ∑' n : ℤ, (2 * π * I * n) ^ 2 * jacobiTheta₂_term n z τ
+
+theorem hasSum_jacobiTheta₂_fderiv_apply (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) (a b : ℂ) :
+    HasSum (fun n : ℤ => jacobiTheta₂_term n z τ * (2 * π * I * n * a + π * I * n ^ 2 * b))
+      (jacobiTheta₂_fderiv z τ (a, b)) := by
+  refine ((hasSum_jacobiTheta₂_term_fderiv z hτ).mapL
+    (ContinuousLinearMap.apply ℂ ℂ (a, b))).congr_fun fun n => ?_
+  simp only [ContinuousLinearMap.apply_apply, jacobiTheta₂_term_fderiv, jacobiTheta₂_term,
+    smul_apply, add_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+    smul_eq_mul]
+
+theorem hasDerivAt_jacobiTheta₂_snd (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
+    HasDerivAt (jacobiTheta₂ z) (jacobiTheta₂τ z τ) τ :=
+  (summable_and_hasDerivAt_jacobiTheta₂_apply z hτ).2
+
+theorem hasDerivAt_jacobiTheta₂'_fst (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
+    HasDerivAt (jacobiTheta₂' · τ) (jacobiTheta₂'' z τ) z := by
+  rw [jacobiTheta₂'', (TauCeti.hasSum_deriv_jacobiTheta₂' z hτ).tsum_eq]
+  exact (TauCeti.differentiableAt_jacobiTheta₂'_fst z τ).hasDerivAt
+
+/-- The heat equation for Jacobi's `θ`: `∂²θ/∂z² = 4πi ∂θ/∂τ`, term by term. -/
+theorem jacobiTheta₂''_eq (z τ : ℂ) : jacobiTheta₂'' z τ = 4 * π * I * jacobiTheta₂τ z τ := by
+  rw [jacobiTheta₂'', jacobiTheta₂τ, ← tsum_mul_left]
+  congr 1
+  funext n
+  ring
+
+theorem jacobiTheta₂_fderiv_apply (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) (a b : ℂ) :
+    jacobiTheta₂_fderiv z τ (a, b) = a * jacobiTheta₂' z τ + b * jacobiTheta₂τ z τ := by
+  rw [show (a, b) = a • ((1 : ℂ), (0 : ℂ)) + b • ((0 : ℂ), (1 : ℂ)) by ext <;> simp, map_add,
+    map_smul, map_smul, TauCeti.jacobiTheta₂_fderiv_apply_one_zero,
+    TauCeti.jacobiTheta₂_fderiv_apply_zero_one, (hasDerivAt_jacobiTheta₂'_fst z hτ).deriv,
+    jacobiTheta₂''_eq, inv_mul_cancel_left₀ (by simp [Real.pi_ne_zero]), smul_eq_mul, smul_eq_mul]
 
 private lemma deriv_comp_pi_mul (F : ℂ → ℂ) (v : ℂ) :
     deriv (fun v => F (π * v)) v = π * deriv F (π * v) :=

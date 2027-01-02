@@ -7,6 +7,8 @@ module
 
 public import LeanPool.LocallyPresentableCategories.Reflective
 public import Mathlib.CategoryTheory.Presentable.SolutionSetCondition
+public import Mathlib.CategoryTheory.Adjunction.Opposites
+public import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 import TauCeti.CategoryTheory.Presentable.AdjointFunctorTheorems
 
 /-!
@@ -58,12 +60,40 @@ theorem isLocallyPresentable_iff_isAccessibleCategory_and_hasLimits (C : Type u)
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
+/-- For an adjunction `F ⊣ G` and `a : D`, the functor `Hom(a, G -)` is `Hom(F a, -)`. -/
+noncomputable def shrinkCoyonedaCompIso [LocallySmall.{w} C] [LocallySmall.{w} D]
+    {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G) (a : D) :
+    G ⋙ shrinkCoyoneda.{w}.obj (op a) ≅ shrinkCoyoneda.{w}.obj (op (F.obj a)) :=
+  NatIso.ofComponents (fun X ↦ Equiv.toIso (shrinkCoyonedaObjObjEquiv.trans
+    ((adj.homEquiv _ _).symm.trans shrinkCoyonedaObjObjEquiv.symm))) (fun f ↦ by
+      ext x
+      obtain ⟨x, rfl⟩ := shrinkCoyonedaObjObjEquiv.symm.surjective x
+      apply shrinkCoyonedaObjObjEquiv.injective
+      have h₁ := shrinkYonedaObjObjEquiv_map_app (shrinkYonedaObjObjEquiv.symm x) (G.map f)
+      have h₂ := shrinkYonedaObjObjEquiv_map_app
+        (shrinkYonedaObjObjEquiv.symm ((adj.homEquiv _ _).symm x)) f
+      simp only [Equiv.apply_symm_apply] at h₁ h₂
+      simp only [shrinkCoyonedaObjObjEquiv]
+      simp [h₁, h₂, Adjunction.homEquiv_naturality_right_symm])
+
+/-- A right adjoint between accessible categories is accessible. -/
+theorem isAccessible_of_isRightAdjoint [IsAccessibleCategory.{w} C] [IsAccessibleCategory.{w} D]
+    (G : C ⥤ D) [G.IsRightAdjoint] : G.IsAccessible.{w} :=
+  G.isAccessible_of_isRightAdjoint
+
 /-- Roadmap 1.4. Between locally presentable categories, a functor is a right adjoint iff it
 preserves small limits and is accessible (Adámek–Rosický, Theorem 1.66). -/
 theorem isRightAdjoint_iff [IsLocallyPresentable.{w} C] [IsLocallyPresentable.{w} D]
     (G : C ⥤ D) :
     G.IsRightAdjoint ↔ PreservesLimitsOfSize.{w, w} G ∧ G.IsAccessible.{w} :=
   G.isRightAdjoint_iff_isAccessible_and_preservesLimits.trans and_comm
+
+/-- A colimit-preserving functor `F` out of a locally presentable category satisfies the
+solution-set condition for `F.op`, as `F.op` is a right adjoint. -/
+theorem solutionSetCondition_op [IsLocallyPresentable.{w} C] [LocallySmall.{w} D] (F : C ⥤ D)
+    [PreservesColimitsOfSize.{w, w} F] : SolutionSetCondition.{w} F.op :=
+  have := F.isLeftAdjoint_of_preservesColimits
+  solutionSetCondition_of_isRightAdjoint F.op
 
 /-- Roadmap 1.4. Between locally presentable categories, a functor is a left adjoint iff it
 preserves small colimits. -/
