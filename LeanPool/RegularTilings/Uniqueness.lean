@@ -279,8 +279,8 @@ theorem existsUnique_isometry (hS : S.IsTame) (hg : IsGeodesic S) (hS' : S'.IsTa
     have h6 := coeff_nonneg hq
     simp only [axis, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
     positivity
-  have h1 := key hS hv gv I
-  have h2 := key hS' hw gw (φ I)
+  have h1 := key hS hv gv .I
+  have h2 := key hS' hw gw (φ .I)
   simp only [axis, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
     hφ] at h1 h2
   linarith
@@ -476,7 +476,7 @@ theorem existsUnique_isometry (hS : S.IsTame) (hg : IsGeodesic S) (hS' : S'.IsTa
     have h1 : (innerₗ (EuclideanSpace ℝ (Fin 3))).compl₁₂ (bv.equiv bw (.refl _)).toLinearMap
         (bv.equiv bw (.refl _)).toLinearMap = innerₗ _ := by
       refine LinearMap.ext_basis bv bv fun i j => ?_
-      simp only [LinearMap.compl₁₂_apply, LinearEquiv.coe_coe, bv,
+      simp only [LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap, bv,
         coe_basisOfLinearIndependentOfCardEqFinrank, hb, innerₗ_apply_apply]
       exact (gw i j).trans (gv i j).symm
     exact LinearMap.congr_fun₂ h1 x y
