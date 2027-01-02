@@ -1,15 +1,16 @@
 slug: cut-norm-sampling
 title: The first sampling lemma for the vertex cut norm of k-uniform kernels
 summary: >-
-  A bounded measurable kernel K on the coordinates of a k-uniform hypergraphon, one in [0, 1] for
-  each nonempty proper subset of {1, ..., k}, is sampled on a finite vertex set V: the faces get
+  A measurable kernel K bounded by 1 in absolute value is sampled on a finite nonempty vertex
+  set V. Its coordinates are indexed by nonempty proper subsets of {1, ..., k}. The faces get
   independent uniform variables, and the sample is the k-dimensional array of the values of K,
   with 0 at the k-tuples with a repeated vertex. For every k > 1 the mean of the cut norm of the
   sample differs from the vertex cut norm of K by at most 3 k^3 / |V|^(1/4), and the norm of the
-  sample is concentrated around that value. For k = 2 this is a variant of Theorem 4.6 (i) of
-  Borgs, Chayes, Lovász, Sós and Vesztergombi, for kernels that need not be symmetric and with
-  other constants. The proof finds near-optimal boxes from a few random positions, after Alon,
-  Fernandez de la Vega, Kannan and Karpinski.
+  sample concentrates about its mean. For k = 2 this is a variant of Theorem 4.6 (i) and Equation
+  (4.15) of Borgs, Chayes, Lovász, Sós and Vesztergombi, allowing nonsymmetric kernels and using
+  different constants. For k ≥ 3, the tests depend on single vertices, giving a weaker norm than
+  the higher-face norms used to control general hypergraph densities. The proof finds near-optimal
+  boxes from a few random positions, after Alon, Fernandez de la Vega, Kannan and Karpinski.
 branch: combinatorics
 entry_module: LeanPool.CutNormSampling
 authors:
@@ -49,7 +50,7 @@ main_results:
   informal: >-
     The mean. For k > 1, V finite and nonempty, and K measurable with |K| at most 1, the mean of
     the cut norm of the sample of K on V and the vertex cut norm of K differ by at most 3 k^3 /
-    |V|^(1/4). For k = 2 this is the statement in mean behind Theorem 4.6 (i) of Borgs et al.,
+    |V|^(1/4). For k = 2 compare the expectation bounds in Equation (4.15) of Borgs et al.,
     with another constant and without a symmetry assumption.
 - declaration: HypergraphLimits.measureReal_abs_arrayCutNorm_sub_ge_le
   informal: >-

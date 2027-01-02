@@ -14,10 +14,11 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The vertex cut norm of a sample
 
-A bounded kernel `K` is sampled at `l` vertices: the faces of the vertices get independent uniform
-variables, and the sample is the array of the values of `K` at the `k`-tuples of distinct vertices.
-Its norm, the largest normalised sum over a box `S_1 × ⋯ × S_k` of sets of vertices, is close to the
-vertex cut norm of `K`: the difference is at most `3 k³ / l^(1/4)` in mean, and it is concentrated.
+A measurable kernel `K` with `|K| ≤ 1` is sampled at `l ≥ 1` vertices. The faces get independent
+uniform variables. The sample takes the values of `K` at `k`-tuples of distinct vertices and is
+zero at repeated vertices. Its norm is the largest absolute normalized sum over a box
+`S_1 × ⋯ × S_k` of vertex sets. For `k > 1`, the mean of this sample norm differs from the vertex
+cut norm of `K` by at most `3 k³ / l^(1/4)`. The sample norm also concentrates about its mean.
 
 For `k = 2` this is the first sampling lemma for graphons. Two points differ from that proof.
 
