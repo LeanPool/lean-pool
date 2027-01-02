@@ -144,6 +144,7 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
 public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSet
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetConditionalLaw
 public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetMarkov
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
@@ -279,6 +280,7 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale`,
   `ProbabilityTheory.IsHarris.lintegral_exp_centered_le`,
   `ProbabilityTheory.IsHarris.variance_le_variance_add`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet`,
   `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet`,
   `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke`,
   `TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi`

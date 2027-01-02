@@ -79,7 +79,7 @@ public import LeanPool.StochasticAnalysisToolkit.ConditionalGap
 public import LeanPool.StochasticAnalysisToolkit.AdaptedInverse
 public import LeanPool.StochasticAnalysisToolkit.InfiniteProductDensity
 public import LeanPool.StochasticAnalysisToolkit.MonotoneCorrelation
-public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetMarkov
+public import LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetConditionalLaw
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1376,11 +1376,27 @@ public theorem problem_variance_le_variance_add :
       Var[A; μ] ≤ Var[fun x => A x + B x; μ] :=
   sorry
 
+public theorem problem_condExp_stoppingSet :
+    ∀ {X : Type*} [MeasurableSpace X] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+      {N : Ω → Measure X} {Λ : Measure X} [MeasurableSpace.CountablyGenerated X] [SigmaFinite Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {B : ℕ → Set X}
+      (_hB : ∀ n, MeasurableSet (B n)) (_hBm : Monotone B) (_hBU : ⋃ n, B n = Set.univ)
+      (_hN : ∀ ω, N ω ∈ TauCeti.Probability.PoissonStoppingSet.configurations B)
+      {Z : Measure X → Set X} (_hZ : TauCeti.Probability.IsStoppingSetOn
+        (TauCeti.Probability.PoissonStoppingSet.configurations B) Z)
+      {A : Set (Measure X)} (_hA : MeasurableSet A),
+      P[((fun ω => (N ω).restrict (Z (N ω))ᶜ) ⁻¹' A).indicator (fun _ => (1 : ℝ)) |
+        MeasurableSpace.comap (fun ω => (N ω).restrict (Z (N ω))) inferInstance] =ᵐ[P]
+      fun ω => (Λ.restrict (Z (N ω))ᶜ).poissonLaw.real A :=
+  sorry
+
 public theorem problem_lintegral_restrict_stoppingSet :
     ∀ {X : Type*} [MeasurableSpace X] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       {N : Ω → Measure X} {Λ : Measure X} [SigmaFinite Λ]
-      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {Z : Measure X → Set X}
-      (_hZ : TauCeti.Probability.IsGraphStoppingSet Z) {F : Measure X → ℝ≥0∞} (_hF : Measurable F)
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) {C : Set (Measure X)}
+      (_hC : MeasurableSet C) (_hNC : ∀ᵐ ω ∂P, N ω ∈ C)
+      (_hCadd : ∀ μ ∈ C, ∀ x, μ + Measure.dirac x ∈ C) {Z : Measure X → Set X}
+      (_hZ : TauCeti.Probability.IsStoppingSetOn C Z) {F : Measure X → ℝ≥0∞} (_hF : Measurable F)
       {f : X → ℝ≥0∞} (_hf : Measurable f),
       ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
         (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, f x ∂N ω) : ℝ≥0∞) ∂P =

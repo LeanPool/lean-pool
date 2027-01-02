@@ -206,8 +206,9 @@ project:
     Hermite polynomials with its explicit integer coefficients.
     For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
     diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
-    distinct points. For a σ-finite intensity and a stopping set with measurable graph, defined
-    on all measures of the space, the strong Markov property is proved in Laplace form. The
+    distinct points. For a Poisson process of locally finite intensity on a countably generated
+    space, and any stopping set with measurable graph, given the configuration inside the
+    stopping set, the configuration outside is Poisson with the restricted intensity. The
     stopping set may contain infinitely many points.
   authors:
   - Michel Hua
@@ -771,20 +772,22 @@ sources:
     by induction from the three-term recurrence.
 - title: Efron type identities for stopping sets and Poisson hulls
   id: https://arxiv.org/abs/2608.06038v2
-  relationship: adapts
+  relationship: formalizes
   authors:
   - Günter Last
   - Ilya Molchanov
   note: Corollary 2.3 gives the Markov property of a Poisson process at every stopping set of a
-    Borel space, for locally finite intensity. Lean proves the Laplace form for σ-finite intensity
-    on any measurable space, with another proof. It asks the stopping set conditions for all
-    measures, not only for integer-valued locally finite ones, which is a stronger hypothesis.
+    Borel space, for locally finite intensity. Lean proves it in the form (2.4), which conditions
+    on the configuration inside the stopping set, for countably generated spaces and with a proof
+    by the univariate Mecke equation. Theorem 2.2, for finitely insertion tolerant sets, is not
+    formalized.
 - title: On Stopping Sets and Continuous-Time Decision Trees
   id: https://arxiv.org/abs/2610.22011v2
   relationship: background
   authors:
   - Ali Khezeli
-  note: Theorem 1.4 gives the same Markov property with another proof, which Lean does not follow.
+  note: Theorem 1.4 gives the same Markov property, also for marked processes, with another proof,
+    which Lean does not follow. Lean treats the unmarked case.
 - title: Phase transitions and noise sensitivity on the Poisson space via stopping sets and decision
     trees
   id: https://arxiv.org/abs/2101.07180v3
@@ -937,6 +940,7 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
   - declaration: Polynomial.hermite_mul_hermite
   - declaration: Polynomial.exists_hermite_mul_hermite_eq_sum
+  - declaration: TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
   - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
   - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
   - declaration: TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi

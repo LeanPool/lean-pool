@@ -15,14 +15,16 @@ public import TauCeti.Probability.PointProcess.Poisson.Law
 # The strong Markov property of a Poisson random measure at a stopping set
 
 Let `N` be a Poisson random measure with σ-finite intensity `Λ` on a measurable space, and `Z` a
-stopping set (`IsGraphStoppingSet`). Then
+stopping set on a measurable class `C` of measures (`IsStoppingSetOn`), where `C` contains almost
+every realisation of `N` and is stable under the insertion of a point. Then
 
   `E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} f dN)] = E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)]`
 
 for all measurable `F, f ≥ 0` (`IsPoissonRandomMeasure.lintegral_restrict_stoppingSet`). The right
 side contains the Laplace functional at `f` of a Poisson random measure of intensity `Λ|_{Z(N)ᶜ}`:
 this is the Laplace form of the statement that, given the configuration inside `Z(N)`, the
-configuration outside is Poisson with intensity `Λ|_{Z(N)ᶜ}`.
+configuration outside is Poisson with intensity `Λ|_{Z(N)ᶜ}`. The statement for conditional laws is
+deduced in `LeanPool.StochasticAnalysisToolkit.PoissonStoppingSetConditionalLaw`.
 
 ## Sources
 
@@ -37,20 +39,15 @@ The result is known; no novelty is claimed.
   `Z(N)` has finitely many points) and Theorem A.6 (increasing limits of stopping sets with almost
   surely finitely many points).
 
-## Differences from the sources
-
-* The conclusion is the Laplace identity above, not a statement on conditional distributions.
-* The papers take a Borel space and a locally finite intensity. Here the space is any measurable
-  space and `Λ` is σ-finite; `Λ` may have atoms.
-* The papers ask the measurability of the graph and (A.1) for integer-valued locally finite
-  configurations only. `IsGraphStoppingSet` asks them for all measures on `X`. So the hypothesis on
-  `Z` is stronger here, and the theorem does not contain Corollary 2.3 as stated.
+The papers take a Borel space, a locally finite intensity, and for `C` the integer-valued locally
+finite measures. Here the space is any measurable space, `Λ` is σ-finite and may have atoms, and
+`C` may be another class, for example that of all measures.
 
 ## Proof
 
 Last–Molchanov and Khezeli use the multivariate Mecke equation. Here the points outside `Z` are
 counted, in a set `B` with `Λ(B) < ∞`, with the univariate equation only. By (A.1), inserting a
-point off `Z(μ)` does not change `Z(μ)` (`IsGraphStoppingSet.add_dirac_eq`), hence changes neither
+point off `Z(μ)` does not change `Z(μ)` (`IsStoppingSetOn.add_dirac_eq`), hence changes neither
 `W = B ∩ Z(μ)ᶜ` nor `μ|_{Z(μ)}`, and `MeckeInsertion.lintegral_mul_exp_eq` applies. That `N(W)` is
 almost surely an integer, for the random set `W`, is read on a realisation of the law of `N` whose
 values are all integer-valued (`IsPoissonRandomMeasure.ae_mem_of_isIntegerValued`).
@@ -66,36 +63,6 @@ open scoped ENNReal NNReal
 namespace TauCeti.Probability
 
 variable {X : Type*} [MeasurableSpace X]
-
-/-! ### Insertion of a point off a stopping set -/
-
-namespace IsGraphStoppingSet
-
-variable {Z : Measure X → Set X}
-
-theorem restrict_add_dirac_of_notMem {S : Set X} (hS : MeasurableSet S) {x : X} (hx : x ∉ S)
-    (μ : Measure X) : (μ + Measure.dirac x).restrict S = μ.restrict S := by
-  have h0 : (Measure.dirac x).restrict S = 0 :=
-    Measure.restrict_eq_zero.2 (by rw [Measure.dirac_apply' _ hS, indicator_of_notMem hx])
-  rw [Measure.restrict_add, h0, add_zero]
-
-/-- A point inserted off `Z μ` does not change `Z μ`. -/
-theorem add_dirac_eq (hZ : IsGraphStoppingSet Z) {μ : Measure X} {x : X} (hx : x ∉ Z μ) :
-    Z (μ + Measure.dirac x) = Z μ := by
-  have hS := hZ.measurableSet μ
-  have h := hZ.eq_restrict_add_restrict_compl μ (μ + Measure.dirac x)
-  rwa [← restrict_add_dirac_of_notMem hS hx μ, Measure.restrict_add_restrict_compl hS] at h
-
-/-- A point is off `Z` after its insertion if and only if it was before. -/
-theorem mem_add_dirac_iff (hZ : IsGraphStoppingSet Z) {μ : Measure X} {x : X} :
-    x ∈ Z (μ + Measure.dirac x) ↔ x ∈ Z μ := by
-  refine not_iff_not.1 ⟨fun hx => ?_, fun hx => by rwa [hZ.add_dirac_eq hx]⟩
-  have hS := hZ.measurableSet (μ + Measure.dirac x)
-  have h := hZ.eq_restrict_add_restrict_compl (μ + Measure.dirac x) μ
-  rw [restrict_add_dirac_of_notMem hS hx μ, Measure.restrict_add_restrict_compl hS] at h
-  rwa [h]
-
-end IsGraphStoppingSet
 
 /-! ### A realisation with integer-valued configurations -/
 
@@ -201,47 +168,43 @@ end PoissonStoppingSetMarkov
 /-! ### The strong Markov property -/
 
 open PoissonMecke PoissonStoppingSet PoissonStoppingSetMarkov in
-/-- **The strong Markov property at a stopping set, in Laplace form.** Let `N` be a Poisson random
-measure with σ-finite intensity `Λ` on a measurable space, and `Z` a stopping set
-(`IsGraphStoppingSet`: measurable graph, and (A.1) for all measures). Then, for all measurable
-`F, f ≥ 0`,
-
-`E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} f dN)] = E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)]`.
-
-`N(Z(N))` may be infinite and `Λ` may have atoms. Compare Last–Molchanov, arXiv:2608.06038v2,
-Corollary 2.3, and Khezeli, arXiv:2610.22011v2, Theorem 1.4, which state the conditional law on a
-Borel space with locally finite intensity, for `Z` defined on integer-valued locally finite
-measures only. -/
-theorem IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+/-- The Laplace identity at a random region `Z` with measurable graph that the insertion of a point
+off itself does not change, on a class `C` of measures that contains almost every `N ω` and is
+stable under the insertion of a point. -/
+private theorem lintegral_restrict_of_insertion
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X}
-    [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) {Z : Measure X → Set X}
-    (hZ : IsGraphStoppingSet Z) {F : Measure X → ℝ≥0∞} (hF : Measurable F)
-    {f : X → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
-      (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, f x ∂N ω) : ℝ≥0∞) ∂P =
-    ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
-      (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, 1 - (ENNReal.expNeg (f x) : ℝ≥0∞) ∂Λ) : ℝ≥0∞) ∂P := by
+    [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) {C : Set (Measure X)}
+    (hNC : ∀ᵐ ω ∂P, N ω ∈ C) (hCadd : ∀ μ ∈ C, ∀ x, μ + Measure.dirac x ∈ C)
+    {Z : Measure X → Set X} (hZ : MeasurableSet {q : Measure X × X | q.2 ∈ Z q.1})
+    (hmem : ∀ μ ∈ C, ∀ x, x ∈ Z (μ + Measure.dirac x) ↔ x ∈ Z μ)
+    (heq : ∀ μ ∈ C, ∀ x ∉ Z μ, Z (μ + Measure.dirac x) = Z μ)
+    {F : Measure X → ℝ≥0∞} (hF : Measurable F) {f : X → ℝ≥0∞} (hf : Measurable f) :
+    ∫⁻ ω, F ((N ω).restrict (Z (N ω))) * outerW Z f (N ω) ∂P =
+      ∫⁻ ω, F ((N ω).restrict (Z (N ω))) * poissonW Λ Z f (N ω) ∂P := by
+  have hZm : ∀ μ, MeasurableSet (Z μ) := fun μ => measurable_prodMk_left hZ
   have := h.isProbabilityMeasure
   refine lintegral_restrict_eq_of_forall_spanningSets h hZ (fun m g hg G hG => ?_) hF hf
   set B := spanningSets Λ m
   have hB : MeasurableSet B := measurableSet_spanningSets Λ m
-  set good : Set (Measure X) := {μ | ∀ n, μ (disjointed (spanningSets Λ) n) < ∞}
-  have hgood : ∀ᵐ ω ∂P, N ω ∈ good := ae_lt_top_disjointed h
-  have hadd : ∀ μ ∈ good, ∀ x, μ + Measure.dirac x ∈ good := fun μ hμ x n => by
-    rw [add_apply]
-    exact ENNReal.add_lt_top.2 ⟨hμ n, measure_lt_top _ _⟩
-  have hsf : ∀ μ ∈ good, sfPart Λ μ = μ := fun μ hμ => sfPart_eq_self Λ hμ
+  set good : Set (Measure X) := {μ | μ ∈ C ∧ ∀ n, μ (disjointed (spanningSets Λ) n) < ∞}
+  have hgood : ∀ᵐ ω ∂P, N ω ∈ good := by
+    filter_upwards [hNC, ae_lt_top_disjointed h] with ω h1 h2 using ⟨h1, h2⟩
+  have hadd : ∀ μ ∈ good, ∀ x, μ + Measure.dirac x ∈ good := fun μ hμ x =>
+    ⟨hCadd μ hμ.1 x, fun n => by
+      rw [add_apply]
+      exact ENNReal.add_lt_top.2 ⟨hμ.2 n, measure_lt_top _ _⟩⟩
+  have hsf : ∀ μ ∈ good, sfPart Λ μ = μ := fun μ hμ => sfPart_eq_self Λ hμ.2
   set W : Measure X → Set X := fun μ => B ∩ (Z μ)ᶜ
-  have hWm : ∀ μ, MeasurableSet (W μ) := fun μ => hB.inter (hZ.measurableSet μ).compl
+  have hWm : ∀ μ, MeasurableSet (W μ) := fun μ => hB.inter (hZm μ).compl
   have hWg : MeasurableSet {q : Measure X × X | q.2 ∈ W q.1} :=
-    (measurable_snd hB).inter hZ.measurableSet_graph_swap.compl
+    (measurable_snd hB).inter hZ.compl
   set c : Measure X → ℝ≥0∞ := fun μ => sfPart Λ μ (W μ)
   have hc : Measurable c := measurable_sfPart_apply Λ measurable_id hWg
   have hW : MeckeInsertion.IsInsertionRegion good W c :=
     { measurableSet_graph := measurable_swap hWg
       add_mem := hadd
-      mem_iff := fun μ _ x => and_congr_right fun _ => not_congr hZ.mem_add_dirac_iff
-      eq_of_mem := fun μ _ x hx => by simp only [W, hZ.add_dirac_eq hx.2]
+      mem_iff := fun μ hμ x => and_congr_right fun _ => not_congr (hmem μ hμ.1 x)
+      eq_of_mem := fun μ hμ x hx => by simp only [W, heq μ hμ.1 x hx.2]
       measurable_count := hc
       count_eq := fun μ hμ => by simp only [c, hsf μ hμ] }
   have hexp : Measurable fun a : ℝ≥0∞ => (ENNReal.expNeg a : ℝ≥0∞) :=
@@ -277,10 +240,10 @@ theorem IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
     (measurable_lintegral_sfPart Λ measurable_id (G := fun μ y => (W μ).indicator g y)
       ((hg.comp measurable_snd).indicator hWg))
     (fun μ hμ => by simp only [hsf μ hμ, lintegral_indicator (hWm μ)])
-    (hG.comp (measurable_sfPart_restrict hZ))
+    (hG.comp (measurable_sfPart_restrict Λ measurable_id hZ))
     (fun μ hμ x hx => by
-      simp only [hsf μ hμ, hsf _ (hadd μ hμ x), hZ.add_dirac_eq hx.2,
-        IsGraphStoppingSet.restrict_add_dirac_of_notMem (hZ.measurableSet μ) hx.2])
+      simp only [hsf μ hμ, hsf _ (hadd μ hμ x), heq μ hμ.1 x hx.2,
+        restrict_add_dirac_of_notMem (hZm μ) hx.2])
   calc _ = ∫⁻ ω, G ((sfPart Λ (N ω)).restrict (Z (N ω))) *
         (ENNReal.expNeg (∫⁻ y, (W (N ω)).indicator g y ∂sfPart Λ (N ω)) : ℝ≥0∞) ∂P := by
         refine lintegral_congr_ae (hgood.mono fun ω hω => ?_)
@@ -291,5 +254,39 @@ theorem IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
         refine lintegral_congr_ae (hgood.mono fun ω hω => ?_)
         simp only [poissonW, hsf _ hω, W, one_sub_expNeg_indicator,
           setLIntegral_compl_indicator _ _ hB]
+
+open PoissonStoppingSet in
+/-- **The strong Markov property at a stopping set, in Laplace form.** Let `N` be a Poisson random
+measure with σ-finite intensity `Λ` on a measurable space. Let `C` be a measurable class of measures
+that contains almost every `N ω` and is stable under the insertion of a point, and `Z` a stopping
+set on `C`. Then, for all measurable `F, f ≥ 0`,
+
+`E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} f dN)] = E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)]`.
+
+`N(Z(N))` may be infinite and `Λ` may have atoms. -/
+theorem IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X}
+    [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) {C : Set (Measure X)}
+    (hC : MeasurableSet C) (hNC : ∀ᵐ ω ∂P, N ω ∈ C)
+    (hCadd : ∀ μ ∈ C, ∀ x, μ + Measure.dirac x ∈ C) {Z : Measure X → Set X}
+    (hZ : IsStoppingSetOn C Z) {F : Measure X → ℝ≥0∞} (hF : Measurable F)
+    {f : X → ℝ≥0∞} (hf : Measurable f) :
+    ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+      (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, f x ∂N ω) : ℝ≥0∞) ∂P =
+    ∫⁻ ω, F ((N ω).restrict (Z (N ω))) *
+      (ENNReal.expNeg (∫⁻ x in (Z (N ω))ᶜ, 1 - (ENNReal.expNeg (f x) : ℝ≥0∞) ∂Λ) : ℝ≥0∞) ∂P := by
+  have key := lintegral_restrict_of_insertion h hNC hCadd (measurableSet_graph_extend hC hZ)
+    (fun μ hμ x => by
+      rw [extend_of_mem Z hμ, extend_of_mem Z (hCadd μ hμ x)]
+      exact hZ.mem_add_dirac_iff hμ (hCadd μ hμ x))
+    (fun μ hμ x hx => by
+      rw [extend_of_mem Z hμ] at hx ⊢
+      rw [extend_of_mem Z (hCadd μ hμ x)]
+      exact hZ.add_dirac_eq hμ (hCadd μ hμ x) hx) hF hf
+  calc _ = _ := lintegral_congr_ae (hNC.mono fun ω hω => by
+        simp only [outerW, extend_of_mem Z hω])
+    _ = _ := key
+    _ = _ := lintegral_congr_ae (hNC.mono fun ω hω => by
+        simp only [poissonW, extend_of_mem Z hω])
 
 end TauCeti.Probability

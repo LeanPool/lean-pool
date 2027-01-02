@@ -191,8 +191,9 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   Hermite polynomials with its explicit integer coefficients.
   For a Poisson random measure with diffuse σ-finite intensity on a space with a measurable
   diagonal, the multivariate Mecke equation is proved for iterated integrals over pairwise
-  distinct points. For a σ-finite intensity and a stopping set with measurable graph, defined on
-  all measures of the space, the strong Markov property is proved in Laplace form. The stopping
+  distinct points. For a Poisson process of locally finite intensity on a countably generated
+  space, and any stopping set with measurable graph, given the configuration inside the
+  stopping set, the configuration outside is Poisson with the restricted intensity. The stopping
   set may contain infinitely many points.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
@@ -327,6 +328,7 @@ main_declarations:
 - ProbabilityTheory.exists_measure_eq_setLIntegral_of_martingale
 - ProbabilityTheory.IsHarris.lintegral_exp_centered_le
 - ProbabilityTheory.IsHarris.variance_le_variance_add
+- TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
 - TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
 - TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
 - TauCeti.Probability.PoissonMecke.factorialLIntegral_eq_setLIntegral_pi
@@ -1466,19 +1468,32 @@ main_results:
   source_ref: 'The coarse form of the product formula in I. Nourdin and G. Peccati, Normal
     Approximations with Malliavin Calculus, Cambridge University Press 2012,
     doi:10.1017/CBO9781139084659.'
+- declaration: TauCeti.Probability.IsPoissonRandomMeasure.condExp_stoppingSet
+  informal: 'Let X be a countably generated measurable space, B_n measurable sets increasing to X, and
+    N a Poisson random measure with σ-finite intensity Λ whose values are integer-valued measures
+    finite on every B_n. Let Z map these measures to subsets of X, with a measurable graph and with
+    Z(μ|_{Z(μ)} + ψ|_{Z(μ)ᶜ}) = Z(μ) for all such μ and ψ. Then, for every measurable set A of
+    measures, almost surely P(N|_{Z(N)ᶜ} ∈ A | N|_{Z(N)}) is the probability of A under the law of a
+    Poisson random measure with intensity Λ|_{Z(N)ᶜ}.'
+  source_ref: 'G. Last and I. Molchanov, Efron type identities for stopping sets and Poisson hulls,
+    arXiv:2608.06038v2, Corollary 2.3, in the form (2.4) that their Markov property takes for
+    stopping sets; A. Khezeli, On Stopping Sets and Continuous-Time Decision Trees,
+    arXiv:2610.22011v2, Theorem 1.4, in the unmarked case. The papers take a Borel space and an
+    intensity finite on every B_n; such a space is countably generated and such an intensity is
+    σ-finite. The stopping sets are those of G. Last, G. Peccati and D. Yogeshwaran,
+    arXiv:2101.07180v3, (A.1). The Lean proof uses the univariate Mecke equation.'
 - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_restrict_stoppingSet
-  informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space X, and
-    let Z map measures on X to subsets of X, with a measurable graph and with
-    Z(μ|_{Z(μ)} + ψ|_{Z(μ)ᶜ}) = Z(μ) for all measures μ and ψ on X. Then, for all measurable F and f
+  informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space X. Let C
+    be a measurable set of measures that contains almost every N and is stable under the addition of
+    a Dirac mass. Let Z map the measures of C to subsets of X, with a measurable graph and with
+    Z(μ|_{Z(μ)} + ψ|_{Z(μ)ᶜ}) = Z(μ) for all μ and ψ in C. Then, for all measurable F and f
     with values in [0, ∞], E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} f dN)] =
     E[F(N|_{Z(N)}) exp(-∫_{Z(N)ᶜ} (1 - e^{-f}) dΛ)].'
-  source_ref: 'G. Last and I. Molchanov, Efron type identities for stopping sets and Poisson hulls,
-    arXiv:2608.06038v2, Corollary 2.3; A. Khezeli, On Stopping Sets and Continuous-Time Decision
-    Trees, arXiv:2610.22011v2, Theorem 1.4. These give the conditional law on a Borel space with
-    locally finite intensity, for Z defined on integer-valued locally finite measures. Lean proves
-    the Laplace form on any measurable space with σ-finite intensity, but asks the two conditions on
-    Z for all measures, which is a stronger hypothesis on Z. The stopping sets are those of G. Last,
-    G. Peccati and D. Yogeshwaran, arXiv:2101.07180v3, (A.1).'
+  source_ref: 'Laplace form of G. Last and I. Molchanov, Efron type identities for stopping sets and
+    Poisson hulls, arXiv:2608.06038v2, Corollary 2.3, and of A. Khezeli, On Stopping Sets and
+    Continuous-Time Decision Trees, arXiv:2610.22011v2, Theorem 1.4, where C is the set of
+    integer-valued locally finite measures on a Borel space. Lean allows any measurable space and any
+    C as above.'
 - declaration: TauCeti.Probability.IsPoissonRandomMeasure.lintegral_factorialLIntegral_mecke
   informal: 'Let N be a Poisson random measure with σ-finite intensity Λ on a measurable space with a
     measurable diagonal, and let every point have Λ-mass zero. For every k and every measurable f
