@@ -11,7 +11,7 @@ public import LeanPool.HyperbolicTrigonometry.Congruence
 /-!
 # Hyperbolic trigonometry and the congruence of hyperbolic triangles
 
-Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleCosineRule.lean
+Source: url:https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd
 Authors: Wan Yang, Michel Hua
 Status: verified
 Main declarations: `LeanPool.HyperbolicTrigonometry.cosh_dist_eq`,

@@ -13,7 +13,7 @@ authors:
 - Michel Hua
 source:
   title: Low-dimensional topology and geometry in Lean, hyperbolic trigonometry
-  url: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Hyperbolic/Trigonometry/TriangleCosineRule.lean
+  url: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd
   github_repo: shuxuezhuyi/lean-low-dimensional-topology
 license: Apache-2.0
 status: verified
