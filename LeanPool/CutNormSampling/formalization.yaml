@@ -36,7 +36,7 @@ sources:
 - title: 'Y. Zhao, Hypergraph limits: a regularity approach, Random Structures Algorithms 47 (2015), 205-226'
   id: https://doi.org/10.1002/rsa.20537
   relationship: background
-  note: Definition 1.2 gives the proper-face coordinates. Section 3.1, Equation (4), describes
+  note: Definition 1.2 gives the proper-face coordinates. Section 3, Equation (4), describes
     the vertex cut norm for three vertices and explains the need for higher-face norms for
     general hypergraph counting.
 - title: Datong Zhou, Coupling and Tensorization of Kinetic Theory and Graph Theory
