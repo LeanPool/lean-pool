@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+-- Modified by Lean Pool for the Lean 4.37.0 and Mathlib port.
+
+module
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.Selector.Defs
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.Cat.Hom
+
+/-!
+Selectors on an object of a sheet. Conventions analogous to Label.
+-/
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.BSD.RADCOM.Selector
+
+open Sheet
+
+variable {C : Sheet} {X Y : C.Ob} {α : Type*} (P : Selector X.End α)
+
+/-- Cut associated to an event. -/
+def cut (s : Set α) : C.Cut := (P s).arr.im
+
+theorem im_event (s) : (P s).arr.im = P.cut s := rfl
+
+theorem cut_le_full (s) : P.cut s ≤ X.full := by
+  simpa only [cut, Ob.Hom.tgt_arr] using (P s).arr.im_le_full
+
+/-- Cut stable by all selectors. -/
+structure Stable (U : C.Cut) : Prop where
+  le_full : U ≤ X.full
+  map_le (s) : (P s).arr.map U ≤ U
+
+/-- Arrow intertwines selectors. -/
+structure Intertwines (Q : Selector Y.End α) (f : C.Arr) : Prop where
+  on : f :ₒ X ⟶ Y
+  comm (s) : f ⊚ (P s).arr = (Q s).arr ⊚ f
+
+end OAI.NumberTheory.BSD.RADCOM.Selector

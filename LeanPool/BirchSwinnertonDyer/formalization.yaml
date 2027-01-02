@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Birch and Swinnerton-Dyer rank conjecture over the rational numbers
+  description: Proves that for every elliptic curve over the rational numbers the
+    L-series continues meromorphically to the complex plane and its order at s = 1
+    equals the rank of the group of rational points. Modularity and the upper bound
+    for the rank come from two companion projects. This project proves the lower bound
+    for the rank.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11G40
+  - 11G05
+  - 11F67
+sources:
+- title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+  note: The pinned OpenAI Lean development proves the rank part of the Birch and Swinnerton-Dyer
+    conjecture over the rational numbers. The statement is adapted from Formal Conjectures.
+    The refined formula for the leading coefficient is not part of this project.
+  authors:
+  - OpenAI
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WeierstrassCurve.Affine.Rat.weakBSD
+  - declaration: OAI.NumberTheory.BSD.RADCOM.main
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
