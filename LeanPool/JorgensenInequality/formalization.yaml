@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Jørgensen's inequality for discrete subgroups of SL(2, C)
+  description: Let A and B be two elements of a discrete subgroup of SL(2, C) such that no set of
+    one or two points of the Riemann sphere is stable under both. Then
+    |tr(A)^2 - 4| + |tr[A, B] - 2| is at least 1 (Jørgensen, 1976). The proof follows the iteration
+    B_{n+1} = B_n A B_n^{-1}, whose coefficients satisfy explicit recurrences when A is upper
+    triangular. The project also gives Shimizu's lemma on the discrete groups which contain the
+    translation z -> z + 1, and the equality in Jørgensen's inequality for the generators of the
+    modular group.
+  authors:
+  - shuxuezhuyi
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30F40
+  - 20H10
+  - 22E40
+sources:
+- title: T. Jørgensen, On discrete groups of Möbius transformations, Amer. J. Math. 98 (1976), 739-749
+  id: https://doi.org/10.2307/2373814
+  relationship: formalizes
+  note: The inequality.
+- title: H. Shimizu, On discontinuous groups operating on the product of the upper half planes, Ann. of
+    Math. 77 (1963), 33-71
+  id: https://doi.org/10.2307/1970201
+  relationship: formalizes
+  note: The lemma on the discrete groups which contain a translation.
+- title: A. F. Beardon, The Geometry of Discrete Groups, Springer, 1983
+  id: https://doi.org/10.1007/978-1-4612-1146-4
+  relationship: background
+  note: Section 5.4 gives the inequality with the iteration used here.
+related_formalizations:
+- name: Low-dimensional topology and geometry in Lean (shuxuezhuyi)
+  id: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/DiscreteGroups/Jorgensen/JorgensenInequality.lean
+  relationship: adapts
+  note: Source of the iteration, of the recurrences and of their limits, with the agreement of the
+    author. The statement is there for Möbius transformations; here it is stated and proved for
+    matrices.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.JorgensenInequality.one_le_defect
+  - declaration: LeanPool.JorgensenInequality.shimizu
+  - declaration: LeanPool.JorgensenInequality.defect_modular
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
