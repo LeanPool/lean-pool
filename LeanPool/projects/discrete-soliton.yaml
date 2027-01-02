@@ -1,0 +1,145 @@
+slug: discrete-soliton
+
+title: "Rational stationary DNLS branches, finite tail bounds, and prescribed-profile energies"
+
+summary: >-
+  The specified stationary discrete nonlinear Schrödinger model uses signed
+  rational amplitudes. The dimer identities apply to nonzero amplitudes.
+  For nonzero gamma the symmetric branch has a squared-amplitude formula.
+  Realizing that parameter by a rational amplitude requires a rational
+  square witness.
+  The asymmetric branch requires separate nonzero rational sum and difference
+  witnesses. Positive coupling and nonlinearity give the necessary frequency
+  inequality mu > 2*C.
+  The linear equation has a geometric ratio condition and band exclusion.
+  Assuming per-site squared contraction gives finite-window tail bounds.
+  A separate pointwise estimate bounds the recurrence step.
+  The norm-energy identities retain the finite-window boundary terms.
+  Prescribed site and bond profiles have a calculable energy difference
+  at equal total squared weight, stated directly for positive rational weights.
+  A nonzero site profile fails the stationary dimer equation at nonzero
+  coupling. For nonzero gamma the defined branch norm expression has slope 2/gamma.
+  Bolle's background paper and Partin's C19 lattice provide context for the
+  independently specified equations.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DiscreteSoliton
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: DiscreteSoliton original Lean development
+  authors:
+    - Joseph Bolle
+  url: https://github.com/malahydeal/lean-pool/tree/b2f96cde2973af6633306dde2b18293c4151b3e2/LeanPool/DiscreteSoliton
+  github_repo: malahydeal/lean-pool
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  The original Lean source credits Joe Bolle and Kai, and the submission
+  attributes model selection and research direction to Joe Bolle and Lean
+  assistance to Kai.
+
+main_declarations:
+  - LeanPool.DiscreteSoliton.amplitude_width_sym
+  - LeanPool.DiscreteSoliton.antisym_branch
+  - LeanPool.DiscreteSoliton.focusing_existence_regime
+  - LeanPool.DiscreteSoliton.rational_symmetric_dimer_iff
+  - LeanPool.DiscreteSoliton.asymmetric_dimer_characterization
+  - LeanPool.DiscreteSoliton.rational_asymmetric_dimer_iff
+  - LeanPool.DiscreteSoliton.geometric_tail_linear
+  - LeanPool.DiscreteSoliton.tail_band_exclusion
+  - LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction
+  - LeanPool.DiscreteSoliton.tail_decay_induction
+  - LeanPool.DiscreteSoliton.recurrence_tail_step_bound
+  - LeanPool.DiscreteSoliton.norm_energy_identity_dimer
+  - LeanPool.DiscreteSoliton.finite_chain_identity
+  - LeanPool.DiscreteSoliton.prescribed_profile_energy_difference
+  - LeanPool.DiscreteSoliton.nonzero_site_profile_not_stationary
+  - LeanPool.DiscreteSoliton.stability_slope_criterion
+
+main_results:
+  - declaration: LeanPool.DiscreteSoliton.amplitude_width_sym
+    informal: >-
+      For gamma ≠ 0, a nonzero symmetric stationary amplitude satisfies gamma*A^2 = mu + C
+      and has squared amplitude (mu + C)/gamma. The theorem also gives its dependence on
+      coupling.
+  - declaration: LeanPool.DiscreteSoliton.antisym_branch
+    informal: >-
+      A nonzero antisymmetric stationary amplitude satisfies gamma*A^2 = mu - C.
+      At fixed nonzero amplitude, the two branch frequencies differ by 2*C.
+  - declaration: LeanPool.DiscreteSoliton.focusing_existence_regime
+    informal: >-
+      For gamma ≠ 0, a positive squared-amplitude parameter exists exactly when gamma and
+      mu + C have the same strict sign. Rational amplitude realizability is a separate
+      condition.
+  - declaration: LeanPool.DiscreteSoliton.rational_symmetric_dimer_iff
+    informal: >-
+      For gamma ≠ 0, a nonzero rational symmetric stationary profile exists exactly when
+      the squared-amplitude parameter is the square of a nonzero rational.
+  - declaration: LeanPool.DiscreteSoliton.asymmetric_dimer_characterization
+    informal: >-
+      An asymmetric dimer solution with nonzero sum has gamma*u*v = -C and gamma*(u^2+v^2) =
+      mu. Under positive coupling and nonlinearity it necessarily has mu > 2*C.
+  - declaration: LeanPool.DiscreteSoliton.rational_asymmetric_dimer_iff
+    informal: >-
+      The asymmetric rational branch exists exactly when there are nonzero rational sum and
+      difference witnesses satisfying the two specified square equations.
+  - declaration: LeanPool.DiscreteSoliton.geometric_tail_linear
+    informal: >-
+      For nonzero initial amplitude, the geometric profile solves the linear equation
+      exactly when its ratio obeys mu*r = -C*(1+r^2). At zero ratio this requires zero coupling.
+  - declaration: LeanPool.DiscreteSoliton.tail_band_exclusion
+    informal: >-
+      For positive coupling, a decaying solution to the linear ratio equation forces the
+      frequency below the band for positive ratio and above it for negative ratio.
+  - declaration: LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction
+    informal: >-
+      A nonzero cubic coefficient, initial amplitude and ratio with r^2 unequal to one
+      exclude the exact nonlinear geometric profile.
+  - declaration: LeanPool.DiscreteSoliton.tail_decay_induction
+    informal: >-
+      Assumed per-site squared contraction by q in [0, 1] yields finite-window bounds,
+      including (1-q)*normUpTo u N <= sq (u 0).
+  - declaration: LeanPool.DiscreteSoliton.recurrence_tail_step_bound
+    informal: >-
+      The pointwise squared recurrence estimate bounds the next site by frequency, hopping,
+      and cubic contributions. The finite-window contraction assumption is separate.
+  - declaration: LeanPool.DiscreteSoliton.norm_energy_identity_dimer
+    informal: >-
+      On stationary dimers the norm and quartic sum give mu*N = -2*C*(u*v) + gamma*Q and mu*N
+      = 2*H + (gamma/2)*Q.
+  - declaration: LeanPool.DiscreteSoliton.finite_chain_identity
+    informal: >-
+      The stationary recurrence gives a norm-energy identity for each finite window with
+      explicit boundary bonds.
+  - declaration: LeanPool.DiscreteSoliton.prescribed_profile_energy_difference
+    informal: >-
+      At any positive weight w, the prescribed site profile with weight 2*w and equal bond
+      profile with weight w per site have energy difference w*(C + gamma*w/2), with the exact
+      crossing at gamma*w = -2*C.
+  - declaration: LeanPool.DiscreteSoliton.nonzero_site_profile_not_stationary
+    informal: >-
+      The dimer equation at the empty site excludes stationarity of a one-site profile when
+      both coupling and the occupied amplitude are nonzero.
+  - declaration: LeanPool.DiscreteSoliton.stability_slope_criterion
+    informal: >-
+      For gamma ≠ 0, the defined symmetric branch norm expression has difference quotient
+      2/gamma at distinct frequencies and the corresponding monotonicity in frequency.
+
+tags:
+  - mathematical-physics
+  - lattice
+  - nonlinear-waves
+
+msc:
+  - 37K40
+  - 82B20

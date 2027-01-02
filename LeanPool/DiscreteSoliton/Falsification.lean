@@ -1,0 +1,121 @@
+/-
+Copyright (c) 2026 Joe Bolle. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joe Bolle, Kai
+-/
+
+module
+
+public import LeanPool.DiscreteSoliton.Energy
+
+/-!
+# Combined implications for the prescribed model
+
+These bundles collect the pointwise dimer conditions, exact geometric-profile
+obstructions, conditional finite tail bounds, prescribed-profile energy identities,
+and the slope of the branch norm expression.
+-/
+
+namespace LeanPool.DiscreteSoliton
+
+public section
+
+/-- Implications under the equations and prescribed profile hypotheses. -/
+theorem falsification_criteria :
+    (∀ C gamma mu A : Rat, gamma < 0 -> -C ≤ mu ->
+        dimerEq C gamma mu A A -> A = 0)
+      ∧ (∀ C gamma mu A r : Rat, gamma ≠ 0 -> A ≠ 0 ->
+          r ≠ 0 -> sq r ≠ 1 ->
+          ¬ statEq C gamma mu (geom A r))
+      ∧ (∀ C mu r : Rat, 0 < C -> 0 < r -> r < 1 ->
+          mu * r = -C * (1 + sq r) -> mu < -2 * C)
+      ∧ (∀ C gamma mu u v : Rat, 0 < C -> 0 < gamma ->
+          u ≠ v -> u + v ≠ 0 ->
+          dimerEq C gamma mu u v -> 2 * C < mu)
+      ∧ (∀ C gamma weight : Rat, 0 < weight ->
+          siteWeightEnergy gamma (2 * weight) < bondWeightEnergy C gamma weight ->
+          gamma * weight < -2 * C)
+      ∧ (∀ C gamma mu1 mu2 : Rat, gamma ≠ 0 ->
+          0 < gamma -> mu1 < mu2 ->
+          branchNorm C gamma mu1
+            < branchNorm C gamma mu2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro C gamma mu A hg hmu h
+    exact defocusing_obstruction hg hmu h
+  · intro C gamma mu A r hg hA hr hr2
+    exact nonlinear_geometric_obstruction hg hA hr hr2
+  · intro C mu r hC hr0 hr1 hrel
+    exact (tail_band_exclusion hC hrel).1 hr0 hr1
+  · intro C gamma mu u v hC hg huv hsum h
+    exact ((asymmetric_dimer_characterization
+      huv hsum h).2.2.2.2 hC hg).2.2
+  · intro C gamma weight hWeight hlt
+    have hDifference := (prescribed_profile_energy_difference
+      (C := C) (gamma := gamma) hWeight).1
+    by_cases hCut : gamma * weight < -2 * C
+    · exact hCut
+    · have hFactor : 0 ≤ C + gamma * weight / 2 := by grind
+      have hNonneg := Rat.mul_nonneg (Rat.le_of_lt hWeight) hFactor
+      grind
+  · intro C gamma mu1 mu2 hg hgpos hmu
+    exact (stability_slope_criterion hg).2.1 hgpos hmu
+
+/-- Combined identities and bounds with their dimer, geometric-profile,
+per-site contraction, and equal total squared weight for positive profile weights. -/
+theorem capstone_discrete_soliton :
+    (∀ C gamma mu A : Rat, A ≠ 0 ->
+        dimerEq C gamma mu A A ->
+        gamma * sq A = mu + C)
+      ∧ (∀ C gamma mu : Rat, gamma ≠ 0 ->
+          ((∃ s : Rat, 0 < s ∧ gamma * s = mu + C)
+            ↔ (0 < gamma ∧ -C < mu)
+              ∨ (gamma < 0 ∧ mu < -C)))
+      ∧ (∀ C gamma mu u v : Rat, u ≠ v -> u + v ≠ 0 ->
+          dimerEq C gamma mu u v ->
+          gamma * (u * v) = -C
+            ∧ gamma * (sq u + sq v) = mu)
+      ∧ (∀ C mu r : Rat, 0 < C -> 0 < r -> r < 1 ->
+          mu * r = -C * (1 + sq r) -> mu < -2 * C)
+      ∧ (∀ C gamma mu A r : Rat, gamma ≠ 0 -> A ≠ 0 ->
+          r ≠ 0 -> sq r ≠ 1 ->
+          ¬ statEq C gamma mu (geom A r))
+      ∧ (∀ (u : Nat -> Rat) (q : Rat), 0 ≤ q -> q ≤ 1 ->
+          (∀ n, sq (u (n + 1)) ≤ q * sq (u n)) ->
+          ∀ N, (1 - q) * normUpTo u N ≤ sq (u 0))
+      ∧ (∀ C gamma mu u v : Rat,
+          dimerEq C gamma mu u v ->
+          mu * normSq2 u v
+            = 2 * hamDimer C gamma u v
+              + (gamma / 2) * quartic2 u v)
+      ∧ (∀ C gamma weight : Rat, 0 < weight ->
+          siteWeightEnergy gamma (2 * weight) - bondWeightEnergy C gamma weight
+            = weight * (C + gamma * weight / 2))
+      ∧ (∀ C gamma mu1 mu2 : Rat, gamma ≠ 0 ->
+          gamma * (branchNorm C gamma mu2
+            - branchNorm C gamma mu1)
+            = 2 * (mu2 - mu1)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro C gamma mu A hA h
+    exact sym_relation hA h
+  · intro C gamma mu hg
+    exact focusing_existence_regime hg
+  · intro C gamma mu u v huv hsum h
+    have hchar := asymmetric_dimer_characterization
+      huv hsum h
+    exact ⟨hchar.1, hchar.2.1⟩
+  · intro C mu r hC hr0 hr1 hrel
+    exact (tail_band_exclusion hC hrel).1 hr0 hr1
+  · intro C gamma mu A r hg hA hr hr2
+    exact nonlinear_geometric_obstruction hg hA hr hr2
+  · intro u q hq0 hq1 hstep N
+    exact (tail_decay_induction hq0 hq1 hstep).2.2 N
+  · intro C gamma mu u v h
+    exact (norm_energy_identity_dimer h).2.1
+  · intro C gamma weight hWeight
+    exact (prescribed_profile_energy_difference (C := C) (gamma := gamma) hWeight).1
+  · intro C gamma mu1 mu2 hg
+    exact (stability_slope_criterion hg).1
+
+end
+
+end LeanPool.DiscreteSoliton

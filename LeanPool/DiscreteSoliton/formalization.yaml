@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Rational stationary DNLS branches, finite tail bounds, and prescribed-profile energies"
+  description: >-
+    The specified rational equations give dimer branch identities and
+    realizability criteria, a geometric linear tail condition, conditional
+    finite-window bounds, and prescribed-profile energy comparisons.
+  authors: ["Joe Bolle", "Kai"]
+  responsible_maintainers: ["Joe Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Original DiscreteSoliton Lean development"
+    authors: ["Joe Bolle", "Kai"]
+    id: "https://github.com/malahydeal/lean-pool/tree/b2f96cde2973af6633306dde2b18293c4151b3e2/LeanPool/DiscreteSoliton"
+    type: "original-proof"
+    relationship: "adapts"
+    license: "Apache-2.0"
+  - title: >-
+      The Superfluid Bubble Universe: A Unified Framework for Emergent Gravity,
+      Non-Singular Black Holes, and the Dark Sector
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.24525538"
+    type: "paper"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: "Background for the independently specified model."
+  - title: "C19Core"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae"
+    type: "software"
+    relationship: "background"
+    license: "MIT"
+    note: "Upstream lattice construction credited as background."
+
+classification:
+  msc2020: ["37K40", "82B20"]
+
+status:
+  scope: >-
+    The amplitudes are rational and the stationary equations are stipulated.
+    The project separates squared-parameter sign tests from rational square
+    witnesses, conditional finite tail bounds from pointwise recurrence
+    estimates, and prescribed-profile energies from stationarity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DiscreteSoliton.amplitude_width_sym"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.antisym_branch"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.focusing_existence_regime"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.rational_symmetric_dimer_iff"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.asymmetric_dimer_characterization"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.rational_asymmetric_dimer_iff"
+      file: "LeanPool/DiscreteSoliton/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.geometric_tail_linear"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.tail_band_exclusion"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.nonlinear_geometric_obstruction"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.tail_decay_induction"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.recurrence_tail_step_bound"
+      file: "LeanPool/DiscreteSoliton/Tail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.norm_energy_identity_dimer"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.finite_chain_identity"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.prescribed_profile_energy_difference"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.nonzero_site_profile_not_stationary"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DiscreteSoliton.stability_slope_criterion"
+      file: "LeanPool/DiscreteSoliton/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: "Joe Bolle directed the research and selected the model."
+    - method: "agent"
+      tool_setup: "Kai assisted with Lean formalization, audit, and porting."
+  notes: "The original publication credits Joe Bolle and Kai for the Lean project."
+
+fidelity:
+  divergences: >-
+    The equations are formalized as a specified rational model. Squared
+    weights suffice for the prescribed-profile energy identity. The finite
+    tail bound assumes per-site contraction. The norm slope describes the
+    defined branch expression.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The two exercise files share the explicit card statements. Each
+    submission proof names the matching theorem.
