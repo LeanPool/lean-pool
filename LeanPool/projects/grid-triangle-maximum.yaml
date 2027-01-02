@@ -6,6 +6,7 @@ summary: >-
 branch: discrete geometry
 entry_module: LeanPool.GridTriangle
 authors:
+- Fierthraix
 - Giovanni Resta
 source:
   title: The largest triangle cut out by three grid lines
@@ -18,7 +19,7 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_evidence: Fierthraix directed the research and credits OpenAI Codex with developing the proof and formalization.
+provenance_evidence: Fierthraix released the source and credits Giovanni Resta with the mathematical proposal and construction, and OpenAI Codex with the proof and formalization.
 main_declarations:
 - Grid.resta_maximum
 main_results:

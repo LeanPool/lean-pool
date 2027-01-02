@@ -1,7 +1,23 @@
 /-
-Copyright (c) 2026 Giovanni Resta. All rights reserved.
+Copyright (c) 2026 Fierthraix. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Giovanni Resta
+Authors: Fierthraix and Giovanni Resta; proof and formalization by OpenAI Codex
+-/
+
+/- Original upstream license notice
+MIT License
+
+Copyright (c) 2026 @Fierthraix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions.
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 -/
 
 module
@@ -24,7 +40,7 @@ public import Lean.Elab.Frontend
 # The largest triangle cut out by three grid lines
 
 Source: url:https://github.com/Fierthraix/grid-triangle-maximum/tree/91d2ed877c8d24ba433962b5e3b108d89110dc09
-Authors: Giovanni Resta
+Authors: Fierthraix, Giovanni Resta
 Status: verified
 Main declarations: `Grid.resta_maximum`
 Tags: discrete-geometry, extremal-geometry
