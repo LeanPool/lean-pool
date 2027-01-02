@@ -1,0 +1,68 @@
+slug: cut-norm-sampling
+title: The first sampling lemma for the vertex cut norm of k-uniform kernels
+summary: >-
+  A bounded measurable kernel K on the coordinates of a k-uniform hypergraphon, one in [0, 1] for
+  each nonempty proper subset of {1, ..., k}, is sampled on a finite vertex set V: the faces get
+  independent uniform variables, and the sample is the k-dimensional array of the values of K,
+  with 0 at the k-tuples with a repeated vertex. For every k > 1 the mean of the cut norm of the
+  sample differs from the vertex cut norm of K by at most 3 k^3 / |V|^(1/4), and the norm of the
+  sample is concentrated around that value. For k = 2 this is a variant of Theorem 4.6 (i) of
+  Borgs, Chayes, Lovász, Sós and Vesztergombi, for kernels that need not be symmetric and with
+  other constants. The proof finds near-optimal boxes from a few random positions, after Alon,
+  Fernandez de la Vega, Kannan and Karpinski.
+branch: combinatorics
+entry_module: LeanPool.CutNormSampling
+authors:
+- Christophe Vuong
+source:
+  title: 'Convergent sequences of dense graphs I: Subgraph frequencies, metric properties and testing'
+  authors:
+  - Christian Borgs
+  - Jennifer T. Chayes
+  - László Lovász
+  - Vera T. Sós
+  - Katalin Vesztergombi
+  arxiv: math/0702004
+  doi: 10.1016/j.aim.2008.07.008
+  github_repo: chris-cleyr/lean-pool
+  mathematical_source: >-
+    Theorem 4.6 (i) is the case k = 2, for symmetric kernels. The statements here are variants: any
+    k > 1, no symmetry, entries 0 at repeated vertices, other constants, and separate bounds for the
+    mean and for the concentration. The random positions are those of Lemmas 6 and 7 of Alon, Fernandez de la
+    Vega, Kannan and Karpinski, doi:10.1145/509907.509945, used in expectation.
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- HypergraphLimits.vertexCutNorm_le_integral_arrayCutNorm_add
+- HypergraphLimits.abs_integral_arrayCutNorm_sub_le
+- HypergraphLimits.measureReal_abs_arrayCutNorm_sub_ge_le
+main_results:
+- declaration: HypergraphLimits.vertexCutNorm_le_integral_arrayCutNorm_add
+  informal: >-
+    Lower bound. Let k > 1, let V be a finite nonempty set, and let K be a measurable kernel with
+    |K| at most 1, not assumed symmetric. The vertex cut norm of K, a supremum over products of k
+    measurable functions with values in [0, 1], each reading the coordinate of one vertex, is at
+    most the mean of the cut norm of its sample on V, plus k^2 / |V|. The cut norm of an array is
+    the largest absolute value of its sum over a box of k subsets of V, divided by |V|^k.
+- declaration: HypergraphLimits.abs_integral_arrayCutNorm_sub_le
+  informal: >-
+    The mean. For k > 1, V finite and nonempty, and K measurable with |K| at most 1, the mean of
+    the cut norm of the sample of K on V and the vertex cut norm of K differ by at most 3 k^3 /
+    |V|^(1/4). For k = 2 this is the statement in mean behind Theorem 4.6 (i) of Borgs et al.,
+    with another constant and without a symmetry assumption.
+- declaration: HypergraphLimits.measureReal_abs_arrayCutNorm_sub_ge_le
+  informal: >-
+    With high probability. For k > 1, V finite and nonempty, K measurable with |K| at most 1, and
+    eps at least 0, the probability that the cut norm of the sample differs from the vertex cut
+    norm of K by at least 3 k^3 / |V|^(1/4) + eps is at most 2 exp(-eps^2 |V| / (2 k^2)).
+tags:
+- hypergraph-limits
+- graphons
+- cut-norm
+- sampling
+- concentration-inequalities
+msc:
+- 05C65
+- 60C05
+- 05C80

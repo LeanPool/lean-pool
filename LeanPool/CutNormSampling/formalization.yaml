@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The first sampling lemma for the vertex cut norm of k-uniform kernels
+  description: >-
+    A bounded measurable kernel K on the coordinates of a k-uniform hypergraphon, one in [0, 1]
+    for each nonempty proper subset of {1, ..., k}, is sampled on a finite vertex set V: the faces
+    get independent uniform variables, and the sample is the k-dimensional array of the values of
+    K, with 0 at the k-tuples with a repeated vertex. For every k > 1 the mean of the cut norm of
+    the sample differs from the vertex cut norm of K by at most 3 k^3 / |V|^(1/4), and the norm of
+    the sample is concentrated around that value. For k = 2 this is a variant of Theorem 4.6 (i)
+    of Borgs, Chayes, Lovász, Sós and Vesztergombi, for kernels that need not be symmetric and
+    with other constants. The proof finds near-optimal boxes from a few random positions, after
+    Alon, Fernandez de la Vega, Kannan and Karpinski.
+  authors:
+  - Christophe Vuong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C65
+  - 60C05
+  - 05C80
+sources:
+- title: 'C. Borgs, J. T. Chayes, L. Lovász, V. T. Sós, K. Vesztergombi, Convergent sequences of dense graphs I: Subgraph frequencies, metric properties and testing, Adv. Math. 219 (2008), 1801-1851'
+  id: https://doi.org/10.1016/j.aim.2008.07.008
+  relationship: formalizes
+  note: Theorem 4.6 (i) is the case k = 2. The statements here are variants, for any k > 1, without
+    symmetry and with other constants.
+- title: N. Alon, W. Fernandez de la Vega, R. Kannan, M. Karpinski, Random sampling and approximation of MAX-CSP problems, Proc. 34th ACM STOC (2002), 232-239
+  id: https://doi.org/10.1145/509907.509945
+  relationship: background
+  note: Lemmas 6 and 7 of this version give the argument with random positions, used here in expectation.
+    Theorem 9 is an upper bound for the norm of a random subarray.
+- title: 'Y. Zhao, Hypergraph limits: a regularity approach, Random Structures Algorithms 47 (2015), 205-226'
+  id: https://doi.org/10.1002/rsa.20537
+  relationship: background
+  note: The coordinates of a hypergraphon, one for each nonempty proper subset of the vertices of an edge.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HypergraphLimits.vertexCutNorm_le_integral_arrayCutNorm_add
+  - declaration: HypergraphLimits.abs_integral_arrayCutNorm_sub_le
+  - declaration: HypergraphLimits.measureReal_abs_arrayCutNorm_sub_ge_le
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
