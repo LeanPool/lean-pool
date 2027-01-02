@@ -12,17 +12,24 @@ public import TauCeti.MeasureTheory.Function.ConditionalLExpectation
 /-!
 # What a conditional expectation costs, exactly
 
-Let `μ` be a measure on `(α, m₀)`, σ-finite on a sub-σ-field `m`. For a function `J ≥ 0` with
-conditional expectation `K = μ⁻[J | m]`, and for `h(x) = x log x + 1 - x` (`klFun`),
+Let `μ` be a measure on `(α, m₀)`, σ-finite on a sub-σ-field `m`. Let `J ≥ 0` and its
+conditional expectation `K = μ⁻[J | m]` be almost everywhere finite. For
+`h(x) = x log x + 1 - x` (`klFun`),
 
 `∫ h(J) dμ = ∫ h(K) dμ + ∫ K h(J / K) dμ` (`lintegral_klFun_eq_add_klGap`).
 
 This is Jensen's inequality with its defect. The defect vanishes only when `J = K` almost
 everywhere (`lintegral_klGap_eq_zero_iff`). The measure `μ` may be infinite, and so may both sides.
 
-The defect `K h(J / K) = J log (J / K) + K - J` is the Bregman divergence of `x log x`. For squares
-in place of `h`, the same identity for a finite measure is Tau Ceti's
+Where `K > 0`, the defect `K h(J / K) = J log (J / K) + K - J` is the Bregman divergence
+of `x log x`. Where `K = 0`, conditional expectation forces `J = 0` almost everywhere,
+and `klGap` takes the value zero there. For squares in place of `h`, the same identity
+for a finite measure is Tau Ceti's
 `TauCeti.MeasureTheory.lintegral_eNorm_sub_sq_eq_add_condExp`.
+This toolkit's `MarkedPointProcessEntropyRate` gives the entropy identity for finite measures
+and finite entropy, and the zero-defect criterion for matched weighted integrals. Here the
+identity uses conditional expectation directly, allows infinite entropy, and only requires
+σ-finiteness on the conditioning σ-field.
 
 ## References
 
@@ -38,8 +45,9 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory
 
-/-- The defect of Jensen's inequality for `h(x) = x log x + 1 - x`: the divergence
-`k h(j / k) = j log (j / k) + k - j` of `j` from `k`. -/
+/-- The defect of Jensen's inequality for `h(x) = x log x + 1 - x`. For finite `j` and
+finite positive `k` it is `k h(j / k) = j log (j / k) + k - j`. This definition uses
+`toReal` and returns zero when `k = 0`. -/
 noncomputable def klGap (j k : ℝ≥0∞) : ℝ≥0∞ :=
   ENNReal.ofReal (k.toReal * klFun (j.toReal / k.toReal))
 

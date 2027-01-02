@@ -165,18 +165,21 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
   bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
   factor as close to one as desired.
-  Analysis and measure theory files complete these tools. Diffuse σ-finite measures of the same
-  total mass, finite or not, on uncountable standard Borel spaces are isomorphic by a bimeasurable
-  bijection, and the bijection can be chosen jointly measurable when the measures depend on a
-  parameter. The monotone map is optimal in the one-dimensional transport problem with convex cost
-  between measures of possibly infinite mass with finite upper tails. It is the only optimal map
-  when the source is diffuse, the cost strictly convex and the total cost finite. Jensen's
-  inequality for x log x + 1 - x and a conditional expectation is given with its exact defect. The
-  almost sure inverse of an adapted map is adapted up to null sets when the future of the map is
-  independent of the past under an equivalent probability. A martingale of mean one on an infinite
-  product is the density process of a probability. For independent variables in linear orders, a
-  nondecreasing function has a smaller centred Laplace transform and a smaller variance than its
-  sum with another nondecreasing function.
+  Diffuse σ-finite measures of equal mass on uncountable standard Borel spaces admit a
+  bimeasurable measure-preserving bijection. For families of kernels, the bijection is jointly
+  measurable when the fibres have common diffuse dominating measures on each space and jointly
+  measurable exhaustions of finite mass. Given a monotone map transporting an s-finite measure
+  on the line, it minimises a nonnegative convex displacement cost vanishing at zero under
+  the upper-tail hypotheses. With a diffuse source and strict convexity, a finite-cost optimum
+  is unique almost everywhere. The entropy Jensen identity gives the exact conditional
+  expectation defect for almost everywhere finite inputs and conditional expectations. An
+  almost sure nonsingular inverse is adapted up to null sets if the past and future generate
+  the full σ-field up to null sets and the map’s future is independent of the past under an
+  equivalent probability. A nonnegative martingale of mean one on an infinite product
+  gives a probability with those densities on each finite-coordinate σ-field. For finite
+  products of laws on a linear order, Harris’s inequality gives a centred Laplace transform
+  comparison for integrable monotone A and B and a variance comparison when both are square
+  integrable.
   Independent marks add a factor to the reference measure. Keeping a point when its independent
   uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Both results allow
   unbounded λ. Suppose two independent processes almost surely have finitely many points on the
@@ -1316,17 +1319,17 @@ main_results:
     AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures, and S. Cambanis, G.
     Simons and W. Stout, Inequalities for Ek(X,Y) when the marginals are fixed, Z.
     Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294, doi:10.1007/BF00532695, for the
-    decomposition of the cost into hinges. The Lean statement is a variant for maps and measures
-    of possibly infinite mass.'
+    fixed-marginal bounds of Theorem 2 and the convex displacement examples of Section 4. The
+    Lean statement is a variant for maps and measures of possibly infinite mass.'
 - declaration: MeasureTheory.ae_eq_of_lintegral_ofReal_comp_sub_le
   informal: 'Let μ be an s-finite diffuse measure on ℝ, T₀ monotone, T measurable with the same
     image measure, and c ≥ 0 strictly convex with c(0) = 0. Assume that the upper tails of μ and
     of the image measure are finite wherever some mass lies below them (μ[s, ∞) = ∞ implies μ(-∞,
     s) = 0, and the same for the image). If ∫ c(x - Tx) μ(dx) ≤ ∫ c(x - T₀x) μ(dx) < ∞, then T =
     T₀ μ-almost everywhere.'
-  source_ref: 'C. Villani, Topics in Optimal Transportation, Graduate Studies in Mathematics 58,
-    AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures. The Lean statement is a
-    variant for maps and measures of possibly infinite mass.'
+  source_ref: 'F. Santambrogio, Optimal Transport for Applied Mathematicians, Springer 2015,
+    doi:10.1007/978-3-319-20828-2, Theorem 2.9, for probability measures. Lean compares maps
+    of possibly infinite mass.'
 - declaration: MeasureTheory.ae_ae_eq_of_lintegral_lintegral_ofReal_comp_sub_le
   informal: 'The same uniqueness for families. Let μ_p be an s-finite kernel of measures on ℝ, κ a
     measure on the indices p, T₀ and T jointly measurable families of maps with T₀(p, ·) monotone
@@ -1335,9 +1338,9 @@ main_results:
     image are finite wherever some mass lies below them. If T has an integrated cost at most that
     of T₀, and the latter is finite, then T(p, ·) = T₀(p, ·) μ_p-almost everywhere, for κ-almost
     every p.'
-  source_ref: 'C. Villani, Topics in Optimal Transportation, Graduate Studies in Mathematics 58,
-    AMS 2003, doi:10.1090/gsm/058, Section 2.2, for probability measures. The Lean statement is a
-    variant for a measurable family of measures of possibly infinite mass.'
+  source_ref: 'F. Santambrogio, Optimal Transport for Applied Mathematicians, Springer 2015,
+    doi:10.1007/978-3-319-20828-2, Theorem 2.9, for probability measures. Lean compares
+    measurable families of maps of possibly infinite mass.'
 - declaration: MeasureTheory.lintegral_klFun_eq_add_klGap
   informal: 'Let h(x) = x log x + 1 - x, let μ be a measure, possibly infinite, that is σ-finite
     on a sub-σ-field m, and let J ≥ 0 be measurable, almost everywhere finite, with an almost

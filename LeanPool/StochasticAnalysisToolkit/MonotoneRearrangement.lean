@@ -52,10 +52,13 @@ radial parts of Lévy measures: infinite near `0`, finite tails.
 
 ## Differences from the classical statement
 
-* The classical statement (Villani 2003, §2.2; Tau Ceti's
-  `TauCeti.lintegral_edist_rpow_quantileCoupling_le`, for probability laws and the costs
-  `|x - y|^p`) is for probability measures and plans. Here the measures may have infinite mass and
-  the costs may be infinite; the competitors are maps, and the minimiser is unique among them.
+* Tau Ceti proves optimality of the quantile plan for probability measures and power or
+  hinge costs (`TauCeti.lintegral_edist_rpow_quantileCoupling_le` and
+  `TauCeti.lintegral_ofReal_sub_sub_quantileCoupling_le`). Its Brenier and Gangbo–McCann
+  theorems give map uniqueness under stronger finite-mass source and cost assumptions.
+  Here a globally monotone transport map is given, the measures and costs may be infinite,
+  and finite-cost uniqueness among maps holds for strictly convex nonnegative displacement
+  costs vanishing at zero under the stated tail and diffuseness hypotheses.
 * `T₀` need only be monotone (not a bijection), `ν` need not be diffuse, and the inequality needs
   neither diffuseness nor strict convexity. The tail hypothesis cannot be dropped: for two copies
   of Lebesgue measure on `ℝ`, every translation is monotone and pushes one onto the other.
@@ -64,9 +67,12 @@ radial parts of Lévy measures: infinite near `0`, finite tails.
 
 * C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, AMS (2003),
   doi:10.1090/gsm/058, §2.2 (the monotone rearrangement, for probability measures).
+* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Springer (2015),
+  doi:10.1007/978-3-319-20828-2, Theorem 2.9 (strictly convex displacement costs for
+  probability measures).
 * S. Cambanis, G. Simons and W. Stout, *Inequalities for `E k(X, Y)` when the marginals are fixed*,
-  Z. Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294, doi:10.1007/BF00532695 (the
-  hinge decomposition of convex costs).
+  Z. Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294, doi:10.1007/BF00532695
+  (Theorem 2 for fixed-marginal bounds and Section 4 for convex displacement costs).
 -/
 
 @[expose] public section

@@ -19,10 +19,10 @@ correlated (Harris 1960; the product case of the FKG inequality). It is proved h
 finite products of probability measures on a linear order, with no integrability hypothesis.
 
 The consequence used for point processes is `IsHarris.lintegral_exp_centered_le` and
-`IsHarris.variance_le_variance_add`: if `A` and `B` are both nondecreasing, then the centred `A` has
-a smaller Laplace transform, at every real argument, and a smaller variance, than the centred
-`A + B`. So a function `A` of independent variables such that `A` and `c ∑ xᵢ - A` are both
-nondecreasing concentrates at least as well as `c ∑ xᵢ`.
+`IsHarris.variance_le_variance_add`. For nondecreasing `A` and `B`, the centred `A` has
+a smaller Laplace transform than the centred `A + B` at every real argument when both
+are integrable. It also has a smaller variance when both are square integrable. These
+bounds apply with `B = c ∑ xᵢ - A` when the corresponding assumptions hold.
 
 ## Main results
 

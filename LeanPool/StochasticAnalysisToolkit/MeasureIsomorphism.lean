@@ -15,9 +15,9 @@ public import TauCeti.MeasureTheory.Measure.NNReal
 # Diffuse measures of the same mass are isomorphic, with a parameter
 
 On an uncountable standard Borel space, two σ-finite diffuse measures of the same total mass, finite
-or not, are carried one to the other by a bimeasurable bijection of the space. The measures may
-depend on a parameter `a` in an arbitrary measurable space, and the bijection is then jointly
-measurable.
+or not, are carried one to the other by a bimeasurable bijection. For kernels on an arbitrary
+measurable parameter space, the bijection can be chosen jointly measurable when each family
+has a diffuse s-finite dominating measure and a jointly measurable finite-mass exhaustion.
 
 The proof is the classical one by cumulative functions. A family of measures `m_a` on `ℝ≥0` without
 atoms and finite on bounded intervals is carried by `G_a(t) = m_a[0, t]` to the Lebesgue measure of
@@ -37,7 +37,11 @@ everywhere. Both are explicit, so they are jointly measurable, with no selection
 `ProbabilityTheory.MarkedPointProcess.map_withDensity_markTransport` in this project transports a
 density by a jointly measurable map for a finite reference measure, and inverts it when the density
 is positive and the cumulative function strictly increasing. Here the measures are σ-finite, the
-density may vanish, and the map is a bijection of the whole space.
+density may vanish, and the map is a bijection of the whole space. Tau Ceti’s
+`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval` and
+`MeasureTheory.Measure.nonempty_mod0MeasureIso_of_measure_univ_eq` cover finite diffuse
+measures modulo null sets. The construction here also handles infinite mass and jointly
+measurable families.
 
 ## References
 
@@ -59,7 +63,8 @@ section Cumulative
 
 variable {m : Measure ℝ≥0}
 
-/-- The generalised inverse of `t ↦ m[0, t]`. -/
+/-- The generalised inverse of `t ↦ m[0, t]`. If no `t` reaches the level `y`, the set is
+empty and the value is `0`. -/
 noncomputable def cumQuantile (m : Measure ℝ≥0) (y : ℝ≥0) : ℝ≥0 := sInf {t | (y : ℝ≥0∞) ≤ m (Iic t)}
 
 /-- `t ↦ m[0, t]` is right-continuous. -/

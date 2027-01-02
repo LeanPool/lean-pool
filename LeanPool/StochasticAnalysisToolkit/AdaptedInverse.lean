@@ -14,11 +14,11 @@ public import Mathlib.Probability.Process.Predictable
 /-!
 # The inverse of an adapted map is adapted, when the map has an independent future
 
-Let `U : Ω → Ω` be adapted to a filtration and have an almost sure inverse `V`. In general `V` is
-not adapted. It is, up to null sets, as soon as the future of `U` after `t` is independent of the
-σ-algebra `𝓕_t` under a probability `Q` equivalent to the law `P`. This is the situation of
-Girsanov's theorem, where `U` is the shift of a Brownian motion or the change of marks of a
-Poisson random measure and `Q` the Girsanov law.
+Let `U : Ω → Ω` be adapted to a filtration and have an almost sure two-sided inverse `V`.
+Assume both maps are nonsingular under `P`, and the past and future σ-fields together
+generate the full σ-field up to null sets. Then `V` is adapted up to null sets if the
+future of `U` after `t` is independent of `𝓕_t` under a probability `Q` equivalent to `P`.
+An equivalent law supplied by Girsanov's theorem can provide this independence.
 
 Measurability up to null sets is Mathlib's `eventuallyMeasurableSpace m (ae P)`: the sets that are
 `P`-almost everywhere equal to a set of `m`.
