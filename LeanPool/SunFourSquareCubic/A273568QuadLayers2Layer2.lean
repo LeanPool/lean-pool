@@ -1,0 +1,1282 @@
+/-
+Copyright (c) 2026 RuochengYan20 and QSMX816. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: RuochengYan20, QSMX816
+-/
+module
+
+public import LeanPool.SunFourSquareCubic.A273568QuadPruneLiteDefs
+meta import LeanPool.SunFourSquareCubic.CertificateHex
+
+/-! # Quad Layers2 -/
+
+@[expose] public section
+
+namespace Sun273568.Quad.Prune2
+open Sun273568.Quad Sun273568.Quad.Lite
+
+/-- Four-prime pruning layer `L2` for the quad layers2layer2 case. -/
+noncomputable def layer2_2Part0000 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0001 : QuadLayer := (.leaf (sunMask%
+    ["2z281/4z200/2z7934/2z1504/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0002 : QuadLayer := (.node layer2_2Part0000 layer2_2Part0001)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0003 : QuadLayer := (.leaf (sunMask% ["1z673/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0004 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0005 : QuadLayer := (.node layer2_2Part0003 layer2_2Part0004)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0006 : QuadLayer := (.node layer2_2Part0002 layer2_2Part0005)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0007 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0008 : QuadLayer := (.leaf (sunMask% ["1z6013/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0009 : QuadLayer := (.node layer2_2Part0007 layer2_2Part0008)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0010 : QuadLayer := (.leaf (sunMask% ["2z2901/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0011 : QuadLayer := (.leaf (sunMask% ["4z3632/2z459/4z2441/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0012 : QuadLayer := (.node layer2_2Part0010 layer2_2Part0011)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0013 : QuadLayer := (.node layer2_2Part0009 layer2_2Part0012)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0014 : QuadLayer := (.node layer2_2Part0006 layer2_2Part0013)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0015 : QuadLayer := (.leaf (sunMask%
+    ["1z912/1z4098/4z2527/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0016 : QuadLayer := (.leaf (sunMask% ["1z6626/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0017 : QuadLayer := (.node layer2_2Part0015 layer2_2Part0016)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0018 : QuadLayer := (.leaf (sunMask%
+    ["1z6981/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0019 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0020 : QuadLayer := (.node layer2_2Part0018 layer2_2Part0019)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0021 : QuadLayer := (.node layer2_2Part0017 layer2_2Part0020)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0022 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0023 : QuadLayer := (.leaf (sunMask% ["2z1506/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0024 : QuadLayer := (.node layer2_2Part0022 layer2_2Part0023)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0025 : QuadLayer := (.leaf (sunMask% ["2z68/2z201/4z8767/2z661/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0026 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0027 : QuadLayer := (.node layer2_2Part0025 layer2_2Part0026)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0028 : QuadLayer := (.node layer2_2Part0024 layer2_2Part0027)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0029 : QuadLayer := (.node layer2_2Part0021 layer2_2Part0028)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0030 : QuadLayer := (.node layer2_2Part0014 layer2_2Part0029)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0031 : QuadLayer := (.leaf (sunMask% ["1z6626/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0032 : QuadLayer := (.leaf (sunMask% ["1z6626/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0033 : QuadLayer := (.node layer2_2Part0031 layer2_2Part0032)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0034 : QuadLayer := (.leaf (sunMask%
+    ["2z2901/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0035 : QuadLayer := (.leaf (sunMask% ["2z2901/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0036 : QuadLayer := (.node layer2_2Part0034 layer2_2Part0035)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0037 : QuadLayer := (.node layer2_2Part0033 layer2_2Part0036)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0038 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0039 : QuadLayer := (.leaf (sunMask%
+    ["1z4277/1z4277/8z1735/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0040 : QuadLayer := (.node layer2_2Part0038 layer2_2Part0039)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0041 : QuadLayer := (.leaf (sunMask% ["1z3104/1z5244/2z1736/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0042 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0043 : QuadLayer := (.node layer2_2Part0041 layer2_2Part0042)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0044 : QuadLayer := (.node layer2_2Part0040 layer2_2Part0043)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0045 : QuadLayer := (.node layer2_2Part0037 layer2_2Part0044)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0046 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0047 : QuadLayer := (.leaf (sunMask% ["8z5896/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0048 : QuadLayer := (.node layer2_2Part0046 layer2_2Part0047)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0049 : QuadLayer := (.leaf (sunMask%
+    ["8z742/4z1330/8z43/8z4509/8z2688/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0050 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0051 : QuadLayer := (.node layer2_2Part0049 layer2_2Part0050)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0052 : QuadLayer := (.node layer2_2Part0048 layer2_2Part0051)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0053 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0054 : QuadLayer := (.leaf (sunMask%
+    ["4z622/4z1660/1z43/8z3242/8z4772/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0055 : QuadLayer := (.node layer2_2Part0053 layer2_2Part0054)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0056 : QuadLayer := (.leaf (sunMask%
+    ["4z7767/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0057 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0058 : QuadLayer := (.node layer2_2Part0056 layer2_2Part0057)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0059 : QuadLayer := (.node layer2_2Part0055 layer2_2Part0058)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0060 : QuadLayer := (.node layer2_2Part0052 layer2_2Part0059)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0061 : QuadLayer := (.node layer2_2Part0045 layer2_2Part0060)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0062 : QuadLayer := (.node layer2_2Part0030 layer2_2Part0061)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0063 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0064 : QuadLayer := (.leaf (sunMask% ["1z2261/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0065 : QuadLayer := (.node layer2_2Part0063 layer2_2Part0064)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0066 : QuadLayer := (.leaf (sunMask%
+    ["8z221/1z4756/4z29/2z1310/2z3805/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0067 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0068 : QuadLayer := (.node layer2_2Part0066 layer2_2Part0067)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0069 : QuadLayer := (.node layer2_2Part0065 layer2_2Part0068)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0070 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0071 : QuadLayer := (.leaf (sunMask%
+    ["4z45/1z2408/2z2621/2z11/2z3747/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0072 : QuadLayer := (.node layer2_2Part0070 layer2_2Part0071)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0073 : QuadLayer := (.leaf (sunMask% ["2z3444/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0074 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0075 : QuadLayer := (.node layer2_2Part0073 layer2_2Part0074)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0076 : QuadLayer := (.node layer2_2Part0072 layer2_2Part0075)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0077 : QuadLayer := (.node layer2_2Part0069 layer2_2Part0076)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0078 : QuadLayer := (.leaf (sunMask% ["8z9322/4z60/800000004z13/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0079 : QuadLayer := (.leaf (sunMask%
+    ["8z2158/2z7704/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0080 : QuadLayer := (.node layer2_2Part0078 layer2_2Part0079)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0081 : QuadLayer := (.leaf (sunMask% ["2z7434/8z2326/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0082 : QuadLayer := (.leaf (sunMask%
+    ["2z9245/2z11/4z68/4z289/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0083 : QuadLayer := (.node layer2_2Part0081 layer2_2Part0082)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0084 : QuadLayer := (.node layer2_2Part0080 layer2_2Part0083)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0085 : QuadLayer := (.leaf (sunMask% ["8z8067/1z275/100008z21/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0086 : QuadLayer := (.leaf (sunMask% ["8z5173/1z3540/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0087 : QuadLayer := (.node layer2_2Part0085 layer2_2Part0086)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0088 : QuadLayer := (.leaf (sunMask% ["2z2897/1z5750/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0089 : QuadLayer := (.leaf (sunMask% ["2z8071/12z274/1z95/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0090 : QuadLayer := (.node layer2_2Part0088 layer2_2Part0089)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0091 : QuadLayer := (.node layer2_2Part0087 layer2_2Part0090)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0092 : QuadLayer := (.node layer2_2Part0084 layer2_2Part0091)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0093 : QuadLayer := (.node layer2_2Part0077 layer2_2Part0092)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0094 : QuadLayer := (.leaf (sunMask%
+    ["4z3364/4z4049/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0095 : QuadLayer := (.leaf (sunMask% ["8z4213/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0096 : QuadLayer := (.node layer2_2Part0094 layer2_2Part0095)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0097 : QuadLayer := (.leaf (sunMask% ["2z6652/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0098 : QuadLayer := (.leaf (sunMask% ["8z385/8z5962/4z366/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0099 : QuadLayer := (.node layer2_2Part0097 layer2_2Part0098)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0100 : QuadLayer := (.node layer2_2Part0096 layer2_2Part0099)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0101 : QuadLayer := (.leaf (sunMask%
+    ["8z2777/4z1541/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0102 : QuadLayer := (.leaf (sunMask% ["8z10146/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0103 : QuadLayer := (.node layer2_2Part0101 layer2_2Part0102)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0104 : QuadLayer := (.leaf (sunMask%
+    ["4z4940/1z800/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0105 : QuadLayer := (.leaf (sunMask% ["4z9244/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0106 : QuadLayer := (.node layer2_2Part0104 layer2_2Part0105)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0107 : QuadLayer := (.node layer2_2Part0103 layer2_2Part0106)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0108 : QuadLayer := (.node layer2_2Part0100 layer2_2Part0107)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0109 : QuadLayer := (.leaf (sunMask%
+    ["4z1710/2z5338/1z206/1z378/4z792/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0110 : QuadLayer := (.leaf (sunMask% ["8z557/2z4638/2z4949/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0111 : QuadLayer := (.node layer2_2Part0109 layer2_2Part0110)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0112 : QuadLayer := (.leaf (sunMask%
+    ["2z7313/1z741/1z208/8z827/8z495/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0113 : QuadLayer := (.leaf (sunMask%
+    ["4z815/4z4815/1z3612/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0114 : QuadLayer := (.node layer2_2Part0112 layer2_2Part0113)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0115 : QuadLayer := (.node layer2_2Part0111 layer2_2Part0114)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0116 : QuadLayer := (.leaf (sunMask% ["1z2437/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0117 : QuadLayer := (.leaf (sunMask%
+    ["8z96/2z2056/4z90/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0118 : QuadLayer := (.node layer2_2Part0116 layer2_2Part0117)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0119 : QuadLayer := (.leaf (sunMask% ["2z2731/4z2685/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0120 : QuadLayer := (.leaf (sunMask%
+    ["4z5726/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0121 : QuadLayer := (.node layer2_2Part0119 layer2_2Part0120)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0122 : QuadLayer := (.node layer2_2Part0118 layer2_2Part0121)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0123 : QuadLayer := (.node layer2_2Part0115 layer2_2Part0122)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0124 : QuadLayer := (.node layer2_2Part0108 layer2_2Part0123)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0125 : QuadLayer := (.node layer2_2Part0093 layer2_2Part0124)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0126 : QuadLayer := (.node layer2_2Part0062 layer2_2Part0125)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0127 : QuadLayer := (.leaf (sunMask% ["4z2617/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0128 : QuadLayer := (.leaf (sunMask%
+    ["2z1815/8z1227/4z1594/2z4949/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0129 : QuadLayer := (.node layer2_2Part0127 layer2_2Part0128)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0130 : QuadLayer := (.leaf (sunMask%
+    ["2z3116/2z850/az98/1z135/2z3743/2z175/1z1465/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0131 : QuadLayer := (.leaf (sunMask% ["2z5595/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0132 : QuadLayer := (.node layer2_2Part0130 layer2_2Part0131)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0133 : QuadLayer := (.node layer2_2Part0129 layer2_2Part0132)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0134 : QuadLayer := (.leaf (sunMask%
+    ["4z4373/1z78/2z121/1z10/8z1713/8z1205/8z35/8z886/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0135 : QuadLayer := (.leaf (sunMask% ["1z3858/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0136 : QuadLayer := (.node layer2_2Part0134 layer2_2Part0135)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0137 : QuadLayer := (.leaf (sunMask% ["1z7363/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0138 : QuadLayer := (.leaf (sunMask%
+    ["4z4815/1z762/1z876/1z1972/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0139 : QuadLayer := (.node layer2_2Part0137 layer2_2Part0138)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0140 : QuadLayer := (.node layer2_2Part0136 layer2_2Part0139)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0141 : QuadLayer := (.node layer2_2Part0133 layer2_2Part0140)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0142 : QuadLayer := (.leaf (sunMask% ["4z351/2z4425/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0143 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0144 : QuadLayer := (.node layer2_2Part0142 layer2_2Part0143)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0145 : QuadLayer := (.leaf (sunMask%
+    ["4z1253/4z91/8z4552/28z2171/2z501/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0146 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0147 : QuadLayer := (.node layer2_2Part0145 layer2_2Part0146)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0148 : QuadLayer := (.node layer2_2Part0144 layer2_2Part0147)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0149 : QuadLayer := (.leaf (sunMask% ["8z2010/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0150 : QuadLayer := (.leaf (sunMask%
+    ["8z301/4z1789/8z5278/8z2010/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0151 : QuadLayer := (.node layer2_2Part0149 layer2_2Part0150)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0152 : QuadLayer := (.leaf (sunMask%
+    ["8z1951/2z360/1z4394/8z2673/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0153 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0154 : QuadLayer := (.node layer2_2Part0152 layer2_2Part0153)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0155 : QuadLayer := (.node layer2_2Part0151 layer2_2Part0154)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0156 : QuadLayer := (.node layer2_2Part0148 layer2_2Part0155)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0157 : QuadLayer := (.node layer2_2Part0141 layer2_2Part0156)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0158 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0159 : QuadLayer := (.leaf (sunMask% ["4z9079/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0160 : QuadLayer := (.node layer2_2Part0158 layer2_2Part0159)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0161 : QuadLayer := (.leaf (sunMask%
+    ["8z1310/8z15/1z121/8z1990/8z544/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0162 : QuadLayer := (.leaf (sunMask%
+    ["1z4165/1z2790/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0163 : QuadLayer := (.node layer2_2Part0161 layer2_2Part0162)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0164 : QuadLayer := (.node layer2_2Part0160 layer2_2Part0163)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0165 : QuadLayer := (.leaf (sunMask% ["8z335/1z1674/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0166 : QuadLayer := (.leaf (sunMask%
+    ["8z2010/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0167 : QuadLayer := (.node layer2_2Part0165 layer2_2Part0166)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0168 : QuadLayer := (.leaf (sunMask% ["1z4394/8z2673/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0169 : QuadLayer := (.leaf (sunMask% ["8z221/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0170 : QuadLayer := (.node layer2_2Part0168 layer2_2Part0169)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0171 : QuadLayer := (.node layer2_2Part0167 layer2_2Part0170)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0172 : QuadLayer := (.node layer2_2Part0164 layer2_2Part0171)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0173 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0174 : QuadLayer := (.leaf (sunMask%
+    ["8z1503/8z344/8z2294/2z337/1z728/4z4170/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0175 : QuadLayer := (.node layer2_2Part0173 layer2_2Part0174)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0176 : QuadLayer := (.leaf (sunMask%
+    ["8z3936/4z2531/1z238/8z13/8z2659/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0177 : QuadLayer := (.leaf (sunMask% ["2z4144/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0178 : QuadLayer := (.node layer2_2Part0176 layer2_2Part0177)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0179 : QuadLayer := (.node layer2_2Part0175 layer2_2Part0178)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0180 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0181 : QuadLayer := (.leaf (sunMask% ["2z7607/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0182 : QuadLayer := (.node layer2_2Part0180 layer2_2Part0181)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0183 : QuadLayer := (.leaf (sunMask% ["4z2770/8z2673/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0184 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0185 : QuadLayer := (.node layer2_2Part0183 layer2_2Part0184)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0186 : QuadLayer := (.node layer2_2Part0182 layer2_2Part0185)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0187 : QuadLayer := (.node layer2_2Part0179 layer2_2Part0186)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0188 : QuadLayer := (.node layer2_2Part0172 layer2_2Part0187)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0189 : QuadLayer := (.node layer2_2Part0157 layer2_2Part0188)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0190 : QuadLayer := (.leaf (sunMask%
+    ["1z607/8z143/8z11/2z1164/4z547/8z1911/5z3560/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0191 : QuadLayer := (.leaf (sunMask%
+    ["2z555/108z1320/4z2478/1000002z879/2z1450/8z84/4z1119/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0192 : QuadLayer := (.node layer2_2Part0190 layer2_2Part0191)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0193 : QuadLayer := (.leaf (sunMask%
+    ["1z508/4z3820/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0194 : QuadLayer := (.leaf (sunMask%
+    ["8z619/20400000006z18/4z1778/2z621/8z235/4z275/4z2483/4z344/4z2891/2z1108/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0195 : QuadLayer := (.node layer2_2Part0193 layer2_2Part0194)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0196 : QuadLayer := (.node layer2_2Part0192 layer2_2Part0195)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0197 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0198 : QuadLayer := (.leaf (sunMask%
+    ["8z465/8z4043/8z3326/8z2419/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0199 : QuadLayer := (.node layer2_2Part0197 layer2_2Part0198)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0200 : QuadLayer := (.leaf (sunMask% ["8z10256/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0201 : QuadLayer := (.leaf (sunMask% ["8z4777/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0202 : QuadLayer := (.node layer2_2Part0200 layer2_2Part0201)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0203 : QuadLayer := (.node layer2_2Part0199 layer2_2Part0202)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0204 : QuadLayer := (.node layer2_2Part0196 layer2_2Part0203)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0205 : QuadLayer := (.leaf (sunMask% ["8z6614/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0206 : QuadLayer := (.leaf (sunMask% ["4z1696/2z2944/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0207 : QuadLayer := (.node layer2_2Part0205 layer2_2Part0206)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0208 : QuadLayer := (.leaf (sunMask%
+    ["8z8061/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0209 : QuadLayer := (.leaf (sunMask%
+    ["81z27/2z21/1z289/4z4671/8z3916/2z714/1z145/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0210 : QuadLayer := (.node layer2_2Part0208 layer2_2Part0209)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0211 : QuadLayer := (.node layer2_2Part0207 layer2_2Part0210)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0212 : QuadLayer := (.leaf (sunMask% ["4z4058/2z1175/2z57/4z727/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0213 : QuadLayer := (.leaf (sunMask%
+    ["8z4155/2z79/4z3043/8z2976/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0214 : QuadLayer := (.node layer2_2Part0212 layer2_2Part0213)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0215 : QuadLayer := (.leaf (sunMask% ["8z654/2z176/4z9424/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0216 : QuadLayer := (.leaf (sunMask% ["1z7786/4z1030/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0217 : QuadLayer := (.node layer2_2Part0215 layer2_2Part0216)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0218 : QuadLayer := (.node layer2_2Part0214 layer2_2Part0217)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0219 : QuadLayer := (.node layer2_2Part0211 layer2_2Part0218)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0220 : QuadLayer := (.node layer2_2Part0204 layer2_2Part0219)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0221 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0222 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0223 : QuadLayer := (.node layer2_2Part0221 layer2_2Part0222)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0224 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0225 : QuadLayer := (.leaf (sunMask% ["1z4978/4z3314/4z1030/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0226 : QuadLayer := (.node layer2_2Part0224 layer2_2Part0225)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0227 : QuadLayer := (.node layer2_2Part0223 layer2_2Part0226)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0228 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0229 : QuadLayer := (.leaf (sunMask% ["2z6100/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0230 : QuadLayer := (.node layer2_2Part0228 layer2_2Part0229)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0231 : QuadLayer := (.leaf (sunMask% ["8z4050/8z1554/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0232 : QuadLayer := (.leaf (sunMask%
+    ["1z145/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0233 : QuadLayer := (.node layer2_2Part0231 layer2_2Part0232)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0234 : QuadLayer := (.node layer2_2Part0230 layer2_2Part0233)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0235 : QuadLayer := (.node layer2_2Part0227 layer2_2Part0234)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0236 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0237 : QuadLayer := (.leaf (sunMask%
+    ["8z323/4z1062/4z3423/2z736/1z143/2z35/1z856/1z211/1z49/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0238 : QuadLayer := (.node layer2_2Part0236 layer2_2Part0237)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0239 : QuadLayer := (.leaf
+    0x200080000000000000010800000000000000000000000000000002000000000000000)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0240 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0241 : QuadLayer := (.node layer2_2Part0239 layer2_2Part0240)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0242 : QuadLayer := (.node layer2_2Part0238 layer2_2Part0241)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0243 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0244 : QuadLayer := (.leaf
+    0x411000200000000000000000000000000000000000000020000)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0245 : QuadLayer := (.node layer2_2Part0243 layer2_2Part0244)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0246 : QuadLayer := (.leaf (sunMask%
+    ["2z2781/2z557/4z807/4z2308/2z103/8z26/1z522/4z135/1z49/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0247 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0248 : QuadLayer := (.node layer2_2Part0246 layer2_2Part0247)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0249 : QuadLayer := (.node layer2_2Part0245 layer2_2Part0248)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0250 : QuadLayer := (.node layer2_2Part0242 layer2_2Part0249)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0251 : QuadLayer := (.node layer2_2Part0235 layer2_2Part0250)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0252 : QuadLayer := (.node layer2_2Part0220 layer2_2Part0251)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0253 : QuadLayer := (.node layer2_2Part0189 layer2_2Part0252)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0254 : QuadLayer := (.node layer2_2Part0126 layer2_2Part0253)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0255 : QuadLayer := (.leaf (sunMask%
+    ["2z7929/4z597/4z843/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0256 : QuadLayer := (.leaf (sunMask% ["8z156/1z5889/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0257 : QuadLayer := (.node layer2_2Part0255 layer2_2Part0256)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0258 : QuadLayer := (.leaf (sunMask%
+    ["1z1426/8z735/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0259 : QuadLayer := (.leaf (sunMask% ["8z2759/8z1414/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0260 : QuadLayer := (.node layer2_2Part0258 layer2_2Part0259)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0261 : QuadLayer := (.node layer2_2Part0257 layer2_2Part0260)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0262 : QuadLayer := (.leaf (sunMask%
+    ["1z8899/1z104/2z1283/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0263 : QuadLayer := (.leaf (sunMask% ["2z2169/1z1118/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0264 : QuadLayer := (.node layer2_2Part0262 layer2_2Part0263)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0265 : QuadLayer := (.leaf (sunMask%
+    ["1z370/4z7760/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0266 : QuadLayer := (.leaf (sunMask% ["8z5312/8z1414/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0267 : QuadLayer := (.node layer2_2Part0265 layer2_2Part0266)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0268 : QuadLayer := (.node layer2_2Part0264 layer2_2Part0267)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0269 : QuadLayer := (.node layer2_2Part0261 layer2_2Part0268)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0270 : QuadLayer := (.leaf (sunMask% ["8z7618/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0271 : QuadLayer := (.leaf (sunMask% ["8z2757/2z3288/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0272 : QuadLayer := (.node layer2_2Part0270 layer2_2Part0271)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0273 : QuadLayer := (.leaf (sunMask%
+    ["4z7877/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0274 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0275 : QuadLayer := (.node layer2_2Part0273 layer2_2Part0274)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0276 : QuadLayer := (.node layer2_2Part0272 layer2_2Part0275)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0277 : QuadLayer := (.leaf (sunMask% ["8z5820/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0278 : QuadLayer := (.leaf (sunMask%
+    ["2z6256/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0279 : QuadLayer := (.node layer2_2Part0277 layer2_2Part0278)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0280 : QuadLayer := (.leaf (sunMask% ["1z5968/1z2162/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0281 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0282 : QuadLayer := (.node layer2_2Part0280 layer2_2Part0281)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0283 : QuadLayer := (.node layer2_2Part0279 layer2_2Part0282)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0284 : QuadLayer := (.node layer2_2Part0276 layer2_2Part0283)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0285 : QuadLayer := (.node layer2_2Part0269 layer2_2Part0284)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0286 : QuadLayer := (.leaf (sunMask% ["8z2421/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0287 : QuadLayer := (.leaf (sunMask% ["1z5277/8z4101/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0288 : QuadLayer := (.node layer2_2Part0286 layer2_2Part0287)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0289 : QuadLayer := (.leaf (sunMask% ["2z1946/1z1509/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0290 : QuadLayer := (.leaf (sunMask% ["12z30/102z3456/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0291 : QuadLayer := (.node layer2_2Part0289 layer2_2Part0290)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0292 : QuadLayer := (.node layer2_2Part0288 layer2_2Part0291)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0293 : QuadLayer := (.leaf (sunMask% ["1z8117/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0294 : QuadLayer := (.leaf (sunMask% ["2z2207/2z802/8z4101/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0295 : QuadLayer := (.node layer2_2Part0293 layer2_2Part0294)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0296 : QuadLayer := (.leaf (sunMask% ["1z3774/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0297 : QuadLayer := (.leaf (sunMask% ["4z2114/1z68/1z3650/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0298 : QuadLayer := (.node layer2_2Part0296 layer2_2Part0297)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0299 : QuadLayer := (.node layer2_2Part0295 layer2_2Part0298)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0300 : QuadLayer := (.node layer2_2Part0292 layer2_2Part0299)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0301 : QuadLayer := (.leaf (sunMask% ["2z915/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0302 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0303 : QuadLayer := (.node layer2_2Part0301 layer2_2Part0302)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0304 : QuadLayer := (.leaf (sunMask% ["1z1509/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0305 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0306 : QuadLayer := (.node layer2_2Part0304 layer2_2Part0305)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0307 : QuadLayer := (.node layer2_2Part0303 layer2_2Part0306)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0308 : QuadLayer := (.leaf (sunMask% ["1z4184/2z915/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0309 : QuadLayer := (.leaf (sunMask%
+    ["10000400802z5090/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0310 : QuadLayer := (.node layer2_2Part0308 layer2_2Part0309)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0311 : QuadLayer := (.leaf (sunMask% ["8z6692/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0312 : QuadLayer := (.leaf (sunMask%
+    ["8z4209/4z5834/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0313 : QuadLayer := (.node layer2_2Part0311 layer2_2Part0312)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0314 : QuadLayer := (.node layer2_2Part0310 layer2_2Part0313)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0315 : QuadLayer := (.node layer2_2Part0307 layer2_2Part0314)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0316 : QuadLayer := (.node layer2_2Part0300 layer2_2Part0315)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0317 : QuadLayer := (.node layer2_2Part0285 layer2_2Part0316)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0318 : QuadLayer := (.leaf (sunMask%
+    ["1z4303/4z195/1z5100/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0319 : QuadLayer := (.leaf (sunMask%
+    ["4z617/1z431/1z2343/8z149/4z156/2z1416/1000002z10/1z170/800000002z21/4z3025/cz1856/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0320 : QuadLayer := (.node layer2_2Part0318 layer2_2Part0319)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0321 : QuadLayer := (.leaf (sunMask% ["1z3945/8z5654/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0322 : QuadLayer := (.leaf (sunMask% ["8z10044/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0323 : QuadLayer := (.node layer2_2Part0321 layer2_2Part0322)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0324 : QuadLayer := (.node layer2_2Part0320 layer2_2Part0323)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0325 : QuadLayer := (.leaf (sunMask% ["1z4494/8z3822/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0326 : QuadLayer := (.leaf (sunMask% ["1z9379/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0327 : QuadLayer := (.node layer2_2Part0325 layer2_2Part0326)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0328 : QuadLayer := (.leaf (sunMask%
+    ["1z3037/1z1822/2z3456/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0329 : QuadLayer := (.leaf (sunMask%
+    ["2z1059/8z714/1z4666/1z24/4z70/1z96/420001z1026/2z141/4z303/8z178/48z1799/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0330 : QuadLayer := (.node layer2_2Part0328 layer2_2Part0329)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0331 : QuadLayer := (.node layer2_2Part0327 layer2_2Part0330)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0332 : QuadLayer := (.node layer2_2Part0324 layer2_2Part0331)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0333 : QuadLayer := (.leaf (sunMask%
+    ["4z97/1z157/4z19/40000000004z57/8z410/8z4112/2z28/1z185/2z2918/1z97/8z136/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0334 : QuadLayer := (.leaf (sunMask% ["8z4483/2z3844/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0335 : QuadLayer := (.node layer2_2Part0333 layer2_2Part0334)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0336 : QuadLayer := (.leaf (sunMask% ["c0000000810004z7476/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0337 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0338 : QuadLayer := (.node layer2_2Part0336 layer2_2Part0337)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0339 : QuadLayer := (.node layer2_2Part0335 layer2_2Part0338)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0340 : QuadLayer := (.leaf (sunMask% ["4z3170/4z4779/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0341 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0342 : QuadLayer := (.node layer2_2Part0340 layer2_2Part0341)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0343 : QuadLayer := (.leaf (sunMask% ["8z4721/4z4089/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0344 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0345 : QuadLayer := (.node layer2_2Part0343 layer2_2Part0344)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0346 : QuadLayer := (.node layer2_2Part0342 layer2_2Part0345)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0347 : QuadLayer := (.node layer2_2Part0339 layer2_2Part0346)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0348 : QuadLayer := (.node layer2_2Part0332 layer2_2Part0347)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0349 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0350 : QuadLayer := (.leaf (sunMask%
+    ["12z44/4z367/1z5795/1z1531/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0351 : QuadLayer := (.node layer2_2Part0349 layer2_2Part0350)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0352 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0353 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0354 : QuadLayer := (.node layer2_2Part0352 layer2_2Part0353)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0355 : QuadLayer := (.node layer2_2Part0351 layer2_2Part0354)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0356 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0357 : QuadLayer := (.leaf (sunMask%
+    ["4z651/4z707/12z1192/2z1842/8z620/4z3518/4z1247/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0358 : QuadLayer := (.node layer2_2Part0356 layer2_2Part0357)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0359 : QuadLayer := (.leaf (sunMask% ["4z58/1z4559/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0360 : QuadLayer := (.leaf (sunMask% ["2z473/2z4738/8z3684/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0361 : QuadLayer := (.node layer2_2Part0359 layer2_2Part0360)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0362 : QuadLayer := (.node layer2_2Part0358 layer2_2Part0361)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0363 : QuadLayer := (.node layer2_2Part0355 layer2_2Part0362)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0364 : QuadLayer := (.leaf (sunMask% ["4z482/4z4416/2z4054/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0365 : QuadLayer := (.leaf (sunMask%
+    ["2z3525/4z1957/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0366 : QuadLayer := (.node layer2_2Part0364 layer2_2Part0365)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0367 : QuadLayer := (.leaf (sunMask% ["1z495/8z2363/2z2319/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0368 : QuadLayer := (.leaf (sunMask%
+    ["4z2988/8z391/2z62/az3552/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0369 : QuadLayer := (.node layer2_2Part0367 layer2_2Part0368)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0370 : QuadLayer := (.node layer2_2Part0366 layer2_2Part0369)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0371 : QuadLayer := (.leaf (sunMask%
+    ["2z13/8z676/1z1127/4z481/12z344/2z200/8z1650/2z1606/2z168/2002002z4048/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0372 : QuadLayer := (.leaf (sunMask%
+    ["4z6882/8z2901/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0373 : QuadLayer := (.node layer2_2Part0371 layer2_2Part0372)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0374 : QuadLayer := (.leaf (sunMask%
+    ["2z1300/4z858/1z687/8z6808/2z672/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0375 : QuadLayer := (.leaf (sunMask% ["2z27/4z4431/8z5869/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0376 : QuadLayer := (.node layer2_2Part0374 layer2_2Part0375)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0377 : QuadLayer := (.node layer2_2Part0373 layer2_2Part0376)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0378 : QuadLayer := (.node layer2_2Part0370 layer2_2Part0377)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0379 : QuadLayer := (.node layer2_2Part0363 layer2_2Part0378)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0380 : QuadLayer := (.node layer2_2Part0348 layer2_2Part0379)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0381 : QuadLayer := (.node layer2_2Part0317 layer2_2Part0380)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0382 : QuadLayer := (.leaf (sunMask% ["4z1819/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0383 : QuadLayer := (.leaf (sunMask% ["8z17/1z4072/1z4496/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0384 : QuadLayer := (.node layer2_2Part0382 layer2_2Part0383)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0385 : QuadLayer := (.leaf (sunMask%
+    ["2z5546/8z1092/4z591/1z1227/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0386 : QuadLayer := (.leaf (sunMask%
+    ["8z4968/8z17/1z187/8z1897/1z1227/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0387 : QuadLayer := (.node layer2_2Part0385 layer2_2Part0386)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0388 : QuadLayer := (.node layer2_2Part0384 layer2_2Part0387)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0389 : QuadLayer := (.leaf (sunMask%
+    ["8z1549/1z961/1z6960/2z616/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0390 : QuadLayer := (.leaf (sunMask%
+    ["1z2347/4z198/2z70/8z482/8z40/4z2640/1z3103/2z616/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0391 : QuadLayer := (.node layer2_2Part0389 layer2_2Part0390)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0392 : QuadLayer := (.leaf (sunMask%
+    ["2z252/1z6221/8z1684/1z1227/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0393 : QuadLayer := (.leaf (sunMask%
+    ["4z566/2z695/2z264/4z3137/8z1679/2z11/4z790/1z1227/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0394 : QuadLayer := (.node layer2_2Part0392 layer2_2Part0393)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0395 : QuadLayer := (.node layer2_2Part0391 layer2_2Part0394)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0396 : QuadLayer := (.node layer2_2Part0388 layer2_2Part0395)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0397 : QuadLayer := (.leaf (sunMask% ["1z1630/8z206/8z6701/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0398 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0399 : QuadLayer := (.node layer2_2Part0397 layer2_2Part0398)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0400 : QuadLayer := (.leaf (sunMask%
+    ["2z1528/1z5588/1z2269/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0401 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0402 : QuadLayer := (.node layer2_2Part0400 layer2_2Part0401)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0403 : QuadLayer := (.node layer2_2Part0399 layer2_2Part0402)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0404 : QuadLayer := (.leaf (sunMask%
+    ["8z1953/1z5757/4z1202/2z616/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0405 : QuadLayer := (.leaf (sunMask%
+    ["4z4829/4z213/20000000001z3969/2z616/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0406 : QuadLayer := (.node layer2_2Part0404 layer2_2Part0405)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0407 : QuadLayer := (.leaf (sunMask% ["4z1819/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0408 : QuadLayer := (.leaf (sunMask% ["4001z3623/4z6232/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0409 : QuadLayer := (.node layer2_2Part0407 layer2_2Part0408)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0410 : QuadLayer := (.node layer2_2Part0406 layer2_2Part0409)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0411 : QuadLayer := (.node layer2_2Part0403 layer2_2Part0410)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0412 : QuadLayer := (.node layer2_2Part0396 layer2_2Part0411)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0413 : QuadLayer := (.leaf (sunMask%
+    ["2z274/1z2680/8z295/1z301/8z299/1z4632/1z999/8z377/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0414 : QuadLayer := (.leaf (sunMask%
+    ["2z18/4z1034/1z4496/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0415 : QuadLayer := (.node layer2_2Part0413 layer2_2Part0414)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0416 : QuadLayer := (.leaf (sunMask% ["8z7381/2z1367/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0417 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0418 : QuadLayer := (.node layer2_2Part0416 layer2_2Part0417)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0419 : QuadLayer := (.node layer2_2Part0415 layer2_2Part0418)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0420 : QuadLayer := (.leaf (sunMask% ["1z8344/2z1323/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0421 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0422 : QuadLayer := (.node layer2_2Part0420 layer2_2Part0421)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0423 : QuadLayer := (.leaf (sunMask%
+    ["4z135/8z388/2z182/1z5509/2z150/1z861/2z1242/1z92/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0424 : QuadLayer := (.leaf (sunMask%
+    ["4z2265/8002z3963/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0425 : QuadLayer := (.node layer2_2Part0423 layer2_2Part0424)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0426 : QuadLayer := (.node layer2_2Part0422 layer2_2Part0425)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0427 : QuadLayer := (.node layer2_2Part0419 layer2_2Part0426)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0428 : QuadLayer := (.leaf (sunMask% ["8z581/8z2962/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0429 : QuadLayer := (.leaf (sunMask% ["1z4833/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0430 : QuadLayer := (.node layer2_2Part0428 layer2_2Part0429)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0431 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0432 : QuadLayer := (.leaf (sunMask% ["4z1668/4z1849/4z1278/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0433 : QuadLayer := (.node layer2_2Part0431 layer2_2Part0432)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0434 : QuadLayer := (.node layer2_2Part0430 layer2_2Part0433)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0435 : QuadLayer := (.leaf (sunMask%
+    ["2z493/8z1575/1z579/4z7524/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0436 : QuadLayer := (.leaf (sunMask% [
+    "4z689/4z1103/4z137/4z511/1z759/4z1023/8z410/4z228/8z251/2040081z15/4z711/2z3314/80000",
+    "0004z1371/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0437 : QuadLayer := (.node layer2_2Part0435 layer2_2Part0436)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0438 : QuadLayer := (.leaf (sunMask%
+    ["8z1575/1z7117/8z344/4z641/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0439 : QuadLayer := (.leaf (sunMask%
+      ["40900000008z16/20002z558/2z2169/8z335/20000000004z5000/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0440 : QuadLayer := (.node layer2_2Part0438 layer2_2Part0439)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0441 : QuadLayer := (.node layer2_2Part0437 layer2_2Part0440)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0442 : QuadLayer := (.node layer2_2Part0434 layer2_2Part0441)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0443 : QuadLayer := (.node layer2_2Part0427 layer2_2Part0442)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0444 : QuadLayer := (.node layer2_2Part0412 layer2_2Part0443)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0445 : QuadLayer := (.leaf (sunMask% ["8z2321/2z7358/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0446 : QuadLayer := (.leaf (sunMask% ["4z8000/1z753/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0447 : QuadLayer := (.node layer2_2Part0445 layer2_2Part0446)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0448 : QuadLayer := (.leaf (sunMask% ["488z10/2000008z9662/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0449 : QuadLayer := (.leaf (sunMask% ["8z4600/8z65/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0450 : QuadLayer := (.node layer2_2Part0448 layer2_2Part0449)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0451 : QuadLayer := (.node layer2_2Part0447 layer2_2Part0450)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0452 : QuadLayer := (.leaf (sunMask% ["2z7358/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0453 : QuadLayer := (.leaf (sunMask% ["2z4291/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0454 : QuadLayer := (.node layer2_2Part0452 layer2_2Part0453)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0455 : QuadLayer := (.leaf (sunMask% ["4z680/4z136/1z501/1z5416/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0456 : QuadLayer := (.leaf (sunMask%
+      ["20002z4183/8z563/2z2081/1z1784/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0457 : QuadLayer := (.node layer2_2Part0455 layer2_2Part0456)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0458 : QuadLayer := (.node layer2_2Part0454 layer2_2Part0457)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0459 : QuadLayer := (.node layer2_2Part0451 layer2_2Part0458)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0460 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0461 : QuadLayer := (.leaf (sunMask%
+      ["2z1631/1z753/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0462 : QuadLayer := (.node layer2_2Part0460 layer2_2Part0461)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0463 : QuadLayer := (.leaf (sunMask% ["1z6028/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0464 : QuadLayer := (.leaf (sunMask%
+      ["2z4036/4z2192/4z1195/1z1784/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0465 : QuadLayer := (.node layer2_2Part0463 layer2_2Part0464)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0466 : QuadLayer := (.node layer2_2Part0462 layer2_2Part0465)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0467 : QuadLayer := (.leaf (sunMask% ["1z2815/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0468 : QuadLayer := (.leaf (sunMask%
+    ["8z963/4z790/2z25/8z10/41z17/4z553/1z541/2z4291/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0469 : QuadLayer := (.node layer2_2Part0467 layer2_2Part0468)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0470 : QuadLayer := (.leaf (sunMask%
+      ["1z6514/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0471 : QuadLayer := (.leaf (sunMask% ["4z981/4z3699/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0472 : QuadLayer := (.node layer2_2Part0470 layer2_2Part0471)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0473 : QuadLayer := (.node layer2_2Part0469 layer2_2Part0472)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0474 : QuadLayer := (.node layer2_2Part0466 layer2_2Part0473)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0475 : QuadLayer := (.node layer2_2Part0459 layer2_2Part0474)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0476 : QuadLayer := (.leaf (sunMask% ["1z5104/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0477 : QuadLayer := (.leaf (sunMask% ["8z632/1z9458/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0478 : QuadLayer := (.node layer2_2Part0476 layer2_2Part0477)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0479 : QuadLayer := (.leaf (sunMask%
+      ["8z2476/4z1386/8z6512/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0480 : QuadLayer := (.leaf (sunMask% ["4z8200/1z1394/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0481 : QuadLayer := (.node layer2_2Part0479 layer2_2Part0480)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0482 : QuadLayer := (.node layer2_2Part0478 layer2_2Part0481)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0483 : QuadLayer := (.leaf (sunMask% ["8z420/2z8525/8z805/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0484 : QuadLayer := (.leaf (sunMask% ["8z10091/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0485 : QuadLayer := (.node layer2_2Part0483 layer2_2Part0484)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0486 : QuadLayer := (.leaf (sunMask%
+    ["8z3700/4z117/1z2105/2z1075/2z2447/1z27/4z899/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0487 : QuadLayer := (.leaf (sunMask%
+      ["8z4456/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0488 : QuadLayer := (.node layer2_2Part0486 layer2_2Part0487)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0489 : QuadLayer := (.node layer2_2Part0485 layer2_2Part0488)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0490 : QuadLayer := (.node layer2_2Part0482 layer2_2Part0489)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0491 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0492 : QuadLayer := (.leaf (sunMask% ["4z1116/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0493 : QuadLayer := (.node layer2_2Part0491 layer2_2Part0492)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0494 : QuadLayer := (.leaf (sunMask%
+    ["8z5625/2z385/4z3039/4z375/1z740/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0495 : QuadLayer := (.leaf (sunMask%
+      ["4z1378/4z3683/4z472/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0496 : QuadLayer := (.node layer2_2Part0494 layer2_2Part0495)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0497 : QuadLayer := (.node layer2_2Part0493 layer2_2Part0496)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0498 : QuadLayer := (.leaf (sunMask%
+      ["2z554/1z2173/204z20/4z192/2z1326/4z66/4z684/2z635/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0499 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0500 : QuadLayer := (.node layer2_2Part0498 layer2_2Part0499)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0501 : QuadLayer := (.leaf (sunMask% ["8z2519/1z38/4z919/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0502 : QuadLayer := (.leaf (sunMask% ["4z2928/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0503 : QuadLayer := (.node layer2_2Part0501 layer2_2Part0502)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0504 : QuadLayer := (.node layer2_2Part0500 layer2_2Part0503)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0505 : QuadLayer := (.node layer2_2Part0497 layer2_2Part0504)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0506 : QuadLayer := (.node layer2_2Part0490 layer2_2Part0505)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0507 : QuadLayer := (.node layer2_2Part0475 layer2_2Part0506)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0508 : QuadLayer := (.node layer2_2Part0444 layer2_2Part0507)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0509 : QuadLayer := (.node layer2_2Part0381 layer2_2Part0508)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0510 : QuadLayer := (.node layer2_2Part0254 layer2_2Part0509)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0511 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0512 : QuadLayer := (.leaf (sunMask% ["4z1116/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0513 : QuadLayer := (.node layer2_2Part0511 layer2_2Part0512)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0514 : QuadLayer := (.leaf (sunMask% ["8z2793/4z1116/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0515 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0516 : QuadLayer := (.node layer2_2Part0514 layer2_2Part0515)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0517 : QuadLayer := (.node layer2_2Part0513 layer2_2Part0516)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0518 : QuadLayer := (.leaf (sunMask%
+      ["1z3933/8z201/2z3226/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0519 : QuadLayer := (.leaf (sunMask% ["1z569/4z5696/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0520 : QuadLayer := (.node layer2_2Part0518 layer2_2Part0519)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0521 : QuadLayer := (.leaf (sunMask%
+      ["4z3742/4z3415/1z740/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0522 : QuadLayer := (.leaf (sunMask% ["8z299/4z3683/4z327/8z144/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0523 : QuadLayer := (.node layer2_2Part0521 layer2_2Part0522)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0524 : QuadLayer := (.node layer2_2Part0520 layer2_2Part0523)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0525 : QuadLayer := (.node layer2_2Part0517 layer2_2Part0524)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0526 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0527 : QuadLayer := (.leaf (sunMask% ["2z1495/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0528 : QuadLayer := (.node layer2_2Part0526 layer2_2Part0527)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0529 : QuadLayer := (.leaf (sunMask%
+      ["2z9526/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0530 : QuadLayer := (.leaf (sunMask% ["1z3003/2z2923/1z371/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0531 : QuadLayer := (.node layer2_2Part0529 layer2_2Part0530)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0532 : QuadLayer := (.node layer2_2Part0528 layer2_2Part0531)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0533 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0534 : QuadLayer := (.leaf (sunMask% ["2z8555/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0535 : QuadLayer := (.node layer2_2Part0533 layer2_2Part0534)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0536 : QuadLayer := (.leaf (sunMask% ["4z1529/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0537 : QuadLayer := (.leaf (sunMask%
+      ["4z1785/1z1784/4z358/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0538 : QuadLayer := (.node layer2_2Part0536 layer2_2Part0537)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0539 : QuadLayer := (.node layer2_2Part0535 layer2_2Part0538)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0540 : QuadLayer := (.node layer2_2Part0532 layer2_2Part0539)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0541 : QuadLayer := (.node layer2_2Part0525 layer2_2Part0540)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0542 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0543 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0544 : QuadLayer := (.node layer2_2Part0542 layer2_2Part0543)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0545 : QuadLayer := (.leaf (sunMask% ["2z353/4z141/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0546 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0547 : QuadLayer := (.node layer2_2Part0545 layer2_2Part0546)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0548 : QuadLayer := (.node layer2_2Part0544 layer2_2Part0547)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0549 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0550 : QuadLayer := (.leaf (sunMask% ["2z206/8z268/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0551 : QuadLayer := (.node layer2_2Part0549 layer2_2Part0550)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0552 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0553 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0554 : QuadLayer := (.node layer2_2Part0552 layer2_2Part0553)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0555 : QuadLayer := (.node layer2_2Part0551 layer2_2Part0554)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0556 : QuadLayer := (.node layer2_2Part0548 layer2_2Part0555)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0557 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0558 : QuadLayer := (.leaf (sunMask% ["1z8182/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0559 : QuadLayer := (.node layer2_2Part0557 layer2_2Part0558)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0560 : QuadLayer := (.leaf (sunMask% ["1z247/1z7934/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0561 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0562 : QuadLayer := (.node layer2_2Part0560 layer2_2Part0561)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0563 : QuadLayer := (.node layer2_2Part0559 layer2_2Part0562)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0564 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0565 : QuadLayer := (.leaf (sunMask% ["1z1971/4z6210/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0566 : QuadLayer := (.node layer2_2Part0564 layer2_2Part0565)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0567 : QuadLayer := (.leaf (sunMask% ["1z8182/"]))
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0568 : QuadLayer := (.leaf 0x0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0569 : QuadLayer := (.node layer2_2Part0567 layer2_2Part0568)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0570 : QuadLayer := (.node layer2_2Part0566 layer2_2Part0569)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0571 : QuadLayer := (.node layer2_2Part0563 layer2_2Part0570)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0572 : QuadLayer := (.node layer2_2Part0556 layer2_2Part0571)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0573 : QuadLayer := (.node layer2_2Part0541 layer2_2Part0572)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0574 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0575 : QuadLayer := (.node layer2_2Part0573 layer2_2Part0574)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0576 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0577 : QuadLayer := (.node layer2_2Part0575 layer2_2Part0576)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0578 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0579 : QuadLayer := (.node layer2_2Part0577 layer2_2Part0578)
+/-- Generated certificate helper. -/
+noncomputable def layer2_2Part0580 : QuadLayer := (.node layer2_2Part0510 layer2_2Part0579)
+
+/-- Generated certificate root. -/
+noncomputable def L2 : QuadLayer := layer2_2Part0580
+
+end Sun273568.Quad.Prune2

@@ -1,0 +1,423 @@
+/-
+Copyright (c) 2026 RuochengYan20 and QSMX816. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: RuochengYan20, QSMX816
+-/
+module
+
+public import LeanPool.SunFourSquareCubic.A273568PanelMoves47
+
+/-! # Panelg47x0x0 -/
+
+@[expose] public section
+
+namespace Sun273568.Panels
+
+
+/-- Subdivision tree `g47x0x0f0` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f0 : Tree := (.split (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0]))
+ (.split (.split (.leaf [e47x0])
+ (.leaf [e47x1])
+ (.leaf [e47x1])
+ (.leaf [e47x0]))
+ (.leaf [e47x1])
+ (.leaf [e47x1])
+ (.leaf [e47x0]))
+ (.split (.leaf [e47x0])
+ (.leaf [e47x1])
+ (.leaf [e47x1])
+ (.split (.leaf [e47x2,e47x3,e47x4,e47x5,e47x6,e47x7,e47x8,e47x9,e47x10])
+ (.leaf [e47x2,e47x11,e47x5,e47x6,e47x7,e47x8,e47x12,e47x9,e47x13])
+ (.leaf [e47x2,e47x14,e47x11,e47x5,e47x6,e47x7,e47x8,e47x13,e47x15])
+ (.leaf [e47x2,e47x3,e47x4,e47x5,e47x6,e47x7,e47x8,e47x12,e47x9])))
+ (.leaf [e47x0]))
+theorem okg47x0x0f0 : certify 47 ds47 13 false (0, 1, 3) (1, 0, 0) (0, 1, 1) g47x0x0f0 = true :=
+  by decide +kernel
+/-- Subdivision tree `g47x0x0f1` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f1 : Tree := (.split (.split (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.split (.split (.leaf [e47x16])
+ (.leaf [e47x17])
+ (.leaf [e47x17])
+ (.leaf [e47x16]))
+ (.leaf [e47x17])
+ (.leaf [e47x17])
+ (.leaf [e47x16]))
+ (.split (.leaf [e47x16])
+ (.leaf [e47x17])
+ (.leaf [e47x17])
+ (.split (.leaf [e47x18,e47x19,e47x20,e47x21,e47x22,e47x23,e47x24,e47x25,e47x26])
+ (.leaf [e47x27,e47x20,e47x21,e47x22,e47x23,e47x24,e47x28,e47x29,e47x25])
+ (.leaf [e47x27,e47x30,e47x20,e47x21,e47x22,e47x23,e47x24,e47x29,e47x31])
+ (.leaf [e47x18,e47x19,e47x20,e47x21,e47x22,e47x23,e47x24,e47x28,e47x25])))
+ (.leaf [e47x16]))
+theorem okg47x0x0f1 : certify 47 ds47 13 false (0, 1, 3) (-1, 0, 0) (0, 1, 1) g47x0x0f1 = true :=
+  by decide +kernel
+/-- Subdivision tree `g47x0x0f2` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f2 : Tree := (.split (.leaf [e47x0])
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x32,e47x14,e47x30,e47x33])
+ (.leaf [e47x0]))
+ (.split (.leaf [e47x16])
+ (.leaf [e47x32,e47x14,e47x30,e47x33])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.leaf [e47x16]))
+theorem okg47x0x0f2 : certify 47 ds47 13 false (0, 1, 3) (0, 1, 0) (1, 0, 1) g47x0x0f2 = true :=
+  by decide +kernel
+/-- Subdivision tree `g47x0x0f3` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f3 : Tree := (.split (.split (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0]))
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x34, e47x3, e47x35, e47x36, e47x8, e47x37, e47x38, e47x39, e47x40, e47x41, e47x42,
+   e47x43, e47x44, e47x45, e47x46, e47x47, e47x48, e47x49, e47x50, e47x51, e47x52, e47x53,
+   e47x54, e47x55, e47x56, e47x57, e47x58, e47x59, e47x60, e47x61, e47x62, e47x63, e47x64,
+   e47x65, e47x66, e47x67, e47x68, e47x69, e47x70, e47x71, e47x72, e47x73, e47x74, e47x75,
+   e47x76, e47x77, e47x78, e47x79, e47x80, e47x81, e47x82, e47x83, e47x84, e47x85, e47x86,
+   e47x87, e47x88, e47x89, e47x90, e47x91, e47x92, e47x93, e47x94, e47x95, e47x96, e47x97,
+   e47x98, e47x99, e47x100, e47x101, e47x102, e47x103, e47x104, e47x105, e47x106])
+ (.leaf [e47x34, e47x3, e47x35, e47x8, e47x37, e47x38, e47x39, e47x40, e47x107, e47x42, e47x43,
+   e47x44, e47x108, e47x109, e47x45, e47x46, e47x47, e47x48, e47x49, e47x50, e47x51, e47x110,
+   e47x111, e47x53, e47x54, e47x55, e47x56, e47x57, e47x59, e47x60, e47x61, e47x62, e47x63,
+   e47x64, e47x65, e47x66, e47x67, e47x68, e47x69, e47x71, e47x72, e47x74, e47x77, e47x78,
+   e47x79, e47x80, e47x81, e47x82, e47x86, e47x112, e47x87, e47x88, e47x89, e47x113, e47x114,
+   e47x90, e47x92, e47x93, e47x115, e47x94, e47x96, e47x116, e47x117, e47x97, e47x118, e47x98,
+   e47x119, e47x120, e47x121, e47x122, e47x123, e47x124, e47x125, e47x126, e47x127, e47x101,
+   e47x102, e47x128, e47x129, e47x104, e47x130, e47x131, e47x132]))
+ (.split (.split (.leaf [e47x34, e47x3, e47x133, e47x35, e47x8, e47x134, e47x37, e47x135,
+   e47x136, e47x107, e47x42, e47x43, e47x44, e47x109, e47x45, e47x46, e47x47, e47x49, e47x50,
+   e47x51, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x60, e47x61,
+   e47x62, e47x63, e47x64, e47x65, e47x66, e47x67, e47x68, e47x69, e47x138, e47x70, e47x71,
+   e47x139, e47x140, e47x141, e47x73, e47x74, e47x77, e47x78, e47x79, e47x80, e47x82, e47x142,
+   e47x143, e47x83, e47x144, e47x86, e47x112, e47x87, e47x88, e47x89, e47x97, e47x145, e47x118,
+   e47x121, e47x122, e47x127, e47x146, e47x102, e47x147, e47x128, e47x106])
+ (.leaf [e47x34, e47x3, e47x148, e47x35, e47x8, e47x135, e47x136, e47x39, e47x40, e47x107,
+   e47x42, e47x149, e47x44, e47x109, e47x45, e47x46, e47x47, e47x49, e47x50, e47x51, e47x110,
+   e47x111, e47x53, e47x54, e47x55, e47x56, e47x57, e47x59, e47x60, e47x61, e47x62, e47x63,
+   e47x64, e47x65, e47x66, e47x67, e47x68, e47x69, e47x70, e47x71, e47x139, e47x73, e47x74,
+   e47x77, e47x150, e47x78, e47x79, e47x80, e47x91, e47x92, e47x94, e47x96, e47x97, e47x145,
+   e47x151, e47x98, e47x120, e47x121, e47x124, e47x125, e47x100, e47x101, e47x147, e47x129])
+ (.leaf [e47x34, e47x3, e47x148, e47x35, e47x8, e47x135, e47x152, e47x136, e47x107, e47x42,
+   e47x149, e47x109, e47x45, e47x46, e47x47, e47x49, e47x50, e47x153, e47x110, e47x111, e47x53,
+   e47x54, e47x55, e47x56, e47x137, e47x59, e47x60, e47x154, e47x62, e47x63, e47x64, e47x65,
+   e47x66, e47x67, e47x68, e47x69, e47x138, e47x70, e47x71, e47x139, e47x140, e47x141, e47x155,
+   e47x73, e47x74, e47x156, e47x77, e47x150, e47x78, e47x79, e47x80, e47x92, e47x151, e47x121,
+   e47x146])
+ (.leaf [e47x34, e47x3, e47x148, e47x133, e47x35, e47x8, e47x134, e47x135, e47x136, e47x107,
+   e47x42, e47x149, e47x109, e47x157, e47x46, e47x47, e47x49, e47x50, e47x153, e47x110, e47x111,
+   e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x154, e47x62, e47x63, e47x64, e47x65,
+   e47x66, e47x68, e47x69, e47x138, e47x70, e47x71, e47x139, e47x140, e47x141, e47x155, e47x73,
+   e47x74, e47x156, e47x77, e47x150, e47x78, e47x158, e47x159, e47x79, e47x80, e47x97, e47x160,
+   e47x127, e47x146]))
+ (.leaf [e47x34, e47x3, e47x148, e47x35, e47x8, e47x135, e47x136, e47x39, e47x40, e47x107,
+   e47x42, e47x149, e47x109, e47x45, e47x46, e47x47, e47x49, e47x50, e47x52, e47x53, e47x54,
+   e47x55, e47x56, e47x57, e47x58, e47x59, e47x60, e47x61, e47x161, e47x63, e47x64, e47x65,
+   e47x66, e47x67, e47x68, e47x69, e47x70, e47x71, e47x155, e47x73, e47x74, e47x162, e47x76,
+   e47x77, e47x78, e47x79, e47x80, e47x91, e47x92, e47x94, e47x96, e47x163, e47x97, e47x145,
+   e47x151, e47x98, e47x99, e47x121, e47x164, e47x124, e47x125, e47x100, e47x101, e47x147,
+   e47x104, e47x105, e47x165])
+ (.leaf [e47x34,e47x19,e47x3,e47x148])
+ (.leaf [e47x34,e47x19,e47x3,e47x148]))
+ (.split (.leaf [e47x34,e47x166,e47x167,e47x133,e47x35,e47x168,e47x8,e47x169,e47x37])
+ (.split (.leaf [e47x34, e47x166, e47x167, e47x133, e47x35, e47x8, e47x169, e47x37, e47x135,
+   e47x170, e47x38, e47x107, e47x42, e47x43, e47x44, e47x171, e47x109, e47x157, e47x172, e47x47,
+   e47x48, e47x49, e47x50, e47x51, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137,
+   e47x59, e47x173, e47x62, e47x63, e47x64, e47x65, e47x174, e47x68, e47x69, e47x138, e47x71,
+   e47x139, e47x142, e47x143, e47x175, e47x112, e47x176, e47x88, e47x89, e47x114, e47x121,
+   e47x122, e47x177, e47x178])
+ (.split (.leaf [e47x0])
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x0]))
+ (.leaf [e47x0]))
+ (.leaf [e47x34, e47x167, e47x133, e47x35, e47x8, e47x134, e47x37, e47x135, e47x170, e47x136,
+   e47x107, e47x42, e47x43, e47x44, e47x171, e47x109, e47x157, e47x46, e47x47, e47x48, e47x49,
+   e47x50, e47x51, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x60,
+   e47x173, e47x62, e47x63, e47x64, e47x65, e47x66, e47x68, e47x69, e47x138, e47x70, e47x71,
+   e47x139, e47x140, e47x141, e47x74, e47x77, e47x179, e47x78, e47x159, e47x79, e47x80, e47x142,
+   e47x143, e47x86, e47x112, e47x87, e47x88, e47x89, e47x160, e47x121, e47x122, e47x177, e47x146,
+   e47x102, e47x180])
+ (.leaf [e47x34, e47x166, e47x167, e47x133, e47x35, e47x8, e47x37, e47x15, e47x135, e47x170,
+   e47x136, e47x107, e47x42, e47x43, e47x44, e47x171, e47x109, e47x157, e47x46, e47x47, e47x48,
+   e47x49, e47x50, e47x51, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59,
+   e47x173, e47x62, e47x63, e47x64, e47x65, e47x174, e47x68, e47x69, e47x138, e47x70, e47x71,
+   e47x139, e47x142, e47x143, e47x181, e47x175, e47x112, e47x176, e47x88, e47x182, e47x89,
+   e47x122, e47x177]))
+ (.leaf [e47x34, e47x167, e47x133, e47x35, e47x8, e47x134, e47x37, e47x135, e47x136, e47x107,
+   e47x42, e47x43, e47x171, e47x109, e47x157, e47x172, e47x47, e47x48, e47x49, e47x50, e47x51,
+   e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x154, e47x62, e47x63,
+   e47x65, e47x174, e47x68, e47x69, e47x138, e47x70, e47x71, e47x139, e47x183, e47x140, e47x141,
+   e47x155, e47x74, e47x77, e47x179, e47x78, e47x158, e47x79, e47x80, e47x82, e47x184, e47x143,
+   e47x185, e47x181, e47x175, e47x112, e47x176, e47x88, e47x186, e47x89, e47x160, e47x187,
+   e47x188, e47x122, e47x189, e47x177, e47x102, e47x129, e47x190, e47x191, e47x180])
+ (.leaf [e47x34, e47x166, e47x167, e47x133, e47x35, e47x168, e47x8, e47x37, e47x135, e47x170,
+   e47x38, e47x107, e47x42, e47x43, e47x171, e47x109, e47x157, e47x172, e47x47, e47x192, e47x49,
+   e47x50, e47x51, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x173,
+   e47x62, e47x63, e47x65, e47x174, e47x68, e47x69, e47x138, e47x70, e47x71, e47x139, e47x184,
+   e47x143, e47x185, e47x181, e47x175, e47x112, e47x176, e47x88, e47x186, e47x89, e47x102,
+   e47x190, e47x180]))
+ (.split (.leaf [e47x34, e47x166, e47x167, e47x133, e47x35, e47x168, e47x8, e47x37, e47x135,
+   e47x152, e47x38, e47x107, e47x42, e47x43, e47x171, e47x109, e47x172, e47x47, e47x192, e47x49,
+   e47x50, e47x153, e47x110, e47x111, e47x53, e47x54, e47x55, e47x56, e47x137, e47x59, e47x154,
+   e47x62, e47x63, e47x65, e47x174, e47x68, e47x69, e47x138, e47x70, e47x71, e47x139, e47x184,
+   e47x143, e47x185, e47x181, e47x175, e47x112, e47x176, e47x88, e47x186, e47x89, e47x193,
+   e47x194, e47x190, e47x195])
+ (.leaf [e47x34,e47x166,e47x167,e47x148])
+ (.leaf [e47x34,e47x166,e47x167,e47x148])
+ (.leaf [e47x34,e47x166,e47x167,e47x148]))
+ (.leaf [e47x34, e47x166, e47x167, e47x133, e47x168, e47x8, e47x37, e47x135, e47x152, e47x42,
+   e47x43, e47x171, e47x109, e47x172, e47x47, e47x192, e47x49, e47x153, e47x110, e47x111, e47x53,
+   e47x54, e47x55, e47x56, e47x137, e47x59, e47x154, e47x62, e47x63, e47x65, e47x174, e47x196,
+   e47x69, e47x138, e47x139, e47x197, e47x184, e47x198, e47x199, e47x185, e47x181, e47x200,
+   e47x175, e47x112, e47x176, e47x186, e47x89, e47x114, e47x201, e47x202, e47x203, e47x204,
+   e47x205, e47x193, e47x194, e47x206, e47x190, e47x195, e47x207, e47x208])))
+ (.leaf [e47x1])
+ (.leaf [e47x17])
+ (.split (.split (.leaf [e47x166, e47x167, e47x148, e47x133, e47x168, e47x8, e47x209, e47x135,
+   e47x152, e47x42, e47x43, e47x210, e47x109, e47x172, e47x47, e47x192, e47x49, e47x153, e47x110,
+   e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x59, e47x154, e47x65,
+   e47x174, e47x196, e47x69, e47x138, e47x139, e47x213, e47x214, e47x215, e47x216, e47x217,
+   e47x218, e47x219, e47x220, e47x221, e47x222, e47x223, e47x224, e47x225, e47x226, e47x227,
+   e47x187, e47x228, e47x229, e47x230, e47x231, e47x206, e47x190, e47x191, e47x232, e47x233])
+ (.split (.leaf [e47x34,e47x166,e47x167,e47x148])
+ (.leaf [e47x34,e47x166,e47x167,e47x148])
+ (.leaf [e47x34,e47x166,e47x167,e47x148])
+ (.leaf [e47x166, e47x167, e47x148, e47x133, e47x234, e47x168, e47x8, e47x209, e47x135, e47x152,
+   e47x136, e47x235, e47x42, e47x43, e47x210, e47x109, e47x236, e47x172, e47x47, e47x192, e47x49,
+   e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x59,
+   e47x154, e47x65, e47x66, e47x196, e47x69, e47x138, e47x70, e47x71, e47x139, e47x237, e47x215,
+   e47x217, e47x218, e47x220, e47x238, e47x221, e47x222, e47x223, e47x224, e47x230, e47x231,
+   e47x206, e47x191]))
+ (.split (.leaf [e47x166, e47x167, e47x148, e47x133, e47x234, e47x168, e47x24, e47x209, e47x135,
+   e47x152, e47x136, e47x235, e47x239, e47x43, e47x210, e47x109, e47x236, e47x172, e47x47,
+   e47x192, e47x49, e47x240, e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137,
+   e47x58, e47x212, e47x241, e47x154, e47x65, e47x66, e47x196, e47x69, e47x138, e47x70, e47x71,
+   e47x139, e47x237, e47x215, e47x217, e47x218, e47x220, e47x238, e47x221, e47x222, e47x223,
+   e47x224, e47x242, e47x206, e47x191])
+ (.leaf [e47x166, e47x148, e47x234, e47x168, e47x24, e47x209, e47x243, e47x135, e47x152, e47x136,
+   e47x107, e47x43, e47x210, e47x109, e47x236, e47x172, e47x244, e47x192, e47x49, e47x240,
+   e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x59,
+   e47x154, e47x65, e47x66, e47x196, e47x69, e47x138, e47x70, e47x71, e47x139, e47x237, e47x215,
+   e47x245, e47x217, e47x218, e47x220, e47x238, e47x221, e47x222, e47x223, e47x224, e47x246,
+   e47x247, e47x248, e47x249, e47x250, e47x251, e47x252, e47x253, e47x254, e47x255, e47x256,
+   e47x257, e47x258, e47x259, e47x260, e47x261, e47x204, e47x242, e47x206, e47x262, e47x191,
+   e47x263, e47x195])
+ (.split (.leaf [e47x166, e47x167, e47x148, e47x234, e47x168, e47x24, e47x209, e47x31, e47x135,
+   e47x152, e47x136, e47x107, e47x239, e47x43, e47x210, e47x264, e47x109, e47x236, e47x172,
+   e47x244, e47x192, e47x265, e47x240, e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56,
+   e47x137, e47x58, e47x212, e47x241, e47x154, e47x65, e47x66, e47x196, e47x69, e47x266, e47x138,
+   e47x70, e47x71, e47x139, e47x237, e47x267, e47x217, e47x220, e47x268, e47x238, e47x221,
+   e47x222, e47x223, e47x257, e47x269])
+ (.leaf [e47x166, e47x148, e47x234, e47x168, e47x24, e47x209, e47x243, e47x135, e47x152, e47x136,
+   e47x107, e47x239, e47x43, e47x210, e47x264, e47x109, e47x236, e47x172, e47x244, e47x192,
+   e47x265, e47x240, e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58,
+   e47x212, e47x241, e47x270, e47x154, e47x65, e47x66, e47x68, e47x69, e47x271, e47x138, e47x70,
+   e47x71, e47x139, e47x237, e47x267, e47x272, e47x238, e47x273, e47x222, e47x223, e47x246,
+   e47x247, e47x249, e47x251, e47x253, e47x254, e47x255, e47x256, e47x274, e47x257, e47x275,
+   e47x276, e47x260, e47x242, e47x277, e47x278])
+ (.split (.leaf [e47x16])
+ (.split (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.leaf [e47x16]))
+ (.leaf [e47x166, e47x167, e47x148, e47x234, e47x168, e47x24, e47x279, e47x209, e47x135, e47x152,
+   e47x136, e47x235, e47x239, e47x43, e47x210, e47x264, e47x109, e47x236, e47x172, e47x244,
+   e47x192, e47x49, e47x240, e47x153, e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137,
+   e47x58, e47x212, e47x241, e47x154, e47x65, e47x66, e47x196, e47x69, e47x266, e47x138, e47x70,
+   e47x139, e47x237, e47x267, e47x220, e47x238, e47x221, e47x222, e47x223, e47x225, e47x257,
+   e47x275, e47x280, e47x281]))
+ (.leaf [e47x166,e47x167,e47x148,e47x133,e47x234,e47x168,e47x24,e47x279,e47x209]))
+ (.split (.leaf [e47x34,e47x19,e47x3,e47x148])
+ (.leaf [e47x34,e47x19,e47x3,e47x148])
+ (.leaf [e47x34, e47x19, e47x148, e47x234, e47x24, e47x282, e47x152, e47x136, e47x283, e47x284,
+   e47x107, e47x43, e47x236, e47x172, e47x192, e47x265, e47x285, e47x153, e47x52, e47x53,
+   e47x286, e47x55, e47x56, e47x137, e47x58, e47x287, e47x288, e47x270, e47x154, e47x63, e47x65,
+   e47x66, e47x289, e47x68, e47x69, e47x271, e47x70, e47x71, e47x249, e47x290, e47x250, e47x291,
+   e47x251, e47x292, e47x253, e47x255, e47x256, e47x275, e47x293, e47x294, e47x163, e47x295,
+   e47x296, e47x297, e47x298, e47x299, e47x300, e47x301, e47x302, e47x125, e47x303, e47x304,
+   e47x305, e47x306, e47x307, e47x308, e47x309])
+ (.split (.leaf [e47x34, e47x19, e47x148, e47x234, e47x168, e47x24, e47x243, e47x282, e47x152,
+   e47x136, e47x107, e47x43, e47x109, e47x236, e47x172, e47x192, e47x265, e47x240, e47x153,
+   e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x59, e47x154,
+   e47x65, e47x66, e47x68, e47x69, e47x266, e47x138, e47x70, e47x71, e47x139, e47x246, e47x247,
+   e47x249, e47x290, e47x250, e47x310, e47x251, e47x252, e47x253, e47x311, e47x255, e47x256,
+   e47x274, e47x295, e47x260, e47x304, e47x277])
+ (.leaf [e47x34, e47x19, e47x148, e47x234, e47x24, e47x282, e47x152, e47x136, e47x107, e47x42,
+   e47x43, e47x109, e47x236, e47x172, e47x192, e47x265, e47x285, e47x153, e47x110, e47x211,
+   e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x59, e47x270, e47x154, e47x65,
+   e47x66, e47x289, e47x68, e47x69, e47x271, e47x138, e47x70, e47x71, e47x139, e47x246, e47x247,
+   e47x249, e47x290, e47x250, e47x310, e47x251, e47x253, e47x311, e47x255, e47x256, e47x275,
+   e47x297, e47x301, e47x277])
+ (.leaf [e47x34, e47x19, e47x148, e47x234, e47x24, e47x282, e47x152, e47x136, e47x283, e47x284,
+   e47x107, e47x43, e47x264, e47x109, e47x236, e47x172, e47x192, e47x265, e47x285, e47x153,
+   e47x110, e47x211, e47x53, e47x286, e47x55, e47x56, e47x137, e47x58, e47x212, e47x288, e47x270,
+   e47x154, e47x65, e47x66, e47x289, e47x68, e47x69, e47x271, e47x138, e47x70, e47x71, e47x249,
+   e47x290, e47x251, e47x253, e47x311, e47x255, e47x256, e47x312, e47x275, e47x294, e47x163,
+   e47x295, e47x296, e47x297, e47x299, e47x300, e47x301, e47x302, e47x303, e47x304, e47x305,
+   e47x306, e47x262])
+ (.leaf [e47x19, e47x148, e47x234, e47x168, e47x24, e47x209, e47x243, e47x135, e47x152, e47x136,
+   e47x107, e47x43, e47x264, e47x109, e47x236, e47x172, e47x192, e47x265, e47x285, e47x153,
+   e47x110, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x212, e47x288, e47x270,
+   e47x154, e47x65, e47x66, e47x289, e47x68, e47x69, e47x271, e47x138, e47x70, e47x71, e47x139,
+   e47x237, e47x267, e47x245, e47x313, e47x314, e47x272, e47x238, e47x273, e47x222, e47x223,
+   e47x246, e47x247, e47x249, e47x290, e47x251, e47x253, e47x255, e47x256, e47x257, e47x275,
+   e47x295, e47x296, e47x315, e47x304, e47x242, e47x277, e47x306, e47x262, e47x316])))
+ (.split (.leaf [e47x19, e47x148, e47x234, e47x24, e47x209, e47x135, e47x152, e47x136, e47x283,
+   e47x284, e47x235, e47x317, e47x264, e47x318, e47x236, e47x172, e47x244, e47x192, e47x265,
+   e47x285, e47x153, e47x52, e47x211, e47x53, e47x286, e47x55, e47x56, e47x137, e47x58, e47x212,
+   e47x288, e47x270, e47x154, e47x65, e47x66, e47x289, e47x68, e47x69, e47x271, e47x70, e47x245,
+   e47x319, e47x272, e47x238, e47x273, e47x222, e47x223, e47x320, e47x225, e47x321, e47x322,
+   e47x249, e47x251, e47x253, e47x255, e47x256, e47x312, e47x257, e47x275, e47x294, e47x323,
+   e47x324, e47x163, e47x295, e47x315, e47x325, e47x299, e47x326, e47x301, e47x302, e47x327,
+   e47x328, e47x329, e47x303, e47x304, e47x242, e47x305, e47x262, e47x330, e47x307, e47x331,
+   e47x332, e47x333])
+ (.leaf [e47x19, e47x148, e47x334, e47x234, e47x24, e47x209, e47x135, e47x152, e47x335, e47x283,
+   e47x284, e47x235, e47x264, e47x318, e47x236, e47x172, e47x244, e47x192, e47x265, e47x285,
+   e47x52, e47x53, e47x286, e47x55, e47x56, e47x137, e47x58, e47x212, e47x288, e47x270, e47x154,
+   e47x63, e47x65, e47x66, e47x289, e47x68, e47x69, e47x271, e47x70, e47x71, e47x245, e47x319,
+   e47x313, e47x336, e47x272, e47x337, e47x238, e47x273, e47x223, e47x320, e47x322, e47x249,
+   e47x290, e47x338, e47x251, e47x292, e47x253, e47x255, e47x256, e47x295, e47x298, e47x299,
+   e47x300, e47x326, e47x301, e47x302, e47x339, e47x303, e47x304, e47x242, e47x305, e47x278,
+   e47x307, e47x308, e47x316])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.split (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))))
+theorem okg47x0x0f3 : certify 47 ds47 13 false (0, 1, 3) (0, -1, 0) (1, 0, 1) g47x0x0f3 = true :=
+  by decide +kernel
+/-- Subdivision tree `g47x0x0f4` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f4 : Tree := (.split (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x166, e47x167, e47x5, e47x6, e47x22, e47x23, e47x340, e47x341, e47x342, e47x170,
+   e47x343, e47x344, e47x239, e47x345, e47x346, e47x171, e47x210, e47x347, e47x236, e47x348,
+   e47x349, e47x50, e47x350, e47x351, e47x352, e47x353, e47x354, e47x355, e47x356, e47x357,
+   e47x358, e47x241, e47x359, e47x360, e47x173, e47x62, e47x361, e47x362, e47x363, e47x364,
+   e47x365, e47x366, e47x367, e47x368, e47x213, e47x369, e47x370, e47x371, e47x372, e47x373,
+   e47x374, e47x375, e47x376, e47x377, e47x378, e47x379, e47x380, e47x381, e47x382, e47x383,
+   e47x384, e47x385])
+ (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x279,e47x340,e47x341]))
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x279,e47x340,e47x341])
+ (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x279,e47x340,e47x341])))
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.split (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x166, e47x167, e47x4, e47x5, e47x6, e47x168, e47x8, e47x279, e47x135, e47x386,
+   e47x343, e47x387, e47x346, e47x171, e47x210, e47x347, e47x109, e47x388, e47x172, e47x47,
+   e47x389, e47x390, e47x50, e47x51, e47x110, e47x351, e47x352, e47x55, e47x56, e47x57, e47x391,
+   e47x358, e47x241, e47x360, e47x173, e47x392, e47x393, e47x394, e47x364, e47x196, e47x69,
+   e47x138, e47x395, e47x367, e47x213, e47x396, e47x397, e47x398, e47x399, e47x400, e47x369,
+   e47x223, e47x401, e47x402, e47x403])
+ (.leaf [e47x166,e47x167,e47x4,e47x5,e47x6,e47x35,e47x168,e47x8,e47x279]))
+ (.split (.leaf [e47x0])
+ (.leaf [e47x0])
+ (.leaf [e47x166,e47x167,e47x4,e47x133,e47x6,e47x35,e47x168,e47x8,e47x279])
+ (.leaf [e47x2,e47x166,e47x167,e47x4]))
+ (.leaf [e47x166, e47x167, e47x5, e47x6, e47x168, e47x279, e47x340, e47x341, e47x135, e47x386,
+   e47x343, e47x387, e47x346, e47x171, e47x210, e47x347, e47x109, e47x388, e47x172, e47x47,
+   e47x48, e47x49, e47x404, e47x52, e47x351, e47x352, e47x53, e47x55, e47x56, e47x57, e47x391,
+   e47x358, e47x241, e47x173, e47x392, e47x393, e47x174, e47x196, e47x138, e47x395, e47x367,
+   e47x139, e47x213, e47x215, e47x319, e47x398, e47x399, e47x405, e47x369, e47x223, e47x224,
+   e47x198, e47x199, e47x406, e47x186, e47x375, e47x407, e47x403, e47x408, e47x409, e47x202,
+   e47x410, e47x203, e47x411, e47x204, e47x412, e47x413])
+ (.split (.leaf [e47x166,e47x167,e47x4,e47x133,e47x6,e47x35,e47x168,e47x8,e47x279])
+ (.leaf [e47x2,e47x166,e47x167,e47x4])
+ (.leaf [e47x166,e47x167,e47x4,e47x133,e47x6,e47x22,e47x168,e47x8,e47x279])
+ (.leaf [e47x2,e47x166,e47x167,e47x4])))
+ (.split (.leaf [e47x2,e47x166,e47x167,e47x4])
+ (.leaf [e47x34,e47x166,e47x167,e47x4])
+ (.leaf [e47x2,e47x166,e47x167,e47x133,e47x35,e47x168,e47x8,e47x279,e47x37])
+ (.leaf [e47x2, e47x166, e47x167, e47x133, e47x168, e47x8, e47x279, e47x37, e47x135, e47x386,
+   e47x43, e47x171, e47x210, e47x109, e47x172, e47x47, e47x192, e47x49, e47x153, e47x110,
+   e47x111, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x358, e47x154, e47x392, e47x63,
+   e47x65, e47x174, e47x196, e47x69, e47x138, e47x139, e47x414, e47x184, e47x198, e47x199,
+   e47x415, e47x200, e47x112, e47x416, e47x417, e47x186, e47x89, e47x114, e47x418, e47x201,
+   e47x202, e47x203, e47x204, e47x205])))
+ (.split (.split (.leaf [e47x166, e47x167, e47x5, e47x6, e47x22, e47x23, e47x340, e47x341,
+   e47x342, e47x170, e47x343, e47x344, e47x239, e47x345, e47x346, e47x171, e47x210, e47x347,
+   e47x236, e47x348, e47x349, e47x50, e47x350, e47x351, e47x352, e47x353, e47x419, e47x354,
+   e47x355, e47x357, e47x212, e47x241, e47x359, e47x360, e47x173, e47x392, e47x361, e47x362,
+   e47x363, e47x364, e47x365, e47x366, e47x395, e47x368, e47x420, e47x369, e47x370, e47x371,
+   e47x199, e47x373, e47x374, e47x375, e47x376, e47x377, e47x378, e47x379, e47x421, e47x381,
+   e47x382, e47x422, e47x384, e47x423])
+ (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x169,e47x340,e47x341])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.split (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x279,e47x340,e47x341])
+ (.leaf [e47x166,e47x167,e47x5,e47x6,e47x22,e47x23,e47x279,e47x340,e47x341])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.split (.split (.leaf [e47x166, e47x167, e47x133, e47x22, e47x23, e47x279, e47x340, e47x341,
+   e47x386, e47x344, e47x387, e47x43, e47x346, e47x171, e47x210, e47x347, e47x388, e47x172,
+   e47x244, e47x192, e47x49, e47x404, e47x153, e47x52, e47x351, e47x352, e47x53, e47x286, e47x55,
+   e47x56, e47x391, e47x358, e47x241, e47x173, e47x392, e47x393, e47x174, e47x196, e47x138,
+   e47x395, e47x367, e47x139, e47x213, e47x214, e47x399, e47x369, e47x224, e47x81, e47x184,
+   e47x199, e47x424, e47x425, e47x406, e47x186, e47x89, e47x375, e47x426, e47x427, e47x428,
+   e47x429, e47x227, e47x187, e47x430, e47x228, e47x431, e47x432, e47x433])
+ (.split (.leaf [e47x18,e47x166,e47x167,e47x133,e47x6,e47x22,e47x168,e47x24,e47x279])
+ (.leaf [e47x18,e47x166,e47x167,e47x20])
+ (.leaf [e47x18,e47x166,e47x167,e47x133,e47x234,e47x22,e47x168,e47x24,e47x279])
+ (.leaf [e47x18,e47x166,e47x167,e47x20]))
+ (.split (.leaf [e47x18, e47x166, e47x167, e47x133, e47x22, e47x23, e47x24, e47x279, e47x386,
+   e47x344, e47x387, e47x43, e47x346, e47x171, e47x210, e47x347, e47x318, e47x236, e47x434,
+   e47x435, e47x192, e47x49, e47x404, e47x153, e47x351, e47x352, e47x53, e47x286, e47x55, e47x56,
+   e47x391, e47x358, e47x241, e47x359, e47x173, e47x392, e47x393, e47x65, e47x174, e47x363,
+   e47x436, e47x395, e47x367, e47x139, e47x437, e47x438, e47x199, e47x424, e47x406, e47x439,
+   e47x89, e47x375, e47x440, e47x441, e47x427])
+ (.leaf [e47x18,e47x166,e47x167,e47x133,e47x234,e47x22,e47x23,e47x24,e47x279])
+ (.leaf [e47x16])
+ (.leaf [e47x16]))
+ (.split (.leaf [e47x18,e47x166,e47x167,e47x133,e47x234,e47x22,e47x168,e47x24,e47x279])
+ (.leaf [e47x18,e47x166,e47x167,e47x20])
+ (.leaf [e47x16])
+ (.leaf [e47x16])))
+ (.split (.leaf [e47x166,e47x167,e47x20,e47x133,e47x234,e47x168,e47x24,e47x279,e47x209])
+ (.leaf [e47x166, e47x167, e47x20, e47x133, e47x168, e47x24, e47x279, e47x209, e47x135, e47x387,
+   e47x43, e47x171, e47x210, e47x109, e47x172, e47x47, e47x192, e47x49, e47x153, e47x110,
+   e47x111, e47x211, e47x53, e47x54, e47x55, e47x56, e47x137, e47x58, e47x358, e47x59, e47x392,
+   e47x65, e47x174, e47x196, e47x69, e47x138, e47x139, e47x213, e47x214, e47x215, e47x442,
+   e47x443, e47x219, e47x444, e47x445, e47x222, e47x223, e47x224, e47x225, e47x446, e47x226,
+   e47x227, e47x187, e47x228, e47x229])
+ (.leaf [e47x18,e47x166,e47x167,e47x20])
+ (.leaf [e47x18,e47x166,e47x167,e47x148]))
+ (.leaf [e47x16])
+ (.leaf [e47x16])))
+theorem okg47x0x0f4 : certify 47 ds47 13 false (0, 1, 3) (0, 0, 1) (1, 1, 0) g47x0x0f4 = true :=
+  by decide +kernel
+/-- Subdivision tree `g47x0x0f5` for the panelg47x0x0 case. -/
+noncomputable def g47x0x0f5 : Tree := (.split (.leaf [e47x1])
+ (.split (.leaf [e47x1])
+ (.leaf [e47x1])
+ (.leaf [e47x1])
+ (.leaf [e47x1]))
+ (.leaf [e47x17])
+ (.split (.leaf [e47x17])
+ (.leaf [e47x1])
+ (.leaf [e47x17])
+ (.leaf [e47x17])))
+theorem okg47x0x0f5 : certify 47 ds47 13 false (0, 1, 3) (0, 0, -1) (1, 1, 0) g47x0x0f5 = true :=
+  by decide +kernel
+end Sun273568.Panels

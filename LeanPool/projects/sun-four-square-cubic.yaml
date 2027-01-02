@@ -1,0 +1,41 @@
+slug: sun-four-square-cubic
+title: Sun's four-square cubic conjecture
+summary: >-
+  Every natural number is a sum of four integer squares whose coordinates
+  satisfy the cubic condition in Conjecture 4.4(ii) of Sun's refinement of
+  Lagrange's four-square theorem. The proof combines arithmetic reductions
+  with kernel-checked finite covering and pruning certificates.
+branch: number theory
+entry_module: LeanPool.SunFourSquareCubic
+authors:
+- RuochengYan20
+- QSMX816
+source:
+  title: Refining Lagrange's four-square theorem
+  authors:
+  - Zhi-Wei Sun
+  arxiv: 1604.06723v14
+  url: https://github.com/RuochengYan20/A273568-Lean/tree/3ae44d695ee00216584bd90606d9c9e5c5c6b
+  github_repo: RuochengYan20/A273568-Lean
+  commit: 3ae44d695ee00216584bd90606d9c9e5c5c6b
+  announcement_url: https://github.com/RuochengYan20/A273568-Lean/commit/342d0b3cd8c3
+  announcement_date: '2026-12-24'
+license: Apache-2.0
+status: verified
+provenance: mix
+provenance_evidence: >-
+  The upstream repository credits RuochengYan20 and formalization contributor
+  QSMX816. The three-square input explicitly adapts code from the Apache-2.0
+  Open Math Agents project at 8a720b7e018573f5850646404b2e95cf64b776db.
+  QuadPrune comes from the author's first public artifact at
+  342d0b3cd8c3cdbe09a157b0a2bcc626577f29b9 under the same Apache-2.0 license.
+main_declarations:
+- Sun273568.a273568_complete
+main_results:
+- declaration: Sun273568.a273568_complete
+  informal: >-
+    Every natural number is a sum of squares of four integers w, x, y, z with
+    x, y, z nonnegative and w + x + 2y − 4z equal to twice a nonnegative cube.
+  source_ref: Zhi-Wei Sun, Refining Lagrange's four-square theorem, v14, Conjecture 4.4(ii), p. 18.
+tags: [sums-of-squares, Diophantine-equations, verified-certificates]
+msc: [11E25, 11D09]

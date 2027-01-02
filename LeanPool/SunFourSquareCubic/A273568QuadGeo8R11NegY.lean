@@ -1,0 +1,3038 @@
+/-
+Copyright (c) 2026 RuochengYan20 and QSMX816. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: RuochengYan20, QSMX816
+-/
+module
+
+public import LeanPool.SunFourSquareCubic.A273568QuadGeoPool8
+public import LeanPool.SunFourSquareCubic.A273568QuadGeo8R11Tab
+meta import LeanPool.SunFourSquareCubic.CertificateHex
+
+/-! # Quad Geo8R11Neg Y -/
+
+@[expose] public section
+
+namespace Sun273568.Quad.Geo8.R11.NegY
+/-- Packed bitset 0 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask0 : Nat := sunMask% [
+  "aaaaaaaaaafaffafaaaafaffbbfbfbaafbbaefeeffafaaaaeeeeeeffffffaababaaabaaefbbbbbaaaaaag1",
+  "2/affefabbbbbfbaaaaabbfbfbffffffbfbfbbfffaaaaaaafa22a6f2f622f2222ff22af2ff3333f76666f6",
+  "6f6eff2a23f22a22feffffffaabffa223af622a2f22a22f2ffffff2a62fff62ef3a226f2ffffffbffbfbg1",
+  "2/6f6fff2a2af2aeaaefbaaaeaffffffaefeffbbbbfbaaaafaaeeaeaaaaaeaaaaaeeaaeaffffffffeabaef",
+  "aaaaeag13/afaffaeaefaeeefeeabaaeabffbfbffffffbbbffbafbfeaeeeffe72ba227a2f22722f267bfbf",
+  "f7b3f73722ab2726a26faaaaafa3e3e726afffbbaaa723a2f72aaa2722af2ffffff7f2e3f766ef27a2a22f",
+  "22af273fb73ffffff733f337f2a2272fbfa22a2a223a2226fef663ff2ffb3b3732fa23222e22222a2276ef",
+  "67e22a2ffffffff62b226ffffff22b2f2fffffffaaf3f26a6ff22f262aaaaef33f37fffffff7fbf33ffaaf",
+  "f22a2faf6a2f22fa232262f3fffffffb7337326227f26623f2f22323f333b2622ffafbabag12/2e2232fff",
+  "fff2e223f2627fa2f2233a62272g18/3fff372662f233b33f22a22fa22f2f22ffff33337f22223faafaaff",
+  "3333faaaaaf2262ffeababf223f2f22f22f2a22ffffffff2a62ff2636ff32222f26222fbg11/373f3f6f2a",
+  "2f2223ff6fee667f7f77f66f66f6feff777fff666e76fe6e66777f776eee7e676efffefeee67fe66feee66",
+  "6f6e6effffffeeefff66eef6766ef6667e6e77ff77ffffff777f776f6e66f66ef73fe2322f3222ffffff2f",
+  "f2ffff33733f3232af6a226f6666ffffff2fb2ffafbaab2f3226ffa2222f2222ffffff2f227faffefa6fa2",
+  "2f6ff2223ff7f7ffffff7f7ff72f2a222f62f233b3f32223f2262ff6f3f3ff3bb3f32222f2ffffff3333f3",
+  "6e76fef27fffaabafa32b2f6fbeafa22a2f2ffffff2a22ff2e2ef2ffffff2a22f233f3f3ffffff333ff3ef",
+  "eefea222f233b37faaaaaa62af2a22f2ff33337b6f223af2622a22a22a6f6f6f2222ffefbaaa66766eaaae",
+  "aaa2273affffff2a367f362efa22222a72222abbfbfbffffff333f3bffffffaafefe2aa622333333737f3f",
+  "22f2ff3b33f333223f3262a6a232622f222a2322ffaabfaf26322666e6e62223a3fffffffb333fffffff32",
+  "2a22373333f7f7f7ffffff333f33afabae2222f26aa22673fff772aff662f2fff3bf776aa23662e22662a2",
+  "26eaa22f62a2ffefbaae62b2f662a22662a326ffffff6aa23f66a6f662a32662a226f3f377g12/6fab6662",
+  "aff6baeeaafeaababaafaabafbffbbbffbbaaababaefaabafeaafeeeeeffeeffbabaafbabaafbabaafbfaa",
+  "aaffffffbbaabfbeaefabaaaaabfaaaafbfbfbffffffbbbfbbbfaeafbafaffaaaaaffffffffeafafbbfbff",
+  "ffffffabaabfaaefafaaaaafaaaaafafafffaabaffffffffaaaeafaafaafffffffafafbfafaeffeeeeefaa",
+  "aabfbbfbffffffffbbbfbfafaabfffffff66e6f666667e666fee76f6ff777777eeeefe6f6ff666ff676e66",
+  "7e6676ffeefeee77f7776fe6f6666666ffffff6e667f666ef666e66f67f6eeg12/777f776f6e666766f62f",
+  "a22fafaaef6f6f6f2ff2ff7f377fafabbf2fe22f6ff23f2f222fafa2ffafbaaf2fb22fffffff2f223fffff",
+  "ff2f26bf2ff6ffff262f3f662f7ff3ffffffffbfbfbf2f2a2f2f22ffbfbbbbaaaaaaaaaffabffaffbbbbfb",
+  "aafabaaaeaaaaaeaeaaaafaaeaaaffeafaaabafaaeaeaaafaaaaaaffffffaaaabfaeaefaffffffeaaaaabb",
+  "fffbffffffbbbfbbaffaebffeefe6ff6666e66666e6f66eefeff7f77f76e6e766e66666e66666e6ffe6e66",
+  "fffefeeeeffeeeefefefee6666ffffff6e66ff6e66f6fe66f6ee66f6g24/6f66f62ee2362a22e6fa2f26fe",
+  "f2ff3b33776aa237eaeabefaaebeffaa2eaabbffbbbbbf2a36266aa2363b3337ffffff2b223f6e26f72b22",
+  "2ffeeeee3bf37fffffff3f3f3f2f2b262a32f673b737623626622f2762f6ff73377762f636626626622626",
+  "6a262e6226fffabefe62bf26f2a6366a2626ffffff6fa63f666ef6ffffff62f6267bf7f7ffffff7f3f376f",
+  "2e26622ef632a3a22aa22222afa266f6ff33b37333af32ffffff22a2322faf2a22a2ffeabaaa67f6f622a2",
+  "222aaa2affffff6ee6ffaeaffe62a22322e22277f777ffffff33bf732faa2222a2f266e6e62222a2222fa2",
+  "22f2ffffffff3b33f32262a2f223a2af22aa2222ffaabaaa6676e622a2af2222f2fffffffa22bf3626fa26",
+  "22a2ffffffbbfbfbffffffbbbfbb2f2ba2aabefabbbbbfafaaaaebafaaabfeffbbbbfbabeabbffffffabaa",
+  "aaabafafabafffabfaabbbbbbfffffffafaaaaffffffafafbfafaffaefeeeeabaaaffbfbg14/afaaaaffff",
+  "ff32a22a2aa6af222f2a26f2ffbbbbfb2222fa22622a22223a2a626a2222ffaabfeaffffff22afaeeaaaaa",
+  "ffffff6e667f3626faf2f66ef2222a33f37bffffff333fbb2f2f2a2222fa2aafaf2a2f2f2a2f2f2affffbb",
+  "bfff2a2f7f6a6f2fffffff2a2f2f2f2g10/a3f2f6eef7f2aff2fffffff2a2f3fae3fff3b3fffaa2f6g13/3",
+  "f7f3f2f2f2fffffff26aa2f26aa32362f2fe6feffffffff373b33ffffffaeabaf2e3e2a362affaebaaa263",
+  "a26ffffffaeafaeffffff2f2a3f662ef2262a22272a26g18/2f2f26266af236a2623f22f2362f6276f6ff3",
+  "73373372272beeaea373a623e626af622ffffffff36326636a262f6f262ffffff3eff7f3636f3372262362",
+  "26f3ff377ffffff373f73bf2a623622f32ea32effffff322f22f2f3ffbbbbff23f3f2fa6f226223222b2b2",
+  "a2223ffaabbea22336622a332a22f23ffffff2f237f2627f26667e62223f233f773ffffff3f3f33ffffff2",
+  "2f3f3afaaa2a222a2aaafa2aff2fff333f7af22b2af62a2aa22a2eef6eea322ffaabaaab232fea2a2a2aaa",
+  "afag12/a6f6f2a22aa2a222affbfbfbffffffb33fb3ff6ee6afaafa"]
+
+/-- Packed bitset 1 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask1 : Nat := sunMask% [
+  "aaaaaaaaaafaffafaaaafaffbbbbfbaafabaeeeeeeafaaaaeeeeeeffffffaabaaaaabaaebbbbbbaaaaaag1",
+  "2/aefefabbbbbbaaaaaabbfbfbffffffbbbfbbfffaaaaaaafa22a2f2f222f2222ff222f2ff3333f36666f6",
+  "6f66ff2222f22a22faffffffaabffa2232f622a2f22222f2ffffff2a22fff626f22222f2ffffffbbfbfbg1",
+  "2/6f6eff2222f2aaaaefaaaaeaffffffaafaffbbbbfbaaaafaaaeaeaaaaaeaaaaaeaaaaaffffffffaabaef",
+  "aaaaeag13/afaffaeaefaeeeeeeaaaaeabbfbfbffffffbbbffbafafeaeeeefe72aa22722f22722f2273fbf",
+  "f733b73722a32726a22faaaaa7a2a2a722afffabaaa723a2f72aa22722af2ffffff7f2a3f762ef2722a227",
+  "22af273fb73ffffff733f337f2a2272faf222a22222a2226fef662ff2ff33b3732fa23222e22222a2226ee",
+  "66e22a2ffffffff22b226ffffff22a2f2fffffffaaf3f26a6ff22f222aaaaaf33f37fffffff3fbf33ffaaf",
+  "f22a2f2f6a2f22f2232262f3fffffff37337326223f26623f2f22323f333b2622ffaebabag12/262232fff",
+  "fff2e223f2626f2262232262232g18/3ffb332622f233b33f22222f222f2f22ffff33337f22223faaeaaff",
+  "3333faaaaaf2222ffaabaaf223f2f22f22f2222ffffffff2a22ff2626ff22222f22222fbbfbffffffff333",
+  "f3f2f2a2f2222ff6fee66777f77f66f66f6feff777f77666e76f66e66777f776e6e6e666effeefeee667e6",
+  "6f6ee666f6e66ffffffeeeeff666ef6666ef6666e6677ff77ffffff777f776f6e66f66ef62fa2222f2222f",
+  "fffff2ff2ffff33732f22322f62226f6666ffffff2f22ffafbaaa2f3226ffa2222f2222ffffff2f223faff",
+  "efa2f222f2ff2223ff373ffffff7f7ff72f2a222f22f233b3f32222f2222ff2f3f3ff3333f32222f2fffff",
+  "f3333f36e66fef22fffaabafa2232f6faaafa2222f2ffffff2a22ff2626f2ffffff2222f233f3f3ffffff3",
+  "33ff3efeefe2222f233b33baaaaaa222f2a22f2ff33337b2f223af2622a22222a6e6f6f2222ffafbaaa667",
+  "66eaaaaaa22222affffff2a223f2626fa22222a22222abbfbfbffffff333f3bffffffaafafa22a22233333",
+  "3333f3f22f2ff33337322223f2262222222222f222a2222ffaabfaf22322666e666222222fffffffb333ff",
+  "fffff22222233333377f777ffffff333f33afaaaa2222f262a22673bff762aff662f2ff73bf7762a23662e",
+  "22662a2266aa22e62a2ffeabaae62b2f662a22662a226ffffff6aa23f66a6f662a22662a22673f377g12/6",
+  "faa2662aff6baaaaabaaaaabaafaabafaffbbbbfbbaaababaefaabafaaafeeeeefeeeffbabaafbabaafbaa",
+  "aafbfaaaaffffffbaaabfbeaefabaaaaabfaaaabbfbfbffffffbbbfbbbfaaafbafaffaaaaaffffffffaafa",
+  "fbbfbffffffffaaaabfaaeaafaaaaafaaaaafafaaffaabaffffffffaaaaafaafaafffffffafafbfaeaeffe",
+  "eeeefaaaaafbbfbffffffffbbbfbfafaaafffffff66e6f6666666666f6666f6ff777777eeeefe6f6ff666f",
+  "f666e666e6666ffeefeee7777776fe6f6666666ffffff6e667f6666f666666f66f666g12/777f776f6e666",
+  "666f62fa22fafaaaf6f6f6f2ff2ff3f337fafaabf2f622f2ff22f2f222f2f22ffafbaaf2f322fffffff2f2",
+  "22fffffff2f223f2ff6ffff222f2f222f3ff3ffffffffbfbfbf2f2a2f2f22ffbbbbbbaaaaaaaaaffaaafaf",
+  "fbbbbfbaafabaaaeaaaaaaaaaaaafaaaaaaffaabaaaaabaaeaaaaafaaaaaaffffffaaaabfaeaefaffffffa",
+  "aaaaabbfbfbffffffbbbfbbaffaaaeeeefe6ee6666e66666e6f66eefeff7f77776e66766e66666e66666e6",
+  "ffe6e66ffeefeeeeefeeeeeeeef6e6666ffffff6e667f6e66f6fe66f66e66f6g24/6e66f62aa2262a2226f",
+  "a2f26faf2ff3b33772a2236aaeaaefaaaaeff222eaaaaffbbbbbf2a32262aa2263b3337ffffff2a223f2e2",
+  "6f62a222feeeeee3bf37fffffff3b3f372f2a262a22f673b737622626622f2662f6ff73377762f63662662",
+  "66226266a262e6226ffeabefe623f26f2a626622626ffffff6f263f6626f6ffffff62f62673f777ffffff7",
+  "f3f376f2e266226f622a22222a22222af2266f6ff33b37322af32ffffff22a2222faf2a22a2ffaabaaa66f",
+  "6f622a22222a222ffffff6ee67faeaefa22a22222a22277f777ffffff33bf332faa2222a2f266e6e62222a",
+  "2222fa222f2ffffffff3333b32262a2f222a22f22aa2222ffaabaaa6676e622a2af2222a2fffffffa22bf2",
+  "626f22222a2ffffffbbfbfbffffffbbbfbb2f2aa2aaaafabbbbbbabaaaaabafaaabfaffbbbbfbabaabafff",
+  "fffabaaaaabafafabafffabbaaabbbbbfffffffabaaaaffffffabafbfafaefaefeeeeabaaafbbfbfbg12/a",
+  "faaaaffffff22a22a22222f222f2a22f2ffbbbbfb2222fa22622a22222a2a222a2222ffaabfaaffffff22a",
+  "f2aaaaaaaffffff6e667f2626faf2f22af2222a33f37bffffff333f3b2f2f2a2222fa2aaf2f2a2f2f2a2f2",
+  "f2affffbbbfff2a2f3f2a6f2fffffff2a2f2f2f2g10/a3f2f6eef6f2aff2fffffff2a2f3f2e2fff3b3fff2",
+  "a2f2g13/3b3f3f2f2f2fffffff26aa2f262a22262f2f66feffffffff373b33ffffffaeaaaf2e2a2a262aff",
+  "aebaaa263a26ffffffaeafaaffffff2e2a3f262ef2262a22262a22g18/2f2f22262af236a2623f22f2362f",
+  "6276f6ff373373362272beeaea3622623e226af622ffffffff36326636a262f6f262ffffff3eff7f3626f2",
+  "36226236226f37f373ffffff373f733f2a623622f222a322ffffff222f22f2f3ffbbbbff22f3f2f26f2222",
+  "23222a232a2223ffaabbaa22332622a322222f22ffffff2f233f2627f26667662223f233f373ffffff3f3f",
+  "33ffffff22f3f2afa2a2a222a2a22fa2aff2ffb333f3af22b2af62a2a222a2eef6eea222ffaabaaaa232f6",
+  "a2a2a2aaaafag12/a6f6f2a222a2a222afbbfbfbffffffb33fb3ef6ee6afaafa"]
+
+/-- Packed bitset 2 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask2 : Nat := sunMask% [
+  "aaaaaaaaaafaffafaaaafaffbbfbfbaafbbaefeeffafaaaaeeeeeeffffffaababaaabaaefbbbbbaaaaaag1",
+  "2/affefabbbbbfbaaaaabbfbfbffffffbfbfbbfffaaaaaaafa22a6f2f622f2222ff222f2ff3333f76666f6",
+  "6f6eff2a23f22a22feffffffaabffa223af622a2f22a22f2ffffff2a62fff62ef32226f2ffffffbffbfbg1",
+  "2/6f6fff2a2af2aeaaefbaaaeaffffffaefeffbbbbfbaaaafaaeeaeaaaaaeaaaaaeeaaeaffffffffeabaef",
+  "aaaaeag13/afaffaeaefaeeefeeabaaeabffbfbffffffbbbffbafbfeaeeeffe72ba22722f22722f2673fbf",
+  "f733f73722ab2726a26faaaaafa3e3e726afffbbaaa723a2f72aaa2722af2ffffff7f2e3f766ef27a2a22f",
+  "22af273fb73ffffff733f337f2a2272fbfa22a2a223a2226fef663ff2ff33b3732fa23222e22222a2276ef",
+  "67e22a2ffffffff62b226ffffff22b2f2fffffffaaf3f26a6ff22f262aaaaef33f37fffffff7fbf33ffaaf",
+  "f22a2faf6a2f22fa232262f3fffffff37337326227f26623f2f22323f333b2622ffafbabag12/2e2232fff",
+  "fff2e223f2627fa2f2233262272g18/3fff372662f233b33f22a22f222f2f22ffff33337f22223faafaaff",
+  "3333faaaaaf2262ffeababf223f2f22f22f2a22ffffffff2a62ff2636ff32222f26222fbg11/373f3f6f2a",
+  "2f2223ff6fee667f7f77f66f66f6feff777fff666e76fe6e66777f776eee7e676efffefeee67fe66feee66",
+  "6f6e6effffffeeefff66eef6766ef6667e6e77ff77ffffff777f776f6e66f66ef73fe2322f3222ffffff2f",
+  "f2ffff33733f32322f6a226f6666ffffff2fb2ffafbaab2f3226ffa2222f2222ffffff2f227faffefa6fa2",
+  "2f6ff2223ff7f7ffffff7f7ff72f2a222f62f233b3f32223f2262ff6f3f3ff33b3f32222f2ffffff3333f3",
+  "6e76fef27fffaabafa32b2f6fbeafa22a2f2ffffff2a22ff2e2ef2ffffff2a22f233f3f3ffffff333ff3ef",
+  "eefe2222f233b37faaaaaa62af2a22f2ff33337b6f223af2622a22a22a6f6f6f2222ffefbaaa66766eaaae",
+  "aa22273affffff2a367f362efa22222a72222abbfbfbffffff333f3bffffffaafefe22a622333333737f3f",
+  "22f2ff3333f333223f3262a62232622f222a2322ffaabfaf26322666e6e62223a3fffffffb333fffffff32",
+  "2a2237333377f7f7ffffff333f33afabae2222f262a22673fff772aff662f2fff3bf7762a23662e22662a2",
+  "266aa22f62a2ffefbaae62b2f662a22662a326ffffff6aa23f66a6f662a32662a22673f377g12/6fab6662",
+  "aff6baeeaafeaababaafaabafbffbbbffbbaaababaefaabafeaafeeeeeffeeffbabaafbabaafbabaafbfaa",
+  "aaffffffbbaabfbeaefabaaaaabfaaaafbfbfbffffffbbbfbbbfaeafbafaffaaaaaffffffffeafafbbfbff",
+  "ffffffabaabfaaefafaaaaafaaaaafafafffaabaffffffffaaaeafaafaafffffffafafbfafaeffeeeeefaa",
+  "aabfbbfbffffffffbbbfbfafaabfffffff66e6f666667e666fee76f6ff777777eeeefe6f6ff666ff676e66",
+  "7e6676ffeefeee77f7776fe6f6666666ffffff6e667f666ef666e66f67f6eeg12/777f776f6e666766f62f",
+  "a22fafaaef6f6f6f2ff2ff7f377fafabbf2fe22f6ff23f2f222f2fa2ffafbaaf2fb22fffffff2f223fffff",
+  "ff2f26bf2ff6ffff262f3f662f7ff3ffffffffbfbfbf2f2a2f2f22ffbfbbbbaaaaaaaaaffabffaffbbbbfb",
+  "aafabaaaeaaaaaeaeaaaafaaeaaaffeafaaabafaaeaeaaafaaaaaaffffffaaaabfaeaefaffffffeaaaaabb",
+  "fffbffffffbbbfbbaffaebffeefe6ff6666e66666e6f66eefeff7f77f76e6e766e66666e66666e6ffe6e66",
+  "fffefeeeeffeeeefefef6e6666ffffff6e66ff6e66f6fe66f66e66f6g24/6f66f62ee2362a22e6fa2f26fe",
+  "f2ff3b33776aa237eaeabefaaebeffaa2eaabbffbbbbbf2a36266aa2363b3337ffffff2b223f6e26f72b22",
+  "2ffeeeee3bf37fffffff3f3f3f2f2b262a32f673b737623626622f2762f6ff73377762f636626626622626",
+  "6a262e6226fffabefe62bf26f2a6366a2626ffffff6fa63f666ef6ffffff62f6267bf7f7ffffff7f3f376f",
+  "2e26622ef632a3a222a22222afa266f6ff33b37333af32ffffff22a2322faf2a22a2ffeabaaa67f6f622a2",
+  "222aaa2affffff6ee6ffaeaffe62a22322e22277f777ffffff33bf732faa2222a2f266e6e62222a2222fa2",
+  "22f2ffffffff3333f32262a2f223a22f22aa2222ffaabaaa6676e622a2af2222f2fffffffa22bf3626fa26",
+  "22a2ffffffbbfbfbffffffbbbfbb2f2ba2aabefabbbbbfafaaaaebafaaabfeffbbbbfbabeabbffffffabaa",
+  "aaabafafabafffabfaabbbbbbfffffffafaaaaffffffafafbfafaffaefeeeeabaaaffbfbg14/afaaaaffff",
+  "ff32a22a22a6af222f2a26f2ffbbbbfb2222fa22622a22223a2a626a2222ffaabfeaffffff22afaeeaaaaa",
+  "ffffff6e667f3626faf2f66ef2222a33f37bffffff333fbb2f2f2a2222fa2aafaf2a2f2f2a2f2f2affffbb",
+  "bfff2a2f7f6a6f2fffffff2a2f2f2f2g10/a3f2f6eef7f2aff2fffffff2a2f3f2e3fff3b3fff2a2f6g13/3",
+  "f7f3f2f2f2fffffff26aa2f26aa32362f2f66feffffffff373b33ffffffaeabaf2e3e2a362affaebaaa263",
+  "a26ffffffaeafaeffffff2f2a3f662ef2262a22272a26g18/2f2f26266af236a2623f22f2362f6276f6ff3",
+  "73373372272beeaea373a623e626af622ffffffff36326636a262f6f262ffffff3eff7f3636f3372262362",
+  "26f3ff377ffffff373f733f2a623622f326a32effffff322f22f2f3ffbbbbff23f3f2fa6f226223222b2b2",
+  "a2223ffaabbea22336622a332222f23ffffff2f237f2627f26667e62223f233f773ffffff3f3f33ffffff2",
+  "2f3f3afaaa2a222a2a2afa2aff2fff333f7af22b2af62a2aa22a2eef6eea322ffaabaaab232fea2a2a2aaa",
+  "afag12/a6f6f2a22aa2a222affbfbfbffffffb33fb3ff6ee6afaafa"]
+
+/-- Packed bitset 3 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask3 : Nat := sunMask% [
+  "effeffbffafeffffaffffag17/eg11/eeeffffffbffabfffffeefffffffffabeg12/affeffbfffffbffbbg",
+  "13/bg11/effefeeafeffffabffefeg16/eeeg15/abg10/abffffefffffaaffffbfbffffffffeafaffffaef",
+  "feefeg32/eaeaffffffffbbbbfbffffffbg11/bbbbfbbffbfbfffffffbbg21/bbbffbg13/bfbg14/bbbbfb",
+  "g12/bfbfffbfbffbg14/ef6eff6f66g14/6ef6ff6e66fffffffffefeff6fffffffeeffffefffffffff6ef6",
+  "g15/effff6efeff7ff7g16/77fffef7fffffe3fffff33af6b7fff773ffeffffffff3fae7377ff22fffffff",
+  "efefe76eg22/7fefeffffffffbfffbfaeffffffffbbbg17/bfbbffbeff32aefeffa2ff6fee7e2e2f3g13/3",
+  "6227f37e23fffffffffbbbb6667g22/73b7ffffff6e76ffbfbfff3f37f3g30/66e6f6ffffffeeefefeeefe",
+  "g15/efffffffeffffffffeffeffffffffeffffeeffefeeffefffefffffffffeeg11/eeg27/efffefeeefff",
+  "6feeff7f7f7ffeffeff6feffffffff766f76fffe66g12/7f6ffffefeeef7fff6ffffffff6eefffffffeeg1",
+  "1/66ef6g18/777f776ffef7fe6eff3ff7ff2fb62ag18/3fb632bfeeeag18/bfbeab6fffe6ffaf2ag12/afb",
+  "effaffeff6fa6ff7ff7f7fffff7ffffff7ffff76fbe23afe6f633f3ff3373fbfffff7f7f3ffffffff3373f",
+  "3g19/77ffffbfbff77fff7fbfffbf3f3f7fffffffbfbffbg11/7f77f7fbfff7ffffff337ff3fffffff373f",
+  "f3fb3ffbfaffa6fbf3aag11/7f223aff62bag12/7ff7ffffbaba6f7ffebfbfbbff67feffffff2f36ffffff",
+  "ffafaefag18/bfffbbffffffaffefe2af6ff33f33f7bff3faff2ffffffff33ff3f33f2g11/aee67f7ffbef",
+  "fafeeffee66ffeef7f3affffffffbf3fffffffff2fefe3ff33ff7g10/b3ff3faffbefeaffff6ea2ff73fff",
+  "ffaaff662f2ffffffff7aaf3673f63fffffffffbbaff7f7ffffbaff67fffef2af2ef7e3a6fffffffabaffe",
+  "faeff6fa7f6f7b337f3ff7g13/6fbbf762aff6befefffeffbafaffaabafbffffffffbafababbfffbffffff",
+  "fefeeg14/effefbffffffffaaeffffffbffag14/bffbbbfbg10/bfffbbbffeeffefefffaaafffffffffeaf",
+  "afbg11/bbbbbfbbeg15/efefffbbbaffffffffaaafbffbfaefffffffafbfffafaeffeeeeffbbbbg14/bbbf",
+  "bfffbaffffffff66e6ff6f66fefeefee76f6fffffffffeeefe7f6ff6fffffffefefefffffffefeee77fff7",
+  "g18/6ef6fffffeff67e6g21/77ff7effee76f6ef67ff7ffffffff7f7f7f6ff6g10/effffff67g10/effefe",
+  "7fffffeff6g13/67ffffffff6ff6ffeffeffff66ff7f77g26/6f66ffffbbfffaaaaaaaaffafffaffffffff",
+  "bffababbeaaafffffffbffaaeeeffffafaaaffffffafafaffbeaaeffffffbbbbffafeefffffffffbbbbbfb",
+  "g16/affaebfffffe6fffffeeef6e6e7f6eeeg10/7f6ffe7fff66g12/6efffffeffeeefffeeffefefff6fe6",
+  "ffffff6eg11/e6ff6ff7ff7g24/6ffff62ee3fffffffffb3f37fef2fffffffffee677fbeabeg12/eeg10/6",
+  "effe66eaffefb73b7ffffff6b32ffffefff2b26g20/3fbf3f7f3b372af2f67bb7fffbbeaffeefaf7bf6fff",
+  "fffff7ef6ff7f6f2g10/eef7e67fffabeff7effeffbef3ffb6fafffffff7fb6ffffeeffffffff7bf73ffbg",
+  "16/7f3f3f7a2eff33b3ff2aa26a2aefa266f6ffffffff33af32g14/bfaa66e7fffabfaf77fff722af2afbe",
+  "aaeffffff7ef6ffafafff67a6f337fb73f7ff7fffffff3fbfffffba2f26a2f66g11/2fffaa7ff3ffffffff",
+  "3ff3fbbff2aag12/6ff7g12/ee2fffeffffffefffffffff2ffbffefffff7fbg24/effbebaffefeffffffaf",
+  "aaaaebafaaabfefffffffffbeabbg13/bbfafefeffffbfaag15/ebaeffffffafbfffbfbfffefeefeffffff",
+  "fbg16/effeefffffffffa2ffafa6ffaf2f2faff2ffffffffbf33ffbff2ag10/aefef67ffbfbfefffffffaf",
+  "afffffeaffffffffef76ffffeefffff7fffff3bfffff7fffffffff3fffaf3faffffffffeefffeaafbfffff",
+  "ffebg11/eef7ffb6g10/abfffeg12/effefeeef7fffffefffffffee7fffefbffffb3ffffb3f7g15/7f7fef",
+  "3f3fffffff6ffeffffffff3fffbfeffeffffffff3ffbb3g18/7fffffbffabaefffeeg10/aeffffff2ffaff",
+  "effeffffffff3ffbf7g18/2fffe72ffaf677f7ff7ff7g20/77f777g19/7f7ffffffff77g11/7f7f7g19/7f",
+  "ff77ff77g13/77ff77ffff777ff7f7afafffffffff3bffa2f3f7g16/6fa2fffffffbbfabf767ffbbbfea67",
+  "7fe6fffffff3ffa7ffffff2f37ffafefff6767f7337ffff3fff7ffffff3f3fb3g14/ebffffe3bbfaeff3ff",
+  "fbg10/63f2ff63a2g14/e7fffafbaaf67fffffefeffbebfeg19/27ff2f3f7bg14/7ffb3ff7fe7ffebfe"]
+
+/-- Packed bitset 4 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask4 : Nat := sunMask% [
+  "affeffbffafeffffaffffag17/eg11/eeeffffffbffabfffffeefffffffffabeg12/affeffbfffffbffbbg",
+  "13/bg11/effefeeafeffffabffefeg16/eeeg15/abg10/abffffefffffaaffffbfbffffffffeafaffffaef",
+  "feefeg32/eaeaffffffffbbbbfbffffffbg11/bbbbfbbffbfbfffffffbbg21/bbbffbg13/bfbg14/bbbbfb",
+  "g12/bbbfffbfbffbg14/6f6eff6f66g14/6ef6ff6e66fffffffffefeff6fffffffeeffffefffffffff6ef6",
+  "g15/effff6ef6ff7ff7g14/7f77fffef7fffffe3fffff33af6b7fff773ffeffffffff3fae7333ff22fffff",
+  "ffefefe76eg22/3fef6ffffffffbfffbfaeffffffffbbbg17/bfbbffbeff32aefeffa2ff6fe67e2e2f3g13",
+  "/36227f37623fffffffffbbbb6667g22/73b7ffffff6e76ffbfbfff3f37f3g30/6666f6ffffffeeefefeee",
+  "feg15/efffffffeffffffffeffeffffffffeffffeeffefeeffefffefffffffffeeg11/eeg27/efffefeeef",
+  "ff6feeff7f7f7ffeff6ff6feffffffff766f76fffe66g12/7f6ffffefeeef7fff6ffffffff6eefffffffee",
+  "g11/66ef6g18/777f776f7ef7f66ef73ff7ff2fb62ag18/3fb632bfeeeag18/bfbeab6fffe6ffaf2ag12/a",
+  "fbeffaffeff6fa6ff7ff7f7fffff7ffffff7ffff72fbe232fe6f633f3ff3373fbfffff7f3f3ffffffff337",
+  "3f3g19/77fffbbfbff77fff7fbfffbf3f3f7ffffffbbfbffbg11/7f77f7f3fff7ffffff337ff3fffffff37",
+  "3f73fb3ffbfaffa6fbf3aag11/7f223aff623ag12/7ff7ffffbaba6f7ffebfbfbbff67feffffff2f36ffff",
+  "ffffafaefag18/bfffbbffffffaffefe2af6ff33f33f7bff3f2ff2ffffffff33ff3f33f2g11/aee67f7ffb",
+  "affafeeffee66ffeef3f3affffffffbf3fffffffff2fefe3ff33ff7g10/33ff3faffbefaaffff6aa2ff73f",
+  "ffffaaff662f2ffffffff7aaf3673f63fffffffffbbaff7f7ffffbaff67fff6f2af2ef3e3a6fffffffabaf",
+  "fefaeff6fa7f673b337f3ff7g13/6fbbf762aff6bafefffeffbabaffaabafbffffffffbafababbfffbffff",
+  "fffefeeg14/effefbffffffffaaeffffffbffag14/bffbbbfbg10/bfffbbbffeeffefefffaaafffffffffe",
+  "afafbg11/bbbbbfbbeg15/efefffbbbaffffffffaaafbffbfaefffffffafbfffafaeffeeeeffbbbbg14/bb",
+  "bfbfffbaffffffff66e6ff6f66fefeefee76f6fffffffffeeefe7f6ff6fffffffefefefffffffefeee77ff",
+  "f7g18/6ef6fffffeff67e6g20/777f776ffe676f66f67ff7ffffffff7f7f7f6ff6g10/efff7ff67g10/eff",
+  "efe7fffffeff6g13/67ffffffff6ff6ffeffeffff66ff7f777g25/6f66ffffbbfffaaaaaaaaffafffaffff",
+  "ffffbffababbeaaafffffffbffaaeeeffffafaaaffffffafafaffbeaaeffffffbbbbffafeefffffffffbbb",
+  "bbfbg16/affaebfffffe6fffff6e6f6e6e7f66eeg10/7f6ff67fff66g12/6efffffeffeeefffeeffefefff",
+  "6fe6ffffff6eg11/e6ff6ff7ff7g24/6ffff62ee3fffffffffb3f37fef2ffffffff7ee677fbeabeg12/eeg",
+  "10/6e7fe66aaffefb73b7ffffff2b32ffffefff2b26g20/3f3f3f3f3b372af2f67bb7fffbbeaffaefaf7bf",
+  "6ffffffff7af6ff7f6f2g10/eef7e67fffabeff7effeffbef3ffb6fafffffff7fb6ffffeeffffffff7bf73",
+  "ffbg16/7f3f3f7a2eff33b3ff2aa26a2aefa266f6ffffffff33af32g14/bfaa66e7fffabfaf77fff722af2",
+  "afbeaaeffffff7ef6ffafafff63a6f333f373f7ff7fffffff3fbfffffba2f26a2f66g11/2fffaa3ff3ffff",
+  "ffff3ff3fb3ff2aag12/6ff7g12/ee2fffeffffffefffffffff2ffbffefffff7fbg24/affbebaffefeffff",
+  "ffafaaaaebafaaabfeffffffffbbeabbg13/bbfafefefffbbfaag15/ebaeffffffafbfffbfbfffefeefeff",
+  "fffffbg16/effeefffffffffa2ffafa6ffaf2f2faff2ffffffffbf33ffbff22g10/aefef67ffbfbfefffff",
+  "ffafafffffeaffffffffef76ffffeefffff7fffff33fffff7fffffffff3fffaf3f2ffffffffeefffeaafbf",
+  "ffffffebg11/e6f7ffb6g10/abfffeg12/e7fefeeef7fffffefffffffee7fffefbffffb3ffffb3f7g15/7f",
+  "7fef3f3fffffff6ffeffffffff3fffbfeffeffffffff3ffbb3g18/7fffffbffabaefffeeg10/aeffffff2f",
+  "faffeffeffffffff3ffbf7g18/2fffe72ffaf677f7ff7ff7g20/77f777g19/7f7ffffffff77fff7fffffff",
+  "7f7f7g19/7fff77ff77g13/77ff77ffff777ff7f7afafffffffff3bffa2f3f7g16/6fa2fffffffbbfabf76",
+  "7ffbbbfea677fe6fffffff3ffa7ffffff2f37ffafefff6767f7337ffff3fff7ffffff3f3fb3g14/ebffff6",
+  "3bbfaeff3fffbg10/63f2ff63a2g14/67fffafbaaf67fffffefeffbebfeg19/27ff2f377bffbg11/77fb3f",
+  "f7fe7ffebfe"]
+
+/-- Packed bitset 5 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask5 : Nat := sunMask% [
+  "fffeg35/eg23/bfffffffeg10/bg19/bfffffbfffbg13/bg17/eefeffffbfffeg18/efeg16/bg16/eg13/b",
+  "g20/eg35/eefafffffffffbbffbg21/bfbfffbfbffffffffbg22/bg19/bg34/bfffffbg25/7g15/7ff7g44",
+  "/7g23/7fffff7ff7g17/7fffff7ffffff3ffffff3fffbg21/e7377ff23fffffffffefffeg25/efeg24/bbg",
+  "21/bffffff36fefeffa7ffffffff2g18/6a77fbfefbfffffffffbfbbeeeg24/7b7ffffff7ef7g13/7g30/e",
+  "6f7f6fffffffeffeg29/eg25/eefffffeffeg13/eeg52/7ffeffff7f7g20/77f77fffe67g22/eeg16/efff",
+  "fffffeg45/7fe7eg12/3ag20/bf3bbfefeg23/effffffeffff2eg24/efag27/7fff7faffffefffffffb7ff",
+  "bfffff7g14/73f3g35/7fbfffffffff7fffffffffbg14/7f77f7fffff7ffffffbb7ff3fffffffbfbfffff3",
+  "ffffeffaffff3ag14/73baff73bbg21/bbag10/bfffe7g61/eeafeg30/bffbfag11/aefefffffffffafeef",
+  "ffffeffeffffbag44/bfffffffbffeaffff7g16/6g17/6fffeg26/effffefffffefffff6g18/effff6ffff",
+  "f7g18/7g11/beffffffffbafffffag13/efbbag16/eg14/eg13/bafffffffbffbg14/bffbbg13/bffffbg1",
+  "3/aaag12/eg15/bfffbbeg17/efffbfbbfffffffffafffffffbefffffffafbfffffffffefffffbbg16/bbf",
+  "fffffbbffffffff66e7ffff6ffeffffeg14/eefff7feff7fffffffffefeg10/eff7fff7g19/ef6g33/77ff",
+  "7ffffff6f7ef6g146/bbfffaafeabffffbg15/afag16/eaefeffffffbfag14/eaeg26/bfbg20/bffbfbfff",
+  "ffeg144/6ef7g27/ef677fbg29/efff7fffffffff3b7g18/ag29/7ffbf72af2f7fff7g27/ef6ffff6g16/e",
+  "eg10/effffffff7fff6g12/6g18/7g21/7fffff7g10/abf6f2fffa2g13/7bff7g14/bfbaffffffffbfaff7",
+  "fff777ff3ffffbaefffffffffeffffffffefbffb37fbf3g14/bfffffff7f37b7f76g11/2fffeg22/7eg31/",
+  "7fffeg58/bg18/aaefffaag14/eabbg27/bag15/ebaeffffffafbfffffffffefeg42/effffefffffff6g15",
+  "/77g22/efffffffeg15/eeg11/6g17/7bfffff7fffffffff7fffff7fbffffffffeeffffeafbg21/ef7fff6",
+  "g11/bfffeg18/eff7fffffefffffffeeg12/3g23/7fffffffbfffffff6ffeg12/bg17/b3g28/bbg16/afff",
+  "ffff3ffeg14/3ffff7g18/bffffffffef777f7g27/7g35/7g13/7f7g23/77ff77g18/7ffff7f7ff7ffbfag",
+  "35/6fa3g14/efffbfbfeaf7fff6g10/a7ffffff7ff7g10/6ff733fffffffff7g11/7g50/67eg15/effffff",
+  "baaf77fffffffefffebfeg20/7ff2f7f7g15/7fff3ff7ff7fffbfe"]
+
+/-- Packed bitset 6 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask6 : Nat := sunMask% [
+  "eafefeg13/bg16/effeffeffeeeg13/afbg11/bbfffffag19/bfffbfffffffbbfbg17/aaffbfffe66f6fff",
+  "6fffeg19/efefeffffff6f7ff6g13/effffff7ef6fff7f7ff76f6ffffff6e76ffffffffef7g33/6e7ef6ff",
+  "bffffbfffbffffffbg12/bbbfbbffffbbbbffbffbffffbg12/bbffffbg18/bg20/bg13/bffbbfbg11/bbfb",
+  "ffffbbg20/7bf3ffffffffbfbbffbf3g15/bb3ffffbffff3bg22/3ff3ff7ff7ffff77g10/73fffbfbfffbf",
+  "f6ffbf2fbfffaffffff3ffbg10/aa7367ea2273bf37fffe7feeeeg22/baf6fffffffeg10/bffffbfffffff",
+  "bfb7g12/bffffff36aafaffa3feffff7eg19/6a37fafebbfaff7f3ffb33bg27/3b7ffffffbeb3ffffffffb",
+  "fbf37g30/e6e7f67ff3fff2ffafffffff33g11/3f7ffaffbag10/bfffafffffffbffffffff7ff3ag13/6ef",
+  "7ffffffffbfffbf77ffffbg17/6fffefffffff7ffef6ffff7g10/efffffffff67f76fffe6f777f77ffff7e",
+  "fffefffeffeg12/6ffffeffffffffeg43/e6ff7fff77fffffffff2ag22/3bffefaa6fefeeg16/efffff3ef",
+  "fef2effefeeffffff6fefffffffffefef3fffff7g19/6fef6beffffafffffffefffbfffffffffbg10/aafa",
+  "ffffffbfbffbfffefeffffffbebbffffbafeffebfeffbefeffffffeeaag20/bg13/bffbffeeffffeafa77f",
+  "7fffeffeeg20/77feff6fee67e7efffefeg11/efffffffffefeeff67ffffffff6eg47/efffeg289/afffaf",
+  "fffbaffffffbafbfffffffffefbbaffffffbbffbfffffefffffffbafbefbffbbffffbfffffbaeffffffbff",
+  "bg33/bfffbbg11/eaaeg14/bbfbg10/bfbfabffffabeeefffffffffefffbbfbg17/bafffffffafafffffff",
+  "ffefeg22/bffffffaaffffffff66e6f6fffffefffffff7fefffffffffeeffefffffff7ff7fffe6feeefeff",
+  "feffeffff7f77feg16/ee6g12/7g20/7fff76fee7f67fef6g146/bbfbfeffeaffffffbffag11/afaafeaea",
+  "bffffbffafeaefaefffffbfbffffffffabffffaaefffffffbfbbg38/affaebffffff6ffff6feff6eg20/6f",
+  "ff6fff6g13/effffffeffeffffffeffffffff6ff6ffffffeeg18/7ff7g30/eef7f7g13/efefffffffffaf2",
+  "3febffbffbfefffffaffbbg14/37fff7b7fff3b7ffffffaff2ffffffffafff7fffffffbbfbg17/bffaaf2f",
+  "7f7f7f7feg10/6ffefffffffff6f6f7676f7f7f667fffe67feeeeffffffffeffff7ffe77fff66f7ffffff6",
+  "fe6g14/7fff7g19/6f6eff6f6ef7f6f3f2faff6g20/3bf77ffffff37b7b3ffbf3afffffffaffaffff7f77f",
+  "b337ffbbaeffffffeffeffffffffefbffb77ff77f7f777ffffffffbff3fffa3b33b7f36g17/7ffbg11/3ff",
+  "6ffeg11/6ffffffffbffbfffffeff7ff3g17/3g20/bg17/7ffbffaffefffbbbffffffaaffffffabfefffff",
+  "ffffbeabbffffffabaefbffffffafaffffbfbabbfbbbfffffffffaaaeffffffafafffffffffefeg27/efee",
+  "g11/6faffffbg10/eg10/a6faffffffffa63affe66effaeffffbfebffffffffaffeffaebeffffffffe6g12",
+  "/7efff7fffff77fffffffffbffbffaf2bffa6ff7aaffffaff2fffffff6g12/e6fff6f6f7fffffffffafffa",
+  "g13/bf3fffef7fffffaffffffffebg11/3g23/7f7f2fff2fffffff66fefffefffeffffffe6fefffffffff7",
+  "fbb3ffffffefffefffffffbefeffbefbabg16/aeffffff3ffag13/37ffff7g18/affffff6faf2fff3f3fff",
+  "ffbg21/bfbffffffbfff7bfffffbg12/bffbf7fff777fff3f7ffffffbg15/73fff77fbg15/77ffff7bbff3",
+  "ffffaffeg13/3fbg18/b27fafb2fffffffbafffbbbbfbbff3f7g10/b7ffffff7f67g10/6ff777f7f7b3f7f",
+  "7g11/7ffffff37f3f3fffbf2g15/bg16/6fe2fb27e2fffffffbaffffabbabff33feffa3a7ffabfeg20/3fb",
+  "3f777g15/73ff3ff6fefffaffb"]
+
+/-- Packed bitset 7 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask7 : Nat := sunMask% [
+  "eafafefbg11/bfbg14/effeffaffeaeg12/bafbg11/bbfffffag19/bfffbfffffffbbfbg17/aaffbfbfe66",
+  "f6fff6fffeg19/efefeffffff6f7ff6g13/effffff7ef6fff7f7ff76f6ffffff6e76ffffffffef7g33/6e7",
+  "ef6ffbbfffbfffbffffffbg12/bbbfbbffffbbbbffbffbbfffbg12/bbffffbg18/bg20/bg13/bffbbfbg11",
+  "/bbf3ffffbbg20/3bf3ffffffffbfbbffbf3g15/3b3ffffbffff3bg22/3ff3ff7ff7ffff77ffffffff3f73",
+  "fffbfbfffbff6ffbf2f3fffaffffff3ffbg10/aa3323ea2233bf37fffe7feeeeg22/baf6fffffffeg10/bf",
+  "fffbfffffff3fb7fffffffffbffbffffff22aafaffa3f2ffff7eg19/6a37fafebbfaff7f3ffb33bg26/b3b",
+  "7ffffffaeb3ffffffffbfbf33g30/e6e7f67ff3fff2ffafffffff33g11/2f3ffabfbafffffbffffbfffaff",
+  "fffffbbfffffff7ff3ag13/6ef7ffffffffbfffbf77ffffbg17/6fffefffffff7ffef6ffff7g10/effffff",
+  "fff67f76fffe6f777f77ffff7efffefffeffeg12/6ffffeffffffffeg42/7e6ff7fff77fffffffff2ag22/",
+  "3befef2a6fef6eg16/efffff3effef2effefeeffffff6fefffffffffefef3fffff7g19/6fef2b6ffffafff",
+  "ffffefffbfffffffffbfffffffffeaafaffffffbfbffbfffefeffffffbebbfbbfbafeffebfeffbafefffff",
+  "faeaag20/bg13/bffbffeeffffaafa77f7fffeffeeg20/77fef76fee67e7efffefeg11/efffffffffefeef",
+  "f67ffffffff6e77g44/eefffeg289/afffaffffbaffffffbafbfffffffffafbbaffffffbbffbfffffeffff",
+  "fffbafbafbffbbffffbfffffbaeffffffbffbg33/bfffbbg11/eaaag14/bbfbg10/bbbfabffbfabaeaffff",
+  "fffffefffbbbbg17/bafffffffafafffffffffefeg22/bbfffffaaffffffff66e6f6fffffefffffff6feff",
+  "fffffffeeffeffffff77ff7fffe67eeefefffeffeffff7777fe7g15/ee6g12/7g20/7fff76fee7f67f6f6g",
+  "146/bbfbfeffeaffffffbffag11/afaafeaeabffffbffafeaefaefffffbfbffffffffabffffaaefffffffb",
+  "fbbg20/bg17/affaebffffff6ffff6feff6eg20/6fff6fff6g13/effffffeffeffffffeffffffff6ff6fff",
+  "fffeeg18/7ff7g30/eef7f7g13/efafffffffffaf237ebffbffbfebffffaffbbg14/37fff337fff3b7ffff",
+  "ffaff2ffffffffafff3fffffffbbfbg14/bffbffaaf2f777f7f7feg10/6ffefffffffff6f6f7676f7f6766",
+  "77ffe67feeeeffffffffeffff7ffe77fff66f7ffffff6fe6g14/77ff77g18/6f6e7f6f6ef7f2f3f2faff2f",
+  "ffffffeeg11/3bf33ffffff33b733ffbf3afffffffaffaffff7f77fb337ffbbaeffffffeffeffffffffefb",
+  "ffb77ff77f7f777ffffffffbff3fffa3b33b3f36ff7g14/3ffbg11/3ff6ffeg11/6ffffffffbffbfffff6f",
+  "f7ff3g17/3g20/bffbg14/3ffbffaffefffbbbffffffaaffffffabfefffffffffbeabbffffffabaefbffff",
+  "ffabaffffbfbabbfbbbfffffffffaaaeffffffafafffffffffefeg27/efeeg11/6faffffbg10/eg10/a6fa",
+  "ffffffffa63affe66effaeffffbfebffffffffaffeffaebeffffffffe6g12/7efff77ffff77fffffffffbf",
+  "fbffaf2bffa6ff6aaffffaff2fffffff6eg11/e6fff6f6f7fffffffffafffag13/3f3f7fef7fffffafffff",
+  "fffe3g11/3g23/7f7f2fff2fffffff66fefff6fffeffffffe6fefffffffff7fbb3ffffffefffefffffffbe",
+  "feffbefbabg16/aeffffff2ffaffffffffbfffb37ffff7g18/afffbff6faf2fff3f3fffffbg21/bfbfffff",
+  "fbfff73ffff7bg12/bff3f7fff377fff3f7ffffffbg15/73fff77fbg15/73bffb7bbff3ffffabfeg13/3fb",
+  "g18/b27f2fb2fffffffbafffbbbbfbbff3f7g10/b7ffffff7f67g10/6ff777f7f7b3f7f7g11/7ffffff33f",
+  "3f3fffbf2g15/bg16/6ba2fb27a2fffffffbaffffabbabff33feffa3a7ffabfeg20/3fb3f777g15/33ff3f",
+  "f6fefffabfb"]
+
+/-- Packed bitset 8 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask8 : Nat := sunMask% [
+  "fffeg35/eg35/bffffffeg31/bg20/aeffffffffefefffeg61/efefffffffffefeg18/eg48/bg28/bffffb",
+  "g13/bg37/bg38/bg14/bffffffbg41/bg17/bffffbfffffbg53/bg11/bfffbg13/bg16/eeg11/eg31/efff",
+  "ffffeg39/bffffffbffffbffebg32/bfebbg11/bbg36/befbffffffffbfffbg40/bfffbffbfffffffbbg16",
+  "/bffbag14/ag19/bbg14/eg10/bfffbg25/efffeg47/eg12/eg10/eg17/effffffffeg62/bg27/efeag28/",
+  "beffffffffefeeg18/efeg27/efefeffffffbfffffffeg13/bg29/efeffffffbefffffffefefffbfffffff",
+  "effffffeefeg20/bg16/bffeefffffffbg38/effeg10/eg11/eg15/eg10/eg341/effffffffbfffffffbaf",
+  "bg39/affefbfffbg10/bafffffffbffbg33/bffffbg12/bg16/bbg16/bbg18/eg24/befffffffafeg34/bf",
+  "fffffebg29/eg29/efeeefffffeffeg26/eeeg38/efeg156/bfffeffefffffffbffag17/eeeg11/befefff",
+  "fffffbfffffffffbffffebeg49/bffaeg61/effffffeffeffffffeffffffffefffffffffeeg53/eg17/efe",
+  "g15/bffbg10/efffbg14/bfffffbfffffbg31/bbg22/bbg11/eg30/eg41/eg11/eg52/efffffaffeg42/af",
+  "ffffffeffeg10/bbffffbaeffffffeffeffffffffeffffbg23/bfffafbfbg25/bg17/eg11/effffffffbff",
+  "ffffffefffffbg38/bg20/bffbg152/effffffbg10/eg43/bg14/eebg10/eg37/bffefabfffffffafffffa",
+  "ffeg43/ag27/effffffffeg70/effeg32/bfffffbg32/ag13/bg24/ag77/bg14/bffffffffbg16/bffffff",
+  "bg22/bbfffffffeg16/bg21/ag13/bg48/efffffffffbbg22/bffffbfffbg17/bg18/eag14/effffbfffbf",
+  "ffffefffbg58/efeffffffb"]
+
+/-- Packed bitset 9 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask9 : Nat := sunMask% [
+  "fefeg35/eg21/efbg18/ag19/bfffbfffffffbg20/bbffffffeeefeg27/efefeg33/efeg30/eg35/effefe",
+  "ffbffffbg25/bfbfffffbffffffffbg42/bg34/bfffffbg11/bbffffffbg21/7bf3g14/bf3g27/7bg22/3f",
+  "fbff7ff7g17/7fffbfbffffff6ffffffbg25/e7377fff3fffffffffe7g28/efefffffffeg39/bffffff37f",
+  "efaffa7g27/6a77fbfefbg10/73bg27/7b7ffffffbebg11/bf37g30/e7f7f6fffbfffaffag25/bffbag22/",
+  "bg12/eg13/eeg10/bfffbfffffffbg39/7g20/77f77ffff6g11/7ffffffffeffeg17/effffffffeg47/7ff",
+  "f77fffffffff3g23/3bffefebg22/effffffeffff6eg12/7g11/efef3fffff7g19/7fff7feffffag33/bg5",
+  "9/bg20/bg16/bfffffffffbfbfff7g28/77feff7g25/eg15/67g61/eg289/effffffffbg20/efbbag16/eg",
+  "28/befffffffbffbg33/bfffbg13/baeg28/bfffbbg18/eg24/befffffffafbfffffffffeg24/bffffffbb",
+  "ffffffff66e7g27/eeg18/6fefffffffeffeffff7f77g18/ef6g12/7g20/7fff7ffff7f67feg148/bbfffe",
+  "ffeg22/afbg14/bfebefeffffffbfbg14/eaefffffffbfbbg38/bffbfbffffff6ffffffeff6g21/6fff7ff",
+  "f6g13/eg16/effffffff6ff6ffffffeeg18/7ff7g30/eef7g27/ef67ffbg13/eg19/7fffff7fff3b7g18/a",
+  "g11/bg20/bffabf2fffff7g27/ef6f7ff6g32/7ffff7fffeg11/e6g18/7g21/7fffff7ff7fffffffaff6g2",
+  "0/7bf77g14/bf3ag15/7f77fff37fffbaeffffffeffeffffffffefbffbfffff7ffff77ffffffffbff3ffff",
+  "7f37b7f36g38/eg20/bffffffffeff7g59/7ffbffaffeg12/ag21/eabbg18/efeffffbfbag15/ebaefffff",
+  "fafafffffffffefeg42/effffffbg22/eg28/bfeg16/ebg10/eg34/bfffffbfbffffffffefffffaff7g27/",
+  "7f7fffffffffbfffeg21/7fffffeffffffffebg11/3g23/7g15/6ffefffeg23/7fbb7g19/efffffeffabg1",
+  "6/afffffff3ffag13/37ffff7g18/bffffff7fef7fff7g67/7ffff7ffff7f7g22/77fff77g18/7ffff7fff",
+  "f7ffffag37/b3g14/efffbbbffbfffff7g10/b7ffffff7ff7g10/6ff777f7fffffff7g11/7g50/6fe7g14/",
+  "effffafbabff77ffffffe7g26/7fb3f7g17/7fff3ff7ffffffffb"]
+
+/-- Packed bitset 10 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask10 : Nat := sunMask% [
+  "fffeg32/effeffeffffeg34/eg19/bg11/bg20/bfffffffef6f6g38/effffeg21/efefffffffffefefffff",
+  "feef7ffffffffeg35/effefefffffffbg33/bfbbg10/bg13/bg23/bg34/bffbffbg11/bbfbffffbg39/bfb",
+  "g16/bg10/3bg22/3ffbg23/bfffbfbfffffffffbfafbg28/e7eafbfffffffffeg28/bffefffffffeg10/bf",
+  "fffbg23/bfffffff7fefaffa3feffff7g27/ebbfeffffbffffbbg36/bebbg12/3g31/e7f7fefffffffbffb",
+  "g28/bag50/eg10/bfffbfffffffbg34/effff7g29/6ff7fffffffffefffffffeffeg17/effffffffeg44/7",
+  "ff7g14/3g27/efabefeffeg16/effffffeg10/eeffffffefefffffffffefef3fffff7g23/7feffffefffff",
+  "ffeg36/bffbfffffeffffffbebffffffafeffffffffbffeffffffeeaag20/bg16/bfffffffffafaf7f7fff",
+  "fffeg32/7eg19/eg15/6g62/eg289/afffbffffbg31/bbg25/bg11/befffffffbffbg33/bffffbg12/baeg",
+  "32/abffffabeg11/eg24/befffffffafbg34/bffffffbbfffffffff7f7g39/7fffffffefefefffffeffeg2",
+  "6/ee6g12/7g20/7ffffffff7ff7feg148/bbfbfeffeg39/bfebefaffffffffbg14/aaefffffffbfbbg38/b",
+  "ffbfbg11/effff7g29/7g20/effeffffffeffffffff6ffefffffffeg18/7g36/7g33/bg43/bffffffffbff",
+  "3g20/bffbg17/bfffbg11/eg30/efffffeg35/eg11/eg19/7g38/aff6g32/7bffbffbffbg15/7g10/bbaff",
+  "fffffeffeffffffffefbffbffff7ffff77g12/bfffb7bf3b7g38/effeg11/effffffffbffffffffeg68/ef",
+  "fefffbbbffffffag31/abaffbffffffeffffffbffabg14/abaeffffffafbfffffffffefeg42/effffffbg3",
+  "3/bffbg14/bfebg14/bebg10/eg34/bffbffffffffbefffafffffaff6g25/ef7f7g13/eg27/effffffffeg",
+  "12/7g23/7g22/eg34/eg18/eg31/ag38/bffffff7feg148/affeg34/bbffaffafffffffbafffbbbffbg16/",
+  "bg10/7g10/6g10/7f7g23/3fbg144/"]
+
+/-- Packed bitset 11 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask11 : Nat := sunMask% [
+  "fffffffffd5dfffffff4fcc4ccf8f8f6fc44fffa805ffd6g13/4ff8814ffd4448fb1051f91f6afa6a60f80",
+  "040f81fffffff54fd00f2f900c8f8c8f8f8f4g24/c15a8fcffa8ffffffff65ecfffffffef7aefd15b9ffff",
+  "fffdf5affd45ecfc05adff27aafea7eefd15fffc05affc0faffc05f8fe07f8fc8db8ffcfecfc05faffafae",
+  "ffffffff6fc4c41f9ff60f8804c48f2f64c44f9d99f4f4c4f48f800ffffff4f4c44777f7f404f10ffffff6",
+  "a6a62404840c4481f49f80fc0c904607f00c8cc88f8f8cc40cf0154f840fffffff7cc4de1480f51f995dcc",
+  "8f9f64c45f0f8814f4f5f4f5801ffffff4f68014cfd45404815c2680f6a6a6b50f801ffffff41f8195f490",
+  "1607b01c8c88df0f885f04f035048c1fffffff66f6f515f7f51f9f14f49f0ff4d67f66fe64f496f454d66f",
+  "fffff4f59604ccff4eafbba50492f6a6bf24049f0c8c9bf40f9aa484d28ffffffc8c9a8fff9a4ffffff515",
+  "d79ffffffff6f4e43e88fffffffcce8faf66c4ff17b934f684f486802ffffff4f6802f46c46ff781240680",
+  "f6a6a6240680350695f51f91bfffffff07902dfe88af8f88f406f23d8ecdaffffffff4c4ccf490ffffc80c",
+  "f4af0ff4f54ff488ccf484fcf68f0ffffffcff800cf4c44cf4892cf4c4fef6e62cf4f10ff591fcff808cf4",
+  "900ff7904cfc9a8fffc84cf4f65df484ffffffff64d4cfffffff0f8c0fffffff75d55f048a04f484f51591",
+  "fffffff4f4c444cfc444048104048ffffffff504800504c1f40f80c4f5900f07900c8c88af4fcc441cf015",
+  "048f0ffffffff6e6e554c4fffffffcfccfcf64c64f44cc4ffcccf444c46ffffff6f6e66444c54c45c546ff",
+  "c4f6e7e66ffffff444eff44fc4c44ff44647d44ddddddf6fcf4cf4f47544c4cfffffff75d5fd9d99f51f9f",
+  "15f59f3f77ff7f95dbf7f7b7fd9591fffffff7fff1f555df5d1591351591f7b7f73515b1f51591f55fd5d5",
+  "15b11717911d9d9f9f1f9df595f33737b73fffffffeccfe55484fd8f8f8fcc8f8f64c5cf04898ffffff504",
+  "a0fffffff5f480f545e4c51481952f80ffaebea514a0850481f50f808524b08707908d8c88af1fb9d58cf0",
+  "97a6f6afffffff6ff4c41581fffffff4648f4f64c44f0488c4f485f626e2fffffff5f6f044c5c44626a367",
+  "2fa2f6f6e664048844448ff6ff82c40490460f904c8c89ffffe84444f47fac8ccfffffff74c6cf54c8ffbf",
+  "989fdcff8f74c44f16890ff486fff4f44ffffffff4802f55d55f14812ffca8ffffffff54ec4fffc1ff1f80",
+  "af14ffff17900fdcc8cf1f884f14f01f16842fffffff64c4c41488fc8f98a644cf0f64c44f159916ffa7f4",
+  "0481fffffffffea0044fe4f4048907159ff6a6a6244480040491f6ffa2f404d007179f1cccccff8f88cg19",
+  "/7dd7df1d93ff1f9b157d9f1f7dd7fffffff5ff97g13/5fdb3355ddf5f1dd31dddbbf7bfb7f51f93151d93",
+  "f53f93f5fdb3179f935d9d9b9f1f9f551ff3171d971fffffffececcc9ca8fc8fa8dccfaf8fecfccf8cb88c",
+  "fcfeg20/cceccfbfbbbd8ca8febfaeacacac8c8ca9fc8fa88ffffffe8fb88e8caa8f8fa8fc8cf89f8cae8g",
+  "151/e6e6ec96c0fccfc82cc6cf0fe6cccf96c80df6c4fca6c01ffffffcf6c20ffffffc86c14c86f0febfe6",
+  "2ffffffc8fc1feafe2ac86d4fe97f00c8ecf8fffc84cc6f45d86c50g151/efc4fffffff5cf8ff4c48fffe4",
+  "c4ffc4ccfcfc8cg13/4f4e0fdddddf6a6a3fc8480fffffff48480fffffff48f80f4ccf4f687f0fc8c88ff8",
+  "f88fffffff58e8cfffffffffcccfcbcf8fffffffccc8f9feccfdf8c899cfc8ffc8ff89ffffffcfe889cfcc",
+  "ddeaeabbc8c88feaeaebc8c889ccf89fc8f889c8c989e8f989c8c989faf88fc8ef9dd8f8c9fffffffeeeee",
+  "736aaf72fae6766af2f77f7ff26aa6ffeaef736e22ffffff7f6aa2766e66726a73ffffff7a6a62766a26f7",
+  "7b3f73ff3b766b22727bf2feeefef2fea6fffffffaeaeaffffffff6d4ccfedef4ff988fff9f8ffffffff79",
+  "994fe94fcf691g13/6f6d4c4f69984f6f4fffffffef69084f691ffff9885ffb0cef7b08dfe9c8fff98c4f6",
+  "f095f6f48fffffff6ccec41cf8f48f8a044c8f0f6ccc4f0c884efeaeg13/4fc88155ddd540c890c8f88fff",
+  "ffff62efaa40c89ff4fccc40c98fe8ff88ccccccf6feef50cf81g13/ececcc9d8ef50f8c84448f8f75d5df",
+  "04cc85f5b5f404848ffffff4f484844fc4c404a5f40c84f6e6e6e404f5cc0485f42f8f948f9486079c9c8e",
+  "8c8f0f8ce404f69f26a6ffffffffeefcc496f0f4fffc4666ff6f66f46f46fc44fff4f42ef00ffffff4f6f1",
+  "0f46f44446f5446ff0f7a6f624f6ff0cf6f1f41ff09406f04607f00c8fff8f4ffe4517f99ff6ff8fffffff",
+  "64c5ccfc8cf40f880cfc8f8f75dd5f06a804f484fc04820g12/c44c446f6ab240480f7b7b73506800f26ff",
+  "f51f95940f9f8607900c8e8c8f0f884404f41d8c8c8fffffffffd5ddbf99ff1f99f55fff1f7fd7ff1f9935",
+  "ff95f51f913ffffff5ff911f7ff7751fb51ffffff7bfb7b51f9f151f91f51f97955fd55f1f911ddfdddf1f",
+  "99551ff11f1f9d1g12/d9dd9f51f9915559f1f77d5fffffff5f595f515911ffffff5f59515f5d75515f115",
+  "fd91f7fff77517911d1591f71f919515b117df931fdd9f9f1f997ffffff535f5ffffffff64e5e414a1f48f",
+  "af04f4ef4f64e5ff04a925f5bff40ff10ffffff4f4f115c4e74405e50404a1fea6a72ffffff404b1ff0fb1",
+  "8444ff4f47f54ccca9cf4fa95626f335f4a50"]
+
+/-- Packed bitset 12 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask12 : Nat := sunMask% [
+  "fffffff7fd5dfffffff4fcc4ccf8f8f6fc44fff8804ff84g13/4ff8004ffc4440f81051f91f6afa6240f80",
+  "040f81fffffff40f90060f900c8f888f0f8f4g24/c15a8fcffa8ffffffff65ecfffffffef7aefd15b9ffff",
+  "fffcf5affc45ecfc05a9fe27aafea7aefd15bffc05a9fc0faffc05b8fe07b8fc8da8ff4fecfc05f8ffafae",
+  "ffffffff6fc4c41f8ff40f8804448f0f64c44f9d99f4f484f40f800ffffff4f4c44777f77404f10ffffff6",
+  "a6a6240480040481f40f80f404900607f00c8c888f8f88c404f0150f840fffffff64c4d41480f51f991ccc",
+  "8f9f64c45f0f8814f4f4f4f4801ffffff4f480144fc4540481140480f6a6a6340f801ffffff40f8094f490",
+  "1607901c8c889f0f885f04f01504841fffffff66f6e515f3f51f9b14f49f0f64d64f66fe64f496f444d64f",
+  "fffff4f4920444df4eaebba40492f6a6bf24049f0c8c9bf40f928404920ffffffc8c9a8fff9a4ffffff515",
+  "971fffffff66c4e41680fffffffcce8faf66c4ff179934f684f406802ffffff4f6802f46c46ff681240680",
+  "f6a6a6240680240681f51f91bffffff607902cfe88af0f88f406f03d8e8caffffffff4c4ccf480fcff880c",
+  "f48f0ff4f44ff4880cf484fcf48f0ffffffcff800cf4c44cf4810cf4c4fef6a62cf4f00df591fcff808cf4",
+  "900ef7900cfc888fff884cf4f45df484ffffffff64c4cfffffff0f880fffffff75d55f048804f484f51591",
+  "fffffff4f4c4444fc444048104048ffffffff40480040481f40f8084f4900607900c8c888f4fcc4404f015",
+  "048f0fffffff66e6e454c4fffffffccccfcf64c44f44cc4cfcccf444c44ffffff6f6e66444c44444c544ff",
+  "c4f6e6e66ffffff444cff44fc4c44fd44647d44ddddddf4fcf44f4f45544c44fffffff75d5dd9d99f51f99",
+  "15559f1f77f77f1599f7f7b7f51591fffffff5f5f1f555df551591151591f7b7b7351591f51591f55fd5d5",
+  "15911717911d9d9f9f1f99f515f11737b73fffffffeccfc51480fd8f8f8dcc8f8f64c4cf04888ffffff504",
+  "80fffffff5f480f544c4c50481850f80ffaeaea50480850481f50f808504908707908d8c888f1f99d504f0",
+  "9726f6afffffff6ff4c41480fffffff4448f4f64c44f048844f484f626a2fffffff4f4f04444c44626a366",
+  "26a2f6e6e664048044048ff4ff80c404904607904c8c88ffff884444f45d8c8ccfffffff74c4cf1480ff9f",
+  "888fdcff8f74c44f14880ff484ff54f44ffffffff4800f55d55f14810f9c88ffffffff54c44fff81ff1f80",
+  "8f14ffff17900f9c888f1f884f14f01f14840fffffff64c4c41480fc8f8884448f0f64c44f159916f6a6f4",
+  "0480fffffffff480044fc4f4048105159ff6a6a6240480040481f6ffa2f4049007179f1cccccff8f88cg19",
+  "/7dd7d51d93f51f9b155d9f1f7dd7fffffff5fd97g13/5fd93155dd7551d931d9d9bf7bfb7f51d93151d93",
+  "f51f93f5fd93171f931d9d9b9f1f9b551df3151d971fffffffececcc9ca8fc8fa88cccaf8fececcf8ca88c",
+  "fcfcg19/ccceccfbfbbbc8ca8feaeaeac8ca88c8ca9fc8fa88ffffffe8fb88c8ca88f8fa8fc8cf89d8cac8",
+  "g151/e6e6ec96c0fc8fc80cc6cf0fe6c44f86c80cf6c4fc86c00ffffffcf6c00ffffffc86c10c86f0fea6e",
+  "62ffffffc86c1feafe2ac86d0fe87d00c8ecf8fffc84cc6f45d86c40g151/efc4fffffff48f8ff4c48fffe",
+  "4c4ffc4ccfcfc8cg13/4f480fdddddf6a6a3f48480fffffff48480fffffff48f80f4c4d4f687f0fc8c88ff",
+  "8f88fffffff58484ffffffffecccdc9cf8fffffffccc8f9feccfdf8c889cfc8ffc8cf89ffffffcfc889ccc",
+  "ccdeaeabbc8c88feaeaebc8c889c8c89fc8f889c8c989e8f989c8c889f8f88dc8cf89d8c8c9fffffffeeee",
+  "e736a2f72faa2766af2f77f77f26aa2ffeaef726a22ffffff7f6a22766e66726a32ffffff7a6a62726a227",
+  "37b3f73fb3b726b22727bf2feeeeef2faa6fffffffaeaeaffffffff6d4ccfedcf4ff988ff69f8ffffffff7",
+  "9994f694f4f690g13/4f6d4c4f69184f6f0fffffff4f69084f691ffff9084f69086f7908cfe988fff98c4f",
+  "6f095f6f48fffffff6cccc41cf8f40f88044c8f0f6ccc4f0c8806feaeg13/4fc88055ddd540c890c8c88ff",
+  "fffff62efa240c89ff4fccc40c98fe8ff88ccccccf6feef40cf81g13/eccccc9c8cf40f8c84448f8f75d5d",
+  "f048c85f595f404848ffffff4f484844fc4c40485f40484f6e6e6e404f4840485f40f8f840f948607948c8",
+  "c8c8f0f8cc404f49726a6ffffffffeefcc416f0f4fffc4666ff2f66f44f46fc44f6f4f406f00ffffff4f6f",
+  "00f46f44446f54406f0f6a6f624f6ff04f6f1f40ff08406f00607f00c8eff8f4ffc4517f115f6ff0ffffff",
+  "f64c4cc9c88f40f880ccc8f8f75d55f048804f484f404800g12/444c446f6a3240480f7b7b73404800626f",
+  "ff51f91940f9f0607900c8c888f0f884404f01d8c8c8fffffff7fd5dd9f99f51f99f55fff1f7fd5ff1f991",
+  "5ff95f51f911ffffff5ff91177ff7751f911ffffff7bfb7351f9f151f91f51f91955fd5571f911ddfdddf1",
+  "f99551ff1151f951g12/d9d99f51f9915559f1f75d5fffffff5f595f515911ffffff5f5911555d55515f11",
+  "5f591f7f7f7751591151591f51f919515911717911d9d9f9f1f995ffffff515f5ffffffff64e5c414a1f40",
+  "faf04f4ef4f64e5ff04a905f5bff40ff10ffffff4f4f10444e54404a10404a1f6a6a72ffffff404a1ff0fa",
+  "18444ff4647f54c8ca98f0fa94626f335f4a50"]
+
+/-- Packed bitset 13 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask13 : Nat := sunMask% [
+  "fffffffffd5dfffffff4fcc4ccf8f8f6fc44fffa805ffd6g13/4ff8814ffd4440fb1051f91f6afa6a60f80",
+  "040f81fffffff54fd00f2f900c8f8c8f0f8f4g24/c15a8fcffa8ffffffff65ecfffffffef7aefd15b9ffff",
+  "fffdf5affd45ecfc05adff27aafea7eefd15fffc05affc0faffc05f8fe07f8fc8db8ff4fecfc05faffafae",
+  "ffffffff6fc4c41f9ff60f8804448f2f64c44f9d99f4f4c4f40f800ffffff4f4c44777f7f404f10ffffff6",
+  "a6a6240484044481f41f80f404904607f00c8cc88f8f8cc404f0154f840fffffff74c4d61480f51f995dcc",
+  "8f9f64c45f0f8814f4f5f4f5801ffffff4f680144fd4540481542680f6a6a6b50f801ffffff41f8195f490",
+  "1607b01c8c88df0f885f04f035048c1fffffff66f6f515f7f51f9f14f49f0ff4d67f66fe64f496f454d66f",
+  "fffff4f5960444ff4eafbba50492f6a6bf24049f0c8c9bf40f9aa404d28ffffffc8c9a8fff9a4ffffff515",
+  "d79ffffffff6f4e43680fffffffcce8faf66c4ff17b934f684f406802ffffff4f6802f46c46ff781240680",
+  "f6a6a6240680350695f51f91bfffffff07902dfe88af0f88f406f23d8ecdaffffffff4c4ccf490ffffc80c",
+  "f4af0ff4f54ff488ccf484fcf68f0ffffffcff800cf4c44cf4892cf4c4fef6e62cf4f10ff591fcff808cf4",
+  "900ff7904cfc9a8fffc84cf4f65df484ffffffff64d4cfffffff0f8c0fffffff75d55f048a04f484f51591",
+  "fffffff4f4c4444fc444048104048ffffffff504800504c1f40f80c4f5900f07900c8c88af4fcc4414f015",
+  "048f0ffffffff6e6e554c4fffffffcfccfcf64c64f44cc4ffcccf444c46ffffff6f6e66444c54445c546ff",
+  "c4f6e7e66ffffff444eff44fc4c44ff44647d44ddddddf6fcf44f4f47544c4cfffffff75d5fd9d99f51f9f",
+  "15f59f3f77ff7f15dbf7f7b7f51591fffffff7fff1f555df551591351591f7b7f73515b1f51591f55fd5d5",
+  "15b11717911d9d9f9f1f9df515f33737b73fffffffeccfe55484fd8f8f8fcc8f8f64c5cf04898ffffff504",
+  "a0fffffff5f480f545e4c51481952f80ffaebea514a0850481f50f808524b08707908d8c88af1fb9d504f0",
+  "9726f6afffffff6ff4c41581fffffff4648f4f64c44f0488c4f485f626e2fffffff5f6f04445c44626a367",
+  "2fa2f6f6e664048844448ff6ff82c404904607904c8c89ffffe84444f47fac8ccfffffff74c6cf54c8ffbf",
+  "989fdcff8f74c44f16890ff486fff4f44ffffffff4802f55d55f14812ffca8ffffffff54ec4fffc1ff1f80",
+  "af14ffff17900fdcc8cf1f884f14f01f16842fffffff64c4c41488fc8f98a644cf0f64c44f159916ffa7f4",
+  "0481fffffffff6a0044fe4f4048907159ff6a6a6244480040491f6ffa2f404d007179f1cccccff8f88cg19",
+  "/7dd7df1d93ff1f9b157d9f1f7dd7fffffff5ff97g13/5fdb3355ddf5f1dd31dddbbf7bfb7f51f93151d93",
+  "f53f93f5fdb3171f935d9d9b9f1f9f551ff3171d971fffffffececcc9ca8fc8fa8dccfaf8fecfccf8cb88c",
+  "fcfeg20/cceccfbfbbbd8ca8febfaeacacac8c8ca9fc8fa88ffffffe8fb88e8caa8f8fa8fc8cf89f8cae8g",
+  "151/e6e6ec96c0fccfc82cc6cf0fe6cccf96c80df6c4fca6c01ffffffcf6c20ffffffc86c14c86f0febfe6",
+  "2ffffffc8fc1feafe2ac86d4fe97f00c8ecf8fffc84cc6f45d86c50g151/efc4fffffff5cf8ff4c48fffe4",
+  "c4ffc4ccfcfc8cg13/4f4e0fdddddf6a6a3f48480fffffff48480fffffff48f80f4c4f4f687f0fc8c88ff8",
+  "f88fffffff5868cfffffffffcccfcbcf8fffffffccc8f9feccfdf8c899cfc8ffc8ff89ffffffcfe889cfcc",
+  "ddeaeabbc8c88feaeaebc8c889ccf89fc8f889c8c989e8f989c8c989faf88fc8ef9dd8f8c9fffffffeeeee",
+  "736aaf72fae6766af2f77f7ff26aa6ffeaef736e22ffffff7f6aa2766e66726a73ffffff7a6a62766a2677",
+  "7b3f73ff3b766b22727bf2feeefef2fea6fffffffaeaeaffffffff6d4ccfedef4ff988fff9f8ffffffff79",
+  "994f694f4f691g13/6f6d4c4f69984f6f4fffffff6f69084f691ffff9885ffb0c6f7b08dfe9c8fff98c4f6",
+  "f095f6f48fffffff6ccec41cf8f40f8a044c8f0f6ccc4f0c884efeaeg13/4fc88155ddd540c890c8f88fff",
+  "ffff62efaa40c89ff4fccc40c98fe8ff88ccccccf6feef50cf81g13/ececcc9d8ef50f8c84448f8f75d5df",
+  "04cc85f5b5f404848ffffff4f484844fc4c404a5f40484f6e6e6e404f5c40485f42f8f940f9486079c9c8e",
+  "8c8f0f8ce404f69f26a6ffffffffeefcc416f0f4fffc4666ff6f66f46f46fc44fff4f426f00ffffff4f6f1",
+  "0f46f44446f5446ff0f7a6f624f6ff04f6f1f41ff09406f04607f00c8fff8f4ffe4517f99ff6ff8fffffff",
+  "64c5ccfc8cf40f880cfc8f8f75dd5f06a804f484f404820g12/444c446f6ab240480f7b7b73506800f26ff",
+  "f51f95940f9f8607900c8e8c8f0f884404f41d8c8c8fffffffffd5ddbf99ff1f99f55fff1f7fd7ff1f9935",
+  "ff95f51f913ffffff5ff91177ff7751fb51ffffff7bfb7b51f9f151f91f51f97955fd5571f911ddfdddf1f",
+  "99551ff11f1f9d1g12/d9dd9f51f9915559f1f77d5fffffff5f595f515911ffffff5f59515f5d75515f115",
+  "f591f7fff7751791151591f71f919515b11757931fdd9f9f1f997ffffff535f5ffffffff64e5e414a1f40f",
+  "af04f4ef4f64e5ff04a925f5bff40ff10ffffff4f4f11544e74405e50404a1f6a6a72ffffff404b1ff0fb1",
+  "8444ff4f47f54ccca9cf4fa95626f335f4a50"]
+
+/-- Packed bitset 14 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask14 : Nat := sunMask% [
+  "g10/7g28/ef3fffd6g16/8f34ffff6ffffff7bfbbf7afb6affff004ff8g15/bf912d9ffd9fdfdf5g24/eff",
+  "eg15/edeffffffffeffffffddbg15/effffcddffffffbffeeffffdffffffcdaffccfaffffffffefffffffd",
+  "g18/bfffffffffefcccg19/67f66fbd9ffdf5c6ff8ff88ffffff4f7ec6777fff555fffffffff7b7b73ff5c",
+  "40e4dfff4dfd5ffffffff77f12fffffff9fddf5fdfff5dff75ffffffffeeefe76e6g14/e6ef7f7fef7efef",
+  "fffffeefffffff6f6e676effff666fffef6eef7e7f6g13/6ffe7fffffff677ff7fffffff7fff7fffff777g",
+  "11/6ff6g23/67f6fff7ffff7fffffeeffffff7fff73fefffeffffff76ffaf7afff27ffff2fffffffaffbag",
+  "13/bffbbffffbfffffff73g12/efde63eebg14/66c5fffffffef7cffffff9bffffff6ffc12f46ffeffffff",
+  "606c9f6aff766f7eb779fdff75fd5g15/ec9bf9fd9ffffffffdg16/effb2g18/6fff9fffffdeffffffcfff",
+  "fffcff902cffff4cg11/effffecfff14fff9ffcff998fffffffff916cff9afffffffdfff75dffb7fffffff",
+  "ffedfdg19/77d55f74cf7cfff7ffdffdfffffffff4cf64dfff4ffffffc54cffffffff5f5cfcf7efff45fc7",
+  "cfffffff77f56edfccffdfddd5fdf555d5ffdffffffff6e7ef76e6g15/6c6effecfffffdfffcffefffffff",
+  "6f6e66dceffef47fffffffff7f7f77ffffff6eeeff45fcfeffffffe77d56ddfdfff7fdffdf7f57ff7f7fff",
+  "fffff77g22/77ff7ffffffff7ffff9dbg14/555ff7d35fff55ffff7b7ff35fdbffdddfff55g10/7f7ff3d9",
+  "dbfbffffffdf5ff373fbf7ffffffffccfe7fea6g15/4c5cfff8fbg18/5f481f5f5ffc5f7fff7ff9fffffbf",
+  "b5f5a08ffffffdffc98g10/dedfddbfffffbf5fdf197fff7g13/737b3g14/64ff4f24affcfdefffafeafff",
+  "ffff5f6f4eccdffe626fff76faafefffee6f7aa644fafffffa3dffffffebfb9eccfedfffff955f5fd7fbdf",
+  "fdfffffff7ee6ef7eeg16/ef67f7eef7ffffeg15/ee66f7fff7f7eg19/effffeffffff7efffffff7ff7fff",
+  "eeg13/7g14/dfddebeaag14/eecedfbd9fbeffefff8da9g13/ccffffcfcffff9d9fffbfbfbcfd889f8c9g2",
+  "0/cccccff9fdfdg21/d7dfbfb3g17/7fffffffdffdg14/5ffbb3fdfff5f9ffffddfbbf7bff7f5ffd3159f9",
+  "ff5bf97fffffff7ff937fbfbbff9fdf55ffff1f9fbfdffffffffcefeebeaag14/ecfcdfecbfbcfcfeg20/d",
+  "dffdfbffffd8ca9febfbeacffaf8d8daffcffadfffffffebfb9beafbfbf9ff9fdfff9fffdbfdg151/e6efe",
+  "fbeeg15/e7cccff6cffdf6deffafe89ffffffef6eaeffffffcf6g10/bfffeffffffcbfcffeafefbffffffe",
+  "f7fdec8ecfbffff9ddf7fddg181/e4e6ffe4cffcfcceg13/4f4e4fffdfff6f6ffffd5ddfffffffcfd98fff",
+  "ffff48f81ffffffffb7f1fd9d99ffbfdbfffffff59fbg153/efeeef3faag14/7g17/bfeaag10/e6f7fff7f",
+  "2g11/afbfbfffe26f7fbfff3ff3bg15/efff7ffb7fffffffbfbg10/6f4fefefeg22/9fbcffdeg21/6fff4f",
+  "6fff6f6fefffffffef790a6febfffff999ffffffeffb1fdff9cbffffffdffff9ffff7dfffffffeeeeeebef",
+  "ag14/ececeffffffefeeeg13/efeaafffdffffbdfffebfbafffffffefffaaffdbfffefedeg12/eecedg11/",
+  "9bg14/ceffebfaeg14/75d5ffbfcffff5f7ffbfaefffffffcf6f4fcfffffc14fffe1cacfffffffcf5f5fc1",
+  "c8ffcff9ffffffffef79dfc9e8cff1fdffdf5f7g14/eeffcef6f6g14/eef46fe6ff7cfff6ffeg10/cf6f16",
+  "fcefffcc6fffffffdffeffeecf7ff4cfeffffdff3dg10/56ddfffdfdfff5ff7f9ffffffdfffffff76effef",
+  "faeg14/77ff7fbfef3ef7eeffbfbbbg12/efefffffffff737bbf7b7bf37f7ee7f3eg15/737bf3efeaebf3f",
+  "fbf7f7ff3fbfbg11/d5dg21/d7ff7fdf7dffd7g13/5ffffff7fff7ddg14/7fffffff55ffff57ff7dffffff",
+  "f7fd57ddfffdfffdd5dfff55g19/bffbg25/df5dfffbdfb9ffffff5f7df37f7ff753ffff5fddbf7ffff75f",
+  "7dfff3ddff73fdffffffff7ffdf7ffddf9f3fdb7g19/74e5g21/6e5ff64ef7df5ffff8ff9fffffffff4f13",
+  "5f5fffcfdfff626affeafb72ffffff40cbfff2fb18fffffff77f56dcda9df7ffd57f7f777f5b75"]
+
+/-- Packed bitset 15 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask15 : Nat := sunMask% [
+  "g10/7g28/af3fffd6g16/8f34ffff4ffffff7bfbbf6afb6affff004ff8g15/bf912d9ffd9f9fdf5g24/eff",
+  "eg15/edeffffffffeffffffddbg15/cdfffcddffffffbffeeffffdfdffffcdaffccfaffffffffefffffffd",
+  "g18/bfffffffffefcccg19/67f66fbd9ffcf5c6ff8ff88ffffff4f5c46777fff515fffffffff7b7b73ff58",
+  "40c4dfff4dfd5ffffffff37f12fffffff9fddf5fdfff55ff75ffffffffeeefe76e6g14/66ef7f7fef7efef",
+  "fffffeefffffff6f6e676efff7666fffef6eef6e7f6g13/6ffe7fffffff677f77fffffff7fff7ff7ff777f",
+  "ff7fffffff6ff6g23/67f6fff7ffff7fffffeeffffff7fff73fefffeffffff72ffaf7afff27ffff2ffffff",
+  "faffbag13/bffbbffffbfffffff73g12/efde63eebg14/66c5fff7fffef7cffffff9bffffff6ffc12f46ff",
+  "6ffffff606c9f6aff726f7e3371fdff75fd5g15/ec9bf9fd9ffffffff9g16/effb2g18/4fff9fffffd6fff",
+  "fffcffffffcff902cffff4cg11/effff2cfff10fff9ffcff918fffffffff916cff9afffffffdfff75dffb7",
+  "fffffffffcdfdg19/75d55f74cf7cfff7ffddfdfffffffff4cf64dfff4ffffff454cffffffff5f5cf4f7ef",
+  "ff45fc5cfffffff77f56cdfccffdfddd5fdf55555ff5ffffffff6e7ef76e6g15/6c66ffecfffffdfffcffc",
+  "fffffff6f6e66cceffef47fffffffff7f7f77ffffff66eeff45fcfeffffff677d56ddfdfff7fdffdf7f577",
+  "f7f7ffffffff77g22/77ff7ffffffff7ffff9dbg14/555ff7d15fff51ffff7b7ff35f5bffdddfff55g10/7",
+  "f7bf3d9dbfbffffff5f5ff3737bf7ffffffffccfe7f6a6g15/4c5cfff8fbg18/5f481f5f5ffc5f5fff5ff9",
+  "fffffbfb5f5a08ffffffdff898fffffffffddedfd99fffffbf5fdf197fff7g13/737b3g14/64ff4f24affc",
+  "fdefffafeafffffff5f6f06ccdffc626fff72faafefffee6f7aa644fafffffa3dffffffebfb9eccfedffff",
+  "f955f5f57fbdffdfffffff7ee6ef7eeg16/ef67f7eef7ffffeg15/ee66f7fff7f7eg19/effffeffffff7ef",
+  "ffffff7ff7fffeeg13/7g14/ddddebeaag14/ecccdfbd9fbeffefff8da9g13/ccffffcfcffff9d9fffbfbf",
+  "bcfd889f8c9g20/cccccff9fdfdg21/d7dfbfb3g17/7fffffffdffdg14/5ffb33fdfff5f9ffffddfbbf7bf",
+  "b7f5ff93159f9ff5bf93fffffff7bf937fbfbbff9fdf55ffff1f9fbfdffffffffcefcebeaag14/ecfcdfac",
+  "bfbcfcfeg20/ddffdfbffffd8ca9febfbeacffaf8c8daffcffa9fffffffebfb9beafbfbf9ff9fdfff9fffd",
+  "bfdg151/e6efefbeeg15/e7cccff6cffdf6deffafe89ffffffef6eaaffffffcf6fffffffffebfffaffffff",
+  "c9fcffeafebbffffffef7fdec8ecf9ffff9ddf7fddg181/e4c4ffe4cffcfcceg13/4f4e4ffddfff6f6fffd",
+  "d5ddfffffffcfd98fffffff48f81ffffffffb7f1fd9d99ff9fd9fffffff59fbg153/efeeef3faag14/7g17",
+  "/bfeaag10/e6f7fff7f2g11/afbf3fffa26f7fbfff3ff3bg15/efff3ffb7fffffffbfbg10/6d4fefefeg22",
+  "/9fbcffd6g21/6fff4f6fff6f6fefffffffef79086febfffff999ffffffef7b1fdff9c9ffffffdffff9ff7",
+  "f7dfffffffeeeeeebefag14/ececeffffffefeeeg13/efeaafffdffffbdfffebfbafffffffefffaaffdbff",
+  "fefedeg12/eecedg11/9bg14/ceffebfaeg14/75d5ff3fcffff5f7ffbfaefffffffcf4f4fcfffffc14fffc",
+  "1c8cfffffffcf5f5fc1c8ffcff9ffffffffe379dfc9e8cff1fddfdf5f7g14/eefdcef6f2g14/e6f46fe6ff",
+  "7cfff6ffeg10/cf6f16fc6fffcc6fffffffdffeffeecf7ff4cfeffffdff1dffffffff7f56ddfffdfdfff5f",
+  "f7f9fff7ffdfffffff76effeffaeg14/77ff7f3faf3ef7eeffbfbbbg12/efefffffffff737bbf7b7bf37f7",
+  "ee7f3eg15/737bf3efeaebf3ffb77f7ff3fbfbg11/d5dg21/d7ff7fdf7dffd7g13/5ffff7f7fff7ddg10/7",
+  "fff7fffffff55ffff55ff7dfffffff7fd57ddfdfdfffdd55fff55fffffdg13/bffbg25/df5dfffbdfb9fff",
+  "fff5f5df37f7ff753ffff5fddbf7ffff75f7dffd3ddff73fdffffffff7ffdf7ffddf9f3fdb7g19/74e5g21",
+  "/4e5ff64ef7df5ffff8ff9fffffffff4f135d5fffcfdfff626affea7b72ffffff40cbfff0fb18fffffff77",
+  "f56dcda9df5ffd57f7f775f5b75"]
+
+/-- Packed bitset 16 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask16 : Nat := sunMask% [
+  "g10/7g28/eg23/affeffffefffffffbfbbg11/6feffag19/eg36/eg18/efeg33/eg13/bffeg14/affeffag",
+  "35/bg33/77g27/7f7ff7777ffff7g10/7ffbf7ffff77ffffff7g16/7fffffffbffff7g10/7ffffffffefef",
+  "f76f6g14/e6ef7g15/eefffffffff6ee7fffffff7ffffff6eefff7g18/eg21/7fff7fffff7f7g11/7ff6g2",
+  "4/7f7fff7g11/effffff7ffff3g13/7ffaf7ffff27ffff3g11/ag22/bffffffff3g16/63efbg14/66eg18/",
+  "bbffffff7ffef6feefffffffff636ebf6fffff6ffef7ffffff7g24/bffbg29/ag18/efffbg13/effffffff",
+  "fbbbfffffeg27/bfffffbfag11/eg21/bg10/eg22/77ff7f7fef7g21/ef66ffff6ffffffff6eg20/7ffefe",
+  "g24/7fff77g14/ef7ef7g18/effeffeg28/eeffef6g10/7ffff7ffffffefefff6g24/7ffffffff77g13/77",
+  "g22/77ff7g13/bg16/7f7ff7fbffff77g22/7g16/7g14/7ff7f3g20/7g15/6efefffbfbg20/6abfff7ffef",
+  "ffffffffbfffffbfbfffeg11/efag11/eg36/73ff3g14/6effff3ebfffffffffafeafffffff7fffefeeg10",
+  "/77fbag22/affffffffeg17/7ffffffbg11/7fefef7eg17/eff7f7feg22/eef7f7fffff7g33/eg29/7g18/",
+  "ebg18/eefffbfbg11/eg14/efffffeffffffffbfffffbffeffaag112/bfffffffffbfffffffbg17/bfffff",
+  "bg21/bg24/eefeebefag14/eeg46/bfabfeffbfeeffffffffbffeffaffffffffeg12/bffbg10/bg153/e6e",
+  "fefbeg16/e7efeg13/afeabfffffffffeaeffffffeg16/effffffeffefffffffbg26/7g192/eg32/6g17/e",
+  "ffbafffffff6ffag24/bffffffffbfbg153/efeeef3ffag32/bfeaag13/7fff7g17/bfffee7fffbfffffff",
+  "bg19/7ffb7fffffffbfbg14/efeg24/bfbg26/6fff6fffff6f6g12/b3befeffffffbfbffffffeg22/bg14/",
+  "eeeeebefag15/eeg28/eaaffffffffbffffeffbafffffffefffabfffbfffffefeg28/bbg14/eeffebffeg1",
+  "4/77ffffffeg22/6fefffffffe7ffffebeaeg15/eefffffbffffffffeg12/bffffff7g16/eefffef6g16/e",
+  "ffffff6g10/eg12/6ffffeefffeeg16/efffffefeg37/bg15/efffefffeg15/7ff7g30/efeg13/bf7f7bf3",
+  "7ffee7ffeg33/7f7ff7fffbg39/7fff7g25/7fff7g59/7ffff77g19/bffbg32/bffbbffffff7f7ff37f7ff",
+  "773ffff7fffbf7fffff7g11/7g16/7fffffff3ffb7g20/6f7g21/6g29/6fb37f7fffefffffebebg14/effb",
+  "fffffffeg11/6fffffff7ffffff7f77ff7bf7"]
+
+/-- Packed bitset 17 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask17 : Nat := sunMask% [
+  "g41/bg37/bg39/bfbfff9g90/dg81/ddg25/bg14/99ffffffdffff77fffffd7g10/7ffff3ffff77ffffff5",
+  "g29/7fffffdffff5g151/7ff7g53/73g12/77ffff7ffffb7ffffbg11/bg13/bfffbg13/bg17/bffbg35/bg",
+  "11/37f7g16/7ffff77fffb7ffffff7g21/bbg34/7g36/dg10/b7fffff7g22/37g11/dg28/75g71/75ffff7",
+  "ffffffdg11/5g11/5g21/dg11/d7g16/7fffff7g47/77fffffff7g10/7ffff7g12/5g17/dffffff7ffffff",
+  "ffd7g13/7g41/bg16/d7fff7f3ffffdg11/dg11/dg17/dbg15/bg18/7fff7g24/bg22/9f7fffffdfffff7g",
+  "10/b5fffbbffffffdffff9g12/dfffbg11/99g22/bg35/bg77/dfffffdffffffdg65/7f7fff7f7g63/7g19",
+  "/bg23/bg11/bg16/dfffffdffffffbg10/dg33/dg29/7fffff3g47/bffffffffbg47/bffbg320/bg35/bg1",
+  "4/bfffffffdg34/bg12/dfffffffffdfffffddg244/9fffffff7g18/bff9g14/bg197/bffbbg11/7f7fff7",
+  "g17/bffffb7g11/bg19/7fff7fffffffbg45/bg53/bg11/bg17/bg11/bfffffdg13/bg59/bg21/bg61/bg5",
+  "0/7ffffffff3g47/bfffff7g76/dfff9fffffffdg34/dg12/dg15/9ffffffdg52/bbg30/7ffff37g28/bg1",
+  "2/7ffff3g16/5dg60/dg34/dg12/dffffdffffd7ffffddg66/dffff3fffff757ffffdfffff7ffff75g11/7",
+  "g22/dfffff7g76/1b7g11/7g10/3g17/bg16/9ff7ffdf7fff77ffffff"]
+
+/-- Packed bitset 18 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask18 : Nat := sunMask% [
+  "g39/efffffdg17/dg17/bg13/ag21/9fffffff9g85/eg13/bg23/ag16/dg18/bg11/dfdg33/effffffecff",
+  "ffffff7ee6ff7ffff7g13/b77fffe66g47/dg51/eg10/eefffeg13/eg23/eg45/7g29/6fff7g10/eeg10/7",
+  "3fefffefffffff7fffffffffefffffag11/bg17/bg178/bg22/bfffffdg17/98g29/bg10/9g11/bg37/dg2",
+  "6/7g23/ddf7fffff5fffffffffdg23/dfdffffffff7ffffffddfffffffffdf5fff5ffdffffffff7fffff6f",
+  "6g21/ecfffffffffeffeg14/eeffff6g12/7f77g15/cfeg15/dg10/7fdfff7g10/77g41/dg16/75ff7f7g1",
+  "2/7ff3fffbg40/dffffffbf7g16/7g24/bg20/481fff5ffcfffffffff9fffffbfbg15/cf8g14/ddbffffff",
+  "fffdf9bg22/bg21/dbg28/dg12/bg23/bg11/bg16/dfdfffdffdfffffff7g29/7fef7g21/e67f7fff7f7g2",
+  "0/eg28/eg34/eg23/dffffffefffffeg28/dbfffffbg72/3g47/b3fffffdg16/7ffffff3g41/bfffffdg14",
+  "/efag21/dbffffcg23/dffdffffffffdafffffbeefffffefffffffffag17/bg12/dfffdbfdg158/eg23/7c",
+  "ffff7dfffefeefffffffff6eaeg23/eg17/bffffffff7ffffffdfbffffffff7fdg189/7g23/5fffffdg11/",
+  "5dg12/bg10/dg10/7fffffdd9g215/eg20/7g13/bfbfffee6g27/eg17/bg41/bfbg26/7g24/bfbffffffff",
+  "fbg31/bfffffdg16/ag28/eg17/eag29/aafffffffefefeg13/efedg11/dg23/eg22/effff5g17/6f5g15/",
+  "deg34/7fffffeeg10/5f7g44/e6g10/eg12/efbg24/efffff7g11/dg17/dg10/9ffffffdfffffff7ffffff",
+  "ffeg51/eg10/77fffff7ff3fffeeg21/7fffffeefbg11/bg15/dfdg25/7fdf7g65/dfffffffffdfffffffd",
+  "g10/dg51/7g18/df3fffffff7ffffffddfffffff7g27/dffffddfdg62/dffffeg12/cff3ffdg12/bfffffb",
+  "fag13/efffcg13/efeg20/"]
+
+/-- Packed bitset 19 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask19 : Nat := sunMask% [
+  "g39/eg31/eg17/afffffbfffag17/bg57/efeg33/eg13/bg15/efefffffag35/bg33/77g16/bg12/7ff7f7",
+  "7g18/bf7fffff7g57/eeg20/eeeg17/eefffffffffeeeffeg13/eg23/eg45/7ff6g23/e7f7fff7g10/eeg1",
+  "0/73g13/7ffbffffffefffff3g10/bbg49/3g18/7eg19/bfffffffffef6fefffefffffff67efffffffefff",
+  "ffffbg62/bg22/bg23/bbbg33/bfffffbbg10/bg57/77ff7f7fff7g20/7ff7fffff7g25/7ffffffff7g29/",
+  "7fff7g13/7ef7efeg15/efefffeg28/eeffff6g15/7fffffffeeg37/7g14/77g22/77g16/bg18/7ff7f3g1",
+  "2/7ff3fffbg40/7ffff3fbf7ffffffffeffeffef6g15/6efffffbfbg20/6a3fff7ffefffffffffbfffffbf",
+  "bg15/ebag28/3bg22/3g14/7fffff3fbfffffffffbffbg11/7ffffffff3fffff7fbg15/7fbfffffb3g10/b",
+  "g21/bg11/7fefef7g21/7f7feg23/ef7f7fff7f7g84/eg22/bfffbfffffffffeg27/bfbfffffbfbg64/7g9",
+  "5/7g32/bg12/eefefbefag56/bfffffbfabffffbfefffffffbfbfffffag30/bffffbg159/beg17/7feg14/",
+  "afebbfffffffffeag34/efffffffbg26/7g192/eg53/bg11/ag33/bfbg153/efeeeg19/7g17/bffbag19/7",
+  "g13/bfbfffef7f7fbffffff3bg31/bfbg16/eg24/bfbg26/6g11/7g12/bfbfffffffffbfbfffffffffbg19",
+  "/bg13/efeeffbefag14/eeeeg27/eaaffffffffbfffffbfbbg12/bfffbfffffeg30/bbg22/eg14/77g29/6",
+  "f6g14/7g18/eg35/7f7g14/eefffff7g16/effe7ff6g10/eg12/eff6feeg20/efffff7ffefffffff3g29/b",
+  "g14/7eg22/77ff7fbfef3g37/37fbfff7ff3fffef7f7eg38/bg43/7fff7g25/7fff7g34/7g29/7g20/bg35",
+  "/bffbbg11/bfffffff3ffffffffbg205/"]
+
+/-- Packed bitset 20 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask20 : Nat := sunMask% [
+  "g27/bfdfffffffffefafffdg17/dffffffffeafffffbfbfffffag21/efdfffffffffbf9f9fefffeg24/cfd",
+  "eg26/eg24/effcfffdffffefaffeffeefffdfffffffffeffefffeff9fffffffffdb8fffffffffdfbffefag",
+  "13/dcff9ffffffff5ff9fffffffffbd99ffffeffcffe8cffffffdf4ff67f7fffc64fffffffff7f7b77f64c",
+  "64ffffff4ffdfff6df5fffffffeffeeffeffee7bdfffdffbf4g14/6eg35/eg10/6ff7fefffff67fffff7ef",
+  "fff7ffff6fef7fffffffffeffff6g11/eefff6fffffffff7f6fff7fffffff77fff7f7f7fffffff7ffbffff",
+  "fffffeeffeff7fffffefeeffffffff7b737eefffffffff73fbff7f7bfe7f6ffaffffff77fffffaeg10/bfb",
+  "fbfffff7fffffffb7g11/7ffffbeebg12/bfffffffbffbfef7fffffeebg11/76f66g18/e76626eb7g22/bf",
+  "ffeebbfefefffbffbbfaeefeg12/cff94g10/bg10/caffff5cffcfeefcffffffdff996cf6ff5cfffffcf7c",
+  "ffff7ef6cf6f14ffffffcffc4cffc99fffffbg17/75df4ag13/dg26/d9bg10/bffffffffdfddff5fffddff",
+  "5fffdff9ffffffffdf59fdffffff5ffd5dffff9fffffffdff99fffffdfffdf1dg14/7fff5f6c4fffffffdf",
+  "fdg10/ecdfffffffceeeefffffffff6f77ffffffc6ffff6ffcff6f7f67g12/67fefff6ff5feffffffffdff",
+  "f6feffff7fd7df6efffffffff77g15/dff9g10/ddffffffffdbdbg14/df5ff5f35fffdff9ffff7ff3dfdbf",
+  "fffffffd7fdfdg12/dbd9fdfffffffbdffbfffbf7g12/5fcc5g10/dfdffffffffec9afffffffffabg13/5f",
+  "7ffd5f7fff7ff9fffffbfb5f5bb9ffffffdffedcffcb9fffffffdfccbbffffffffdf99g17/dffdb9g12/df",
+  "fffffffdb9fffdfffffffbg15/dfddfffffffffbg28/dbbfffffbg11/dfffdfdfffdbfdffffffff7ffffff",
+  "eg13/bfffffffbeabaffffffffefeeffffffff6b73f77ff7f36g16/76fe6g10/eg15/eebff7fee6fbffbbf",
+  "36af6g12/cbff8g20/bdf9feg19/efdfcfffefdbeffffbdfffffffffcfcg16/bcf9fffffffefcfffffffeg",
+  "27/db3g12/3g15/dg16/dbb3fffffffbdfffffdbffffff7ffffdf5g10/7fffdbbfffffbffbfbbbfffff7fb",
+  "ff31fbdbf5g12/cbea8g10/bfbfffffffaeb9fcg24/eefedffffffdefaffeffaeecaeaf8ffffffeffecfff",
+  "ffffefffffebebfbfefecfffffdfffeafdg157/becg13/bffffffffecdfdffdffcaeeffffffffdfefbefff",
+  "fffcfefffcag29/eefdfefffbfcbfcf9fffedfffffdfdafefcg189/dg16/5fffffdfdffbffffff5dg10/5d",
+  "9g10/ddfffdfdfffffffffdd9g14/bg17/beg12/9f9fffffffff8fbfffffffbfffbffffffffe9fbffeffdf",
+  "beffffffcfffffafbg17/dffedfffffffffbe9f9fffefffbfffffbfeg27/7fbf3fffffffaeffefffffffbf",
+  "fabfffffffffbb3f6efe7f2eg12/a72f7eea6fffffff7ff7ff6eb3fffffffffeefff6ffe6fffffffaeafeg",
+  "12/dg26/bfbdfffffdffbg16/7fffdfffffdg13/7bf9g24/dffbfbg11/9dffffdg12/ebg10/77fdf1fffff",
+  "ffafcffeffeg20/77fff77fffffeffcffffffff63fffbfffffff6fefdfbffffefffffeffefffeffff77fff",
+  "5g18/cffceg21/ccdeff5fffefeeecffffffdf6d5f4fffcf474fff6fdeffffffffdfcfdcffffff47fcfdff",
+  "fddfefffffcfeccdf7fefe7f5f7dg30/77fff7fffffffeefdedfffffdefffcg14/7fd54e6ffff7ffffffff",
+  "feg12/d7ffddfeefdf7fffffcffffdffffff777f9fff6ffcfffffff7fffffff9dg10/9fffffffffbfbbbff",
+  "fffffbdbbbg14/dfdffffffff3f9fffffb7377fd5fffffff7ffdfff3f9ff7ffffffff9dbf7ffd773ff53fb",
+  "fbg13/ddffddfffffff5ffff5fffffffffddbdg10/bffffffdff95fffffffdg30/7fd7df7fdffffffffdff",
+  "dfdf7ffd7ffffdffffbfdg12/dfddffffffff57f9f1g12/dfddg14/dfd9d3ff7ff7575fffdfd9fffffff75",
+  "77bf1ffffff77fddff7db9fffffbfffd9fdffffdg57/5fffeaff9fffffffff4f1b7e4ffdffdfff6ffaffef",
+  "7a72g13/6ff5cffcg16/7ffdf777f33ff4aff"]
+
+/-- Packed bitset 21 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask21 : Nat := sunMask% [
+  "g27/9f9fffffffffafafffdg17/dffffffffeafffffbfbffeffag21/efdfffffffffbf9f9fefffeg24/cfd",
+  "eg26/effeg21/effcfffdffffefaffeffeefdfdfffffffffeffefffedf9fffffffffdb8fffffffffdfbffe",
+  "fag13/d4bf9ffffffff5ff9fffffffffbd99ffffeffcffa8cffffffdf4d56777fff424fffffffff7f7b77f",
+  "64c44ffffff4ffcfff6cd5fffffffeffeeffeffee73dfffdffaf4g14/6eg35/eg10/6ff7fefff7f66fffff",
+  "7effff7ffff6fef7fffffffffeffff6g11/eefff6fef7f77ff7f6fff7fffffff77fff7b7f7fffffff7ffbf",
+  "3fffffffeeffeff7fffffefeeffffffff7b737eeff7ffffff72fbff7f7bf27f6ff2ffffff77fffffaefbff",
+  "ffffffbfbfbffffe6fffffff37g11/7ffffbeebg12/bfffffffbffbfef7fffffeebg11/76f66ff7g15/e76",
+  "626e33g22/bfffeebbfefefffbffbbfaeefeg12/cff90g10/bg10/c8ffff5cffcfeefcffffffdff916cf4f",
+  "f5cfffffcf5cffef7ef6cf4f14ffffffcffc4cffc99fffffbg17/75df4ag13/dg26/d9bfffffffffdbffff",
+  "ffffdf5dff5fffddff5fff5ff9ffffffff5f59fdffffff5ffd5dffff9fffffffdfd99fffffdfffdf1dg14/",
+  "7fff5f6c4fffffffdffdfffffffffeecdfffffffceeecfffffffff6f77ffffffc67fff6ffcff6f7e67g12/",
+  "66fefff6ff5f6fffffdffdfff6feffff7f57df6efffffffff77g15/dff9g10/ddffffffffdbdbg14/df5ff",
+  "5f35fffdbf9ffff7ff3df5bffffffffd7fdfdg12/dbd9f9fffffffbdffbfffbf7g12/5f485g10/dfdfffff",
+  "fffc89afffffffffabg13/5f5ffd5f5fff5ff9fffffbfb5f5b19ffffffdffcdcff4b1f7fffffdfc89bffff",
+  "dfffdf99g17/dffdb9g12/dffffffffdb9fffdfffffffbg15/dfddfffffffffbg28/db9fffffbg11/dfffd",
+  "fdfffdbfdfffffff77ffffffeg13/bfffffffbeabaffffffffefeeffffffff6b32f77ff7f36g16/76fe6ff",
+  "fffffffeeg15/eeaff7fee6fbffbbf36af6g12/cbff8g20/bdf9feg19/ef9fcfffcfcbcffffbdfffffffff",
+  "cfcg16/bcf9fffffffcfcfffffffcg27/d93g10/bf3g15/dg16/db33fffffffbdfffffdbfffffb7ffffdf5",
+  "g10/7fffdb3fffffbffbfbbbfffff7fbff31fbdbf5g11/dcbea8g10/bfbfffffffaeb9fcg24/eefcdfffff",
+  "fdafaffeffaeacaeaf8ffffffcffecfffffffefffffebeafbfefecfffffddffeafcg157/becg13/bffffff",
+  "ffecdfdffcffcaeeffffffffdfefbaffffffcfefffcafffffffffbg19/aefdfefffbfcbfcf9fffeceffffd",
+  "ddaeefcg171/dg17/dg16/5fffffdfdffbffffff5dfffffffffb5d9g10/ddfffdfdffffffffbdd9g14/bg1",
+  "7/beg12/9f9ffffffffe8fbfffffffbfff9ffffffffe9fbffeffdfbeffffffcfffffafbg15/cfdffedffff",
+  "fffffbe9f9fffefffbfffdfbfag27/7fbf3fffffffaefbefffffffbffaafffffffffbb3f6efe7f2eg12/a6",
+  "2f6ea26fffffff7ff7ff6eb3fffffffffeefff6ffe6fffffffaeafeg12/dg26/bfbdfffffdffbg16/7fffd",
+  "fffffdg13/7bf9g24/dffbf9g11/9df7ffdg12/ebg10/77fdf1fffffffafcffeffeg20/77fff77fffffeef",
+  "cffffffff62fffbfffffff6fcfdfaffffefffffeffefff6ffff77fff5g18/cfdceg21/ccdedf5fffcfcecc",
+  "ffffffdf4d5f4fffcf474fff4fdcffffffffcfcfdcffffff47fcfdfffddfefffffcfeccdf7fefe775f7dg1",
+  "7/dg12/77fff7fffffffeefdecfffffcefffcg13/77fd5466ffff7fffffffffeg12/57ff5dfeefdf6fffff",
+  "cffffdffffff777f9fff6ffcfffffff7fffffff9dg10/9fffffffffbfbbbfffffffbdbbbg14/dfdfffffff",
+  "f3d9ff7ffb7377fd5fffffff7ffdfff3f9ff7ffffffff9dbf7ffd773ff53fbfbg13/ddffddfffffff5ffff",
+  "1fffffffff9dbdffffffffbfbffffffdff953ffffffdg30/7fd7df7fdffffffffdffdfdf7ffd7ffffdffff",
+  "bfdg12/dfddffffffff57f9f1g12/dfddg14/df59d37f7ff7575fffdfd9ff7ffff75779f1ffffff77fddff",
+  "75b9fffffbfffd9f9ffffdg57/5fffeaff9fffffffff4f137e4ff5ffdfff6f7affef7a72g13/6ff5cfecg1",
+  "6/7ffd7737f33ff4aff"]
+
+/-- Packed bitset 22 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask22 : Nat := sunMask% [
+  "g41/bg79/bfff9g88/dg53/9g30/dg12/7g12/bff9g11/ddg11/77ffffff7g10/7fff77ffff77g36/7bfff",
+  "fdffff5g65/7fffffff7g53/7fffffffff7f7g28/7g39/7g13/7fffff7g10/bffffff77g17/bfffbfffff7",
+  "fffffffbg17/bffbg12/bg10/bg23/77f7g20/777fffb7g28/bbg34/7g77/3g41/7g73/5fffdfffffffdg1",
+  "1/dg11/7g21/dfffffdfffff9g23/7g23/dfffffffdg15/77fffffff7g10/7fff77g12/77g23/7ffffffff",
+  "d7g13/7g40/dbg23/3ffffdg11/dg12/7g16/dbg11/bfffbg18/7g27/dg25/7fffff7fffff7g11/5g11/df",
+  "fffdg12/dg15/ddg17/dffffbg53/dg47/bg11/dfffffdffffffdg29/bfffffffbfffbg22/77f7fffff3g2",
+  "1/7g28/bg12/bf3g17/bffbg20/bff9g25/dg23/dg69/bg56/bg47/bffbffffffffbfffdg652/dffbg50/9",
+  "g14/bg173/7fff3g19/bfffbg13/7g21/bffffb7fffffff7g23/7fff7fffffffbg45/bdg52/bg41/bfffff",
+  "dg13/bg10/77fff3fffffffbg28/77ffff7g17/7ffffbfffffff7fffdg24/77fff5g70/7g103/7g15/dfff",
+  "ffffdg21/df7g29/dg17/dg11/7fff9g47/bbg11/bg16/dg18/37fff5g29/dbffffd77fff53g17/dg17/7g",
+  "10/dg62/7fffdg17/dffffd7ffffdg36/bg12/dg17/dffff7fffffff7ffffdg10/75ffff7ffffff77g14/b",
+  "g77/dg11/dg24/bg40/dg13/"]
+
+/-- Packed bitset 23 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask23 : Nat := sunMask% [
+  "g41/bg172/dg53/dg11/bg18/ddg27/dg11/dg36/7ffff77g42/dffff7g137/7fffff7g24/7g39/7f7g28/",
+  "bg29/bg13/bg17/bg15/bfffffffbg26/77g22/7773fff7g29/bg34/7g77/3g41/7g73/5fffdg19/dg29/d",
+  "fffdg31/dfffdg23/dfffffffdg15/77g22/77g46/dg14/7g41/bg106/5g27/dg25/7g53/dg15/dg18/dff",
+  "ff9g53/dg65/dffffffdg29/bfffffffbfffbg25/7g23/7fff7g37/bffbff3g164/bg12/bg88/bffffffbg",
+  "10/bffffffdg646/dg53/dg14/bg17/bg27/bfffffffbfffbg35/bg35/9fffffffbg35/7fff7g37/7g21/7",
+  "f7ffb7g60/dg28/bg115/bg10/77fffbfffffffbg28/77g22/73fffbg36/77fff7g70/7f7g65/7g35/77g2",
+  "2/dg21/dg49/dg11/77ff9g47/bg29/dg19/7fff5g29/dbffffff7fff57g17/dffffdg12/7g10/dg84/dg6",
+  "0/dg21/dg30/bg22/bg77/dg11/dg24/bg54/"]
+
+/-- Packed bitset 24 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask24 : Nat := sunMask% [
+  "g41/ag67/eg76/eg59/eg21/dg43/7g15/dg11/cg35/77ffff66g216/7g12/efffeg10/eeg10/77g29/ag2",
+  "9/bg174/eg51/dg29/bg11/dg173/5g23/eg23/dffffffffeg14/77g22/67g19/6g26/dg14/7g81/7g66/7",
+  "g16/dg11/eg64/dcg28/dg23/bg12/dg10/dg95/dffffffdg29/bg11/eg53/6g10/eg17/bg11/bff7g164/",
+  "bg12/bg94/bbg10/bffffffdg700/9g192/7fffffffeg14/eg36/bffffa6g89/bg114/eg11/77fff9fffff",
+  "ffeffffeg47/6ffffbfffffffeg16/eg11/77g22/efffeg35/ecg10/5g30/eg11/dg12/eg15/7g31/77g11",
+  "/eg11/eg56/dffeg22/77ff9g48/bg48/7fff7g29/dbfffffff7g34/7g15/dbg64/7dg28/dg31/77fff5g3",
+  "5/7g23/77ffff7g100/dg11/7g23/7g17/5dg24/77ff3fffffff"]
+
+/-- Packed bitset 25 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask25 : Nat := sunMask% [
+  "g39/efbfffdg17/dg17/bfffffag35/9f9g30/effeg26/eg38/bfffffeg14/effeg16/dbdg16/bg17/bg29",
+  "/efffffeefffffffdf7g24/b77ff7e66ffffff5ffdg26/7fffffdffff7g51/eg10/eg18/eg23/eg45/7g29",
+  "/eeg11/efeeffffffff7b73g12/77fbffff7bfe7f7ffag27/bfbg14/7g159/effb7g22/bg23/b9g29/3g41",
+  "/7ffffbg40/ddg23/dg17/9g10/7bffffffff5ffdfdg15/99fffffffffdf5g15/7fffff6e6g21/ecffffff",
+  "fffeefeg33/7f67g12/67feg17/dg10/7fdfff7g10/77g29/dg11/dg35/7ff3fffbffffffffd7g18/dbg17",
+  "/bf7g12/7fee7g22/dfbfffffffffeg26/7ff9fffffbfbg12/dffefcg12/dfddbbg10/9g22/bbg21/dbg41",
+  "/bg52/dfdfffdffdffffffff7ffffffeg23/ag25/bg26/7fe6g27/ebg14/77bf7g12/efffag21/dfffeg37",
+  "/dfffffffffeg68/bbg28/dg16/dff7g14/dfffffff7ffffff7g27/bbbg10/7fffdbf5g12/efeaag20/efb",
+  "ffcg35/defafffffaeeeffafeffffffeffeg14/efebg12/dffffbfdg158/eeg23/cfffffffffefeg10/efb",
+  "eg54/cffcfbg10/dg213/5g17/5dg10/7g12/dg16/dd9g215/eg34/afafffea6g27/eg17/bg41/bfbdg100",
+  "/dg12/eg24/efcffeffeg32/effeffffffffeffffbfffffffefeg14/effeg32/effeeg22/effff5g15/df6",
+  "f5g13/efdeg21/7feg14/cfeeg10/5f7g44/eeg10/eg39/eg17/dffffff7fffffdffffdffffffff7f9ffff",
+  "ffdfffffff7g33/bffffffffdg28/7fffffffff37fff7g29/dbffffff7fff5g46/dg20/dg42/7fffdg12/d",
+  "ffffdg10/dg67/dffdf3g12/dfddfffffff77g11/77g18/ddfdg62/5ffffeffdfffffffff4f1bg12/7ffbf",
+  "ffffa72g13/6fffcg24/7f7f7ffffbff"]
+
+/-- Packed bitset 26 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask26 : Nat := sunMask% [
+  "g27/9f9fffefffffafffffdg17/dg17/bfffffafffffefag15/dg11/8fbg50/dedg10/bffffdfdffffffff",
+  "fdg18/abffffeg34/dbdg16/bg24/9ffff9ffff5dd5fffffffffefffffeefffffffff5eeg27/7ee6g14/df",
+  "ffff7ffffffeeg28/dg19/bffccfdg15/efdffffffffe8fbg27/afbg11/9ffcg11/d9g10/dfffffdffbg29",
+  "/dffefefff6ffefffbffff6f6eg10/7bg14/7b3ffffbffff7ffag11/bffedg11/9fbg14/7ff9g160/bffff",
+  "f8ffffbg11/adffffafffffeg11/aag22/effffffbg46/bg34/7f77ff59g10/5g12/d57g26/7bf3g11/dff",
+  "f9ffff7ffffff99fffffffffdf5fffdff9g152/7dffffffbg10/9f3ff7fffffddg10/5f5g35/7ffffb3g27",
+  "/dg11/dffffffbf3fffffffffdffffef6g10/dfdffef5dfff9d9g10/6fffffffffeb2g16/b3ffffbg19/8f",
+  "ffbg10/ddbbffffffffdf9g21/7f3g12/5fffff5ff5bddff7bffff7f7fffffffff7ff7g15/bffffff7g21/",
+  "5g23/5fdfffdbg10/7dg12/8ffffff9ff5dcdff78d4ff5g17/dccag26/7fe6g26/dfbg11/bfff7ff3g16/a",
+  "fffff8fffffffffcfcfffdfd9ffffffffefdg11/8g45/cg42/dg17/bf3ffdd7g10/9g18/77g16/bfffff7f",
+  "fffbf3g14/dg11/d9bbg10/3fffdbf5g14/efafffffdffffbg11/bdg40/abffffaeffffafeg11/cg14/ebg",
+  "12/dffffbfdg158/efbfffff8ffffdf9fffdddfffcdffffdffffeecfffffffffeeaag21/eg19/bg15/dfbg",
+  "10/dg160/dg28/7g23/df9g15/7g29/dfffff7fffffdd9g185/effffbffffff7ffffeg47/afffffea6g27/",
+  "eg17/bfbg39/9f9fff9ffff7g65/7ffffffdg10/7ffffffff9g16/afffffbffffdf3fffcc7fffddffffeg1",
+  "7/eag16/ebg11/bag11/eg15/cg36/eg15/5f5dffeefeffffffff4f4fffffffff4eg17/e7ffffeeg18/dff",
+  "ffffff7fffffeeg10/5f7g29/effffff7ffef57ff6fd6g10/c4g28/bfffffffff7ff7g11/9ffeg14/bg10/",
+  "9ffffff9g22/9ffffff9ffdfd5g14/df75g28/3fffff7fffff7g29/dbg10/5ffffffbfffffffffdg29/9d3",
+  "g11/7fffffffff9f7g27/bf7g11/9fffdg24/dffffbf9g29/5g14/7bg16/db73g15/bbfffff7fffff3g27/",
+  "dbg16/dg32/5ff4f5fffffffff5fffffff5fffffffff6f33g14/7bfffffag19/eff4g11/ceg12/3fffffff"]
+
+/-- Packed bitset 27 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask27 : Nat := sunMask% [
+  "g39/efffffdg17/dg17/bfffffbfffffffag15/dg13/bg63/bg35/bg40/dbg65/efffffeefffffffff7eeg",
+  "28/ee6g14/dg84/eg11/eg29/afbg14/eg12/bg58/effffffbffffefeeg10/7bg15/bfffffbg19/bffeg12",
+  "/bfbg14/7g163/bg22/afffffag17/aag29/bg88/bg23/df7g27/bf3g11/dffffffff7ffffff99ffffffff",
+  "fdf5fffdffdg237/bbg48/7g14/ef6g22/9f9g10/eg28/bfffffbg19/8fffbg10/ddbbg10/9g23/bg21/db",
+  "fdfffbg35/bg28/dg23/dfdfffdg11/7g30/ag23/eeag28/eg29/bg15/7ff7g209/7g22/7ffffff7g14/dg",
+  "13/bbg14/dff5g14/efag22/bg41/afffffbeffffffeg27/bg12/dffffffdg158/eg24/cg10/eecfffffff",
+  "ffeeabg41/bg15/dfbg10/dg213/dg17/7g29/dfffff7fffffdd9g250/bfffffee6g27/eg59/bf9fffbg97",
+  "/dg16/ag22/dfffffeg17/eag16/eg12/bag11/eg15/cg36/eg21/eeg22/4eg17/eg40/eeg10/5f7g45/eg",
+  "14/cg53/9ffeg14/bg10/9ffffffdg125/bg10/7g46/dfbg23/7g41/9g28/dg51/7g20/bg56/dg17/dg47/",
+  "dg17/eff7g15/bfffffbg19/effcg11/eeg20/"]
+
+/-- Packed bitset 28 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask28 : Nat := sunMask% [
+  "g27/bg11/eg41/bfffffag118/dg59/dg48/bg17/efffffeg10/dfeg28/ee6g14/dg84/efdffffffffeg30",
+  "/eg13/dffcg12/bg10/dg38/dffffffffeffefffbffffef6eg10/7g16/bfffffbg22/eg12/bfbg189/bg11",
+  "/afffffafffffeg35/effffffbg87/dbg53/bfbg27/bg10/df5g178/bf3ffffffffdg11/dfdg40/bg28/dg",
+  "37/7g12/dg11/dg10/6g54/cg14/dg13/dg23/bg12/dffffffffdbddfffbg35/bg28/dg23/dfdg36/bffff",
+  "fffffafeg22/eg30/6g28/bg11/bffffff7g171/bf3g15/bg19/7g22/7ffffff7g14/dg12/bbbg10/3ffff",
+  "ff5g27/bg12/dg40/bfffffaeffffefeg11/cg14/ebg12/dffffffdg173/bfffffffffedfffffffffeecff",
+  "fffffffefeeg59/bg10/dg261/dg11/df9g190/bg59/afffffef6g27/eg59/bf9fffbg114/bg12/bg10/df",
+  "fffeg18/eg29/bbg27/eg58/eeg10/ef6fffffffffcg44/dg14/eeg10/dg47/eg14/cg56/eg14/bg10/9ff",
+  "ffffdg29/bg20/df7g35/7fffff7g29/dbg58/dbg11/7g11/7g41/dg28/dffffffdg29/5g15/bg16/dg18/",
+  "bg114/5g11/77g15/bfffffbg22/dg25/3fffffff"]
+
+/-- Packed bitset 29 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask29 : Nat := sunMask% [
+  "g39/eg47/ag35/bfbg80/dg19/bg83/9g22/efffffeg10/deg29/ee6g14/dg12/eeg72/dg41/bg11/dffcg",
+  "62/dffffffffeffefffbffffef6eg27/b3ffffbg19/bffeg193/bfffffag22/ag17/ag30/bg99/dg14/7g2",
+  "7/bg17/bg11/bg12/5ffffffdg160/bg12/3ffffffffdg11/dg42/bbg48/7g16/7g12/dg11/dg10/6g28/b",
+  "3ffffbg19/8fffbg12/bbg10/9g23/3g12/5ffffffffdffdfffbg19/7g15/bffffff7g21/dg25/dg29/8ff",
+  "ffff9fffffffffefcffdg17/dffeg29/6g28/bg11/bffffff7g173/bg15/bg19/7g16/bfffff7g21/dg12/",
+  "bbg11/3ffffff5g22/dg58/bbffffafffffffeg11/cg14/ebg12/dffffffdg160/bfffff8ffffff9ffffff",
+  "fffeg11/ecfffffffffeg44/bg17/bg10/dg213/dg47/dg13/bg202/eg47/ag35/eg61/dfffbg97/dg16/b",
+  "g12/bg15/eg17/eg30/bag11/eg15/eg58/eg23/cg19/7g24/dg14/eg59/eg13/ddg53/dffeg14/bg10/df",
+  "fffffdg22/9ffffffbg20/df7g29/7fffff7fffff7g30/bg71/7fffffffffbf7g41/9g28/dffffffdg82/b",
+  "fffff7g120/7g15/bg62/"]
+
+/-- Packed bitset 30 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask30 : Nat := sunMask% [
+  "g33/efffffefffffdg17/dg23/bfffffefbg15/dg13/bg50/deg47/bg41/bg52/7g12/efffffeeffffffff",
+  "f7eg29/ee6g14/dfffff7g59/ccfdg15/efdfffffffffcg29/afbg11/dffcg12/bg52/efefff6ffefffbff",
+  "ffefeeg11/bg14/7b3ffffbg19/bffedg11/bfbg17/dg160/bg28/ag17/eg30/bg81/7ff7ff5g11/dg12/d",
+  "f7g27/bg13/dfff9ffff7ffffffbbg11/5ffffffdg232/7ffffb3g58/dffffff7g22/dfdg10/efffffffff",
+  "ebg17/bfffffbg19/8fffbg12/bbg10/9g23/3g18/5ff5ffdff7bg35/bffffff7g21/5g23/7fdg15/7dg22",
+  "/5dcdff7cf4ffdg17/dffag28/eg29/bg18/7g34/eg174/7g16/bfffff7g21/dg32/5g16/bg64/bbffffbe",
+  "g34/bg12/dffffffdg177/dddfffcg11/eg10/eefbg41/bg17/bg10/dg160/dg28/7g23/dg17/7g29/dg13",
+  "/bg202/eg47/bg35/eg59/dfdfff9g97/dg16/bg22/dfffffeg17/eg31/ag11/eg15/eg52/5fddffeg23/4",
+  "g19/7g24/dg14/eg11/7f7g39/efd7ff6g13/eg29/bg12/7g11/9ffeg14/bg10/9ffffffdg35/7g46/bg42",
+  "/bg57/df7g23/7g41/9g28/dg51/7g37/bfffff7g120/7g15/bfffffbg19/eg15/eg20/"]
+
+/-- Packed bitset 31 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask31 : Nat := sunMask% [
+  "g33/efffffefffffdg17/dcg11/dffffddffffbeafffefafff8dg12/bfffbffffffeag32/7g17/5eg46/7b",
+  "g16/5eg10/7fffff7ffffffbg17/bg11/dddg20/7g11/7eefffffecffffffff7c6g22/b66fffe66fff8dg1",
+  "5/7g19/5ffffdfdfffffffffdg22/ecfdfffag11/efdfffffffffcg17/8ffffeffffffbfbfffffffffafdf",
+  "feffbfffbfffffbg13/bfffffdg33/deg10/97fffffeeg10/6bg15/93ffffbfefffffbfffbbffffbbbg15/",
+  "bfbg15/dfdg160/bg22/9fffff9cg16/dcg34/99fffffdg17/eg27/7fddg20/7ff7ff7ff7ff7f5fffdg11/",
+  "5d57g14/ddg12/7fffdfdfffffddffffffff7g19/5dff5ff5g14/6f6g15/6eeg15/efeg35/eeffffffff6e",
+  "fffffefeffff7g23/7fff7g48/bg18/3g11/dfffff1fffff7ffffb3g11/5ffffb3g23/7ffffbg10/ddffff",
+  "6f6g15/4cddfffbfbfffffffffeefffffffff481g11/dffff8fffffbeag15/a98fffbffff7bffffffbg11/",
+  "19ff7g19/3g15/5ff5ff59ffff595g17/5g16/bffffff77fffbb7ff59fffffb3fff7f3ffffbg16/7fdfffd",
+  "g11/5dfdffffeg15/5dc5ff7cf7ff5f6g15/5c46g10/dffffeg11/eeg11/5g16/eeeffffffff7g23/eg17/",
+  "efe5fffffffffe7fffcedg10/a6g11/dfffdbffffef62ffffffffcf9ffffa7fffef3bg38/dffdg34/7g18/",
+  "3g14/dfffffff7fffff73g10/7ffffffbg23/bffdff5g10/dfffefag21/dbffffcfeg34/a9ffffbeefffff",
+  "efffbbffffadcg15/bfeg10/9fffdbfdg158/6fag15/7dcdffffffff7ddfffeecfffffffff6eabg10/dg12",
+  "/bg16/bbff6g23/7fdg160/ddg27/7fffffdfdg15/5f9g15/5d9g11/bg11/9fffffffff7fffffffbg202/a",
+  "fffffeeg40/bfafffe66fffbbg10/bfbfffffffffefeg15/bg13/dg27/9fbfff9g47/bfbfffffffffbg28/",
+  "7ffbff7ffdffffffffddffffefag15/cccfffcfffffeaeg15/c88g11/dffffbbg11/aafff89ffffedfffeb",
+  "bfffffffffeefeg10/bbg22/eg15/5fdfffffffff5f5g15/4g17/df5fffefefffffffff4fdg21/eg11/7f7",
+  "g18/dff7g17/6fc7ff6fffffff4fffeffcg11/2g16/dfffefe2fffff7ff6f9fffff19ffefbfff7ffffffff",
+  "bg10/99fffffdg14/efeg15/7ff7ff6ff3ffffffffeg29/7fbffffff3ffffe7g20/7fffffeffbg11/bg15/",
+  "dddffffbg22/9f3g23/3g10/dg10/b7bfffbf7fffddfffff79ffff7g23/1ffff9g34/7g11/7f7fffdffdg1",
+  "1/bg14/dfbfffff77ffffffff5g53/dg23/eeffffceffffdbfffffffcffffffffcffbg15/affffebfaffff",
+  "fffffbfffffffeffeg11/eeg19/d"]
+
+/-- Packed bitset 32 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask32 : Nat := sunMask% [
+  "g158/7g17/5eg46/7bg16/deg10/7fffff7g24/bg11/dddg20/7g11/7ffffffffdffffffff7g24/b77ffff",
+  "f7fff9dg15/7g19/5ffffdfdfffffffffdg22/eefdfffag11/efdfffffffffdg17/8g13/bfffffffffafdf",
+  "ffffbg23/bfffffdg34/eg10/b7fffffeeg10/7g16/bbffffbfefffffbfffbbffffbbbg196/bg22/9fffff",
+  "9cg16/dg42/dg195/6f6g15/6feg63/eg13/7g23/7fff7g48/bg18/7g11/dfffff9fffff7ffffbg12/5g34",
+  "/bg10/dfffff6f6g15/4cddfffbfbg20/4b3g11/dffff8fffffbeag21/bg24/19g22/3g15/dfffffdbffff",
+  "dbdg17/5g16/bffffff7g10/bfffffb3fffff3ffffbg18/dfffdg38/7fffef7g23/6g27/eg95/efffffedg",
+  "23/dffffbfffffffbg22/bbg41/dg34/7g18/3g22/7ffffff3g10/7ffffffbg23/bfffffdg16/ag27/cfeg",
+  "34/a9ffffbfefffffffffbbffffadg29/9fffdbfdg158/6g17/7dcdffffffff7ddffffedfffffffff7fabg",
+  "10/dg29/bbff7g23/7fdg197/dg34/d9g23/dg227/eg40/bg11/bbg10/bg29/bg41/9fbfff9g47/bfbffff",
+  "fffffbg31/bfffffdfffffffffdffffffbg21/cfffffeaeg15/c9ag11/dffffbbg12/bfff9bffffedffffb",
+  "bg23/bbg22/eg15/5fdg27/4g17/dfdfffffefffffffffcfdg33/7f7g18/dff7g19/c7ff7fffffff4fffff",
+  "fcg11/3g16/dffffffafffff7ffef9fffff39g28/99g22/eg24/3g38/7fbffffff3g26/7g36/dddg27/df7",
+  "g23/7g10/dg11/7g11/dfffff7dffff7g23/5ffffdg46/7fffffdffdg11/bg16/bg15/dg189/"]
+
+/-- Packed bitset 33 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask33 : Nat := sunMask% [
+  "g39/efffffdg17/dg31/ag29/bg50/deg47/bg59/bg11/dfdg20/7g12/effffffefffffffff7eeg28/ee6g",
+  "80/eeg17/eg11/eg17/ag11/bfbfffffffffaffffeg12/bg54/eg10/bffffffeeg10/7bg15/bbffffbffff",
+  "fffbfffffffffbbbg196/bg22/bfffffbg18/cg41/dg69/7ff7ff7g11/dg12/df7g15/dg24/ddffffffff7",
+  "g19/5fff5ffdg208/7g23/7ffffb3g11/5g34/bg11/dffffef6g15/eefffffbfbg20/ea3g16/9fffffbg17",
+  "/e98fffbg12/bg11/1bg22/3g18/5ff5bffff7bg35/bg12/b7fffffffffb3fff7ffffffbg16/7fdfffdg37",
+  "/effffef7g21/eeeg28/eg28/eeg33/eg17/efedfffffffffeffffcedg10/aeg15/dbg23/affffeg44/dg5",
+  "3/7g14/dfffffff7fffff73g10/7g30/bffdff5g14/efag21/dbffffcg36/abffffbeffffffefffffffffa",
+  "dg16/bg12/dfffdbfdg158/6g18/dddffffffff7dffffeecfffffffff6eabg40/bbffeg23/7fdg189/7fff",
+  "ffdg17/5fdg15/5dg24/9fffffffff7fffffffbg250/bfffffee6g15/bg11/eg17/bg41/9fbfff9g59/bg3",
+  "1/bfffffdg16/ag28/eg17/eag17/bg11/bafffffffffedg16/eg36/eg15/5fdg27/4g17/dg41/eg11/7f7",
+  "g18/dff7g17/efc7ff6g14/cg41/7g10/99ffeg14/bg10/9ffffffdg35/7fffffbg40/bg42/bg11/bg15/d",
+  "fdg27/df7g23/7g40/7dg28/dg51/7g20/bg14/dfbg93/eg11/dg17/cffbg15/bfffffbg19/effeg11/eg2",
+  "1/"]
+
+/-- Packed bitset 34 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask34 : Nat := sunMask% [
+  "g176/deg47/bg94/7g13/efffffefffffffff7g31/e6g20/7g59/ecfdfffeg11/efdfffffffffdg17/dg11",
+  "/bfbfffffffffafdffeg12/bg19/dg34/eg10/bffffffeeg10/7g16/b3ffffbfffffffbg10/bbg15/bfbg1",
+  "7/dg160/bg28/beg59/dg413/7ffffbbg11/dg29/7g16/dffffef6g34/eefffffffffeb3g16/9fffffbeg1",
+  "6/a98fffbfffffbffffffbg11/1g23/3g18/5ff5dffff79g35/bffffff7fffffb7fffffffffbbfff7fffff",
+  "fbg16/7fdg15/ddg22/5dddff7cf7ff5g17/dfdeg128/dfdg27/dg128/7g22/7ffffffbg47/5g14/efag27",
+  "/cfeg34/bbffffbg17/adg16/bfeg10/9ffffffdg158/eg18/dddfffffffffdffffeeg10/efbbg40/bbg28",
+  "/dg160/dg28/7g23/5f9g15/5dg24/9fffffffff7fffffffbg202/eg47/bg35/efeg57/dfffff9g59/bg28",
+  "/7ffffffffdg16/ag28/eeg16/dbg17/bg12/afffffffffeg17/efeg34/eg15/5fdg27/4g17/df5fffffeg",
+  "33/eg11/7f7g21/7g17/efd7ff7fffffffeg35/dg12/7g10/99g17/bg10/9ffffffdg82/bg42/bg34/bg22",
+  "/df7g23/7g41/9g28/dg39/7g11/7g20/bg14/dfbfffff7g108/dg11/bg15/bfffffbg19/eg36/"]
+
+/-- Packed bitset 35 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask35 : Nat := sunMask% [
+  "g176/deg46/7bg16/5eg10/7fffff7g24/bg12/ddg32/7feg15/7g25/effffff7ffffdg15/7g19/dffffff",
+  "dg32/eefdfffeg13/dfffffffffdg17/8g13/bfffffffffafdffeffbg23/bfffffdg34/eg10/b7g17/7g16",
+  "/bbffffbfffffffbfffbbfffffbbg196/bg28/bcg467/9fffff7ffffbbg11/dfffff3g23/7g16/dffffef6",
+  "g15/eeg28/eb3g16/8fffffbeg22/bfffffbg18/19g158/ddfdg20/dffdfffdf7ffdg17/dff7g233/dg53/",
+  "7g22/7ffffffbg17/bg23/bfffff5g10/dfffefag27/cfeg34/abffffbg11/bbffffadcg28/9ffffbfdg15",
+  "8/efbg16/dcdfffffffffddfffeeg10/efbbg40/bbffeg25/dg197/dg17/dg16/dg24/dg227/eg40/bffff",
+  "ff6ffffbbg10/bg29/bg13/dg27/dfffff9g59/bg31/bff7ffdffffffffddffffffbg21/cfffffeaeg15/c",
+  "99g16/bbg12/afff9bffffedfffebbg24/bg22/eg15/dg29/4g17/dfdfffffefffffffff4fdg33/7f7g18/",
+  "dff7g19/cfff7fffffff6fffeffcg28/dg12/7ff6f9fffff9dffffffff7g19/9dg22/eg65/bg11/eg59/dd",
+  "g27/df7g23/7g29/7fffddffffffdg28/5ffffdg46/7f7fffdffdg11/bg16/bfffff7fffffffff5g189/"]
+
+/-- Packed bitset 36 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask36 : Nat := sunMask% [
+  "6666f6f733fb622fa2g18/23262fababaaf2322262f22f3223f22222f222ff22f222a6222f2226f2222222",
+  "b22f2736322f33bf3b37ffffff226fa2ffb333ffffff22f2f2ff32fa223f3g13/e67676ffffffa33232f23",
+  "f327ff632ffffff2af2f6f2ff32f232b62f337226f2b26232322f36ff223f33bf3bb7ffffff223fb2fffff",
+  "f2272f6f733f3f33bfbg20/337bfff373f33377fb3f77f33373f77777f333fff3ff73fb33f7f3f373fff37",
+  "3fbbbfbfffffffbbbfbffbbfffffffffbbff3ff3f73f7f7ff666af3faeaaba26f2g13/ee6af3236a232b7a",
+  "23f27e23626a63326b23226bf322ff33f26aa7326f2326fa23aafafb2f6e33226f33ff7b37ffffff22efa3",
+  "3f7b33226aff22f3f2f3f22a32ff2g13/eff26367f32373f333f6f22662f62a32f322g10/22f6f2ae22f32",
+  "626f22222f232affeba22f23bfffbf7ffffffefffaaffffff22f6f62f26f2ffffff22affag13/6267f2f26",
+  "33222633f2363266767776f7762226f222ff32f266b622f73237f7b33337732f2736faaebbbfbfbfffffff",
+  "eaafba3f37f3e6e6f6ffbbfbfaafaaeaffaag12/efaefaebaaabeaaaeafabaaaffaaaafaabaaeaaafaeeff",
+  "eeffffffeaafaaeefffeeaaabaefaebaffffffffbbbfffffffeeafffffbbbbffffff6666f6f6666g20/777",
+  "7777f66766e666f6f666f6e666f667666666f6fffffff666e7777777eefeeeffffff7f66f6666677ff7f7f",
+  "ffffff666fe6fff7776666f6f623f6f2f33a222fa2g12/ee232223232322232af33f3f632362322322f223",
+  "f2f2ff62f6fba633333326f3222223322f27322a2333ff7ff7ffffff233fa67f7f77a333f622f2f2f2732a",
+  "aaefaag12/e66262ffffff226222f27222f2622a3263262a62f222ffa2f66fa633773326f222ffffff6f66",
+  "76226233bf7f37ffffff226fa27f77f7f3e2f6f333f3f3aaaaf32f22g14/2222f3f3b3f33333fffffffff2",
+  "22ff2322f722f2f3ff22f322f7fb3b22f7f666ff2232ff2632f3227bff3b37g14/3333f322f62222ffffff",
+  "ff226f2g14/6222f2323ff22226fff32af63222f36ff2f6e76ff22ff2ff6f3afa223af26f2af22f2bf2f26",
+  "3f37333fbffbbfffffffb33fbf3f33ff223aff666ef6f6eefe766ff6g12/ee6ff6f76ef7676ef6ffffff67",
+  "fef6766ff7666ef666fff6f66ef66f6ffe76fef6ffffff6f6ff6f77ff7ff7ff7ffffff666ff67f7ff7ffff",
+  "ff2af2f2faf22a2afff2g12/eefa222bf22b2af622fef66feef66effffff2af2f22ffff2fbfaefaaf3223f",
+  "f3333bff732ff6322ff233ffff77ffffff2afff2bffbbbffffffa2f2f2fb337b22ff62g12/ef22622ba27f",
+  "22226fffffff62266232236222f2f2f2ff62f222ee222b6226f6622f22722f267222a673bfbfffffffffaa",
+  "effa3f33f3f333f72222f6ff227e222faeg12/e62b2e232227a22a26f23226ffffff722f2fa233f722ff26",
+  "f22feeaaffbe26ff263333372f2636aaffffff7f77ffffff222fafbf3337222af6g144/2232f2f223aa222",
+  "fa2g12/ee22a2ffffff7777f7f232a26222a232f3a23ff2f223ffa2faaaaf2223fe37f3b322f2b23f37b3f",
+  "a22f3g12/2a2fa23f33b323fff63222f2f2a32a322f2ag14/222a332223f2222affffff723222ffffff332",
+  "2f23affe2f66ee6362322befaaa322a327f2633766677ff3b3fffffff322fa23f333332fff66ef7f6g24/e",
+  "ef2222bf673eafaaafaf6aa6af2263ff323faf2f22ffff2faf2a6aafbaaaefbaefef6762ff672aafabbbff",
+  "b3fffffff3affa23ff3332af2f6fe67f6fe6e7efe6f76g13/e7676ff6ff7fe667efffffffe6676fe67f6fe",
+  "66f7ffff76fe6ff6fe6776fff676ff6e76ff6676fe6677g13/eeff6ff7777fe66f6fffffff2326a233f22g",
+  "13/733f3233223263232f3323266b222ffffff3333f337ff33fa32a632336367fe66667f766f36322232f3",
+  "bf3b37ffffff623fb3ffffff2232f62f23f2ff222a2faf22g12/ef2f222f22232ffba2ffffff6f22223f27",
+  "22ff22f22fff2fff22a62f2322afff222f263aff3f33ffffffbfbf37ffffffefefee3f33332f22f6aaaafe",
+  "faaeaaabafaag12/eeaaabafafabaaaaaafabbaaeaaaaafaababbfbffaaaffaafafbaeaabfafaffaaabbbb",
+  "bbefeefeeaaabbg12/aaafabbffbbbaafffffeeefefaaebb222f22g12/e62622fffffff22622ffffff6226",
+  "2a722f222226f226fff2f226a6aaafae66f66ff226326f26f73226b3bf7f37ffffff3a2fb23f3733fa26ff",
+  "362ff2f62f2bg18/e62f22676f77262f22f63f3266ff22362f222e2ff226ff2ff66fe6262f2226ffe22f2f",
+  "32ff3f33ffffffbf3f37ffffff262fa2ffbfbbffffff6f26f3f2afaff22fa3g13/733b76ff2a36223a3fff",
+  "fff6222a3722fa36222f36fffa3f222a7e323a376f2a36222b37ff6b36f22f3ff3bf7ffffff622fa37fb3b",
+  "3ffffff7667f6f6676e766f66g13/7676e776777777777f6f766766766766ff67767f676ff6ef667e677f7",
+  "6676f7e67e67767f6f767f6777ff7ff7ffffff766fe67f777f7667ffbbaefaf3f6afbbafaag18/3326a373",
+  "2ea2f336a2f3a6a23327a23327f2bbffaff7f6a633a7ba37f6bfb326f27f66f677f6ffff7ff7ffffff332f",
+  "a23ff7bfffffff6233f2ff333f622f22g12/e6236f676767622322f33f226223627223227333f362ff23f2",
+  "23f6eaabaa6ff32262f332ef2f3266677fff7b37ffffff722fa27f33736f23f6"]
+
+/-- Packed bitset 37 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask37 : Nat := sunMask% [
+  "6666f6f333fb222f22g18/23222faaaaaaf2322262f22f3223f22222f222ff22f222a6222f2226f2222222",
+  "322f2632222f33bf3b37ffffff222fa2ff3333ffffff22f2f2ff32fa223f3g13/e67676ffffff223232f23",
+  "f326ff232ffffff22f2f2f2ff32f232b62f333226f2322232322f36ff223f33bf3b37ffffff223fb2fffff",
+  "f2232f6f333f3f3337bg19/73373fff373f33373f33f73f33373f77777f333fff3ff73f333f7f3f373f7f3",
+  "73fbbbfbfffffffbbbfbffbbfffffffff33ff3ff3f73f777f7226af3faeaab226f2g13/e66af3236a23226",
+  "a23f27a23626a23326b23226af322ff23f26aa7226f2326fa23aaeafb2f6e33226f33bf7b37ffffff226fa",
+  "33f7b33226af722f2f2f2f22a22ff2g13/eff22223f22333f333f2f22262f22232f322g10/22f2f2a622f3",
+  "2226f22222f232affeba22f233bffbf7ffffffafffaaffffff22f2f62f26f2ffffff222ff2g12/e6263f2f",
+  "2633222632f2363266667676f7762226f222ff32f226b622f73237f7333337332f2632faaebbbfbfbfffff",
+  "ffaaafba3f37f36666f6fbbbfbfaafaaeaffaag12/eeaafaebaaabeaaaaafabaaaefaaaafaabaaeaaafaee",
+  "ffeeffffffeaabaaeeffeeeaaabaefaebaffffffffbbbfffffffeaafffffbbbbffffff6666f6f6666eg19/",
+  "7777767f667666666f67666f666667667666666f6fffffff666e6777777eefeeeffffff6f66f6666677ff7",
+  "f7fffffff666fe67f77776666f6f223f2f2f32a222f22g12/e62322232323222322f33f3f622322322322f",
+  "223f2f2ff22f2f3a633333326f3222223322f2732222333ff7ff7ffffff222fa27f77772223f622f2f2f26",
+  "22aaaefaag12/e66222ffffff226222f27222f262223263222262f222ff22f26fa633733326f222ffffff6",
+  "f6676226233bf7f37ffffff226fa27f77f7f262f6f333f3f3222af32f22g13/72222f3f333f33333ffffff",
+  "fff222ff2322f322f2f3ff22f322f6f32322f7f666ff2232ff2632f32233ff3b37g14/3333f322f62222ff",
+  "ffffff222f2g13/e6222f2322ff22222fff322f62222f32ff2f6666ff22ff2ff2f2af22232f26f22f22f23",
+  "f2f263f33333fbfbbbfffffff333fbf3f333f2222ff666ef6f66efe666ff6g12/e66ef6f76ef7666ef6fff",
+  "fff66fef6766ff6666ef666fff6f66ef66f6ff666fef6ffffff6f6ef6777ff7ff7ff7ffffff666ff67f7ff",
+  "7ffffff2af2f2faf22a2afff2g12/eef2222bf2232af222fef66f6ef666ffffff2af2f22ffff2faf2a62af",
+  "3223ff3333bff332ff6322ff233ffff77ffffff2afff2bffbbbffffff22f2f2f3337b22ff62g12/ef22622",
+  "3226f22226fffffff62226232236222f2f2f2ff62f222e622236226f2622f22722f2672222273bfbbfffff",
+  "fffaaafea3f33f3f333f72222f6ff222e222f26g12/e62226232227222226f23226ffffff322f2f2222f62",
+  "2ff26f22fa6aafbae26ff263333372f2636aaffffff7f77ffffff222faf3f33372222f6g144/2222f2f222",
+  "aa222fa2g12/e622a2ffffff7777f7f232a26222a232f3a22ff2f222ffa2faaaae2223f237f3b322f2b23f",
+  "37b3f222b3g12/222fa23f33b322fff63222f2f2222a322f22g14/2222332223f22222ffffff722222ffff",
+  "ff3222f232ff22f666e6322322befaaa3222323f2632766677bf3b3fffffff322fa23f333332fff66ef6f6",
+  "g24/eef2222bf223aafaaafaf2226af2223ff322faf2f22ffff2faf2a6aafbaaaefaaafef6762ff632aafa",
+  "bbbffb3fffffff2affa23ff3332af2f6fe66f6fe667efe6f76g13/e6676ff6ff7fe6676fffffffe6676fe6",
+  "776fe66f6feff76fe6ff6fe6776fef676fe6676ff6676fe6677g13/e6ff6ff7777fe66f6fffffff2322a22",
+  "3f22g13/733f3233223223222f23222623222ffffff3333f333ff33f232a622332266f6666676762f36322",
+  "232f3bf3b37ffffff223fa2ffffff2232f62f22f2ff222a2f2f22g12/ef2f222f22232ff222ffffff6f222",
+  "23f2322ff22f22fff2fff22a62f23222fff222f2232ff3733ffffffbf3b37ffffffefefee3f33332f22f6a",
+  "aaafafaaaaaaaafaag12/eeaaaaabafabaaaaaafabaaaeaaaaabaabaaafaffaaaffaafafaaeaaafafaefaa",
+  "abbbbbbefeefeaaaabbg12/aaafaabfbbbbaaffffeeeefefaaeaa222f22g12/e62622fffffff22622fffff",
+  "f6226223227222226f222fff2f226a6aaafaa66f66ff226322f26f2222633bf3f37ffffff222fa23f3733f",
+  "226ff262ff2f62f2ag18/e62f22676f67262f22f63f2266ff22362f22262ff226ff2ff66fe6262f2226ff2",
+  "22f2f32ff3f33ffffffbf3f37ffffff262fa2bfbfbbffffff6f22f3f22fabf22fa3g13/733b36ff2a36222",
+  "a3ffffff6222a3722fa36222f36fffa3f222a76223a366f2a36222b36ff6b36f22b3ff3bf7ffffff622fa3",
+  "7f33b3ffffff7667f6f6676e766f66g13/66766776767777777f67766766766766ff67667f676ff66f667e",
+  "676f76676f7667667767f67767f6777ff7f77ffffff766fe67f77777667ffbbaefaf3f6afbbafaag18/332",
+  "6a33326a2f336a27326a23327a23326f2bbffaff3f6a63327a237f6af3326b27f66f677f6ffff7ff7fffff",
+  "f332fa23ff7bfffffff6223f2ff333f622f22g12/e6232f676767622322f23f226223227223227333f362f",
+  "f22f223f6eaabaa6ff32262f3326f273266677fff3b37ffffff622fa27f33336f23f6"]
+
+/-- Packed bitset 38 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask38 : Nat := sunMask% [
+  "fffefffffbg27/bfeeffffffeg15/bfeg16/effafffefffafffffffeg15/bfffffffffbfffffffbfffffff",
+  "ff3fefffff2fag19/efefeffffffff3ff3ffbffbg15/afeffffffff3af6ff33f2fffffff677f6ff76g11/b",
+  "f7g19/b72f6f7bffff3fffbg20/bbfbfffbfbf3bfffffbffffbffffff77ffff73g15/3fb7bfff3g15/bbff",
+  "bg14/bffbff3ffbf7fffffffbf3fffbbbg21/bfbg11/bffffbbffffffff7ff7ff7bg10/7bffffffbbg14/7",
+  "f33ff7f33ffff77g11/3ff7bfbfffffffffbf2fbfffag21/afbf7fbf3f3fff7fffefffefffefff3f6g15/2",
+  "fefff3f6fefafff6f777fffefafbfbg19/bfffffff7f6feffbff6g25/eafffffafbbffbff3ffffbbg26/67",
+  "f6fff73g17/37g29/bf7f7f6fffffffaffag24/efbfbaffbffffffffaffffffefffbfffffbfeg13/affaff",
+  "efffffefffeffffbg38/7eff6ffff7g29/67f6fff7ffffeffefffeff6ff6g16/eff77f77feg15/6f77f7g2",
+  "3/7ff7fff7g10/3ag22/bbffef2bffeffaffffffffefffffeffbffeffeg10/aefffffbg10/7effef3fffff",
+  "7g23/7ffffffefffffffff33bg23/bffffffff7ff3ffffbbg15/3g13/7fff73ffff3g18/bbffff77ffffff",
+  "ff7ff3fffffffff7f7f7ffffffffeeg20/eefefffffff77g17/6ffeg14/66ffffffeefffeffff77feg39/e",
+  "feg33/abffffffffefffffffeag16/eg11/bfffeffaffffffffefffffffebfffffbg28/ag147/bfff3fff3",
+  "3ag19/efbbafbfb3bfbffffffffeffffffefffffffff3fefffffffffbeffaf722fff3g17/bbfffff77ffff",
+  "fffbfff3g13/bfffffbfbfbg20/bffbfbfffffbbg11/bg12/bg10/bbg27/bbffbg13/bfffbffbbfbffffff",
+  "f7fff7fffffeg19/eeg10/7fffffffeeeg15/7g15/efffefeg13/77g12/7ffffffff7fffff7f7ff7fef7g1",
+  "46/bbfbfefbabg20/aabbg14/bfaffeaffffffbfbg14/aaaffeabfffffbg16/bg24/bbbffffffffeff6fbf",
+  "f7bg20/afffff2f6g18/effffffffeffeffffffff6ff6feaff2g20/7ff7g29/6fffff7g25/efafffbfffff",
+  "efffffffeg29/2f7fafbeffffbfffef777fff67ffbfbfffffbg17/b7ffbfaf7fffff7feg23/effffff6ff7",
+  "ff6g35/effffe6f7fffffffff7f77ffff77ffff7g21/7fffff7ff7fffffffaf26ag20/bffbf7fe67ffbffb",
+  "ffbfbag15/7g10/b7afffbf73fffefff6ff7effbefbfbfbf3g13/3bff3fffffff3b7f7fffffffff26g28/e",
+  "eg22/7fffffeg17/3eg10/77fffff7g28/b7ffff6fffbbffffafeaag31/aaffbfffffffeaffeffebfbffff",
+  "fefffffffffbaefabg17/eeg21/bbffbfffffffbg149/7bffff6ff6g20/efffff77f7fffffffffbffffeg2",
+  "6/eff7g12/7fffff3f7g11/7ffffffff73g18/efffeg31/efbf6fff3fffffffefffffffff3g15/efff7fff",
+  "3fff6fff6f7f7fff7g184/affef7f7ag27/2fa3ffaff2ffbfbbfbaffeff67f2fffffeg10/a6ffeffefff7f",
+  "ff777f6ff6ff7f7g17/7fff7ffffbg151/"]
+
+/-- Packed bitset 39 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask39 : Nat := sunMask% [
+  "fffefffffbg27/bfeeffffffeg15/bfeg16/effafffefffafffffffeg15/bfffffffffbfffffffbfffffff",
+  "ff3fefffff2fag19/efefeffffffff3ff3ffbffbg15/afeffffffff3af6ff33f2fffffff677f6ff76g11/b",
+  "f7g19/b72f6f7bffff3fffbg20/bbfbfffbfbf3bfffffbffffbffffff77ffff73g15/3fb7bfff3g15/bbff",
+  "bg14/bffbff3ffbf7fffffffbf3fffbbbg21/bfbg11/bffffbbffffffff7ff7ff7bg10/7bffffffbbg14/7",
+  "f33ff7f33ffff77g11/3ff7bfbfffffffffbf2f3fffag21/afbf7fbf3f3fff7fffefffefffefff3f6g15/2",
+  "fefff3f6fefafff6f777fffefafbfbg19/bfffffff7f6feffbff6g25/eafffffafbbffbff3ffffbbg26/67",
+  "f6fff73g17/37g29/bf7f7f6fffffffaffag24/efbfbaffbffffffffaffffffefffbfffffbfeg13/affaff",
+  "efffffefffeffffbg38/7eff6ffff7g29/67f6fff7ffffeffefffeff6ff6g16/eff77f77feg15/6f77f7g2",
+  "3/7ff7fff7g10/3ag22/bbffef2bffeffaffffffffefffffeffbffeffeg10/aefffffbg10/7effef3fffff",
+  "7g23/7ffffffefffffffff33bg23/bffffffff7ff3ffffbbg15/3g13/7fff73ffff3g18/bbffff77ffffff",
+  "ff7ff3fffffffff7f7f7ffffffffeeg20/eefef7fffff77g17/6ffeg14/66ffffffeefffeffff77feg39/e",
+  "feg33/abffffffffefffffffeag16/eg11/bfffeffaffffffffefffffffebfffffbg28/ag147/bfff3fff3",
+  "3ag19/efbbafbfb3bfbffffffffeffffffefffffffff3fefffffffffbeffaf722fff3g17/bbfffff77ffff",
+  "fffbfff3g13/bfffffbfbfbg20/bffbfbfffffbbg11/bg12/bg10/bbg27/bbffbg13/bfffbffbbfbffffff",
+  "f7fff7fffffeg19/eeg10/7fffffffeeeg15/7g15/efffefeg13/77g12/7ffffffff7fffff7f7ff7fef7g1",
+  "46/bbfbfefbabg20/aabbg14/bfaffeaffffffbfbg14/aaaffeabfffffbg16/bg24/bbbffffffffeff6fbf",
+  "f7bg20/afffff2f6g18/effffffffeffeffffffff6ff6feaff2g20/7ff7g29/6fffff7g25/efafffbfffff",
+  "efffffffeg29/2f7fafbeffffbfffef777fff67ffbfbfffffbg17/b7ffbfaf7fffff7feg23/effffff6ff7",
+  "ff6g35/effffe6f7fffffffff7f77ffff77ffff7g21/7fffff7ff7fffffff2f26ag20/bffbf7fe67ffbffb",
+  "ffbfbag15/7g10/b7afffbf73fffefff6ff7effbefbfbfbf3g13/3bff3fffffff3b7f7fffffffff26g28/e",
+  "eg22/7fffffeg17/3eg10/77fffff7g28/b7ffff6fffbbffffafeaag31/aaffbfffffffeaffeffebfbffff",
+  "fefffffffffbaefabg17/eeg21/bbffbfffffffbg149/7bffff6ff6g20/efffff77f7fffffffffbffffeg2",
+  "6/eff7g12/7fffff3f7g11/7ffffffff73g18/efff6g31/efbf6fff3fffffffefffffffff3g15/efff7fff",
+  "3fff6fff6f7f7fff7g184/affef7f7ag27/2fa3ffaff2ffbfbbfbaffeff67f2fffffeg10/a6ffeffefff7f",
+  "ff777f6ff6ff7f7g17/7fff7ffffbg151/"]
+
+/-- Packed bitset 40 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask40 : Nat := sunMask% [
+  "fffeg35/eg53/eg41/bfffffffff7feg27/efeg35/eg10/7g16/77fffff7g35/7efff7fffffbg24/bbfbff",
+  "fffbf3bg23/73g23/7g34/bffbff3ffff7fffffffbfbffffbg22/bfbg16/bg15/7bg10/7bg22/7ffbff7ff",
+  "bffff7g12/bfffbfbfffffffffbfbfbg25/afbf7fbfbf3fffffffefffeg25/bfffffffffeg13/efbfbg21/",
+  "bfffffff7feffffbg29/afffffaffbffbffbffffbbg26/6g25/3g44/affag28/bg12/ag38/eg62/7g32/7g",
+  "38/effffffffeg17/7ff7g23/7ff7g14/3g24/bffeffbffeg20/bg16/eg21/ef3fffff7g23/7g54/bfffff",
+  "bg15/bg61/bg13/7ffffffffeg69/67g16/7g334/bfffbffffbg20/efbbbfffffffbg25/bg11/beg28/bg1",
+  "5/bfffbg13/bfffffbg24/bffffbfffffbbg11/bg23/bbg27/bg17/bffffffbbfffffffff7g29/eeg10/7f",
+  "ffffffeg17/7g21/eg13/77g29/7ff7feg148/bbfbfeffeg21/aafbg14/bfefffaffffffffbg14/abeg27/",
+  "bg24/bfbg16/7g21/efffff6g41/6g29/7g64/efafffbg13/eg29/3g17/7fffffeg11/bg17/bfffbfag46/",
+  "7g53/7fffffff7fffff7g21/7fffff7g10/aff6g21/bffff7feffffbfffffbg18/7g10/bfag10/efff7fff",
+  "fffbg22/3g11/3b7g41/eg29/eg71/efffbbffffbffag32/baffbg17/bg15/bag21/eeg183/7bffffeff6g",
+  "20/effffff7g16/eg26/eg15/7g29/7g22/eg85/6fff7f7fffff7g184/afffffffag27/2ffbffaffbfffff",
+  "ffbaffffffffbg16/ag10/7g10/6g22/7g160/"]
+
+/-- Packed bitset 41 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask41 : Nat := sunMask% [
+  "fffffffffbg29/eg23/bg37/eg33/bg19/eg19/efefeg33/efeg25/eg43/efeffbffff3fffbg20/bbfbfff",
+  "bfbffffffffbffffbg12/73g23/3g15/bbffbg14/bfffff3ffff7fffffffffbffffbbg21/bfbg16/bg15/7",
+  "bg10/7bg22/7fffff7ffbg21/bfbg11/afbfffag21/afbf7fbfbfffffffffeg29/afefffffffefffff6fff",
+  "ffffefag23/bfffffff7fefeffbffeg25/eafffffafbbg10/bbg26/67feg22/3g32/7f7fefffffffaffag2",
+  "6/bfbeg11/ag10/bg27/eg14/bg42/effff7g29/6g41/effffffffeg15/eg31/7g14/3ag22/bbffefag24/",
+  "bfffffeg29/effef3fffff7g23/7ffffffefffffffffbg25/bg33/bg23/bg19/bg17/bg22/eeg23/eg44/6",
+  "7g61/eg34/bg16/eag16/eg11/bg15/eg195/bfffbbag19/efbbag16/eg16/bg11/beg10/bg17/bbg14/bf",
+  "ffbg19/bfbg22/bffffbg18/bg23/bbg27/bg17/bffffffbbg19/eg19/eeg18/efeg15/7g21/eg13/77g21",
+  "/7fffff7f7ff7feg148/bffbfefbebg21/afbg14/bfefffbffffffbfbg14/aaeg10/bg16/bg24/bfbg16/7",
+  "g21/efffff6f6g30/effffffff6ffeg91/efefffbg43/3g11/bfffef7fffffeg29/b7ffbfag40/7g59/7ff",
+  "fffff7fffff7g21/7fffff7g10/af26ag20/bg17/bfbag15/7g10/bfag10/efff6fffeffbffbfbfbfbg14/",
+  "bffbfffffff3b7g11/26g28/eeg28/eg29/7ffffff7g28/bfffffeg11/eaag44/bffffffbg17/baeg20/ee",
+  "g184/bffffeff6g20/effffff7f7fffffffffbg31/eg15/7fffff3f7g11/7fffffffff7g22/eg57/bg27/e",
+  "fff7g192/effeg32/2fabg13/bbffffffffbfffffeg10/ag10/7fff777feff6ffff7g17/7g160/"]
+
+/-- Packed bitset 42 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask42 : Nat := sunMask% [
+  "fffffffffbg53/bg29/bg23/bfffffffffbfffffffbg17/3fag19/efefeg17/bg15/afeffffffff7bf7ff7",
+  "3f2fffffff777ffff7g12/bf7g20/73f7fffffffbg25/bfffffbfff3g18/77fffff3g15/3fb7ffff3g15/b",
+  "g29/7fffffffff3fffbbbg21/bfbg16/bbffffffff7ff7ff7bg10/7bg22/7f37ff7f73fffff7g11/7fffbf",
+  "bg11/afbfffag21/afbf7fffff3g19/3feg15/2fffff3fefefafff7f7fffffefag31/7f7fffffff6g26/ef",
+  "ffffeffbfffff3fffffbg26/6ff6g23/7g29/bg16/ag26/bfbfffbffffffffag16/bfeg13/affaffeg206/",
+  "7ag23/bffeffbffeffag14/effbg35/effef7fffff7g23/7g17/3g24/bg11/bg21/3g13/7fff7fffff3g25",
+  "/7ffffffff7g12/7g12/eeg20/eefefffffff77g17/7ffeg15/6ffffffeefffeg343/bffffbag31/bg27/e",
+  "g13/affaag22/bg14/bg53/bg71/bg17/bg21/7fffffeg20/eg18/efeg15/7g19/eg15/77g12/7ffffffff",
+  "7fffff7f7ffffff7g149/bfefbabg21/abbg16/ag10/bfbg19/eebg47/bg40/efffffeg32/effffffffeff",
+  "efefffag91/bfffffeg37/2fffafbeffffbfffff7fffffe7g10/bg17/b7ffbfbfffffff7g38/7g41/7f7g1",
+  "7/77ffff7g21/7g16/aff6g41/bg44/7g29/3g167/bfeaag31/beffbg14/ebfffffffefffffffffbag21/e",
+  "eg33/bg155/eff6g27/7g43/eg15/7fffff7f7g44/eg33/bf6fff3g17/7g19/7fff3fff7fff7f7g190/eff",
+  "efff7ag27/6ff3ffeff2ffffbbffffffff67f3fffffeg10/a6ffeffefff7fff777feff6ff7g19/7fff7g15",
+  "6/"]
+
+/-- Packed bitset 43 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask43 : Nat := sunMask% [
+  "fffffffffbg27/bg25/bg29/eg33/bfffffffbg17/3fbg19/efeg19/bg15/ag10/7bg15/777ffff7g12/bg",
+  "22/73g13/bg21/bfbfffffbf3g25/3g23/7g15/bfffbg17/bfffffff7fffffffffbfffbbbg40/bbg14/7bg",
+  "10/7bg22/7f3bff7f3fffff7g15/7bfbg11/bfffffbg21/afbf7fffff3fffffffeg29/7fffffffffefeg11",
+  "/efbg23/bfffffff7f7g34/efffffeffbfffffbfffffbg26/6g25/7g30/bg16/eg28/bg12/ag10/bg27/eg",
+  "206/3bg23/bffeffbffeffbg14/effbg34/7fffef3fffff7g23/7g17/bg24/bg11/bg21/bg61/bg22/eg21",
+  "/eg10/77g35/67g16/7g338/bfff33bg31/bg25/3g11/bg11/7g17/bbfffff7ffffffffbfffbg21/bfbg23",
+  "/bfbg31/bg11/bg27/bfffbg13/bfffbfffbfbg37/eeg18/eg17/7g21/eg13/77g21/7fffff7f7g156/bff",
+  "fbebg20/eafbg16/eg10/bfbg14/ebeg52/bg40/efffff6g29/eg11/6g29/7g70/bfffffeg37/3g17/77ff",
+  "ffffffbfbfffffbg17/b7ffbfbg46/7g53/7f7fffff7fffff7g21/7g19/7g86/7g29/3g169/eabg31/aeff",
+  "bg14/ebg17/bag21/eeg21/bg11/bg158/7g27/7g59/7g19/7g68/6g49/7fff7f7fffff7g191/7bg27/7ff",
+  "ffffffbg17/bg16/bg10/7g10/7g31/bg151/"]
+
+/-- Packed bitset 44 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask44 : Nat := sunMask% [
+  "fffffefffbffefffag22/efffffffffefeeeffffffbffbffeefffeeeffeeffffffaaffaefeffffaffaffaf",
+  "ffbebbffbfbffbbfffffffbffffffffbbfffffffeffff2fffbfaeg18/67ef6g17/bg13/efff6f6fff6f77b",
+  "f7ef7bf2fffffff67effef7eg11/bf7g20/7bf7ff7ff7f3fbg22/7bfffffbf7fffffffbg12/7ff7f77ffff",
+  "7ff77fffffff3fb77fffbf7fbg11/bfbfffffbfffffffffbffffffff77f7ffff6f7ff3faeaabafff2g14/e",
+  "6af3f36af7fffffffffeabffffff7f6fe76f6ff7b3ffb7f26af7feefefffffffaafaff2f6e37337f73ffff",
+  "f7ffffff77fff73ffbf333fbff3ffff2f3ff2bg21/af3f7fff7fffffffefaaeffffff3ffba2g13/6fabe32",
+  "fbf63efaf332faffbffefa3bfbfffffbg12/bbffffff33ffff6f7ff6ffffff2ffffag13/66effffeef3g10",
+  "/bbffffff7ffff6feeffefffffff26eb623ff3fbffffb3b7fff7f7f77g19/bffbf3f7ff7f7fff7fffffbfb",
+  "ffaeefffaag17/afbfbfbfffffffafbaafffffffffbbbeefffeffffeeffffffeaffffeefffffbfbffefffb",
+  "eg10/bg25/6f6ff6ff6f6g20/77ff7f7fff7g20/6fe666eff6ffffffff6eef777f77g12/7f6ef67f7f77ff",
+  "ff7g17/77777ff7ffeff6f7ff7affffe3g14/eff2ffeffbg20/efe2f7eff6f3ff66ffffff33ff73ffffff2",
+  "bffff2fef7f7fff77fffff7ffffff3bfff77fff77bfffff3ffff3f37b3g20/77bf3g13/bg12/7bf77f7ff7",
+  "33ffb7f7ffb733ff337ffbf3ffffff7f7f77737b33bfff37ffffff3f7fbfff7ff7f3fbf7ff7ffbffefeaff",
+  "ff2ag14/6abafffbfbg20/6bbaff7ffeffffbffffafffffbaafffeg10/eebaff7bffffffbg25/2g11/7fff",
+  "3g14/7fffff3fbg11/eafffffffbfffafeeffff22ff2ff6fbafabffafaefaff22faff2ffe3f3fff3fbffbb",
+  "fffffffb3ffbf3ffbfffbffff7ffff7g11/6g13/eeff6f7eeg20/7fefff67eff666fff6feeef6efffff7ef",
+  "effffffff6feff6f7fffffffff7g12/7ffff7ffffffaffffafafabaeffffag13/efabafbfafbfffffffefe",
+  "eg13/eefffeaffffefbfbffbbfbbbbffbfbg12/bffbbbg12/bbfffbg19/bg29/bg22/bg12/bfffffbg10/b",
+  "fffffbfffffbfffffbbg16/bbffffbffffffbffff6f6ff6ff6afeefffaeg13/e6bbff7eff7fffffffefabe",
+  "g13/77ff766ff26f6ffefeefffefffff7777bff6f6e76g11/7fffffff77fbfff7b3f777bf7g144/bffffbf",
+  "aebbaafffaag13/efabag13/affaafffffffffbaaffffffaffffffaeaafbaebfeffffffaffaffbfffbbfbg",
+  "16/bbffbbbffbfbg150/eg30/efefffbfefffffffffaffag14/effff2ffffffafabfaafbafaefbffffffff",
+  "2ffe7fffffffbffbbfffffff3fffbf7ffb3f3bfbffff7ff7g26/7ff7ff7ff7g29/7ffff7fff7ff7ff7f77f",
+  "ffff7ff7fffff7f77ffff77g20/7f77ff7ff7fffffffafaeaffffa2g13/7fbfbg13/bffbag13/7fff7f7ff",
+  "37fffffff2fffbfffef7f6ffffffff32f7fbf3g13/7fff3fffffffbfbff2f6ffaff6b3aeg22/affeg21/3f",
+  "fffaff6ffe2fff3fff6ffeffffffaffffb2f6fffff7f3bffffffbfff3g13/7f7b7bff7g10/afeaaefffaag",
+  "13/eeabbg26/ebaffffffeabffaefafbaeaaffffaffffbbbfbffefeefefbfbbg19/bffbfbbbg150/effffe",
+  "efbg20/e7fffff6g10/eg10/bf6faffeefffaeff3ffeffefbfffbfeeffffaf6fffff7f3fffffffbfff3fff",
+  "ffffff7fffffffbfffffff6ffff7f6g23/7ffb7fffef3g22/a3g13/efeaff7ffb37ffef3f6feg44/7ffff7",
+  "ffffff7fff77g13/7fffff7fff7g23/7f7fff7g13/7ff7fffffff7fffffffff777fff77g12/77fff7ffff7",
+  "f7fffffbfeffaffffffbfffaag20/6ff3fffffffbffbbffffff3f6fe3777ff6bbffffffffa777fffe3ffff",
+  "fb36fff7f6ff777fffffffff7ffffff337fb3g156/"]
+
+/-- Packed bitset 45 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask45 : Nat := sunMask% [
+  "fffffffffbg29/eg23/bfffefffeg27/effffffbfffffbg22/bbg16/bfag19/efefeg17/bg13/efffeffff",
+  "fefffbg17/efffffeg35/bg34/7bfffffbg27/77ffff7ff7g16/bg15/bfbg27/7fffffffff7g10/7g15/7f",
+  "f7g32/7ffffffff7ff7g23/7f77ff7ff7fffff7g11/7g17/7f3fffbg21/ef3f7fff7fffffffffebg28/efe",
+  "g15/efffffefafbg20/bbfffffff7g35/66fffffeg13/bbg26/6fb6g20/7f77g31/7fff7fffffffbffag26",
+  "/bfbg12/eg10/bfffeffffffffeg14/eg14/bg39/eff7ffff7g20/77ff7fffff7g23/ef7fff6fffffffffe",
+  "eg22/ef6g10/7g20/77ff7fffff7ffff7ag23/3ffeg26/bfffff6ffff66g26/ef7fffff77fffff7g11/7ff",
+  "ff7g12/3fb7bg22/7bf3g35/7fbfffffffff7fffffffffbg15/b7bf3fffff7ffffffff7g10/bfbf7fffffb",
+  "ffeffafffffeg14/6abafffbfbg21/bfag10/bg16/eg66/bg20/bg13/eag14/efffffeffeffffbg24/bfff",
+  "ffbg14/bffbffffbfffbfffffffff7g11/6g14/eff6f7feg27/7fff6f7fff6ffeff6fffffffffeg10/eff6",
+  "f7fffffffff7g29/bfffbbafffffag13/efbbag16/eg14/efffefffffffffbg11/bg17/bbg14/bfffbg19/",
+  "bg29/bg71/bg17/bg18/eff7ff6efeffffeeg13/eeg18/efeg17/7g34/7g21/7fffffff7fff7ff7g149/bf",
+  "eebbbfffffbg15/abbg16/abfffffffffbfbg14/eaag16/eg35/bfbg181/efefffbg29/eg13/bg11/bg11/",
+  "e7g28/b7ffbfbg153/afaeaffffa2g13/7g20/bag13/7fff7f7ff37g15/eg13/bfffbf3g13/7fff3ffffff",
+  "fbg39/bg29/afffffeffff7ffffffeg22/3bg27/bfbg15/eaaffffbbg14/eabbg27/bg17/bag21/eefeg18",
+  "7/effbg20/effffff7g28/efffffeff7fffffeg15/7fffff7g13/7fffffffff7fffffffbg14/eg23/7ffb7",
+  "g29/bg16/ag10/efffffeg49/7g31/7fff7g25/7fff7g34/77ffff7g18/7ffff7fffffffffeg35/6ff3g10",
+  "/bbg11/bf7fff6g10/a7g14/7fffff6ff7f7fffffffff7fffffff77ff7g156/"]
+
+/-- Packed bitset 46 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask46 : Nat := sunMask% [
+  "g39/efffffffffefeeeffffffbffbffeefffeg12/bffffefeffffaffeffbffffeg48/eg18/efeg33/effff",
+  "fefffffffbffeffbg11/effeffeg35/bg34/7bg15/bg12/7ffff77ffff7ff7g10/bg51/7g20/7g15/7ff7g",
+  "26/7ff7fffffff7fffff77ff7g43/7fff7fffff7f7g11/7g25/ef3f7fff7fffffffffefeffffff3ffff3g1",
+  "3/7febe3ffff6g12/bffefag22/bbffffff33g16/2ffffeg13/66eg18/bbffffff7ffff6g13/36eb62g11/",
+  "3fffff7g51/eeffffaag17/afffbfffffffffeg13/bbbfefffeffffeg14/eg15/eg44/6g22/77ff7f7fff7",
+  "g20/7ff66ffff6ffffffff6eg20/7ffefeg29/7ff7g13/7eg20/eff2ffeg25/e3fffff6ffff6fffffffbff",
+  "ffbffffffafffff2g16/7ffffff7ffff7ffff77bg12/77g22/77bf3g13/bg12/7bff7f7ff7fbfffff7fff7",
+  "bffffffffbg20/bffff7ffffff7g12/3fbf7g16/7ag14/6abafffbfbg20/7bbfff7ffeffffbffffbfffffb",
+  "fbfffeg62/7fff3g14/7fffff3fbg11/eafffffffbfffefeeffff66ff6ff7fbag10/bg11/eg24/bfbffbff",
+  "fbg21/6g14/eff6f7feg27/7fffff7ffffffeff6g23/eg29/7g13/efffeg19/efabafbfbfffffffffefeg1",
+  "5/effffbffffffffbfffffffbbffbg33/bfffbg49/bg22/bg12/bg16/bfffffbg30/bg24/6efeffffeeg13",
+  "/eefffffeff7fffffffefefeg13/7fff7g12/effffeffffff7fffff6ffeg13/7fffffff7ffffffff7fff7f",
+  "f7g151/eeffeaffffag15/ebag13/affaag10/aeffffffag11/bfeffeffffffaffeg32/bg186/efefffffe",
+  "g32/2ffffffbfbbffffffffefbffffffff2ffeg24/bf7ffb3f3bfbg153/efeeeffffa2g13/7fbfbg13/bff",
+  "bag13/7fff7f7ff3g12/bfffeg13/bg19/7fff3fffffffbfbg14/eg25/eg29/7fff6fff7fff6ffeg12/7fe",
+  "ffffffffbg27/bfbg15/eeeefffaag14/eabbg27/bag16/baeafffffafffffbffffffffefeg24/bffbfbbb",
+  "g155/eeg22/effffff6g10/eg17/effffeeff7g13/efffffefeg37/bg41/b7g28/a3g16/bffffff37ffeff",
+  "fffeg81/7fff7g25/7fff7g24/7g29/7ffff7ffff7f7g17/bfffbbg31/bffbbffffff3f7ff377fff7bbfff",
+  "fffffb77fffff3fffffbfffff7g16/7ffffff73ffbg157/"]
+
+/-- Packed bitset 47 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask47 : Nat := sunMask% [
+  "g39/eg23/bfffefffefeffeg11/eefefffffffaffffffbeffffbffffbg57/efeg33/efffffefffffffbfff",
+  "ffbfffffffffefeg41/bg34/7g16/bg12/7ff7f77ffff7ff7g10/b77fffff7g40/7g16/eeg20/e6ef7f36a",
+  "g12/bbffffffff7fe7fffffff7fffff67af7ffefeg16/e3fff7f73g21/bfbfbfbfffffffff7ff6g24/7f7f",
+  "ff7g10/eefffffffffbf7g15/bbffffbf6fffbf3fafbfffffffbfbg29/7g21/ag13/66eg19/bg11/6feeff",
+  "efffffff27efeg11/bfbg36/7g25/bbg21/bfffffffffeffeg14/eg23/eg14/bg45/ef6g20/77ff7f7fff7",
+  "g20/7fe6fffff6ffffffff7eg23/efeffff77g22/7fff7g13/7effffeg21/eg28/7eff7f7ff6g35/77g22/",
+  "7g15/7f7g21/7g16/bg18/7ff7g10/b7ffff73fffbg12/7g32/bfbg10/effeffff6eg14/6efefffbfbg20/",
+  "6bbfff7ffefffffffffbfffffbeafffeg16/7bg48/3g20/3g14/bg20/7ff7ff7fbg11/bfff3fbffffff3ff",
+  "fff3g26/bg21/6g17/7f7feg33/7fffffffefefffffffffeg15/7g41/efefeg25/bfafbfffffffefeg15/e",
+  "g11/bfbfffffffbg91/bg101/bg12/eefeffffaeg14/eg49/effffffefffffffffbfffffeg29/bbffffbg1",
+  "53/eeffffffffbg15/eg15/affbg11/abg20/eg12/effffffbbfbg217/eg39/bfbfffffffffefbg11/e7g2",
+  "8/b7ffbfbg153/effefffffag14/7g17/bffbg20/7ff7g20/7ffffffff3ffffbg27/bfbg70/6g11/7ffeg1",
+  "1/bg11/bg27/bfbg13/efeeeffffbbg44/ebag14/afbag12/bfffbfffffefffbfbbg22/bfbfbg155/eeg22",
+  "/effffff7g10/eg12/6fbffeeg37/3g29/bg14/6g31/ef3g22/abg13/efeaffffff3fffef3f6g83/7fff7g",
+  "23/7f7fff7g16/7g17/7fffff77g22/7g24/bg31/bffbbffffffff7ff3g16/b7g13/bg190/"]
+
+/-- Packed bitset 48 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask48 : Nat := sunMask% [
+  "g63/bg24/bg17/bfffffbffffbg35/bfag19/efefeg17/bg13/efffef6ffffff7bf7ff7bf2fffffff67eff",
+  "ff7g12/bf7g21/bfffffffff7g25/bg28/7ffff77ffff7ff7ffffffff3fb7ffffbg15/bg26/7ff7fffffff",
+  "ff3fbfbbbffff7g16/bfbfbfbg12/bbffffffff7ff7ff7g10/b7bg22/7f37fb7f73fffff7g11/7fffbfbg1",
+  "1/2fbfffbg21/afbf7fff7g10/eg10/bf6g15/afffffbf6fffafff6fefffffefag22/bffffffff7fffffff",
+  "ff6g11/eg13/eeffffffffbg11/bg11/6fefffefffffff66ffeg20/7ff7g19/bg26/aeffffeeg17/efbfbg",
+  "11/bag14/efffeg13/afffffeg201/7f7ff7ag23/bg26/eff3f7fffff7ff6g27/ef7fffff77fffff7g16/7",
+  "g14/b7f3g24/bg47/7fbff33fffbg10/7f77fb7f33fffff7ffffffff7g10/bfffffffffbffefeaffff7g15",
+  "/eabafffbfbg20/6bg17/afffffbeefffeg66/bg34/eag14/eg11/efbffffffaffffffffefeffffffbffff",
+  "fbg17/bg30/7g19/7g35/7fffffffff7g25/7fffffffff7g29/afafbbafffffag19/bfbfbg25/efffeffff",
+  "fffffbfffbffbbg21/bbg14/bg23/bg29/bg41/bg47/bg11/bffffffeff7ff6ffefffffeg14/eg56/eg14/",
+  "7f7g12/7ffffffff7fffff7f7ffffff7g149/bfaebbbffffbbg15/abbg16/bg10/bfbg19/aebg11/efffff",
+  "ffffbg257/afafffafbeffefbg11/e7g10/bg17/b7ffbfbg153/afbefffffag16/bg18/bg14/7fffff7ff7",
+  "g20/6g13/bg15/7g21/afffb3g24/ag29/afffffeffff7ffffffeg22/3bg27/b7bg13/afeaaffffbbg44/e",
+  "bfffffffefffffffafbag21/eeg29/bfffbg155/eg23/effffff7g28/efffffeff7ffeffefffffbfffffff",
+  "ff7fffff7f3g29/bg12/7feg31/efbg23/bg13/efeaff7ffb3fffefff6g51/7g11/7g19/7fff7g25/7g17/",
+  "7ff7g17/77ffff7g14/7ffffffff7g23/bbg34/bbffffffff7ff3f7g14/b7g13/77fffff7ff7f7g17/37g1",
+  "59/"]
+
+/-- Packed bitset 49 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask49 : Nat := sunMask% [
+  "g149/ag25/efefeg17/bg13/efefef6fffff77bf7ff7bf2fffffff67ef7ff7ffff67ff3fffbg23/bffff7f",
+  "f7f7g35/b7b77fbg12/7f77f77ffff7ff7ffffbfffbfb77ffff77g40/7ff7ffffff7ff3fefeabffff2g14/",
+  "eeffff36af7g10/bbffffffff7f77fffff7f7ff7ff67abff66f67ffff33fefeffff6e3fff6f73g21/bfbfb",
+  "fbfffffffaf7fe2bg21/eeff7fffffbfb3bfeffeefffffffffb7eg10/6ffffabff6fbfef7fafbfefe7efff",
+  "fbbfeg29/7fffffffff6g11/ag13/eefffffeff3fa6ff3fefffag11/6f66ffefefffff27ffefffffafffff",
+  "bff7ff7ff6ff7g26/7ffbg16/aaffffbag17/efbfbfbfafbebfbfbbg12/efefffeg13/affaafefffeg11/e",
+  "g182/6ff6f6ff7affffe7g25/b6f6bg20/6ffff6ff6g20/67f76fffff6feff73g20/7f7ff37g13/3g34/bb",
+  "ffbfbg30/bffbff3ffffbbg11/7ffbff3g26/bfffffffffbf7efaaffff66g14/eefefbfbfbg20/6b3ff77e",
+  "f6f7ff6ff3faf7fbfb62f7fe66g13/37bfffffbg17/b3bff7bf7g146/7ffff7fffffffff7g19/77ff7ff7f",
+  "f7g14/7g10/7fffffffff7ff7ffff7g17/77g23/7g14/3fefffafffffag25/aff2bfeg17/efff6fffffffb",
+  "fffffaff22g16/7g29/bg12/3g31/bffffffff7g18/3f7fff7g16/7ff7ff73ffff77ffff7ffffffbg23/bf",
+  "3fff7ff6ff7ff6e7effffaeg14/efeffffffffb6a27g20/7ff7ffff6ffbfffffbffbeffff6fff7f7fff6e7",
+  "g27/7b3ffbfbf7g149/bfeefbbffffabg15/eeg14/afeg12/bbg10/effffffffaeg19/bbffeg182/eg33/e",
+  "f7fefeeffbfffbg10/73fffff6fffffffafaf7fafbeafefbeefffffffffe73fafbfffffbg17/b7bfbfbf7g",
+  "151/effefffff3g20/bfbfffefbbffbffbg20/7ff7g10/bfff7ff6ff6ff7fffff3ffffbg27/bfbffff7ffb",
+  "g11/bg21/bfbfffbfbg17/bff7g11/7bg13/bffffffff7ffbg27/bfbff7fffffeffffefeaaffffbg21/eff",
+  "bfaeaabg14/ebbg14/afbbg12/affffffffeefffbebbg22/bbbfbg150/6ff6fe6febg19/effeeff7g10/ef",
+  "ffaffffffff6f32fe6ff6g11/7feffa2ffffe7ff7f76ff7f33g28/bbg11/7f6ffbfffffebg23/3faffa3g2",
+  "8/eff2ffb7f3ffb3f6ffa3f6fff7g44/7ff7ff6f7efffff6g14/effff76ff7fffffffefffeffffffff6ff6",
+  "f76ff6feg11/7ff76f6fff6fe7f77ff6f76ff6f77g20/7f7ff77ffffffffbf7ffbffffffbg19/77ffffb7f",
+  "b3fbffbbffffffff7ff3g16/b7f7fffff7ffffff7ff7g34/bg151/"]
+
+/-- Packed bitset 50 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask50 : Nat := sunMask% [
+  "g175/efefeg17/bg13/efffefffffff77bf7fffbf2fffffff67effff7ffff7fff3fffbg23/bfffffff7f7g",
+  "35/b7f77g14/7ff7f7g17/bfb77fffff7g40/7ff7fffffffff3g10/7g20/bfbg12/bbffffffff7ff7g14/7",
+  "bffff7f77g14/7f3fff7f73g21/bfbfbfbfffffffafffffbg21/eeff7fffffbff7bffffeg10/bfeg15/aff",
+  "fffbfefffafbfefefffffffbg31/7fffffffff6g11/ag14/effffffffbfbeff3g17/6f76ffefffffff77ff",
+  "eg11/bffffffff7ff7g29/bg16/aaffffbag19/bfbfbfaffebfffbbg14/efffeg13/affag206/7ff7g32/b",
+  "ef6g21/eg43/7g23/7ff3g14/3g35/bffffbg30/bffbff3ffffbg12/7ffbff3g26/bfffffffffbffefeaff",
+  "ff7g15/eefefffbfbg20/6bg17/afffffbeafffeg16/7bg23/b3bg167/7g19/7fffffffff7g35/7g25/7g3",
+  "9/3fefffag31/aff3g20/efffefffffffbfffffaff22g91/bg101/bffffffeff7ff6ffefffffeg14/efeg1",
+  "1/77g20/7g20/eg14/6e7g27/7f7ffffff7g149/bfeefbbffffbbg15/eeg30/bg19/aeg240/efffefeeg32",
+  "/afafffafbeffffbg11/e7g10/bg17/b7ffbfbg162/3g29/bfffffbg44/6ffffffff3g42/bg11/bg29/bg1",
+  "7/bff7g11/7g14/bg11/bg27/bfbff7g10/efeaaffffbg26/aeefbg14/ebg15/afbbg12/bffffffffeeg29",
+  "/bfffbg155/e7feg20/effefff7g23/7ffffeg20/bfffffffff7fffff7f3g29/bg12/7fefffffffffbg23/",
+  "3feffa3g31/6ffb7f7ffb3fffff7f7g51/7ffff7ffffff7g19/7fff7g25/7g20/7g17/77ffff77g22/7g12",
+  "/bg11/bg25/bffb3ffffbbffffffff7ff3g16/b7g14/7g37/bg151/"]
+
+/-- Packed bitset 51 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask51 : Nat := sunMask% [
+  "g175/efeg33/efffff7fffff77bffff7bfffffffff67efffffffff77g30/bg46/7g17/7f77ff7g16/bfb77",
+  "fffff7g40/7g16/eg21/eeffffbeag39/efabffeeffffffffbfffffffffebffffffbg21/bfbfbfbfffffff",
+  "ff7ffeg23/eff7ffffffff7fffffeeg10/7g16/bbff6fbfefffbfbfeffffffffbbg53/ag23/bff7g20/6f6",
+  "7ffefffffff67ffefffffafffffbff7g35/7ffbg22/bbg21/bffffffeg42/bg209/effffe7g26/efeg21/e",
+  "g28/eg14/7g23/7ff7g86/bffbff3ffffbg12/7ffbff3g26/bg12/effeffff6eg14/eefffffbfbg20/6b3f",
+  "fffffefffffffffafffffbeafffeg16/7bg23/b3bg157/7fffffffff7g19/7g35/7g35/7g45/eg59/effff",
+  "fffbfffffbffbbg91/bffffffff7g18/3f7fff7g16/7ffffff7g10/7ffffffbg23/bf3fff7ffffffffeefe",
+  "ffffaeg61/bfffffbffbeg15/eg29/bbffbfbg162/abg16/eg14/eg14/bbg19/beg19/bbg219/effffffeg",
+  "32/afag11/bg11/e7g10/bg17/b7ffbfbg153/effefffffbg56/7g13/bfffffffff7g13/bg27/bfbg41/bf",
+  "bg26/7g11/7g14/bg11/bg27/bfbff7g10/efefeffffbg21/effbffeeg16/ebbg14/afbbg12/bfffffffff",
+  "efffbfbbg22/bbbfbg155/eeg22/effefff7g14/effffffff6f32feeg14/7feffaafffff7ff7fffffff3bg",
+  "28/bbg13/6fffffffffbg23/3ffffeg32/2ffb7f3ffb3fffffbf6g63/7g19/7fff7g23/7f7fff7g16/7g17",
+  "/7fffff7g23/7g24/bg26/7g20/bg16/b7f7g12/7g189/"]
+
+/-- Packed bitset 52 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask52 : Nat := sunMask% [
+  "g177/eg47/bg17/eg41/bg97/7g80/efffffeeg41/abfffeg17/eebfffeg24/bfffffbg36/eg10/b3g17/7",
+  "g16/bfffffbfffffbg12/bg197/bg28/beg41/bg215/e7g94/7g23/7g52/bbg35/bfffff3ffffbbg17/3g4",
+  "7/7g46/b3g16/bfffffbg23/bfffffbg17/b3g168/7g214/3g101/7g18/7g22/7fffff77g64/eg27/efeg5",
+  "7/eeg198/ag17/eg16/eg12/bg21/eg19/bfffeg216/effffffeg17/7g16/eg12/eg10/eg30/7g167/3g29",
+  "/bg47/6g94/bg35/bg53/bg24/bg21/efffffeaag15/ebbg16/bbg12/effffffffeeffffebbg22/bbg216/",
+  "7g22/bffffff7g10/bg29/bg23/eg24/7ffffag35/b7ffffbfffffag66/6g23/7g23/6g29/6g11/eg28/7g",
+  "89/bg205/"]
+
+/-- Packed bitset 53 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask53 : Nat := sunMask% [
+  "g213/efefffffffffbf7g15/eg17/bg23/bfffffff7g37/bfff7g17/7g15/bfffbff7ffffff7g53/7g26/e",
+  "fffffeeg12/bg26/efafffeef7fffff77fefeffffeebfffff7g26/bfbfffffffefffeg23/eeff7fffffbff",
+  "7g16/bg17/ag11/efffefe7effffbg32/7fffffffff6g11/eg29/7g17/6f7fffefffffff7fffeg17/7g58/",
+  "beg25/affeffffbbg14/efffeg13/affbffffffeg11/eg187/6ffffffffeg29/6g50/6ff7g11/7g77/bfff",
+  "fbg30/bffbff3fffffbg14/bff3g26/bg20/7g62/3fbg27/3fbfffffbg177/7fffffffff7g19/7ffffffff",
+  "f7g35/7g25/7g39/7fffffefffffeg25/bg27/efffffffbfffffbff3g60/7g40/7g18/7f7g20/7fffff77g",
+  "43/3ffffffefffffeffeg20/efeg59/efffffffffeeg189/eefffffffag16/eeg50/aeg206/eg33/ef7fef",
+  "feg18/7g13/efaf7faffffffffeefffffffffefffbfbfffffbg186/3g29/bg47/6ff6ff7g124/bg69/efef",
+  "effffbg26/aeeg16/ebg15/afbbg12/effffffffeefffbfbbg26/bg236/bg17/bg42/7feffffffffeg24/7",
+  "ffffag32/6ffb7f7ffbfffffag54/7g11/7g19/7fff7g25/7g27/7ffff7g38/7g11/7g29/7fffffffff7ff",
+  "ffbg29/bg18/7g186/"]
+
+/-- Packed bitset 54 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask54 : Nat := sunMask% [
+  "g175/efefeg17/bg13/efafefffffff773f7fff3f2fffffff6f6f7ff7ffff7fffbfffbf7g20/73fffffff3",
+  "fb7ffbg21/bfbfffff7f3fff7g13/777f7fbf3g11/3f7f3f373fff7g15/bfffbg22/7bf7fffffffff3g10/",
+  "7g16/bfbg16/bbffffffff7ff7fb7bfbfffffffb7bffff7f7bg14/7f3bff7f3bff7f77g11/7fffbbbg11/a",
+  "fbf6faffff2g16/afbf7fffff3fffbffffeffffffff2f3feg15/2fffff33ef6fefffef67ffffffbg22/bff",
+  "ffffff7f7fffffff6g11/ag14/efffffefffffeff3fffffbg11/6ff6ffaffffffff6ffeg20/7ff7fffffbg",
+  "23/bg17/effffaeg15/efffffffffafefefffaag14/efafeg13/affbefeg13/efeg182/effefafffag22/b",
+  "bffffffff6ffag13/66ffffe6g28/6ff7effef3fffff3bg14/7fffff7f7g14/ag25/efffffffffefefffff",
+  "bg15/af2g12/bffbfffffef6g11/67g11/7g16/7fffbf7fffffffbfffffaffff7g16/ebafffffff3fffbg1",
+  "5/bfag13/3f2fffffbbafffeg15/3fbfbfffbbg16/b3bg167/7g19/77ffff77ff7g13/77g17/7ff7ffffff",
+  "f7g12/7ff7f77fffff7ff7fffffff77ff7ff7g14/3fafffafffff2g25/ag23/efffafffffffbfffffaff32",
+  "g17/6ffff3fffff77fffffffbg23/b7g35/7g17/7g16/bffffff7f7g11/7fffff7g20/bffffff7ffff37ff",
+  "ffffff7ff6ffefffffeg14/eg14/7fffefeg14/77g13/efffffeg14/6e7g12/7ffffffff7fffff777g156/",
+  "bfeeffbffffbbg14/eebbg25/efffbg19/eeg12/eg36/bg23/6eg14/effeff6g29/6ffefffffffe6feefef",
+  "ffag20/7g16/bffffff7g14/eg35/7fffefffffffafffffffffbf3fffffafffffffff2f6fbfbfaffffffff",
+  "f676fff673fbfbfffffbg17/37bfbfbfffffff7g38/7g41/7f77g10/77ff7f77ffff7g21/7f7g23/3g26/7",
+  "7fffffffbg14/bg11/a7fffff7f7ff7fffff6ff7fffff3g20/37g161/effffafefaffffbbg25/aeefaffff",
+  "eefffffffaebg15/afbag21/eefffbfbbg14/bffbffffbfffbg156/7g29/7g23/7g17/7g23/7f7ffffffff",
+  "f7f7g30/7fefffffffff3g23/7f6fff3g31/6f7f7f7f7f3f7f7fff7f7f7g47/7ff77ffffff77g19/77ff7f",
+  "77g23/7g10/777f7f7f7f7f7fffffff777ff7f77ffff7g14/77ffffff77fff7ffffffffbfff7ffffffbbg1",
+  "9/77ffffffff3ffffbbfffffff377f3fb7g10/7ffb7ffffbbf7f7fffff7f7ff77f7ffffffff7g10/3fffff",
+  "ff7bg151/"]
+
+/-- Packed bitset 55 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask55 : Nat := sunMask% [
+  "g177/eg19/bg15/eg10/7bfffff7g11/7ffff7g12/bg22/73g13/bg21/bfbfffffff3g18/77fffff7g11/3",
+  "fff7ff7g20/bfffbg23/bf7fffffffffbg46/bbffffffff7fffff7g11/7bg22/7f3bff7f3fffff7g16/bbb",
+  "g11/bfffffbg21/afbf7fffffffffbffffeg10/3g23/7fffefeg13/bg31/7f7g34/efffffeffffffffbfff",
+  "ffbg14/6g11/6g56/bg39/efffffffffbfffffffeag16/eg15/efffffeg207/bg22/bbffffffffeg16/eeg",
+  "34/7ff7fffef3fffff3bg22/7g184/efffffffff7g37/7g11/eg343/bfffffbg31/bg41/eff7g23/bfffff",
+  "7ffffffffbg60/7g17/7g23/7g19/7g20/bg11/77g35/eg18/eg17/7g34/7f7g21/7ffffff77g183/eeg27",
+  "/eg23/eeg95/7g41/7ffffeg24/7g86/bg27/3g17/77fffff7ffbfbfffffbg17/37bg50/7g41/7f7g11/7f",
+  "ffff7fffff7g119/7ffffffff7g29/3g169/efbg31/aeffbffffeffffffffaebg17/bag21/eg22/bg11/bg",
+  "186/7g23/7g55/7g68/6g41/7fffffff7fff7f7g197/7g28/7ffffffffbffffbbfffffffb77fbg16/bg10/",
+  "7g10/7g30/7bg151/"]
+
+/-- Packed bitset 56 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask56 : Nat := sunMask% [
+  "g175/efefeg17/bg13/efafeffffffff7bf7fffbf2fffffff7fff7ff7g12/bg22/7bg10/7g34/bg18/7fff",
+  "fffbg11/bfff3fb7g47/7ff7fffffffff3g46/bbffffffff7ff7ff7bg10/7bg22/7f3fff7f7bg17/7fffbg",
+  "13/afffffag21/efff7fffffbfffbg15/bfeg15/afffffbfefffeg13/bg22/bffffffff7fffffffff6g26/",
+  "efffffeffffffff3fffffbg11/6ff6ffeffffffff6ffeg20/7ff7g29/bg49/bffffffffag14/efbfeg13/a",
+  "ffbffeg240/eg17/efffffeg31/7fffef7fffff7g23/7g76/bg15/bg20/7g32/bg15/eg21/efeg29/eg15/",
+  "efffffffefffeg231/7fffffffff7g35/7g25/7g39/3fefffag31/bg23/efffeg13/aff32g37/bg143/bg1",
+  "1/bfffffffff7ff6ffeg20/eg18/efeg29/efffffeg14/7f7g27/7f7g156/bfeeffbg21/eg31/bg19/eeg8",
+  "9/effeffeg29/effeffffffffeffefefffag135/afffbfbg17/e7ffbfbfffffbg17/b7ffbfbg198/bg44/7",
+  "ff7g26/3g167/efefag31/aeffbg14/ebg17/bag21/eeg33/bg156/7g29/7g23/7g86/7feg33/7fefff3g3",
+  "7/7fff3fffffff7fff7g47/7g31/7fff7g43/7fff7g10/77ffff77ffff7g14/7ffffffff7g45/7ffffffff",
+  "7ffffbbffffffff7ff3g16/b7g43/7ffffffffbg151/"]
+
+/-- Packed bitset 57 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask57 : Nat := sunMask% [
+  "g213/efeffffffff7ff7fffff6fffffffffeffff7g12/bg22/7bfffffff7g37/bg18/7ff7g15/bfffbff77",
+  "g59/7g10/7g35/bg27/7fffff7f7g15/7f3fff7f3g18/7g17/efffefeg21/efff7fffffbg17/3fbfeg23/e",
+  "g40/bffffffff7fffffffff7g26/efffffefffffeg20/7ff6g11/6g23/7ff7g52/beg15/efffffffffafef",
+  "ffffbbg14/efefeg13/affbeg15/efeg187/eg59/eg29/7ff7fffff7fffff7g38/eg25/efffffffffefeff",
+  "fffbg15/efeg12/bffbfffffffeg11/eg33/bg15/effff7g16/efeg29/eg13/7fefffffffefffeg15/7g19",
+  "5/7g19/77g22/77g20/7g25/77g23/7g14/7fefffefffff7g25/ag23/efffefffffffbfffffaff36g17/6g",
+  "19/bg24/7g53/7g23/7f7g38/bffffff7ffff37ffffffff7ff6ffeg20/eg35/7g14/efffffeg14/6e7g27/",
+  "7g160/eeg24/eg51/eeg73/eg62/efffffeg41/bg21/eg35/7g21/bf7g15/bf7fbfffeg16/77fbfbfffffb",
+  "g186/3g62/bg17/7ffffffff3g20/bg167/efefeffffbg26/aeeg15/bebg15/affbg21/effffbfbbg14/bf",
+  "fbffffffffbg156/7g29/7g23/7g86/7fefffffffff7g23/7feg35/6fff7f7fff7g62/7ffffffff7g19/7f",
+  "ff7g26/7g20/7g10/7fff7f77g19/7g12/7g40/77g13/bffffffff37ff7g16/b7g17/7g186/"]
+
+/-- Packed bitset 58 in the quad geo8r11neg y certificate. -/
+noncomputable def certificateQuadGeo8R11NegYMask58 : Nat := sunMask% [
+  "g213/eg10/7ff7fffff7g14/7g12/bf7g20/7bg45/bg18/7ff7g15/bffffff77g59/7g56/7ff7ff7g11/7f",
+  "ffff7g17/7fffff7fffff7g14/7g45/efff7fffffbg19/bg27/7g38/bffffffff7fffffffff7g26/efffff",
+  "eg26/7ff6g11/6g23/7ff7g79/bffffffffag14/eg17/efffffeg257/efffffeg29/7ff7fffff7fffff7g8",
+  "2/bg125/eg59/eg231/77g23/7g17/7ff7fffffff7g12/7ff7f77fffff7ff7fffffff7fff7g17/7g37/ag2",
+  "3/eg17/eff77g28/77fffffffbg24/7g53/7g23/7f7g17/7g20/bg11/77ffffffff7ff6g23/eg18/eg52/7",
+  "f7g189/eg24/eg27/eg23/eeg139/effeg41/bg57/7g39/bf7g16/77ffff7ffbfbfffffbg31/7g80/7f77g",
+  "10/77ff7f77ffff7g128/7g29/bg169/eg33/aefffffffeffffffffaebg18/ag21/eg22/bffbffffffffbg",
+  "156/7g29/7g23/7g17/7g35/7f7g30/7g35/7feg39/7f7fff7fffffff7fff7g224/7g13/bffffffffb7ff7",
+  "g16/b7fffffff7g196/"]
+
+open Sun273568.Quad Sun273568.Field Sun273568.Quad.Geo8
+
+
+
+private noncomputable def m0 : Nat := 0x0
+private noncomputable def m1 : Nat := certificateQuadGeo8R11NegYMask0
+private noncomputable def m1c0 : Nat := certificateQuadGeo8R11NegYMask1
+private noncomputable def m1c450 : Nat := certificateQuadGeo8R11NegYMask2
+private noncomputable def m2 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m3 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m4 : Nat := certificateQuadGeo8R11NegYMask3
+private noncomputable def m4c0 : Nat := certificateQuadGeo8R11NegYMask4
+private noncomputable def m5 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m6 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m7 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m8 : Nat := certificateQuadGeo8R11NegYMask5
+private noncomputable def m9 : Nat := certificateQuadGeo8R11NegYMask6
+private noncomputable def m9c0 : Nat := certificateQuadGeo8R11NegYMask7
+private noncomputable def m10 : Nat := certificateQuadGeo8R11NegYMask8
+private noncomputable def m11 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m12 : Nat := certificateQuadGeo8R11NegYMask9
+private noncomputable def m13 : Nat := certificateQuadGeo8R11NegYMask10
+private noncomputable def m14 : Nat := (sunMask% ["g4320/"])
+private noncomputable def m15 : Nat := certificateQuadGeo8R11NegYMask11
+private noncomputable def m15c0 : Nat := certificateQuadGeo8R11NegYMask12
+private noncomputable def m15c450 : Nat := certificateQuadGeo8R11NegYMask13
+private noncomputable def m16 : Nat := certificateQuadGeo8R11NegYMask14
+private noncomputable def m16c0 : Nat := certificateQuadGeo8R11NegYMask15
+private noncomputable def m17 : Nat := certificateQuadGeo8R11NegYMask16
+private noncomputable def m18 : Nat := certificateQuadGeo8R11NegYMask17
+private noncomputable def m19 : Nat := certificateQuadGeo8R11NegYMask18
+private noncomputable def m20 : Nat := certificateQuadGeo8R11NegYMask19
+private noncomputable def m21 : Nat := certificateQuadGeo8R11NegYMask20
+private noncomputable def m21c0 : Nat := certificateQuadGeo8R11NegYMask21
+private noncomputable def m22 : Nat := certificateQuadGeo8R11NegYMask22
+private noncomputable def m23 : Nat := certificateQuadGeo8R11NegYMask23
+private noncomputable def m24 : Nat := certificateQuadGeo8R11NegYMask24
+private noncomputable def m25 : Nat := certificateQuadGeo8R11NegYMask25
+private noncomputable def m26 : Nat := certificateQuadGeo8R11NegYMask26
+private noncomputable def m27 : Nat := certificateQuadGeo8R11NegYMask27
+private noncomputable def m28 : Nat := certificateQuadGeo8R11NegYMask28
+private noncomputable def m29 : Nat := certificateQuadGeo8R11NegYMask29
+private noncomputable def m30 : Nat := certificateQuadGeo8R11NegYMask30
+private noncomputable def m31 : Nat := certificateQuadGeo8R11NegYMask31
+private noncomputable def m32 : Nat := certificateQuadGeo8R11NegYMask32
+private noncomputable def m33 : Nat := certificateQuadGeo8R11NegYMask33
+private noncomputable def m34 : Nat := certificateQuadGeo8R11NegYMask34
+private noncomputable def m35 : Nat := certificateQuadGeo8R11NegYMask35
+private noncomputable def m36 : Nat := certificateQuadGeo8R11NegYMask36
+private noncomputable def m36c0 : Nat := certificateQuadGeo8R11NegYMask37
+private noncomputable def m37 : Nat := certificateQuadGeo8R11NegYMask38
+private noncomputable def m37c0 : Nat := certificateQuadGeo8R11NegYMask39
+private noncomputable def m38 : Nat := certificateQuadGeo8R11NegYMask40
+private noncomputable def m39 : Nat := certificateQuadGeo8R11NegYMask41
+private noncomputable def m40 : Nat := certificateQuadGeo8R11NegYMask42
+private noncomputable def m41 : Nat := certificateQuadGeo8R11NegYMask43
+private noncomputable def m42 : Nat := certificateQuadGeo8R11NegYMask44
+private noncomputable def m43 : Nat := certificateQuadGeo8R11NegYMask45
+private noncomputable def m44 : Nat := certificateQuadGeo8R11NegYMask46
+private noncomputable def m45 : Nat := certificateQuadGeo8R11NegYMask47
+private noncomputable def m46 : Nat := certificateQuadGeo8R11NegYMask48
+private noncomputable def m47 : Nat := certificateQuadGeo8R11NegYMask49
+private noncomputable def m48 : Nat := certificateQuadGeo8R11NegYMask50
+private noncomputable def m49 : Nat := certificateQuadGeo8R11NegYMask51
+private noncomputable def m50 : Nat := certificateQuadGeo8R11NegYMask52
+private noncomputable def m51 : Nat := certificateQuadGeo8R11NegYMask53
+private noncomputable def m52 : Nat := certificateQuadGeo8R11NegYMask54
+private noncomputable def m53 : Nat := certificateQuadGeo8R11NegYMask55
+private noncomputable def m54 : Nat := certificateQuadGeo8R11NegYMask56
+private noncomputable def m55 : Nat := certificateQuadGeo8R11NegYMask57
+private noncomputable def m56 : Nat := certificateQuadGeo8R11NegYMask58
+
+private noncomputable def c0 : List Nat := []
+private theorem eq0 : 0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (0, -1, 0) (1, 0, 1) c0 = m0
+  := by decide +kernel
+private noncomputable def c1c0 : List Nat :=
+  [48111, 63061, 100647, 37560, 68218, 78805, 124446, 205, 49227, 35181, 63183, 37600, 136213,
+    69855, 78880, 38812, 78982, 125530, 69752, 226462, 45207, 136234, 53427, 255, 94273, 64646,
+    129717, 34958, 66335, 100750, 10363, 27784, 111551, 123056, 79000, 34657, 79113, 66975,
+    189441, 95300, 66363, 195992, 115428, 53538, 107796, 248563, 94597, 64634, 402494, 70072,
+    281563, 53561, 196040, 39339, 45393, 127388, 70233, 205551, 334907, 103301, 147160, 124501,
+    125654, 157932, 282187, 176013, 353853, 248832, 259571, 247975, 139318, 70462, 80074, 53925,
+    205553, 64099, 30735, 72787, 136298, 316018, 46059, 70281, 139994, 142790, 107962, 369462,
+    45992, 79670, 139942, 30718, 95493, 101203, 129943, 12011, 158119, 95275, 61807, 125781,
+    108357, 43890, 269895, 44657, 150900, 101641, 142172, 63294, 115879, 101590, 101096, 95658,
+    104461, 112552, 48924, 5307, 1731, 139024, 294014, 64170, 195838, 1124, 52868, 61765, 66477,
+    103280, 97307, 70771, 11069, 43751, 227852, 115782, 101001, 199755, 130312, 124554, 109665,
+    375281, 139072, 142848, 140085, 136646, 143049, 321426, 142934, 112689, 200186, 50525, 55664,
+    62287, 261187, 267008, 241316, 71932, 13374, 142290, 101919, 95481, 357484, 142837, 136554,
+    114941, 1913, 142927, 253736, 130430, 138776, 205729, 13582, 95577, 240749, 167030, 71814,
+    294310, 63369, 239781, 384881, 331636, 151177, 95804, 279323, 116364, 101398, 128804, 2980,
+    163406, 82328, 151517, 136713, 123625, 72064, 53017, 139423, 130188, 67443, 35675, 40142,
+    143123, 143148, 167387, 115751, 104528, 377868, 270062, 2411, 143011, 193966, 299205, 164034,
+    61875, 371377, 255700, 164440, 243604, 29728, 196075, 50542, 66489, 136464, 164172, 130003,
+    67437, 292317, 158622, 304055, 142236, 129340, 294087, 242344, 108410, 73071, 12537, 142149,
+    14987, 54210, 197578, 65317, 287806, 223272, 54898, 143077, 304279, 142960, 143113, 103452,
+    124677, 143181, 237105, 136781, 186704, 190061, 83202, 130713, 143260, 102060, 118028, 270161,
+    143949, 65452, 140728, 65132, 299566, 140428, 55103, 339709, 3208, 125980, 14487, 143404,
+    159377, 143414, 55188, 186029, 84958, 196626, 140864, 229601, 38059, 40371, 67060, 143532,
+    140480, 327219, 268461, 143568, 46642, 337400, 97065, 330355, 253561, 291722, 149332, 304365,
+    144492, 62013, 126389, 137641, 137651, 132738, 136922, 97185, 141071, 137685, 54751, 49842,
+    107575, 267231, 334622, 62064, 98422, 196587, 38294, 54462, 206607, 143754, 397528, 286686,
+    143775, 291023, 236759, 36432, 31141, 124688, 176110, 84513, 143843, 131740, 143216, 143877,
+    127283, 96773, 143267, 29982, 228379, 143306, 309021, 102133, 96810, 131865, 83412, 126169,
+    143366, 53092, 226673, 131940, 124741, 241268, 102162, 102184, 46957, 126220, 131977, 130837,
+    110165, 83558, 50942, 170397, 41054, 84782, 137369, 4459, 377579, 113255, 159371, 117013,
+    322020, 110180, 144067, 5502, 206655, 113278, 16996, 4542, 130982, 132080, 67294, 270959,
+    36589, 85727, 3298, 144085, 144108, 5580, 304861, 295042, 55256, 140464, 144156, 50216,
+    144175, 161015, 143545, 143567, 152722, 35745, 144236, 131209, 143587, 124979, 132399, 17320,
+    140505, 312228, 241023, 164392, 55398, 211166, 143626, 31732, 152923, 126044, 132607, 144409,
+    144422, 131306, 102307, 112843, 111692, 126348, 144469, 236963, 140536, 331341, 139537, 72668,
+    143638, 311665, 98355, 223058, 144537, 143676, 118162, 132734, 131432, 143711, 30600, 31931,
+    350898, 249612, 97206, 354846, 84286, 74161, 166077, 343340, 177076, 302338, 130694, 143910,
+    278119, 102110, 115073]
+private theorem eq1c0 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -2, 1) (1, 0, 1) c1c0
+  = m1c0 := by decide +kernel
+private noncomputable def c1c450 : List Nat :=
+  [300508, 144013, 111650, 126230, 153301, 188502, 144060, 14476, 31470, 242183, 132197, 304537,
+    36635, 262151, 144213, 259084, 319517, 98192, 360536, 181147, 267137, 273551, 282128, 41230,
+    179421, 56464, 240772, 144358, 144438, 144451, 137571, 62492, 137605, 270818, 40510, 16161,
+    117304, 152980, 132765, 131497, 131545, 356712, 124809, 144568, 144581, 426756, 196674,
+    149441, 284937, 132821, 181815, 126449, 171364, 409620, 41395, 287821, 196738, 392152, 86110,
+    196763, 273905, 137823, 292560, 86254, 322040, 390820, 144933, 197837, 133129, 409640, 223725,
+    223732, 137897, 144976, 144998, 18678, 145013, 145036, 335805, 65792, 56724, 133216, 408681,
+    56771, 145065, 133273, 145087, 145103, 405809, 145119, 262766, 145136, 270444, 145164, 368613,
+    133323, 145200, 6018, 213341, 323001, 115189, 206889, 244657, 110468, 374680, 255064, 133360,
+    317946, 243229, 145343, 6193, 267306, 86774, 309447, 145360, 300925, 213463, 331913, 396818,
+    145423, 145443, 145466, 145526, 145561, 6509, 145603, 145619, 145635, 145651, 114078, 145667,
+    251282, 344574, 6560, 202219, 110520, 87161, 241533, 316765, 398292, 110561, 398305, 344705,
+    145795, 118633, 393868, 334932, 288769, 145903, 145916, 352343, 19927, 19960, 213764, 408792,
+    402059, 145929, 98794, 145951, 145961, 57424, 57454, 118735, 331110, 146025, 111983, 228455,
+    254107, 357576, 406708, 146092, 213921, 194641, 263419, 350288, 142559, 146096, 139706,
+    146118, 336056, 133965, 251514, 146195, 146223, 171995, 146246, 146261, 134005, 394626,
+    332259, 57779, 224295, 392754, 102550, 396098, 32573, 69506, 385243, 382776, 187927, 120305,
+    419446, 361261, 220696, 410299, 194872, 199078, 306892, 247919, 339118, 22770, 76211, 387864,
+    409099, 242607, 99386, 430899, 414357, 247448, 99418, 184091, 245842, 240096, 414384, 238105,
+    280587, 281224, 114516, 179771, 238153, 243038, 120721, 240113, 176450, 155517, 107665,
+    424442, 166914, 8611, 392672, 339216, 59580, 59599, 429028, 192608, 110966, 246003, 8781,
+    276158, 397154, 358657, 377985, 410353, 289381, 421414, 384019, 281811, 386555, 335192, 23463,
+    184301, 356326, 238460, 422354, 241785, 241807, 207532, 413711, 422703, 241818, 281840,
+    342294, 281486, 77039, 421806, 292841, 410420, 102784, 102800, 414877, 307250, 99683, 312683,
+    257475, 370994, 316667, 410436, 328758, 184535, 393621, 311922, 349552, 381445, 99740, 9372,
+    174273, 166630, 395910, 186571, 301228, 302092, 384987, 49050, 33626, 303452, 63884, 91117,
+    410510, 210420, 66058, 64300, 307610, 66092, 225516, 91323, 174476, 346615, 348059, 156475,
+    410519, 397248, 410539, 380935, 174516, 267796, 350978, 399972, 356427, 400758, 372362,
+    179867, 24264, 412326, 314324, 335206, 121612, 314372, 297755, 166727, 204283, 77220, 9764,
+    404604, 340364, 373279, 353401, 347789, 410555, 334812, 307830, 384249, 265109, 77424, 77449,
+    276861, 409272, 156674, 91798, 138217, 134169, 138239, 91829, 297902, 134324, 315483, 92066,
+    146399, 238637, 146406, 129424, 416714, 336890, 428877, 243082, 278807, 416720, 410593,
+    308062, 277124, 146461, 122075, 146480, 255508, 292772, 409332, 257940, 258014, 134766,
+    146524, 319931, 92497, 146543, 146569, 386385, 242070, 134847, 37331, 391544, 258033, 430952,
+    146601, 210535, 219986, 78380, 241881, 308261, 426719, 321608, 259044, 221011, 146691, 289817,
+    141720, 407437, 146744, 109159, 146761, 62910, 410647, 141747, 107756, 260039, 34023, 135397,
+    139242, 291234, 146800, 146825, 146832, 138540, 135484, 25896, 52354, 359234, 138566, 351488,
+    409783, 298561, 390478, 146869, 290773, 432823, 433646, 146890, 64358, 142650, 242095, 397447,
+    141853, 350801]
+private theorem eq1c450 : m1c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -2, 1) (1, 0, 1)
+  c1c450 = m1c450 := by decide +kernel
+private noncomputable def c1c900 : List Nat :=
+  [126911, 135848, 122720, 292808, 111247, 93525, 396344, 146928, 226301, 138634, 207976, 122769,
+    141894, 406437, 241925, 141910, 363751, 423615, 333637, 61462, 147007, 236024, 388941, 286644,
+    122908, 383428, 147036, 138680, 147049, 314841, 359672, 240405, 266257, 243457, 147094]
+private theorem eq1c900 : m1c450 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -2, 1) (1, 0,
+  1) c1c900 = m1 := by decide +kernel
+private theorem eq1 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -2, 1) (1, 0, 1) ((c1c0
+  ++ c1c450) ++ c1c900) = m1 := (fastChain (fastChain eq1c0 eq1c450) eq1c900)
+private noncomputable def c2 : List Nat := [9944]
+private theorem eq2 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -4, 3) (1, 0, 1) c2 =
+  m2 := by decide +kernel
+private theorem sp2 : fastSparse 24 30 m2 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c3 : List Nat := [9944]
+private theorem eq3 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -4, 1) (1, 0, 1) c3 =
+  m3 := by decide +kernel
+private theorem sp3 : fastSparse 24 30 m3 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c4c0 : List Nat :=
+  [34392, 34348, 10031, 27156, 26951, 100707, 69813, 78922, 123046, 285623, 27005, 260270, 64531,
+    239545, 10123, 125497, 94095, 199188, 26914, 94383, 220104, 10435, 34930, 63598, 26727,
+    139337, 303694, 79040, 115388, 106974, 235275, 34674, 34768, 37573, 10418, 285998, 94098,
+    123096, 126928, 48158, 205458, 61680, 27698, 10375, 27856, 35816, 68348, 27634, 142035,
+    157836, 142074, 147134, 315702, 10620, 210868, 320561, 10509, 147173, 220321, 10715, 107109,
+    108811, 129919, 147193, 61632, 111358, 186646, 95110, 166790, 228037, 359960, 441, 226471,
+    107192, 3712, 136351, 949, 385128, 248863, 210887, 79686, 12241, 150754, 54021, 205870,
+    111333, 45950, 272018, 147247, 64785, 140020, 79848, 222299, 52726, 70479, 1481, 101579,
+    62106, 36009, 35131, 95381, 112308, 199357, 94667, 79986, 139912, 80610, 129898, 162040,
+    80384, 37924, 180273, 12186, 49857, 128624, 44602, 288034, 35107, 189543, 104104, 1320,
+    217633, 266962, 64854, 14117, 217733, 52849, 38105, 101077, 103315, 12084, 115689, 123123,
+    320592, 116296, 73005, 125750, 70702, 112275, 53841, 136937, 125766, 12026, 28392, 115942,
+    1685, 151041, 280354, 196574, 81002, 44825, 95705, 200050, 29430, 294165, 348728, 139404,
+    3882, 127767, 50481, 81349, 261238, 82337, 62303, 14159, 40712, 140336, 187764, 244292, 74477,
+    136854, 243949, 139514, 105063, 261437, 51099, 404900, 123879, 327357, 147556, 101538, 1569,
+    37887, 1111, 27525, 63299, 407611, 107300, 269981, 117375, 180785, 147285, 220792, 200883,
+    149141, 252806, 130150, 80751, 147369, 127728, 81330, 211700, 241221, 239581, 344273, 308982,
+    226796, 166275, 128828, 116733, 235310, 38332, 147312, 96575, 205752, 140618, 65346, 140289,
+    140364, 72194, 147456, 117487, 130620, 325779, 73341, 31222, 131817, 127301, 153214, 130780,
+    140415, 73476, 255919, 73508, 85668, 382700, 44299, 124757, 40314, 243911, 130867, 132019,
+    267878, 65598, 408615, 18031, 311634, 17074, 68738, 131017, 304349, 131107, 300690, 147514,
+    132262, 68766, 85034, 3494, 14607, 149304, 5615, 30328, 96047, 96055, 118149, 236944, 132617,
+    31763, 56161, 322251, 132682, 248027, 140555, 127671, 43299, 30552, 294411, 131508, 206213,
+    325325, 67629, 186070, 129961, 70537, 117388, 272753, 261182, 71342, 16446, 360296, 331083,
+    250315, 72256, 217813, 375279, 105403, 212226, 44892, 143894, 102037, 131795, 320174, 147722,
+    65389, 56314, 83367, 3057, 125843, 125858, 189854, 193755, 140794, 147753, 365415, 115112,
+    309082, 43218, 68732, 4575, 105680, 50203, 344158, 142403, 247202, 178327, 131081, 143508,
+    385185, 218397, 65654, 140938, 236918, 132321, 85042, 147523, 117117, 319531, 131224, 29140,
+    98252, 16015, 250707, 142443, 190558, 147859, 17497, 65739, 132691, 55503, 267191, 131361,
+    127890, 143649, 141018, 201474, 123482, 262400, 206853, 140580, 97265, 97285, 230065, 111445,
+    132876, 262498, 431679, 262528, 197767, 132982, 147957, 393677, 32107, 430298, 123993, 86386,
+    98661, 139204, 148035, 18842, 353914, 365671, 383629, 106032, 242955, 247337, 6190, 65861,
+    141229, 6252, 148124, 141244, 6386, 427981, 295806, 57215, 370753, 202259, 124032, 355634,
+    133737, 350283, 318043, 410712, 224136, 376364, 312352, 126575, 414125, 407092, 409873,
+    148319, 333922, 404280, 20375, 410724, 106233, 422946, 397934, 134054, 364830, 241625, 155428,
+    173696, 297099, 177773, 59523, 353057, 379625, 186980, 343225, 76608, 292905, 394379, 302235,
+    238389, 242629, 59738, 417625, 59990, 60016, 289542, 307312, 307336, 276410, 386900, 395635,
+    257527, 91065, 328919, 257576]
+private theorem eq4c0 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 1) (1, 0, 1) c4c0
+  = m4c0 := by decide +kernel
+private noncomputable def c4c450 : List Nat :=
+  [297446, 307465, 387245, 60227, 412293, 216017, 394025, 227504, 204111, 394990, 197212, 121415,
+    208604, 419546, 121491, 216097, 9506, 276656, 329064, 281276, 397301, 433344, 430117, 432892,
+    9817, 371505, 114759, 310070, 60742, 234620, 225683, 420181, 134293, 385893, 342574, 134493,
+    331271, 121995, 141510, 403754, 134553, 280034, 48753, 146509, 308142, 246766, 148473, 286813,
+    135187, 135217, 357102, 364348, 135257, 37355, 409521, 382849, 407464, 351448, 142615, 139005,
+    135500, 260058, 148550, 125464, 148598, 266103, 408255, 136007, 142667, 139291, 157580,
+    142016, 157630, 128457]
+private theorem eq4c450 : m4c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 1) (1, 0, 1)
+  c4c450 = m4 := by decide +kernel
+private theorem eq4 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 1) (1, 0, 1) (c4c0
+  ++ c4c450) = m4 := (fastChain eq4c0 eq4c450)
+private noncomputable def c5 : List Nat := [9946]
+private theorem eq5 : m4 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -8, 3) (1, 0, 1) c5 =
+  m5 := by decide +kernel
+private theorem sp5 : fastSparse 24 30 m5 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c6 : List Nat := [9946]
+private theorem eq6 : m4 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -8, 1) (1, 0, 1) c6 =
+  m6 := by decide +kernel
+private theorem sp6 : fastSparse 24 30 m6 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c7 : List Nat := [9946]
+private theorem eq7 : m4 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -8, 1) (1, 0, 1) c7 =
+  m7 := by decide +kernel
+private theorem sp7 : fastSparse 24 30 m7 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c8 : List Nat :=
+  [100631, 43556, 52552, 63121, 27277, 63094, 45189, 43630, 34796, 125516, 64044, 44572, 273,
+    129142, 10281, 79170, 94077, 37667, 26895, 64149, 125129, 61591, 61603, 148640, 129692, 495,
+    53658, 38863, 104205, 42682, 45808, 70199, 53444, 63150, 148677, 94700, 1655, 199377, 402508,
+    10551, 63610, 44761, 95557, 53919, 177921, 80063, 68317, 63989, 249490, 112370, 63616, 157976,
+    220134, 300299, 101114, 112151, 239553, 148662, 80563, 94798, 253601, 140045, 109416, 901,
+    205653, 11462, 44608, 266449, 48237, 64768, 53790, 28343, 142804, 199208, 142771, 136386,
+    70440, 136450, 55661, 136501, 374, 95006, 150731, 28324, 95124, 140319, 95142, 136614, 168468,
+    61811, 11535, 163787, 28280, 3740, 217624, 140051, 11898, 48856, 79753, 221467, 108921, 82910,
+    109689, 198676, 82171, 29699, 226810, 46849, 335675, 272045, 44034, 61786, 1816, 208760,
+    37916, 11089, 45923, 95203, 100935, 316107, 29370, 199818, 148746, 104651, 130371, 66412,
+    140238, 247989, 109709, 95884, 54499, 312887, 96543, 229346, 123697, 83267, 270146, 83318,
+    50915, 41004, 130831, 15254, 31317, 313115, 151767, 31632, 126383, 68778, 74148, 178420,
+    64660, 38092, 266855, 42729, 52801, 35965, 54077, 1158, 163883, 96130, 39068, 149061, 38165,
+    136975, 112631, 1925, 64979, 209044, 148771, 12408, 322714, 268334, 136996, 167399, 130256,
+    130553, 140639, 222200, 164500, 137059, 294759, 299512, 167150, 131721, 73314, 83174, 50719,
+    228283, 130741, 178290, 140741, 248229, 126191, 170855, 131962, 255756, 73644, 73654, 259393,
+    105030, 4391, 65509, 130931, 142396, 110211, 131024, 131045, 96946, 136873, 137484, 31576,
+    131184, 66856, 69084, 83824, 405273, 206749, 47099, 252948, 3578, 178810, 18175, 131462,
+    132778, 201496, 335687, 63251, 84331, 408631, 197739, 197747, 132938, 133190, 379502, 149561,
+    188626, 133413, 368929, 148812, 415992, 87088, 133690, 237780, 332104, 240853, 207155, 172126,
+    366175, 337798, 203393, 425306, 416663, 59973, 33513, 47694, 386592, 166695, 60505, 420154,
+    134121, 148889, 423448, 92211, 238784, 92545, 232902, 314611, 175172, 141741, 291204, 394127,
+    135983]
+private theorem eq8 : m4 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -8, 3) (1, 0, 1) c8 =
+  m8 := by decide +kernel
+private theorem sp8 : fastSparse 24 30 m8 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c9c0 : List Nat :=
+  [160674, 52552, 48170, 83, 34348, 63121, 10031, 34625, 161245, 285623, 27277, 64044, 34796,
+    260270, 27005, 94295, 43630, 125516, 242099, 63598, 270382, 79170, 123074, 125497, 125129,
+    208660, 26895, 63150, 129142, 38863, 26727, 10435, 42682, 61613, 48237, 340020, 106974, 34930,
+    235275, 61591, 441, 37573, 94367, 126928, 10418, 34768, 235452, 53658, 338039, 157836, 79299,
+    35816, 63610, 70199, 575, 53606, 104124, 125187, 320561, 331598, 210868, 10620, 220321,
+    148677, 94700, 10509, 160775, 80063, 108811, 61632, 140045, 109416, 45923, 360388, 136310,
+    94536, 142804, 63616, 79848, 107192, 62106, 44761, 125207, 107142, 101037, 220763, 242142,
+    272018, 248863, 249490, 272045, 54067, 67007, 217624, 142771, 253601, 177921, 39262, 70479,
+    79753, 34915, 142066, 112151, 140020, 150754, 28280, 136351, 136386, 157976, 233595, 148965,
+    63989, 53967, 196135, 101609, 189543, 112308, 53759, 61811, 94798, 115689, 45861, 95142,
+    95381, 205687, 103315, 94655, 79986, 123127, 53813, 11644, 12706, 266962, 64660, 12120,
+    150731, 64785, 52849, 12241, 48597, 80610, 28326, 125766, 61786, 35107, 136616, 63309, 12058,
+    1320, 95203, 235151, 136450, 44825, 97405, 65017, 82171, 82473, 103492, 49857, 129961, 128624,
+    112275, 53845, 28676, 96130, 43948, 115942, 168468, 129919, 112370, 220792, 236729, 198498,
+    248903, 81330, 261182, 109709, 62254, 43071, 38332, 67477, 83318, 73508, 241252, 15254,
+    136854, 110211, 131107, 327357, 335675, 147556, 14681, 44602, 42729, 49902, 53790, 1111,
+    129995, 27527, 39638, 104104, 284679, 149047, 316107, 81002, 149129, 95705, 221467, 104651,
+    136975, 142217, 241200, 149141, 252806, 130150, 12408, 127728, 178126, 109689, 68671, 248208,
+    39729, 55661, 200248, 240430, 82201, 239807, 226810, 166275, 16401, 169927, 14117, 14159,
+    108022, 97602, 136996, 130451, 96543, 130468, 270103, 136501, 105352, 125750, 72194, 130557,
+    130567, 123697, 233873, 167438, 83158, 405419, 277987, 270146, 137203, 406967, 153214, 118041,
+    130781, 112494, 73476, 72433, 170855, 72487, 4258, 151767, 15425, 312194, 65598, 241379,
+    247202, 29087, 98110, 137484, 300690, 179614, 201371, 85034, 66856, 69084, 149296, 83824,
+    30328, 424242, 123433, 392918, 206117, 322251, 36810, 132686, 132691, 69249, 248027, 140555,
+    68778, 131462, 223495, 266855, 35192, 115812, 37977, 149119, 107300, 149061, 210965, 64979,
+    209044, 177044, 360452, 103347, 81383, 116733, 95884, 54499, 167399, 131573, 222200, 294759,
+    127082, 105403, 299512, 167150, 117549, 242357, 325779, 143894, 83145, 102012, 97743, 167447,
+    127612, 320174, 65389, 50733, 147736, 212727, 351906, 140741, 288194, 294337, 74445, 248229,
+    126191, 83533, 124757, 193755, 15247, 48571, 140794, 180658, 402443, 30003, 286258, 105030,
+    153319, 142396, 197651, 267878, 190189, 3271, 408615, 149258, 152536, 4729, 137449, 149072,
+    98068, 131024, 131045, 316567, 143508, 136873, 85010, 82711, 147514, 15649, 3494, 53168,
+    330368, 17281, 125007, 144372, 190539, 47099, 140977, 142443, 250727, 56161, 55435, 252948,
+    218156, 3578, 16178, 178810, 267191, 63792, 201474, 30552, 124796, 132778, 123482, 43318,
+    131508, 335687, 383028, 85564, 350933, 206213, 149404, 149413, 144651, 111445, 408631, 132876,
+    300726, 132938, 137801, 198814, 250902, 194412, 132982, 319595, 144804, 144826, 118268,
+    123993, 133190, 133260, 149536, 431906, 145123, 18990, 149561, 188626, 86671, 368929, 6190,
+    244771, 133462, 141229, 6252, 141244, 191121, 251258, 108532, 327573, 87088, 254058, 237727,
+    133690, 318043]
+private theorem eq9c0 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 3) (1, 0, 1) c9c0
+  = m9c0 := by decide +kernel
+private noncomputable def c9c450 : List Nat :=
+  [288849, 133818, 376364, 57487, 20136, 234222, 271065, 240855, 207155, 253114, 182814, 354793,
+    134054, 433724, 237915, 364830, 366175, 178617, 241625, 309960, 90225, 369953, 241632, 316507,
+    155559, 102771, 314139, 292708, 184203, 248117, 388641, 238304, 302235, 238389, 8801, 203393,
+    353118, 187007, 33434, 23502, 192860, 353259, 59811, 207544, 416663, 240172, 59862, 346227,
+    353300, 121148, 276292, 59990, 270707, 33513, 90675, 336616, 307358, 60113, 264723, 321251,
+    264829, 386592, 328919, 179816, 91279, 398403, 197212, 234546, 47765, 399944, 165489, 276656,
+    329064, 60565, 276704, 433344, 366468, 420154, 384219, 425592, 9817, 114759, 221847, 141482,
+    185127, 383252, 399380, 92172, 92211, 134553, 363555, 259948, 403112, 325488, 146477, 141563,
+    414992, 246766, 232902, 346439, 252511, 138329, 126837, 135231, 135257, 406366, 290733,
+    409521, 405617, 138501, 265999, 417370, 148931, 248189, 138618, 138650, 148598, 142681,
+    136156, 138717]
+private theorem eq9c450 : m9c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 3) (1, 0, 1)
+  c9c450 = m9 := by decide +kernel
+private theorem eq9 : m1 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -4, 3) (1, 0, 1) (c9c0
+  ++ c9c450) = m9 := (fastChain eq9c0 eq9c450)
+private noncomputable def c10 : List Nat :=
+  [13, 48137, 34392, 195211, 94133, 78790, 94095, 100826, 100693, 27634, 189109, 10413, 310429,
+    48144, 242122, 272399, 541, 160756, 94102, 111333, 916, 107089, 27114, 61758, 39321, 109191,
+    158087, 229058, 1818, 280970, 64714, 243142, 81065, 69418, 35600, 54440, 193346, 161399,
+    189297, 1288, 95110, 95125, 140312, 124918, 43760, 104210, 104551, 109623, 29370, 322514,
+    181239, 39912, 136662, 167085, 371546, 2254, 140450, 64149, 54062, 123177, 80496, 266578,
+    35995, 123187, 101018, 61720, 63707, 266600, 199208, 11898, 123285, 147442, 61871, 110006,
+    268286, 82910, 101792, 2834, 322714, 270909, 4049, 74342, 36427, 72256, 273345, 117532,
+    117999, 97829, 127301, 188352, 195882, 147753, 105017, 281041, 313115, 105680, 117077, 118119,
+    177973, 189888, 83760, 315105, 205783, 64243, 16015, 16073, 149971, 200670, 250598, 322856,
+    84203, 197739, 149483, 243206, 47236, 392960, 191150, 32258, 20183, 365778, 328429, 186548,
+    241648, 292905, 215689, 121491, 314305, 417335]
+private theorem eq10 : m9 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -8, 7) (1, 0, 1) c10 =
+  m10 := by decide +kernel
+private theorem sp10 : fastSparse 24 30 m10 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c11 : List Nat := [9946]
+private theorem eq11 : m9 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (3, -8, 5) (1, 0, 1) c11 =
+  m11 := by decide +kernel
+private theorem sp11 : fastSparse 24 30 m11 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c12 : List Nat :=
+  [34392, 100631, 63094, 94095, 27156, 10123, 100693, 94383, 220104, 100707, 10281, 239545, 37647,
+    64531, 27634, 123096, 68317, 315702, 310429, 79686, 1655, 199377, 495, 27856, 79352, 205653,
+    45950, 45808, 402508, 35131, 11289, 129692, 34674, 61758, 29285, 53919, 949, 385128, 139339,
+    64149, 374, 104205, 239553, 28343, 158087, 101579, 70561, 12084, 104551, 103137, 359960,
+    108921, 2254, 54575, 195882, 27114, 161399, 147247, 1569, 95110, 288034, 11032, 1158, 124918,
+    129898, 1818, 162040, 199208, 195262, 64714, 11898, 111358, 29370, 136953, 147285, 200050,
+    81065, 1925, 130371, 268286, 322714, 73005, 235310, 97669, 31317, 72627, 177973, 131337,
+    10346, 38092, 70537, 163883, 64901, 3740, 180273, 38165, 348728, 248889, 82910, 236503, 3999,
+    81349, 200214, 29699, 187609, 101863, 229346, 175892, 185926, 72256, 130620, 44892, 50719,
+    85637, 127301, 83367, 178290, 140413, 131962, 147753, 259393, 16907, 132019, 137408, 72564,
+    4575, 218397, 31576, 176967, 65739, 201496, 186070, 84330, 197739, 353914, 379502, 383629,
+    148812, 415992, 202095, 332104, 414125, 20183, 402853, 23161, 186554, 337798, 292905, 339829,
+    59973, 321078, 91065, 121491, 45709, 364267, 420181, 134293, 185086, 357102, 37355, 142611,
+    291469, 266103, 399560, 139291]
+private theorem eq12 : m9 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -8, 5) (1, 0, 1) c12 =
+  m12 := by decide +kernel
+private theorem sp12 : fastSparse 24 30 m12 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c13 : List Nat :=
+  [195211, 26619, 93931, 315671, 70, 100631, 63094, 100693, 103077, 239545, 123042, 34646, 129692,
+    64464, 189109, 125475, 37647, 10413, 160756, 1655, 310429, 79057, 48144, 27856, 53919, 68317,
+    104205, 79352, 10918, 248822, 43760, 111838, 64531, 107089, 374, 45808, 310727, 48869, 29285,
+    35131, 11289, 166952, 69418, 44547, 161399, 79790, 10755, 61758, 70720, 266600, 39321, 81065,
+    167053, 195882, 27114, 107811, 64149, 239553, 189297, 53834, 1288, 123187, 124916, 1818,
+    199208, 169550, 104551, 27820, 64714, 359960, 109623, 1925, 39912, 136662, 268286, 167085,
+    62224, 2254, 381619, 169738, 310227, 31317, 140450, 177973, 151965, 176967, 65739, 16329,
+    322686, 64755, 28486, 1569, 300354, 163883, 101018, 11829, 64901, 187047, 195262, 11898,
+    12344, 147442, 110006, 82910, 3999, 337842, 54173, 175892, 54958, 74342, 97669, 109811,
+    153247, 281041, 313115, 130956, 181467, 55216, 255841, 233678, 61983, 117090, 310278, 200670,
+    250598, 241445, 197739, 331796, 32115, 86442, 138908, 383629, 415072, 242518, 202095, 20183,
+    231892, 328429, 238028, 343563, 23161, 241648, 337798, 429761, 264623, 195051, 380063, 321078,
+    264698, 45709, 364267, 392419, 417799, 135414, 291469]
+private theorem eq13 : m9 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -8, 7) (1, 0, 1) c13 =
+  m13 := by decide +kernel
+private theorem sp13 : fastSparse 24 30 m13 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c14 : List Nat := [9946]
+private theorem eq14 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (1, -2, -1) (1, 0, 1) c14
+  = m14 := by decide +kernel
+private theorem sp14 : fastSparse 24 30 m14 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c15c0 : List Nat :=
+  [37525, 38779, 48135, 63946, 266311, 43556, 63121, 208508, 128465, 64452, 260270, 312, 10123,
+    106978, 27156, 27055, 208158, 303694, 45772, 128480, 157944, 69786, 37667, 26962, 94025,
+    66928, 161311, 300211, 10264, 94273, 340019, 107777, 64045, 43630, 34930, 79140, 205428,
+    139850, 10375, 129717, 157836, 43669, 441, 302469, 103217, 64600, 303798, 239553, 129152,
+    272267, 266399, 79608, 11478, 100919, 49452, 579, 217524, 128601, 10620, 139857, 249563,
+    236398, 303787, 68362, 220321, 260152, 142164, 95124, 136614, 12241, 217563, 80047, 104564,
+    303847, 139024, 64656, 140051, 114868, 210763, 331601, 168469, 129885, 45923, 377309, 205557,
+    38092, 233646, 140319, 63294, 125766, 266471, 208181, 227852, 125203, 285707, 80008, 199545,
+    11205, 196023, 185743, 126953, 37989, 139877, 95006, 12124, 189297, 115859, 80384, 71087,
+    124622, 360368, 64094, 94888, 139354, 36011, 68518, 11535, 221993, 881, 867, 316018, 46059,
+    129851, 205572, 217733, 53841, 139912, 108357, 161497, 96122, 112308, 53900, 104104, 37916,
+    217641, 53807, 124521, 68490, 128734, 1631, 140325, 63309, 28235, 147225, 163795, 293899,
+    70950, 70743, 208760, 176013, 68392, 81639, 261076, 193966, 189992, 348728, 1941, 170711,
+    339886, 54832, 250641, 389759, 29574, 54291, 188322, 149043, 81002, 304157, 140117, 294059,
+    38189, 200069, 12730, 142927, 200883, 64979, 130371, 158440, 43032, 28788, 228086, 81885,
+    405402, 272724, 81895, 13744, 189189, 96509, 109536, 82337, 221173, 286217, 3759, 13417,
+    380108, 69403, 84345, 243137, 112913, 217656, 54790, 54194, 46285, 196587, 12408, 409998,
+    372492, 217944, 206424, 2719, 294195, 71697, 223580, 253628, 30892, 48284, 163586, 39985,
+    68671, 247989, 261353, 200186, 2100, 304227, 325275, 267012, 54435, 168517, 315016, 143123,
+    164472, 142977, 236444, 130524, 140278, 72146, 117462, 147644, 236759, 164500, 170769, 143894,
+    3061, 384838, 83399, 223391, 170855, 170371, 131209, 103799, 346284, 132399, 131232, 126333,
+    117160, 290228, 208539, 282261, 205807, 144451, 200649, 212090, 13489, 235154, 54813, 208870,
+    139396, 14844, 151095, 125253, 28912, 3972, 71816, 360423, 166824, 294310, 82075, 54403,
+    164440, 71861, 340954, 239807, 2944, 35662, 136566, 30994, 66524, 206559, 136579, 130188,
+    381184, 335597, 326514, 221185, 258498, 56301, 200351, 125838, 140364, 128686, 209213, 167391,
+    273004, 233869, 162127, 168609, 302338, 127578, 153166, 153182, 143910, 117608, 166833,
+    236813, 15115, 389546, 127589, 228389, 56314, 226918, 364419, 74395, 279623, 131850, 65411,
+    226668, 65043, 83435, 65091, 72472, 193764, 176174, 147472, 310481, 197655, 322020, 400135,
+    389170, 270959, 63404, 268428, 201341, 67529, 304349, 140878, 31550, 55949, 105728, 255841,
+    335658, 282579, 320091, 65654, 36670, 143545, 158829, 137512, 18058, 312217, 261755, 242456,
+    132377, 111665, 304914, 278034, 325188, 290242, 233965, 54692, 149320, 205768, 200624, 226704,
+    116573, 270980, 72679, 140553, 237020, 136922, 141049, 322856, 196244, 354846, 206213, 341057,
+    178126, 272757, 2857, 13074, 338236, 16405, 5354, 282112, 236412, 239588, 303183, 209588,
+    250315, 130567, 158717, 131624, 290187, 103763, 189349, 217974, 261599, 330184, 176084,
+    278090, 150090, 268652, 294328, 152318, 130713, 102110, 170039, 96792, 291365, 55786, 128917,
+    65072, 137257, 128935, 338242, 50828, 341021, 124757, 40974, 147757, 339689, 205980, 262123,
+    267862, 206005, 30003, 113245, 170430, 137369, 136854, 31328, 125952, 158756, 16969, 132048,
+    31439, 4542, 143435, 4627, 35741, 55879]
+private theorem eq15c0 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, -1) (1, 0, 1)
+  c15c0 = m15c0 := by decide +kernel
+private noncomputable def c15c450 : List Nat :=
+  [280429, 55212, 55908, 143475, 218379, 66592, 140480, 4879, 132175, 212599, 140930, 288235,
+    152726, 50252, 315054, 65232, 153490, 140963, 31763, 330359, 239914, 206794, 304625, 325235,
+    201429, 331343, 3539, 97134, 40510, 363937, 261483, 4993, 209718, 47171, 228064, 206195,
+    17750, 3672, 84286, 130496, 130694, 226902, 162170, 53086, 125278, 241280, 162269, 153301,
+    294827, 273160, 130997, 334849, 140902, 132149, 335410, 140536, 132660, 131356, 54704, 211040,
+    129518, 141018, 206838, 425039, 273782, 126422, 188584, 181880, 273860, 396721, 212929, 41405,
+    431679, 32077, 132982, 190816, 331782, 32107, 402689, 137862, 337716, 311261, 144866, 5699,
+    239983, 118461, 341329, 56670, 226998, 86433, 113838, 56748, 65809, 234026, 148035, 47247,
+    108486, 237434, 400993, 145069, 5912, 220889, 201776, 407021, 253023, 271021, 6018, 341516,
+    310611, 206917, 426614, 6112, 113985, 267306, 407044, 305438, 237522, 141209, 407696, 331913,
+    348961, 213543, 213562, 313412, 383649, 305486, 362681, 145667, 393003, 331972, 407712,
+    351195, 145821, 230620, 230629, 422070, 255426, 148231, 428733, 330445, 142510, 224073,
+    240015, 414125, 305818, 118760, 171908, 408079, 305900, 133893, 118801, 194641, 283186,
+    138919, 240853, 407105, 62613, 57667, 315319, 115279, 263455, 396890, 336056, 395192, 133999,
+    327783, 172040, 313534, 172071, 196318, 432193, 68865, 20465, 87751, 47373, 377586, 167677,
+    392221, 248344, 177991, 87771, 325946, 357294, 269087, 381944, 74772, 407127, 396916, 364497,
+    387740, 274908, 354008, 368965, 332347, 432384, 361692, 371419, 300966, 227245, 415142,
+    300976, 74915, 403277, 102606, 253139, 317139, 393041, 364518, 312468, 409555, 119126, 408307,
+    258706, 162522, 274975, 313610, 253190, 214394, 409888, 318213, 402099, 374875, 119299,
+    344955, 102642, 119353, 126636, 386750, 301046, 183112, 194797, 354057, 311797, 369201,
+    126653, 278334, 365917, 381368, 51319, 41673, 397999, 47418, 346566, 119534, 323790, 231237,
+    388515, 263782, 402175, 21139, 179159, 306328, 88487, 355927, 345052, 278379, 313716, 110765,
+    352805, 367685, 286326, 21348, 109076, 313751, 296599, 325723, 202779, 88663, 313786, 287111,
+    58352, 58453, 410221, 202813, 259842, 252071, 281179, 210128, 202863, 162578, 202874, 210165,
+    210186, 58661, 186123, 400464, 124165, 88982, 309859, 33091, 325176, 258890, 407218, 289204,
+    326073, 391333, 345364, 89149, 341873, 397067, 326786, 173122, 341892, 292343, 59102, 245699,
+    186966, 59146, 394761, 231756, 395595, 407278, 385389, 313914, 407315, 391008, 245755, 339049,
+    225167, 349347, 285838, 320972, 328440, 316811, 316825, 403434, 313967, 22708, 380725, 433694,
+    219438, 299720, 76343, 391864, 215267, 320334, 311407, 326113, 328574, 241625, 192603, 388576,
+    343349, 8494, 8515, 120683, 65962, 329810, 90225, 406518, 8590, 107662, 51659, 424446, 184150,
+    307061, 336410, 406643, 8621, 114536, 238358, 238370, 411573, 59603, 393937, 8757, 414861,
+    429769, 417653, 278556, 195781, 321029, 353188, 429266, 8876, 291932, 278565, 432713, 37187,
+    366221, 8922, 414461, 8934, 380858, 356326, 423349, 203532, 343611, 343281, 121076, 405145,
+    207561, 343621, 411596, 59874, 33498, 349695, 328919, 386342, 361093, 312572, 60217, 387235,
+    248796, 60266, 225347, 232279, 276567, 411278, 330615, 121279, 303471, 66092, 225516, 156438,
+    307652, 398559, 246468, 276861, 321592, 100110, 279687, 350685, 391404, 24785, 342543, 353465,
+    409325, 139734, 411182, 404635, 77955, 413948, 407389, 234697, 404681, 240229, 387953, 285295,
+    128423, 403090, 122052, 78116, 368145, 363586, 314547, 329270, 258014, 226037, 410612]
+private theorem eq15c450 : m15c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, -1) (1, 0,
+  1) c15c450 = m15c450 := by decide +kernel
+private noncomputable def c15c900 : List Nat :=
+  [92470, 366758, 141699, 135217, 314669, 258168, 52289, 37362, 49077, 408031, 48008, 301512,
+    414901, 138983, 428240, 52338, 260058, 175355, 406410, 217106, 342993, 122474, 34124, 93224,
+    373384, 402363, 141787, 343031, 329432, 139801, 135753, 204874, 100360, 359735, 100381,
+    226160, 407521, 239323, 326632, 337960, 401931, 205071, 61419, 429203, 308729, 240953, 407540,
+    388941, 314804, 26318, 279137, 391416, 141935, 375587, 239468, 227736, 124344, 37444, 284535,
+    324987, 138680, 227754, 407585]
+private theorem eq15c900 : m15c450 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, -1) (1,
+  0, 1) c15c900 = m15 := by decide +kernel
+private theorem eq15 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, -1) (1, 0, 1)
+  ((c15c0 ++ c15c450) ++ c15c900) = m15 := (fastChain (fastChain eq15c0 eq15c450) eq15c900)
+private noncomputable def c16c0 : List Nat :=
+  [69626, 34348, 100631, 10006, 34527, 123046, 94142, 205591, 37560, 10252, 208640, 252748,
+    112094, 63094, 10397, 45207, 64485, 129692, 220104, 101042, 64644, 69855, 78922, 139337,
+    48227, 239545, 35181, 63598, 45197, 115388, 123096, 123056, 63169, 463, 495, 94383, 103257,
+    157956, 11240, 79000, 45913, 103132, 235452, 10509, 408040, 45808, 561, 125577, 266423, 79186,
+    205458, 242858, 373536, 186646, 147210, 104527, 198484, 650, 139994, 27856, 53469, 70771,
+    310150, 46246, 103315, 44772, 104461, 199638, 199691, 205653, 48856, 169471, 288034, 37924,
+    250112, 335140, 129866, 208751, 111358, 147191, 70218, 35131, 163703, 293975, 109387, 11860,
+    180273, 115689, 53925, 38105, 11089, 71048, 211508, 272179, 112206, 160741, 45950, 39350,
+    123123, 79686, 49857, 49902, 52801, 101579, 129987, 70537, 64901, 48924, 72787, 129919,
+    284645, 158027, 205638, 27847, 100935, 147233, 103492, 35192, 1481, 45294, 1111, 61765,
+    199208, 136351, 11302, 12612, 369124, 109665, 286916, 70702, 35920, 80610, 35094, 129943,
+    163883, 163787, 103411, 269981, 40621, 111392, 344216, 112401, 259387, 222601, 52928, 81241,
+    221482, 113031, 206524, 29853, 95915, 179421, 118149, 63279, 162040, 125783, 150754, 128549,
+    13445, 54088, 378821, 38165, 357484, 101700, 206313, 320071, 161544, 68655, 322234, 282497,
+    311500, 198676, 239789, 206497, 209157, 371546, 29699, 66451, 351887, 16446, 292317, 229346,
+    116003, 205752, 140618, 65346, 97661, 222207, 124702, 247170, 282541, 268637, 236650, 105482,
+    65107, 165879, 126187, 73508, 56371, 273140, 30059, 117015, 304598, 68766, 233678, 110295,
+    109947, 175998, 236944, 84014, 144537, 117923, 131499, 170603, 129961, 34855, 30735, 61737,
+    150983, 199728, 369108, 248807, 68550, 36084, 180785, 38148, 147285, 140211, 220792, 12682,
+    81729, 130430, 80802, 266958, 71597, 258452, 222793, 163986, 272126, 81270, 54307, 167030,
+    3999, 50050, 229458, 35611, 54484, 221395, 29772, 40712, 130451, 125811, 140180, 187764,
+    348663, 73103, 67443, 168566, 167399, 14307, 140639, 287896, 405696, 375279, 111884, 247197,
+    212226, 212253, 29961, 190061, 262010, 262018, 320174, 73378, 82596, 127878, 4140, 136821,
+    74421, 131920, 15247, 48575, 126220, 243911, 140794, 73686, 69239, 68732, 164655, 220838,
+    320182, 3372, 312980, 187624, 15620, 62353, 319531, 405275, 312653, 405084, 102263, 212685,
+    206749, 132477, 294727, 337400, 55444, 126383, 73981, 29185, 30465, 63792, 127671, 252972,
+    126389, 144554, 132746, 30552, 367111, 31923, 107962, 272699, 196574, 200050, 97405, 300334,
+    362087, 43999, 325025, 240749, 39969, 166253, 226796, 201110, 128818, 14159, 129496, 253537,
+    287389, 212448, 170764, 72256, 163431, 95589, 44892, 126121, 123742, 317773, 131817, 153214,
+    362059, 116495, 105431, 105449, 96831, 123418, 126169, 4246, 4262, 50915, 140428, 130867,
+    130882, 248944, 346757, 309082, 240761, 288312, 130931, 313115, 164302, 267878, 15481, 243949,
+    139514, 144085, 84958, 301964, 142403, 201738, 218397, 131093, 56035, 117117, 187810, 281621,
+    322626, 51099, 144322, 15888, 331416, 65712, 31840, 218174, 97169, 131470, 123482, 17737,
+    131567, 16302, 98389, 103882, 218571, 147926, 400398, 408062, 86068, 341226, 86142, 98569,
+    419873, 118342, 373599, 243195, 295444, 353914, 362593, 379502, 5926, 365671, 133321, 290368,
+    305357, 383629, 206889, 113955, 251152, 133380, 317946, 427258, 425076, 111741, 427981,
+    241501, 218927, 344560, 137949, 274420, 145687, 118604, 263159, 182548, 65929, 223978, 207091,
+    398795, 139681, 356936, 423205, 311745]
+private theorem eq16c0 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -1) (1, 0, 1)
+  c16c0 = m16c0 := by decide +kernel
+private noncomputable def c16c450 : List Nat :=
+  [407092, 395179, 133945, 32473, 237852, 335118, 274783, 224326, 420009, 182893, 349125, 416044,
+    377908, 153857, 341673, 296435, 57864, 415162, 429363, 338481, 407173, 408918, 231122, 323722,
+    67769, 408132, 389980, 281516, 338691, 380620, 67927, 363005, 254214, 245524, 386687, 270525,
+    220244, 252136, 281416, 183538, 207392, 47494, 319748, 245623, 267787, 126656, 395340, 119867,
+    345318, 210196, 422657, 356195, 403386, 296921, 129398, 75851, 203315, 341950, 360803, 99322,
+    421790, 411073, 173565, 76441, 414412, 76454, 257377, 314165, 23412, 373026, 76821, 422348,
+    307143, 192750, 318562, 232023, 420572, 342352, 111064, 328951, 382313, 176559, 33626, 394025,
+    184718, 227504, 174378, 418331, 225683, 409272, 259349, 252266, 139712, 24773, 138252, 234646,
+    219709, 174802, 24928, 134534, 265370, 422774, 134645, 287668, 314514, 278862, 149727, 265699,
+    317499, 175172, 239010, 407767, 403931, 388123, 64330, 409521, 351448, 142611, 138540, 148550,
+    139016, 356654, 388886, 141801, 135834, 226202, 61297, 148598, 141910, 138667, 308739, 48433,
+    149882]
+private theorem eq16c450 : m16c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -1) (1, 0,
+  1) c16c450 = m16 := by decide +kernel
+private theorem eq16 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -1) (1, 0, 1)
+  (c16c0 ++ c16c450) = m16 := (fastChain eq16c0 eq16c450)
+private noncomputable def c17 : List Nat :=
+  [48111, 63061, 34392, 142035, 199188, 255, 26895, 285623, 496, 10281, 63956, 136213, 142074,
+    199377, 209, 100750, 123155, 129453, 64531, 111551, 34476, 44608, 94098, 27488, 66363, 34674,
+    64149, 35816, 26951, 61603, 46693, 70009, 210868, 79342, 35958, 180299, 272018, 226462, 63150,
+    147126, 248863, 34888, 196118, 226547, 27594, 53444, 1816, 3712, 79848, 11898, 79113, 34759,
+    107192, 43900, 79710, 269895, 196105, 29285, 35107, 115942, 189543, 95275, 1655, 205692,
+    28138, 39031, 61632, 228056, 94673, 361421, 161821, 236362, 187758, 62287, 116741, 294087,
+    103280, 112275, 37887, 279588, 62106, 61807, 299009, 28696, 3740, 94667, 353853, 80949,
+    130329, 46787, 2819, 209509, 123627, 164193, 84484, 376095, 41004, 4447, 262151, 3494, 100898,
+    64170, 44602, 42729, 70940, 254349, 71061, 101077, 12011, 205830, 45992, 357762, 407896,
+    29430, 1925, 280413, 299205, 13917, 217787, 331636, 39729, 50481, 95790, 193601, 127789,
+    312887, 254515, 14178, 140336, 142974, 73071, 237105, 226877, 360478, 273384, 73341, 131977,
+    73734, 140833, 54650, 113255, 132080, 62320, 85727, 38059, 3401, 315039, 85042, 164689,
+    360536, 309067, 144358, 55398, 211166, 256011, 85356, 31806, 123879, 270818, 267191, 144492,
+    127890, 137640, 140570, 201474, 262498, 391556, 273905, 137889, 145013, 213341, 115189,
+    247346, 315295, 145568, 344604, 327598, 370753, 420371, 218961, 357576, 350288, 120305,
+    432789, 409230, 382355, 234620, 279483, 297875, 342574, 297949, 121995, 278807, 329234,
+    122133, 333465, 135484, 135600, 122610, 135766, 333671, 205275, 432344]
+private theorem eq17 : m16 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, -1) (1, 0, 1)
+  c17 = m17 := by decide +kernel
+private theorem sp17 : fastSparse 24 30 m17 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c18 : List Nat :=
+  [49205, 93890, 69614, 126920, 195210, 52552, 496, 199188, 26629, 298925, 34392, 269866, 44567,
+    79113, 69715, 46040, 27518, 38813, 199376, 63956, 69861, 222470, 211440, 243132, 37763, 94356,
+    94098, 70009, 222463, 335486, 79342, 209, 163756, 45262, 49555, 350, 226458, 34603, 286028,
+    150698, 34759, 210892, 193882, 48517, 26749, 101064, 115942, 70338, 361601, 94170, 53444,
+    49429, 95348, 196105, 158249, 208835, 226508, 80218, 364367, 79555, 11627, 29636, 266737,
+    143056, 284735, 158700, 304688, 170286, 97864, 16728, 65143, 4187, 170340, 230063, 228296,
+    262196, 267191, 79039, 103280, 100898, 269622, 72777, 1374, 254495, 266578, 35958, 300568,
+    11069, 1816, 95275, 260882, 261124, 71536, 54243, 294419, 303929, 196519, 327159, 1999, 96356,
+    266965, 237052, 113064, 95790, 193601, 2265, 223272, 83047, 116741, 201228, 341075, 400909,
+    108410, 209569, 13389, 273318, 294515, 170244, 360478, 329986, 338120, 223412, 130795, 5411,
+    243874, 41004, 143587, 144358, 85325, 256011, 31806, 3572, 39825, 5076, 132734, 3642, 74178,
+    187842, 349206, 214325, 214458, 414847, 426821, 128141, 199056, 173592, 240619, 234620,
+    279483, 174760, 318896, 146310, 121995, 413337, 124874, 278807, 329234, 285299, 240703,
+    207964, 246945, 205275, 353717]
+private theorem eq18 : m16 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, -3) (1, 0, 1)
+  c18 = m18 := by decide +kernel
+private theorem sp18 : fastSparse 24 30 m18 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c19 : List Nat :=
+  [267838, 195210, 66319, 126920, 52552, 26690, 57, 134, 496, 111505, 106996, 199188, 10281,
+    37592, 255, 179, 103086, 46040, 298925, 27791, 199449, 44567, 518, 34647, 27299, 286013,
+    161351, 34476, 136310, 293, 199377, 205610, 243132, 71517, 10939, 46693, 38813, 260727,
+    287322, 226547, 64531, 39195, 1419, 909, 10192, 226462, 124461, 48517, 357734, 1374, 54018,
+    39440, 255591, 189268, 94673, 917, 34759, 94356, 210892, 29285, 95275, 299009, 104487, 321268,
+    284735, 79710, 35958, 158249, 193882, 1816, 70603, 208845, 228056, 80264, 361421, 266567,
+    175793, 130329, 149122, 266694, 180423, 2679, 250269, 127438, 266965, 54380, 2819, 2265,
+    54932, 50578, 304688, 31126, 360478, 226624, 97864, 65143, 41004, 4447, 136878, 72777, 95474,
+    254495, 266578, 260952, 1500, 293915, 279588, 1609, 70825, 205830, 151012, 1199, 158403,
+    28401, 205692, 11072, 28138, 222002, 94667, 221467, 29430, 1900, 12706, 1925, 62183, 195661,
+    303929, 280413, 299205, 2772, 35581, 331636, 266737, 312887, 143056, 49804, 200335, 341075,
+    206591, 158700, 273318, 140652, 170244, 170286, 405418, 131781, 72377, 338120, 223412, 170340,
+    5411, 243874, 65502, 4367, 115099, 159376, 84866, 67289, 158796, 304833, 236903, 40356,
+    351658, 3401, 197512, 53159, 230063, 83899, 228296, 262196, 85325, 390368, 190693, 284958,
+    262498, 287933, 393706, 56673, 379486, 213366, 414760, 344604, 370753, 87250, 227253, 424836,
+    214409, 114289, 389059, 47450, 254176, 275220, 202756, 231463, 7801, 183525, 128141, 199056,
+    377383, 8810, 419521, 291950, 134108, 174760, 318896, 353437, 300146, 413337, 278807, 138400,
+    329289, 333465, 135484, 240703, 330929, 207964]
+private theorem eq19 : m16 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, -3) (1, 0, 1)
+  c19 = m19 := by decide +kernel
+private theorem sp19 : fastSparse 24 30 m19 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c20 : List Nat :=
+  [48111, 267838, 93931, 63061, 34392, 57, 235275, 37592, 106996, 255, 298925, 496, 10281, 26895,
+    63956, 285623, 199449, 129453, 10192, 199377, 209, 34476, 64531, 27488, 111551, 136310, 61603,
+    46693, 79113, 94356, 53444, 107828, 27299, 95181, 272018, 38813, 104333, 63150, 357734, 11072,
+    11196, 39440, 909, 27594, 293190, 210868, 37879, 48949, 208845, 287998, 226462, 1419, 10939,
+    158909, 29285, 35107, 189543, 1655, 28696, 280395, 44815, 94673, 361421, 62287, 44608, 28088,
+    62106, 299009, 3712, 195262, 104487, 228056, 11898, 127065, 97419, 62183, 2265, 54932, 50578,
+    164193, 211558, 3130, 41004, 4447, 262151, 55360, 97086, 212703, 199716, 95474, 293915, 38964,
+    70825, 70833, 54077, 1816, 205692, 1715, 3740, 45992, 221048, 130329, 149122, 357762, 130336,
+    221467, 29430, 1925, 117388, 299205, 400893, 167085, 209509, 312887, 147619, 175892, 217685,
+    140652, 237105, 278109, 73341, 131781, 190097, 4144, 243874, 376095, 131977, 65502, 54650,
+    159376, 65598, 132080, 67289, 62320, 311634, 3401, 3494, 31632, 131184, 15791, 273690, 351018,
+    211166, 56175, 47184, 190693, 262498, 123974, 137889, 133190, 383599, 379486, 213366, 209839,
+    344604, 327598, 87250, 357576, 22728, 377383, 369953, 155672, 76918, 386592, 60240, 418296,
+    166695, 225543, 134108, 297875, 240203, 318896, 238620, 297949, 122129, 135200, 308433, 61120,
+    135484, 240703, 135657, 242751, 330929, 135766]
+private theorem eq20 : m16 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, -1) (1, 0, 1)
+  c20 = m20 := by decide +kernel
+private theorem sp20 : fastSparse 24 30 m20 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c21c0 : List Nat :=
+  [126920, 52552, 100631, 195210, 78804, 134, 123042, 106996, 233546, 46040, 10252, 37592, 205591,
+    53404, 268028, 10397, 199449, 340524, 199376, 269866, 63094, 69715, 103086, 220104, 44567,
+    112094, 34647, 101042, 78922, 69855, 226458, 172, 518, 350, 293, 396, 107842, 139339, 10192,
+    269, 115388, 163756, 48517, 68313, 37602, 123056, 94356, 124461, 142074, 94383, 69861, 10059,
+    260727, 186646, 111550, 64684, 27518, 205481, 199488, 34759, 27353, 37763, 45913, 53661,
+    310128, 211440, 198492, 169502, 147175, 38813, 125516, 205610, 104527, 44772, 169471, 408040,
+    300568, 103257, 129745, 79209, 199228, 35816, 310148, 654, 39195, 27386, 357730, 1374, 226547,
+    54018, 199638, 101229, 208751, 34603, 79342, 35051, 45294, 95348, 53989, 1124, 199756, 108875,
+    208835, 70312, 258413, 205653, 48856, 79223, 100898, 193882, 63707, 226483, 37924, 293975,
+    199691, 361601, 271478, 49555, 70218, 26749, 210892, 35094, 101064, 11169, 94667, 104451,
+    189268, 259367, 160741, 80218, 176935, 175793, 361421, 369462, 205551, 139938, 79686, 269622,
+    35192, 12238, 35958, 205830, 28568, 199728, 228056, 364367, 266567, 917, 158072, 115689,
+    130329, 71553, 211882, 147233, 97307, 72777, 11687, 1609, 222002, 158027, 11860, 94759, 79555,
+    100935, 221048, 11627, 36100, 344216, 206497, 82960, 266737, 286179, 83047, 116003, 266578,
+    96106, 52868, 163883, 11511, 5307, 48844, 149122, 205917, 259387, 378289, 320071, 223185,
+    233626, 250269, 127438, 222831, 280413, 189246, 35611, 282434, 140180, 304688, 268637, 236650,
+    152404, 16728, 105482, 4187, 126220, 292327, 161014, 132348, 96055, 228296, 281700, 144537,
+    97169, 80610, 63279, 30735, 158249, 80407, 158403, 205692, 71048, 127488, 36084, 103411,
+    40621, 149070, 180423, 12663, 127517, 54317, 261339, 201622, 201635, 84376, 266965, 201651,
+    377881, 113064, 161880, 209509, 2265, 239823, 54484, 143056, 223272, 269678, 272648, 29794,
+    151525, 136717, 201209, 40712, 341075, 187764, 205752, 158700, 72229, 222207, 124702, 360478,
+    44882, 170286, 329986, 249585, 256071, 147722, 82596, 222912, 167457, 388296, 127878, 96831,
+    4140, 74421, 222940, 65143, 223412, 165879, 73508, 5421, 292952, 243874, 140428, 159355,
+    367296, 144085, 84958, 17093, 136878, 15620, 164689, 38457, 319531, 230063, 187820, 319350,
+    97032, 212685, 118149, 175998, 84014, 85325, 73981, 267191, 17644, 131436, 31931, 98389,
+    74178, 266854, 12212, 112275, 129943, 101076, 107962, 150983, 1199, 193946, 2411, 38148,
+    54088, 294119, 378821, 200058, 1900, 12682, 211651, 310459, 54243, 206313, 303929, 196519,
+    81241, 221482, 194042, 252835, 272126, 81950, 43999, 68655, 166253, 54391, 209122, 311500,
+    38029, 2090, 209493, 291330, 209157, 229458, 304241, 128818, 16446, 101854, 81455, 28993,
+    158188, 201228, 200335, 168557, 400909, 72122, 129496, 67447, 206591, 72162, 272983, 97661,
+    167399, 14307, 233852, 212452, 170764, 111884, 31126, 140652, 170244, 393640, 212253, 117571,
+    131750, 180901, 190061, 83227, 218012, 228264, 29973, 262010, 72377, 362059, 116495, 338120,
+    105431, 128904, 97864, 50784, 68700, 67024, 147775, 161578, 310765, 61945, 43210, 40349,
+    407645, 130931, 3215, 66844, 295031, 159376, 117035, 15483, 200496, 4675, 98054, 304833,
+    284883, 338173, 194274, 131093, 312980, 17212, 66616, 102235, 221106, 331725, 197512, 304598,
+    83816, 53159, 322626, 109917, 109947, 144326, 83899, 262196, 132477, 17426, 190558, 97046,
+    117214, 31806, 3572, 5076, 201468, 132734, 201478, 123476, 74086, 200757, 150116]
+private theorem eq21c0 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -3) (1, 0, 1)
+  c21c0 = m21c0 := by decide +kernel
+private noncomputable def c21c450 : List Nat :=
+  [396425, 319548, 137702, 262498, 287933, 273993, 316237, 118342, 191006, 415928, 407665, 5926,
+    270460, 133323, 290368, 145231, 133380, 317946, 408498, 243396, 244871, 236072, 244913,
+    244942, 263159, 383692, 133690, 65929, 87250, 207101, 311745, 202668, 207193, 32473, 395736,
+    397470, 207244, 186765, 362741, 118982, 224328, 362832, 227253, 153857, 153892, 57837, 57864,
+    393070, 349206, 214325, 7080, 255363, 214409, 389292, 338481, 432217, 154301, 414226, 311374,
+    275142, 408132, 389980, 275220, 323866, 422211, 58275, 183387, 385574, 7726, 207357, 426026,
+    365987, 363005, 21693, 313800, 386687, 407886, 220244, 255254, 154628, 414847, 392102, 363134,
+    426821, 129398, 203315, 376668, 408561, 128141, 199056, 360803, 99322, 219410, 377383, 242997,
+    173565, 247457, 328550, 215302, 243038, 241646, 429759, 347482, 240619, 433749, 23420, 422348,
+    318562, 203519, 59811, 203541, 291950, 420572, 192893, 203589, 432850, 156253, 47699, 414540,
+    204065, 184718, 174378, 347699, 297660, 279483, 286548, 174760, 318896, 134324, 138252, 51894,
+    234646, 146310, 219709, 91992, 413337, 280238, 290653, 315961, 278807, 329234, 134645, 287668,
+    285299, 314514, 317499, 239010, 92898, 290693, 388123, 422824, 407453, 329289, 333465, 138540,
+    240703, 61178, 298532, 265956, 388001, 389445, 135738, 207964, 246945, 208019, 308743, 205193,
+    205215, 258342, 66288, 149882, 205274, 353717, 395565]
+private theorem eq21c450 : m21c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -3) (1, 0,
+  1) c21c450 = m21 := by decide +kernel
+private theorem eq21 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, -3) (1, 0, 1)
+  (c21c0 ++ c21c450) = m21 := (fastChain eq21c0 eq21c450)
+private noncomputable def c22 : List Nat :=
+  [49205, 93890, 69614, 69626, 127255, 26629, 34527, 10006, 69999, 199188, 108351, 115375, 27086,
+    161244, 208640, 128521, 136213, 94098, 27791, 70009, 222463, 157889, 125129, 100750, 70338,
+    45262, 147191, 123096, 208124, 69922, 10436, 49857, 311071, 53925, 101919, 239545, 94170,
+    103280, 35886, 196105, 11069, 163787, 128549, 112206, 226508, 167030, 221395, 65068, 44293,
+    233830, 70656, 129961, 1537, 1481, 1111, 101579, 29284, 35131, 162040, 72787, 205872, 80802,
+    261124, 294419, 163986, 1999, 223564, 81330, 261182, 68435, 101790, 193601, 55664, 116741,
+    348663, 268590, 72338, 131817, 136821, 84727, 149228, 405275, 236944, 36794, 294727, 126383,
+    137651, 131499, 227881, 103882, 274783, 356195, 407247, 299666, 245729, 363190, 330563,
+    336349, 90193, 76693, 312544, 234620, 409272, 139712, 124874, 408013, 329547]
+private theorem eq22 : m21 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, -5) (1, 0, 1)
+  c22 = m22 := by decide +kernel
+private theorem sp22 : fastSparse 24 30 m22 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c23 : List Nat :=
+  [49205, 93900, 69600, 157733, 69626, 70, 57, 34359, 26629, 127255, 69999, 108351, 260712, 27086,
+    157747, 161244, 115375, 248205, 136213, 94098, 222463, 298974, 193477, 287322, 199375, 208124,
+    150306, 157889, 70338, 45262, 100750, 27791, 222501, 157788, 94189, 279874, 193503, 168416,
+    94556, 127301, 239545, 94170, 272003, 95469, 35886, 161423, 1111, 11069, 49812, 220823, 65068,
+    44293, 149228, 378429, 69922, 100988, 104747, 260925, 1537, 168450, 180333, 29284, 189548,
+    162040, 158926, 29308, 205872, 125223, 80802, 271506, 1999, 161544, 169172, 194062, 211686,
+    167030, 185861, 68435, 193601, 55664, 201124, 223619, 116741, 268590, 83067, 72338, 292487,
+    137115, 31209, 111913, 151661, 149173, 273675, 136821, 282684, 84727, 17566, 137651, 227881,
+    194367, 50408, 274781, 371291, 390875, 75238, 363190, 76693, 397791, 121993, 78261, 135685,
+    217190]
+private theorem eq23 : m21 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, -7) (1, 0, 1)
+  c23 = m23 := by decide +kernel
+private theorem sp23 : fastSparse 24 30 m23 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c24 : List Nat :=
+  [93890, 69600, 66877, 66319, 38756, 57, 70, 26629, 26690, 100786, 78968, 127255, 34359, 111505,
+    27086, 157747, 179, 27791, 243134, 208640, 100750, 161244, 136213, 10006, 63611, 94142, 34527,
+    199430, 94189, 27398, 302488, 64531, 298925, 63598, 168397, 53539, 68212, 193503, 330327,
+    1353, 11069, 61737, 163787, 211477, 310690, 112206, 142080, 28005, 68402, 49812, 220823,
+    137115, 31209, 15134, 301900, 226624, 198607, 131865, 69922, 95469, 100988, 129961, 35886,
+    161423, 53834, 61702, 150738, 168450, 10939, 29284, 29308, 205872, 79912, 11724, 48491,
+    147191, 68550, 130288, 1875, 200025, 200831, 327245, 193671, 2009, 194062, 200992, 196160,
+    201124, 38342, 268590, 281676, 115058, 65068, 15204, 149228, 131224, 361434, 302656, 17566,
+    193646, 250593, 137651, 223782, 87533, 274781, 162427, 433618, 228652, 330563, 129014, 332872,
+    414369, 301144, 309985, 139712, 397791, 138609, 93655]
+private theorem eq24 : m21 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, -7) (1, 0, 1)
+  c24 = m24 := by decide +kernel
+private theorem sp24 : fastSparse 24 30 m24 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c25 : List Nat :=
+  [38756, 69626, 70, 34348, 66319, 57, 26690, 111505, 34527, 94142, 10006, 78968, 64485, 199188,
+    179, 63598, 48237, 208640, 27791, 315979, 298925, 94189, 45808, 205458, 136351, 68212, 496,
+    123096, 10939, 63183, 168397, 101579, 29285, 46693, 39440, 255591, 109387, 166966, 40562,
+    180273, 239545, 64646, 71517, 168450, 46246, 1816, 299009, 163787, 147191, 68402, 2679, 2249,
+    49812, 463, 103492, 129961, 1449, 61737, 95395, 310690, 128549, 94673, 53925, 13445, 369124,
+    266694, 147285, 1925, 62183, 54380, 130451, 247170, 137115, 29961, 31209, 226624, 131920,
+    68766, 260925, 1481, 1111, 129987, 151012, 158281, 72787, 211477, 11302, 284645, 112206,
+    28005, 68550, 200025, 200831, 327245, 80802, 292299, 300334, 163986, 81270, 222801, 240749,
+    167030, 66494, 55680, 31044, 73155, 131817, 65068, 136821, 130867, 309082, 16927, 164302,
+    186929, 236903, 3401, 181092, 236918, 393425, 126383, 31840, 39825, 97160, 193646, 63792,
+    250593, 140570, 131499, 227881, 103882, 113955, 414760, 344604, 87533, 274783, 371291, 420009,
+    389059, 323722, 202756, 245524, 255224, 270525, 7801, 356195, 332767, 332872, 336349, 301144,
+    309985, 47658, 417001, 139712, 408013, 384363, 64330]
+private theorem eq25 : m21 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, -5) (1, 0, 1)
+  c25 = m25 := by decide +kernel
+private theorem sp25 : fastSparse 24 30 m25 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c26 : List Nat :=
+  [32, 267838, 70, 38756, 57, 52552, 26690, 10006, 96, 496, 106996, 100786, 199194, 69752, 134,
+    111505, 268028, 94142, 234, 79171, 78804, 34527, 103086, 45713, 78968, 179, 27014, 124461,
+    48237, 37592, 518, 53404, 269, 255, 27791, 199449, 37602, 226458, 107842, 34647, 63094, 69855,
+    48517, 315979, 94356, 463, 298925, 27398, 260727, 168397, 302488, 205481, 104527, 45913,
+    10192, 172, 94383, 310148, 650, 39195, 293190, 39440, 271478, 95181, 10939, 226547, 293,
+    79223, 169471, 199756, 61737, 161430, 64531, 10630, 29285, 27676, 205458, 357734, 193882,
+    142770, 255591, 293975, 166966, 258413, 94673, 266567, 917, 46019, 46065, 199228, 1830,
+    205692, 28696, 54018, 310690, 406955, 38813, 1353, 71517, 72777, 1419, 35958, 1449, 299009,
+    280395, 5307, 11302, 284645, 369462, 198193, 1374, 53834, 12238, 279588, 168450, 63279, 1160,
+    112206, 361421, 221048, 217577, 211056, 71553, 101326, 200992, 127438, 2249, 304688, 268637,
+    31209, 111913, 131750, 405418, 131781, 15134, 188363, 223412, 15481, 103492, 129961, 11687,
+    260952, 1609, 80362, 151012, 158263, 158281, 1199, 28551, 71032, 299134, 1324, 208845, 163787,
+    286173, 331687, 13445, 36084, 369124, 12682, 64836, 1925, 55593, 211651, 312061, 2009, 272126,
+    250269, 68639, 201635, 2780, 54380, 206497, 2265, 201124, 239823, 74324, 49812, 136601,
+    109811, 31126, 140652, 247170, 44892, 131740, 137115, 163449, 115058, 249585, 131829, 236650,
+    226624, 82596, 97864, 105482, 152430, 136821, 126169, 4144, 131920, 139462, 5421, 56371,
+    40318, 140418, 4367, 36517, 66844, 68462, 368315, 110180, 4527, 164655, 31493, 242183, 4825,
+    194274, 331725, 304598, 47026, 14571, 147247, 158015, 254495, 282187, 1269, 158387, 1500,
+    35219, 46246, 129987, 70603, 28401, 284657, 28560, 64947, 130329, 149122, 266694, 12706,
+    229397, 322491, 206288, 62183, 303929, 81270, 255627, 255390, 2679, 13820, 200163, 201622,
+    357784, 96324, 43999, 68655, 266965, 280413, 201651, 189246, 2819, 308982, 113064, 209157,
+    3002, 163947, 128818, 66494, 54484, 55680, 266737, 312887, 143056, 49789, 282434, 136717,
+    49804, 46398, 201228, 200335, 46110, 31044, 206591, 253537, 130079, 239839, 73155, 158700,
+    233852, 226618, 170244, 117571, 170286, 212260, 97768, 228264, 50748, 362059, 338120, 65068,
+    4140, 74421, 102184, 40977, 243874, 109585, 68702, 46220, 61945, 40349, 130931, 3215, 16927,
+    130962, 126272, 65612, 4675, 69042, 98054, 304833, 236903, 4812, 136878, 181092, 15644,
+    102235, 167235, 233678, 268461, 164689, 38457, 53159, 393425, 390368, 419873, 56614, 144885,
+    213132, 327502, 256169, 5831, 379486, 365614, 5926, 213366, 317946, 56947, 145347, 32147,
+    414760, 344604, 263542, 387701, 367569, 162427, 274936, 356984, 6940, 331150, 318166, 57864,
+    214409, 392235, 389059, 194769, 323722, 432217, 389980, 323866, 202756, 183387, 385574,
+    255224, 231465, 7801, 253697, 393513, 199056, 195641, 313999, 242997, 332872, 414369, 328550,
+    301144, 309985, 429759, 8719, 264504, 8810, 211320, 23420, 192715, 359848, 397179, 422348,
+    420120, 318562, 342245, 47658, 360034, 51951, 238620, 134534, 278807, 265406, 325487, 146710,
+    317499, 25600, 216972, 138400, 407767, 384363, 52308, 388123, 329289, 333465, 289867, 142611]
+private theorem eq26 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -4, -3) (1, 0, 1)
+  c26 = m26 := by decide +kernel
+private noncomputable def c27 : List Nat :=
+  [195210, 34348, 100631, 66909, 123042, 157747, 46040, 69715, 112094, 205591, 44567, 64485,
+    79186, 27299, 34476, 286013, 10464, 108875, 252748, 125516, 45808, 1816, 180273, 161351,
+    101042, 189268, 115689, 69239, 79000, 45294, 52602, 68402, 65017, 124702, 247197, 320174,
+    65143, 165879, 73508, 159355, 4447, 164302, 123096, 35906, 266578, 1257, 95348, 35094, 163883,
+    205830, 95395, 72787, 199728, 195262, 109387, 11724, 147285, 169848, 259387, 111422, 331636,
+    82960, 16446, 267031, 211558, 129496, 131817, 96831, 4195, 126220, 30059, 186929, 17204,
+    18300, 111741, 57118, 274783, 254176, 283519, 270525, 220244, 183525, 432515, 387841, 203541,
+    420572, 408013, 287668, 403931]
+private theorem eq27 : m26 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, -5) (1, 0, 1)
+  c27 = m27 := by decide +kernel
+private theorem sp27 : fastSparse 24 30 m27 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c28 : List Nat :=
+  [195210, 52537, 37513, 100631, 66909, 27086, 46040, 157747, 161244, 27036, 112094, 53661,
+    199430, 233546, 44567, 272141, 10302, 317093, 121, 161423, 1124, 108875, 115689, 52602, 69715,
+    1537, 45294, 35095, 35108, 205830, 11511, 48844, 70312, 158072, 68402, 82960, 301900, 198607,
+    3083, 165879, 73508, 95469, 100988, 100898, 260925, 35051, 266637, 299080, 150918, 199728,
+    211477, 259387, 194062, 222831, 196160, 294077, 211566, 159157, 237089, 15027, 162133, 281676,
+    16647, 96831, 15204, 162179, 292952, 126220, 159355, 367296, 132081, 186929, 18300, 262498,
+    144735, 320770, 425820, 389292, 228652, 167879, 407886, 220244, 387841, 377395, 215302,
+    240619, 399896, 23456, 203541, 420572, 403047, 287668]
+private theorem eq28 : m26 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, -7) (1, 0, 1)
+  c28 = m28 := by decide +kernel
+private theorem sp28 : fastSparse 24 30 m28 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c29 : List Nat :=
+  [195210, 52537, 37513, 279556, 66909, 157747, 144, 43586, 64485, 27036, 617, 199430, 150287,
+    37851, 186884, 272141, 104333, 10302, 28216, 1818, 286013, 403, 317093, 69919, 1124, 52602,
+    121, 69715, 312785, 49571, 45294, 108875, 205830, 11511, 222002, 70312, 64715, 82960, 322593,
+    301900, 96831, 4447, 63183, 35095, 266637, 150918, 195262, 976, 103411, 169848, 195286,
+    111422, 196160, 220172, 291340, 2198, 294077, 12477, 95935, 237089, 163433, 278109, 281676,
+    198607, 15204, 4195, 294593, 295031, 64192, 236925, 3501, 18300, 250872, 320770, 213238, 6060,
+    57118, 425820, 374001, 378204, 432515, 387841, 377395, 215302, 388602, 403047, 297956]
+private theorem eq29 : m26 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, -7) (1, 0, 1)
+  c29 = m29 := by decide +kernel
+private theorem sp29 : fastSparse 24 30 m29 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c30 : List Nat :=
+  [34348, 279556, 144, 100631, 66909, 123042, 43586, 312785, 64485, 27036, 79186, 272141, 129453,
+    252748, 161792, 27299, 37851, 34476, 28216, 10955, 121, 286013, 403, 10464, 1818, 123123,
+    113031, 79000, 104333, 1206, 243579, 69919, 45294, 109387, 68402, 35581, 65017, 124702,
+    247197, 322593, 29966, 278109, 320174, 96831, 65107, 4176, 69239, 4447, 164302, 64192, 49276,
+    35906, 1257, 35095, 205830, 95399, 64920, 199728, 195262, 11724, 169848, 195286, 111422,
+    272609, 362087, 82960, 291340, 2198, 13100, 16446, 12477, 129496, 130553, 14370, 281676,
+    131819, 65436, 4195, 126220, 41004, 85716, 15584, 47013, 236925, 31629, 18300, 415323, 111741,
+    57118, 275050, 254176, 321508, 270525, 432515, 387841, 174802, 297949, 403931]
+private theorem eq30 : m26 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, -5) (1, 0, 1)
+  c30 = m30 := by decide +kernel
+private theorem sp30 : fastSparse 24 30 m30 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c31 : List Nat :=
+  [32, 267838, 34348, 38756, 57, 100631, 26690, 10006, 496, 144, 106996, 301752, 10252, 134,
+    111505, 94142, 64485, 10281, 34527, 123042, 220104, 124461, 179, 37592, 64531, 34476, 94356,
+    252748, 199449, 255, 286013, 10163, 495, 104333, 63094, 34647, 35181, 27791, 45197, 123096,
+    226462, 27299, 298925, 10464, 48237, 315979, 463, 221359, 129453, 48473, 79000, 630, 186646,
+    280781, 400341, 104527, 45829, 161351, 45808, 129744, 198484, 136310, 114862, 561, 293190,
+    79186, 650, 172, 95181, 37851, 293, 38813, 39440, 11898, 180273, 95077, 49276, 38105, 1419,
+    112206, 129866, 10630, 10939, 29285, 46693, 11302, 357734, 1655, 136351, 94673, 917, 123123,
+    293915, 61737, 61812, 280395, 406955, 53724, 39321, 46019, 221048, 103492, 53834, 260952,
+    1593, 70785, 163883, 1816, 151012, 70999, 28696, 260882, 195262, 284645, 361421, 45990, 48492,
+    13445, 198193, 113031, 63169, 64768, 71517, 1500, 28088, 38964, 46246, 70603, 64920, 299009,
+    199208, 80264, 109387, 68402, 12706, 101700, 250269, 68639, 68655, 211558, 131740, 65107,
+    131920, 3130, 188363, 376095, 14527, 68766, 233678, 79686, 72777, 158385, 1385, 101579,
+    129987, 208845, 1715, 11089, 71048, 39350, 321268, 36084, 369124, 357762, 55593, 312061,
+    302517, 300334, 127438, 54380, 2819, 46841, 176033, 206497, 331636, 2876, 13100, 65017, 2265,
+    29699, 282434, 400627, 130553, 72229, 31126, 247170, 247197, 137115, 82596, 178290, 143317,
+    16662, 96831, 136821, 4144, 73508, 41004, 130867, 65502, 68702, 69239, 65533, 4447, 164302,
+    368315, 15481, 4825, 38051, 218069, 401982, 3439, 331725, 147233, 129961, 35906, 52801,
+    261035, 95474, 35920, 254495, 79710, 80507, 61710, 282187, 1481, 279588, 70825, 288034, 28185,
+    28401, 28551, 284657, 44815, 199728, 163787, 11072, 68550, 130329, 149122, 63338, 147285,
+    97405, 101265, 1925, 97419, 62183, 211752, 261124, 303929, 67356, 81241, 111422, 81270,
+    255627, 222801, 320652, 54317, 2675, 13833, 362087, 325025, 240749, 167030, 299205, 2780,
+    35581, 44165, 189246, 400893, 308982, 39729, 226796, 2198, 101812, 55680, 312887, 28993,
+    38342, 40712, 272203, 46398, 201228, 96609, 253537, 31066, 36416, 140639, 222207, 273318,
+    226618, 95589, 164523, 294759, 140652, 322593, 44892, 170286, 126121, 278109, 131781, 320174,
+    131817, 226624, 338120, 125843, 211993, 4140, 311587, 123418, 74421, 140396, 130780, 286688,
+    229940, 4195, 5411, 56371, 304491, 243874, 109585, 4367, 48650, 180658, 36517, 309082, 252885,
+    288312, 3215, 313115, 159376, 132069, 68732, 84866, 164655, 309105, 139514, 69042, 158796,
+    385080, 194274, 267890, 188559, 315039, 152669, 181092, 47013, 218110, 38457, 31629, 53159,
+    131184, 390368, 18300, 352048, 287933, 393706, 419873, 243195, 133190, 379486, 5926, 133321,
+    383629, 213366, 209839, 145347, 111741, 57104, 344604, 274420, 344625, 263542, 332274, 367569,
+    153857, 41660, 6940, 214409, 392235, 389059, 408918, 231122, 396159, 47450, 254176, 202756,
+    270525, 263957, 183525, 252136, 281416, 328114, 207392, 22688, 416601, 432515, 313999, 377383,
+    414353, 370929, 414412, 431003, 241646, 257377, 8810, 23420, 359848, 192750, 420120, 68009,
+    422703, 420572, 134108, 139712, 174802, 24928, 297949, 134534, 358940, 412426, 325435, 265406,
+    287668, 141573, 135200, 403931, 175195, 233058, 407437, 308433, 135484]
+private theorem eq31 : m15 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -4, -1) (1, 0, 1)
+  c31 = m31 := by decide +kernel
+private noncomputable def c32 : List Nat :=
+  [37548, 63061, 93931, 260648, 112094, 235275, 285623, 239545, 10418, 69855, 53444, 61603, 28324,
+    53658, 147210, 10955, 139994, 101042, 93988, 27594, 10031, 44608, 27856, 39851, 158263,
+    169471, 10509, 12238, 11107, 64012, 293975, 250112, 27488, 80610, 37879, 11984, 35107, 35131,
+    64901, 53759, 108372, 48949, 129919, 115689, 40621, 116148, 124702, 223003, 126220, 62353,
+    66477, 53790, 45294, 63279, 72787, 150754, 269981, 12682, 127065, 66451, 16446, 292317,
+    267031, 116003, 73103, 170209, 237105, 262010, 131829, 152430, 140794, 54636, 240761, 311634,
+    144085, 3372, 131107, 31632, 284958, 288498, 383599, 6480, 57164, 327598, 145687, 114135,
+    415162, 420518, 403308, 88196, 21215, 389980, 256875, 99322, 155306, 369953, 283974, 353202,
+    155672, 23463, 297875, 314514, 317499, 407767, 142611]
+private theorem eq32 : m31 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, -1) (1, 0, 1)
+  c32 = m32 := by decide +kernel
+private theorem sp32 : fastSparse 24 30 m32 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c33 : List Nat :=
+  [52552, 27014, 103086, 96, 112094, 260727, 239545, 100786, 205591, 70, 53404, 109483, 139994,
+    101042, 94383, 268028, 518, 45913, 169471, 161430, 69855, 48517, 10955, 61646, 266567, 46065,
+    271478, 44144, 287322, 39195, 10509, 166966, 101326, 136808, 310148, 168450, 193882, 64901,
+    158263, 226547, 72787, 205692, 163703, 293975, 217577, 266965, 82942, 124702, 268637, 31209,
+    223412, 165879, 126220, 47026, 1374, 1578, 266578, 158218, 12238, 45294, 1609, 35094, 35219,
+    63279, 1449, 1199, 103315, 115689, 38148, 344216, 12682, 211056, 221482, 272126, 402252,
+    116279, 280413, 404026, 311500, 209157, 201110, 2249, 266737, 16446, 267031, 29853, 49812,
+    206591, 97661, 304688, 212448, 405418, 262010, 131829, 236650, 65068, 105482, 152430, 140428,
+    248944, 130931, 15371, 30059, 68462, 126272, 4527, 136878, 102235, 304598, 268461, 56614,
+    206889, 371291, 389980, 255224, 7801, 283974, 76821, 419521, 225683, 299830, 51951, 315961,
+    278807, 317499, 407767, 161750, 333465, 142611, 280719]
+private theorem eq33 : m31 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, -3) (1, 0, 1)
+  c33 = m33 := by decide +kernel
+private theorem sp33 : fastSparse 24 30 m33 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c34 : List Nat :=
+  [52552, 37544, 27014, 260648, 96, 43586, 260727, 312785, 78968, 100786, 106974, 236295, 70,
+    124420, 107842, 61581, 79202, 1206, 37602, 100690, 373536, 121, 66909, 94383, 272141, 53658,
+    28216, 376030, 243579, 268028, 518, 10955, 266567, 46065, 69855, 169471, 1449, 61646, 166966,
+    161430, 101326, 49812, 136808, 53404, 310148, 45294, 1609, 1158, 193882, 158263, 48949,
+    198433, 331687, 2837, 12477, 124702, 29966, 31209, 65436, 153247, 223412, 4176, 126220, 47026,
+    1353, 1374, 1578, 53790, 1269, 12238, 35219, 1433, 158281, 108372, 211056, 2636, 255390,
+    13820, 95741, 200163, 43999, 321282, 266965, 29651, 2172, 2249, 266737, 267031, 206591,
+    304688, 14370, 111913, 65068, 152430, 84717, 130931, 15371, 64192, 126272, 4527, 85716, 4812,
+    102235, 144260, 371982, 288498, 327502, 256169, 57164, 352616, 374840, 331154, 321508, 7801,
+    267492, 242997, 155306, 162688, 417584, 51951, 314465, 216972, 407767, 142611, 366989]
+private theorem eq34 : m31 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, -3) (1, 0, 1)
+  c34 = m34 := by decide +kernel
+private theorem sp34 : fastSparse 24 30 m34 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c35 : List Nat :=
+  [48170, 37548, 63061, 27014, 93931, 260648, 96, 94222, 53444, 43586, 61581, 10416, 239545,
+    107842, 61613, 28324, 70, 106974, 79202, 10955, 124420, 26822, 101042, 37600, 139994, 53658,
+    39851, 158263, 243549, 46065, 161430, 44144, 93988, 169471, 10509, 11107, 166966, 250126,
+    11859, 101326, 53790, 37879, 35219, 1158, 64901, 28113, 48949, 129919, 3804, 170136, 116148,
+    61890, 2837, 12473, 136808, 65436, 4176, 53535, 66477, 1578, 1257, 1609, 35131, 53759, 269981,
+    28779, 67136, 14819, 2249, 261380, 267031, 170209, 14370, 111913, 152430, 153247, 223003,
+    170351, 4246, 65466, 46956, 162275, 64192, 243949, 85716, 55888, 131107, 167251, 144260,
+    288498, 5831, 57164, 327598, 352668, 420518, 331154, 256875, 321508, 155306, 375601, 345396,
+    162688, 23463, 417584, 314465]
+private theorem eq35 : m31 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, -1) (1, 0, 1)
+  c35 = m35 := by decide +kernel
+private theorem sp35 : fastSparse 24 30 m35 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c36c0 : List Nat :=
+  [48111, 63061, 34348, 100631, 63121, 63094, 68212, 239545, 129142, 45197, 35181, 63169, 64531,
+    285623, 226462, 129692, 125497, 34657, 220104, 255, 34476, 10281, 26895, 27005, 63598, 43630,
+    44608, 34930, 61603, 10418, 495, 129717, 64149, 64644, 199377, 374, 53444, 68317, 114862,
+    45808, 129744, 561, 579, 79186, 53658, 210868, 35816, 10620, 239553, 10509, 37692, 27856,
+    186646, 248863, 320561, 10715, 63989, 402508, 107192, 168404, 310727, 709, 385128, 195816,
+    94673, 11898, 45992, 359960, 205553, 129765, 199208, 285707, 79986, 27820, 180273, 157976,
+    205653, 70440, 80074, 70785, 29285, 11032, 163883, 129898, 1655, 63309, 100935, 35443, 365064,
+    330155, 115689, 123123, 142804, 125783, 103315, 53919, 136386, 147160, 48249, 129866, 95006,
+    27525, 54021, 61632, 53708, 64012, 140045, 45923, 282187, 1816, 112308, 64901, 3740, 94798,
+    199716, 53790, 62106, 35131, 189543, 11089, 104461, 79686, 162040, 150754, 11535, 310690,
+    66477, 64656, 68482, 129961, 42729, 124620, 129919, 64768, 158385, 38964, 129987, 272045,
+    12124, 288034, 70561, 61765, 261035, 293915, 61737, 12706, 130371, 236512, 340061, 381619,
+    109742, 373554, 73055, 49796, 46398, 54556, 130041, 107293, 269981, 357762, 407896, 180785,
+    44825, 12630, 148723, 111392, 12653, 97405, 142913, 64979, 320459, 12408, 13582, 82910,
+    247989, 247093, 71338, 209509, 29699, 236608, 38342, 176062, 181275, 130468, 142960, 117462,
+    72194, 130256, 49902, 81623, 130108, 130316, 196574, 130329, 126972, 130336, 221467, 38165,
+    220792, 2477, 65289, 272606, 299205, 38260, 54396, 13022, 112689, 200186, 331636, 359983,
+    217803, 340954, 243604, 240430, 62287, 239807, 2988, 54173, 95876, 312887, 46368, 50100,
+    326891, 151517, 130451, 229346, 175906, 103711, 130188, 130524, 128682, 2409, 127065, 1925,
+    142934, 81330, 240749, 3999, 248208, 2102, 384881, 187758, 39729, 200214, 130003, 14159,
+    108022, 35366, 272819, 40127, 228209, 167399, 233873, 247170, 130671, 186718, 389144, 241236,
+    15115, 130713, 31244, 189780, 130780, 140413, 73476, 126191, 44299, 48575, 41004, 83580,
+    365415, 4406, 65509, 31317, 4447, 105582, 313115, 65598, 72627, 62320, 131017, 344158, 131071,
+    38059, 218379, 3372, 131093, 131107, 132175, 255841, 132197, 132213, 262151, 47013, 300690,
+    132262, 304557, 56035, 62353, 31600, 138823, 131184, 36723, 131209, 17281, 41230, 131269,
+    149320, 132460, 132533, 47132, 131306, 322251, 65739, 131337, 132682, 131356, 132691, 5013,
+    127890, 47171, 132746, 16220, 201474, 30552, 131462, 132778, 131567, 178420, 226796, 206524,
+    130553, 130565, 131603, 131626, 278059, 131673, 327272, 127453, 130694, 131721, 143894,
+    126121, 131766, 131781, 130741, 84587, 189803, 73378, 48558, 83367, 178290, 131850, 65411,
+    123418, 126169, 65111, 131920, 50915, 15247, 130831, 116987, 110161, 130851, 84782, 273443,
+    36517, 252885, 54650, 132019, 130956, 72564, 4496, 322020, 132048, 132069, 68732, 14527,
+    408615, 4693, 170449, 132102, 131045, 295042, 46574, 132149, 3401, 4879, 66617, 15620, 144206,
+    235694, 233678, 3494, 197719, 132348, 153380, 5615, 132399, 131224, 17320, 290228, 31711,
+    137531, 85274, 206749, 236944, 132480, 320679, 31732, 132579, 176967, 62468, 294727, 38495,
+    250727, 55435, 330359, 123879, 241073, 311679, 103840, 63792, 140555, 143649, 97185, 153028,
+    56240, 63251, 74148, 130586, 343340, 53039, 111388, 124677, 130620, 123742, 320174, 131829,
+    105431, 279360, 348686, 131865, 131900, 131962, 402437, 310481, 117005, 66840, 164302]
+private theorem eq36c0 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, 1) (1, 0, 1)
+  c36c0 = m36c0 := by decide +kernel
+private noncomputable def c36c450 : List Nat :=
+  [117013, 243949, 201341, 301964, 131081, 132278, 252915, 240772, 312228, 41263, 36810, 31840,
+    3578, 29203, 16178, 43318, 131497, 131508, 223495, 171298, 132794, 188584, 41344, 408062,
+    408631, 197739, 197747, 293300, 132876, 181889, 431230, 41405, 212958, 262498, 132906, 194404,
+    273905, 132982, 123974, 98551, 98569, 108468, 127906, 149523, 133088, 239983, 378893, 288498,
+    133136, 372574, 133190, 65792, 408670, 133260, 408679, 149536, 431906, 133273, 379502, 133321,
+    378951, 341495, 145200, 305357, 383629, 115189, 418077, 19046, 206917, 309410, 255056, 133360,
+    6112, 247346, 315262, 368929, 65850, 133430, 86774, 133462, 415955, 141229, 6252, 6277, 86798,
+    137933, 63542, 19378, 191160, 357966, 383649, 133564, 133587, 133605, 253842, 372699, 295870,
+    362717, 65916, 254058, 405831, 182497, 133690, 396878, 402786, 114169, 355634, 133737, 399719,
+    19925, 209946, 145951, 57416, 133747, 142510, 213800, 207060, 202436, 98807, 331108, 133818,
+    63861, 65936, 357576, 133850, 133856, 20265, 57601, 194641, 20340, 350288, 240853, 148305,
+    138146, 133945, 408833, 133955, 191380, 195617, 134005, 134021, 396098, 396910, 134054, 69506,
+    108160, 306892, 237915, 247919, 184007, 398037, 99322, 377383, 367849, 364830, 398344, 328519,
+    409099, 238028, 402853, 379213, 414384, 366183, 411541, 297099, 257362, 65962, 238134, 369953,
+    399113, 51622, 406518, 155497, 339779, 347996, 418948, 23161, 128287, 186554, 184184, 90406,
+    8647, 59585, 292708, 337798, 394379, 297251, 192616, 302233, 238389, 416626, 429761, 33434,
+    23437, 192715, 432789, 307143, 373068, 8922, 414461, 339829, 241785, 413571, 121040, 270535,
+    207532, 422703, 425306, 420572, 240162, 62709, 429138, 60016, 33515, 366331, 60037, 411957,
+    337574, 307358, 395910, 49050, 303452, 318765, 66030, 394025, 184718, 216043, 227504, 409230,
+    166695, 24036, 394990, 409236, 396439, 91279, 197212, 47765, 329047, 259691, 380935, 60505,
+    160117, 267796, 412316, 248158, 307691, 179867, 33769, 307699, 287651, 9750, 340364, 77304,
+    384219, 9817, 216331, 385326, 409272, 134108, 134121, 396276, 279687, 134169, 297875, 47841,
+    246545, 134262, 391992, 134277, 134293, 185086, 301303, 104015, 134415, 134421, 77755, 185127,
+    134447, 287170, 259124, 423448, 134483, 414612, 297949, 331271, 92076, 302103, 134534, 399398,
+    225881, 134553, 134604, 134624, 420197, 257886, 285295, 134645, 134662, 42279, 388987, 321927,
+    370397, 134709, 134745, 278862, 146509, 134752, 122129, 78280, 358957, 227641, 246766, 60773,
+    134789, 134847, 25392, 134863, 301431, 391544, 134874, 134901, 134924, 47997, 33893, 134969,
+    135002, 92660, 204635, 52200, 249420, 42413, 377056, 135157, 269497, 175172, 135187, 135200,
+    135231, 277344, 61113, 135257, 135274, 403931, 277390, 135359, 135379, 359661, 359211, 135397,
+    135414, 135434, 135459, 52342, 135484, 135500, 366989, 135513, 135546, 135600, 135622, 319138,
+    135641, 61222, 135657, 135685, 122597, 290779, 324830, 135701, 135738, 135753, 135766, 62979,
+    407521, 227689, 248162, 258295, 135840, 135884, 210599, 61297, 135893, 122758, 148598, 135983,
+    266103, 136005, 142667, 356674, 407540, 391416, 66288, 45143, 26366, 136095, 124399, 136156,
+    124408, 407585, 375237]
+private theorem eq36c450 : m36c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, 1) (1, 0,
+  1) c36c450 = m36 := by decide +kernel
+private theorem eq36 : m0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -2, 1) (1, 0, 1)
+  (c36c0 ++ c36c450) = m36 := (fastChain eq36c0 eq36c450)
+private noncomputable def c37c0 : List Nat :=
+  [267838, 160674, 93931, 48809, 70, 27277, 94222, 48821, 83, 37560, 123042, 125475, 161245,
+    38812, 78982, 103077, 64464, 125129, 235275, 10031, 136213, 279556, 123074, 37667, 10123,
+    34796, 314, 49227, 260270, 37600, 26727, 100750, 38863, 136234, 310429, 106974, 44572, 94295,
+    61591, 126928, 66335, 63150, 48237, 27114, 157836, 79040, 111551, 160756, 94700, 34768,
+    402494, 94989, 94857, 331048, 107142, 66361, 53538, 136310, 272018, 107089, 396002, 79352,
+    45861, 163044, 125207, 217624, 80063, 281563, 195262, 259571, 364356, 46063, 139942, 64634,
+    104551, 901, 64099, 161399, 70072, 30718, 63616, 79848, 360388, 10918, 150056, 48597, 67007,
+    53759, 10953, 136298, 253601, 39068, 39321, 101037, 49475, 136362, 11462, 97307, 80610, 28324,
+    42650, 205687, 64714, 243549, 104205, 294014, 115749, 125707, 260872, 61786, 136614, 48924,
+    136351, 334907, 39262, 64854, 101408, 79000, 37955, 317032, 12241, 101203, 28343, 140020,
+    63294, 158119, 1158, 95658, 11872, 82075, 82111, 103280, 64168, 150731, 195838, 52801, 44661,
+    35965, 95142, 196135, 111845, 35107, 95381, 101609, 168468, 112370, 316107, 142217, 39912,
+    138776, 69418, 266962, 109689, 83002, 136464, 136495, 66499, 136501, 84484, 102012, 137203,
+    137257, 195882, 15254, 136854, 15425, 50203, 15960, 372508, 211147, 102307, 64755, 44602,
+    189297, 61710, 64785, 37887, 54077, 125766, 124916, 11829, 43751, 136454, 81002, 351582,
+    136975, 198498, 1917, 209044, 136646, 127728, 178126, 241221, 63369, 2254, 65017, 261380,
+    136713, 65340, 123627, 54575, 136579, 67447, 35675, 109811, 237105, 96733, 160971, 83154,
+    277987, 118028, 153214, 147736, 137242, 123749, 4144, 140728, 137369, 140833, 151767, 17069,
+    53145, 5580, 161995, 316567, 55967, 136873, 137484, 132186, 153355, 190539, 123425, 84034,
+    142443, 252948, 327357, 43890, 128624, 101001, 377868, 112275, 1111, 199755, 43948, 61807,
+    187047, 149047, 124554, 29370, 205921, 236729, 199826, 136554, 241200, 303918, 38186, 143049,
+    321426, 206477, 341057, 255700, 177044, 239581, 167085, 151177, 95804, 62254, 267008, 337842,
+    226810, 166275, 223272, 67437, 97602, 175892, 136566, 400626, 53017, 304065, 125750, 167387,
+    170209, 397528, 272904, 164500, 137059, 36432, 294759, 31141, 124688, 74367, 73280, 226877,
+    105403, 299512, 167150, 378837, 170286, 166833, 17871, 290889, 83145, 50719, 228379, 406967,
+    236650, 109572, 309021, 16658, 136842, 212727, 128691, 65132, 241252, 50903, 140794, 144003,
+    188502, 30003, 40346, 273124, 162275, 137311, 161608, 377579, 137408, 159377, 113278, 241379,
+    149232, 15491, 143414, 311634, 44908, 73901, 110211, 144108, 17126, 196626, 147818, 304537,
+    147514, 3453, 15649, 360536, 330368, 170536, 273690, 179421, 56464, 271576, 102282, 126044,
+    137552, 112843, 136906, 56161, 98331, 137575, 396425, 426756, 111445, 149441, 149460, 287821,
+    391556, 137801, 198814, 123955, 351685, 331796, 32115, 388175, 118434, 145009, 145087, 149561,
+    360216, 137948, 138001, 145861, 98794, 155306, 99386, 240096, 238085, 178617, 240127, 120767,
+    276158, 203393, 345396, 358657, 356301, 68009, 194946, 416663, 342273, 156007, 410407, 121140,
+    276292, 410420, 380063, 349556, 321078, 386592, 179816, 24083, 121464, 397248, 276861, 254229,
+    221847, 138217, 156714, 134179, 92211, 298015, 325435, 138262, 372393, 66102, 366615, 138309,
+    232902, 400077, 252441, 333328, 204518, 138329, 78380, 240316, 366768, 138383, 265722, 289817,
+    138441, 138469, 106803, 109159, 409521, 410647, 138501, 395512, 185506, 138524, 138566,
+    359557, 291469]
+private theorem eq37c0 : m36 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, 3) (1, 0, 1)
+  c37c0 = m37c0 := by decide +kernel
+private noncomputable def c37c450 : List Nat := [248189,138618,138634,138650]
+private theorem eq37c450 : m37c0 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, 3) (1, 0,
+  1) c37c450 = m37 := by decide +kernel
+private theorem eq37 : m36 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, 3) (1, 0, 1)
+  (c37c0 ++ c37c450) = m37 := (fastChain eq37c0 eq37c450)
+private noncomputable def c38 : List Nat :=
+  [100649, 26619, 102995, 64485, 125516, 48170, 242099, 100693, 124432, 270382, 27894, 45207,
+    93996, 311041, 217543, 124484, 189441, 189109, 177921, 69855, 94367, 125187, 311071, 205,
+    123056, 210929, 80563, 261015, 61811, 142771, 70479, 71814, 82171, 139088, 49260, 10460,
+    66975, 1269, 95275, 353853, 103151, 235151, 294310, 101863, 292497, 143949, 118041, 65523,
+    151965, 48526, 139024, 108357, 28486, 49857, 104528, 53834, 12233, 34848, 52868, 64912,
+    266600, 28723, 109416, 12344, 46843, 360452, 198568, 62224, 82201, 101398, 169738, 82328,
+    54958, 222200, 85637, 83318, 170351, 281041, 340082, 294827, 377899, 3208, 149258, 247202,
+    55216, 96946, 194281, 61983, 98210, 47099, 137545, 140977, 139545, 144998, 18678, 145635,
+    87088, 145961, 387864, 120713, 241648, 120871, 307250, 422389, 264698, 47750, 398403, 242070,
+    430952, 210535, 219986, 290786]
+private theorem eq38 : m37 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, 7) (1, 0, 1) c38
+  = m38 := by decide +kernel
+private theorem sp38 : fastSparse 24 30 m38 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c39 : List Nat :=
+  [100647, 26619, 34392, 63115, 242099, 94383, 124432, 94157, 270382, 69855, 45207, 37617, 79113,
+    79299, 189441, 177921, 124484, 205, 72787, 61811, 176013, 142771, 27784, 123056, 52849, 38105,
+    101579, 139318, 70479, 53925, 71816, 82171, 34674, 66975, 80581, 1124, 95275, 28723, 236305,
+    103137, 147285, 294310, 2815, 101863, 143949, 118041, 130867, 3208, 139514, 35745, 30328,
+    139024, 53967, 108357, 44034, 39851, 52868, 28676, 101096, 12084, 109416, 353853, 109665,
+    193966, 348728, 236503, 73005, 82328, 65346, 72256, 302338, 44892, 117608, 83174, 262018,
+    127301, 294827, 65523, 113255, 132009, 267057, 85727, 247202, 96946, 126453, 171364, 144996,
+    65861, 87088, 237766, 361261, 243262, 432515, 387864, 366175, 373016, 23219, 307250, 423400,
+    348059, 265370, 409831]
+private theorem eq39 : m37 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, 5) (1, 0, 1) c39
+  = m39 := by decide +kernel
+private theorem sp39 : fastSparse 24 30 m39 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c40 : List Nat :=
+  [48135, 37548, 48217, 48170, 37525, 64485, 93996, 94142, 69855, 27180, 34743, 180187, 94157,
+    124484, 107842, 100919, 217543, 39112, 361421, 45207, 37621, 107828, 46246, 46019, 79113,
+    27299, 48949, 11735, 53925, 496, 139850, 49260, 38105, 64920, 28698, 834, 353853, 104487,
+    10460, 66975, 210929, 53936, 70590, 12233, 150952, 101579, 35265, 28723, 199670, 147285,
+    294310, 2876, 116368, 54435, 96609, 54958, 96856, 55792, 65523, 113331, 105742, 261847,
+    108357, 53834, 1269, 1481, 39851, 95124, 128734, 11984, 28401, 72787, 11434, 48856, 304157,
+    71816, 46841, 62224, 13100, 221173, 14131, 54915, 400925, 36416, 16517, 193723, 44892, 117608,
+    179093, 162170, 136821, 170351, 4195, 267057, 236903, 143475, 4841, 55994, 45579, 144451,
+    126453, 341176, 380130, 144996, 19103, 65861, 416365, 274420, 432515, 280587, 324353, 60419,
+    48409, 242644, 375188]
+private theorem eq40 : m37 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, 5) (1, 0, 1) c40
+  = m40 := by decide +kernel
+private theorem sp40 : fastSparse 24 30 m40 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c41 : List Nat :=
+  [100649, 26619, 102995, 48137, 64485, 43791, 37548, 48217, 48170, 37525, 27180, 94157, 270382,
+    124432, 64452, 93996, 27894, 37621, 311041, 217543, 94142, 177921, 124484, 48949, 169425,
+    34848, 28698, 116368, 139088, 49260, 10460, 53936, 12233, 150952, 261015, 101579, 64912,
+    95275, 35265, 142771, 193486, 53925, 199670, 82171, 54435, 195864, 101863, 55792, 65523,
+    48526, 70590, 70679, 53834, 1269, 101094, 28401, 28723, 834, 48856, 242027, 236503, 46841,
+    198568, 62224, 82201, 54915, 31066, 54958, 36416, 158717, 40790, 44882, 117608, 162170, 65091,
+    170351, 4195, 281041, 351950, 381015, 267057, 46988, 113331, 236903, 55994, 140977, 144996,
+    65861, 19422, 416365, 243262, 339169, 241662, 120871, 45692, 155700, 69565, 60419, 398403,
+    284290]
+private theorem eq41 : m37 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, 7) (1, 0, 1) c41
+  = m41 := by decide +kernel
+private theorem sp41 : fastSparse 24 30 m41 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c42 : List Nat :=
+  [34392, 37525, 266311, 48135, 43556, 93931, 48809, 37560, 38812, 27156, 94142, 10031, 136213,
+    123042, 312, 10123, 303694, 94077, 37667, 107777, 235275, 94157, 64485, 37600, 260270, 124484,
+    139850, 100750, 37617, 69855, 45207, 273, 70218, 106974, 79040, 139337, 112147, 129453, 441,
+    281563, 46059, 115388, 27698, 123155, 139914, 272018, 27488, 139942, 139994, 79113, 79000,
+    66363, 70950, 112061, 63150, 107962, 11735, 139877, 27299, 361421, 79848, 901, 205664, 222299,
+    111551, 48227, 157836, 1111, 1631, 111358, 158909, 136614, 136298, 64117, 48856, 53925, 64168,
+    80610, 28343, 72787, 43890, 1481, 140319, 129943, 30735, 54077, 35107, 53807, 163787, 115718,
+    39031, 136351, 37924, 66499, 38092, 97307, 52801, 30718, 38105, 101579, 63294, 176013, 12084,
+    140051, 334907, 351582, 40621, 348728, 71816, 236503, 294310, 82075, 2876, 65017, 29772,
+    164193, 108357, 12241, 95124, 199728, 81002, 147285, 136554, 140238, 178126, 241221, 52994,
+    241316, 5354, 221395, 187764, 237105, 84484, 137257, 103882, 70771, 139354, 37887, 45294,
+    111845, 48924, 235154, 261076, 304157, 200050, 29430, 357484, 136967, 54790, 130430, 321426,
+    272753, 177044, 198676, 82111, 226810, 54435, 73005, 109550, 82337, 54499, 67189, 40712,
+    175892, 116003, 136566, 30976, 123627, 65346, 125838, 244292, 140364, 209213, 125750, 290187,
+    226877, 143260, 153214, 137242, 136821, 74421, 65132, 140741, 140783, 137369, 30059, 159377,
+    113278, 132080, 139514, 311634, 50203, 140480, 315039, 105742, 312996, 187810, 110295, 273690,
+    179421, 211166, 205807, 142443, 137575, 126383, 209718, 68778, 144554, 17737, 65786, 128624,
+    101001, 125766, 61807, 117388, 335565, 261182, 400893, 308982, 116733, 235310, 136464, 38332,
+    97602, 292317, 13267, 29853, 108410, 140618, 277959, 140289, 116457, 170209, 140639, 103763,
+    72256, 291023, 236759, 164500, 170769, 164523, 36432, 247197, 284756, 105403, 117549, 176110,
+    44892, 44252, 117608, 73341, 50719, 131795, 162170, 127612, 65389, 56314, 109572, 143317,
+    110146, 268365, 73508, 4195, 300508, 56371, 131977, 140794, 130867, 188502, 273124, 294827,
+    273140, 140833, 161608, 136854, 267057, 84958, 236903, 196626, 140464, 140902, 140918, 147818,
+    132186, 31632, 117117, 98192, 360536, 181147, 29140, 131232, 14637, 233965, 46662, 144451,
+    140528, 267191, 126389, 200689, 136922, 141049, 123482, 201496, 273278, 84286, 140580, 186070,
+    84331, 111445, 171364, 341186, 380130, 391556, 431679, 397564, 141145, 32107, 118434, 133106,
+    133129, 409640, 243195, 137889, 144996, 353914, 362593, 145087, 213341, 256280, 141209, 65861,
+    381772, 305486, 327598, 137952, 274420, 138015, 316765, 251354, 404243, 428733, 424297,
+    141302, 373633, 350283, 218961, 228455, 323236, 407105, 395179, 219092, 361261, 199078, 22728,
+    432515, 414357, 179027, 178609, 241625, 155428, 280587, 243038, 324353, 414412, 240113,
+    424446, 155522, 8611, 283974, 429036, 59603, 241689, 276158, 353202, 120996, 343611, 76918,
+    111064, 387245, 410510, 174378, 343831, 382387, 358874, 9506, 276656, 329064, 193267, 433344,
+    265109, 310070, 77424, 77492, 246468, 276861, 391404, 139712, 139734, 265370, 141526, 122075,
+    258014, 239010, 109159, 409521, 141747, 25810, 394127, 351448, 425954, 239155, 265925, 138566,
+    289893, 141787, 388886, 141801, 141818, 359733, 141868, 141910, 138667, 408255, 106904, 48433,
+    141993, 432344, 409937]
+private theorem eq42 : m36 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -4, 1) (1, 0, 1) c42
+  = m42 := by decide +kernel
+private noncomputable def c43 : List Nat :=
+  [267838, 100647, 78922, 125129, 10006, 34796, 142035, 124446, 279556, 61591, 94383, 26727,
+    78982, 27784, 49227, 123056, 115580, 44572, 45950, 189441, 53538, 136310, 64634, 101077,
+    48821, 34674, 66335, 34768, 66975, 28324, 3712, 195262, 11462, 115879, 95557, 63616, 104551,
+    243549, 199670, 44602, 52849, 35965, 168468, 95275, 101641, 253601, 210763, 136362, 316107,
+    375281, 109689, 64854, 116368, 15254, 195838, 64785, 44661, 101203, 61786, 158119, 101096,
+    53759, 151041, 37916, 94667, 353853, 101037, 209044, 116148, 136646, 266962, 50525, 229458,
+    4066, 113101, 136996, 46849, 190061, 102060, 102133, 4144, 126220, 73654, 316567, 136873,
+    252948, 37955, 139024, 103280, 95481, 125707, 260872, 1124, 140020, 108811, 70833, 1158,
+    95381, 80384, 103137, 39262, 124554, 29370, 109665, 193966, 253736, 127728, 164440, 71932,
+    16446, 223272, 67437, 73071, 142294, 14307, 143181, 137059, 124688, 299512, 84513, 143843,
+    290889, 83174, 118028, 137203, 127301, 236650, 143949, 147736, 140728, 248961, 113255, 241379,
+    15491, 143414, 142403, 5580, 137484, 304537, 405273, 330368, 96055, 317627, 136906, 331416,
+    56161, 149441, 341176, 287821, 145013, 370748, 409970, 323001, 206889, 133624, 145861, 19960,
+    366175, 240096, 297068, 186980, 203393, 184301, 386592, 348059, 399380, 289817, 410647,
+    142611, 138556, 291469, 138618]
+private theorem eq43 : m42 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, 3) (1, 0, 1) c43
+  = m43 := by decide +kernel
+private theorem sp43 : fastSparse 24 30 m43 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c44 : List Nat :=
+  [38779, 69626, 208158, 63956, 34796, 78922, 10006, 142035, 199188, 209, 94383, 10252, 10264,
+    78982, 496, 49227, 43671, 147126, 64452, 271365, 128601, 45950, 10375, 142074, 66975, 189441,
+    46246, 101077, 34674, 66335, 70009, 115434, 147210, 115877, 228037, 315589, 300211, 123056,
+    49857, 269895, 80384, 3712, 185743, 136362, 229458, 94098, 44602, 28324, 34855, 28235, 96122,
+    70537, 199755, 36009, 124521, 95275, 151041, 101641, 37916, 28138, 210763, 124501, 143011,
+    50525, 16446, 46849, 127671, 217733, 195838, 44657, 71061, 140020, 158119, 208760, 353853,
+    112401, 12686, 200069, 221173, 223272, 116741, 400626, 73071, 195400, 127578, 190061, 124720,
+    126220, 73686, 15254, 346284, 137651, 103280, 101538, 101203, 11069, 299009, 94667, 163739,
+    38148, 54088, 109665, 193966, 294059, 217656, 255700, 63369, 50481, 164440, 267012, 2944,
+    164172, 14178, 129340, 140336, 142290, 14307, 375279, 124702, 96725, 212253, 302338, 143841,
+    153166, 17871, 102021, 83174, 180901, 127301, 236650, 223391, 165879, 170855, 130931, 18031,
+    142403, 137484, 304537, 65654, 85042, 319531, 405275, 208539, 96055, 144358, 55398, 199939,
+    111692, 331416, 56161, 72668, 272960, 4993, 137641, 223058, 338177, 132734, 149441, 287821,
+    86433, 145013, 409970, 323001, 206889, 56935, 19960, 427993, 103893, 139706, 57653, 32477,
+    106233, 334771, 173565, 421183, 186980, 257377, 114536, 393937, 192750, 68009, 297446, 303471,
+    430633, 397301, 225683, 342574, 317499, 142615, 148550, 204874, 246989, 61419]
+private theorem eq44 : m42 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-1, -8, 1) (1, 0, 1) c44
+  = m44 := by decide +kernel
+private theorem sp44 : fastSparse 24 30 m44 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c45 : List Nat :=
+  [267838, 38779, 208158, 57, 63956, 27055, 10006, 66928, 94383, 48473, 10264, 93988, 37592,
+    10252, 496, 64452, 103217, 12238, 136310, 128601, 46246, 10375, 195262, 11196, 114868, 94356,
+    357730, 222471, 46693, 68518, 11462, 107828, 147210, 28324, 115859, 52880, 80384, 168469,
+    210763, 185743, 229458, 11984, 96122, 1158, 124521, 10955, 48949, 3712, 39440, 104487, 61890,
+    13100, 54932, 414046, 37955, 217733, 39851, 1419, 28235, 70825, 36011, 299009, 108372, 28696,
+    37916, 11107, 243549, 54088, 109665, 12682, 28779, 200069, 209044, 116148, 189246, 267012,
+    4066, 221173, 200351, 162113, 127578, 190061, 124720, 118015, 126220, 65654, 126333, 327321,
+    189297, 53834, 35082, 101077, 28185, 1151, 53759, 208760, 71048, 163739, 149122, 13489,
+    294059, 208870, 3972, 341057, 2944, 54895, 16446, 315016, 66524, 50588, 14307, 400925, 294759,
+    124688, 140652, 16517, 212253, 302338, 170286, 83174, 143245, 127878, 4144, 223391, 243874,
+    147757, 206005, 30003, 65533, 170430, 15491, 320091, 15791, 17299, 278034, 170536, 208539,
+    96055, 18102, 199939, 331416, 56175, 98331, 201429, 341176, 190693, 86142, 295347, 56670,
+    383599, 86433, 379486, 206889, 145570, 57104, 57164, 19960, 305818, 155306, 215267, 257377,
+    114536, 59702, 429266, 291932, 192750, 68009, 386592, 184667, 324414, 204081, 225683, 219651,
+    234646, 111095, 238620, 24928, 317499, 138400, 135309, 142611, 138556, 148550, 139016, 122567,
+    204874]
+private theorem eq45 : m42 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, 1) (1, 0, 1) c45
+  = m45 := by decide +kernel
+private theorem sp45 : fastSparse 24 30 m45 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c46 : List Nat :=
+  [267838, 37548, 10006, 34796, 94222, 26822, 93988, 34743, 48821, 48473, 279556, 61591, 26727,
+    10252, 78982, 64452, 496, 49227, 44572, 94989, 46246, 199670, 107828, 136310, 10953, 48949,
+    195262, 104551, 364356, 11462, 125222, 64634, 28324, 11984, 243549, 100919, 104487, 49475,
+    136362, 49256, 35965, 1158, 124521, 101641, 63616, 316107, 64854, 137203, 15254, 15960,
+    211147, 66975, 53936, 217735, 64785, 150952, 44661, 128734, 61786, 68518, 53759, 70999, 28696,
+    112370, 11107, 96232, 209044, 116148, 62163, 127728, 248889, 3972, 267012, 4066, 113101,
+    221173, 282112, 127578, 262004, 147736, 4144, 143366, 372508, 327321, 189297, 125707, 260872,
+    1419, 28185, 52880, 11069, 199755, 299009, 108372, 37916, 12355, 200069, 66412, 341057, 61875,
+    255700, 46841, 167085, 13100, 2944, 240993, 54915, 65340, 304065, 136501, 400925, 195400,
+    142328, 170763, 143183, 137067, 294759, 124688, 140652, 74367, 16517, 299512, 193723, 170286,
+    17871, 290889, 143245, 130758, 83357, 42823, 195435, 128691, 140728, 244064, 30003, 162275,
+    248961, 65533, 170430, 241379, 15491, 17069, 113331, 5580, 137484, 304537, 137519, 111664,
+    330368, 17299, 278034, 170536, 45579, 55398, 56161, 261847, 341176, 287821, 273968, 295347,
+    383599, 86433, 19103, 145861, 133701, 19908, 192497, 285140, 155306, 421183, 240096, 388576,
+    90310, 59628, 23306, 345396, 356301, 68009, 342273, 162725, 386592, 254229, 219651, 111095,
+    122101, 366768, 138400, 410647, 64358, 138618, 138650]
+private theorem eq46 : m42 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -8, 3) (1, 0, 1) c46
+  = m46 := by decide +kernel
+private theorem sp46 : fastSparse 24 30 m46 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c47 : List Nat :=
+  [267838, 266311, 48135, 37525, 57, 43556, 260648, 93931, 48809, 48170, 37548, 10006, 94222,
+    48821, 10123, 312, 123042, 27156, 10252, 94077, 27055, 293, 64452, 37667, 26822, 64485, 94157,
+    94142, 93988, 48473, 37600, 37621, 49276, 94356, 106974, 496, 273, 107842, 333719, 64564,
+    107828, 222471, 79000, 293190, 266445, 139912, 111551, 79202, 463, 136310, 11735, 10464,
+    48237, 95658, 28401, 195262, 104487, 377309, 63150, 236396, 28324, 243549, 901, 46019, 27299,
+    125631, 357734, 140319, 28343, 136614, 140325, 53759, 189485, 11107, 136351, 361421, 185743,
+    11462, 49256, 38105, 11984, 46693, 68518, 64920, 70999, 834, 53925, 199670, 139354, 163795,
+    12241, 1419, 128734, 1631, 46246, 101579, 53807, 10953, 28696, 68392, 48856, 12355, 209044,
+    2815, 37955, 1481, 70950, 70825, 54077, 52880, 266471, 1158, 151012, 48949, 44815, 163787,
+    63338, 147285, 169848, 28779, 178126, 82075, 2876, 13100, 65017, 337842, 282112, 54932,
+    330184, 127578, 83435, 137257, 137277, 17299, 126333, 15960, 372508, 61710, 260952, 1593,
+    37879, 39851, 95124, 70833, 28185, 61812, 299009, 149122, 54086, 80690, 54790, 116148, 2557,
+    3972, 61890, 189246, 46841, 267012, 82236, 2944, 54435, 4066, 221173, 54895, 14131, 261380,
+    136717, 175892, 137016, 187764, 123650, 209213, 81601, 124688, 261599, 14370, 176084, 193723,
+    65436, 136821, 4176, 137369, 140878, 271610, 55967, 17276, 303282, 278034, 117181, 18102,
+    327321, 200602, 140528, 103492, 52801, 80507, 189297, 53834, 28088, 1151, 199728, 187047,
+    261076, 29430, 3895, 299446, 308982, 116733, 109536, 82441, 50588, 136579, 96609, 253537,
+    31066, 140278, 116457, 272500, 170209, 397528, 236759, 16472, 164500, 170769, 164523, 294759,
+    140652, 140668, 247197, 147679, 16517, 299512, 44892, 44252, 170286, 17871, 85630, 278109,
+    294328, 50719, 130727, 72400, 130758, 125843, 143317, 96831, 73508, 4195, 243874, 127657,
+    54636, 30003, 162275, 65533, 159376, 311634, 55888, 236903, 267890, 140480, 315039, 152669,
+    105742, 65654, 312998, 31632, 15791, 242456, 55360, 403228, 164392, 233965, 65232, 85304,
+    56175, 261847, 113641, 284937, 132821, 126449, 390368, 18300, 341176, 424799, 141145, 32107,
+    273968, 295347, 86433, 108484, 56784, 379486, 145069, 362593, 256257, 389795, 19103, 56982,
+    407859, 305486, 57104, 57164, 327598, 274420, 316765, 244928, 145861, 133701, 141302, 19908,
+    87351, 249912, 432515, 155306, 414353, 90116, 90129, 320341, 314081, 178617, 241625, 173720,
+    324353, 414412, 431003, 107662, 90310, 8621, 114536, 59603, 23306, 276158, 345396, 23463,
+    192750, 423349, 66006, 386592, 292852, 370228, 204081, 393340, 343831, 368068, 60419, 193128,
+    246468, 356458, 420190, 240207, 219651, 138252, 281982, 100151, 421360, 412426, 314465,
+    325435, 287668, 122101, 129326, 366768, 141699, 92932, 351448, 217070, 175355, 279098, 207929,
+    359733]
+private theorem eq47 : m36 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -4, 1) (1, 0, 1) c47
+  = m47 := by decide +kernel
+private noncomputable def c48 : List Nat :=
+  [70, 100750, 260270, 34796, 235275, 139850, 136213, 61591, 94342, 49227, 279556, 441, 139337,
+    235452, 64634, 10031, 303694, 45207, 281563, 46059, 139994, 79113, 272018, 27180, 94989,
+    104551, 103235, 27488, 37806, 61786, 334907, 125222, 142217, 64854, 15254, 44661, 1111, 95645,
+    124521, 176013, 12068, 64117, 351582, 62163, 294310, 226810, 178015, 226877, 84484, 124720,
+    137203, 72487, 211147, 115388, 53936, 38092, 80610, 125707, 260872, 45294, 63294, 11069,
+    72787, 101641, 115718, 12084, 81002, 198498, 64847, 200069, 117388, 66408, 127728, 335565,
+    167085, 136464, 65340, 136566, 136501, 74367, 290889, 102012, 73341, 143245, 179093, 127612,
+    140728, 65132, 244064, 140783, 140794, 136854, 113278, 17069, 50203, 5580, 17146, 137456,
+    3414, 55994, 137519, 117117, 218454, 391556, 113839, 237766, 192497, 354240, 76336, 240113,
+    264423, 59628, 241689, 353202, 391404, 409521, 138501, 395512, 185506, 388886, 138618, 138650]
+private theorem eq48 : m47 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, 3) (1, 0, 1) c48
+  = m48 := by decide +kernel
+private theorem sp48 : fastSparse 24 30 m48 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c49 : List Nat :=
+  [38779, 298925, 179, 260270, 208158, 26962, 66928, 128480, 235275, 139850, 303694, 208640,
+    10264, 139337, 10375, 441, 64600, 235452, 11196, 10031, 217524, 280781, 46059, 139994, 69855,
+    221359, 114868, 272018, 79140, 128601, 400341, 28235, 287998, 228056, 27770, 115794, 142215,
+    205428, 115388, 27488, 95181, 45829, 1500, 115859, 95645, 124521, 72787, 280395, 11072, 40621,
+    294310, 211558, 282541, 124720, 74421, 166423, 201429, 108357, 38092, 45294, 63294, 36011,
+    35107, 176013, 71048, 13489, 149070, 117388, 335565, 167085, 5354, 267031, 116003, 136566,
+    66524, 164176, 381184, 136501, 140364, 237105, 73341, 72487, 414046, 147757, 136854, 368315,
+    113278, 84866, 144093, 117117, 218454, 282261, 97086, 50294, 352048, 113838, 353914, 353924,
+    209839, 255426, 352392, 224073, 363251, 215267, 353202, 429266, 391404, 141573, 258014,
+    409521, 240703, 388886]
+private theorem eq49 : m47 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, 1) (1, 0, 1) c49
+  = m49 := by decide +kernel
+private theorem sp49 : fastSparse 24 30 m49 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c50 : List Nat :=
+  [32, 26656, 37513, 134, 38756, 38779, 27014, 124420, 70, 26698, 103060, 303694, 208158, 298925,
+    169425, 49227, 66928, 917, 179, 280781, 43586, 139850, 27791, 441, 46065, 128480, 27180,
+    42700, 400341, 114868, 46059, 61581, 45829, 65466, 28113, 280395, 101700, 3130, 414046, 95181,
+    103364, 38092, 1500, 115859, 10939, 109352, 212166, 103672, 140250, 267031, 136566, 66524,
+    211558, 237105, 109828, 137115, 137129, 73341, 124720, 140728, 223013, 262123, 368315, 84866,
+    4542, 352048, 433247, 313219, 209839, 48725, 429266, 8934, 128397, 405365]
+private theorem eq50 : m47 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, 1) (1, 0, 1) c50
+  = m50 := by decide +kernel
+private theorem sp50 : fastSparse 24 30 m50 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c51 : List Nat :=
+  [26656, 37513, 70, 518, 169425, 260270, 103060, 27014, 124420, 10037, 61591, 43586, 279556,
+    49227, 66928, 94342, 281563, 10031, 235453, 94989, 293645, 46093, 10485, 100750, 287998,
+    42700, 228058, 103235, 46063, 45786, 37806, 27894, 45829, 80481, 1385, 334907, 125222, 27770,
+    142217, 65466, 414046, 293761, 27180, 53971, 28113, 38116, 1753, 103672, 40733, 72487, 211147,
+    199512, 103364, 53936, 1500, 44661, 11069, 1830, 95645, 12068, 198498, 64847, 136663, 335565,
+    140250, 267031, 248912, 65340, 136562, 164176, 211558, 38376, 139416, 136501, 167391, 179456,
+    217993, 109828, 235019, 73341, 143245, 179093, 137203, 140728, 65132, 244064, 31413, 113278,
+    84866, 17069, 55292, 218454, 273575, 17477, 391556, 352048, 433247, 133767, 48725, 264423,
+    66035, 298015, 314494, 405365, 141573, 138618, 138650]
+private theorem eq51 : m47 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, 3) (1, 0, 1) c51
+  = m51 := by decide +kernel
+private theorem sp51 : fastSparse 24 30 m51 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c52 : List Nat :=
+  [267838, 37525, 48137, 93931, 260648, 48809, 70, 48217, 48170, 37548, 94222, 37564, 123042,
+    48821, 43586, 78982, 94077, 103077, 124484, 34796, 314, 37621, 260270, 37600, 235275, 279556,
+    518, 94157, 49276, 64452, 26822, 169425, 94142, 10031, 93988, 27180, 126928, 107842, 49227,
+    64485, 61591, 100750, 79111, 27299, 63150, 34591, 106974, 10460, 10464, 49260, 273, 94989,
+    80063, 100919, 10824, 210929, 46063, 147201, 364356, 107089, 107828, 79000, 66361, 235452,
+    64634, 185743, 39596, 48237, 195262, 80299, 42700, 27894, 136310, 45861, 64920, 243549, 46019,
+    64099, 199670, 11462, 125222, 45829, 150952, 61648, 104487, 64714, 11872, 901, 334907, 101037,
+    53925, 293843, 28324, 11984, 10953, 68392, 834, 169406, 150056, 46246, 101579, 61786, 35265,
+    48856, 12233, 48597, 42650, 38105, 28343, 266471, 1158, 28401, 53759, 28698, 48949, 101641,
+    53936, 53971, 64755, 97307, 52801, 1269, 1481, 125707, 39851, 128734, 54077, 11069, 70999,
+    12068, 28723, 147285, 169869, 142217, 209044, 65017, 62266, 178015, 84484, 102012, 137203,
+    15425, 15960, 211147, 17477, 64168, 12212, 377868, 80507, 44661, 37887, 1151, 125766, 111845,
+    53807, 199728, 81002, 149122, 116148, 62163, 69418, 335565, 178126, 61875, 236503, 177044,
+    46828, 129178, 55658, 13100, 267008, 337842, 4066, 136464, 14131, 38332, 248912, 65340, 54575,
+    30998, 31066, 54958, 136501, 244292, 124688, 237109, 193723, 96856, 55792, 140728, 4176, 4195,
+    65533, 17069, 311634, 113331, 4841, 315039, 278034, 178219, 117181, 327321, 41232, 123433,
+    261847, 37955, 70590, 53967, 128624, 101001, 189297, 53834, 61710, 260872, 52880, 61807,
+    95658, 44815, 136554, 54790, 198498, 64847, 66408, 3895, 331629, 2789, 46841, 400364, 116733,
+    201159, 54499, 54919, 13196, 239588, 97602, 292317, 136562, 50588, 125750, 116457, 170209,
+    36416, 397528, 195400, 142328, 304312, 236755, 16472, 164500, 137067, 294759, 16517, 299512,
+    44882, 44252, 170286, 17871, 290889, 129191, 170296, 85630, 73341, 143245, 50719, 179093,
+    72400, 130758, 127612, 196548, 406967, 83357, 65389, 42823, 109572, 125843, 143317, 123757,
+    195435, 65091, 65132, 241252, 170351, 244064, 30003, 137371, 377579, 137408, 267057, 113278,
+    241379, 44908, 48938, 5580, 236903, 67505, 201359, 46547, 168654, 196626, 140878, 17146,
+    284902, 55967, 140919, 3414, 30232, 132186, 55994, 137519, 31632, 17276, 117117, 229988,
+    360536, 65667, 330368, 55368, 273690, 271576, 241023, 273575, 116547, 65232, 351019, 152897,
+    294945, 424242, 65705, 56161, 16066, 113643, 149460, 126453, 341176, 287821, 391556, 118434,
+    327517, 144996, 56784, 415072, 19103, 305406, 237766, 251354, 288849, 192497, 332855, 155306,
+    311894, 178617, 240127, 59503, 59628, 345396, 356301, 372209, 342273, 37249, 386592, 292852,
+    23936, 215985, 66035, 307491, 418038, 348042, 362042, 60419, 193128, 121464, 156674, 278714,
+    420190, 24784, 219651, 141482, 382414, 302877, 298015, 405365, 325435, 409350, 342853, 395652,
+    60864, 134890, 400077, 359015, 252507, 78380, 122351, 240316, 366768, 265722, 239081, 141720,
+    409521, 138501, 382550, 395512, 185506, 138524, 279098, 380984, 248189]
+private theorem eq52 : m36 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-3, -4, 3) (1, 0, 1) c52
+  = m52 := by decide +kernel
+private noncomputable def c53 : List Nat :=
+  [26619, 102995, 78779, 109175, 160674, 161245, 83, 27157, 125129, 43791, 10117, 270382, 150263,
+    94295, 293645, 94577, 396002, 281563, 109293, 287441, 139942, 272018, 64464, 111551, 123074,
+    311041, 217543, 64854, 94700, 161399, 80481, 70679, 261015, 34848, 29274, 35107, 316107,
+    195864, 66499, 147736, 351950, 50203, 237184, 136882, 43890, 115749, 12241, 30718, 123187,
+    12084, 360388, 241200, 1917, 127728, 266962, 82201, 261380, 147378, 139088, 40735, 123627,
+    53017, 136579, 40790, 31147, 261979, 228379, 236650, 40261, 137257, 212727, 128691, 137311,
+    36528, 50176, 161995, 304537, 142443, 356894, 19422, 137948, 240096, 241662, 111040, 92211,
+    284290, 252441, 333328, 204518, 138441, 106803]
+private theorem eq53 : m52 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, 7) (1, 0, 1) c53
+  = m53 := by decide +kernel
+private theorem sp53 : fastSparse 24 30 m53 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c54 : List Nat :=
+  [266311, 160674, 161245, 139850, 125129, 10006, 37667, 27055, 136213, 10123, 139986, 441, 94342,
+    64564, 333719, 281563, 136362, 180187, 293867, 222471, 136351, 361421, 272018, 496, 463,
+    396002, 217543, 111551, 402494, 64854, 64464, 161399, 30718, 260952, 261015, 80610, 136614,
+    64117, 11735, 316107, 1913, 71816, 82075, 221395, 66499, 147736, 137257, 300215, 43890,
+    115749, 12241, 139354, 34848, 35107, 28113, 12084, 241200, 127728, 266962, 3972, 109689,
+    61890, 189246, 2876, 103672, 261380, 147378, 139088, 30976, 123627, 54932, 303236, 140652,
+    74367, 226877, 83145, 153214, 136821, 212727, 128691, 50203, 304537, 142443, 198814, 351685,
+    137948, 274420, 133701, 432515, 240096, 324353, 106803, 388886]
+private theorem eq54 : m52 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-5, -8, 5) (1, 0, 1) c54
+  = m54 := by decide +kernel
+private theorem sp54 : fastSparse 24 30 m54 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c55 : List Nat :=
+  [26656, 266311, 64496, 161245, 10006, 27157, 10485, 45786, 64564, 180187, 293645, 281563, 27055,
+    94322, 222471, 302146, 496, 300215, 111551, 94342, 243152, 46093, 139354, 287441, 10037,
+    217543, 37806, 163787, 61628, 27770, 30976, 463, 125631, 293190, 80481, 70679, 260952, 261015,
+    1385, 34848, 29274, 136614, 68518, 38116, 11735, 169848, 221395, 38376, 137257, 150263,
+    103511, 1593, 1433, 123187, 1830, 28113, 299009, 12090, 46730, 12355, 46780, 136663, 61890,
+    189246, 82075, 2181, 30972, 140250, 261380, 40733, 137016, 140652, 179456, 217993, 235019,
+    136821, 243874, 36528, 250674, 140480, 152669, 65654, 242456, 218455, 233965, 261822, 424799,
+    433247, 379486, 274420, 202303, 197341, 204081, 277038, 299894, 284290, 122101, 92932, 351537]
+private theorem eq55 : m52 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, 5) (1, 0, 1) c55
+  = m55 := by decide +kernel
+private theorem sp55 : fastSparse 24 30 m55 maskTab R11.flagTab = true := by decide +kernel
+private noncomputable def c56 : List Nat :=
+  [26656, 102995, 266311, 78779, 160674, 64496, 109175, 125129, 43791, 27157, 161245, 10485,
+    45786, 10117, 124461, 43714, 27055, 180187, 293645, 109293, 396002, 94577, 287441, 10037,
+    300215, 311041, 217543, 64854, 64464, 463, 80481, 70679, 260952, 261015, 35107, 11735, 27770,
+    316107, 46730, 147736, 237184, 95474, 254495, 80610, 101201, 34848, 29274, 123187, 1830,
+    28113, 299009, 38116, 12090, 61628, 360388, 1917, 61890, 189246, 2181, 30972, 147378, 139088,
+    40735, 267031, 137016, 31147, 228379, 136821, 128691, 36528, 250674, 50203, 304537, 242456,
+    137948, 274420, 197341, 111040, 249318, 400231, 280247, 284290, 146439, 258168, 395524,
+    141853]
+private theorem eq56 : m52 ||| fastAccum 10005 maskTab 15 pool (5, 3, 3) (-7, -8, 7) (1, 0, 1) c56
+  = m56 := by decide +kernel
+private theorem sp56 : fastSparse 24 30 m56 maskTab R11.flagTab = true := by decide +kernel
+
+private theorem done2 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-4,3) (1,0,1) R11.union m1 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq2
+    sp2
+private theorem done3 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-4,1) (1,0,1) R11.union m1 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq3
+    sp3
+private theorem done5 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-8,3) (1,0,1) R11.union m4 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq5
+    sp5
+private theorem done6 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-8,1) (1,0,1) R11.union m4 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq6
+    sp6
+private theorem done7 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-8,1) (1,0,1) R11.union m4 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq7
+    sp7
+private theorem done8 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-8,3) (1,0,1) R11.union m4 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq8
+    sp8
+private theorem done4 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-4,1) (1,0,1) R11.union m1 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq4 done5 done6 done7
+    done8
+private theorem done10 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-8,7) (1,0,1) R11.union m9 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq10
+    sp10
+private theorem done11 : Certified 23 29 dirs23 dirs29 (5,3,3) (3,-8,5) (1,0,1) R11.union m9 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq11
+    sp11
+private theorem done12 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-8,5) (1,0,1) R11.union m9 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq12
+    sp12
+private theorem done13 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-8,7) (1,0,1) R11.union m9 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq13
+    sp13
+private theorem done9 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-4,3) (1,0,1) R11.union m1 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq9 done10 done11
+    done12 done13
+private theorem done1 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-2,1) (1,0,1) R11.union m0 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq1 done2 done3 done4
+    done9
+private theorem done14 : Certified 23 29 dirs23 dirs29 (5,3,3) (1,-2,-1) (1,0,1) R11.union m0 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq14
+    sp14
+private theorem done17 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,-1) (1,0,1) R11.union m16 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq17
+    sp17
+private theorem done18 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,-3) (1,0,1) R11.union m16 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq18
+    sp18
+private theorem done19 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,-3) (1,0,1) R11.union m16 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq19
+    sp19
+private theorem done20 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,-1) (1,0,1) R11.union m16 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq20
+    sp20
+private theorem done16 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-4,-1) (1,0,1) R11.union m15 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq16 done17 done18
+    done19 done20
+private theorem done22 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,-5) (1,0,1) R11.union m21 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq22
+    sp22
+private theorem done23 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,-7) (1,0,1) R11.union m21 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq23
+    sp23
+private theorem done24 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,-7) (1,0,1) R11.union m21 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq24
+    sp24
+private theorem done25 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,-5) (1,0,1) R11.union m21 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq25
+    sp25
+private theorem done21 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-4,-3) (1,0,1) R11.union m15 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq21 done22 done23
+    done24 done25
+private theorem done27 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,-5) (1,0,1) R11.union m26 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq27
+    sp27
+private theorem done28 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,-7) (1,0,1) R11.union m26 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq28
+    sp28
+private theorem done29 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,-7) (1,0,1) R11.union m26 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq29
+    sp29
+private theorem done30 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,-5) (1,0,1) R11.union m26 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq30
+    sp30
+private theorem done26 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-4,-3) (1,0,1) R11.union m15 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq26 done27 done28
+    done29 done30
+private theorem done32 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,-1) (1,0,1) R11.union m31 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq32
+    sp32
+private theorem done33 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,-3) (1,0,1) R11.union m31 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq33
+    sp33
+private theorem done34 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,-3) (1,0,1) R11.union m31 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq34
+    sp34
+private theorem done35 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,-1) (1,0,1) R11.union m31 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq35
+    sp35
+private theorem done31 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-4,-1) (1,0,1) R11.union m15 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq31 done32 done33
+    done34 done35
+private theorem done15 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-2,-1) (1,0,1) R11.union m0 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq15 done16 done21
+    done26 done31
+private theorem done38 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,7) (1,0,1) R11.union m37 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq38
+    sp38
+private theorem done39 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,5) (1,0,1) R11.union m37 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq39
+    sp39
+private theorem done40 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,5) (1,0,1) R11.union m37 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq40
+    sp40
+private theorem done41 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,7) (1,0,1) R11.union m37 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq41
+    sp41
+private theorem done37 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-4,3) (1,0,1) R11.union m36 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq37 done38 done39
+    done40 done41
+private theorem done43 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,3) (1,0,1) R11.union m42 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq43
+    sp43
+private theorem done44 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-8,1) (1,0,1) R11.union m42 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq44
+    sp44
+private theorem done45 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,1) (1,0,1) R11.union m42 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq45
+    sp45
+private theorem done46 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-8,3) (1,0,1) R11.union m42 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq46
+    sp46
+private theorem done42 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-4,1) (1,0,1) R11.union m36 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq42 done43 done44
+    done45 done46
+private theorem done48 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,3) (1,0,1) R11.union m47 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq48
+    sp48
+private theorem done49 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,1) (1,0,1) R11.union m47 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq49
+    sp49
+private theorem done50 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,1) (1,0,1) R11.union m47 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq50
+    sp50
+private theorem done51 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,3) (1,0,1) R11.union m47 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq51
+    sp51
+private theorem done47 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-4,1) (1,0,1) R11.union m36 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq47 done48 done49
+    done50 done51
+private theorem done53 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,7) (1,0,1) R11.union m52 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq53
+    sp53
+private theorem done54 : Certified 23 29 dirs23 dirs29 (5,3,3) (-5,-8,5) (1,0,1) R11.union m52 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq54
+    sp54
+private theorem done55 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,5) (1,0,1) R11.union m52 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq55
+    sp55
+private theorem done56 : Certified 23 29 dirs23 dirs29 (5,3,3) (-7,-8,7) (1,0,1) R11.union m52 :=
+  fastTerminal (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok R11.flagTab_ok eq56
+    sp56
+private theorem done52 : Certified 23 29 dirs23 dirs29 (5,3,3) (-3,-4,3) (1,0,1) R11.union m36 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq52 done53 done54
+    done55 done56
+private theorem done36 : Certified 23 29 dirs23 dirs29 (5,3,3) (-1,-2,1) (1,0,1) R11.union m0 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq36 done37 done42
+    done47 done52
+private theorem done0 : Certified 23 29 dirs23 dirs29 (5,3,3) (0,-1,0) (1,0,1) R11.union 0 :=
+  fastBranch (H := 10005) (P := 24) (Q := 30) rfl rfl rfl maskTab_ok pool_ok eq0 done1 done14
+    done15 done36
+
+theorem complete : Certified 23 29 dirs23 dirs29 (5,3,3) (0,-1,0) (1,0,1) R11.union 0 :=
+  done0
+
+end Sun273568.Quad.Geo8.R11.NegY

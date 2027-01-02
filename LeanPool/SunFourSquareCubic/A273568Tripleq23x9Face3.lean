@@ -1,0 +1,740 @@
+/-
+Copyright (c) 2026 RuochengYan20 and QSMX816. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: RuochengYan20, QSMX816
+-/
+module
+
+public import LeanPool.SunFourSquareCubic.A273568TripleMoves23
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks23
+meta import LeanPool.SunFourSquareCubic.CertificateHex
+
+/-! # Tripleq23x9 -/
+
+@[expose] public section
+
+namespace Sun273568.Triples
+open Sun273568.Field
+
+
+/-- Subdivision tree `q23x9f3` for the tripleq23x9face3 case. -/
+noncomputable def q23x9f3Part0000 : Tree := (.leaf [o23x2522, o23x2827, o23x2805,
+    o23x7249])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0001 : Tree := (.leaf [o23x2199,o23x2076,o23x7406])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0002 : Tree := (.leaf [o23x2522,o23x2827,o23x7249,o23x2653])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0003 : Tree := (.leaf
+    [o23x2522,o23x2827,o23x7607,o23x7249,o23x2653])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0004 : Tree := (.split [o23x2070, o23x7234, o23x2200,
+    o23x7278, o23x7219, o23x2803, o23x7235,
+    o23x2422, o23x1982, o23x2136, o23x2137, o23x2634, o23x1945, o23x2858, o23x7248, o23x2307,
+    o23x7269, o23x2807, o23x7606] q23x9f3Part0000 q23x9f3Part0001 q23x9f3Part0002
+    q23x9f3Part0003)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0005 : Tree := (.leaf [o23x2803,
+   o23x7328, o23x2422, o23x2858])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0006 : Tree := (.leaf [o23x2148,o23x2326])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0007 : Tree := (.leaf [o23x2240,o23x2803,o23x2778])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0008 : Tree := (.leaf
+    [o23x2803,o23x2422,o23x1982,o23x2858,o23x7606])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0009 : Tree := (.split [o23x2199, o23x7311, o23x2076,
+    o23x2070, o23x7234, o23x7314, o23x2821, o23x2200,
+   o23x7278, o23x7235, o23x2634, o23x1945, o23x7268, o23x2807, o23x2270] q23x9f3Part0005
+    q23x9f3Part0006 q23x9f3Part0007 q23x9f3Part0008)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0010 : Tree := (.leaf [o23x2522, o23x7219, o23x7235,
+    o23x2137])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0011 : Tree := (.leaf [o23x2240,o23x2076,o23x7608,o23x7531])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0012 : Tree := (.leaf [o23x2522,o23x2240,o23x7531])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0013 : Tree := (.leaf [o23x2522,o23x2240,o23x7531])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0014 : Tree := (.split [o23x2199, o23x7311, o23x7234,
+    o23x7314, o23x2821, o23x2200, o23x2803, o23x2634,
+   o23x7607, o23x2653, o23x2807] q23x9f3Part0010 q23x9f3Part0011 q23x9f3Part0012
+    q23x9f3Part0013)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0015 : Tree := (.leaf [o23x2070, o23x2200,
+   o23x7219, o23x7529, o23x2137, o23x7269])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0016 : Tree := (.leaf
+    [o23x2070,o23x2200,o23x7219,o23x7529,o23x2137,o23x7269])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0017 : Tree := (.leaf [o23x2200,o23x7529,o23x2137])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0018 : Tree := (.leaf [o23x2070,o23x7219,o23x7529,o23x2392])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0019 : Tree := (.split [o23x2522, o23x7311, o23x7402,
+    o23x7234, o23x2803, o23x7235, o23x1982, o23x2827,
+   o23x2634, o23x2167, o23x7607, o23x2805, o23x2653, o23x2807] q23x9f3Part0015 q23x9f3Part0016
+    q23x9f3Part0017 q23x9f3Part0018)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0020 : Tree := (.split [o23x7215, o23x2349, o23x2712,
+    o23x7176, o23x7604,
+    o23x1971, o23x7209, o23x7218, o23x2267, o23x7241, o23x2350, o23x7260, o23x7415, o23x1975,
+    o23x7412, o23x2013, o23x7398, o23x7605, o23x2030, o23x2000, o23x7396, o23x7407, o23x7592,
+    o23x2016, o23x7183, o23x2019, o23x7222, o23x7309, o23x7403, o23x2586, o23x2235, o23x7197,
+    o23x7308, o23x2040, o23x2100, o23x7202, o23x2850, o23x2161, o23x2762, o23x7410, o23x7203,
+    o23x2347] q23x9f3Part0004 q23x9f3Part0009 q23x9f3Part0014 q23x9f3Part0019)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0021 : Tree := (.leaf [o23x7415,
+   o23x2276, o23x7412, o23x2270])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0022 : Tree := (.leaf [o23x2141])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0023 : Tree := (.leaf [o23x2571,o23x7312,o23x7412])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0024 : Tree := (.leaf [o23x7415,o23x2276,o23x7412])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0025 : Tree := (.split [o23x2349, o23x2712, o23x2148,
+    o23x1971, o23x7207,
+   o23x2030, o23x7396, o23x7235, o23x7268, o23x7195, o23x7309, o23x2762] q23x9f3Part0021
+    q23x9f3Part0022 q23x9f3Part0023 q23x9f3Part0024)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0026 : Tree := (.leaf [o23x7222])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0027 : Tree := (.leaf [o23x2181,o23x7222])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0028 : Tree := (.leaf [o23x2181])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0029 : Tree := (.leaf [o23x7316,o23x7222])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0030 : Tree := (.split [o23x2141, o23x2229, o23x7312,
+    o23x2148, o23x2282, o23x7226, o23x2080, o23x2030,
+   o23x7330, o23x2778, o23x2021, o23x2335] q23x9f3Part0026 q23x9f3Part0027 q23x9f3Part0028
+    q23x9f3Part0029)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0031 : Tree := (.leaf [o23x7605, o23x2335])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0032 : Tree := (.leaf [o23x2141,o23x2205,o23x7226,o23x2335])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0033 : Tree := (.leaf [o23x2141,o23x7611,o23x2205])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0034 : Tree := (.leaf [o23x2205,o23x7412,o23x7605])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0035 : Tree := (.split [o23x2571, o23x2181, o23x2229,
+    o23x7312, o23x2148, o23x2282, o23x2080, o23x7316,
+   o23x2649, o23x2021] q23x9f3Part0031 q23x9f3Part0032 q23x9f3Part0033 q23x9f3Part0034)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0036 : Tree := (.leaf [o23x2349, o23x2148, o23x7396,
+    o23x7203])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0037 : Tree := (.leaf
+    [o23x2349,o23x2571,o23x7312,o23x2148,o23x7396])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0038 : Tree := (.leaf [o23x2571,o23x2148,o23x7396])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0039 : Tree := (.leaf [o23x2349,o23x7531,o23x7396,o23x7203])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0040 : Tree := (.split [o23x7477, o23x2821, o23x2557,
+    o23x7412, o23x7605, o23x7592, o23x2634, o23x2649,
+   o23x7612, o23x7613, o23x7614, o23x2762] q23x9f3Part0036 q23x9f3Part0037 q23x9f3Part0038
+    q23x9f3Part0039)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0041 : Tree := (.split [o23x7215, o23x2240, o23x2199,
+    o23x7311, o23x2076, o23x7176, o23x2077, o23x7314,
+   o23x2081, o23x7209, o23x2164, o23x7218, o23x2200, o23x2267, o23x7608, o23x7241, o23x7259,
+   o23x7260, o23x7278, o23x7279, o23x2013, o23x7398, o23x7329, o23x7262, o23x2016, o23x7183,
+   o23x2218, o23x2019, o23x2796, o23x7390, o23x7411, o23x2040, o23x7609, o23x7202, o23x7397,
+   o23x7610, o23x2347, o23x2139] q23x9f3Part0025 q23x9f3Part0030 q23x9f3Part0035
+    q23x9f3Part0040)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0042 : Tree := (.leaf [o23x2349, o23x2076, o23x7176,
+   o23x2016, o23x7607, o23x7203])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0043 : Tree := (.leaf [o23x2571,o23x2076])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0044 : Tree := (.leaf [o23x2571,o23x2526,o23x2889])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0045 : Tree := (.leaf [o23x7461,o23x2571,o23x7607])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0046 : Tree := (.split [o23x2522, o23x7215, o23x7477,
+    o23x2200, o23x2572, o23x7412,
+   o23x7454, o23x7329, o23x7605, o23x7531, o23x7592, o23x7183, o23x2019, o23x2643, o23x7619,
+   o23x7390, o23x7620, o23x7202, o23x2798, o23x2762] q23x9f3Part0042 q23x9f3Part0043
+    q23x9f3Part0044 q23x9f3Part0045)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0047 : Tree := (.leaf [o23x2076, o23x7312, o23x2282,
+    o23x7605,
+   o23x7397])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0048 : Tree := (.leaf [o23x2076,o23x7312,o23x2282,o23x2528])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0049 : Tree := (.leaf
+    [o23x2590,o23x7312,o23x2282,o23x2528,o23x7333,o23x2798])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0050 : Tree := (.leaf
+    [o23x2522,o23x2528,o23x7531,o23x7619,o23x2798])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0051 : Tree := (.split [o23x7215, o23x2571, o23x7611,
+    o23x2181, o23x2205, o23x2526, o23x2229, o23x2148,
+   o23x2077, o23x7259, o23x7260, o23x7278, o23x7279, o23x7329, o23x2889, o23x2019, o23x7390,
+   o23x7609, o23x7202, o23x7621, o23x7606] q23x9f3Part0047 q23x9f3Part0048 q23x9f3Part0049
+    q23x9f3Part0050)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0052 : Tree := (.leaf [o23x2007, o23x7279, o23x2799,
+   o23x7625])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0053 : Tree := (.leaf [o23x7215,o23x7312,o23x7279])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0054 : Tree := (.leaf [o23x2332,o23x7279,o23x2799,o23x2595])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0055 : Tree := (.leaf [o23x2332,o23x2762])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0056 : Tree := (.split [o23x2522, o23x2141, o23x7611,
+    o23x2181, o23x2205, o23x2526, o23x2229, o23x2547,
+   o23x2528, o23x7329, o23x2219, o23x7531, o23x2822, o23x2050, o23x2796, o23x2800, o23x7390,
+   o23x7622, o23x7623, o23x2798, o23x7624, o23x2407] q23x9f3Part0052 q23x9f3Part0053
+    q23x9f3Part0054 q23x9f3Part0055)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0057 : Tree := (.leaf [o23x2007, o23x7402,
+   o23x7605, o23x2019, o23x7202])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0058 : Tree := (.leaf
+    [o23x2007,o23x2181,o23x2019,o23x2050,o23x7202])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0059 : Tree := (.leaf [o23x2141,o23x2007,o23x7402])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0060 : Tree := (.leaf [o23x2141,o23x7402,o23x7623])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0061 : Tree := (.split [o23x7461, o23x7423, o23x2571,
+    o23x7477, o23x7611, o23x2478, o23x7626, o23x7454,
+   o23x2803, o23x2219, o23x7531, o23x7592, o23x2822, o23x7627, o23x2643, o23x7619, o23x7628,
+   o23x7607, o23x2797, o23x7629, o23x2798, o23x2762, o23x7624] q23x9f3Part0057 q23x9f3Part0058
+    q23x9f3Part0059 q23x9f3Part0060)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0062 : Tree := (.split [o23x2240, o23x2199, o23x7311,
+    o23x7314, o23x2821, o23x2081, o23x2557, o23x7209,
+   o23x2164, o23x7218, o23x7277, o23x7608, o23x2013, o23x7529, o23x7530, o23x7262, o23x2781,
+   o23x2322, o23x7316, o23x2634, o23x2649, o23x7615, o23x2783, o23x2787, o23x7612, o23x2653,
+   o23x7616, o23x2789, o23x2808, o23x7411, o23x7617, o23x2791, o23x7618, o23x2347, o23x7539,
+   o23x2794, o23x7541] q23x9f3Part0046 q23x9f3Part0051 q23x9f3Part0056 q23x9f3Part0061)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0063 : Tree := (.leaf [o23x1964,
+   o23x2019, o23x2167, o23x2392])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0064 : Tree := (.leaf [o23x7215,o23x2240,o23x7234])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0065 : Tree := (.leaf [o23x2240,o23x2821,o23x7531,o23x2019])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0066 : Tree := (.leaf [o23x7234,o23x2416,o23x7531,o23x2392])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0067 : Tree := (.split [o23x7461, o23x7257, o23x7176,
+    o23x7255, o23x2070, o23x7402, o23x7241, o23x2013,
+   o23x2422, o23x2016, o23x1982, o23x7393, o23x7634, o23x7202, o23x7203] q23x9f3Part0063
+    q23x9f3Part0064 q23x9f3Part0065 q23x9f3Part0066)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0068 : Tree := (.leaf [o23x7215, o23x7402, o23x2200])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0069 : Tree := (.leaf [o23x7215,o23x2199])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0070 : Tree := (.leaf [o23x7461,o23x7402])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0071 : Tree := (.leaf [o23x7461,o23x7402,o23x1982])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0072 : Tree := (.split [o23x2240, o23x2007, o23x7176,
+    o23x2821, o23x7218, o23x2350, o23x7260, o23x7605,
+   o23x7531, o23x2016, o23x7393, o23x2019, o23x2050, o23x2100, o23x7202, o23x7618, o23x7203,
+   o23x2347] q23x9f3Part0068 q23x9f3Part0069 q23x9f3Part0070 q23x9f3Part0071)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0073 : Tree := (.leaf [o23x7176, o23x7260, o23x7393,
+    o23x7202])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0074 : Tree := (.leaf [o23x7260,o23x7393,o23x2789,o23x7202])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0075 : Tree := (.leaf
+    [o23x7611,o23x2478,o23x7627,o23x2608,o23x7462])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0076 : Tree := (.leaf
+    [o23x2478,o23x7627,o23x2608,o23x7468,o23x7462])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0077 : Tree := (.split [o23x7461, o23x2240, o23x2205,
+    o23x2070, o23x7402, o23x7422, o23x7531, o23x7635,
+   o23x7636, o23x2464, o23x2808, o23x7637, o23x7618, o23x2840, o23x2347, o23x7624] q23x9f3Part0073
+    q23x9f3Part0074 q23x9f3Part0075 q23x9f3Part0076)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0078 : Tree := (.leaf [o23x7611, o23x7176, o23x7260,
+   o23x2016, o23x1982])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0079 : Tree := (.leaf
+    [o23x7176,o23x7260,o23x2016,o23x1982,o23x7202])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0080 : Tree := (.leaf
+    [o23x2608,o23x2840,o23x2405,o23x2473,o23x7462])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0081 : Tree := (.leaf
+    [o23x7469,o23x7565,o23x1982,o23x7559,o23x7638,o23x2405])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0082 : Tree := (.split [o23x7461, o23x2240, o23x2070,
+    o23x7402, o23x2416, o23x7422, o23x7531, o23x7393,
+   o23x7635, o23x7636, o23x2464, o23x7637, o23x7468] q23x9f3Part0078 q23x9f3Part0079
+    q23x9f3Part0080 q23x9f3Part0081)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0083 : Tree := (.split [o23x2522, o23x2349, o23x2712,
+    o23x7311, o23x7604, o23x7630, o23x1971, o23x7314,
+   o23x2557, o23x7209, o23x2164, o23x2267, o23x7412, o23x7398, o23x7529, o23x7454, o23x2803,
+   o23x7592, o23x7183, o23x2822, o23x2425, o23x2781, o23x2634, o23x2643, o23x7631, o23x7628,
+   o23x7607, o23x2805, o23x1993, o23x7632, o23x7620, o23x2653, o23x7403, o23x7616, o23x2797,
+   o23x7629, o23x2235, o23x7308, o23x2807, o23x7633, o23x7623, o23x2850, o23x2798, o23x2762]
+    q23x9f3Part0067 q23x9f3Part0072 q23x9f3Part0077 q23x9f3Part0082)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0084 : Tree := (.split [o23x7256, o23x7214, o23x2174,
+    o23x7230, o23x7225, o23x7594, o23x2055,
+    o23x2765, o23x7595, o23x2143, o23x2298, o23x7307, o23x7280, o23x2809, o23x7399, o23x7532,
+    o23x7596, o23x7597, o23x7413, o23x7598, o23x7404, o23x7240, o23x7405, o23x7599, o23x2220,
+    o23x7401, o23x7408, o23x2770, o23x7250, o23x2771, o23x2518, o23x7229, o23x7271, o23x2338,
+    o23x2339, o23x7600, o23x7272, o23x2866, o23x7601, o23x7331, o23x2667, o23x7602, o23x2775,
+    o23x2107, o23x2354, o23x7603] q23x9f3Part0020 q23x9f3Part0041 q23x9f3Part0062
+    q23x9f3Part0083)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0085 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0086 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0087 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0088 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0089 : Tree := (.split [o23x7176,
+   o23x2657, o23x7263, o23x2054, o23x7330] q23x9f3Part0085 q23x9f3Part0086 q23x9f3Part0087
+    q23x9f3Part0088)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0090 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0091 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0092 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0093 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0094 : Tree := (.split
+    [o23x1924,o23x2205,o23x2162,o23x7263,o23x2054] q23x9f3Part0090 q23x9f3Part0091
+    q23x9f3Part0092 q23x9f3Part0093)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0095 : Tree := (.leaf [o23x2657])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0096 : Tree := (.leaf [o23x2526])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0097 : Tree := (.leaf [o23x2526])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0098 : Tree := (.leaf [o23x2526])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0099 : Tree := (.split
+    [o23x2205,o23x2162,o23x7291,o23x7263,o23x2649] q23x9f3Part0095 q23x9f3Part0096
+    q23x9f3Part0097 q23x9f3Part0098)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0100 : Tree := (.leaf [o23x7263])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0101 : Tree := (.leaf [o23x2162,o23x7263])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0102 : Tree := (.leaf [o23x2526])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0103 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0104 : Tree := (.split [o23x2205,o23x2657,o23x7413,o23x7598]
+    q23x9f3Part0100 q23x9f3Part0101 q23x9f3Part0102 q23x9f3Part0103)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0105 : Tree := (.split [o23x2141,
+   o23x7215, o23x7256, o23x7214, o23x2076, o23x7312, o23x2077, o23x2282, o23x7594, o23x7226,
+   o23x2242, o23x2080, o23x7258, o23x2143, o23x7218, o23x7277, o23x7259, o23x7260, o23x7278,
+   o23x2528, o23x7299, o23x7261, o23x2030, o23x7300, o23x7333, o23x7303, o23x2019, o23x2090,
+   o23x2595, o23x2768, o23x2808, o23x2098, o23x7397, o23x2335, o23x2225] q23x9f3Part0089
+    q23x9f3Part0094 q23x9f3Part0099 q23x9f3Part0104)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0106 : Tree := (.leaf [o23x7175, o23x1924])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0107 : Tree := (.leaf [o23x7175,o23x2143])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0108 : Tree := (.leaf [o23x7641])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0109 : Tree := (.leaf [o23x2143])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0110 : Tree := (.split [o23x2829, o23x2076, o23x7264,
+    o23x2768,
+   o23x2808] q23x9f3Part0106 q23x9f3Part0107 q23x9f3Part0108 q23x9f3Part0109)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0111 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0112 : Tree := (.leaf [o23x7322])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0113 : Tree := (.leaf [o23x7322])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0114 : Tree := (.leaf [o23x7322])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0115 : Tree := (.split [o23x2201,o23x2076,o23x7323]
+    q23x9f3Part0111 q23x9f3Part0112 q23x9f3Part0113 q23x9f3Part0114)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0116 : Tree := (.leaf [o23x2201,o23x2526,o23x7322])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0117 : Tree := (.leaf [o23x2829,o23x2076])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0118 : Tree := (.leaf [o23x2201,o23x2076])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0119 : Tree := (.leaf [o23x2590])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0120 : Tree := (.leaf [o23x2076,o23x2649])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0121 : Tree := (.split [o23x2526,o23x7641,o23x2768,o23x2808]
+    q23x9f3Part0117 q23x9f3Part0118 q23x9f3Part0119 q23x9f3Part0120)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0122 : Tree := (.split [o23x2141, o23x7215, o23x7256,
+    o23x2205, o23x7312, o23x2077, o23x2282, o23x2031,
+   o23x7226, o23x2242, o23x2080, o23x7258, o23x2183, o23x7314, o23x2162, o23x2947, o23x7277,
+   o23x7291, o23x7259, o23x2528, o23x1975, o23x7219, o23x7261, o23x2030, o23x7300, o23x2086,
+   o23x7333, o23x7263, o23x2019, o23x2090, o23x2595, o23x1950, o23x7319, o23x2098, o23x2105,
+   o23x7274, o23x2335, o23x2225, o23x2112] q23x9f3Part0110 q23x9f3Part0115 q23x9f3Part0116
+    q23x9f3Part0121)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0123 : Tree := (.leaf [o23x7256, o23x2031])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0124 : Tree := (.leaf [o23x7256,o23x2076])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0125 : Tree := (.leaf [o23x2242,o23x7300,o23x7303])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0126 : Tree := (.leaf [o23x2525,o23x2242,o23x7300,o23x7303])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0127 : Tree := (.leaf [o23x2525,o23x7643])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0128 : Tree := (.leaf [o23x2525,o23x7303,o23x7644])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0129 : Tree := (.split [o23x2076,o23x7226,o23x2555]
+    q23x9f3Part0125 q23x9f3Part0126 q23x9f3Part0127 q23x9f3Part0128)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0130 : Tree := (.leaf
+    [o23x2547,o23x7594,o23x7226,o23x2242,o23x2649])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0131 : Tree := (.leaf [o23x7226,o23x2242])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0132 : Tree := (.leaf [o23x2547,o23x7594,o23x7226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0133 : Tree := (.leaf [o23x2547,o23x7594,o23x2649])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0134 : Tree := (.split [o23x7300,o23x7303,o23x2555]
+    q23x9f3Part0130 q23x9f3Part0131 q23x9f3Part0132 q23x9f3Part0133)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0135 : Tree := (.split [o23x2201, o23x2141, o23x7215,
+    o23x2590, o23x7304, o23x2205, o23x2526, o23x7312,
+   o23x2077, o23x2282, o23x2080, o23x7258, o23x7314, o23x2081, o23x7291, o23x7261, o23x7322,
+   o23x7263, o23x7340, o23x2118, o23x2595, o23x2796, o23x7318, o23x7642, o23x2279, o23x2225]
+    q23x9f3Part0123 q23x9f3Part0124 q23x9f3Part0129 q23x9f3Part0134)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0136 : Tree := (.leaf [o23x2076, o23x7260, o23x7397])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0137 : Tree := (.leaf [o23x2031,o23x2162,o23x7260,o23x7397])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0138 : Tree := (.leaf [o23x2590,o23x2162,o23x2098,o23x7397])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0139 : Tree := (.leaf [o23x2590,o23x7529])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0140 : Tree := (.split [o23x2141, o23x7215, o23x2077,
+    o23x2282, o23x2143, o23x7259, o23x7278,
+   o23x7600, o23x7610, o23x2775, o23x2225] q23x9f3Part0136 q23x9f3Part0137 q23x9f3Part0138
+    q23x9f3Part0139)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0141 : Tree := (.leaf [o23x7226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0142 : Tree := (.leaf [o23x7226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0143 : Tree := (.leaf [o23x7226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0144 : Tree := (.leaf [o23x2247])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0145 : Tree := (.split [o23x2141, o23x7215, o23x2590,
+    o23x2077, o23x2282, o23x2242, o23x2162, o23x7259,
+   o23x7219, o23x2225] q23x9f3Part0141 q23x9f3Part0142 q23x9f3Part0143 q23x9f3Part0144)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0146 : Tree := (.leaf [o23x2279, o23x2225])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0147 : Tree := (.leaf [o23x2201,o23x2242,o23x2225])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0148 : Tree := (.leaf [o23x2201,o23x2279,o23x2225])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0149 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0150 : Tree := (.split [o23x2141, o23x7215, o23x2590,
+    o23x2282, o23x2547, o23x2162, o23x7219, o23x2251] q23x9f3Part0146 q23x9f3Part0147
+    q23x9f3Part0148 q23x9f3Part0149)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0151 : Tree := (.leaf [o23x7215, o23x2765, o23x7278,
+    o23x7529, o23x2775, o23x7603])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0152 : Tree := (.leaf [o23x7215,o23x7648,o23x2775,o23x2225])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0153 : Tree := (.leaf [o23x7257,o23x7648,o23x7383])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0154 : Tree := (.leaf [o23x7461,o23x7423,o23x2765,o23x7529])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0155 : Tree := (.split [o23x2141, o23x2590, o23x7230,
+    o23x2282, o23x2547, o23x2162, o23x2298, o23x7596,
+   o23x2822, o23x7647] q23x9f3Part0151 q23x9f3Part0152 q23x9f3Part0153 q23x9f3Part0154)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0156 : Tree := (.split [o23x7256, o23x7214, o23x7611,
+    o23x2205, o23x2526, o23x7312, o23x7594, o23x2557,
+   o23x7277, o23x7608, o23x2657, o23x2528, o23x2012, o23x7530, o23x7300, o23x2889, o23x7532,
+   o23x7645, o23x2263, o23x7333, o23x7303, o23x7404, o23x2019, o23x2649, o23x2050, o23x2675,
+   o23x2595, o23x2796, o23x7390, o23x2768, o23x2789, o23x7646, o23x2808, o23x2945, o23x7601,
+   o23x7624] q23x9f3Part0140 q23x9f3Part0145 q23x9f3Part0150 q23x9f3Part0155)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0157 : Tree := (.split [o23x2240, o23x2199, o23x2571,
+    o23x7311, o23x2181, o23x2229, o23x2148, o23x2164,
+   o23x2200, o23x7279, o23x2013, o23x2809, o23x7329, o23x2207, o23x7262, o23x7335, o23x7639,
+   o23x2184, o23x2322, o23x7316, o23x2177, o23x7640, o23x7265, o23x7268, o23x2787, o23x2810,
+   o23x7408, o23x2812, o23x7343, o23x2770, o23x2025, o23x7411, o23x2173, o23x7609, o23x2193,
+   o23x2930, o23x7623, o23x7301, o23x7334, o23x2941, o23x7321, o23x2814] q23x9f3Part0105
+    q23x9f3Part0122 q23x9f3Part0135 q23x9f3Part0156)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0158 : Tree := (.leaf [o23x7312, o23x7279, o23x7529,
+   o23x2263, o23x2050, o23x2608, o23x2798])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0159 : Tree := (.leaf
+    [o23x7257,o23x7312,o23x2282,o23x7279,o23x7513,o23x2050,o23x7383])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0160 : Tree := (.leaf
+    [o23x7469,o23x2829,o23x7312,o23x2263,o23x7513,o23x7383,o23x7607])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0161 : Tree := (.leaf
+    [o23x2332,o23x7482,o23x7529,o23x7513,o23x2542,o23x2608,o23x2798,o23x7540])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0162 : Tree := (.split [o23x7461, o23x7423, o23x7225,
+    o23x7595, o23x2163, o23x2904,
+   o23x7596, o23x7636, o23x7408, o23x2025, o23x7331] q23x9f3Part0158 q23x9f3Part0159
+    q23x9f3Part0160 q23x9f3Part0161)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0163 : Tree := (.leaf [o23x7469, o23x7461, o23x7214,
+    o23x2180])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0164 : Tree := (.leaf
+    [o23x2201,o23x2180,o23x7482,o23x2279,o23x2225])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0165 : Tree := (.leaf [o23x7469,o23x2201,o23x2180,o23x2086])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0166 : Tree := (.leaf
+    [o23x7461,o23x2201,o23x7482,o23x7313,o23x7513])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0167 : Tree := (.split [o23x2199, o23x7257, o23x2181,
+    o23x7312, o23x2282, o23x7314, o23x7279, o23x7333,
+   o23x2649, o23x7383, o23x7408, o23x7655, o23x2025, o23x2544, o23x7656, o23x7657, o23x2555]
+    q23x9f3Part0163 q23x9f3Part0164 q23x9f3Part0165 q23x9f3Part0166)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0168 : Tree := (.leaf [o23x7461, o23x7257, o23x2181])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0169 : Tree := (.leaf
+    [o23x7257,o23x2525,o23x2181,o23x2086,o23x7475,o23x7385,o23x7658,o23x7268])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0170 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0171 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0172 : Tree := (.split [o23x7469, o23x2201, o23x7482,
+    o23x7313, o23x7513, o23x7607, o23x7656, o23x2555,
+   o23x2896, o23x7540] q23x9f3Part0168 q23x9f3Part0169 q23x9f3Part0170 q23x9f3Part0171)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0173 : Tree := (.leaf [o23x2332, o23x7462])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0174 : Tree := (.leaf [o23x7281,o23x7596])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0175 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0176 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0177 : Tree := (.split [o23x7469, o23x7461, o23x7423,
+    o23x2829, o23x7513, o23x7607, o23x7636, o23x7540,
+   o23x7603] q23x9f3Part0173 q23x9f3Part0174 q23x9f3Part0175 q23x9f3Part0176)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0178 : Tree := (.split [o23x2240, o23x7611, o23x2205,
+    o23x2229, o23x2547,
+   o23x7594, o23x2081, o23x7652, o23x2557, o23x7298, o23x7292, o23x7422, o23x7653, o23x7531,
+   o23x7262, o23x2231, o23x7639, o23x2322, o23x2827, o23x7640, o23x7265, o23x7285, o23x2800,
+   o23x7401, o23x2812, o23x7622, o23x7654, o23x7623, o23x7334, o23x2828, o23x2169, o23x7606,
+   o23x2407, o23x2226] q23x9f3Part0162 q23x9f3Part0167 q23x9f3Part0172 q23x9f3Part0177)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0179 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0180 : Tree := (.leaf [o23x2525,o23x7340])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0181 : Tree := (.leaf [o23x2525])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0182 : Tree := (.leaf [o23x2525])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0183 : Tree := (.split [o23x2180,
+   o23x7257, o23x2547, o23x7594, o23x7292, o23x7279, o23x7262, o23x7268, o23x7656, o23x2225]
+    q23x9f3Part0179 q23x9f3Part0180 q23x9f3Part0181 q23x9f3Part0182)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0184 : Tree := (.leaf [o23x2547,
+   o23x7656])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0185 : Tree := (.leaf [o23x2480,o23x7643])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0186 : Tree := (.leaf [o23x2547,o23x2480])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0187 : Tree := (.leaf [o23x2547,o23x2480])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0188 : Tree := (.split [o23x7257, o23x2525, o23x2076,
+    o23x2476, o23x7414, o23x7262, o23x2936] q23x9f3Part0184 q23x9f3Part0185 q23x9f3Part0186
+    q23x9f3Part0187)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0189 : Tree := (.leaf [o23x7594,
+   o23x7262, o23x7268])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0190 : Tree := (.leaf [o23x7257,o23x7268])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0191 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0192 : Tree := (.leaf [o23x7594])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0193 : Tree := (.split [o23x7387, o23x2525, o23x2076,
+    o23x2547, o23x2480, o23x2936, o23x7416] q23x9f3Part0189 q23x9f3Part0190 q23x9f3Part0191
+    q23x9f3Part0192)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0194 : Tree := (.leaf [o23x7292, o23x7262,
+   o23x7268])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0195 : Tree := (.leaf [o23x7262,o23x7268])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0196 : Tree := (.leaf [])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0197 : Tree := (.leaf [o23x7513])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0198 : Tree := (.split [o23x7469, o23x2525, o23x2547,
+    o23x7594, o23x2476, o23x2480] q23x9f3Part0194 q23x9f3Part0195 q23x9f3Part0196
+    q23x9f3Part0197)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0199 : Tree := (.split [o23x2201, o23x2240, o23x2199,
+    o23x7304, o23x2181, o23x2205, o23x2229, o23x2148,
+   o23x7604, o23x7482, o23x2081, o23x2582, o23x7291, o23x7298, o23x7231, o23x2115, o23x7261,
+   o23x2086, o23x7494, o23x2904, o23x2263, o23x7639, o23x7475, o23x7322, o23x7263, o23x7385,
+   o23x7395, o23x2118, o23x7658, o23x7383, o23x7285, o23x2812, o23x2555] q23x9f3Part0183
+    q23x9f3Part0188 q23x9f3Part0193 q23x9f3Part0198)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0200 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0201 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0202 : Tree := (.split [o23x2141, o23x2590, o23x2174,
+    o23x2526, o23x2621, o23x7648, o23x2183, o23x2821,
+   o23x2162, o23x2216, o23x2440, o23x2143, o23x2947, o23x7608, o23x2528, o23x7307, o23x2599,
+   o23x7329, o23x2219, o23x7530, o23x2481, o23x7335, o23x2184, o23x2822, o23x2564, o23x2177,
+   o23x7404, o23x7649, o23x7484, o23x2899, o23x2595, o23x2796, o23x7647, o23x7642, o23x2573,
+   o23x7650, o23x2826, o23x7485, o23x2808, o23x7651, o23x2514, o23x2667, o23x2158, o23x2671,
+   o23x7624, o23x2819, o23x7332] q23x9f3Part0178 q23x9f3Part0199 q23x9f3Part0200
+    q23x9f3Part0201)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0203 : Tree := (.leaf [o23x7469, o23x2632, o23x1982,
+    o23x7404])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0204 : Tree := (.leaf
+    [o23x2267,o23x7183,o23x2904,o23x7601,o23x7623,o23x2347])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0205 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0206 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0207 : Tree := (.split [o23x2240, o23x7314, o23x2143,
+    o23x2350, o23x2478, o23x7559,
+   o23x7599, o23x7628, o23x7403, o23x7468, o23x7331, o23x2850, o23x2405, o23x2354] q23x9f3Part0203
+    q23x9f3Part0204 q23x9f3Part0205 q23x9f3Part0206)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0208 : Tree := (.leaf [o23x2267,o23x2219,o23x7623])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0209 : Tree := (.leaf [o23x2267,o23x2219])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0210 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0211 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0212 : Tree := (.split
+    [o23x2141,o23x2240,o23x2547,o23x2143,o23x7331] q23x9f3Part0208 q23x9f3Part0209
+    q23x9f3Part0210 q23x9f3Part0211)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0213 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0214 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0215 : Tree := (.split [o23x7477, o23x7611, o23x2332,
+    o23x2070, o23x7604, o23x7225, o23x7402, o23x2055, o23x2765,
+   o23x7595, o23x2557, o23x7209, o23x7254, o23x2416, o23x7398, o23x7626, o23x2809, o23x7454,
+   o23x7592, o23x7596, o23x7597, o23x7627, o23x2218, o23x2634, o23x2643, o23x2381, o23x7641,
+   o23x2220, o23x7607, o23x7632, o23x7620, o23x2653, o23x7637, o23x2608, o23x2798, o23x2107,
+   o23x7446, o23x7462] q23x9f3Part0207 q23x9f3Part0212 q23x9f3Part0213 q23x9f3Part0214)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0216 : Tree := (.leaf [o23x2267])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0217 : Tree := (.leaf [o23x7648,o23x2267])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0218 : Tree := (.leaf [o23x7648,o23x7329,o23x2595])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0219 : Tree := (.leaf [o23x7648,o23x7329,o23x2595])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0220 : Tree := (.split [o23x7477, o23x7225, o23x7402,
+    o23x7454, o23x7597, o23x2781, o23x2218, o23x7607, o23x2608,
+   o23x7331] q23x9f3Part0216 q23x9f3Part0217 q23x9f3Part0218 q23x9f3Part0219)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0221 : Tree := (.leaf [o23x2781,
+   o23x2218, o23x7607, o23x7623, o23x7446, o23x7462, o23x7603, o23x2226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0222 : Tree := (.leaf
+    [o23x2181,o23x2781,o23x2595,o23x7623,o23x7603])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0223 : Tree := (.leaf
+    [o23x7513,o23x2595,o23x7623,o23x7540,o23x7446,o23x7462,o23x2611,o23x7603,o23x2226])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0224 : Tree := (.leaf
+    [o23x2781,o23x2218,o23x7607,o23x7446,o23x7462,o23x2611,o23x7603])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0225 : Tree := (.split [o23x2229, o23x7225, o23x7648,
+    o23x7329, o23x7647, o23x2608, o23x7331] q23x9f3Part0221 q23x9f3Part0222 q23x9f3Part0223
+    q23x9f3Part0224)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0226 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0227 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0228 : Tree := (.split [o23x2141, o23x2240, o23x7611,
+    o23x2205, o23x2526, o23x2332, o23x2547, o23x7594,
+   o23x2055, o23x7314, o23x2149, o23x2143, o23x2809, o23x2219, o23x2904, o23x7596, o23x2634,
+   o23x7662, o23x2220, o23x7612, o23x2808, o23x2798, o23x7618, o23x2819, o23x7663] q23x9f3Part0220
+    q23x9f3Part0225 q23x9f3Part0226 q23x9f3Part0227)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0229 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0230 : Tree := (.leaf [o23x7460])
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0231 : Tree := (.split [o23x7461, o23x7423, o23x2174,
+    o23x2580, o23x7230, o23x7630, o23x2164, o23x7412,
+   o23x7529, o23x7530, o23x7531, o23x2633, o23x2822, o23x2827, o23x7635, o23x7659, o23x7631,
+   o23x7636, o23x7420, o23x7616, o23x2797, o23x7629, o23x7660, o23x7334, o23x7661, o23x2514,
+   o23x2838, o23x2839, o23x2840, o23x7539, o23x2473, o23x2407, o23x7332, o23x7541] q23x9f3Part0215
+    q23x9f3Part0228 q23x9f3Part0229 q23x9f3Part0230)
+/-- Generated certificate helper. -/
+noncomputable def q23x9f3Part0232 : Tree := (.split [] q23x9f3Part0084 q23x9f3Part0157
+    q23x9f3Part0202 q23x9f3Part0231)
+
+/-- Generated certificate tree. -/
+noncomputable def q23x9f3 : Tree := q23x9f3Part0232
+theorem okq23x9f3 : (covered 23 dirs23 (4, 1, 2) (0, -1, 0) (1, 0, 1) q23x9f3 |||
+  (sunMask% [
+      "8z346/1z42/1z133/8z96/8z208/8z30/8z592/4004z83/11z21/2z13/21z46/4z98/1z106/442",
+      "210000004z42/44z13/440210000004z42/84z13/4422900014a408z86/302z11/c28000000500",
+      "14z13/8z122/2z39/1402084z10/80500000042z16/5000008z20/2200004z45/2z93/2z61/208",
+      "4001z16/42z16/1z16/81c108000000e084z24/6086084108z10/4z88/2018z10/8020000000c0",
+      "0006002z13/1z62/2000001084z111/cc2z12/4c27100018c44z23/44z151/18z27/2z106/8018",
+      "003z24/2z151/2z10/4z86/1z340/210042z16/180000002z73/1z11/20000000054z11/80001z",
+      "11/14z26/4z395/8z910/808z26/1z207/a8z26/2z12/1z205/2108z45/2000000004z106/8400",
+      "08003308000000004c221000108400"]))
+  =
+  (sunMask% [
+      "g6210/"])
+  := by
+  rw [← fastCovered_eq masks23_checked]
+  decide +kernel
+
+end Sun273568.Triples

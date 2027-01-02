@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sun's four-square cubic conjecture
+  description: Conjecture 4.4(ii) in Sun's refinement of Lagrange's four-square theorem.
+  authors: [RuochengYan20, QSMX816]
+  license: Apache-2.0
+classification:
+  msc2020: [11E25, 11D09]
+sources:
+- title: Refining Lagrange's four-square theorem
+  authors: [Zhi-Wei Sun]
+  id: https://arxiv.org/abs/1604.06723v14
+  type: paper
+  relationship: formalizes
+  note: Conjecture 4.4(ii), page 18.
+related_formalizations:
+- name: A273568-Lean
+  id: https://github.com/RuochengYan20/A273568-Lean/tree/3ae44d695ee00216584bd90606d9c9e5c5c6b
+  relationship: adapts
+status:
+  main_results:
+  - declaration: Sun273568.a273568_complete
+automation:
+  methods:
+  - method: other
+    notes: Deterministic JavaScript generators supply finite certificate data for Lean's kernel checks.
+review:
+  status: self-assessed
+  notes: Upstream published source, certificate generators, and recorded build and axiom checks.
+prover:
+  name: Lean
+  version: v4.36.0
