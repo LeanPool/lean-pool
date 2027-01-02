@@ -847,6 +847,7 @@ noncomputable def cutsR0X10T12BatchPart0125 : CutBatch := (.branch
 noncomputable def cutsR0X10T12BatchPart0126 : CutBatch := (.branch
     cutsR0X10T12BatchPart0062 cutsR0X10T12BatchPart0125)
 
+/-- Generated certificate declaration `cutsR0X10T12Batch`. -/
 noncomputable def cutsR0X10T12Batch : CutBatch := cutsR0X10T12BatchPart0126
 /-- Ordered certificate data `cutsR0X10T12` for the quad cut8r0x10b case. -/
 noncomputable def cutsR0X10T12 : List Nat := cutsR0X10T12Batch.toList

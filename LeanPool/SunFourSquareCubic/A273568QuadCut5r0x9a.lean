@@ -79,6 +79,7 @@ noncomputable def cutsR0X9T0BatchPart0013 : CutBatch := (.branch cutsR0X9T0Batch
 noncomputable def cutsR0X9T0BatchPart0014 : CutBatch := (.branch cutsR0X9T0BatchPart0006
     cutsR0X9T0BatchPart0013)
 
+/-- Generated certificate declaration `cutsR0X9T0Batch`. -/
 noncomputable def cutsR0X9T0Batch : CutBatch := cutsR0X9T0BatchPart0014
 /-- Ordered certificate data `cutsR0X9T0` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T0 : List Nat := cutsR0X9T0Batch.toList
@@ -201,6 +202,7 @@ noncomputable def cutsR0X9T1BatchPart0029 : CutBatch := (.branch cutsR0X9T1Batch
 noncomputable def cutsR0X9T1BatchPart0030 : CutBatch := (.branch cutsR0X9T1BatchPart0014
     cutsR0X9T1BatchPart0029)
 
+/-- Generated certificate declaration `cutsR0X9T1Batch`. -/
 noncomputable def cutsR0X9T1Batch : CutBatch := cutsR0X9T1BatchPart0030
 /-- Ordered certificate data `cutsR0X9T1` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T1 : List Nat := cutsR0X9T1Batch.toList
@@ -266,6 +268,7 @@ noncomputable def cutsR0X9T2BatchPart0013 : CutBatch := (.branch cutsR0X9T2Batch
 noncomputable def cutsR0X9T2BatchPart0014 : CutBatch := (.branch cutsR0X9T2BatchPart0006
     cutsR0X9T2BatchPart0013)
 
+/-- Generated certificate declaration `cutsR0X9T2Batch`. -/
 noncomputable def cutsR0X9T2Batch : CutBatch := cutsR0X9T2BatchPart0014
 /-- Ordered certificate data `cutsR0X9T2` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T2 : List Nat := cutsR0X9T2Batch.toList
@@ -384,6 +387,7 @@ noncomputable def cutsR0X9T3BatchPart0029 : CutBatch := (.branch cutsR0X9T3Batch
 noncomputable def cutsR0X9T3BatchPart0030 : CutBatch := (.branch cutsR0X9T3BatchPart0014
     cutsR0X9T3BatchPart0029)
 
+/-- Generated certificate declaration `cutsR0X9T3Batch`. -/
 noncomputable def cutsR0X9T3Batch : CutBatch := cutsR0X9T3BatchPart0030
 /-- Ordered certificate data `cutsR0X9T3` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T3 : List Nat := cutsR0X9T3Batch.toList
@@ -513,6 +517,7 @@ noncomputable def cutsR0X9T4BatchPart0029 : CutBatch := (.branch cutsR0X9T4Batch
 noncomputable def cutsR0X9T4BatchPart0030 : CutBatch := (.branch cutsR0X9T4BatchPart0014
     cutsR0X9T4BatchPart0029)
 
+/-- Generated certificate declaration `cutsR0X9T4Batch`. -/
 noncomputable def cutsR0X9T4Batch : CutBatch := cutsR0X9T4BatchPart0030
 /-- Ordered certificate data `cutsR0X9T4` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T4 : List Nat := cutsR0X9T4Batch.toList
@@ -642,6 +647,7 @@ noncomputable def cutsR0X9T5BatchPart0029 : CutBatch := (.branch cutsR0X9T5Batch
 noncomputable def cutsR0X9T5BatchPart0030 : CutBatch := (.branch cutsR0X9T5BatchPart0014
     cutsR0X9T5BatchPart0029)
 
+/-- Generated certificate declaration `cutsR0X9T5Batch`. -/
 noncomputable def cutsR0X9T5Batch : CutBatch := cutsR0X9T5BatchPart0030
 /-- Ordered certificate data `cutsR0X9T5` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T5 : List Nat := cutsR0X9T5Batch.toList
@@ -771,6 +777,7 @@ noncomputable def cutsR0X9T6BatchPart0029 : CutBatch := (.branch cutsR0X9T6Batch
 noncomputable def cutsR0X9T6BatchPart0030 : CutBatch := (.branch cutsR0X9T6BatchPart0014
     cutsR0X9T6BatchPart0029)
 
+/-- Generated certificate declaration `cutsR0X9T6Batch`. -/
 noncomputable def cutsR0X9T6Batch : CutBatch := cutsR0X9T6BatchPart0030
 /-- Ordered certificate data `cutsR0X9T6` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T6 : List Nat := cutsR0X9T6Batch.toList
@@ -1167,6 +1174,7 @@ noncomputable def cutsR0X9T7BatchPart0105 : CutBatch := (.branch cutsR0X9T7Batch
 noncomputable def cutsR0X9T7BatchPart0106 : CutBatch := (.branch cutsR0X9T7BatchPart0052
     cutsR0X9T7BatchPart0105)
 
+/-- Generated certificate declaration `cutsR0X9T7Batch`. -/
 noncomputable def cutsR0X9T7Batch : CutBatch := cutsR0X9T7BatchPart0106
 /-- Ordered certificate data `cutsR0X9T7` for the quad cut5r0x9a case. -/
 noncomputable def cutsR0X9T7 : List Nat := cutsR0X9T7Batch.toList

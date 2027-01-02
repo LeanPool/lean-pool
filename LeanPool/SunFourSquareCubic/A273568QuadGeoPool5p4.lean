@@ -17,1763 +17,1763 @@ open Sun273568.Quad Sun273568.Field
 
 
 /-- Indexed geometric entry pool `pool4` for the quad geo pool5p4 case. -/
-noncomputable abbrev gPool5p4_pool4Part0000 : BasePool := (.leaf ⟨((-5047, -4154, -490), (-4054,
+noncomputable abbrev gPool5p4Pool4Part0000 : BasePool := (.leaf ⟨((-5047, -4154, -490), (-4054,
     5047, -1030), (1030, -490, -6455)), 3, 4, 2, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0001 : BasePool := (.leaf ⟨((-5575, -350, -3430), (-1778,
+noncomputable abbrev gPool5p4Pool4Part0001 : BasePool := (.leaf ⟨((-5575, -350, -3430), (-1778,
     5879,
     2290), (2954, 2878, -5095)), 3, 4, 2, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0002 : BasePool := (.node gPool5p4_pool4Part0000
-    gPool5p4_pool4Part0001)
+noncomputable abbrev gPool5p4Pool4Part0002 : BasePool := (.node gPool5p4Pool4Part0000
+    gPool5p4Pool4Part0001)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0003 : BasePool := (.leaf ⟨((5593, -574, 3370), (3326,
+noncomputable abbrev gPool5p4Pool4Part0003 : BasePool := (.leaf ⟨((5593, -574, 3370), (3326,
     2407,
     -5110), (-790, 6070, 2345)), 3, 4, 3, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0004 : BasePool := (.leaf ⟨((-5063, 2834, -3050), (334,
+noncomputable abbrev gPool5p4Pool4Part0004 : BasePool := (.leaf ⟨((-5063, 2834, -3050), (334,
     5063,
     4150),
     (4150, 3050, -4055)), 3, 4, 6, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0005 : BasePool := (.node gPool5p4_pool4Part0003
-    gPool5p4_pool4Part0004)
+noncomputable abbrev gPool5p4Pool4Part0005 : BasePool := (.node gPool5p4Pool4Part0003
+    gPool5p4Pool4Part0004)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0006 : BasePool := (.node gPool5p4_pool4Part0002
-    gPool5p4_pool4Part0005)
+noncomputable abbrev gPool5p4Pool4Part0006 : BasePool := (.node gPool5p4Pool4Part0002
+    gPool5p4Pool4Part0005)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0007 : BasePool := (.leaf ⟨((5401, 182, -3710), (490, 6455,
+noncomputable abbrev gPool5p4Pool4Part0007 : BasePool := (.leaf ⟨((5401, 182, -3710), (490, 6455,
     1030), (3682, -1126, 5305)), 3, 4, 6, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0008 : BasePool := (.leaf ⟨((4153, -3754, -3410), (3254,
+noncomputable abbrev gPool5p4Pool4Part0008 : BasePool := (.leaf ⟨((4153, -3754, -3410), (3254,
     5353,
     -1930),
     (3890, -470, 5255)), 3, 4, 7, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0009 : BasePool := (.node gPool5p4_pool4Part0007
-    gPool5p4_pool4Part0008)
+noncomputable abbrev gPool5p4Pool4Part0009 : BasePool := (.node gPool5p4Pool4Part0007
+    gPool5p4Pool4Part0008)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0010 : BasePool := (.leaf ⟨((5879, -2522, 1430), (1430,
+noncomputable abbrev gPool5p4Pool4Part0010 : BasePool := (.leaf ⟨((5879, -2522, 1430), (1430,
     5335,
     3530),
     (-2522, -2854, 5335)), 3, 4, 9, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0011 : BasePool := (.leaf ⟨((-5431, -2042, 3050), (-3670,
+noncomputable abbrev gPool5p4Pool4Part0011 : BasePool := (.leaf ⟨((-5431, -2042, 3050), (-3670,
     2935, -4570), (58,
     -5494, -3575)), 3, 4, 12, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0012 : BasePool := (.node gPool5p4_pool4Part0010
-    gPool5p4_pool4Part0011)
+noncomputable abbrev gPool5p4Pool4Part0012 : BasePool := (.node gPool5p4Pool4Part0010
+    gPool5p4Pool4Part0011)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0013 : BasePool := (.node gPool5p4_pool4Part0009
-    gPool5p4_pool4Part0012)
+noncomputable abbrev gPool5p4Pool4Part0013 : BasePool := (.node gPool5p4Pool4Part0009
+    gPool5p4Pool4Part0012)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0014 : BasePool := (.node gPool5p4_pool4Part0006
-    gPool5p4_pool4Part0013)
+noncomputable abbrev gPool5p4Pool4Part0014 : BasePool := (.node gPool5p4Pool4Part0006
+    gPool5p4Pool4Part0013)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0015 : BasePool := (.leaf ⟨((-3863, 1934, 4930), (1234,
+noncomputable abbrev gPool5p4Pool4Part0015 : BasePool := (.leaf ⟨((-3863, 1934, 4930), (1234,
     6263, -1490), (-5150, 50, -4055)), 3, 4, 13, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0016 : BasePool := (.leaf ⟨((4039, 3098, -4130), (4570,
+noncomputable abbrev gPool5p4Pool4Part0016 : BasePool := (.leaf ⟨((4039, 3098, -4130), (4570,
     -4585,
     1030), (-2402, -3514, -4985)), 3, 4, 13, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0017 : BasePool := (.node gPool5p4_pool4Part0015
-    gPool5p4_pool4Part0016)
+noncomputable abbrev gPool5p4Pool4Part0017 : BasePool := (.node gPool5p4Pool4Part0015
+    gPool5p4Pool4Part0016)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0018 : BasePool := (.leaf ⟨((-6505, 790, 170), (-58, 919,
+noncomputable abbrev gPool5p4Pool4Part0018 : BasePool := (.leaf ⟨((-6505, 790, 170), (-58, 919,
     -6490), (-806, -6442, -905)), 3, 4, 16, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0019 : BasePool := (.leaf ⟨((-3689, 4802, -2510), (-5410,
+noncomputable abbrev gPool5p4Pool4Part0019 : BasePool := (.leaf ⟨((-3689, 4802, -2510), (-5410,
     -3095,
     2030), (302, 3214, 5705)), 3, 4, 18, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0020 : BasePool := (.node gPool5p4_pool4Part0018
-    gPool5p4_pool4Part0019)
+noncomputable abbrev gPool5p4Pool4Part0020 : BasePool := (.node gPool5p4Pool4Part0018
+    gPool5p4Pool4Part0019)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0021 : BasePool := (.node gPool5p4_pool4Part0017
-    gPool5p4_pool4Part0020)
+noncomputable abbrev gPool5p4Pool4Part0021 : BasePool := (.node gPool5p4Pool4Part0017
+    gPool5p4Pool4Part0020)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0022 : BasePool := (.leaf ⟨((-7, -1274, -6430), (-2374,
+noncomputable abbrev gPool5p4Pool4Part0022 : BasePool := (.leaf ⟨((-7, -1274, -6430), (-2374,
     -5993, 1190), (-6110, 2330, -455)), 3, 4, 19, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0023 : BasePool := (.leaf ⟨((-4265, -1030, 4870), (2182,
+noncomputable abbrev gPool5p4Pool4Part0023 : BasePool := (.leaf ⟨((-4265, -1030, 4870), (2182,
     -6151,
     610), (4474, 2018, 4345)), 3, 4, 19, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0024 : BasePool := (.node gPool5p4_pool4Part0022
-    gPool5p4_pool4Part0023)
+noncomputable abbrev gPool5p4Pool4Part0024 : BasePool := (.node gPool5p4Pool4Part0022
+    gPool5p4Pool4Part0023)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0025 : BasePool := (.leaf ⟨((1625, -902, -6286), (-4550,
+noncomputable abbrev gPool5p4Pool4Part0025 : BasePool := (.leaf ⟨((1625, -902, -6286), (-4550,
     4361,
     -1802), (4430, 4810, 455)), 3, 5, 2, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0026 : BasePool := (.leaf ⟨((-1465, 202, 6386), (-3130,
+noncomputable abbrev gPool5p4Pool4Part0026 : BasePool := (.leaf ⟨((-1465, 202, 6386), (-3130,
     5689,
     -898),
     (-5570, -3250, -1175)), 3, 5, 4, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0027 : BasePool := (.node gPool5p4_pool4Part0025
-    gPool5p4_pool4Part0026)
+noncomputable abbrev gPool5p4Pool4Part0027 : BasePool := (.node gPool5p4Pool4Part0025
+    gPool5p4Pool4Part0026)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0028 : BasePool := (.node gPool5p4_pool4Part0024
-    gPool5p4_pool4Part0027)
+noncomputable abbrev gPool5p4Pool4Part0028 : BasePool := (.node gPool5p4Pool4Part0024
+    gPool5p4Pool4Part0027)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0029 : BasePool := (.node gPool5p4_pool4Part0021
-    gPool5p4_pool4Part0028)
+noncomputable abbrev gPool5p4Pool4Part0029 : BasePool := (.node gPool5p4Pool4Part0021
+    gPool5p4Pool4Part0028)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0030 : BasePool := (.node gPool5p4_pool4Part0014
-    gPool5p4_pool4Part0029)
+noncomputable abbrev gPool5p4Pool4Part0030 : BasePool := (.node gPool5p4Pool4Part0014
+    gPool5p4Pool4Part0029)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0031 : BasePool := (.leaf ⟨((-2455, 6046,
+noncomputable abbrev gPool5p4Pool4Part0031 : BasePool := (.leaf ⟨((-2455, 6046,
     -622), (-3470, -1945, -5210), (-4990, -1622, 3929)), 3, 5, 7, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0032 : BasePool := (.leaf ⟨((-3865, 1414,
+noncomputable abbrev gPool5p4Pool4Part0032 : BasePool := (.leaf ⟨((-3865, 1414,
     5102), (3130, 5705, 790), (-4270, 2902, -4039)), 3, 5, 7, 12⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0033 : BasePool := (.node gPool5p4_pool4Part0031
-    gPool5p4_pool4Part0032)
+noncomputable abbrev gPool5p4Pool4Part0033 : BasePool := (.node gPool5p4Pool4Part0031
+    gPool5p4Pool4Part0032)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0034 : BasePool := (.leaf ⟨((-5495, -2086,
+noncomputable abbrev gPool5p4Pool4Part0034 : BasePool := (.leaf ⟨((-5495, -2086,
     2902), (-2330, -1945, -5810), (2710, -5902, 889)), 3, 5, 8, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0035 : BasePool := (.leaf ⟨((5735, 2302, 2186),
+noncomputable abbrev gPool5p4Pool4Part0035 : BasePool := (.leaf ⟨((5735, 2302, 2186),
     (-3170, 3911, 4198), (170, -4730, 4535)), 3, 5, 8, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0036 : BasePool := (.node gPool5p4_pool4Part0034
-    gPool5p4_pool4Part0035)
+noncomputable abbrev gPool5p4Pool4Part0036 : BasePool := (.node gPool5p4Pool4Part0034
+    gPool5p4Pool4Part0035)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0037 : BasePool := (.node gPool5p4_pool4Part0033
-    gPool5p4_pool4Part0036)
+noncomputable abbrev gPool5p4Pool4Part0037 : BasePool := (.node gPool5p4Pool4Part0033
+    gPool5p4Pool4Part0036)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0038 : BasePool := (.leaf ⟨((-3865,
+noncomputable abbrev gPool5p4Pool4Part0038 : BasePool := (.leaf ⟨((-3865,
     -1538, 5066), (4930, 1241, 4138), (-1930, 6250, 425)), 3, 5, 13, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0039 : BasePool := (.leaf ⟨((3095, -4430,
+noncomputable abbrev gPool5p4Pool4Part0039 : BasePool := (.leaf ⟨((3095, -4430,
     3710), (-5410, -743, 3626), (-2030, -4774, -4007)), 3, 5, 15, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0040 : BasePool := (.node gPool5p4_pool4Part0038
-    gPool5p4_pool4Part0039)
+noncomputable abbrev gPool5p4Pool4Part0040 : BasePool := (.node gPool5p4Pool4Part0038
+    gPool5p4Pool4Part0039)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0041 : BasePool := (.leaf ⟨((5945,
+noncomputable abbrev gPool5p4Pool4Part0041 : BasePool := (.leaf ⟨((5945,
     -1010, 2570), (2050, -2473, -5714), (1850, 5986, -1927)), 3, 5, 15, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0042 : BasePool := (.leaf ⟨((-5495,
+noncomputable abbrev gPool5p4Pool4Part0042 : BasePool := (.leaf ⟨((-5495,
     3566, 238), (-1070, -1225, -6350), (-3410, -5362, 1609)), 3, 5, 15, 12⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0043 : BasePool := (.node gPool5p4_pool4Part0041
-    gPool5p4_pool4Part0042)
+noncomputable abbrev gPool5p4Pool4Part0043 : BasePool := (.node gPool5p4Pool4Part0041
+    gPool5p4Pool4Part0042)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0044 : BasePool := (.node gPool5p4_pool4Part0040
-    gPool5p4_pool4Part0043)
+noncomputable abbrev gPool5p4Pool4Part0044 : BasePool := (.node gPool5p4Pool4Part0040
+    gPool5p4Pool4Part0043)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0045 : BasePool := (.node gPool5p4_pool4Part0037
-    gPool5p4_pool4Part0044)
+noncomputable abbrev gPool5p4Pool4Part0045 : BasePool := (.node gPool5p4Pool4Part0037
+    gPool5p4Pool4Part0044)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0046 : BasePool := (.leaf ⟨((-3815, 5174, 1282), (70, 1625,
+noncomputable abbrev gPool5p4Pool4Part0046 : BasePool := (.leaf ⟨((-3815, 5174, 1282), (70, 1625,
     -6350), (-5330, -3682, -1001)), 3, 5, 15, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0047 : BasePool := (.leaf ⟨((3305, -3698, 4286), (590,
+noncomputable abbrev gPool5p4Pool4Part0047 : BasePool := (.leaf ⟨((3305, -3698, 4286), (590,
     5161,
     3998), (-5630, -1630, 2935)), 3, 5, 17, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0048 : BasePool := (.node gPool5p4_pool4Part0046
-    gPool5p4_pool4Part0047)
+noncomputable abbrev gPool5p4Pool4Part0048 : BasePool := (.node gPool5p4Pool4Part0046
+    gPool5p4Pool4Part0047)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0049 : BasePool := (.leaf ⟨((5735, 2434, -2038), (-530,
+noncomputable abbrev gPool5p4Pool4Part0049 : BasePool := (.leaf ⟨((5735, 2434, -2038), (-530,
     -3415,
     -5570), (-3130, 5038, -2791)), 3, 5, 17, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0050 : BasePool := (.leaf ⟨((6055, 1562, 1966), (2390,
+noncomputable abbrev gPool5p4Pool4Part0050 : BasePool := (.leaf ⟨((6055, 1562, 1966), (2390,
     -5159,
     -3262), (770, 3730, -5335)), 3, 5, 17, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0051 : BasePool := (.node gPool5p4_pool4Part0049
-    gPool5p4_pool4Part0050)
+noncomputable abbrev gPool5p4Pool4Part0051 : BasePool := (.node gPool5p4Pool4Part0049
+    gPool5p4Pool4Part0050)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0052 : BasePool := (.node gPool5p4_pool4Part0048
-    gPool5p4_pool4Part0051)
+noncomputable abbrev gPool5p4Pool4Part0052 : BasePool := (.node gPool5p4Pool4Part0048
+    gPool5p4Pool4Part0051)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0053 : BasePool := (.leaf ⟨((5255, -3590, -1570), (-2710,
+noncomputable abbrev gPool5p4Pool4Part0053 : BasePool := (.leaf ⟨((5255, -3590, -1570), (-2710,
     -1433, -5794), (2830, 5294, -2633)), 3,
     5, 20, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0054 : BasePool := (.leaf ⟨((3655, -4990, 2170), (-1870,
+noncomputable abbrev gPool5p4Pool4Part0054 : BasePool := (.leaf ⟨((3655, -4990, 2170), (-1870,
     1303,
     6146), (-5110, -4046, -697)), 3, 6, 2,
     9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0055 : BasePool := (.node gPool5p4_pool4Part0053
-    gPool5p4_pool4Part0054)
+noncomputable abbrev gPool5p4Pool4Part0055 : BasePool := (.node gPool5p4Pool4Part0053
+    gPool5p4Pool4Part0054)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0056 : BasePool := (.leaf ⟨((4055, -3050, -4150), (4090,
+noncomputable abbrev gPool5p4Pool4Part0056 : BasePool := (.leaf ⟨((4055, -3050, -4150), (4090,
     -1303, 4954), (-3130, -5654, 1097)), 3, 6,
     4, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0057 : BasePool := (.leaf ⟨((425, 4138, 5066), (-6250,
+noncomputable abbrev gPool5p4Pool4Part0057 : BasePool := (.leaf ⟨((425, 4138, 5066), (-6250,
     -1241,
     1538), (1930, -4930, 3865)), 3, 6, 4,
     11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0058 : BasePool := (.node gPool5p4_pool4Part0056
-    gPool5p4_pool4Part0057)
+noncomputable abbrev gPool5p4Pool4Part0058 : BasePool := (.node gPool5p4Pool4Part0056
+    gPool5p4Pool4Part0057)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0059 : BasePool := (.node gPool5p4_pool4Part0055
-    gPool5p4_pool4Part0058)
+noncomputable abbrev gPool5p4Pool4Part0059 : BasePool := (.node gPool5p4Pool4Part0055
+    gPool5p4Pool4Part0058)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0060 : BasePool := (.node gPool5p4_pool4Part0052
-    gPool5p4_pool4Part0059)
+noncomputable abbrev gPool5p4Pool4Part0060 : BasePool := (.node gPool5p4Pool4Part0052
+    gPool5p4Pool4Part0059)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0061 : BasePool := (.node gPool5p4_pool4Part0045
-    gPool5p4_pool4Part0060)
+noncomputable abbrev gPool5p4Pool4Part0061 : BasePool := (.node gPool5p4Pool4Part0045
+    gPool5p4Pool4Part0060)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0062 : BasePool := (.node gPool5p4_pool4Part0030
-    gPool5p4_pool4Part0061)
+noncomputable abbrev gPool5p4Pool4Part0062 : BasePool := (.node gPool5p4Pool4Part0030
+    gPool5p4Pool4Part0061)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0063 : BasePool := (.leaf ⟨((6055, 158, 2506), (2290,
+noncomputable abbrev gPool5p4Pool4Part0063 : BasePool := (.leaf ⟨((6055, 158, 2506), (2290,
     -3031,
     -5342),
     (1030, 5810, -2855)), 3, 6, 7, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0064 : BasePool := (.leaf ⟨((-5705, -3130, 790), (-2390,
+noncomputable abbrev gPool5p4Pool4Part0064 : BasePool := (.leaf ⟨((-5705, -3130, 790), (-2390,
     3017,
     -5306), (2170,
     -4906, -3767)), 3, 6, 7, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0065 : BasePool := (.node gPool5p4_pool4Part0063
-    gPool5p4_pool4Part0064)
+noncomputable abbrev gPool5p4Pool4Part0065 : BasePool := (.node gPool5p4Pool4Part0063
+    gPool5p4Pool4Part0064)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0066 : BasePool := (.leaf ⟨((-1465, 2578, 5846), (5230,
+noncomputable abbrev gPool5p4Pool4Part0066 : BasePool := (.leaf ⟨((-1465, 2578, 5846), (5230,
     3929,
     -422),
     (-3670, 4570, -2935)), 3, 6, 9, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0067 : BasePool := (.leaf ⟨((6025, 554, -2522), (1430,
+noncomputable abbrev gPool5p4Pool4Part0067 : BasePool := (.leaf ⟨((6025, 554, -2522), (1430,
     4615,
     4430), (2150,
     -4622, 4121)), 3, 6, 19, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0068 : BasePool := (.node gPool5p4_pool4Part0066
-    gPool5p4_pool4Part0067)
+noncomputable abbrev gPool5p4Pool4Part0068 : BasePool := (.node gPool5p4Pool4Part0066
+    gPool5p4Pool4Part0067)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0069 : BasePool := (.node gPool5p4_pool4Part0065
-    gPool5p4_pool4Part0068)
+noncomputable abbrev gPool5p4Pool4Part0069 : BasePool := (.node gPool5p4Pool4Part0065
+    gPool5p4Pool4Part0068)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0070 : BasePool := (.leaf ⟨((-2455, -218, 6074), (-5210,
+noncomputable abbrev gPool5p4Pool4Part0070 : BasePool := (.leaf ⟨((-2455, -218, 6074), (-5210,
     3449,
     -1982), (-3130, -5570, -1465)), 3, 6, 20, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0071 : BasePool := (.leaf ⟨((4265, -4430, -2270), (2098,
+noncomputable abbrev gPool5p4Pool4Part0071 : BasePool := (.leaf ⟨((4265, -4430, -2270), (2098,
     -1111,
     6110), (-4514, -4702, 695)), 4, 1, 6, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0072 : BasePool := (.node gPool5p4_pool4Part0070
-    gPool5p4_pool4Part0071)
+noncomputable abbrev gPool5p4Pool4Part0072 : BasePool := (.node gPool5p4Pool4Part0070
+    gPool5p4Pool4Part0071)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0073 : BasePool := (.leaf ⟨((-3865, 3130, 4270), (-4502,
+noncomputable abbrev gPool5p4Pool4Part0073 : BasePool := (.leaf ⟨((-3865, 3130, 4270), (-4502,
     839,
     -4690), (-2786, -5698, 1655)), 4, 1, 9, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0074 : BasePool := (.leaf ⟨((4391, -4262, 2350), (-4790,
+noncomputable abbrev gPool5p4Pool4Part0074 : BasePool := (.leaf ⟨((4391, -4262, 2350), (-4790,
     -4345,
     1070), (862, -2434, -6025)), 4, 1, 12, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0075 : BasePool := (.node gPool5p4_pool4Part0073
-    gPool5p4_pool4Part0074)
+noncomputable abbrev gPool5p4Pool4Part0075 : BasePool := (.node gPool5p4Pool4Part0073
+    gPool5p4Pool4Part0074)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0076 : BasePool := (.node gPool5p4_pool4Part0072
-    gPool5p4_pool4Part0075)
+noncomputable abbrev gPool5p4Pool4Part0076 : BasePool := (.node gPool5p4Pool4Part0072
+    gPool5p4Pool4Part0075)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0077 : BasePool := (.node gPool5p4_pool4Part0069
-    gPool5p4_pool4Part0076)
+noncomputable abbrev gPool5p4Pool4Part0077 : BasePool := (.node gPool5p4Pool4Part0069
+    gPool5p4Pool4Part0076)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0078 : BasePool := (.leaf ⟨((-5353, 3646,
+noncomputable abbrev gPool5p4Pool4Part0078 : BasePool := (.leaf ⟨((-5353, 3646,
     -1010), (-3746, -5353, 530), (-530, 1010, 6455)), 4, 1, 15, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0079 : BasePool := (.leaf ⟨((-4697, 2954, -3490),
+noncomputable abbrev gPool5p4Pool4Part0079 : BasePool := (.leaf ⟨((-4697, 2954, -3490),
     (3046, 5753, 770), (3410, -1070, -5495)), 4, 1, 17, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0080 : BasePool := (.node gPool5p4_pool4Part0078
-    gPool5p4_pool4Part0079)
+noncomputable abbrev gPool5p4Pool4Part0080 : BasePool := (.node gPool5p4Pool4Part0078
+    gPool5p4Pool4Part0079)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0081 : BasePool := (.leaf ⟨((4697, 3046, -3410),
+noncomputable abbrev gPool5p4Pool4Part0081 : BasePool := (.leaf ⟨((4697, 3046, -3410),
     (2954, -5753, -1070), (-3490, -770, -5495)), 4, 1, 19, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0082 : BasePool := (.leaf ⟨((3481, -5542, -370),
+noncomputable abbrev gPool5p4Pool4Part0082 : BasePool := (.leaf ⟨((3481, -5542, -370),
     (-1030, -215, -6470), (5458, 3494, -985)), 4, 1, 19, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0083 : BasePool := (.node gPool5p4_pool4Part0081
-    gPool5p4_pool4Part0082)
+noncomputable abbrev gPool5p4Pool4Part0083 : BasePool := (.node gPool5p4Pool4Part0081
+    gPool5p4Pool4Part0082)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0084 : BasePool := (.node gPool5p4_pool4Part0080
-    gPool5p4_pool4Part0083)
+noncomputable abbrev gPool5p4Pool4Part0084 : BasePool := (.node gPool5p4Pool4Part0080
+    gPool5p4Pool4Part0083)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0085 : BasePool := (.leaf ⟨((4121,
+noncomputable abbrev gPool5p4Pool4Part0085 : BasePool := (.leaf ⟨((4121,
     -2522, -4430), (-2150, -6025, 1430), (-4622, 554, -4615)), 4, 1, 20, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0086 : BasePool := (.leaf ⟨((-4471,
+noncomputable abbrev gPool5p4Pool4Part0086 : BasePool := (.leaf ⟨((-4471,
     2350, -4178), (4222, -775, -4954), (-2270, -6070, -985)), 4, 2, 2, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0087 : BasePool := (.node gPool5p4_pool4Part0085
-    gPool5p4_pool4Part0086)
+noncomputable abbrev gPool5p4Pool4Part0087 : BasePool := (.node gPool5p4Pool4Part0085
+    gPool5p4Pool4Part0086)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0088 : BasePool := (.leaf ⟨((3143,
+noncomputable abbrev gPool5p4Pool4Part0088 : BasePool := (.leaf ⟨((3143,
     -1910, -5426), (-550, 6055, -2450), (5726, 1630, 2743)), 4, 2, 3, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0089 : BasePool := (.leaf ⟨((1447, -6250,
+noncomputable abbrev gPool5p4Pool4Part0089 : BasePool := (.leaf ⟨((1447, -6250,
     1346), (2570, -695, -5990), (5854, 1850, 2297)), 4, 2, 4, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0090 : BasePool := (.node gPool5p4_pool4Part0088
-    gPool5p4_pool4Part0089)
+noncomputable abbrev gPool5p4Pool4Part0090 : BasePool := (.node gPool5p4Pool4Part0088
+    gPool5p4Pool4Part0089)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0091 : BasePool := (.node gPool5p4_pool4Part0087
-    gPool5p4_pool4Part0090)
+noncomputable abbrev gPool5p4Pool4Part0091 : BasePool := (.node gPool5p4Pool4Part0087
+    gPool5p4Pool4Part0090)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0092 : BasePool := (.node gPool5p4_pool4Part0084
-    gPool5p4_pool4Part0091)
+noncomputable abbrev gPool5p4Pool4Part0092 : BasePool := (.node gPool5p4Pool4Part0084
+    gPool5p4Pool4Part0091)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0093 : BasePool := (.node gPool5p4_pool4Part0077
-    gPool5p4_pool4Part0092)
+noncomputable abbrev gPool5p4Pool4Part0093 : BasePool := (.node gPool5p4Pool4Part0077
+    gPool5p4Pool4Part0092)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0094 : BasePool := (.leaf ⟨((-4873, -2030, 3886), (-2030,
+noncomputable abbrev gPool5p4Pool4Part0094 : BasePool := (.leaf ⟨((-4873, -2030, 3886), (-2030,
     -4105, -4690), (3886, -4690, 2423)), 4, 2, 5, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0095 : BasePool := (.leaf ⟨((-4361, -4810, 902), (-1802,
+noncomputable abbrev gPool5p4Pool4Part0095 : BasePool := (.leaf ⟨((-4361, -4810, 902), (-1802,
     455,
     -6286), (4550, -4430, -1625)), 4, 2, 5, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0096 : BasePool := (.node gPool5p4_pool4Part0094
-    gPool5p4_pool4Part0095)
+noncomputable abbrev gPool5p4Pool4Part0096 : BasePool := (.node gPool5p4Pool4Part0094
+    gPool5p4Pool4Part0095)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0097 : BasePool := (.leaf ⟨((6185, -2030, -770), (-1246,
+noncomputable abbrev gPool5p4Pool4Part0097 : BasePool := (.leaf ⟨((6185, -2030, -770), (-1246,
     -1415, -6278), (1778, 6070, -1721)), 4, 2, 6,
     24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0098 : BasePool := (.leaf ⟨((3911, -3170, 4198), (-2302,
+noncomputable abbrev gPool5p4Pool4Part0098 : BasePool := (.leaf ⟨((3911, -3170, 4198), (-2302,
     -5735, -2186), (4730, -170, -4535)), 4, 2, 7,
     13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0099 : BasePool := (.node gPool5p4_pool4Part0097
-    gPool5p4_pool4Part0098)
+noncomputable abbrev gPool5p4Pool4Part0099 : BasePool := (.node gPool5p4Pool4Part0097
+    gPool5p4Pool4Part0098)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0100 : BasePool := (.node gPool5p4_pool4Part0096
-    gPool5p4_pool4Part0099)
+noncomputable abbrev gPool5p4Pool4Part0100 : BasePool := (.node gPool5p4Pool4Part0096
+    gPool5p4Pool4Part0099)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0101 : BasePool := (.leaf ⟨((1015, -6430, 770), (6014,
+noncomputable abbrev gPool5p4Pool4Part0101 : BasePool := (.leaf ⟨((1015, -6430, 770), (6014,
     1225,
     2302), (-2402, 350, 6089)), 4,
     2, 8, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0102 : BasePool := (.leaf ⟨((-4265, 2270, 4430), (4514,
+noncomputable abbrev gPool5p4Pool4Part0102 : BasePool := (.leaf ⟨((-4265, 2270, 4430), (4514,
     -695,
     4702), (2098, 6110, -1111)), 4, 2, 8,
     24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0103 : BasePool := (.node gPool5p4_pool4Part0101
-    gPool5p4_pool4Part0102)
+noncomputable abbrev gPool5p4Pool4Part0103 : BasePool := (.node gPool5p4Pool4Part0101
+    gPool5p4Pool4Part0102)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0104 : BasePool := (.leaf ⟨((695, -2570, -5990), (26, 6025,
+noncomputable abbrev gPool5p4Pool4Part0104 : BasePool := (.leaf ⟨((695, -2570, -5990), (26, 6025,
     -2582), (6518, 250, 649)), 4, 2, 9, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0105 : BasePool := (.leaf ⟨((425, 1930, 6250), (2554,
+noncomputable abbrev gPool5p4Pool4Part0105 : BasePool := (.leaf ⟨((425, 1930, 6250), (2554,
     -5815,
     1622), (6022, 2330, -1129)), 4, 2, 13, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0106 : BasePool := (.node gPool5p4_pool4Part0104
-    gPool5p4_pool4Part0105)
+noncomputable abbrev gPool5p4Pool4Part0106 : BasePool := (.node gPool5p4Pool4Part0104
+    gPool5p4Pool4Part0105)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0107 : BasePool := (.node gPool5p4_pool4Part0103
-    gPool5p4_pool4Part0106)
+noncomputable abbrev gPool5p4Pool4Part0107 : BasePool := (.node gPool5p4Pool4Part0103
+    gPool5p4Pool4Part0106)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0108 : BasePool := (.node gPool5p4_pool4Part0100
-    gPool5p4_pool4Part0107)
+noncomputable abbrev gPool5p4Pool4Part0108 : BasePool := (.node gPool5p4Pool4Part0100
+    gPool5p4Pool4Part0107)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0109 : BasePool := (.leaf ⟨((1015, -3370, -5530), (-5606,
+noncomputable abbrev gPool5p4Pool4Part0109 : BasePool := (.leaf ⟨((1015, -3370, -5530), (-5606,
     2345, -2458), (3242, 5110,
     -2519)), 4, 2, 15, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0110 : BasePool := (.leaf ⟨((5977, 2450, -1114), (-2290,
+noncomputable abbrev gPool5p4Pool4Part0110 : BasePool := (.leaf ⟨((5977, 2450, -1114), (-2290,
     6055,
     1030), (1414, -550,
     6377)), 4, 2, 16, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0111 : BasePool := (.node gPool5p4_pool4Part0109
-    gPool5p4_pool4Part0110)
+noncomputable abbrev gPool5p4Pool4Part0111 : BasePool := (.node gPool5p4Pool4Part0109
+    gPool5p4Pool4Part0110)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0112 : BasePool := (.leaf ⟨((6263, 790, -1766), (1850,
+noncomputable abbrev gPool5p4Pool4Part0112 : BasePool := (.leaf ⟨((6263, 790, -1766), (1850,
     -695,
     6250), (566, -6470,
     -887)), 4, 2, 17, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0113 : BasePool := (.leaf ⟨((-2105, -1630, 5990), (5234,
+noncomputable abbrev gPool5p4Pool4Part0113 : BasePool := (.leaf ⟨((-2105, -1630, 5990), (5234,
     2935,
     2638), (-3338, 5630, 359)),
     4, 3, 2, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0114 : BasePool := (.node gPool5p4_pool4Part0112
-    gPool5p4_pool4Part0113)
+noncomputable abbrev gPool5p4Pool4Part0114 : BasePool := (.node gPool5p4Pool4Part0112
+    gPool5p4Pool4Part0113)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0115 : BasePool := (.node gPool5p4_pool4Part0111
-    gPool5p4_pool4Part0114)
+noncomputable abbrev gPool5p4Pool4Part0115 : BasePool := (.node gPool5p4Pool4Part0111
+    gPool5p4Pool4Part0114)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0116 : BasePool := (.leaf ⟨((3655, -2170, -4990), (-3226,
+noncomputable abbrev gPool5p4Pool4Part0116 : BasePool := (.leaf ⟨((3655, -2170, -4990), (-3226,
     -5705, 118), (-4382, 2390,
     -4249)), 4, 3, 3, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0117 : BasePool := (.leaf ⟨((-1625, 4430, 4550), (-6286,
+noncomputable abbrev gPool5p4Pool4Part0117 : BasePool := (.leaf ⟨((-1625, 4430, 4550), (-6286,
     -455,
     -1802), (-902, -4810,
     4361)), 4, 3, 3, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0118 : BasePool := (.node gPool5p4_pool4Part0116
-    gPool5p4_pool4Part0117)
+noncomputable abbrev gPool5p4Pool4Part0118 : BasePool := (.node gPool5p4Pool4Part0116
+    gPool5p4Pool4Part0117)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0119 : BasePool := (.leaf ⟨((5033, 3370, 2506), (-2330,
+noncomputable abbrev gPool5p4Pool4Part0119 : BasePool := (.leaf ⟨((5033, 3370, 2506), (-2330,
     5495,
     -2710), (-3494, 1190,
     5417)), 4, 3, 5, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0120 : BasePool := (.leaf ⟨((-3575, 4430, -3250), (1826,
+noncomputable abbrev gPool5p4Pool4Part0120 : BasePool := (.leaf ⟨((-3575, 4430, -3250), (1826,
     4615,
     4282), (5182, 1430, -3751)),
     4, 3, 7, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0121 : BasePool := (.node gPool5p4_pool4Part0119
-    gPool5p4_pool4Part0120)
+noncomputable abbrev gPool5p4Pool4Part0121 : BasePool := (.node gPool5p4Pool4Part0119
+    gPool5p4Pool4Part0120)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0122 : BasePool := (.node gPool5p4_pool4Part0118
-    gPool5p4_pool4Part0121)
+noncomputable abbrev gPool5p4Pool4Part0122 : BasePool := (.node gPool5p4Pool4Part0118
+    gPool5p4Pool4Part0121)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0123 : BasePool := (.node gPool5p4_pool4Part0115
-    gPool5p4_pool4Part0122)
+noncomputable abbrev gPool5p4Pool4Part0123 : BasePool := (.node gPool5p4Pool4Part0115
+    gPool5p4Pool4Part0122)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0124 : BasePool := (.node gPool5p4_pool4Part0108
-    gPool5p4_pool4Part0123)
+noncomputable abbrev gPool5p4Pool4Part0124 : BasePool := (.node gPool5p4Pool4Part0108
+    gPool5p4Pool4Part0123)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0125 : BasePool := (.node gPool5p4_pool4Part0093
-    gPool5p4_pool4Part0124)
+noncomputable abbrev gPool5p4Pool4Part0125 : BasePool := (.node gPool5p4Pool4Part0093
+    gPool5p4Pool4Part0124)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0126 : BasePool := (.node gPool5p4_pool4Part0062
-    gPool5p4_pool4Part0125)
+noncomputable abbrev gPool5p4Pool4Part0126 : BasePool := (.node gPool5p4Pool4Part0062
+    gPool5p4Pool4Part0125)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0127 : BasePool := (.leaf ⟨((4649, -3110, 3418),
+noncomputable abbrev gPool5p4Pool4Part0127 : BasePool := (.leaf ⟨((4649, -3110, 3418),
     (-4618, -3305, 3274), (170, -4730, -4535)), 4, 3, 7, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0128 : BasePool := (.leaf ⟨((-1609, 5770, 2662), (3638,
+noncomputable abbrev gPool5p4Pool4Part0128 : BasePool := (.leaf ⟨((-1609, 5770, 2662), (3638,
     -1415, 5266), (5210, 2770, -2855)), 4, 3, 7, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0129 : BasePool := (.node gPool5p4_pool4Part0127
-    gPool5p4_pool4Part0128)
+noncomputable abbrev gPool5p4Pool4Part0129 : BasePool := (.node gPool5p4Pool4Part0127
+    gPool5p4Pool4Part0128)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0130 : BasePool := (.leaf ⟨((-4087, 4030, 3166), (4510,
+noncomputable abbrev gPool5p4Pool4Part0130 : BasePool := (.leaf ⟨((-4087, 4030, 3166), (4510,
     905, 4670), (2434, 5090, -3337)), 4, 3, 7, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0131 : BasePool := (.leaf ⟨((5465, -3470, 1030), (-3614,
+noncomputable abbrev gPool5p4Pool4Part0131 : BasePool := (.leaf ⟨((5465, -3470, 1030), (-3614,
     -5335,
     1202), (202, -1570, -6361)), 4, 3, 7, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0132 : BasePool := (.node gPool5p4_pool4Part0130
-    gPool5p4_pool4Part0131)
+noncomputable abbrev gPool5p4Pool4Part0132 : BasePool := (.node gPool5p4Pool4Part0130
+    gPool5p4Pool4Part0131)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0133 : BasePool := (.node gPool5p4_pool4Part0129
-    gPool5p4_pool4Part0132)
+noncomputable abbrev gPool5p4Pool4Part0133 : BasePool := (.node gPool5p4Pool4Part0129
+    gPool5p4Pool4Part0132)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0134 : BasePool := (.leaf ⟨((-985, 6070, -2270),
+noncomputable abbrev gPool5p4Pool4Part0134 : BasePool := (.leaf ⟨((-985, 6070, -2270),
     (-4954, 775, 4222), (4178, 2350, 4471)), 4, 3, 10, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0135 : BasePool := (.leaf ⟨((5255, -470, -3890), (3814,
+noncomputable abbrev gPool5p4Pool4Part0135 : BasePool := (.leaf ⟨((5255, -470, -3890), (3814,
     2105, 4898), (898, -6190, 1961)), 4, 3, 12, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0136 : BasePool := (.node gPool5p4_pool4Part0134
-    gPool5p4_pool4Part0135)
+noncomputable abbrev gPool5p4Pool4Part0136 : BasePool := (.node gPool5p4Pool4Part0134
+    gPool5p4Pool4Part0135)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0137 : BasePool := (.leaf ⟨((3977, -5210, -86), (-4730,
+noncomputable abbrev gPool5p4Pool4Part0137 : BasePool := (.leaf ⟨((3977, -5210, -86), (-4730,
     -3655, 2690), (-2186, -1570, -5977)), 4, 3, 16, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0138 : BasePool := (.leaf ⟨((6263, 1930, -134), (-1370,
+noncomputable abbrev gPool5p4Pool4Part0138 : BasePool := (.leaf ⟨((6263, 1930, -134), (-1370,
     4745,
     4310), (1366, -4090, 4937)), 4, 3, 16, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0139 : BasePool := (.node gPool5p4_pool4Part0137
-    gPool5p4_pool4Part0138)
+noncomputable abbrev gPool5p4Pool4Part0139 : BasePool := (.node gPool5p4Pool4Part0137
+    gPool5p4Pool4Part0138)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0140 : BasePool := (.node gPool5p4_pool4Part0136
-    gPool5p4_pool4Part0139)
+noncomputable abbrev gPool5p4Pool4Part0140 : BasePool := (.node gPool5p4Pool4Part0136
+    gPool5p4Pool4Part0139)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0141 : BasePool := (.node gPool5p4_pool4Part0133
-    gPool5p4_pool4Part0140)
+noncomputable abbrev gPool5p4Pool4Part0141 : BasePool := (.node gPool5p4Pool4Part0133
+    gPool5p4Pool4Part0140)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0142 : BasePool := (.leaf ⟨((-3143, -3850,
+noncomputable abbrev gPool5p4Pool4Part0142 : BasePool := (.leaf ⟨((-3143, -3850,
     4274), (2710, 3305, 4970), (-5074, 4150, 7)), 4, 3, 19, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0143 : BasePool := (.leaf ⟨((-5879, -2878, 350),
+noncomputable abbrev gPool5p4Pool4Part0143 : BasePool := (.leaf ⟨((-5879, -2878, 350),
     (2290, -5095, -3430), (1778, -2954, 5575)), 4, 4, 4, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0144 : BasePool := (.node gPool5p4_pool4Part0142
-    gPool5p4_pool4Part0143)
+noncomputable abbrev gPool5p4Pool4Part0144 : BasePool := (.node gPool5p4Pool4Part0142
+    gPool5p4Pool4Part0143)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0145 : BasePool := (.leaf ⟨((1225, 2150,
+noncomputable abbrev gPool5p4Pool4Part0145 : BasePool := (.leaf ⟨((1225, 2150,
     -6070), (4438, -4759, -790), (-4666, -3962, -2345)), 4, 4, 4, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0146 : BasePool := (.leaf ⟨((-5353, 3754,
+noncomputable abbrev gPool5p4Pool4Part0146 : BasePool := (.leaf ⟨((-5353, 3754,
     -470), (3254, 4153, -3890), (-1930, -3410, -5255)), 4, 4, 5, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0147 : BasePool := (.node gPool5p4_pool4Part0145
-    gPool5p4_pool4Part0146)
+noncomputable abbrev gPool5p4Pool4Part0147 : BasePool := (.node gPool5p4Pool4Part0145
+    gPool5p4Pool4Part0146)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0148 : BasePool := (.node gPool5p4_pool4Part0144
-    gPool5p4_pool4Part0147)
+noncomputable abbrev gPool5p4Pool4Part0148 : BasePool := (.node gPool5p4Pool4Part0144
+    gPool5p4Pool4Part0147)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0149 : BasePool := (.leaf ⟨((695, -6110, -2270), (4702,
+noncomputable abbrev gPool5p4Pool4Part0149 : BasePool := (.leaf ⟨((695, -6110, -2270), (4702,
     -1111,
     4430), (-4514, -2098, 4265)), 4, 4, 7, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0150 : BasePool := (.leaf ⟨((-4985, 4130, -1030), (2402,
+noncomputable abbrev gPool5p4Pool4Part0150 : BasePool := (.leaf ⟨((-4985, 4130, -1030), (2402,
     4039,
     4570), (3514, 3098, -4585)), 4, 4, 8, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0151 : BasePool := (.node gPool5p4_pool4Part0149
-    gPool5p4_pool4Part0150)
+noncomputable abbrev gPool5p4Pool4Part0151 : BasePool := (.node gPool5p4Pool4Part0149
+    gPool5p4Pool4Part0150)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0152 : BasePool := (.leaf ⟨((6295, 590, 1730), (1822,
+noncomputable abbrev gPool5p4Pool4Part0152 : BasePool := (.leaf ⟨((6295, 590, 1730), (1822,
     -2521,
     -5770), (146, 6022, -2585)), 4, 4, 12, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0153 : BasePool := (.leaf ⟨((5671,
+noncomputable abbrev gPool5p4Pool4Part0153 : BasePool := (.leaf ⟨((5671,
     3122, -1030), (3010, -4105, 4130), (1322, -4046, -4985)), 4, 4, 13, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0154 : BasePool := (.node gPool5p4_pool4Part0152
-    gPool5p4_pool4Part0153)
+noncomputable abbrev gPool5p4Pool4Part0154 : BasePool := (.node gPool5p4Pool4Part0152
+    gPool5p4Pool4Part0153)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0155 : BasePool := (.node gPool5p4_pool4Part0151
-    gPool5p4_pool4Part0154)
+noncomputable abbrev gPool5p4Pool4Part0155 : BasePool := (.node gPool5p4Pool4Part0151
+    gPool5p4Pool4Part0154)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0156 : BasePool := (.node gPool5p4_pool4Part0148
-    gPool5p4_pool4Part0155)
+noncomputable abbrev gPool5p4Pool4Part0156 : BasePool := (.node gPool5p4Pool4Part0148
+    gPool5p4Pool4Part0155)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0157 : BasePool := (.node gPool5p4_pool4Part0141
-    gPool5p4_pool4Part0156)
+noncomputable abbrev gPool5p4Pool4Part0157 : BasePool := (.node gPool5p4Pool4Part0141
+    gPool5p4Pool4Part0156)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0158 : BasePool := (.leaf ⟨((-2711, 4898, 3410), (-3410,
+noncomputable abbrev gPool5p4Pool4Part0158 : BasePool := (.leaf ⟨((-2711, 4898, 3410), (-3410,
     -4345, 3530), (4898, -314, 4345)), 4, 4,
     16, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0159 : BasePool := (.leaf ⟨((-5689, 202, 3250), (-3130,
+noncomputable abbrev gPool5p4Pool4Part0159 : BasePool := (.leaf ⟨((-5689, 202, 3250), (-3130,
     1465,
     -5570), (-898, -6386, -1175)), 4, 4, 18,
     8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0160 : BasePool := (.node gPool5p4_pool4Part0158
-    gPool5p4_pool4Part0159)
+noncomputable abbrev gPool5p4Pool4Part0160 : BasePool := (.node gPool5p4Pool4Part0158
+    gPool5p4Pool4Part0159)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0161 : BasePool := (.leaf ⟨((5495, 3490, -770), (1982,
+noncomputable abbrev gPool5p4Pool4Part0161 : BasePool := (.leaf ⟨((5495, 3490, -770), (1982,
     -4151,
     -4670), (-2974, 3682, -4535)), 4, 4,
     18, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0162 : BasePool := (.leaf ⟨((5801, 1282, 2770), (-2290,
+noncomputable abbrev gPool5p4Pool4Part0162 : BasePool := (.leaf ⟨((5801, 1282, 2770), (-2290,
     -2105,
     5770), (2018, -6074, -1415)), 4, 4, 19,
     23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0163 : BasePool := (.node gPool5p4_pool4Part0161
-    gPool5p4_pool4Part0162)
+noncomputable abbrev gPool5p4Pool4Part0163 : BasePool := (.node gPool5p4Pool4Part0161
+    gPool5p4Pool4Part0162)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0164 : BasePool := (.node gPool5p4_pool4Part0160
-    gPool5p4_pool4Part0163)
+noncomputable abbrev gPool5p4Pool4Part0164 : BasePool := (.node gPool5p4Pool4Part0160
+    gPool5p4Pool4Part0163)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0165 : BasePool := (.leaf ⟨((4697, -146, 4570), (-4546,
+noncomputable abbrev gPool5p4Pool4Part0165 : BasePool := (.leaf ⟨((4697, -146, 4570), (-4546,
     553,
     4690), (-490, -6530, 295)), 4,
     4, 19, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0166 : BasePool := (.leaf ⟨((6185, 1834, 1162), (-2170,
+noncomputable abbrev gPool5p4Pool4Part0166 : BasePool := (.leaf ⟨((6185, 1834, 1162), (-2170,
     5335,
     3130), (-70, -3338, 5641)), 4, 5, 2,
     24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0167 : BasePool := (.node gPool5p4_pool4Part0165
-    gPool5p4_pool4Part0166)
+noncomputable abbrev gPool5p4Pool4Part0167 : BasePool := (.node gPool5p4Pool4Part0165
+    gPool5p4Pool4Part0166)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0168 : BasePool := (.leaf ⟨((-695, 2270, 6110), (-3250,
+noncomputable abbrev gPool5p4Pool4Part0168 : BasePool := (.leaf ⟨((-695, 2270, 6110), (-3250,
     -5447,
     1654), (5650, -2854, 1703)), 4, 5, 4,
     6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0169 : BasePool := (.leaf ⟨((5255, -3866, -638), (-1930,
+noncomputable abbrev gPool5p4Pool4Part0169 : BasePool := (.leaf ⟨((5255, -3866, -638), (-1930,
     -1625, -6050), (3410, 5038, -2441)), 4, 5, 4,
     11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0170 : BasePool := (.node gPool5p4_pool4Part0168
-    gPool5p4_pool4Part0169)
+noncomputable abbrev gPool5p4Pool4Part0170 : BasePool := (.node gPool5p4Pool4Part0168
+    gPool5p4Pool4Part0169)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0171 : BasePool := (.node gPool5p4_pool4Part0167
-    gPool5p4_pool4Part0170)
+noncomputable abbrev gPool5p4Pool4Part0171 : BasePool := (.node gPool5p4Pool4Part0167
+    gPool5p4Pool4Part0170)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0172 : BasePool := (.node gPool5p4_pool4Part0164
-    gPool5p4_pool4Part0171)
+noncomputable abbrev gPool5p4Pool4Part0172 : BasePool := (.node gPool5p4Pool4Part0164
+    gPool5p4Pool4Part0171)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0173 : BasePool := (.leaf ⟨((-5815, -146, 3022), (-1070,
+noncomputable abbrev gPool5p4Pool4Part0173 : BasePool := (.leaf ⟨((-5815, -146, 3022), (-1070,
     -6025, -2350), (2830,
     -2578, 5321)), 4, 5, 4, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0174 : BasePool := (.leaf ⟨((-3305, 5630, 590), (-2350,
+noncomputable abbrev gPool5p4Pool4Part0174 : BasePool := (.leaf ⟨((-3305, 5630, 590), (-2350,
     -743,
     -6074), (-5150, -3274,
     2393)), 4, 5, 5, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0175 : BasePool := (.node gPool5p4_pool4Part0173
-    gPool5p4_pool4Part0174)
+noncomputable abbrev gPool5p4Pool4Part0175 : BasePool := (.node gPool5p4Pool4Part0173
+    gPool5p4Pool4Part0174)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0176 : BasePool := (.leaf ⟨((-4345, 1594, 4642), (4570,
+noncomputable abbrev gPool5p4Pool4Part0176 : BasePool := (.leaf ⟨((-4345, 1594, 4642), (4570,
     3575,
     3050), (-1790, 5258,
     -3481)), 4, 5, 5, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0177 : BasePool := (.leaf ⟨((-2105, 5990, -1630), (-4090,
+noncomputable abbrev gPool5p4Pool4Part0177 : BasePool := (.leaf ⟨((-2105, 5990, -1630), (-4090,
     -2633, -4394), (-4670, -394,
     4583)), 4, 5, 5, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0178 : BasePool := (.node gPool5p4_pool4Part0176
-    gPool5p4_pool4Part0177)
+noncomputable abbrev gPool5p4Pool4Part0178 : BasePool := (.node gPool5p4Pool4Part0176
+    gPool5p4Pool4Part0177)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0179 : BasePool := (.node gPool5p4_pool4Part0175
-    gPool5p4_pool4Part0178)
+noncomputable abbrev gPool5p4Pool4Part0179 : BasePool := (.node gPool5p4Pool4Part0175
+    gPool5p4Pool4Part0178)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0180 : BasePool := (.leaf ⟨((-6055, -2510, 70), (2050,
+noncomputable abbrev gPool5p4Pool4Part0180 : BasePool := (.leaf ⟨((-6055, -2510, 70), (2050,
     -5047,
     -3646),
     (1450, -3346, 5447)), 4, 5, 6, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0181 : BasePool := (.leaf ⟨((-3655, 3226, -4382), (2170,
+noncomputable abbrev gPool5p4Pool4Part0181 : BasePool := (.leaf ⟨((-3655, 3226, -4382), (2170,
     5705,
     2390), (4990,
     -118, -4249)), 4, 5, 6, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0182 : BasePool := (.node gPool5p4_pool4Part0180
-    gPool5p4_pool4Part0181)
+noncomputable abbrev gPool5p4Pool4Part0182 : BasePool := (.node gPool5p4Pool4Part0180
+    gPool5p4Pool4Part0181)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0183 : BasePool := (.leaf ⟨((295, 1358, -6406), (-4690,
+noncomputable abbrev gPool5p4Pool4Part0183 : BasePool := (.leaf ⟨((295, 1358, -6406), (-4690,
     4519,
     742), (4570,
     4550, 1175)), 4, 5, 7, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0184 : BasePool := (.leaf ⟨((6265, 746, 1778), (-1030,
+noncomputable abbrev gPool5p4Pool4Part0184 : BasePool := (.leaf ⟨((6265, 746, 1778), (-1030,
     -3815,
     5230), (1630, -5278,
     -3529)), 4, 5, 7, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0185 : BasePool := (.node gPool5p4_pool4Part0183
-    gPool5p4_pool4Part0184)
+noncomputable abbrev gPool5p4Pool4Part0185 : BasePool := (.node gPool5p4Pool4Part0183
+    gPool5p4Pool4Part0184)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0186 : BasePool := (.node gPool5p4_pool4Part0182
-    gPool5p4_pool4Part0185)
+noncomputable abbrev gPool5p4Pool4Part0186 : BasePool := (.node gPool5p4Pool4Part0182
+    gPool5p4Pool4Part0185)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0187 : BasePool := (.node gPool5p4_pool4Part0179
-    gPool5p4_pool4Part0186)
+noncomputable abbrev gPool5p4Pool4Part0187 : BasePool := (.node gPool5p4Pool4Part0179
+    gPool5p4Pool4Part0186)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0188 : BasePool := (.node gPool5p4_pool4Part0172
-    gPool5p4_pool4Part0187)
+noncomputable abbrev gPool5p4Pool4Part0188 : BasePool := (.node gPool5p4Pool4Part0172
+    gPool5p4Pool4Part0187)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0189 : BasePool := (.node gPool5p4_pool4Part0157
-    gPool5p4_pool4Part0188)
+noncomputable abbrev gPool5p4Pool4Part0189 : BasePool := (.node gPool5p4Pool4Part0157
+    gPool5p4Pool4Part0188)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0190 : BasePool := (.leaf ⟨((1975, -2374, -5782),
+noncomputable abbrev gPool5p4Pool4Part0190 : BasePool := (.leaf ⟨((1975, -2374, -5782),
     (-70, 6055, -2510), (6250, 818, 1799)), 4, 5, 8, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0191 : BasePool := (.leaf ⟨((-3305, 5570, 1010), (-5150,
+noncomputable abbrev gPool5p4Pool4Part0191 : BasePool := (.leaf ⟨((-3305, 5570, 1010), (-5150,
     -2473, -3214), (-2350, -2414, 5623)), 4, 5, 9, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0192 : BasePool := (.node gPool5p4_pool4Part0190
-    gPool5p4_pool4Part0191)
+noncomputable abbrev gPool5p4Pool4Part0192 : BasePool := (.node gPool5p4Pool4Part0190
+    gPool5p4Pool4Part0191)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0193 : BasePool := (.leaf ⟨((-4345, 2830, -4010),
+noncomputable abbrev gPool5p4Pool4Part0193 : BasePool := (.leaf ⟨((-4345, 2830, -4010),
     (-1790, 4073, 4814), (4570, 4286, -1927)), 4, 5, 9, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0194 : BasePool := (.leaf ⟨((6265, 1922, -154), (-1870,
+noncomputable abbrev gPool5p4Pool4Part0194 : BasePool := (.leaf ⟨((6265, 1922, -154), (-1870,
     5929, -2078), (-470, 2030, 6215)), 4, 5, 13, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0195 : BasePool := (.node gPool5p4_pool4Part0193
-    gPool5p4_pool4Part0194)
+noncomputable abbrev gPool5p4Pool4Part0195 : BasePool := (.node gPool5p4Pool4Part0193
+    gPool5p4Pool4Part0194)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0196 : BasePool := (.node gPool5p4_pool4Part0192
-    gPool5p4_pool4Part0195)
+noncomputable abbrev gPool5p4Pool4Part0196 : BasePool := (.node gPool5p4Pool4Part0192
+    gPool5p4Pool4Part0195)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0197 : BasePool := (.leaf ⟨((6025, 554, 2522),
+noncomputable abbrev gPool5p4Pool4Part0197 : BasePool := (.leaf ⟨((6025, 554, 2522),
     (1430, 4615, -4430), (-2150, 4622, 4121)), 4, 5, 15, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0198 : BasePool := (.leaf ⟨((-6265, -1802, -686),
+noncomputable abbrev gPool5p4Pool4Part0198 : BasePool := (.leaf ⟨((-6265, -1802, -686),
     (-470, 3689, -5398), (1870, -5110, -3655)), 4, 5, 16, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0199 : BasePool := (.node gPool5p4_pool4Part0197
-    gPool5p4_pool4Part0198)
+noncomputable abbrev gPool5p4Pool4Part0199 : BasePool := (.node gPool5p4Pool4Part0197
+    gPool5p4Pool4Part0198)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0200 : BasePool := (.leaf ⟨((-3815, -1282,
+noncomputable abbrev gPool5p4Pool4Part0200 : BasePool := (.leaf ⟨((-3815, -1282,
     5174), (5330, -1001, 3682), (70, 6350, 1625)), 4, 5, 16, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0201 : BasePool := (.leaf ⟨((6215, -434, 2038),
+noncomputable abbrev gPool5p4Pool4Part0201 : BasePool := (.leaf ⟨((6215, -434, 2038),
     (2030, -185, -6230), (470, 6538, -41)), 4, 5, 19, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0202 : BasePool := (.node gPool5p4_pool4Part0200
-    gPool5p4_pool4Part0201)
+noncomputable abbrev gPool5p4Pool4Part0202 : BasePool := (.node gPool5p4Pool4Part0200
+    gPool5p4Pool4Part0201)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0203 : BasePool := (.node gPool5p4_pool4Part0199
-    gPool5p4_pool4Part0202)
+noncomputable abbrev gPool5p4Pool4Part0203 : BasePool := (.node gPool5p4Pool4Part0199
+    gPool5p4Pool4Part0202)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0204 : BasePool := (.node gPool5p4_pool4Part0196
-    gPool5p4_pool4Part0203)
+noncomputable abbrev gPool5p4Pool4Part0204 : BasePool := (.node gPool5p4Pool4Part0196
+    gPool5p4Pool4Part0203)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0205 : BasePool := (.leaf ⟨((1735,
+noncomputable abbrev gPool5p4Pool4Part0205 : BasePool := (.leaf ⟨((1735,
     -4594, -4342), (-4030, 2665, -4430), (4870, 3842, -2119)), 4, 5, 20, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0206 : BasePool := (.leaf ⟨((1895,
+noncomputable abbrev gPool5p4Pool4Part0206 : BasePool := (.leaf ⟨((1895,
     -5990, 1870), (2890, 2567, 5294), (-5570, -706, 3383)), 4, 6, 2, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0207 : BasePool := (.node gPool5p4_pool4Part0205
-    gPool5p4_pool4Part0206)
+noncomputable abbrev gPool5p4Pool4Part0207 : BasePool := (.node gPool5p4Pool4Part0205
+    gPool5p4Pool4Part0206)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0208 : BasePool := (.leaf ⟨((5735,
+noncomputable abbrev gPool5p4Pool4Part0208 : BasePool := (.leaf ⟨((5735,
     -1766, 2638), (3130, 4055, -4090), (-530, 4838, 4391)), 4, 6, 5, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0209 : BasePool := (.leaf ⟨((5095, -1654,
+noncomputable abbrev gPool5p4Pool4Part0209 : BasePool := (.leaf ⟨((5095, -1654,
     -3778), (-1370, 4985, -4030), (3890, 3922, 3529)), 4, 6, 5, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0210 : BasePool := (.node gPool5p4_pool4Part0208
-    gPool5p4_pool4Part0209)
+noncomputable abbrev gPool5p4Pool4Part0210 : BasePool := (.node gPool5p4Pool4Part0208
+    gPool5p4Pool4Part0209)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0211 : BasePool := (.node gPool5p4_pool4Part0207
-    gPool5p4_pool4Part0210)
+noncomputable abbrev gPool5p4Pool4Part0211 : BasePool := (.node gPool5p4Pool4Part0207
+    gPool5p4Pool4Part0210)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0212 : BasePool := (.leaf ⟨((-4345, 3190, 3730), (-4870,
+noncomputable abbrev gPool5p4Pool4Part0212 : BasePool := (.leaf ⟨((-4345, 3190, 3730), (-4870,
     -2183, -3806), (-610, -5294, 3817)), 4, 6, 5, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0213 : BasePool := (.leaf ⟨((6055, -2506, 158), (-1030,
+noncomputable abbrev gPool5p4Pool4Part0213 : BasePool := (.leaf ⟨((6055, -2506, 158), (-1030,
     -2855,
     -5810), (2290, 5342, -3031)), 4, 6, 6, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0214 : BasePool := (.node gPool5p4_pool4Part0212
-    gPool5p4_pool4Part0213)
+noncomputable abbrev gPool5p4Pool4Part0214 : BasePool := (.node gPool5p4Pool4Part0212
+    gPool5p4Pool4Part0213)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0215 : BasePool := (.leaf ⟨((295, -4570, -4690), (-490,
+noncomputable abbrev gPool5p4Pool4Part0215 : BasePool := (.leaf ⟨((295, -4570, -4690), (-490,
     -4697,
     4546), (-6530, 146, -553)), 4, 6, 8, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0216 : BasePool := (.leaf ⟨((-2345, 2066, 5762), (5330,
+noncomputable abbrev gPool5p4Pool4Part0216 : BasePool := (.leaf ⟨((-2345, 2066, 5762), (5330,
     -2345,
     3010), (3010, 5762, -841)), 4, 6, 10, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0217 : BasePool := (.node gPool5p4_pool4Part0215
-    gPool5p4_pool4Part0216)
+noncomputable abbrev gPool5p4Pool4Part0217 : BasePool := (.node gPool5p4Pool4Part0215
+    gPool5p4Pool4Part0216)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0218 : BasePool := (.node gPool5p4_pool4Part0214
-    gPool5p4_pool4Part0217)
+noncomputable abbrev gPool5p4Pool4Part0218 : BasePool := (.node gPool5p4Pool4Part0214
+    gPool5p4Pool4Part0217)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0219 : BasePool := (.node gPool5p4_pool4Part0211
-    gPool5p4_pool4Part0218)
+noncomputable abbrev gPool5p4Pool4Part0219 : BasePool := (.node gPool5p4Pool4Part0211
+    gPool5p4Pool4Part0218)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0220 : BasePool := (.node gPool5p4_pool4Part0204
-    gPool5p4_pool4Part0219)
+noncomputable abbrev gPool5p4Pool4Part0220 : BasePool := (.node gPool5p4Pool4Part0204
+    gPool5p4Pool4Part0219)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0221 : BasePool := (.leaf ⟨((-4345, 778, 4846), (3190,
+noncomputable abbrev gPool5p4Pool4Part0221 : BasePool := (.leaf ⟨((-4345, 778, 4846), (3190,
     -4471,
     3578), (3730, 4730, 2585)), 4,
     6, 10, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0222 : BasePool := (.leaf ⟨((5705, -2390, 2170), (-3130,
+noncomputable abbrev gPool5p4Pool4Part0222 : BasePool := (.leaf ⟨((5705, -2390, 2170), (-3130,
     -3017, 4906), (-790, -5306, -3767)), 4, 6,
     12, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0223 : BasePool := (.node gPool5p4_pool4Part0221
-    gPool5p4_pool4Part0222)
+noncomputable abbrev gPool5p4Pool4Part0223 : BasePool := (.node gPool5p4Pool4Part0221
+    gPool5p4Pool4Part0222)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0224 : BasePool := (.leaf ⟨((6215, 2038, -434), (470, -41,
+noncomputable abbrev gPool5p4Pool4Part0224 : BasePool := (.leaf ⟨((6215, 2038, -434), (470, -41,
     6538), (2030, -6230, -185)), 4, 6, 16,
     14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0225 : BasePool := (.leaf ⟨((3305, -3698, -4286), (590,
+noncomputable abbrev gPool5p4Pool4Part0225 : BasePool := (.leaf ⟨((3305, -3698, -4286), (590,
     5161,
     -3998), (5630, 1630, 2935)), 4, 6, 16, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0226 : BasePool := (.node gPool5p4_pool4Part0224
-    gPool5p4_pool4Part0225)
+noncomputable abbrev gPool5p4Pool4Part0226 : BasePool := (.node gPool5p4Pool4Part0224
+    gPool5p4Pool4Part0225)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0227 : BasePool := (.node gPool5p4_pool4Part0223
-    gPool5p4_pool4Part0226)
+noncomputable abbrev gPool5p4Pool4Part0227 : BasePool := (.node gPool5p4Pool4Part0223
+    gPool5p4Pool4Part0226)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0228 : BasePool := (.leaf ⟨((3095, -5762, -434), (-3710,
+noncomputable abbrev gPool5p4Pool4Part0228 : BasePool := (.leaf ⟨((3095, -5762, -434), (-3710,
     -2359, 4862), (-4430, -2050, -4375)), 4,
     6, 17, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0229 : BasePool := (.leaf ⟨((1895, -4334, -4538), (-1870,
+noncomputable abbrev gPool5p4Pool4Part0229 : BasePool := (.leaf ⟨((1895, -4334, -4538), (-1870,
     4135, -4730), (5990, 2662, -41)), 4, 6, 18,
     13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0230 : BasePool := (.node gPool5p4_pool4Part0228
-    gPool5p4_pool4Part0229)
+noncomputable abbrev gPool5p4Pool4Part0230 : BasePool := (.node gPool5p4Pool4Part0228
+    gPool5p4Pool4Part0229)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0231 : BasePool := (.leaf ⟨((2455, -5770, 1910), (5210,
+noncomputable abbrev gPool5p4Pool4Part0231 : BasePool := (.leaf ⟨((2455, -5770, 1910), (5210,
     937,
     -3866), (3130, 2966, 4937)), 4, 6, 19,
     9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0232 : BasePool := (.leaf ⟨((-1945, 6250, -350), (6230,
+noncomputable abbrev gPool5p4Pool4Part0232 : BasePool := (.leaf ⟨((-1945, 6250, -350), (6230,
     1897,
     -746), (-610, -554, -6503)), 4, 6, 19, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0233 : BasePool := (.node gPool5p4_pool4Part0231
-    gPool5p4_pool4Part0232)
+noncomputable abbrev gPool5p4Pool4Part0233 : BasePool := (.node gPool5p4Pool4Part0231
+    gPool5p4Pool4Part0232)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0234 : BasePool := (.node gPool5p4_pool4Part0230
-    gPool5p4_pool4Part0233)
+noncomputable abbrev gPool5p4Pool4Part0234 : BasePool := (.node gPool5p4Pool4Part0230
+    gPool5p4Pool4Part0233)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0235 : BasePool := (.node gPool5p4_pool4Part0227
-    gPool5p4_pool4Part0234)
+noncomputable abbrev gPool5p4Pool4Part0235 : BasePool := (.node gPool5p4Pool4Part0227
+    gPool5p4Pool4Part0234)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0236 : BasePool := (.leaf ⟨((985, -5398, -3586), (-6070,
+noncomputable abbrev gPool5p4Pool4Part0236 : BasePool := (.leaf ⟨((985, -5398, -3586), (-6070,
     -2039, 1402), (-2270, 3110,
     -5305)), 4, 6, 20, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0237 : BasePool := (.leaf ⟨((3933, 0, 5244), (0, -6555, 0),
+noncomputable abbrev gPool5p4Pool4Part0237 : BasePool := (.leaf ⟨((3933, 0, 5244), (0, -6555, 0),
     (5244, 0, -3933)), 0, 2, 0,
     0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0238 : BasePool := (.node gPool5p4_pool4Part0236
-    gPool5p4_pool4Part0237)
+noncomputable abbrev gPool5p4Pool4Part0238 : BasePool := (.node gPool5p4Pool4Part0236
+    gPool5p4Pool4Part0237)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0239 : BasePool := (.leaf ⟨((5175, -3450, -2070), (-2070,
+noncomputable abbrev gPool5p4Pool4Part0239 : BasePool := (.leaf ⟨((5175, -3450, -2070), (-2070,
     -5175, 3450), (-3450, -2070, -5175)), 0, 0,
     16, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0240 : BasePool := (.leaf ⟨((-4807, 874, 4370), (4370,
+noncomputable abbrev gPool5p4Pool4Part0240 : BasePool := (.leaf ⟨((-4807, 874, 4370), (4370,
     2185,
     4370), (-874, 6118, -2185)), 3, 1, 0, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0241 : BasePool := (.node gPool5p4_pool4Part0239
-    gPool5p4_pool4Part0240)
+noncomputable abbrev gPool5p4Pool4Part0241 : BasePool := (.node gPool5p4Pool4Part0239
+    gPool5p4Pool4Part0240)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0242 : BasePool := (.node gPool5p4_pool4Part0238
-    gPool5p4_pool4Part0241)
+noncomputable abbrev gPool5p4Pool4Part0242 : BasePool := (.node gPool5p4Pool4Part0238
+    gPool5p4Pool4Part0241)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0243 : BasePool := (.leaf ⟨((-4807, 874, -4370), (4370,
+noncomputable abbrev gPool5p4Pool4Part0243 : BasePool := (.leaf ⟨((-4807, 874, -4370), (4370,
     2185,
     -4370), (874, -6118, -2185)), 4, 1,
     0, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0244 : BasePool := (.leaf ⟨((-4807, 4370, -874), (-874,
+noncomputable abbrev gPool5p4Pool4Part0244 : BasePool := (.leaf ⟨((-4807, 4370, -874), (-874,
     -2185,
     -6118), (-4370, -4370, 2185)), 1, 3, 0,
     0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0245 : BasePool := (.node gPool5p4_pool4Part0243
-    gPool5p4_pool4Part0244)
+noncomputable abbrev gPool5p4Pool4Part0245 : BasePool := (.node gPool5p4Pool4Part0243
+    gPool5p4Pool4Part0244)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0246 : BasePool := (.leaf ⟨((2875, -3680, -4600), (-3680,
+noncomputable abbrev gPool5p4Pool4Part0246 : BasePool := (.leaf ⟨((2875, -3680, -4600), (-3680,
     2875, -4600), (4600, 4600, -805)), 2, 0, 2,
     0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0247 : BasePool := (.leaf ⟨((2645, 5980, 460), (-5060,
+noncomputable abbrev gPool5p4Pool4Part0247 : BasePool := (.leaf ⟨((2645, 5980, 460), (-5060,
     1955,
     3680), (3220, -1840, 5405)), 4, 0, 3, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0248 : BasePool := (.node gPool5p4_pool4Part0246
-    gPool5p4_pool4Part0247)
+noncomputable abbrev gPool5p4Pool4Part0248 : BasePool := (.node gPool5p4Pool4Part0246
+    gPool5p4Pool4Part0247)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0249 : BasePool := (.node gPool5p4_pool4Part0245
-    gPool5p4_pool4Part0248)
+noncomputable abbrev gPool5p4Pool4Part0249 : BasePool := (.node gPool5p4Pool4Part0245
+    gPool5p4Pool4Part0248)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0250 : BasePool := (.node gPool5p4_pool4Part0242
-    gPool5p4_pool4Part0249)
+noncomputable abbrev gPool5p4Pool4Part0250 : BasePool := (.node gPool5p4Pool4Part0242
+    gPool5p4Pool4Part0249)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0251 : BasePool := (.node gPool5p4_pool4Part0235
-    gPool5p4_pool4Part0250)
+noncomputable abbrev gPool5p4Pool4Part0251 : BasePool := (.node gPool5p4Pool4Part0235
+    gPool5p4Pool4Part0250)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0252 : BasePool := (.node gPool5p4_pool4Part0220
-    gPool5p4_pool4Part0251)
+noncomputable abbrev gPool5p4Pool4Part0252 : BasePool := (.node gPool5p4Pool4Part0220
+    gPool5p4Pool4Part0251)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0253 : BasePool := (.node gPool5p4_pool4Part0189
-    gPool5p4_pool4Part0252)
+noncomputable abbrev gPool5p4Pool4Part0253 : BasePool := (.node gPool5p4Pool4Part0189
+    gPool5p4Pool4Part0252)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0254 : BasePool := (.node gPool5p4_pool4Part0126
-    gPool5p4_pool4Part0253)
+noncomputable abbrev gPool5p4Pool4Part0254 : BasePool := (.node gPool5p4Pool4Part0126
+    gPool5p4Pool4Part0253)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0255 : BasePool := (.leaf ⟨((5635, 920, -3220), (920, 5635,
+noncomputable abbrev gPool5p4Pool4Part0255 : BasePool := (.leaf ⟨((5635, 920, -3220), (920, 5635,
     3220), (3220, -3220, 4715)), 4, 0, 7, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0256 : BasePool := (.leaf ⟨((-5405, -460, -3680), (-3220,
+noncomputable abbrev gPool5p4Pool4Part0256 : BasePool := (.leaf ⟨((-5405, -460, -3680), (-3220,
     -2645, 5060),
     (-1840, 5980, 1955)), 3, 0, 19, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0257 : BasePool := (.node gPool5p4_pool4Part0255
-    gPool5p4_pool4Part0256)
+noncomputable abbrev gPool5p4Pool4Part0257 : BasePool := (.node gPool5p4Pool4Part0255
+    gPool5p4Pool4Part0256)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0258 : BasePool := (.leaf ⟨((2645, 460, -5980), (3220,
+noncomputable abbrev gPool5p4Pool4Part0258 : BasePool := (.leaf ⟨((2645, 460, -5980), (3220,
     5405,
     1840),
     (5060, -3680, 1955)), 3, 0, 2, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0259 : BasePool := (.leaf ⟨((1449, -3450, -5382), (-1518,
+noncomputable abbrev gPool5p4Pool4Part0259 : BasePool := (.leaf ⟨((1449, -3450, -5382), (-1518,
     5175, -3726), (6210,
     2070, 345)), 0, 3, 4, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0260 : BasePool := (.node gPool5p4_pool4Part0258
-    gPool5p4_pool4Part0259)
+noncomputable abbrev gPool5p4Pool4Part0260 : BasePool := (.node gPool5p4Pool4Part0258
+    gPool5p4Pool4Part0259)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0261 : BasePool := (.node gPool5p4_pool4Part0257
-    gPool5p4_pool4Part0260)
+noncomputable abbrev gPool5p4Pool4Part0261 : BasePool := (.node gPool5p4Pool4Part0257
+    gPool5p4Pool4Part0260)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0262 : BasePool := (.leaf ⟨((5405, -1840, -3220), (-3680,
+noncomputable abbrev gPool5p4Pool4Part0262 : BasePool := (.leaf ⟨((5405, -1840, -3220), (-3680,
     -1955,
     -5060), (460, 5980, -2645)), 1, 0, 4, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0263 : BasePool := (.leaf ⟨((4761, 4002, -2070), (-3450,
+noncomputable abbrev gPool5p4Pool4Part0263 : BasePool := (.leaf ⟨((4761, 4002, -2070), (-3450,
     5175,
     2070),
     (2898, -414, 5865)), 0, 4, 18, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0264 : BasePool := (.node gPool5p4_pool4Part0262
-    gPool5p4_pool4Part0263)
+noncomputable abbrev gPool5p4Pool4Part0264 : BasePool := (.node gPool5p4Pool4Part0262
+    gPool5p4Pool4Part0263)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0265 : BasePool := (.leaf ⟨((3705, -5130, -1710), (5130,
+noncomputable abbrev gPool5p4Pool4Part0265 : BasePool := (.leaf ⟨((3705, -5130, -1710), (5130,
     2679,
     3078),
     (-1710, -3078, 5529)), 0, 6, 0, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0266 : BasePool := (.leaf ⟨((-5405, 3220, 1840), (-460,
+noncomputable abbrev gPool5p4Pool4Part0266 : BasePool := (.leaf ⟨((-5405, 3220, 1840), (-460,
     2645,
     -5980), (-3680,
     -5060, -1955)), 1, 0, 7, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0267 : BasePool := (.node gPool5p4_pool4Part0265
-    gPool5p4_pool4Part0266)
+noncomputable abbrev gPool5p4Pool4Part0267 : BasePool := (.node gPool5p4Pool4Part0265
+    gPool5p4Pool4Part0266)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0268 : BasePool := (.node gPool5p4_pool4Part0264
-    gPool5p4_pool4Part0267)
+noncomputable abbrev gPool5p4Pool4Part0268 : BasePool := (.node gPool5p4Pool4Part0264
+    gPool5p4Pool4Part0267)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0269 : BasePool := (.node gPool5p4_pool4Part0261
-    gPool5p4_pool4Part0268)
+noncomputable abbrev gPool5p4Pool4Part0269 : BasePool := (.node gPool5p4Pool4Part0261
+    gPool5p4Pool4Part0268)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0270 : BasePool := (.leaf ⟨((6365, -380, 1520), (-380,
+noncomputable abbrev gPool5p4Pool4Part0270 : BasePool := (.leaf ⟨((6365, -380, 1520), (-380,
     5795,
     3040), (-1520, -3040, 5605)), 3, 0, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0271 : BasePool := (.leaf ⟨((855, -1710, -6270), (-6270,
+noncomputable abbrev gPool5p4Pool4Part0271 : BasePool := (.leaf ⟨((855, -1710, -6270), (-6270,
     -1881,
     -342), (-1710, 6042, -1881)), 0, 6, 0, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0272 : BasePool := (.node gPool5p4_pool4Part0270
-    gPool5p4_pool4Part0271)
+noncomputable abbrev gPool5p4Pool4Part0272 : BasePool := (.node gPool5p4Pool4Part0270
+    gPool5p4Pool4Part0271)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0273 : BasePool := (.leaf ⟨((3705, 3078, 4446), (5130,
+noncomputable abbrev gPool5p4Pool4Part0273 : BasePool := (.leaf ⟨((3705, 3078, 4446), (5130,
     -3705,
     -1710), (1710, 4446, -4503)), 0, 6, 0, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0274 : BasePool := (.leaf ⟨((3515, -1520, -5320), (1520,
+noncomputable abbrev gPool5p4Pool4Part0274 : BasePool := (.leaf ⟨((3515, -1520, -5320), (1520,
     -5795, 2660),
     (-5320, -2660, -2755)), 3, 0, 0, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0275 : BasePool := (.node gPool5p4_pool4Part0273
-    gPool5p4_pool4Part0274)
+noncomputable abbrev gPool5p4Pool4Part0275 : BasePool := (.node gPool5p4Pool4Part0273
+    gPool5p4Pool4Part0274)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0276 : BasePool := (.node gPool5p4_pool4Part0272
-    gPool5p4_pool4Part0275)
+noncomputable abbrev gPool5p4Pool4Part0276 : BasePool := (.node gPool5p4Pool4Part0272
+    gPool5p4Pool4Part0275)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0277 : BasePool := (.leaf ⟨((6365, -1520, -380), (1520,
+noncomputable abbrev gPool5p4Pool4Part0277 : BasePool := (.leaf ⟨((6365, -1520, -380), (1520,
     5605, 3040), (-380, -3040, 5795)), 4, 0, 0, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0278 : BasePool := (.leaf ⟨((-5175, -3450, 2070), (-1518,
+noncomputable abbrev gPool5p4Pool4Part0278 : BasePool := (.leaf ⟨((-5175, -3450, 2070), (-1518,
     -1449,
     -6210), (3726, -5382, 345)), 0, 1, 20, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0279 : BasePool := (.node gPool5p4_pool4Part0277
-    gPool5p4_pool4Part0278)
+noncomputable abbrev gPool5p4Pool4Part0279 : BasePool := (.node gPool5p4Pool4Part0277
+    gPool5p4Pool4Part0278)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0280 : BasePool := (.leaf ⟨((-5795, 2660, 1520), (-2660,
+noncomputable abbrev gPool5p4Pool4Part0280 : BasePool := (.leaf ⟨((-5795, 2660, 1520), (-2660,
     -2755, -5320), (-1520, -5320, 3515)), 4, 0, 0, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0281 : BasePool := (.leaf ⟨((3705, 1710, -5130), (-1710,
+noncomputable abbrev gPool5p4Pool4Part0281 : BasePool := (.leaf ⟨((3705, 1710, -5130), (-1710,
     -5529, -3078), (-5130, 3078, -2679)), 0, 6, 0, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0282 : BasePool := (.node gPool5p4_pool4Part0280
-    gPool5p4_pool4Part0281)
+noncomputable abbrev gPool5p4Pool4Part0282 : BasePool := (.node gPool5p4Pool4Part0280
+    gPool5p4Pool4Part0281)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0283 : BasePool := (.node gPool5p4_pool4Part0279
-    gPool5p4_pool4Part0282)
+noncomputable abbrev gPool5p4Pool4Part0283 : BasePool := (.node gPool5p4Pool4Part0279
+    gPool5p4Pool4Part0282)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0284 : BasePool := (.node gPool5p4_pool4Part0276
-    gPool5p4_pool4Part0283)
+noncomputable abbrev gPool5p4Pool4Part0284 : BasePool := (.node gPool5p4Pool4Part0276
+    gPool5p4Pool4Part0283)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0285 : BasePool := (.node gPool5p4_pool4Part0269
-    gPool5p4_pool4Part0284)
+noncomputable abbrev gPool5p4Pool4Part0285 : BasePool := (.node gPool5p4Pool4Part0269
+    gPool5p4Pool4Part0284)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0286 : BasePool := (.leaf ⟨((-6327, -114, -1710), (1710,
+noncomputable abbrev gPool5p4Pool4Part0286 : BasePool := (.leaf ⟨((-6327, -114, -1710), (1710,
     -855,
     -6270), (-114, -6498, 855)), 0, 4, 0, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0287 : BasePool := (.leaf ⟨((855,
+noncomputable abbrev gPool5p4Pool4Part0287 : BasePool := (.leaf ⟨((855,
     3990, -5130), (5130, -3591, -1938), (-3990, -3762, -3591)), 0, 5, 0, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0288 : BasePool := (.node gPool5p4_pool4Part0286
-    gPool5p4_pool4Part0287)
+noncomputable abbrev gPool5p4Pool4Part0288 : BasePool := (.node gPool5p4Pool4Part0286
+    gPool5p4Pool4Part0287)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0289 : BasePool := (.leaf ⟨((3705, -3078, 4446), (-5130,
+noncomputable abbrev gPool5p4Pool4Part0289 : BasePool := (.leaf ⟨((3705, -3078, 4446), (-5130,
     -3705, 1710), (1710, -4446, -4503)), 0, 5, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0290 : BasePool := (.leaf ⟨((-5795, -1520, -2660), (1520,
+noncomputable abbrev gPool5p4Pool4Part0290 : BasePool := (.leaf ⟨((-5795, -1520, -2660), (1520,
     3515, -5320), (2660, -5320, -2755)), 1, 0, 0, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0291 : BasePool := (.node gPool5p4_pool4Part0289
-    gPool5p4_pool4Part0290)
+noncomputable abbrev gPool5p4Pool4Part0291 : BasePool := (.node gPool5p4Pool4Part0289
+    gPool5p4Pool4Part0290)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0292 : BasePool := (.node gPool5p4_pool4Part0288
-    gPool5p4_pool4Part0291)
+noncomputable abbrev gPool5p4Pool4Part0292 : BasePool := (.node gPool5p4Pool4Part0288
+    gPool5p4Pool4Part0291)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0293 : BasePool := (.leaf ⟨((-3591, 5130, 1938), (3990,
+noncomputable abbrev gPool5p4Pool4Part0293 : BasePool := (.leaf ⟨((-3591, 5130, 1938), (3990,
     855,
     5130), (3762, 3990, -3591)), 0, 3, 0, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0294 : BasePool := (.leaf ⟨((855, -6498, -114), (6270, 855,
+noncomputable abbrev gPool5p4Pool4Part0294 : BasePool := (.leaf ⟨((855, -6498, -114), (6270, 855,
     -1710), (1710, 114, 6327)), 0, 5, 0, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0295 : BasePool := (.node gPool5p4_pool4Part0293
-    gPool5p4_pool4Part0294)
+noncomputable abbrev gPool5p4Pool4Part0295 : BasePool := (.node gPool5p4Pool4Part0293
+    gPool5p4Pool4Part0294)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0296 : BasePool := (.leaf ⟨((3325, 3800, -4180), (5320,
+noncomputable abbrev gPool5p4Pool4Part0296 : BasePool := (.leaf ⟨((3325, 3800, -4180), (5320,
     -475,
     3800), (1900, -5320, -3325)), 4, 0, 0, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0297 : BasePool := (.leaf ⟨((-5529, -3078, -1710), (3078,
+noncomputable abbrev gPool5p4Pool4Part0297 : BasePool := (.leaf ⟨((-5529, -3078, -1710), (3078,
     -2679, -5130), (1710, -5130, 3705)), 0, 4, 0, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0298 : BasePool := (.node gPool5p4_pool4Part0296
-    gPool5p4_pool4Part0297)
+noncomputable abbrev gPool5p4Pool4Part0298 : BasePool := (.node gPool5p4Pool4Part0296
+    gPool5p4Pool4Part0297)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0299 : BasePool := (.node gPool5p4_pool4Part0295
-    gPool5p4_pool4Part0298)
+noncomputable abbrev gPool5p4Pool4Part0299 : BasePool := (.node gPool5p4Pool4Part0295
+    gPool5p4Pool4Part0298)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0300 : BasePool := (.node gPool5p4_pool4Part0292
-    gPool5p4_pool4Part0299)
+noncomputable abbrev gPool5p4Pool4Part0300 : BasePool := (.node gPool5p4Pool4Part0292
+    gPool5p4Pool4Part0299)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0301 : BasePool := (.leaf ⟨((-3591, -1938, 5130), (-3762,
+noncomputable abbrev gPool5p4Pool4Part0301 : BasePool := (.leaf ⟨((-3591, -1938, 5130), (-3762,
     -3591, -3990), (3990, -5130, 855)), 0, 1,
     0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0302 : BasePool := (.leaf ⟨((4503, -4446, 1710), (1710,
+noncomputable abbrev gPool5p4Pool4Part0302 : BasePool := (.leaf ⟨((4503, -4446, 1710), (1710,
     3705,
     5130), (-4446, -3078, 3705)), 0, 1, 0,
     20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0303 : BasePool := (.node gPool5p4_pool4Part0301
-    gPool5p4_pool4Part0302)
+noncomputable abbrev gPool5p4Pool4Part0303 : BasePool := (.node gPool5p4Pool4Part0301
+    gPool5p4Pool4Part0302)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0304 : BasePool := (.leaf ⟨((3325, -4180, -3800), (1900,
+noncomputable abbrev gPool5p4Pool4Part0304 : BasePool := (.leaf ⟨((3325, -4180, -3800), (1900,
     -3325, 5320), (-5320, -3800, -475)), 3, 0,
     0, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0305 : BasePool := (.leaf ⟨((-3705, 1710, -5130), (-4446,
+noncomputable abbrev gPool5p4Pool4Part0305 : BasePool := (.leaf ⟨((-3705, 1710, -5130), (-4446,
     -4503, 1710), (-3078, 4446, 3705)), 0, 1, 0,
     10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0306 : BasePool := (.node gPool5p4_pool4Part0304
-    gPool5p4_pool4Part0305)
+noncomputable abbrev gPool5p4Pool4Part0306 : BasePool := (.node gPool5p4Pool4Part0304
+    gPool5p4Pool4Part0305)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0307 : BasePool := (.node gPool5p4_pool4Part0303
-    gPool5p4_pool4Part0306)
+noncomputable abbrev gPool5p4Pool4Part0307 : BasePool := (.node gPool5p4Pool4Part0303
+    gPool5p4Pool4Part0306)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0308 : BasePool := (.leaf ⟨((2679, -3078, 5130), (3078,
+noncomputable abbrev gPool5p4Pool4Part0308 : BasePool := (.leaf ⟨((2679, -3078, 5130), (3078,
     5529,
     1710), (-5130, 1710, 3705)),
     0, 1, 0, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0309 : BasePool := (.leaf ⟨((-4163, 184, 5060), (-4600,
+noncomputable abbrev gPool5p4Pool4Part0309 : BasePool := (.leaf ⟨((-4163, 184, 5060), (-4600,
     -2875,
     -3680), (2116, -5888, 1955)), 2, 4,
     10, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0310 : BasePool := (.node gPool5p4_pool4Part0308
-    gPool5p4_pool4Part0309)
+noncomputable abbrev gPool5p4Pool4Part0310 : BasePool := (.node gPool5p4Pool4Part0308
+    gPool5p4Pool4Part0309)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0311 : BasePool := (.leaf ⟨((-5635, 1196, 3128), (3220,
+noncomputable abbrev gPool5p4Pool4Part0311 : BasePool := (.leaf ⟨((-5635, 1196, 3128), (3220,
     253,
     5704), (920, 6440, -805)), 1, 5, 20,
     0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0312 : BasePool := (.leaf ⟨((-3611, 1840, -5152), (-1840,
+noncomputable abbrev gPool5p4Pool4Part0312 : BasePool := (.leaf ⟨((-3611, 1840, -5152), (-1840,
     5405, 3220), (5152, 3220, -2461)), 2, 3, 9,
     0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0313 : BasePool := (.node gPool5p4_pool4Part0311
-    gPool5p4_pool4Part0312)
+noncomputable abbrev gPool5p4Pool4Part0313 : BasePool := (.node gPool5p4Pool4Part0311
+    gPool5p4Pool4Part0312)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0314 : BasePool := (.node gPool5p4_pool4Part0310
-    gPool5p4_pool4Part0313)
+noncomputable abbrev gPool5p4Pool4Part0314 : BasePool := (.node gPool5p4Pool4Part0310
+    gPool5p4Pool4Part0313)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0315 : BasePool := (.node gPool5p4_pool4Part0307
-    gPool5p4_pool4Part0314)
+noncomputable abbrev gPool5p4Pool4Part0315 : BasePool := (.node gPool5p4Pool4Part0307
+    gPool5p4Pool4Part0314)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0316 : BasePool := (.node gPool5p4_pool4Part0300
-    gPool5p4_pool4Part0315)
+noncomputable abbrev gPool5p4Pool4Part0316 : BasePool := (.node gPool5p4Pool4Part0300
+    gPool5p4Pool4Part0315)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0317 : BasePool := (.node gPool5p4_pool4Part0285
-    gPool5p4_pool4Part0316)
+noncomputable abbrev gPool5p4Pool4Part0317 : BasePool := (.node gPool5p4Pool4Part0285
+    gPool5p4Pool4Part0316)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0318 : BasePool := (.leaf ⟨((-4761, -2898, 3450), (-2070,
+noncomputable abbrev gPool5p4Pool4Part0318 : BasePool := (.leaf ⟨((-4761, -2898, 3450), (-2070,
     5865,
     2070), (-4002, 414, -5175)), 0, 1, 4, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0319 : BasePool := (.leaf ⟨((805, -6440, -920), (-4600,
+noncomputable abbrev gPool5p4Pool4Part0319 : BasePool := (.leaf ⟨((805, -6440, -920), (-4600,
     -1219,
     4508),
     (-4600, 92, -4669)), 1, 5, 15, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0320 : BasePool := (.node gPool5p4_pool4Part0318
-    gPool5p4_pool4Part0319)
+noncomputable abbrev gPool5p4Pool4Part0320 : BasePool := (.node gPool5p4Pool4Part0318
+    gPool5p4Pool4Part0319)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0321 : BasePool := (.leaf ⟨((5957, 920, -2576), (2024,
+noncomputable abbrev gPool5p4Pool4Part0321 : BasePool := (.leaf ⟨((5957, 920, -2576), (2024,
     -5635,
     2668),
     (-1840, -3220, -5405)), 2, 3, 12, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0322 : BasePool := (.leaf ⟨((5957, 1840, 2024), (2576,
+noncomputable abbrev gPool5p4Pool4Part0322 : BasePool := (.leaf ⟨((5957, 1840, 2024), (2576,
     -5405,
     -2668), (920,
     3220, -5635)), 3, 3, 3, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0323 : BasePool := (.node gPool5p4_pool4Part0321
-    gPool5p4_pool4Part0322)
+noncomputable abbrev gPool5p4Pool4Part0323 : BasePool := (.node gPool5p4Pool4Part0321
+    gPool5p4Pool4Part0322)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0324 : BasePool := (.node gPool5p4_pool4Part0320
-    gPool5p4_pool4Part0323)
+noncomputable abbrev gPool5p4Pool4Part0324 : BasePool := (.node gPool5p4Pool4Part0320
+    gPool5p4Pool4Part0323)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0325 : BasePool := (.leaf ⟨((5635, 920, 3220), (-3128,
+noncomputable abbrev gPool5p4Pool4Part0325 : BasePool := (.leaf ⟨((5635, 920, 3220), (-3128,
     -805,
     5704),
     (1196, -6440, -253)), 3, 3, 8, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0326 : BasePool := (.leaf ⟨((-299, -5980, -2668), (460,
+noncomputable abbrev gPool5p4Pool4Part0326 : BasePool := (.leaf ⟨((-299, -5980, -2668), (460,
     2645,
     -5980), (6532,
     -460, 299)), 4, 3, 2, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0327 : BasePool := (.node gPool5p4_pool4Part0325
-    gPool5p4_pool4Part0326)
+noncomputable abbrev gPool5p4Pool4Part0327 : BasePool := (.node gPool5p4Pool4Part0325
+    gPool5p4Pool4Part0326)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0328 : BasePool := (.leaf ⟨((345, 6210, 2070), (-5382,
+noncomputable abbrev gPool5p4Pool4Part0328 : BasePool := (.leaf ⟨((345, 6210, 2070), (-5382,
     1449,
     -3450), (-3726,
     -1518, 5175)), 0, 1, 8, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0329 : BasePool := (.leaf ⟨((4515, -1980, 4320), (3780,
+noncomputable abbrev gPool5p4Pool4Part0329 : BasePool := (.leaf ⟨((4515, -1980, 4320), (3780,
     -2115,
     -4920), (2880, 5880,
     -315)), 0, 0, 6, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0330 : BasePool := (.node gPool5p4_pool4Part0328
-    gPool5p4_pool4Part0329)
+noncomputable abbrev gPool5p4Pool4Part0330 : BasePool := (.node gPool5p4Pool4Part0328
+    gPool5p4Pool4Part0329)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0331 : BasePool := (.node gPool5p4_pool4Part0327
-    gPool5p4_pool4Part0330)
+noncomputable abbrev gPool5p4Pool4Part0331 : BasePool := (.node gPool5p4Pool4Part0327
+    gPool5p4Pool4Part0330)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0332 : BasePool := (.node gPool5p4_pool4Part0324
-    gPool5p4_pool4Part0331)
+noncomputable abbrev gPool5p4Pool4Part0332 : BasePool := (.node gPool5p4Pool4Part0324
+    gPool5p4Pool4Part0331)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0333 : BasePool := (.leaf ⟨((6165, -1020, 1980), (2220,
+noncomputable abbrev gPool5p4Pool4Part0333 : BasePool := (.leaf ⟨((6165, -1020, 1980), (2220,
     3285,
     -5220), (-180, 5580, 3435)), 0, 0, 20, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0334 : BasePool := (.leaf ⟨((2755, -5852, -1064), (2660,
+noncomputable abbrev gPool5p4Pool4Part0334 : BasePool := (.leaf ⟨((2755, -5852, -1064), (2660,
     2261,
     -5548),
     (5320, 1900, 3325)), 1, 6, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0335 : BasePool := (.node gPool5p4_pool4Part0333
-    gPool5p4_pool4Part0334)
+noncomputable abbrev gPool5p4Pool4Part0335 : BasePool := (.node gPool5p4Pool4Part0333
+    gPool5p4Pool4Part0334)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0336 : BasePool := (.leaf ⟨((-4693, -3724, -2660), (-3724,
+noncomputable abbrev gPool5p4Pool4Part0336 : BasePool := (.leaf ⟨((-4693, -3724, -2660), (-3724,
     893, 5320),
     (-2660, 5320, -2755)), 2, 1, 0, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0337 : BasePool := (.leaf ⟨((-3325, 1064, 5548), (5320,
+noncomputable abbrev gPool5p4Pool4Part0337 : BasePool := (.leaf ⟨((-3325, 1064, 5548), (5320,
     2755,
     2660), (-1900,
     5852, -2261)), 2, 6, 0, 10⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0338 : BasePool := (.node gPool5p4_pool4Part0336
-    gPool5p4_pool4Part0337)
+noncomputable abbrev gPool5p4Pool4Part0338 : BasePool := (.node gPool5p4Pool4Part0336
+    gPool5p4Pool4Part0337)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0339 : BasePool := (.node gPool5p4_pool4Part0335
-    gPool5p4_pool4Part0338)
+noncomputable abbrev gPool5p4Pool4Part0339 : BasePool := (.node gPool5p4Pool4Part0335
+    gPool5p4Pool4Part0338)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0340 : BasePool := (.leaf ⟨((2147, 3040, -5396), (1520,
+noncomputable abbrev gPool5p4Pool4Part0340 : BasePool := (.leaf ⟨((2147, 3040, -5396), (1520,
     -5795,
     -2660), (-6004, -380, -2603)), 4, 3, 0, 12⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0341 : BasePool := (.leaf ⟨((-5445, 2520, 2640), (3240,
+noncomputable abbrev gPool5p4Pool4Part0341 : BasePool := (.leaf ⟨((-5445, 2520, 2640), (3240,
     1155,
     5580),
     (1680, 5940, -2205)), 0, 0, 15, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0342 : BasePool := (.node gPool5p4_pool4Part0340
-    gPool5p4_pool4Part0341)
+noncomputable abbrev gPool5p4Pool4Part0342 : BasePool := (.node gPool5p4Pool4Part0340
+    gPool5p4Pool4Part0341)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0343 : BasePool := (.leaf ⟨((5405, 2668, 2576), (3220,
+noncomputable abbrev gPool5p4Pool4Part0343 : BasePool := (.leaf ⟨((5405, 2668, 2576), (3220,
     -5635,
     -920),
     (1840, 2024, -5957)), 3, 6, 10, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0344 : BasePool := (.leaf ⟨((4541, 4712, 380), (3800,
+noncomputable abbrev gPool5p4Pool4Part0344 : BasePool := (.leaf ⟨((4541, 4712, 380), (3800,
     -3325,
     -4180), (-2812,
     3116, -5035)), 1, 4, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0345 : BasePool := (.node gPool5p4_pool4Part0343
-    gPool5p4_pool4Part0344)
+noncomputable abbrev gPool5p4Pool4Part0345 : BasePool := (.node gPool5p4Pool4Part0343
+    gPool5p4Pool4Part0344)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0346 : BasePool := (.node gPool5p4_pool4Part0342
-    gPool5p4_pool4Part0345)
+noncomputable abbrev gPool5p4Pool4Part0346 : BasePool := (.node gPool5p4Pool4Part0342
+    gPool5p4Pool4Part0345)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0347 : BasePool := (.node gPool5p4_pool4Part0339
-    gPool5p4_pool4Part0346)
+noncomputable abbrev gPool5p4Pool4Part0347 : BasePool := (.node gPool5p4Pool4Part0339
+    gPool5p4Pool4Part0346)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0348 : BasePool := (.node gPool5p4_pool4Part0332
-    gPool5p4_pool4Part0347)
+noncomputable abbrev gPool5p4Pool4Part0348 : BasePool := (.node gPool5p4Pool4Part0332
+    gPool5p4Pool4Part0347)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0349 : BasePool := (.leaf ⟨((4579, -3572, 3040),
+noncomputable abbrev gPool5p4Pool4Part0349 : BasePool := (.leaf ⟨((4579, -3572, 3040),
     (4180, 5035, -380), (-2128, 2204, 5795)), 1, 4, 0, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0350 : BasePool := (.leaf ⟨((931, -6308, 1520), (6460,
+noncomputable abbrev gPool5p4Pool4Part0350 : BasePool := (.leaf ⟨((931, -6308, 1520), (6460,
     1045, 380), (-608, 1444, 6365)), 2, 4, 0, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0351 : BasePool := (.node gPool5p4_pool4Part0349
-    gPool5p4_pool4Part0350)
+noncomputable abbrev gPool5p4Pool4Part0351 : BasePool := (.node gPool5p4Pool4Part0349
+    gPool5p4Pool4Part0350)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0352 : BasePool := (.leaf ⟨((-5795, 2128, 2204), (-3040,
+noncomputable abbrev gPool5p4Pool4Part0352 : BasePool := (.leaf ⟨((-5795, 2128, 2204), (-3040,
     -4579, -3572), (380, -4180, 5035)), 2, 5, 0, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0353 : BasePool := (.leaf ⟨((-6365, 1216, -988), (1520,
+noncomputable abbrev gPool5p4Pool4Part0353 : BasePool := (.leaf ⟨((-6365, 1216, -988), (1520,
     5795,
     -2660), (380, -2812, -5909)), 2, 6, 0, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0354 : BasePool := (.node gPool5p4_pool4Part0352
-    gPool5p4_pool4Part0353)
+noncomputable abbrev gPool5p4Pool4Part0354 : BasePool := (.node gPool5p4Pool4Part0352
+    gPool5p4Pool4Part0353)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0355 : BasePool := (.node gPool5p4_pool4Part0351
-    gPool5p4_pool4Part0354)
+noncomputable abbrev gPool5p4Pool4Part0355 : BasePool := (.node gPool5p4Pool4Part0351
+    gPool5p4Pool4Part0354)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0356 : BasePool := (.leaf ⟨((3971, 1672, -4940),
+noncomputable abbrev gPool5p4Pool4Part0356 : BasePool := (.leaf ⟨((3971, 1672, -4940),
     (-3800, -3325, -4180), (-3572, 5396, -1045)), 4, 4, 0, 22⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0357 : BasePool := (.leaf ⟨((5085, 3780, -1680),
+noncomputable abbrev gPool5p4Pool4Part0357 : BasePool := (.leaf ⟨((5085, 3780, -1680),
     (3780, -3165, 4320), (1680, -4320, -4635)), 0, 0, 19, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0358 : BasePool := (.node gPool5p4_pool4Part0356
-    gPool5p4_pool4Part0357)
+noncomputable abbrev gPool5p4Pool4Part0358 : BasePool := (.node gPool5p4Pool4Part0356
+    gPool5p4Pool4Part0357)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0359 : BasePool := (.leaf ⟨((4515, -2880,
+noncomputable abbrev gPool5p4Pool4Part0359 : BasePool := (.leaf ⟨((4515, -2880,
     3780), (4320, 315, -4920), (1980, 5880, 2115)), 0, 0, 20, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0360 : BasePool := (.leaf ⟨((4669, -4600, -92),
+noncomputable abbrev gPool5p4Pool4Part0360 : BasePool := (.leaf ⟨((4669, -4600, -92),
     (-920, -805, -6440), (4508, 4600, -1219)), 3, 3, 18, 0⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0361 : BasePool := (.node gPool5p4_pool4Part0359
-    gPool5p4_pool4Part0360)
+noncomputable abbrev gPool5p4Pool4Part0361 : BasePool := (.node gPool5p4Pool4Part0359
+    gPool5p4Pool4Part0360)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0362 : BasePool := (.node gPool5p4_pool4Part0358
-    gPool5p4_pool4Part0361)
+noncomputable abbrev gPool5p4Pool4Part0362 : BasePool := (.node gPool5p4Pool4Part0358
+    gPool5p4Pool4Part0361)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0363 : BasePool := (.node gPool5p4_pool4Part0355
-    gPool5p4_pool4Part0362)
+noncomputable abbrev gPool5p4Pool4Part0363 : BasePool := (.node gPool5p4Pool4Part0355
+    gPool5p4Pool4Part0362)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0364 : BasePool := (.leaf ⟨((5035, -3572, -2204), (-4180,
+noncomputable abbrev gPool5p4Pool4Part0364 : BasePool := (.leaf ⟨((5035, -3572, -2204), (-4180,
     -4579, -2128), (-380, 3040, -5795)), 1, 6, 0, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0365 : BasePool := (.leaf ⟨((2755, -2660, -5320), (2660,
+noncomputable abbrev gPool5p4Pool4Part0365 : BasePool := (.leaf ⟨((2755, -2660, -5320), (2660,
     -4693, 3724), (-5320, -3724, -893)), 2, 6, 0, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0366 : BasePool := (.node gPool5p4_pool4Part0364
-    gPool5p4_pool4Part0365)
+noncomputable abbrev gPool5p4Pool4Part0366 : BasePool := (.node gPool5p4Pool4Part0364
+    gPool5p4Pool4Part0365)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0367 : BasePool := (.leaf ⟨((3645, -1080, 5340), (3240,
+noncomputable abbrev gPool5p4Pool4Part0367 : BasePool := (.leaf ⟨((3645, -1080, 5340), (3240,
     5595,
     -1080), (-4380, 3240, 3645)), 0, 0, 8, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0368 : BasePool := (.leaf ⟨((4395, -3060, -3780), (-3780,
+noncomputable abbrev gPool5p4Pool4Part0368 : BasePool := (.leaf ⟨((4395, -3060, -3780), (-3780,
     -5355, -60), (-3060, 2220, -5355)), 0, 0, 10, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0369 : BasePool := (.node gPool5p4_pool4Part0367
-    gPool5p4_pool4Part0368)
+noncomputable abbrev gPool5p4Pool4Part0369 : BasePool := (.node gPool5p4Pool4Part0367
+    gPool5p4Pool4Part0368)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0370 : BasePool := (.node gPool5p4_pool4Part0366
-    gPool5p4_pool4Part0369)
+noncomputable abbrev gPool5p4Pool4Part0370 : BasePool := (.node gPool5p4Pool4Part0366
+    gPool5p4Pool4Part0369)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0371 : BasePool := (.leaf ⟨((4395, -180, -4860), (-4860,
+noncomputable abbrev gPool5p4Pool4Part0371 : BasePool := (.leaf ⟨((4395, -180, -4860), (-4860,
     -405,
     -4380), (-180, 6540, -405)), 0, 0, 18, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0372 : BasePool := (.leaf ⟨((-3515, -1520, 5320), (-5168,
+noncomputable abbrev gPool5p4Pool4Part0372 : BasePool := (.leaf ⟨((-3515, -1520, 5320), (-5168,
     -1349, -3800), (1976, -6232, -475)), 1, 1, 0, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0373 : BasePool := (.node gPool5p4_pool4Part0371
-    gPool5p4_pool4Part0372)
+noncomputable abbrev gPool5p4Pool4Part0373 : BasePool := (.node gPool5p4Pool4Part0371
+    gPool5p4Pool4Part0372)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0374 : BasePool := (.leaf ⟨((-4541, 2812, -3800), (-380,
+noncomputable abbrev gPool5p4Pool4Part0374 : BasePool := (.leaf ⟨((-4541, 2812, -3800), (-380,
     5035,
     4180), (4712, 3116, -3325)), 1, 1, 0, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0375 : BasePool := (.leaf ⟨((5339, 3800, -152), (-152, 475,
+noncomputable abbrev gPool5p4Pool4Part0375 : BasePool := (.leaf ⟨((5339, 3800, -152), (-152, 475,
     6536), (3800, -5320, 475)), 2, 3, 0, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0376 : BasePool := (.node gPool5p4_pool4Part0374
-    gPool5p4_pool4Part0375)
+noncomputable abbrev gPool5p4Pool4Part0376 : BasePool := (.node gPool5p4Pool4Part0374
+    gPool5p4Pool4Part0375)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0377 : BasePool := (.node gPool5p4_pool4Part0373
-    gPool5p4_pool4Part0376)
+noncomputable abbrev gPool5p4Pool4Part0377 : BasePool := (.node gPool5p4Pool4Part0373
+    gPool5p4Pool4Part0376)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0378 : BasePool := (.node gPool5p4_pool4Part0370
-    gPool5p4_pool4Part0377)
+noncomputable abbrev gPool5p4Pool4Part0378 : BasePool := (.node gPool5p4Pool4Part0370
+    gPool5p4Pool4Part0377)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0379 : BasePool := (.node gPool5p4_pool4Part0363
-    gPool5p4_pool4Part0378)
+noncomputable abbrev gPool5p4Pool4Part0379 : BasePool := (.node gPool5p4Pool4Part0363
+    gPool5p4Pool4Part0378)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0380 : BasePool := (.node gPool5p4_pool4Part0348
-    gPool5p4_pool4Part0379)
+noncomputable abbrev gPool5p4Pool4Part0380 : BasePool := (.node gPool5p4Pool4Part0348
+    gPool5p4Pool4Part0379)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0381 : BasePool := (.node gPool5p4_pool4Part0317
-    gPool5p4_pool4Part0380)
+noncomputable abbrev gPool5p4Pool4Part0381 : BasePool := (.node gPool5p4Pool4Part0317
+    gPool5p4Pool4Part0380)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0382 : BasePool := (.leaf ⟨((-2717, 4180, 4256), (-4940,
+noncomputable abbrev gPool5p4Pool4Part0382 : BasePool := (.leaf ⟨((-2717, 4180, 4256), (-4940,
     1045,
     -4180), (-3344,
     -4940, 2717)), 2, 3, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0383 : BasePool := (.leaf ⟨((-3515, -5320, 1520), (1976,
+noncomputable abbrev gPool5p4Pool4Part0383 : BasePool := (.leaf ⟨((-3515, -5320, 1520), (1976,
     475,
     6232), (-5168, 3800,
     1349)), 4, 3, 0, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0384 : BasePool := (.node gPool5p4_pool4Part0382
-    gPool5p4_pool4Part0383)
+noncomputable abbrev gPool5p4Pool4Part0384 : BasePool := (.node gPool5p4Pool4Part0382
+    gPool5p4Pool4Part0383)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0385 : BasePool := (.leaf ⟨((5795, -1520, -2660), (-1216,
+noncomputable abbrev gPool5p4Pool4Part0385 : BasePool := (.leaf ⟨((5795, -1520, -2660), (-1216,
     -6365, 988), (-2812,
     -380, -5909)), 4, 3, 0, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0386 : BasePool := (.leaf ⟨((5445, -3240, -1680), (2520,
+noncomputable abbrev gPool5p4Pool4Part0386 : BasePool := (.leaf ⟨((5445, -3240, -1680), (2520,
     1155,
     5940), (-2640, -5580,
     2205)), 0, 0, 5, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0387 : BasePool := (.node gPool5p4_pool4Part0385
-    gPool5p4_pool4Part0386)
+noncomputable abbrev gPool5p4Pool4Part0387 : BasePool := (.node gPool5p4Pool4Part0385
+    gPool5p4Pool4Part0386)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0388 : BasePool := (.node gPool5p4_pool4Part0384
-    gPool5p4_pool4Part0387)
+noncomputable abbrev gPool5p4Pool4Part0388 : BasePool := (.node gPool5p4Pool4Part0384
+    gPool5p4Pool4Part0387)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0389 : BasePool := (.leaf ⟨((-3045, -2880, 5040), (-5760,
+noncomputable abbrev gPool5p4Pool4Part0389 : BasePool := (.leaf ⟨((-3045, -2880, 5040), (-5760,
     2205, -2220),
     (-720, -5460, -3555)), 0, 0, 6, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0390 : BasePool := (.leaf ⟨((-5355, -60, 3780), (2220,
+noncomputable abbrev gPool5p4Pool4Part0390 : BasePool := (.leaf ⟨((-5355, -60, 3780), (2220,
     -5355,
     3060), (3060,
     3780, 4395)), 0, 0, 8, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0391 : BasePool := (.node gPool5p4_pool4Part0389
-    gPool5p4_pool4Part0390)
+noncomputable abbrev gPool5p4Pool4Part0391 : BasePool := (.node gPool5p4Pool4Part0389
+    gPool5p4Pool4Part0390)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0392 : BasePool := (.leaf ⟨((5475, -180, -3600), (-180,
+noncomputable abbrev gPool5p4Pool4Part0392 : BasePool := (.leaf ⟨((5475, -180, -3600), (-180,
     6525,
     -600), (3600,
     600, 5445)), 0, 0, 12, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0393 : BasePool := (.leaf ⟨((5339, 152, 3800), (3800, -475,
+noncomputable abbrev gPool5p4Pool4Part0393 : BasePool := (.leaf ⟨((5339, 152, 3800), (3800, -475,
     -5320), (152, 6536,
     -475)), 1, 1, 0, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0394 : BasePool := (.node gPool5p4_pool4Part0392
-    gPool5p4_pool4Part0393)
+noncomputable abbrev gPool5p4Pool4Part0394 : BasePool := (.node gPool5p4Pool4Part0392
+    gPool5p4Pool4Part0393)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0395 : BasePool := (.node gPool5p4_pool4Part0391
-    gPool5p4_pool4Part0394)
+noncomputable abbrev gPool5p4Pool4Part0395 : BasePool := (.node gPool5p4Pool4Part0391
+    gPool5p4Pool4Part0394)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0396 : BasePool := (.node gPool5p4_pool4Part0388
-    gPool5p4_pool4Part0395)
+noncomputable abbrev gPool5p4Pool4Part0396 : BasePool := (.node gPool5p4Pool4Part0388
+    gPool5p4Pool4Part0395)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0397 : BasePool := (.leaf ⟨((5795, -1216, -2812), (-1520,
+noncomputable abbrev gPool5p4Pool4Part0397 : BasePool := (.leaf ⟨((5795, -1216, -2812), (-1520,
     -6365,
     -380), (-2660, 988, -5909)), 1, 6, 0, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0398 : BasePool := (.leaf ⟨((5035, -380, -4180), (-2204,
+noncomputable abbrev gPool5p4Pool4Part0398 : BasePool := (.leaf ⟨((5035, -380, -4180), (-2204,
     -5795,
     -2128), (-3572, 3040, -4579)), 2, 3, 0, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0399 : BasePool := (.node gPool5p4_pool4Part0397
-    gPool5p4_pool4Part0398)
+noncomputable abbrev gPool5p4Pool4Part0399 : BasePool := (.node gPool5p4Pool4Part0397
+    gPool5p4Pool4Part0398)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0400 : BasePool := (.leaf ⟨((-1349, 1520, 6232), (-5168,
+noncomputable abbrev gPool5p4Pool4Part0400 : BasePool := (.leaf ⟨((-1349, 1520, 6232), (-5168,
     3515, -1976), (-3800, -5320, 475)), 3, 3, 0, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0401 : BasePool := (.leaf ⟨((-2261, 2660, 5548), (-5852,
+noncomputable abbrev gPool5p4Pool4Part0401 : BasePool := (.leaf ⟨((-2261, 2660, 5548), (-5852,
     -2755,
     -1064), (1900, -5320, 3325)), 3, 3, 0, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0402 : BasePool := (.node gPool5p4_pool4Part0400
-    gPool5p4_pool4Part0401)
+noncomputable abbrev gPool5p4Pool4Part0402 : BasePool := (.node gPool5p4Pool4Part0400
+    gPool5p4Pool4Part0401)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0403 : BasePool := (.node gPool5p4_pool4Part0399
-    gPool5p4_pool4Part0402)
+noncomputable abbrev gPool5p4Pool4Part0403 : BasePool := (.node gPool5p4Pool4Part0399
+    gPool5p4Pool4Part0402)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0404 : BasePool := (.leaf ⟨((-5605, 3040, 1520),
+noncomputable abbrev gPool5p4Pool4Part0404 : BasePool := (.leaf ⟨((-5605, 3040, 1520),
     (-608, -3781, 5320), (3344, 4408, 3515)), 3, 4, 0, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0405 : BasePool := (.leaf ⟨((5595, -1080, -3240), (3240,
+noncomputable abbrev gPool5p4Pool4Part0405 : BasePool := (.leaf ⟨((5595, -1080, -3240), (3240,
     3645, 4380), (1080, -5340, 3645)), 0, 0, 3, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0406 : BasePool := (.node gPool5p4_pool4Part0404
-    gPool5p4_pool4Part0405)
+noncomputable abbrev gPool5p4Pool4Part0406 : BasePool := (.node gPool5p4Pool4Part0404
+    gPool5p4Pool4Part0405)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0407 : BasePool := (.leaf ⟨((-5355, 3060, 2220), (3780,
+noncomputable abbrev gPool5p4Pool4Part0407 : BasePool := (.leaf ⟨((-5355, 3060, 2220), (3780,
     4395, 3060), (-60, 3780, -5355)), 0, 0, 4, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0408 : BasePool := (.leaf ⟨((765, 1080, -6420), (-6120,
+noncomputable abbrev gPool5p4Pool4Part0408 : BasePool := (.leaf ⟨((765, 1080, -6420), (-6120,
     -2085,
     -1080), (-2220, 6120, 765)), 0, 0, 13, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0409 : BasePool := (.node gPool5p4_pool4Part0407
-    gPool5p4_pool4Part0408)
+noncomputable abbrev gPool5p4Pool4Part0409 : BasePool := (.node gPool5p4Pool4Part0407
+    gPool5p4Pool4Part0408)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0410 : BasePool := (.node gPool5p4_pool4Part0406
-    gPool5p4_pool4Part0409)
+noncomputable abbrev gPool5p4Pool4Part0410 : BasePool := (.node gPool5p4Pool4Part0406
+    gPool5p4Pool4Part0409)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0411 : BasePool := (.node gPool5p4_pool4Part0403
-    gPool5p4_pool4Part0410)
+noncomputable abbrev gPool5p4Pool4Part0411 : BasePool := (.node gPool5p4Pool4Part0403
+    gPool5p4Pool4Part0410)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0412 : BasePool := (.node gPool5p4_pool4Part0396
-    gPool5p4_pool4Part0411)
+noncomputable abbrev gPool5p4Pool4Part0412 : BasePool := (.node gPool5p4Pool4Part0396
+    gPool5p4Pool4Part0411)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0413 : BasePool := (.leaf ⟨((-3165,
+noncomputable abbrev gPool5p4Pool4Part0413 : BasePool := (.leaf ⟨((-3165,
     -3780, 4320), (3780, -5085, -1680), (4320, 1680, 4635)), 0, 0, 17, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0414 : BasePool := (.leaf ⟨((1755, 4920,
+noncomputable abbrev gPool5p4Pool4Part0414 : BasePool := (.leaf ⟨((1755, 4920,
     -3960), (1560, 3645, 5220), (6120, -2340, -195)), 0, 0, 18, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0415 : BasePool := (.node gPool5p4_pool4Part0413
-    gPool5p4_pool4Part0414)
+noncomputable abbrev gPool5p4Pool4Part0415 : BasePool := (.node gPool5p4Pool4Part0413
+    gPool5p4Pool4Part0414)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0416 : BasePool := (.leaf ⟨((4515, 3780,
+noncomputable abbrev gPool5p4Pool4Part0416 : BasePool := (.leaf ⟨((4515, 3780,
     2880), (1980, 2115, -5880), (-4320, 4920, 315)), 0, 0, 19, 15⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0417 : BasePool := (.leaf ⟨((3325, 1900, 5320),
+noncomputable abbrev gPool5p4Pool4Part0417 : BasePool := (.leaf ⟨((3325, 1900, 5320),
     (5548, -2261, -2660), (1064, 5852, -2755)), 1, 1, 0, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0418 : BasePool := (.node gPool5p4_pool4Part0416
-    gPool5p4_pool4Part0417)
+noncomputable abbrev gPool5p4Pool4Part0418 : BasePool := (.node gPool5p4Pool4Part0416
+    gPool5p4Pool4Part0417)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0419 : BasePool := (.node gPool5p4_pool4Part0415
-    gPool5p4_pool4Part0418)
+noncomputable abbrev gPool5p4Pool4Part0419 : BasePool := (.node gPool5p4Pool4Part0415
+    gPool5p4Pool4Part0418)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0420 : BasePool := (.leaf ⟨((-3305,
+noncomputable abbrev gPool5p4Pool4Part0420 : BasePool := (.leaf ⟨((-3305,
     1210, 5530), (590, -6295, 1730), (5630, 1370, 3065)), 1, 0, 3, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0421 : BasePool := (.leaf ⟨((-3815, 4670,
+noncomputable abbrev gPool5p4Pool4Part0421 : BasePool := (.leaf ⟨((-3815, 4670,
     -2570), (-1030, 2455, 5990), (5230, 3890, -695)), 3, 0, 7, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0422 : BasePool := (.node gPool5p4_pool4Part0420
-    gPool5p4_pool4Part0421)
+noncomputable abbrev gPool5p4Pool4Part0422 : BasePool := (.node gPool5p4Pool4Part0420
+    gPool5p4Pool4Part0421)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0423 : BasePool := (.leaf ⟨((-5735, 3170,
+noncomputable abbrev gPool5p4Pool4Part0423 : BasePool := (.leaf ⟨((-5735, 3170,
     170), (-3130, -5705, 790), (530, 610, 6505)), 4, 0, 8, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0424 : BasePool := (.leaf ⟨((-2115, -1020, 6120),
+noncomputable abbrev gPool5p4Pool4Part0424 : BasePool := (.leaf ⟨((-2115, -1020, 6120),
     (1020, -6435, -720), (6120, 720, 2235)), 0, 0, 8, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0425 : BasePool := (.node gPool5p4_pool4Part0423
-    gPool5p4_pool4Part0424)
+noncomputable abbrev gPool5p4Pool4Part0425 : BasePool := (.node gPool5p4Pool4Part0423
+    gPool5p4Pool4Part0424)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0426 : BasePool := (.node gPool5p4_pool4Part0422
-    gPool5p4_pool4Part0425)
+noncomputable abbrev gPool5p4Pool4Part0426 : BasePool := (.node gPool5p4Pool4Part0422
+    gPool5p4Pool4Part0425)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0427 : BasePool := (.node gPool5p4_pool4Part0419
-    gPool5p4_pool4Part0426)
+noncomputable abbrev gPool5p4Pool4Part0427 : BasePool := (.node gPool5p4Pool4Part0419
+    gPool5p4Pool4Part0426)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0428 : BasePool := (.leaf ⟨((3515,
+noncomputable abbrev gPool5p4Pool4Part0428 : BasePool := (.leaf ⟨((3515,
     -5320, 1520), (4408, 3781, 3040), (-3344, -608, 5605)), 1, 4, 0, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0429 : BasePool := (.leaf ⟨((-6025, -1570,
+noncomputable abbrev gPool5p4Pool4Part0429 : BasePool := (.leaf ⟨((-6025, -1570,
     -2050), (250, 4825, -4430), (2570, -4150, -4375)), 1, 0, 6, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0430 : BasePool := (.node gPool5p4_pool4Part0428
-    gPool5p4_pool4Part0429)
+noncomputable abbrev gPool5p4Pool4Part0430 : BasePool := (.node gPool5p4Pool4Part0428
+    gPool5p4Pool4Part0429)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0431 : BasePool := (.leaf ⟨((5945,
+noncomputable abbrev gPool5p4Pool4Part0431 : BasePool := (.leaf ⟨((5945,
     -1450, -2350), (-2050, -6055, -1450), (-1850, 2050, -5945)), 1, 0, 10, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0432 : BasePool := (.leaf ⟨((-4055,
+noncomputable abbrev gPool5p4Pool4Part0432 : BasePool := (.leaf ⟨((-4055,
     -50, -5150), (3050, -5305, -2350), (-4150, -3850, 3305)), 1, 0, 19, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0433 : BasePool := (.node gPool5p4_pool4Part0431
-    gPool5p4_pool4Part0432)
+noncomputable abbrev gPool5p4Pool4Part0433 : BasePool := (.node gPool5p4Pool4Part0431
+    gPool5p4Pool4Part0432)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0434 : BasePool := (.node gPool5p4_pool4Part0430
-    gPool5p4_pool4Part0433)
+noncomputable abbrev gPool5p4Pool4Part0434 : BasePool := (.node gPool5p4Pool4Part0430
+    gPool5p4Pool4Part0433)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0435 : BasePool := (.leaf ⟨((2695, -2450, 5450), (550,
+noncomputable abbrev gPool5p4Pool4Part0435 : BasePool := (.leaf ⟨((2695, -2450, 5450), (550,
     6055,
     2450), (-5950, -550, 2695)), 2, 0, 5, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0436 : BasePool := (.leaf ⟨((3655,
+noncomputable abbrev gPool5p4Pool4Part0436 : BasePool := (.leaf ⟨((3655,
     4990, -2170), (5210, -2455, 3130), (1570, -3470, -5335)), 2, 0, 7, 12⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0437 : BasePool := (.node gPool5p4_pool4Part0435
-    gPool5p4_pool4Part0436)
+noncomputable abbrev gPool5p4Pool4Part0437 : BasePool := (.node gPool5p4Pool4Part0435
+    gPool5p4Pool4Part0436)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0438 : BasePool := (.leaf ⟨((-1655, 4270, -4690), (6230,
+noncomputable abbrev gPool5p4Pool4Part0438 : BasePool := (.leaf ⟨((-1655, 4270, -4690), (6230,
     185,
     -2030), (-1190, -4970, -4105)), 2, 0, 17, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0439 : BasePool := (.leaf ⟨((1225, -6430, -350), (5450,
+noncomputable abbrev gPool5p4Pool4Part0439 : BasePool := (.leaf ⟨((1225, -6430, -350), (5450,
     1225,
     -3430), (3430, 350, 5575)), 3, 0, 12, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0440 : BasePool := (.node gPool5p4_pool4Part0438
-    gPool5p4_pool4Part0439)
+noncomputable abbrev gPool5p4Pool4Part0440 : BasePool := (.node gPool5p4Pool4Part0438
+    gPool5p4Pool4Part0439)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0441 : BasePool := (.node gPool5p4_pool4Part0437
-    gPool5p4_pool4Part0440)
+noncomputable abbrev gPool5p4Pool4Part0441 : BasePool := (.node gPool5p4Pool4Part0437
+    gPool5p4Pool4Part0440)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0442 : BasePool := (.node gPool5p4_pool4Part0434
-    gPool5p4_pool4Part0441)
+noncomputable abbrev gPool5p4Pool4Part0442 : BasePool := (.node gPool5p4Pool4Part0434
+    gPool5p4Pool4Part0441)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0443 : BasePool := (.node gPool5p4_pool4Part0427
-    gPool5p4_pool4Part0442)
+noncomputable abbrev gPool5p4Pool4Part0443 : BasePool := (.node gPool5p4Pool4Part0427
+    gPool5p4Pool4Part0442)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0444 : BasePool := (.node gPool5p4_pool4Part0412
-    gPool5p4_pool4Part0443)
+noncomputable abbrev gPool5p4Pool4Part0444 : BasePool := (.node gPool5p4Pool4Part0412
+    gPool5p4Pool4Part0443)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0445 : BasePool := (.leaf ⟨((2455, -2290, -5630), (-1910,
+noncomputable abbrev gPool5p4Pool4Part0445 : BasePool := (.leaf ⟨((2455, -2290, -5630), (-1910,
     -6055, 1630), (-5770, 1030,
     -2935)), 3, 0, 13, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0446 : BasePool := (.leaf ⟨((5815, -2830, 1070), (1930,
+noncomputable abbrev gPool5p4Pool4Part0446 : BasePool := (.leaf ⟨((5815, -2830, 1070), (1930,
     5255,
     3410), (-2330, -2710,
     5495)), 4, 0, 2, 6⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0447 : BasePool := (.node gPool5p4_pool4Part0445
-    gPool5p4_pool4Part0446)
+noncomputable abbrev gPool5p4Pool4Part0447 : BasePool := (.node gPool5p4Pool4Part0445
+    gPool5p4Pool4Part0446)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0448 : BasePool := (.leaf ⟨((1015, -6430, 770), (-5530,
+noncomputable abbrev gPool5p4Pool4Part0448 : BasePool := (.leaf ⟨((1015, -6430, 770), (-5530,
     -455,
     3490), (-3370, -1190,
     -5495)), 4, 0, 8, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0449 : BasePool := (.leaf ⟨((-3305, -5530, -1210), (-5630,
+noncomputable abbrev gPool5p4Pool4Part0449 : BasePool := (.leaf ⟨((-3305, -5530, -1210), (-5630,
     3065, 1370), (-590, 1730,
     -6295)), 4, 0, 8, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0450 : BasePool := (.node gPool5p4_pool4Part0448
-    gPool5p4_pool4Part0449)
+noncomputable abbrev gPool5p4Pool4Part0450 : BasePool := (.node gPool5p4Pool4Part0448
+    gPool5p4Pool4Part0449)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0451 : BasePool := (.node gPool5p4_pool4Part0447
-    gPool5p4_pool4Part0450)
+noncomputable abbrev gPool5p4Pool4Part0451 : BasePool := (.node gPool5p4Pool4Part0447
+    gPool5p4Pool4Part0450)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0452 : BasePool := (.leaf ⟨((1625, -6050, 1930), (70,
+noncomputable abbrev gPool5p4Pool4Part0452 : BasePool := (.leaf ⟨((1625, -6050, 1930), (70,
     -1975,
     -6250),
     (6350, 1570, -425)), 4, 0, 9, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0453 : BasePool := (.leaf ⟨((-6025, 2350, -1070), (-1430,
+noncomputable abbrev gPool5p4Pool4Part0453 : BasePool := (.leaf ⟨((-6025, 2350, -1070), (-1430,
     -775, 6350), (2150,
     6070, 1225)), 4, 0, 9, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0454 : BasePool := (.node gPool5p4_pool4Part0452
-    gPool5p4_pool4Part0453)
+noncomputable abbrev gPool5p4Pool4Part0454 : BasePool := (.node gPool5p4Pool4Part0452
+    gPool5p4Pool4Part0453)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0455 : BasePool := (.leaf ⟨((-3095, -5770, -310), (-2030,
+noncomputable abbrev gPool5p4Pool4Part0455 : BasePool := (.leaf ⟨((-3095, -5770, -310), (-2030,
     1415, -6070),
     (5410, -2770, -2455)), 4, 0, 10, 4⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0456 : BasePool := (.leaf ⟨((5945, -2750, 250), (-250, 55,
+noncomputable abbrev gPool5p4Pool4Part0456 : BasePool := (.leaf ⟨((5945, -2750, 250), (-250, 55,
     6550), (-2750,
     -5950, -55)), 4, 0, 13, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0457 : BasePool := (.node gPool5p4_pool4Part0455
-    gPool5p4_pool4Part0456)
+noncomputable abbrev gPool5p4Pool4Part0457 : BasePool := (.node gPool5p4Pool4Part0455
+    gPool5p4Pool4Part0456)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0458 : BasePool := (.node gPool5p4_pool4Part0454
-    gPool5p4_pool4Part0457)
+noncomputable abbrev gPool5p4Pool4Part0458 : BasePool := (.node gPool5p4Pool4Part0454
+    gPool5p4Pool4Part0457)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0459 : BasePool := (.node gPool5p4_pool4Part0451
-    gPool5p4_pool4Part0458)
+noncomputable abbrev gPool5p4Pool4Part0459 : BasePool := (.node gPool5p4Pool4Part0451
+    gPool5p4Pool4Part0458)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0460 : BasePool := (.leaf ⟨((5495, -3410, -1070), (2710,
+noncomputable abbrev gPool5p4Pool4Part0460 : BasePool := (.leaf ⟨((5495, -3410, -1070), (2710,
     5255, -2830), (2330, 1930, 5815)), 4, 0, 17, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0461 : BasePool := (.leaf ⟨((5945, -1010, -2570), (2710,
+noncomputable abbrev gPool5p4Pool4Part0461 : BasePool := (.leaf ⟨((5945, -1010, -2570), (2710,
     3305,
     4970), (530, -5570, 3415)), 4, 0, 19, 16⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0462 : BasePool := (.node gPool5p4_pool4Part0460
-    gPool5p4_pool4Part0461)
+noncomputable abbrev gPool5p4Pool4Part0462 : BasePool := (.node gPool5p4Pool4Part0460
+    gPool5p4Pool4Part0461)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0463 : BasePool := (.leaf ⟨((-5973, -2700, -36), (-1836,
+noncomputable abbrev gPool5p4Pool4Part0463 : BasePool := (.leaf ⟨((-5973, -2700, -36), (-1836,
     4125,
     -4752), (1980, -4320, -4515)), 0, 3, 10, 5⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0464 : BasePool := (.leaf ⟨((6237, 384, 1980), (720, -6435,
+noncomputable abbrev gPool5p4Pool4Part0464 : BasePool := (.leaf ⟨((6237, 384, 1980), (720, -6435,
     -1020),
     (1884, 1188, -6165)), 0, 4, 12, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0465 : BasePool := (.node gPool5p4_pool4Part0463
-    gPool5p4_pool4Part0464)
+noncomputable abbrev gPool5p4Pool4Part0465 : BasePool := (.node gPool5p4Pool4Part0463
+    gPool5p4Pool4Part0464)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0466 : BasePool := (.node gPool5p4_pool4Part0462
-    gPool5p4_pool4Part0465)
+noncomputable abbrev gPool5p4Pool4Part0466 : BasePool := (.node gPool5p4Pool4Part0462
+    gPool5p4Pool4Part0465)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0467 : BasePool := (.leaf ⟨((-3645, -5112, 1884), (-4920,
+noncomputable abbrev gPool5p4Pool4Part0467 : BasePool := (.leaf ⟨((-3645, -5112, 1884), (-4920,
     2115, -3780), (2340, -3516, -5013)), 0, 5, 5, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0468 : BasePool := (.leaf ⟨((-3645, 3624, -4068), (-3240,
+noncomputable abbrev gPool5p4Pool4Part0468 : BasePool := (.leaf ⟨((-3645, 3624, -4068), (-3240,
     2493,
     5124), (4380, 4860, 405)), 0, 5, 19, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0469 : BasePool := (.node gPool5p4_pool4Part0467
-    gPool5p4_pool4Part0468)
+noncomputable abbrev gPool5p4Pool4Part0469 : BasePool := (.node gPool5p4Pool4Part0467
+    gPool5p4Pool4Part0468)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0470 : BasePool := (.leaf ⟨((-4635, 3936, -2448), (4320,
+noncomputable abbrev gPool5p4Pool4Part0470 : BasePool := (.leaf ⟨((-4635, 3936, -2448), (4320,
     4923,
     -264), (1680, -1800, -6075)), 0, 6, 9, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0471 : BasePool := (.leaf ⟨((-4395, -3060, 3780), (180,
+noncomputable abbrev gPool5p4Pool4Part0471 : BasePool := (.leaf ⟨((-4395, -3060, 3780), (180,
     4989,
     4248),
     (-4860, 2952, -3261)), 0, 6, 12, 14⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0472 : BasePool := (.node gPool5p4_pool4Part0470
-    gPool5p4_pool4Part0471)
+noncomputable abbrev gPool5p4Pool4Part0472 : BasePool := (.node gPool5p4Pool4Part0470
+    gPool5p4Pool4Part0471)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0473 : BasePool := (.node gPool5p4_pool4Part0469
-    gPool5p4_pool4Part0472)
+noncomputable abbrev gPool5p4Pool4Part0473 : BasePool := (.node gPool5p4Pool4Part0469
+    gPool5p4Pool4Part0472)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0474 : BasePool := (.node gPool5p4_pool4Part0466
-    gPool5p4_pool4Part0473)
+noncomputable abbrev gPool5p4Pool4Part0474 : BasePool := (.node gPool5p4Pool4Part0466
+    gPool5p4Pool4Part0473)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0475 : BasePool := (.node gPool5p4_pool4Part0459
-    gPool5p4_pool4Part0474)
+noncomputable abbrev gPool5p4Pool4Part0475 : BasePool := (.node gPool5p4Pool4Part0459
+    gPool5p4Pool4Part0474)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0476 : BasePool := (.leaf ⟨((-3285, 5076,
+noncomputable abbrev gPool5p4Pool4Part0476 : BasePool := (.leaf ⟨((-3285, 5076,
     2532), (2220, 3843, -4824), (-5220, -1560, -3645)), 0, 6, 19, 13⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0477 : BasePool := (.leaf ⟨((-5355, 60, 3780),
+noncomputable abbrev gPool5p4Pool4Part0477 : BasePool := (.leaf ⟨((-5355, 60, 3780),
     (-2220, -5355, -3060), (3060, -3780, 4395)), 0, 0, 2, 8⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0478 : BasePool := (.node gPool5p4_pool4Part0476
-    gPool5p4_pool4Part0477)
+noncomputable abbrev gPool5p4Pool4Part0478 : BasePool := (.node gPool5p4Pool4Part0476
+    gPool5p4Pool4Part0477)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0479 : BasePool := (.leaf ⟨((-3555, 2700,
+noncomputable abbrev gPool5p4Pool4Part0479 : BasePool := (.leaf ⟨((-3555, 2700,
     4800), (2700, -4125, 4320), (4800, 4320, 1125)), 0, 0, 7, 21⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0480 : BasePool := (.leaf ⟨((2205, -5460, -2880),
+noncomputable abbrev gPool5p4Pool4Part0480 : BasePool := (.leaf ⟨((2205, -5460, -2880),
     (-2220, -3555, 5040), (-5760, -720, -3045)), 0, 0, 17, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0481 : BasePool := (.node gPool5p4_pool4Part0479
-    gPool5p4_pool4Part0480)
+noncomputable abbrev gPool5p4Pool4Part0481 : BasePool := (.node gPool5p4Pool4Part0479
+    gPool5p4Pool4Part0480)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0482 : BasePool := (.node gPool5p4_pool4Part0478
-    gPool5p4_pool4Part0481)
+noncomputable abbrev gPool5p4Pool4Part0482 : BasePool := (.node gPool5p4Pool4Part0478
+    gPool5p4Pool4Part0481)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0483 : BasePool := (.leaf ⟨((4635,
+noncomputable abbrev gPool5p4Pool4Part0483 : BasePool := (.leaf ⟨((4635,
     1680, 4320), (1680, 5085, -3780), (-4320, 3780, 3165)), 0, 0, 19, 19⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0484 : BasePool := (.leaf ⟨((-5495, -1190,
+noncomputable abbrev gPool5p4Pool4Part0484 : BasePool := (.leaf ⟨((-5495, -1190,
     3370), (3490, -455, 5530), (-770, 6430, 1015)), 1, 0, 9, 2⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0485 : BasePool := (.node gPool5p4_pool4Part0483
-    gPool5p4_pool4Part0484)
+noncomputable abbrev gPool5p4Pool4Part0485 : BasePool := (.node gPool5p4Pool4Part0483
+    gPool5p4Pool4Part0484)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0486 : BasePool := (.leaf ⟨((-4345, 1310,
+noncomputable abbrev gPool5p4Pool4Part0486 : BasePool := (.leaf ⟨((-4345, 1310,
     4730), (4010, -2695, 4430), (2830, 5830, 985)), 1, 0, 9, 9⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0487 : BasePool := (.leaf ⟨((-1945, -610, 6230),
+noncomputable abbrev gPool5p4Pool4Part0487 : BasePool := (.leaf ⟨((-1945, -610, 6230),
     (-4790, 4345, -1070), (-4030, -4870, -1735)), 1, 0, 9, 23⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0488 : BasePool := (.node gPool5p4_pool4Part0486
-    gPool5p4_pool4Part0487)
+noncomputable abbrev gPool5p4Pool4Part0488 : BasePool := (.node gPool5p4Pool4Part0486
+    gPool5p4Pool4Part0487)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0489 : BasePool := (.node gPool5p4_pool4Part0485
-    gPool5p4_pool4Part0488)
+noncomputable abbrev gPool5p4Pool4Part0489 : BasePool := (.node gPool5p4Pool4Part0485
+    gPool5p4Pool4Part0488)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0490 : BasePool := (.node gPool5p4_pool4Part0482
-    gPool5p4_pool4Part0489)
+noncomputable abbrev gPool5p4Pool4Part0490 : BasePool := (.node gPool5p4Pool4Part0482
+    gPool5p4Pool4Part0489)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0491 : BasePool := (.leaf ⟨((4055, -3130, -4090), (-4930,
+noncomputable abbrev gPool5p4Pool4Part0491 : BasePool := (.leaf ⟨((4055, -3130, -4090), (-4930,
     -3865, -1930), (-1490, 4270, -4745)), 1, 0, 10, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0492 : BasePool := (.leaf ⟨((4345, -3410, -3530), (3190,
+noncomputable abbrev gPool5p4Pool4Part0492 : BasePool := (.leaf ⟨((4345, -3410, -3530), (3190,
     5545,
     -1430), (3730, -770, 5335)), 1, 0, 19, 24⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0493 : BasePool := (.node gPool5p4_pool4Part0491
-    gPool5p4_pool4Part0492)
+noncomputable abbrev gPool5p4Pool4Part0493 : BasePool := (.node gPool5p4Pool4Part0491
+    gPool5p4Pool4Part0492)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0494 : BasePool := (.leaf ⟨((2585, -3730, -4730), (5770,
+noncomputable abbrev gPool5p4Pool4Part0494 : BasePool := (.leaf ⟨((2585, -3730, -4730), (5770,
     55,
     3110), (-1730, -5390, 3305)), 2, 0, 3, 17⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0495 : BasePool := (.leaf ⟨((1945, -5210, 3470), (5810,
+noncomputable abbrev gPool5p4Pool4Part0495 : BasePool := (.leaf ⟨((1945, -5210, 3470), (5810,
     2855,
     1030), (-2330, 2770, 5465)), 2, 0, 4, 18⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0496 : BasePool := (.node gPool5p4_pool4Part0494
-    gPool5p4_pool4Part0495)
+noncomputable abbrev gPool5p4Pool4Part0496 : BasePool := (.node gPool5p4Pool4Part0494
+    gPool5p4Pool4Part0495)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0497 : BasePool := (.node gPool5p4_pool4Part0493
-    gPool5p4_pool4Part0496)
+noncomputable abbrev gPool5p4Pool4Part0497 : BasePool := (.node gPool5p4Pool4Part0493
+    gPool5p4Pool4Part0496)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0498 : BasePool := (.leaf ⟨((-3065, 5530, 1730), (5630,
+noncomputable abbrev gPool5p4Pool4Part0498 : BasePool := (.leaf ⟨((-3065, 5530, 1730), (5630,
     3305,
     -590), (-1370, 1210, -6295)), 2, 0, 9, 20⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0499 : BasePool := (.leaf ⟨((3625, 4930, -2350), (-4250,
+noncomputable abbrev gPool5p4Pool4Part0499 : BasePool := (.leaf ⟨((3625, 4930, -2350), (-4250,
     775,
     -4930), (-3430, 4250, 3625)), 2, 0, 17, 3⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0500 : BasePool := (.node gPool5p4_pool4Part0498
-    gPool5p4_pool4Part0499)
+noncomputable abbrev gPool5p4Pool4Part0500 : BasePool := (.node gPool5p4Pool4Part0498
+    gPool5p4Pool4Part0499)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0501 : BasePool := (.leaf ⟨((4345, 1510, 4670), (-1790,
+noncomputable abbrev gPool5p4Pool4Part0501 : BasePool := (.leaf ⟨((4345, 1510, 4670), (-1790,
     6295,
     -370), (-4570, -1030, 4585)), 2, 0, 18, 11⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0502 : BasePool := (.leaf ⟨((-2665, 4430, 4030), (1370,
+noncomputable abbrev gPool5p4Pool4Part0502 : BasePool := (.leaf ⟨((-2665, 4430, 4030), (1370,
     4745,
     -4310), (-5830, -910, -2855)), 2, 0, 20, 7⟩)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0503 : BasePool := (.node gPool5p4_pool4Part0501
-    gPool5p4_pool4Part0502)
+noncomputable abbrev gPool5p4Pool4Part0503 : BasePool := (.node gPool5p4Pool4Part0501
+    gPool5p4Pool4Part0502)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0504 : BasePool := (.node gPool5p4_pool4Part0500
-    gPool5p4_pool4Part0503)
+noncomputable abbrev gPool5p4Pool4Part0504 : BasePool := (.node gPool5p4Pool4Part0500
+    gPool5p4Pool4Part0503)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0505 : BasePool := (.node gPool5p4_pool4Part0497
-    gPool5p4_pool4Part0504)
+noncomputable abbrev gPool5p4Pool4Part0505 : BasePool := (.node gPool5p4Pool4Part0497
+    gPool5p4Pool4Part0504)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0506 : BasePool := (.node gPool5p4_pool4Part0490
-    gPool5p4_pool4Part0505)
+noncomputable abbrev gPool5p4Pool4Part0506 : BasePool := (.node gPool5p4Pool4Part0490
+    gPool5p4Pool4Part0505)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0507 : BasePool := (.node gPool5p4_pool4Part0475
-    gPool5p4_pool4Part0506)
+noncomputable abbrev gPool5p4Pool4Part0507 : BasePool := (.node gPool5p4Pool4Part0475
+    gPool5p4Pool4Part0506)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0508 : BasePool := (.node gPool5p4_pool4Part0444
-    gPool5p4_pool4Part0507)
+noncomputable abbrev gPool5p4Pool4Part0508 : BasePool := (.node gPool5p4Pool4Part0444
+    gPool5p4Pool4Part0507)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0509 : BasePool := (.node gPool5p4_pool4Part0381
-    gPool5p4_pool4Part0508)
+noncomputable abbrev gPool5p4Pool4Part0509 : BasePool := (.node gPool5p4Pool4Part0381
+    gPool5p4Pool4Part0508)
 /-- Generated certificate helper. -/
-noncomputable abbrev gPool5p4_pool4Part0510 : BasePool := (.node gPool5p4_pool4Part0254
-    gPool5p4_pool4Part0509)
+noncomputable abbrev gPool5p4Pool4Part0510 : BasePool := (.node gPool5p4Pool4Part0254
+    gPool5p4Pool4Part0509)
 
 /-- Generated certificate root. -/
-noncomputable def pool4 : BasePool := gPool5p4_pool4Part0510
+noncomputable def pool4 : BasePool := gPool5p4Pool4Part0510
 
 theorem pool4_ok : poolValid 19 23 dirs19 dirs23 pool4 = true := by
   decide +kernel
